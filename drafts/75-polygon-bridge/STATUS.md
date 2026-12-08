@@ -25,3 +25,7 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 | Audit found, code not confirmed | 0 |
 | No report found yet | 43 |
 | Pending | 154 |
+
+## Live contract coverage
+
+All 12 historical PredicateRegistered keys remain mapped at both blocks. Four registered targets are outside the draft inventory, including an Aavegotchi diamond with five additional live facets. The checkpoint manager also points to an existing Ethereum Timelock outside the inventory. [On-chain route and event receipts](live-contract-coverage.json).
