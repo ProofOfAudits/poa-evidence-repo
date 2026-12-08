@@ -27,3 +27,7 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 | Audit found, code not confirmed | 0 |
 | No report found yet | 145 |
 | Pending | 873 |
+
+## Live contract coverage
+
+The ZkVerifier routes to the SP1VerifierGateway and the game factory routes to its Gnosis Safe owner. Both have Ethereum runtime code and are outside the draft inventory. The factory count rises from 26,219 to 28,093. The 1,874 additional DisputeGameCreated events after the pin are all type 621 and have distinct addresses. [On-chain route and event receipts](live-contract-coverage.json).
