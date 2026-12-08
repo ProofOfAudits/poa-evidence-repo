@@ -35,3 +35,7 @@ The [audit scope map](./audit-scope.json) tracks the V2 reactor’s 10 callable 
 ## Generated catalog checkpoint
 
 The isolated Ethereum V2 reactor build contains 10 callable entries, including receive. Five pinned reads agreed on two providers. The source supplement records two prior-version defining files for eight callables and an audit search for the two Solmate callables. The production status export and independent review are pending.
+
+## Independent review
+
+The reviewer approved all 10 reactor rows and independently reproduced the pinned runtime and Permit2 route. Cantina PDF page 4 explicitly identifies the [reviewed revision](./reviewed-commit-role.json). The PDF’s Fixed in references link to PRs 247 and 243. They describe project remediation, and the report gives neither merge commit an audit review statement. PR 247’s merge commit a5d7abf0d9f55fc5cfde02703becbf9303d863e6 matches both deployed defining files exactly. PR 243’s merge commit ad671bf66ba327c9f97c68cbf27fc9eb38567950 matches BaseReactor. The eight callables retain earlier-version credit based on the reviewed pin. The two Owned callables retain the no-report finding based on the checked sources and Solmate history.
