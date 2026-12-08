@@ -10,6 +10,8 @@ The reconciliation adds SuperchainConfig and its implementation. The current anc
 
 The factory game audit receipts match 156 callable definitions across three implementations to their reviewed defining files. The other file comparisons record differences or unavailable reviewed code.
 
-[Callable audit scope](callable-audit-scope.csv) lists 1,304 mapped definitions. 168 match reviewed defining code, 808 differ from a cited revision selected for comparison, 0 have a cited scope with unavailable reviewed code, and 328 have scope verification open. A comparison with one reviewed revision records a finding for that revision. The protocol release status checks are pending.
+[Callable audit scope](callable-audit-scope.csv) lists 1,304 mapped definitions. 168 match reviewed defining code, 917 differ from a cited revision selected for comparison, 0 have a cited scope with unavailable reviewed code, and 219 have scope verification open. A comparison with one reviewed revision records a finding for that revision. The protocol release status checks are pending.
+
+The OpenZeppelin Bedrock and Periphery audit explicitly lists the upstream proxy, proxy admin, bridge and messenger defining files at `93d3bd4`. The newly cited 109 callable rows differ at that revision. Release status depends on comparing every applicable review.
 
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
