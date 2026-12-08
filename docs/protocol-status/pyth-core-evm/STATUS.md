@@ -36,3 +36,9 @@ The Zellic Pyth Governance, Pyth Oracle Client and Pyth2Wormhole reports were ch
 [Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
 
 The checksum-pinned compiler reproduced the shared receiver implementation runtime byte for byte. The [receiver rebuild](./receiver-implementation-rebuild.json) maps all 16 callable entries on that implementation to defining Solidity files. The search for a report that names and reviews those deployed files continues.
+
+## Historical EVM audit comparisons
+
+Pyth's historical security index identifies the Zellic 2022 EVM assessment, the CertiK Ethereum assessment, and the Zellic 2023 accumulators patch review. The [source comparison receipt](./historical-report-source-comparisons.json) records the PDF hashes, quoted scope files, stated source pins, and defining-file comparisons for 98 callable entries. The named CertiK scope-table SHA-256 values were checked against the source bytes at the listed revisions.
+
+Some deployed files match a later listed revision whose file checksum does not occur in the scope table. Provisional file matches do not assign audit credit. The remaining work is to establish the role and exact scope of each reviewed revision, resolve the specific version of the patch review, and check inherited dependency files before the four status gates.
