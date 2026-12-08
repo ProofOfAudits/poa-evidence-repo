@@ -10,4 +10,6 @@ The isolated catalog verifier passed on 98 adapter and administrator entries. Th
 
 Pinned reads from both adapters point to the LayerZero V2 endpoint and the external USDT token.
 
+[Callable audit scope](callable-audit-scope.csv) lists 131 mapped definitions. 4 match reviewed defining code, 46 differ from a cited revision selected for comparison, 2 have a cited scope with unavailable reviewed code, and 79 have scope verification open. A comparison with one reviewed revision records a finding for that revision. The protocol release status checks are pending.
+
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
