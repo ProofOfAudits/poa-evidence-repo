@@ -32,3 +32,5 @@ Both Pyth price-feed deployments resolve to the same protocol-owned WormholeRece
 The Zellic Pyth Governance, Pyth Oracle Client and Pyth2Wormhole reports were checked. PDF page 5 of each names its repository as pyth-governance, pyth-client or pyth2wormhole, respectively. The reviewed source paths must be tied to the deployed Solidity files before any of these reports can establish scope for the two price-feed routes and shared receiver.
 
 [Source for the reports](https://github.com/Zellic/publications/tree/0211799c7fd97cb96c2227da784922359d443419)
+
+[Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
