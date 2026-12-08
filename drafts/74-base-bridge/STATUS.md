@@ -2,10 +2,10 @@
 
 Snapshot: Ethereum mainnet block 26,392,435.
 
-The inventory records 576 callable definitions across 36 code addresses. The report receipts cover 12 definitions whose deployed defining file or flattened contract body matches a reviewed revision.
+The inventory records 1,304 callable definitions across 50 code addresses. The report receipts cover 12 definitions whose deployed defining file or flattened contract body matches a reviewed revision.
 
 The seven formerly partial source bundles recompile against both pinned Ethereum runtime reads. OP Stack and Base-specific scope bindings remain open.
 
-The reconciliation adds SuperchainConfig and its implementation. The current anchor game matches the factory clone template and delegates to the recorded AggregateVerifier. The factory reported 26,219 games at the pinned block. The full instance inventory is still open.
+The reconciliation adds SuperchainConfig and its implementation. The current anchor game matches the factory clone template and delegates to the recorded AggregateVerifier. Factory logs supply all 26,219 distinct game addresses at the pinned block. MEV Blocker independently matched 26,151 events and dRPC transaction receipts matched the other 68. All 45 representative games matched their factory index and runtime delegate target. All 15 implementation templates have mapped defining sources, including one that matches executable bytecode after masking embedded metadata and immutables. Per-instance runtime verification beyond the representatives and audit-status verification are still pending.
 
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
