@@ -40,3 +40,7 @@ The sample account deployments do not carry over into this EntryPoint audit scop
 ## Generated catalog checkpoint
 
 The isolated catalog build contains two core contracts, 25 callable entries, 86 source nodes and 49 Spearbit file-scope references. Nine read-only calls agreed on two providers at block 26,392,435. The release checks for the new rows, including the independent review, are pending. Keep this change in draft until the status gates and unchanged-baseline comparison pass.
+
+## Defining-file classifications
+
+The scope supplement links all 25 core callable entries to five defining files. The four account-abstraction files match the follow-up review commit. The inherited EIP712 source differs from the earlier OpenZeppelin reviewed commit. The preliminary source comparisons are complete. The production status export and four independent checkers still need to run on these files.
