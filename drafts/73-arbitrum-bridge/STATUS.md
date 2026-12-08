@@ -12,6 +12,8 @@ The reconciliation adds the bridge and rollup administration routes, the active 
 
 Two providers and matching verified sources confirmed the proof entry, four prover contracts and the validator wallet template. This adds 28 callable definitions to the inventory.
 
-[Callable audit scope](callable-audit-scope.csv) lists 541 mapped definitions. 15 match reviewed defining code, 78 differ from a cited revision selected for comparison, 0 have a cited scope with unavailable reviewed code, and 448 have scope verification open. A comparison with one reviewed revision records a finding for that revision. The protocol release status checks are pending.
+[Callable audit scope](callable-audit-scope.csv) lists 541 mapped definitions. 15 match reviewed defining code, 110 differ from a cited revision selected for comparison, 0 have a cited scope with unavailable reviewed code, and 416 have scope verification open. A comparison with one reviewed revision records a finding for that revision. The protocol release status checks are pending.
+
+The Trail of Bits BoLD and Delay Buffer report names EdgeChallengeManager on PDF page 11 and its reviewed commit on page 6. The deployed file differs from this reviewed revision. The comparison covers all 32 callable rows defined there. Its final scope status depends on checking the other applicable reviewed versions.
 
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
