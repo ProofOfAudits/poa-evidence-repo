@@ -24,3 +24,7 @@ The two RPC providers returned identical runtime for every address in this table
 | SeaportNavigator | `0x0000f00000627D293Ab4Dfb40082001724dB006F` | 16901 | Unavailable |
 
 The function catalog and active release are unchanged. No four-status classification or independent sign-off is claimed for this draft.
+
+## Audit scope for publication
+
+The upstream audit index cites reviews of Seaport 1.0 and 1.2. A file from those reports qualifies for the v1.6 audit scope only after its scope citation, reviewed commit, and deployed defining source are compared. A matching runtime across the 48 conduits establishes one deployed runtime group. Report scope still needs to be established for that group, the v1.6 core, and the helpers.
