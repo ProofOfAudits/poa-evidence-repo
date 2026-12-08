@@ -10,7 +10,7 @@ Slot #77. Ethereum mainnet only. Verification block 26,392,435.
 Official registry: https://github.com/eth-infinitism/account-abstraction/tree/4cbc06072cdc19fd60f285c5997f4f7f57a588de/deployments/ethereum
 
 - The tagged registry lists EntryPoint and two sample account deployments. All three were read. The EntryPoint-created SenderCreator also has a pinned address and runtime. The sample account addresses remain in the inventory for disposition.
-- Checksum-verified solc 0.8.28 rebuilt EntryPoint and SenderCreator from the official deployment input. Executable bytes match after masking compiler-reported immutable spans and stripping recognized compiler metadata. The accompanying source map covers all 24 compiler method identifiers across these two contracts. The Simple7702Account official artifact matched the raw runtime. The SimpleAccountFactory artifact needs further comparison and its account implementation needs resolution.
+- Checksum-verified solc 0.8.28 rebuilt EntryPoint and SenderCreator from the official deployment input. Executable bytes match after masking compiler-reported immutable spans and stripping recognized compiler metadata. The accompanying source map covers all 24 compiler method identifiers across these two contracts. The Simple7702Account official artifact matched the raw runtime. A separate verified-source rebuild matched the SimpleAccountFactory executable and its on-chain accountImplementation address is recorded. The resulting SimpleAccount still needs full verification and inventory disposition.
 - The March 2025 Spearbit report identifies the original account-abstraction review commit `ed8a5c79b50361b2f1742ee9efecd45f494df597` on PDF page 6. PDF file-level references include page 7, “Context: EntryPoint.sol#L258-L263, EntryPoint.sol#L602-L629”, page 10, “Context: StakeManager.sol#L42-L44”, and page 22, “Context: SenderCreator.sol#L33”.
 - The same report identifies `57f9a8d7b352d9e18d217513ad4592d36ee9ce11` in its follow-up review statement. The tag is one commit ahead of that follow-up; the comparison lists zero changed paths under contracts/. Commit roles, the qualifying review scope and status decisions still require review.
 - Report SHA-256: `47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558`.
@@ -26,3 +26,5 @@ The two RPC providers returned identical runtime for every address in this table
 | EntryPoint senderCreator | `0x449ed7c3e6fee6a97311d4b55475df59c44add33` | 1217 | 3 |
 
 The function catalog and active release are unchanged. No four-status classification or independent sign-off is claimed for this draft.
+
+The four protocol-owned defining files for EntryPoint and SenderCreator are byte-identical to the report’s follow-up commit and differ in raw content from the initial review commit. The inherited OpenZeppelin EIP712 file needs a separate audit comparison. The file-level evidence and special ABI entries live alongside the deployment receipt.
