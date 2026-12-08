@@ -1,0 +1,71 @@
+{
+  "id": "sablierlockup",
+  "name": "Sablier Lockup",
+  "version": "v4.0 \u00b7 Ethereum",
+  "deploymentSource": "https://docs.sablier.com/guides/lockup/deployments#ethereum",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-sablierlockup-2026-12-08.json",
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "sablier-labs/sdk",
+    "commit": "e37bcff22692ace5feb048f04d0729ec280d3621",
+    "file": "deployments/lockup/v4.0/broadcasts/mainnet.json",
+    "sha256": "5e989de4814b83b7d5d55c1c97f88a804776fc64c7c48352cf9ddc002b4e9836",
+    "url": "https://github.com/sablier-labs/sdk/blob/e37bcff22692ace5feb048f04d0729ec280d3621/deployments/lockup/v4.0/broadcasts/mainnet.json"
+  },
+  "contracts": [
+    {
+      "key": "sablierlockup-lockup",
+      "address": "0x93b37bd5b6b278373217333ac30d7e74c85fbdcb",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierLockup.sol:SablierLockup",
+      "deployments": {
+        "pointer": "/returns/lockup/value"
+      }
+    },
+    {
+      "key": "sablierlockup-batch-lockup",
+      "address": "0x4f3be262d1358a82b468cf81bfc5a9cc32cf9875",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierBatchLockup.sol:SablierBatchLockup",
+      "deployments": {
+        "pointer": "/returns/batchLockup/value"
+      }
+    },
+    {
+      "key": "sablierlockup-nft-descriptor",
+      "address": "0xa9dc6878c979b5cc1d98a1803f0664ad725a1f56",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/LockupNFTDescriptor.sol:LockupNFTDescriptor",
+      "deployments": {
+        "pointer": "/returns/nftDescriptor/value"
+      }
+    },
+    {
+      "key": "sablierlockup-helpers",
+      "address": "0xc86b56250d2758f30d09b3420d9ec5b646244c7c",
+      "role": "linked library",
+      "storage": "self",
+      "compilationTarget": "src/libraries/LockupHelpers.sol:LockupHelpers",
+      "sourceRegistry": "blockscout",
+      "linkedByKey": "sablierlockup-lockup",
+      "deploymentNote": "Listed in the Ethereum deployment docs and in the libraries array of the pinned SDK broadcast."
+    },
+    {
+      "key": "sablierlockup-math",
+      "address": "0x6c873bce27aa6ca803ef7013f05d1802ab6995b6",
+      "role": "linked library",
+      "storage": "self",
+      "compilationTarget": "src/libraries/LockupMath.sol:LockupMath",
+      "sourceRegistry": "blockscout",
+      "linkedByKey": "sablierlockup-lockup",
+      "deploymentNote": "Listed in the Ethereum deployment docs and in the libraries array of the pinned SDK broadcast."
+    }
+  ],
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/sablierlockup-cantina-2026-03.summary.json",
+  "limitations": []
+}
