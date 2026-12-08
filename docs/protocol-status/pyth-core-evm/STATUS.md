@@ -4,3 +4,23 @@ Slot #80. Ethereum mainnet only. Verification block 26,392,435.
 
 - Official starting registry: https://docs.pyth.network/price-feeds/core/contract-addresses/evm
 - Review in progress. Catalog publication requires a complete address and function inventory, pinned source, audit evidence, all four gates, and zero unchecked rows.
+
+## Pinned deployment inventory
+
+Official registry: https://github.com/pyth-network/pyth-crosschain/blob/e75a2ec6291a656db0b1bfc30a8cc0257a33c8a0/contract_manager/src/store/contracts/EvmPriceFeedContracts.json
+
+- The official Ethereum registry has two distinct addresses marked `pro-compatible-production`; both were read. Each EIP-1967 implementation is recorded, with 51 explorer ABI functions per implementation. Proxy and implementation versions are tracked below.
+- Product boundary and dependencies need to be established from source and the official Core, Pro, and Core Compatible definitions. Governance, verification routes and any linked libraries are still open. The published Trail of Bits Pyth Entropy report applies to a different product; version-specific price-feed audit scope remains to be established.
+- Registry artifact SHA-256: `00557711d6a67b49a511b9e936a981b93c2d6d004b25fc12663298a98a47fbf2`.
+- Product definitions: https://docs.pyth.network/pro/contract-addresses
+
+The two RPC providers returned identical runtime for every address in this table. [The receipt](./pinned-deployments.json) records SHA-256 of the decoded runtime, route reads, and signatures obtained where the explorer provided an ABI. ABI counts are for each listed address and can include overlapping or delegated surfaces. They are not catalog totals.
+
+| Contract or observed route | Address | Runtime bytes | Explorer ABI functions |
+| --- | --- | ---: | ---: |
+| Pyth Ethereum registry entry A | `0x4305FB66699C3B2702D4d05CF36551390A4c69C6` | 680 | 0 |
+| Pyth Ethereum registry entry B | `0x14b9932cc9AC8Ee03301665a8644A753f46D8552` | 177 | 0 |
+| Pyth Ethereum registry entry A eip1967Implementation | `0x3f38404a2e3cb949bcdfa19a5c3bdf3fe375feb0` | 24067 | 51 |
+| Pyth Ethereum registry entry B eip1967Implementation | `0xe15357fb7ab31e091583b9c4b4135bb2f176f38e` | 24498 | 51 |
+
+The function catalog and active release are unchanged. No four-status classification or independent sign-off is claimed for this draft.
