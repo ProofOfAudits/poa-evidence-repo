@@ -154,5 +154,6 @@ flagged Solidity library ABI inputs typed as `ISuperfluidToken` that the current
 four status checkers require a canonical Superfluid
 export, including immutable-beacon routing and per-instance expansion. Independent PR review is pending.
 The [preservation check](data/drafts/66/provenance/release-readiness.json) reconciles every draft row and confirms
-that applying the draft files to the current main snapshot leaves the inputs for all 50,631 existing catalog
-rows unchanged. A canonical candidate website export is still required for the status-row comparison.
+that the website Part 2 exports from current main and the draft overlay are byte-identical across all 50,631
+existing rows. Both exports cover the released catalog. The Superfluid status-row export and four checkers
+remain blocked on canonical integration.
