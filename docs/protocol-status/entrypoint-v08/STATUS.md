@@ -44,3 +44,11 @@ The isolated catalog build contains two core contracts, 25 callable entries, 86 
 ## Defining-file classifications
 
 The scope supplement links all 25 core callable entries to five defining files. The four account-abstraction files match the follow-up review commit. The inherited EIP712 source differs from the earlier OpenZeppelin reviewed commit. The preliminary source comparisons are complete. The production status export and four independent checkers still need to run on these files.
+
+## Independent review
+
+The reviewer approved the 25 core rows and independently checked both runtimes, the SenderCreator getter, the report hashes and cited pages, and the source comparisons. The [exact quote for the commit-role override](./commit-role-override.json) records how the report assigns 57f9a8d7 to account-abstraction. The report also names BaseAccount.sol, an inherited source for the separate sample-account deployment.
+
+The OpenZeppelin v5.4 audit at e4f70216d759d8e6a64144a9e1f7bbeed78e7079...f6fea85717b1a09300c7a783554696a0d6f3df12 limits its review of existing files to changes. In EIP712.sol that range changes an inherited documentation comment only. See PDF pages 5–6, SHA-256 7bd915d77258f17a3d098eadf703294c8ee49955bc4f27d6cc3d1da5389c6289. [OpenZeppelin v5.4 report](https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/efaa6f78ab1dde05416246e801c0baaf4f900d49/audits/2025-07-v5.4.pdf)
+
+The OpenZeppelin v5.6 audit covers changes in c64a1edb67b6e3f4a15cca8909c9482ad33a02b0...68e4095c1de9853ae264852178c4466a3046323e. Its EIP712.sol changes affect the version header and compiler pragma. See PDF pages 5 and 7, SHA-256 15249a5439c42a2e4805d742bbc462a61ddfe579c6dbf18abb4f543505f8e80b. [OpenZeppelin v5.6 report](https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/efaa6f78ab1dde05416246e801c0baaf4f900d49/audits/2026-02-v5.6.pdf)
