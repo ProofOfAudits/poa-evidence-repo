@@ -4,3 +4,23 @@ Slot #79. Ethereum mainnet only. Verification block 26,392,435.
 
 - Official starting registry: https://github.com/ProjectOpenSea/seaport/blob/HEAD/docs/Deployments.md
 - Review in progress. Catalog publication requires a complete address and function inventory, pinned source, audit evidence, all four gates, and zero unchecked rows.
+
+## Pinned deployment inventory
+
+Official registry: https://github.com/ProjectOpenSea/seaport/blob/cb29ff3fe46784761669a02daa7c990e3eb969a1/docs/Deployments.md
+
+- The Ethereum product inventory starts with Seaport v1.6, the shared ConduitController, SeaportValidator, and SeaportNavigator. Two providers returned matching runtime for all four. Seaport versions 1.1–1.5 are separately listed releases.
+- Conduit creation history and runtime equivalence still need to be checked. Neither source lookup returned the Navigator ABI, so the published helper source must be compiled and matched before counting its functions.
+- The upstream README lists public reports for Seaport 1.0 and 1.2. Evidence for 1.6 requires exact defining-file comparisons and a separate check for reports on version 1.6 or its helpers.
+- Report index: https://github.com/ProjectOpenSea/seaport/blob/cb29ff3fe46784761669a02daa7c990e3eb969a1/README.md#audits
+
+The two RPC providers returned identical runtime for every address in this table. [The receipt](./pinned-deployments.json) records SHA-256 of the decoded runtime, route reads, and signatures obtained where the explorer provided an ABI. ABI counts are for each listed address and can include overlapping or delegated surfaces. They are not catalog totals.
+
+| Contract or observed route | Address | Runtime bytes | Explorer ABI functions |
+| --- | --- | ---: | ---: |
+| Seaport | `0x0000000000000068F116a894984e2DB1123eB395` | 23981 | 18 |
+| ConduitController | `0x00000000F9490004C11Cef243f5400493c00Ad63` | 8820 | 14 |
+| SeaportValidator | `0x00e5F120f500006757E984F1DED400fc00370000` | 23370 | 30 |
+| SeaportNavigator | `0x0000f00000627D293Ab4Dfb40082001724dB006F` | 16901 | Unavailable |
+
+The function catalog and active release are unchanged. No four-status classification or independent sign-off is claimed for this draft.
