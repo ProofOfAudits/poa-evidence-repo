@@ -4,7 +4,7 @@ Ethereum mainnet at block **26,392,435**. Each row records the defining file whe
 
 These observations are the evidence for the draft scope. The published four-status catalog and its verification gates are tracked in [STATUS.md](./STATUS.md).
 
-**78 listed callable entries**, including 18 with a defining-file PDF citation and 19 with a pinned contest-scope comparison. Seven Navigator helper contracts were identified and still require callable inventories.
+**101 listed callable entries**, including 18 with a defining-file PDF citation and 19 with a pinned contest-scope comparison. The nine deployed Navigator and Validator helpers contribute 23 entries.
 
 ## Seaport
 
@@ -124,3 +124,107 @@ The official historical source rebuilt to the exact creation bytecode and matche
 | `executeBatch1155((address,address,address,uint256[],uint256[])[])` | `0x8df25d92` | `contracts/conduit/Conduit.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
 | `executeWithBatch1155((uint8,address,address,address,uint256,uint256)[],(address,address,address,uint256[],uint256[])[])` | `0x899e104c` | `contracts/conduit/Conduit.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
 | `updateChannel(address,bool)` | `0xc4e8fcb5` | `contracts/conduit/Conduit.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
+
+## RequestValidator
+
+`0x1bad6f35eeeb7a3ffc7f03df380408fa1b59b8a8`
+
+Dependency of Navigator. The pinned runtime matched the historical source rebuild outside compiler-reported immutable fields.
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `prepare(((address,address,((address,address,(uint8,address,uint256,uint256,uint256,uint256[])[],(uint8,address,uint256,uint256,uint256,address,uint256[])[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],address,address,uint256,uint256,bytes32,uint256,(uint8,uint8,uint8),(uint256,uint8,uint256,uint256,bytes32[])[],bool),(((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],(uint256,uint8,uint256,uint256,bytes32[])[],string,bytes,(uint16[],uint16[])[],(address,bytes32,(uint8,address,uint256,uint256)[],(uint8,address,uint256,uint256,address)[],bool,bytes32,uint8)[],(uint256,uint256)[][],(uint256,uint256)[][],((uint256,uint256)[],(uint256,uint256)[])[],(uint256,uint8,uint8)[],(uint256,uint8,uint8)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],uint256)))` | `0xc4c5439b` | `contracts/helpers/navigator/lib/RequestValidator.sol` | Reviewed file and commit citation still needed. |
+
+## CriteriaHelper
+
+`0x446abb944515eaacefdd510d0dc9010c26cd6510`
+
+Dependency of Navigator. The pinned runtime matched the historical source rebuild outside compiler-reported immutable fields.
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `prepare(((address,address,((address,address,(uint8,address,uint256,uint256,uint256,uint256[])[],(uint8,address,uint256,uint256,uint256,address,uint256[])[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],address,address,uint256,uint256,bytes32,uint256,(uint8,uint8,uint8),(uint256,uint8,uint256,uint256,bytes32[])[],bool),(((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],(uint256,uint8,uint256,uint256,bytes32[])[],string,bytes,(uint16[],uint16[])[],(address,bytes32,(uint8,address,uint256,uint256)[],(uint8,address,uint256,uint256,address)[],bool,bytes32,uint8)[],(uint256,uint256)[][],(uint256,uint256)[][],((uint256,uint256)[],(uint256,uint256)[])[],(uint256,uint8,uint8)[],(uint256,uint8,uint8)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],uint256)))` | `0xc4c5439b` | `contracts/helpers/navigator/lib/CriteriaHelper.sol` | Reviewed file and commit citation still needed. |
+
+## ValidatorHelper
+
+`0x9a32df76d08982156cb26435e1e92be929b665ab`
+
+Dependency of Navigator. The pinned runtime matched the historical source rebuild outside compiler-reported immutable fields.
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `prepare(((address,address,((address,address,(uint8,address,uint256,uint256,uint256,uint256[])[],(uint8,address,uint256,uint256,uint256,address,uint256[])[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],address,address,uint256,uint256,bytes32,uint256,(uint8,uint8,uint8),(uint256,uint8,uint256,uint256,bytes32[])[],bool),(((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],(uint256,uint8,uint256,uint256,bytes32[])[],string,bytes,(uint16[],uint16[])[],(address,bytes32,(uint8,address,uint256,uint256)[],(uint8,address,uint256,uint256,address)[],bool,bytes32,uint8)[],(uint256,uint256)[][],(uint256,uint256)[][],((uint256,uint256)[],(uint256,uint256)[])[],(uint256,uint8,uint8)[],(uint256,uint8,uint8)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],uint256)))` | `0xc4c5439b` | `contracts/helpers/navigator/lib/ValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+
+## OrderDetailsHelper
+
+`0xa096754b92d7c3e7bc9e288d57fa5d579a50c217`
+
+Dependency of Navigator. The pinned runtime matched the historical source rebuild outside compiler-reported immutable fields.
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `prepare(((address,address,((address,address,(uint8,address,uint256,uint256,uint256,uint256[])[],(uint8,address,uint256,uint256,uint256,address,uint256[])[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],address,address,uint256,uint256,bytes32,uint256,(uint8,uint8,uint8),(uint256,uint8,uint256,uint256,bytes32[])[],bool),(((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],(uint256,uint8,uint256,uint256,bytes32[])[],string,bytes,(uint16[],uint16[])[],(address,bytes32,(uint8,address,uint256,uint256)[],(uint8,address,uint256,uint256,address)[],bool,bytes32,uint8)[],(uint256,uint256)[][],(uint256,uint256)[][],((uint256,uint256)[],(uint256,uint256)[])[],(uint256,uint8,uint8)[],(uint256,uint8,uint8)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],uint256)))` | `0xc4c5439b` | `contracts/helpers/navigator/lib/OrderDetailsHelper.sol` | Reviewed file and commit citation still needed. |
+
+## FulfillmentsHelper
+
+`0x78c3d751740ab5d91c6b7b6e7e14c75e36330fc6`
+
+Dependency of Navigator. The pinned runtime matched the historical source rebuild outside compiler-reported immutable fields.
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `prepare(((address,address,((address,address,(uint8,address,uint256,uint256,uint256,uint256[])[],(uint8,address,uint256,uint256,uint256,address,uint256[])[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],address,address,uint256,uint256,bytes32,uint256,(uint8,uint8,uint8),(uint256,uint8,uint256,uint256,bytes32[])[],bool),(((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],(uint256,uint8,uint256,uint256,bytes32[])[],string,bytes,(uint16[],uint16[])[],(address,bytes32,(uint8,address,uint256,uint256)[],(uint8,address,uint256,uint256,address)[],bool,bytes32,uint8)[],(uint256,uint256)[][],(uint256,uint256)[][],((uint256,uint256)[],(uint256,uint256)[])[],(uint256,uint8,uint8)[],(uint256,uint8,uint8)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],uint256)))` | `0xc4c5439b` | `contracts/helpers/navigator/lib/FulfillmentsHelper.sol` | Reviewed file and commit citation still needed. |
+
+## SuggestedActionHelper
+
+`0xde93a7354b29cb2c00e00caffd63ee28f472d22e`
+
+Dependency of Navigator. The pinned runtime matched the historical source rebuild outside compiler-reported immutable fields.
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `prepare(((address,address,((address,address,(uint8,address,uint256,uint256,uint256,uint256[])[],(uint8,address,uint256,uint256,uint256,address,uint256[])[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],address,address,uint256,uint256,bytes32,uint256,(uint8,uint8,uint8),(uint256,uint8,uint256,uint256,bytes32[])[],bool),(((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],(uint256,uint8,uint256,uint256,bytes32[])[],string,bytes,(uint16[],uint16[])[],(address,bytes32,(uint8,address,uint256,uint256)[],(uint8,address,uint256,uint256,address)[],bool,bytes32,uint8)[],(uint256,uint256)[][],(uint256,uint256)[][],((uint256,uint256)[],(uint256,uint256)[])[],(uint256,uint8,uint8)[],(uint256,uint8,uint8)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],uint256)))` | `0xc4c5439b` | `contracts/helpers/navigator/lib/SuggestedActionHelper.sol` | Reviewed file and commit citation still needed. |
+
+## ExecutionsHelper
+
+`0x31646e76b107877912e85f0b931dfd833952c774`
+
+Dependency of Navigator. The pinned runtime matched the historical source rebuild outside compiler-reported immutable fields.
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `prepare(((address,address,((address,address,(uint8,address,uint256,uint256,uint256,uint256[])[],(uint8,address,uint256,uint256,uint256,address,uint256[])[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],address,address,uint256,uint256,bytes32,uint256,(uint8,uint8,uint8),(uint256,uint8,uint256,uint256,bytes32[])[],bool),(((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],(uint256,uint8,uint256,uint256,bytes32[])[],string,bytes,(uint16[],uint16[])[],(address,bytes32,(uint8,address,uint256,uint256)[],(uint8,address,uint256,uint256,address)[],bool,bytes32,uint8)[],(uint256,uint256)[][],(uint256,uint256)[][],((uint256,uint256)[],(uint256,uint256)[])[],(uint256,uint8,uint8)[],(uint256,uint8,uint8)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],((uint8,address,uint256,uint256,address),address,bytes32)[],uint256)))` | `0xc4c5439b` | `contracts/helpers/navigator/lib/ExecutionsHelper.sol` | Reviewed file and commit citation still needed. |
+
+## ReadOnlyOrderValidator
+
+`0x5345fc1b72e68c88e14132374dd104cbf103e1a9`
+
+Dependency of Validator. The pinned runtime matched the historical source rebuild outside compiler-reported immutable fields.
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `canValidate(address,((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),bytes)[])` | `0x75090638` | `contracts/helpers/order-validator/lib/ReadOnlyOrderValidator.sol` | Reviewed file and commit citation still needed. |
+
+## SeaportValidatorHelper
+
+`0xb9e372e572a152d905ade5c19bea45ad640460aa`
+
+Dependency of Validator. The pinned runtime matched the historical source rebuild outside compiler-reported immutable fields.
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `ERC1155_INTERFACE_ID()` | `0x2ca069a5` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `ERC20_INTERFACE_ID()` | `0x0234cb0b` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `ERC721_INTERFACE_ID()` | `0x59f4a907` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `checkInterface(address,bytes4)` | `0x61af055d` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `creatorFeeEngine()` | `0xf11deea6` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `getCreatorFeeInfo(address,uint256,uint256,uint256)` | `0x10941e95` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `getMerkleProof(uint256[],uint256)` | `0x4710042e` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `getMerkleRoot(uint256[])` | `0x83f4127a` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `isPaymentToken(uint8)` | `0xb0517ff2` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `sortMerkleTokens(uint256[])` | `0x2f5d94d7` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `validateConsiderationItem((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint256,address)` | `0x50b613bf` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `validateConsiderationItemParameters((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint256,address)` | `0x272b2ec1` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `validateConsiderationItems((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),address)` | `0x6bb89fc3` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `validateStrictLogic((address,address,(uint8,address,uint256,uint256,uint256)[],(uint8,address,uint256,uint256,uint256,address)[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),address,uint256,bool)` | `0xde6fe090` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
+| `verifyMerkleProof(bytes32,bytes32[],uint256)` | `0x26affb00` | `contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol` | Reviewed file and commit citation still needed. |
