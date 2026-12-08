@@ -8,4 +8,6 @@ The seven formerly partial source bundles recompile against both pinned Ethereum
 
 The reconciliation adds SuperchainConfig and its implementation. The current anchor game matches the factory clone template and delegates to the recorded AggregateVerifier. Factory logs supply all 26,219 distinct game addresses at the pinned block. MEV Blocker independently matched 26,151 events and dRPC transaction receipts matched the other 68. All 45 representative games matched their factory index and runtime delegate target. All 15 implementation templates have mapped defining sources, including one that matches executable bytecode after masking embedded metadata and immutables. Per-instance runtime verification beyond the representatives and audit-status verification are still pending.
 
+The factory game audit receipts match 156 callable definitions across three implementations to their reviewed defining files. The other file comparisons record differences or unavailable reviewed code.
+
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
