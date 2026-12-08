@@ -33,3 +33,5 @@ The function catalog and active release are unchanged. No four-status classifica
 ## Audit scope for publication
 
 The audited-scope candidate set is pending. The pinned runtime inventory identifies deployment targets. A public report with a verifiable reviewed commit and file citation for the V2 Ethereum deployment is still required before selecting any callable entries.
+
+[Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
