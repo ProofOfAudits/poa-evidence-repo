@@ -17,11 +17,11 @@ These observations are the evidence for the draft scope. The published four-stat
 | `executeBatchWithCallback((bytes,bytes)[],bytes)` | `0x13fb72c7` | `src/reactors/BaseReactor.sol` | [Cantina, PDF p. 6](https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b42ad37aa920cf3aaf308/audit/v2/spearbit.pdf). Defining file differs from the reviewed commit. |
 | `executeWithCallback((bytes,bytes),bytes)` | `0x0d335884` | `src/reactors/BaseReactor.sol` | [Cantina, PDF p. 6](https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b42ad37aa920cf3aaf308/audit/v2/spearbit.pdf). Defining file differs from the reviewed commit. |
 | `feeController()` | `0x6999b377` | `src/base/ProtocolFees.sol` | [Cantina, PDF p. 5](https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b42ad37aa920cf3aaf308/audit/v2/spearbit.pdf). Defining file differs from the reviewed commit. |
-| `owner()` | `0x8da5cb5b` | `lib/solmate/src/auth/Owned.sol` | Separate Solmate report citation still needed. |
+| `owner()` | `0x8da5cb5b` | `lib/solmate/src/auth/Owned.sol` | The checked Solmate report predates this defining file. [Scope search](./solmate-scope-search.json). |
 | `permit2()` | `0x12261ee7` | `src/reactors/BaseReactor.sol` | [Cantina, PDF p. 6](https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b42ad37aa920cf3aaf308/audit/v2/spearbit.pdf). Defining file differs from the reviewed commit. |
 | `receive` | `receive` | `src/reactors/BaseReactor.sol` | [Cantina, PDF p. 6](https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b42ad37aa920cf3aaf308/audit/v2/spearbit.pdf). Defining file differs from the reviewed commit. |
 | `setProtocolFeeController(address)` | `0x2d771389` | `src/base/ProtocolFees.sol` | [Cantina, PDF p. 5](https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b42ad37aa920cf3aaf308/audit/v2/spearbit.pdf). Defining file differs from the reviewed commit. |
-| `transferOwnership(address)` | `0xf2fde38b` | `lib/solmate/src/auth/Owned.sol` | Separate Solmate report citation still needed. |
+| `transferOwnership(address)` | `0xf2fde38b` | `lib/solmate/src/auth/Owned.sol` | The checked Solmate report predates this defining file. [Scope search](./solmate-scope-search.json). |
 
 ## Permit2 (shared dependency)
 
