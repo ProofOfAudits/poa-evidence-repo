@@ -2,15 +2,15 @@
 
 Ethereum mainnet block 26,392,435.
 
-The current checkpoint has 7,695 evidence-backed callable statuses. Full deployment, instance, and selector reconciliation is in progress. The draft remains open until the zero-unchecked gate, repository verifiers, and independent review are complete.
+The initial checkpoint had 7,695 evidence-backed callable statuses. Full deployment, instance, and selector reconciliation is in progress. The draft remains open until the zero-unchecked gate, repository verifiers, and independent review are complete.
 
 The callable checkpoint is under `data/drafts/61/`. `checkpoint.json` records the four status counts and evidence-file digests. `callables.ndjson` contains the per-function records. Evidence files with a `.gz` suffix are gzip-compressed JSON. This checkpoint has separate scope and release checks pending.
 
 ## Callable scope index
 
-The scope index covers 81,745 classified callable rows. 81,727 rows link to quoted report scope. The other rows link to the underlying source and report-search receipt. See [the scope index](data/drafts/61/scope/README.md) for the callable list, report citations and counts. This section includes callable scope work added after the earlier checkpoint.
+The scope index covers 81,913 classified callable rows. 81,895 rows link to quoted report scope. The other rows link to the underlying source and report-search receipt. See [the scope index](data/drafts/61/scope/README.md) for the callable list, report citations and counts. This section includes callable scope work added after the earlier checkpoint.
 
-Twenty-one callables now have reviewed earlier versions. The recovered WeightedPool class adds 37 callable rows with direct registry verification pending. Thirty-three enumerated callables still need scope decisions and 222 discovered addresses still need callable inventories.
+Twenty-one callables now have reviewed earlier versions. The recovered WeightedPool class adds 37 callable rows with direct registry verification pending. The scope index preserves the 81,745 previous rows and adds 168 defining-file bindings for newly inventoried official deployments. There are 420 enumerated callables awaiting status decisions and 222 previously discovered factory addresses awaiting inventories.
 
 ## Defining-file version order
 
@@ -24,12 +24,14 @@ The source is Balancer's [Ethereum mainnet deployment registry](https://github.c
 
 | Official entries | Count | Draft coverage |
 | --- | ---: | --- |
-| V3 | 59 | Callable rows in draft scope index |
-| V3 | 3 | Callable rows in draft scope index and 33 open status decisions |
-| V3 | 30 | 542 direct callables newly enumerated from runtime-linked verified source and compiler output, awaiting report binding |
+| V3 | 59 | Callable rows in draft scope index with no recorded open status decisions |
+| V3 | 29 | Callable rows in draft scope index with open status decisions |
+| V3 | 4 | Direct callable inventory with report bindings pending |
 | Shared V2 Authorizer | 1 | Pinned V3 Vault dependency, with 13 direct callables newly enumerated and awaiting report binding |
 | Other V2 entries | 190 | Outside the V3 deployment list. Any fixed dependency discovered through routing requires separate inclusion. |
 
-The [source and compiler receipt](data/drafts/61/deployment/official-mainnet-source-inventory.json) records the 555 new direct callable definitions outside the classified scope index. These inventories cover direct entry points. Release integration and dependency closure for those entries are open.
+The [source and compiler receipt](data/drafts/61/deployment/official-mainnet-source-inventory.json) records 542 newly enumerated V3 direct callables and 13 for the shared Authorizer. The [defining-file binding receipt](data/drafts/61/deployment/official-mainnet-defining-file-bindings.json) binds 168 V3 rows after rechecking the cited report, reviewed role and code comparison. Of those rows, 123 are same code and 45 are changed from an earlier reviewed version. The remaining gaps are 374 V3 direct callables, 13 Authorizer callables and the 33 original version-order decisions. Release integration and dependency closure for the new inventories are open.
+
+The [shared Authorizer report receipt](data/drafts/61/deployment/shared-authorizer-report-scope.json) records the OpenZeppelin, Trail of Bits and Certora V2 comparisons. Certora’s reviewed snapshot matches both defining files, while the report states Vault formal-verification scope. Its fix note and library recommendation require a separate file-scope decision for the shared Authorizer.
 
 The 222 previously discovered factory addresses still lack callable inventories. Deprecation is a registry label and the ledger retains their blockers. The separate WeightedPool child with 37 scope rows still has the direct verification gate open. A fresh Sourcify lookup returned HTTP 404 and Blockscout supplied no full verification. Factory discovery and fixed dependency reconciliation remain open beyond the static registry.

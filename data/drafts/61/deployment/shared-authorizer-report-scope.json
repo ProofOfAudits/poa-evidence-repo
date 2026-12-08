@@ -1,0 +1,140 @@
+{
+  "block": 26392435,
+  "address": "0xa331d84ec860bf466b4cdccfb4ac09a1b43f3ae6",
+  "reportIndex": "https://github.com/balancer/balancer-v2-monorepo/blob/e91a2b643a49856f51a648d175667c1b48cf3377/audits/README.md",
+  "sourceInventory": "official-mainnet-source-inventory.json",
+  "reports": [
+    {
+      "reportUrl": "https://raw.githubusercontent.com/balancer/balancer-v2-monorepo/e91a2b643a49856f51a648d175667c1b48cf3377/audits/openzeppelin/2021-03-15.pdf",
+      "sha256": "99ebf02a8393d0920ccd4db333eb1028ef16e8a83d8fd36b813657ae5664e945",
+      "citations": [
+        {
+          "page": 4,
+          "quote": "In scope are the smart contracts in the contracts directory."
+        }
+      ],
+      "comparisons": [
+        {
+          "commit": "1cb36eb56a6b7dbd70bfa3dc16b53357b43b9d5a",
+          "deployedPath": "contracts/vault/Authorizer.sol",
+          "reviewedPath": "contracts/authorizer/Authorizer.sol",
+          "reviewedSourceSha256": "3011fe1cd052aa9793ac846e40f61a01bfe10851b055ead52e88bc1a6c78121e",
+          "deployedSourceSha256": "3b0d6406174a91b473967d20d084025ec139cf9e6d281e2b67ad21a69fa3bd69",
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 39,
+            "ratio": 0.17
+          },
+          "reviewedSourceUrl": "https://raw.githubusercontent.com/balancer/balancer-v2-monorepo/1cb36eb56a6b7dbd70bfa3dc16b53357b43b9d5a/contracts/authorizer/Authorizer.sol"
+        },
+        {
+          "commit": "1cb36eb56a6b7dbd70bfa3dc16b53357b43b9d5a",
+          "deployedPath": "contracts/lib/openzeppelin/AccessControl.sol",
+          "comparison": "defining basename absent from reviewed tree"
+        }
+      ],
+      "finding": "The reviewed Authorizer source differs. No AccessControl.sol occurs in the reviewed tree."
+    },
+    {
+      "reportUrl": "https://raw.githubusercontent.com/balancer/balancer-v2-monorepo/e91a2b643a49856f51a648d175667c1b48cf3377/audits/trail-of-bits/2021-04-02.pdf",
+      "sha256": "bdae9101f748e8be8a427863288acb13e5903b83640f47af03d8000e2c2bc081",
+      "citations": [
+        {
+          "page": 4,
+          "quote": "with two engineers working from commits 2c84113 and bce652f from the balancer-core-v2 repository."
+        },
+        {
+          "page": 10,
+          "quote": "Authorizer + Authentication."
+        }
+      ],
+      "comparisons": [
+        {
+          "commit": "2c84113c9648e44feaeea752e3f3afc63a8653f7",
+          "deployedPath": "contracts/vault/Authorizer.sol",
+          "reviewedPath": "contracts/vault/Authorizer.sol",
+          "reviewedSourceSha256": "73dfab3e44c61ec5a96afd48fed9b7f0bc6683453ef1a26a58e2e6850356a4d3",
+          "deployedSourceSha256": "3b0d6406174a91b473967d20d084025ec139cf9e6d281e2b67ad21a69fa3bd69",
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 23,
+            "ratio": 0.635
+          },
+          "reviewedSourceUrl": "https://raw.githubusercontent.com/balancer/balancer-v2-monorepo/2c84113c9648e44feaeea752e3f3afc63a8653f7/contracts/vault/Authorizer.sol"
+        },
+        {
+          "commit": "2c84113c9648e44feaeea752e3f3afc63a8653f7",
+          "deployedPath": "contracts/lib/openzeppelin/AccessControl.sol",
+          "comparison": "defining basename absent from reviewed tree"
+        },
+        {
+          "commit": "bce652f56a3c0766e235cdb24887fdace87b2365",
+          "deployedPath": "contracts/vault/Authorizer.sol",
+          "reviewedPath": "contracts/vault/Authorizer.sol",
+          "reviewedSourceSha256": "73dfab3e44c61ec5a96afd48fed9b7f0bc6683453ef1a26a58e2e6850356a4d3",
+          "deployedSourceSha256": "3b0d6406174a91b473967d20d084025ec139cf9e6d281e2b67ad21a69fa3bd69",
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 23,
+            "ratio": 0.635
+          },
+          "reviewedSourceUrl": "https://raw.githubusercontent.com/balancer/balancer-v2-monorepo/bce652f56a3c0766e235cdb24887fdace87b2365/contracts/vault/Authorizer.sol"
+        },
+        {
+          "commit": "bce652f56a3c0766e235cdb24887fdace87b2365",
+          "deployedPath": "contracts/lib/openzeppelin/AccessControl.sol",
+          "comparison": "defining basename absent from reviewed tree"
+        }
+      ],
+      "finding": "Both reviewed Authorizer files differ. The first reviewed commit is an ancestor of the exact source match at 8b577351. The second reviewed commit diverged. No AccessControl.sol occurs in either reviewed tree."
+    },
+    {
+      "reportUrl": "https://raw.githubusercontent.com/balancer/balancer-v2-monorepo/e91a2b643a49856f51a648d175667c1b48cf3377/audits/certora/2021-04-22.pdf",
+      "sha256": "8d98215f4442f82987195cad81a710450f18348c5a323fd389d8a3a770e1205b",
+      "citations": [
+        {
+          "page": 1,
+          "quote": "The scope of our verification was the Vault contract."
+        },
+        {
+          "page": 8,
+          "quote": "The Authorizer contract now implements the IAuthorizer interface."
+        },
+        {
+          "page": 9,
+          "quote": "The relevant files were: AccessControl.sol, Address.sol,"
+        }
+      ],
+      "comparisons": [
+        {
+          "commit": "8b5773510dfc7a94d4eef3e22d1de50becb0250d",
+          "deployedPath": "contracts/vault/Authorizer.sol",
+          "reviewedPath": "contracts/vault/Authorizer.sol",
+          "reviewedSourceSha256": "3b0d6406174a91b473967d20d084025ec139cf9e6d281e2b67ad21a69fa3bd69",
+          "deployedSourceSha256": "3b0d6406174a91b473967d20d084025ec139cf9e6d281e2b67ad21a69fa3bd69",
+          "normalizedComparison": {
+            "state": "identical",
+            "changed": 0,
+            "ratio": 1.0
+          },
+          "reviewedSourceUrl": "https://raw.githubusercontent.com/balancer/balancer-v2-monorepo/8b5773510dfc7a94d4eef3e22d1de50becb0250d/contracts/vault/Authorizer.sol"
+        },
+        {
+          "commit": "8b5773510dfc7a94d4eef3e22d1de50becb0250d",
+          "deployedPath": "contracts/lib/openzeppelin/AccessControl.sol",
+          "reviewedPath": "contracts/lib/openzeppelin/AccessControl.sol",
+          "reviewedSourceSha256": "a7aea3c44c0c6fdd23b9b4b8663171bf8ad668acea6f86abc890710b720e369a",
+          "deployedSourceSha256": "a7aea3c44c0c6fdd23b9b4b8663171bf8ad668acea6f86abc890710b720e369a",
+          "normalizedComparison": {
+            "state": "identical",
+            "changed": 0,
+            "ratio": 1.0
+          },
+          "reviewedSourceUrl": "https://raw.githubusercontent.com/balancer/balancer-v2-monorepo/8b5773510dfc7a94d4eef3e22d1de50becb0250d/contracts/lib/openzeppelin/AccessControl.sol"
+        }
+      ],
+      "finding": "Both defining files match the reviewed snapshot. The report states Vault formal verification scope. The Authorizer appears in a fix description and AccessControl in an unused-code recommendation. Direct scope credit for the shared dependency still requires a file-scope decision."
+    }
+  ],
+  "admittedStatuses": 0
+}
