@@ -67,6 +67,8 @@ The [deployment ledger](data/drafts/66/provenance/deployment-scope.json) records
 implementations, linked libraries and other dependencies in the draft. Two archive providers independently
 reconciled 18 token and 128 pool creation events from genesis through the pin. Host history has one complete archive
 log replay, with transaction receipt checks and two-provider historical getter checks in the underlying evidence.
+The [second-provider log probes](data/drafts/66/provenance/host-log-registry-probes.json) returned HTTP 429
+for all three Host event topics.
 
 ## Callable audit evidence
 
@@ -128,6 +130,11 @@ methods awaiting per-file audit status. Two SuperfluidPoolDeployerLibrary addres
 | `0x614af783f33707236afee6144fe99650cd5815a5` | `0xd5529d1f9bd3aee2efe7a5d6c2330541d2030879` | Sourcify 404 and Blockscout partial. The partial source rebuild matches the executable bytes and differs in metadata. |
 | `0x7ecd98cd9de70e5465b36533e95d86e5fd578b88` | `0x25456ab28afc368c39e5274af59c4028e85718bf` | Sourcify 404 and Blockscout partial. The partial source rebuild matches the executable bytes and differs in metadata. |
 
+The [historical report comparisons](data/drafts/66/provenance/historical-report-comparisons.json) recheck the held
+report bytes, quoted scope, reviewed-commit roles and exact defining contract or library file paths for 17 source
+bundles. Five normalized files equal their reviewed revisions and 12 differ. Function-level classification still
+requires inherited defining-file resolution, inline closure and the held-report search for each status.
+
 ## Release gates
 
 The repository manifest and catalog verifier pass for the existing branch catalog (55 protocols, 49,891 callables).
@@ -140,3 +147,6 @@ the diagnostic subset build 692 callable entries with zero scope bindings across
 flagged Solidity library ABI inputs typed as `ISuperfluidToken` that the current ABI parser skips. The website's
 four status checkers require a canonical Superfluid
 export, including immutable-beacon routing and per-instance expansion. Independent PR review is pending.
+The [preservation check](data/drafts/66/provenance/release-readiness.json) reconciles every draft row and confirms
+that applying the draft files to the current main snapshot leaves the inputs for all 50,631 existing catalog
+rows unchanged. A canonical candidate website export is still required for the status-row comparison.
