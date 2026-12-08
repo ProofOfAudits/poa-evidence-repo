@@ -9,3 +9,9 @@ The callable checkpoint is under `data/drafts/64/`. `checkpoint.json` records th
 ## Callable scope index
 
 The scope index covers 15,234 classified callable rows. 14,625 rows link to quoted report scope. The other rows link to the underlying source and report-search receipt. See [the scope index](data/drafts/64/scope/README.md) for the callable list, report citations and counts. This section includes callable scope work added after the earlier checkpoint.
+
+## Deployment completeness and source verification
+
+Every configured address on the [official Ethereum V1 deployment list](https://github.com/superform-xyz/superform-core/blob/a006e14479ebd60ff538760a44ecdaa65bbfe070/script/deployments/v1_deployment/1/Ethereum-latest.json) is in the callable inventory. The official file has 30 configured addresses and two unconfigured zero entries. The [deployment reconciliation](data/drafts/64/closure/deployment-completeness.json) records the disposition for every named entry and the count reconciliation for 503 clones, 22 aERC20 tokens and nine wrappers.
+
+All 15,234 callable rows of the reconciled inventory have scope evidence. A fresh check of the seven aERC20 addresses and nine wrapper addresses returned no direct Sourcify match or full Blockscout verification. These 16 deployments cover 363 callable rows with exact factory-source, creation and runtime evidence. The direct source registry gate and the protocol-specific release and review checks remain open.
