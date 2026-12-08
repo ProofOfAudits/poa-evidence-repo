@@ -15,3 +15,15 @@ Two proxy admins and the treasury were verified and added. All four libraries re
 Paladin’s Endpoint V2 report lists MessagingComposer in its audited-file table. All four defining callables match the public audited commit. Its lzRead diff report also names ReadLib1002 and ReadLibBase, and both defining files match the public diff target. The receipts record which report reviewed the diff and which reviewed source is unavailable.
 
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
+
+## Four-status classification
+
+[Status candidates by callable](status-candidates.csv) records the current candidate labels and the evidence for each row. [Report scan findings](status-review-findings.json) records the held document hashes and the pages that name defining files. Candidates still need the published catalog checks and independent review. A blank candidate means the evidence does not yet support a label.
+
+| Candidate status | Callables |
+|---|---:|
+| Audited, same code | 52 |
+| Audited earlier version, code changed | 0 |
+| Audit found, code not confirmed | 0 |
+| No report found yet | 58 |
+| Pending | 92 |
