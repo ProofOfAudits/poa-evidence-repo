@@ -10,4 +10,6 @@ The official April 2026 Executor package was recompiled with Solidity 0.8.22. Th
 
 Two proxy admins and the treasury were verified and added. All four libraries returned by the endpoint registry were already present. The Executor still needs matching source.
 
+[Callable audit scope](callable-audit-scope.csv) lists 202 mapped definitions. 88 match reviewed defining code, 0 differ from a cited revision selected for comparison, 23 have a cited scope with unavailable reviewed code, and 91 have scope verification open. A comparison with one reviewed revision records a finding for that revision. The protocol release status checks are pending.
+
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
