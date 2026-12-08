@@ -4,3 +4,25 @@ Slot #77. Ethereum mainnet only. Verification block 26,392,435.
 
 - Official starting registry: https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.8.0
 - Review in progress. Catalog publication requires a complete address and function inventory, pinned source, audit evidence, all four gates, and zero unchecked rows.
+
+## Pinned deployment inventory
+
+Official registry: https://github.com/eth-infinitism/account-abstraction/tree/4cbc06072cdc19fd60f285c5997f4f7f57a588de/deployments/ethereum
+
+- The tagged registry lists EntryPoint and two sample account deployments. All three were read. The EntryPoint-created SenderCreator also has a pinned address and runtime. The sample account addresses remain in the inventory for disposition.
+- Checksum-verified solc 0.8.28 rebuilt EntryPoint and SenderCreator from the official deployment input. Executable bytes match after masking compiler-reported immutable spans and stripping recognized compiler metadata. The accompanying source map covers all 24 compiler method identifiers across these two contracts. The Simple7702Account official artifact matched the raw runtime. The SimpleAccountFactory artifact needs further comparison and its account implementation needs resolution.
+- The March 2025 Spearbit report identifies the original account-abstraction review commit `ed8a5c79b50361b2f1742ee9efecd45f494df597` on PDF page 6. PDF file-level references include page 7, “Context: EntryPoint.sol#L258-L263, EntryPoint.sol#L602-L629”, page 10, “Context: StakeManager.sol#L42-L44”, and page 22, “Context: SenderCreator.sol#L33”.
+- The same report identifies `57f9a8d7b352d9e18d217513ad4592d36ee9ce11` in its follow-up review statement. The tag is one commit ahead of that follow-up; the comparison lists zero changed paths under contracts/. Commit roles, the qualifying review scope and status decisions still require review.
+- Report SHA-256: `47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558`.
+- Report: https://github.com/eth-infinitism/account-abstraction/blob/1c6b669d0eea734e09a87e095ba15e076151718a/audits/SpearBit%20Account%20Abstraction%20Security%20Review%20-%20Mar%202025.pdf
+
+The two RPC providers returned identical runtime for every address in this table. [The receipt](./pinned-deployments.json) records SHA-256 of the decoded runtime, route reads, and signatures obtained where the explorer provided an ABI. ABI counts are for each listed address and can include overlapping or delegated surfaces. They are not catalog totals.
+
+| Contract or observed route | Address | Runtime bytes | Explorer ABI functions |
+| --- | --- | ---: | ---: |
+| Simple7702Account | `0x4Cd241E8d1510e30b2076397afc7508Ae59C66c9` | 3639 | 10 |
+| SimpleAccountFactory | `0x13E9ed32155810FDbd067D4522C492D6f68E5944` | 2173 | 4 |
+| EntryPoint | `0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108` | 21738 | 21 |
+| EntryPoint senderCreator | `0x449ed7c3e6fee6a97311d4b55475df59c44add33` | 1217 | 3 |
+
+The function catalog and active release are unchanged. No four-status classification or independent sign-off is claimed for this draft.
