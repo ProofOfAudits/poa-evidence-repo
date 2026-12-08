@@ -33,3 +33,21 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 ## Live contract coverage
 
 The validator wallet factory has eight matching WalletCreated events before the pinned block. All eight wallet addresses and eight distinct event admin addresses are outside the draft inventory. The validator wallet implementation template is already present. The runtime receipts identify verified code and any unavailable read separately. [On-chain route and event receipts](live-contract-coverage.json).
+
+## Defining-source status checks
+
+The [held-report naming check](no-report-naming-check.json) passed for 204 no-report candidates in the original draft inventory.
+
+The [new callable evidence](new-live-callable-status-evidence.json) records 120 definitions with matching pinned runtime and compiler-derived source attribution.
+
+| Status candidate for the new callables | Count |
+|---|---:|
+| Audited, same code | 120 |
+| Audited earlier version, code changed | 0 |
+| Audit found, code not confirmed | 0 |
+| No report found yet | 0 |
+| Pending | 0 |
+
+The isolated [true-positive scope gate](same-code-scope-gate.json) passed for 120 callable rows.
+
+The full explorer export and per-protocol release gates remain open.
