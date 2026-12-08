@@ -2,10 +2,10 @@
 
 Ethereum mainnet block 26,392,435.
 
-The current checkpoint has 342 evidence-backed callable statuses. Full deployment and callable reconciliation is in progress. The draft remains open until every callable has an evidence-backed status and review is complete.
+## Callable evidence
 
-The callable checkpoint is under `data/drafts/67/`. `checkpoint.json` records the four status counts and evidence-file digests. `callables.ndjson` contains the per-function records. Evidence files with a `.gz` suffix are gzip-compressed JSON. This checkpoint has separate scope and release checks pending.
+The [scope index](data/drafts/67/scope/README.md) covers 686 classified callable rows. Of these, 568 cite quoted report scope and 118 cite source and report-search receipts. The earlier 342-row checkpoint remains in `data/drafts/67/checkpoint.json`.
 
-## Callable scope index
+The two AMO instances of `multicall(bytes[])` have the status **Audit found, code not confirmed**. Their verified source bodies and custom error declaration match the ancestor included by the Code4rena contest scope annex. The complete contract comparison records the interface and declaration differences. The linked archive does not establish a reviewed revision for this file. See the [lineage receipt](data/drafts/67/closure/multicall-lineage.json).
 
-The scope index covers 684 classified callable rows. 566 rows link to quoted report scope. The other rows link to the underlying source and report-search receipt. See [the scope index](data/drafts/67/scope/README.md) for the callable list, report citations and counts. This section includes callable scope work added after the earlier checkpoint.
+Four strategy adapter addresses still need verified source. Official address reconciliation and independent review are pending.
