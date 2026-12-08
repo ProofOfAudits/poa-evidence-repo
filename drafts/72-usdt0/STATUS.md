@@ -25,3 +25,7 @@ The remaining 36 uncited entries are defined in OpenZeppelin files. Additional r
 [Zellic comparison receipts](zellic-2025-scope-review.json) record 60 LayerZero-defined entries whose deployed defining files match the September 2025 reviewed repository revision. Four already have same-code evidence from Hexens. The other 56 are pending while the exact upgradeable file scope of the Zellic review is established. The report's private initial review reference is unavailable in the public repositories checked.
 
 The [isolated explorer status checks](isolated-catalog-status-check.json) joined all 98 catalog callables to source hashes. The report-naming check passed for 36 no-report candidates and the defining-source comparison passed for four same-code candidates. Both initializer rows still have the unavailable reviewed revision. The two source URLs named in the initializer receipts and the LayerZero public mirror returned HTTP 404 on a new check. The site export, all four release checks, and independent review remain pending.
+
+## Live contract coverage
+
+The two Ethereum adapters resolve to the same already-inventoried Safe, the external USDT token, and the LayerZero V2 endpoint. The pre-crime and message-inspector routes are unset at both blocks. The routes checked disclose no further USDT0-owned contract. [On-chain route and event receipts](live-contract-coverage.json).
