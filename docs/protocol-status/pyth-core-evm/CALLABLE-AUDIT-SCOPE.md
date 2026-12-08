@@ -14,8 +14,8 @@ Delegated execution resolves to `0x3f38404a2e3cb949bcdfa19a5c3bdf3fe375feb0`. Th
 
 | Callable signature | Selector | Defining file | Audit scope and code comparison |
 | --- | --- | --- | --- |
-| `fallback` | `fallback` | `@openzeppelin/contracts/proxy/Proxy.sol` | Reviewed file and commit citation still needed. |
-| `receive` | `receive` | `@openzeppelin/contracts/proxy/Proxy.sol` | Reviewed file and commit citation still needed. |
+| `fallback` | `fallback` | `@openzeppelin/contracts/proxy/Proxy.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
+| `receive` | `receive` | `@openzeppelin/contracts/proxy/Proxy.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 
 ## Pyth Ethereum registry entry B
 
@@ -25,8 +25,8 @@ Delegated execution resolves to `0xe15357fb7ab31e091583b9c4b4135bb2f176f38e`. Th
 
 | Callable signature | Selector | Defining file | Audit scope and code comparison |
 | --- | --- | --- | --- |
-| `fallback` | `fallback` | `node_modules/@openzeppelin/contracts/proxy/Proxy.sol` | Reviewed file and commit citation still needed. |
-| `receive` | `receive` | `node_modules/@openzeppelin/contracts/proxy/Proxy.sol` | Reviewed file and commit citation still needed. |
+| `fallback` | `fallback` | `node_modules/@openzeppelin/contracts/proxy/Proxy.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
+| `receive` | `receive` | `node_modules/@openzeppelin/contracts/proxy/Proxy.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 
 ## Pyth Ethereum registry entry A eip1967Implementation
 
@@ -36,11 +36,11 @@ Delegated execution resolves to `0xe15357fb7ab31e091583b9c4b4135bb2f176f38e`. Th
 | --- | --- | --- | --- |
 | `chainId()` | `0x9a8a0592` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `executeGovernanceInstruction(bytes)` | `0xb6ed701e` | `contracts/pyth/PythGovernance.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `getEmaPrice(bytes32)` | `0xb5dcc911` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | Reviewed file and commit citation still needed. |
-| `getEmaPriceNoOlderThan(bytes32,uint256)` | `0x711a2e28` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | Reviewed file and commit citation still needed. |
+| `getEmaPrice(bytes32)` | `0xb5dcc911` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
+| `getEmaPriceNoOlderThan(bytes32,uint256)` | `0x711a2e28` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `getEmaPriceUnsafe(bytes32)` | `0x9474f45b` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `getPrice(bytes32)` | `0x31d98b3f` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | Reviewed file and commit citation still needed. |
-| `getPriceNoOlderThan(bytes32,uint256)` | `0xa4ae35e0` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | Reviewed file and commit citation still needed. |
+| `getPrice(bytes32)` | `0x31d98b3f` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
+| `getPriceNoOlderThan(bytes32,uint256)` | `0xa4ae35e0` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `getPriceUnsafe(bytes32)` | `0x96834ad3` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `getTwapUpdateFee(bytes[])` | `0x5f674e35` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `getUpdateFee(bytes[])` | `0xd47eed45` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
@@ -54,7 +54,7 @@ Delegated execution resolves to `0xe15357fb7ab31e091583b9c4b4135bb2f176f38e`. Th
 | `isValidGovernanceDataSource(uint16,bytes32)` | `0x58c67635` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `lastExecutedGovernanceSequence()` | `0x586d3cf8` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `latestPriceInfoPublishTime(bytes32)` | `0x4c469d8c` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `owner()` | `0x8da5cb5b` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `owner()` | `0x8da5cb5b` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `parseAuthorizeGovernanceDataSourceTransferPayload(bytes)` | `0xd82d58a5` | `contracts/pyth/PythGovernanceInstructions.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `parseGovernanceInstruction(bytes)` | `0x6b7f53ca` | `contracts/pyth/PythGovernanceInstructions.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `parsePriceFeedUpdates(bytes[],bytes32[],uint64,uint64)` | `0x4716e9c5` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
@@ -70,17 +70,17 @@ Delegated execution resolves to `0xe15357fb7ab31e091583b9c4b4135bb2f176f38e`. Th
 | `parseUpgradeContractPayload(bytes)` | `0x8881016f` | `contracts/pyth/PythGovernanceInstructions.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `parseWithdrawFeePayload(bytes)` | `0x6054312d` | `contracts/pyth/PythGovernanceInstructions.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `priceFeedExists(bytes32)` | `0xb5ec0261` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `proxiableUUID()` | `0x52d1902d` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `proxiableUUID()` | `0x52d1902d` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `pythUpgradableMagic()` | `0xe3795cc1` | `contracts/pyth/PythUpgradable.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `queryPriceFeed(bytes32)` | `0xcaaf43f1` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `renounceOwnership()` | `0x715018a6` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `renounceOwnership()` | `0x715018a6` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `singleUpdateFeeInWei()` | `0x48b6404d` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `transactionFeeInWei()` | `0x978a800d` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `transferOwnership(address)` | `0xf2fde38b` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `transferOwnership(address)` | `0xf2fde38b` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `updatePriceFeeds(bytes[])` | `0xef9e5e28` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `updatePriceFeedsIfNecessary(bytes[],bytes32[],uint64[])` | `0xb9256d28` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `upgradeTo(address)` | `0x3659cfe6` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | Reviewed file and commit citation still needed. |
-| `upgradeToAndCall(address,bytes)` | `0x4f1ef286` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `upgradeTo(address)` | `0x3659cfe6` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
+| `upgradeToAndCall(address,bytes)` | `0x4f1ef286` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `validDataSources()` | `0xa38d81c6` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `validTimePeriodSeconds()` | `0xcb718a9b` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `version()` | `0x54fd4d50` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
@@ -94,11 +94,11 @@ Delegated execution resolves to `0xe15357fb7ab31e091583b9c4b4135bb2f176f38e`. Th
 | --- | --- | --- | --- |
 | `chainId()` | `0x9a8a0592` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `executeGovernanceInstruction(bytes)` | `0xb6ed701e` | `contracts/pyth/PythGovernance.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `getEmaPrice(bytes32)` | `0xb5dcc911` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | Reviewed file and commit citation still needed. |
-| `getEmaPriceNoOlderThan(bytes32,uint256)` | `0x711a2e28` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | Reviewed file and commit citation still needed. |
+| `getEmaPrice(bytes32)` | `0xb5dcc911` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
+| `getEmaPriceNoOlderThan(bytes32,uint256)` | `0x711a2e28` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `getEmaPriceUnsafe(bytes32)` | `0x9474f45b` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `getPrice(bytes32)` | `0x31d98b3f` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | Reviewed file and commit citation still needed. |
-| `getPriceNoOlderThan(bytes32,uint256)` | `0xa4ae35e0` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | Reviewed file and commit citation still needed. |
+| `getPrice(bytes32)` | `0x31d98b3f` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
+| `getPriceNoOlderThan(bytes32,uint256)` | `0xa4ae35e0` | `node_modules/@pythnetwork/pyth-sdk-solidity/AbstractPyth.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `getPriceUnsafe(bytes32)` | `0x96834ad3` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `getTwapUpdateFee(bytes[])` | `0x5f674e35` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `getUpdateFee(bytes[])` | `0xd47eed45` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
@@ -112,7 +112,7 @@ Delegated execution resolves to `0xe15357fb7ab31e091583b9c4b4135bb2f176f38e`. Th
 | `isValidGovernanceDataSource(uint16,bytes32)` | `0x58c67635` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `lastExecutedGovernanceSequence()` | `0x586d3cf8` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `latestPriceInfoPublishTime(bytes32)` | `0x4c469d8c` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `owner()` | `0x8da5cb5b` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `owner()` | `0x8da5cb5b` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `parseAuthorizeGovernanceDataSourceTransferPayload(bytes)` | `0xd82d58a5` | `contracts/pyth/PythGovernanceInstructions.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `parseGovernanceInstruction(bytes)` | `0x6b7f53ca` | `contracts/pyth/PythGovernanceInstructions.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `parsePriceFeedUpdates(bytes[],bytes32[],uint64,uint64)` | `0x4716e9c5` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
@@ -128,17 +128,17 @@ Delegated execution resolves to `0xe15357fb7ab31e091583b9c4b4135bb2f176f38e`. Th
 | `parseUpgradeContractPayload(bytes)` | `0x8881016f` | `contracts/pyth/PythGovernanceInstructions.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `parseWithdrawFeePayload(bytes)` | `0x6054312d` | `contracts/pyth/PythGovernanceInstructions.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `priceFeedExists(bytes32)` | `0xb5ec0261` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `proxiableUUID()` | `0x52d1902d` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `proxiableUUID()` | `0x52d1902d` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `pythUpgradableMagic()` | `0xe3795cc1` | `contracts/pyth/PythUpgradable.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `queryPriceFeed(bytes32)` | `0xcaaf43f1` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `renounceOwnership()` | `0x715018a6` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `renounceOwnership()` | `0x715018a6` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `singleUpdateFeeInWei()` | `0x48b6404d` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `transactionFeeInWei()` | `0x978a800d` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `transferOwnership(address)` | `0xf2fde38b` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `transferOwnership(address)` | `0xf2fde38b` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `updatePriceFeeds(bytes[])` | `0xef9e5e28` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `updatePriceFeedsIfNecessary(bytes[],bytes32[],uint64[])` | `0xb9256d28` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
-| `upgradeTo(address)` | `0x3659cfe6` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | Reviewed file and commit citation still needed. |
-| `upgradeToAndCall(address,bytes)` | `0x4f1ef286` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `upgradeTo(address)` | `0x3659cfe6` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
+| `upgradeToAndCall(address,bytes)` | `0x4f1ef286` | `node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 | `validDataSources()` | `0xa38d81c6` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `validTimePeriodSeconds()` | `0xcb718a9b` | `contracts/pyth/PythGetters.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
 | `version()` | `0x54fd4d50` | `contracts/pyth/Pyth.sol` | [Historical reports name this file](./historical-report-source-comparisons.json). Reviewed-commit roles and the final status remain under review. |
@@ -154,8 +154,8 @@ The callable list comes from the registry ABI. Defining-file assignment remains 
 
 | Callable signature | Selector | Defining file | Audit scope and code comparison |
 | --- | --- | --- | --- |
-| `fallback` | `fallback` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `receive` | `receive` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
+| `fallback` | `fallback` | `node_modules/@openzeppelin/contracts/proxy/Proxy.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
+| `receive` | `receive` | `node_modules/@openzeppelin/contracts/proxy/Proxy.sol` | [Inherited source recorded](./inherited-source-provenance.json). File-specific audit scope still needs verification. |
 
 ## WormholeReceiver implementation
 
