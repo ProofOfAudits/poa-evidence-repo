@@ -6,4 +6,6 @@ The inventory records 288 callable definitions across 21 code addresses. The rep
 
 Complete scope bindings for predicate implementations, inherited libraries, and the state sender and checkpoint routes. The older Solidity ABI and flattened source attribution are recorded.
 
+The isolated catalog verifier passed on 288 entries after the StateSender and live checkpoint manager routes were added. All 77 snapshot reads agreed between two providers.
+
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
