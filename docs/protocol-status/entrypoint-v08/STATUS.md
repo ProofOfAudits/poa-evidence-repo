@@ -36,3 +36,7 @@ The [audit scope map](./audit-scope.json) covers EntryPoint and its SenderCreato
 The sample account deployments do not carry over into this EntryPoint audit scope without independent scope evidence. Their addresses remain documented in the deployment inventory. The scope map is pre-classification evidence and still requires gate results and approval.
 
 [Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
+
+## Generated catalog checkpoint
+
+The isolated catalog build contains two core contracts, 25 callable entries, 86 source nodes and 49 Spearbit file-scope references. Nine read-only calls agreed on two providers at block 26,392,435. The release checks for the new rows, including the independent review, are pending. Keep this change in draft until the status gates and unchanged-baseline comparison pass.
