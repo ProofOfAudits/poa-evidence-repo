@@ -9,3 +9,10 @@ The callable checkpoint is under `data/drafts/66/`. `checkpoint.json` records th
 ## Callable scope index
 
 The scope index covers 7,548 classified callable rows. 7,288 rows link to quoted report scope. The other rows link to the underlying source and report-search receipt. See [the scope index](data/drafts/66/scope/README.md) for the callable list, report citations and counts. This section includes callable scope work added after the earlier checkpoint.
+
+## Pool proxy source qualification
+
+Both pool proxy runtime classes have a fully verified Blockscout source witness.
+Checksum-pinned Solidity 0.8.30 rebuilt both complete runtimes using the compiler-declared beacon immutable.
+The complete bytes match both pinned RPC reads for each of the 128 enumerated pools.
+The [source witness ledger](data/drafts/66/provenance/pool-source-witnesses.json) lists the witnesses, their source and compiler digests, and every covered instance.
