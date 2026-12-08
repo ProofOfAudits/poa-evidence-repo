@@ -1,0 +1,127 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "aave-reports-2026-11-16-aave-certora-v3-1",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2024-04-30_Certora_AaveV3.1.pdf",
+  "publisher": "aave-dao",
+  "fetchedAt": "2026-11-16T14:09:28Z",
+  "contentSha256": "74e41700e34a394b27b6cd967483c79db2ab573ef820f479fb5e30dd60fa3bc3",
+  "etag": "\"0c57e3105401041a1f52b255564b84795f230a9c18d4e638b936a5a9653b79dc\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": null
+ },
+ "report": {
+  "title": "Security Assessment Report AAVE-V3.1",
+  "firmName": "Certora",
+  "publishedAt": null,
+  "reportUri": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2024-04-30_Certora_AaveV3.1.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/aave-dao/aave-v3-origin",
+  "reviewedCommit": "cf6e2accd6cdb79c75c19f6a89af4d8b94cafee6",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "aave-certora-v3-1-scope-all-contracts",
+   "kind": "included_contract",
+   "target": "All contracts of Aave V3.1",
+   "statement": "The scope is stated as all contracts of Aave V3.1, without a file list.",
+   "sourceLocation": {
+    "documentSha256": "74e41700e34a394b27b6cd967483c79db2ab573ef820f479fb5e30dd60fa3bc3",
+    "locator": "page:3;section:Project Overview",
+    "page": 3,
+    "quote": "The following contract list is included in our scope: - All contracts of Aave V3.1",
+    "quoteSha256": "1e074b3021ceb6d3e63780dc208826794174c8bfdb9d9ec049fe4309731c1a6b"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "No file list: nothing is bound from it."
+  },
+  {
+   "claimId": "aave-certora-v3-1-method-v31-changes",
+   "kind": "methodology_limit",
+   "target": "scope:v3.1-changes",
+   "statement": "The verification and the manual audit cover the changes introduced for Aave V3.1.",
+   "sourceLocation": {
+    "documentSha256": "74e41700e34a394b27b6cd967483c79db2ab573ef820f479fb5e30dd60fa3bc3",
+    "locator": "page:3;section:Project Overview",
+    "page": 3,
+    "quote": "The Certora team performed a manual audit for all the changes that were introduced for Aave V3.1.",
+    "quoteSha256": "5a041f4a4e7fb7226ca32aaee2689ac5cf0a1047638ec06df08efaa14eb84eed"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-certora-v3-1-method-prover",
+   "kind": "methodology_limit",
+   "target": "scope:certora-specification",
+   "statement": "The Prover guarantees cover only the written specification.",
+   "sourceLocation": {
+    "documentSha256": "74e41700e34a394b27b6cd967483c79db2ab573ef820f479fb5e30dd60fa3bc3",
+    "locator": "page:11;section:Disclaimer",
+    "page": 11,
+    "quote": "are scoped to the provided specification and the Certora Prover does not check any cases not",
+    "quoteSha256": "4f9272d0a626fa02afc8d0b294720f38010ea3380de226cc1af20e3b6fc18af9"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-certora-v3-1-reviewed-revision",
+   "kind": "reviewed_revision",
+   "target": "cf6e2accd6cdb79c75c19f6a89af4d8b94cafee6",
+   "statement": "The report states cf6e2accd6 is the reviewed code of aave-dao/aave-v3-origin.",
+   "sourceLocation": {
+    "documentSha256": "74e41700e34a394b27b6cd967483c79db2ab573ef820f479fb5e30dd60fa3bc3",
+    "locator": "page:3;section:Project Scope",
+    "page": 3,
+    "quote": "Project Scope Compiler Repo Name Repository Commits Platform version cf6e2ac aave-v3-origin Github Repository",
+    "quoteSha256": "e16f300ba3af65c91e64b29ae3478ab77e887a67485b7a835ceaeb21bdf481ee"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Full SHA resolved with gh api repos/<repo>/commits/<sha> (check_specs.py)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the aave-dao/aave-v3-origin repository audits folder, not from Certora's own site.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro/poa-evidence-collector 2026-11-16 (Aave report specs, docs/evidence/supplements-2026-11-16)"
+ },
+ "publicationState": "candidate"
+}

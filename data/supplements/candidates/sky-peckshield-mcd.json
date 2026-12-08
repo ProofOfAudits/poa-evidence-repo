@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-sky-peckshield-mcd",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/makerdao/mcd-security/9b3289082eeb35b0375426f8afafcc583bfb59eb/Audit%20Reports/PeckShield_Final_Audit_Report.pdf",
+  "publisher": "makerdao/mcd-security",
+  "fetchedAt": "2026-11-21T22:00:00Z",
+  "contentSha256": "8bd75c722b52ed9eb0fdabae96f134fcf388d4cdca75c08d2e5b8b22bd39ed90",
+  "etag": "\"df7cc2237eb41af34c5eab0d2f6e280db856268b3f7e7f46a1ed2555cc161405\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": "github:makerdao/mcd-security audit folder"
+ },
+ "report": {
+  "title": "MCD Final Audit Report",
+  "firmName": "PeckShield",
+  "publishedAt": null,
+  "reportUri": "https://raw.githubusercontent.com/makerdao/mcd-security/9b3289082eeb35b0375426f8afafcc583bfb59eb/Audit%20Reports/PeckShield_Final_Audit_Report.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/sky-ecosystem/dss",
+  "reviewedCommit": "526fa6afb9ea771f846b895ae0aee361876f2bdb",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "sky-peckshield-mcd-scope-vat",
+   "kind": "included_contract",
+   "target": "Vat.sol:Vat",
+   "statement": "The report's 3.6 PVE-006 names src/vat.sol. The deployed file was renamed after the review.",
+   "sourceLocation": {
+    "documentSha256": "8bd75c722b52ed9eb0fdabae96f134fcf388d4cdca75c08d2e5b8b22bd39ed90",
+    "locator": "page:20;section:3.6 PVE-006",
+    "page": 20,
+    "quote": "Target: src/vat.sol",
+    "quoteSha256": "da7e9039f7c7f4445b7d12ee55afa64e511441b55b18d5965d549a7be82677e0"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Trail of Bits (Coverage p.8: dss 7645fd00, 526fa6af) and PeckShield (p.6: dss 526fa6a) reviewed src/vat.sol. The deployed Vat.sol is the hevm flattening of dss 6fd7de0/src/vat.sol (Sourcify file Vat.sol); its contract body is identical to dss 6fd7de0 and differs from the reviewed 526fa6a in 52 normalized statements. Version caveat: dss commits after 526fa6a that change src/vat.sol: bc8fed5, d22940e, a2e6f06, 407afdc, 2318555, effdda3 (#83, global settlement hardening), c08fc62 (pragma 0.5.12), 6fa5581 (revert messages), d336f92."
+  },
+  {
+   "claimId": "sky-peckshield-mcd-scope-vow",
+   "kind": "included_contract",
+   "target": "Vow.sol:Vow",
+   "statement": "The report's 3.3 PVE-003 names src/vow.sol. The deployed file was renamed after the review.",
+   "sourceLocation": {
+    "documentSha256": "8bd75c722b52ed9eb0fdabae96f134fcf388d4cdca75c08d2e5b8b22bd39ed90",
+    "locator": "page:16;section:3.3 PVE-003",
+    "page": 16,
+    "quote": "Target: src/vow.sol",
+    "quoteSha256": "f2f7fbe5ec1feaa2fce9e55f21eb3a2749eb67683e2ef4e9aec9b384175669f2"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Trail of Bits (Coverage p.8: dss 7645fd00, 526fa6af) and PeckShield (p.6: dss 526fa6a) reviewed src/vow.sol. The deployed Vow.sol is the hevm flattening of dss 6fd7de0/src/vow.sol (Sourcify file Vow.sol); its contract body is identical to dss 6fd7de0 and differs from the reviewed 526fa6a in 52 normalized statements. Version caveat: dss commits after 526fa6a that change src/vow.sol: bc8fed5, 12fa238, b973642, 9e55b04, a2e6f06, 407afdc, 53023d3, effdda3 (#83), 17be7db, c08fc62, 6fa5581 (revert messages), 6fd7de0 (file flapper and flopper)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the protocol's GitHub audit folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Report text names the reviewed commits; no deterministic build of them has been linked to the deployment.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "The report states no scope exclusions.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-21 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

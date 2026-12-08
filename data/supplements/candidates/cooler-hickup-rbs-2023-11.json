@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-04-cooler-hickup-rbs-2023-11",
+ "origin": {
+  "url": "https://docs.olympusdao.finance/assets/files/2023_11_OlympusDAO-ba2977eb6290e903b703d47aea5b5362.pdf",
+  "publisher": "Olympus (docs.olympusdao.finance assets, linked from the Olympus docs Audits page)",
+  "fetchedAt": "2026-12-04T00:00:00Z",
+  "contentSha256": "331422557867b0c441033efae43c16962ad0765521844f1f0a79cca42f4de5a2",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://docs.olympusdao.finance/main/security/audits"
+ },
+ "report": {
+  "title": "OlympusDAO RBS 1.3 and 1.4 security review (7 November 2023)",
+  "firmName": "HickupHH3",
+  "publishedAt": "2023-11-07",
+  "reportUri": "https://docs.olympusdao.finance/assets/files/2023_11_OlympusDAO-ba2977eb6290e903b703d47aea5b5362.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/OlympusDAO/olympus-v3",
+  "reviewedCommit": "a95bd5ee0c00f5b45392f1a7600e88a02932a11f",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "cooler-hickup-rbs-2023-11-df7e9f5725",
+   "kind": "included_contract",
+   "target": "src/interfaces/IStaking.sol:IStaking",
+   "statement": "The report's scope names IStaking.sol.",
+   "sourceLocation": {
+    "documentSha256": "331422557867b0c441033efae43c16962ad0765521844f1f0a79cca42f4de5a2",
+    "locator": "page:3;section:Audit Scope",
+    "page": 3,
+    "quote": "File interfaces/IStaking.sol",
+    "quoteSha256": "c61795eb4c703a2a77878e29da4eddd654985268eb44da649db87bd9b19a10b2"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · an earlier version was reviewed at OlympusDAO/olympus-v3@a95bd5ee0c00 (src/interfaces/IStaking.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from Olympus (docs.olympusdao.finance assets, linked from the Olympus docs Audits page); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-04 (pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

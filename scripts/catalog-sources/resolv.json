@@ -1,0 +1,294 @@
+{
+  "id": "resolv",
+  "name": "Resolv",
+  "version": "USR, RLP and RESOLV · Ethereum · the 10 Ethereum contracts of the Resolv docs Smart Contracts page, their implementations and one linked library",
+  "deploymentSource": "https://docs.resolv.xyz/litepaper/for-developers/smart-contracts",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-resolv-2026-12-06.json",
+  "reportSummary": "reports/resolv-mixbytes-stusr-2024-06.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "resolv-usr",
+      "address": "0x66a1e37c9b0eaddca17d3662d6c05f4decf3e110",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "resolv-simple-token-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x44a41b959188794aa16128469194a72d4b41d921",
+          "note": "EIP-1967 admin slot: the OpenZeppelin ProxyAdmin 0x44a41b95…d921 (Sourcify exact_match)"
+        }
+      ],
+      "deploymentNote": "Listed as \"USR token, Ethereum\" on the Resolv docs Smart Contracts page (https://docs.resolv.xyz/litepaper/for-developers/smart-contracts, Markdown copy read 2026-12-06, sha256 d1e53931…b173f8e). OpenZeppelin 5 TransparentUpgradeableProxy (solc 0.8.20): its EIP-1967 implementation slot names the SimpleToken implementation at the pinned block (two providers), and its EIP-1967 admin slot names the OpenZeppelin ProxyAdmin 0x44a41b95…d921 (Sourcify exact_match), which is not included."
+    },
+    {
+      "key": "resolv-rlp",
+      "address": "0x4956b52aE2fF65D74CA2d61207523288e4528f96",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "resolv-simple-token-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x65363087bea12ecd7ea2b9ac6d5ec9a3e46c66e9",
+          "note": "EIP-1967 admin slot: the OpenZeppelin ProxyAdmin 0x65363087…66e9 (Sourcify exact_match)"
+        }
+      ],
+      "deploymentNote": "Listed as \"RLP token, Ethereum\" on the Resolv docs Smart Contracts page (https://docs.resolv.xyz/litepaper/for-developers/smart-contracts, Markdown copy read 2026-12-06, sha256 d1e53931…b173f8e). OpenZeppelin 5 TransparentUpgradeableProxy (solc 0.8.20): its EIP-1967 implementation slot names the SimpleToken implementation at the pinned block (two providers), and its EIP-1967 admin slot names the OpenZeppelin ProxyAdmin 0x65363087…66e9 (Sourcify exact_match), which is not included."
+    },
+    {
+      "key": "resolv-simple-token-implementation",
+      "address": "0xef4c4bcbe105170810b6ef58a286d9ce97a1fabe",
+      "role": "implementation",
+      "storage": "resolv-usr",
+      "compilationTarget": "contracts/SimpleToken.sol:SimpleToken",
+      "deploymentNote": "Implementation of the USR and RLP token proxies: the EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists the proxies only. Both tokens (USR and RLP) run this one implementation with their own storage."
+    },
+    {
+      "key": "resolv-stusr",
+      "address": "0x6c8984bc7DBBeDAf4F6b2FD766f16eBB7d10AAb4",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "resolv-stusr-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xeb88058615eaf3e4833af053484012c4d6cbfa37",
+          "note": "EIP-1967 admin slot: the OpenZeppelin ProxyAdmin 0xeb880586…fa37 (Sourcify exact_match)"
+        }
+      ],
+      "deploymentNote": "Listed as \"stUSR token, Ethereum\" on the Resolv docs Smart Contracts page (https://docs.resolv.xyz/litepaper/for-developers/smart-contracts, Markdown copy read 2026-12-06, sha256 d1e53931…b173f8e). OpenZeppelin 5 TransparentUpgradeableProxy (solc 0.8.20): its EIP-1967 implementation slot names the StUSR implementation at the pinned block (two providers), and its EIP-1967 admin slot names the OpenZeppelin ProxyAdmin 0xeb880586…fa37 (Sourcify exact_match), which is not included."
+    },
+    {
+      "key": "resolv-stusr-implementation",
+      "address": "0xba1600735a039e2b3bf1d1d2f1a7f80f45973da7",
+      "role": "implementation",
+      "storage": "resolv-stusr",
+      "compilationTarget": "contracts/StUSR.sol:StUSR",
+      "deploymentNote": "Implementation of the stUSR token proxy: the EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists the proxies only."
+    },
+    {
+      "key": "resolv-wstusr",
+      "address": "0x1202F5C7b4B9E47a1A484E8B270be34dbbC75055",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "resolv-wstusr-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xd89784610eefd4d11444788f7a85aadfd57af7e5",
+          "note": "EIP-1967 admin slot: the OpenZeppelin ProxyAdmin 0xd8978461…f7e5 (Sourcify exact_match)"
+        }
+      ],
+      "deploymentNote": "Listed as \"wstUSR token, Ethereum\" on the Resolv docs Smart Contracts page (https://docs.resolv.xyz/litepaper/for-developers/smart-contracts, Markdown copy read 2026-12-06, sha256 d1e53931…b173f8e). OpenZeppelin 5 TransparentUpgradeableProxy (solc 0.8.20): its EIP-1967 implementation slot names the WstUSR implementation at the pinned block (two providers), and its EIP-1967 admin slot names the OpenZeppelin ProxyAdmin 0xd8978461…f7e5 (Sourcify exact_match), which is not included."
+    },
+    {
+      "key": "resolv-wstusr-implementation",
+      "address": "0x4d021a0949086d156746c6dfe9fa8d121a090279",
+      "role": "implementation",
+      "storage": "resolv-wstusr",
+      "compilationTarget": "contracts/WstUSR.sol:WstUSR",
+      "deploymentNote": "Implementation of the wstUSR token proxy: the EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists the proxies only."
+    },
+    {
+      "key": "resolv-usr-requests-manager",
+      "address": "0xAC85eF29192487E0a109b7f9E40C267a9ea95f2e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/UsrExternalRequestsManager.sol:UsrExternalRequestsManager",
+      "deploymentNote": "Listed as \"USR Requests Manager, Ethereum\" on the Resolv docs Smart Contracts page (https://docs.resolv.xyz/litepaper/for-developers/smart-contracts, Markdown copy read 2026-12-06, sha256 d1e53931…b173f8e). UsrExternalRequestsManager (solc 0.8.28), the USR mint and redeem request contract (no proxy: the EIP-1967 slots are zero at the pinned block, two providers)."
+    },
+    {
+      "key": "resolv-rlp-requests-manager",
+      "address": "0x10f4d4EAd6Bcd4de7849898403d88528e3Dfc872",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ExternalRequestsManager.sol:ExternalRequestsManager",
+      "deploymentNote": "Listed as \"RLP Requests Manager, Ethereum\" on the Resolv docs Smart Contracts page (https://docs.resolv.xyz/litepaper/for-developers/smart-contracts, Markdown copy read 2026-12-06, sha256 d1e53931…b173f8e). ExternalRequestsManager (solc 0.8.25), the RLP mint and burn request contract (no proxy: the EIP-1967 slots are zero at the pinned block, two providers)."
+    },
+    {
+      "key": "resolv-usr-counter",
+      "address": "0xa27a69Ae180e202fDe5D38189a3F24Fe24E55861",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/TheCounter.sol:TheCounter",
+      "deploymentNote": "Listed as \"USR Counter, Ethereum\" on the Resolv docs Smart Contracts page (https://docs.resolv.xyz/litepaper/for-developers/smart-contracts, Markdown copy read 2026-12-06, sha256 d1e53931…b173f8e). TheCounter (solc 0.8.28) for USR (no proxy: the EIP-1967 slots are zero at the pinned block, two providers)."
+    },
+    {
+      "key": "resolv-rlp-counter",
+      "address": "0xc7ab90c2ea9271efb31f5fa2843eeb4b331eafa0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/TheCounter.sol:TheCounter",
+      "deploymentNote": "Listed as \"RLP Counter, Ethereum\" on the Resolv docs Smart Contracts page (https://docs.resolv.xyz/litepaper/for-developers/smart-contracts, Markdown copy read 2026-12-06, sha256 d1e53931…b173f8e). TheCounter (solc 0.8.28) for RLP (no proxy: the EIP-1967 slots are zero at the pinned block, two providers)."
+    },
+    {
+      "key": "resolv-resolv",
+      "address": "0x259338656198eC7A76c729514D3CB45Dfbf768A1",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "resolv-resolv-token-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x8f3c8cfaa08f0ddc6fb988e2dfec324e11e4be37",
+          "note": "EIP-1967 admin slot: the OpenZeppelin ProxyAdmin 0x8f3c8cfa…be37 (Blockscout full verification; no Sourcify match)"
+        }
+      ],
+      "deploymentNote": "Listed as \"RESOLV token, Ethereum\" on the Resolv docs Smart Contracts page (https://docs.resolv.xyz/litepaper/for-developers/smart-contracts, Markdown copy read 2026-12-06, sha256 d1e53931…b173f8e). OpenZeppelin 5 TransparentUpgradeableProxy (solc 0.8.20): its EIP-1967 implementation slot names the ResolvToken implementation at the pinned block (two providers), and its EIP-1967 admin slot names the OpenZeppelin ProxyAdmin 0x8f3c8cfa…be37 (Blockscout full verification; no Sourcify match), which is not included."
+    },
+    {
+      "key": "resolv-resolv-token-implementation",
+      "address": "0x5ac0551f79d10f9f2a7ce74eeffad23336060b9a",
+      "role": "implementation",
+      "storage": "resolv-resolv",
+      "compilationTarget": "contracts/ResolvToken.sol:ResolvToken",
+      "deploymentNote": "Implementation of the RESOLV token proxy: the EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists the proxies only. The proxy was upgraded after the pinned block (to 0x3bac065c…384d, the implementation the slot names on 2026-12-06); this catalog is the code at the pinned block."
+    },
+    {
+      "key": "resolv-stresolv",
+      "address": "0xfe4bce4b3949c35fb17691d8b03c3cadbe2e5e23",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "resolv-staking-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x1400e080850c611920f12d19804e4d2427f85b4d",
+          "note": "EIP-1967 admin slot: the OpenZeppelin ProxyAdmin 0x1400e080…5b4d (Blockscout full verification; no Sourcify match)"
+        }
+      ],
+      "deploymentNote": "Listed as \"stRESOLV token, Ethereum\" on the Resolv docs Smart Contracts page (https://docs.resolv.xyz/litepaper/for-developers/smart-contracts, Markdown copy read 2026-12-06, sha256 d1e53931…b173f8e). OpenZeppelin 5 TransparentUpgradeableProxy (solc 0.8.20): its EIP-1967 implementation slot names the ResolvStakingV2 implementation at the pinned block (two providers), and its EIP-1967 admin slot names the OpenZeppelin ProxyAdmin 0x1400e080…5b4d (Blockscout full verification; no Sourcify match), which is not included."
+    },
+    {
+      "key": "resolv-staking-implementation",
+      "address": "0xd1062547981471b821755c13cafa0f13d099705a",
+      "role": "implementation",
+      "storage": "resolv-stresolv",
+      "compilationTarget": "contracts/staking/ResolvStakingV2.sol:ResolvStakingV2",
+      "deploymentNote": "Implementation of the stRESOLV staking proxy: the EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists the proxies only. Sourcify match (not exact_match); it links the library ResolvStakingCheckpoints."
+    },
+    {
+      "key": "resolv-staking-checkpoints-lib",
+      "address": "0x253c6e08db15e2912cf3afe5a89f2a7a4d8f2784",
+      "role": "linked library",
+      "storage": "resolv-stresolv (DELEGATECALL from the ResolvStakingV2 implementation)",
+      "compilationTarget": "contracts/staking/libraries/ResolvStakingCheckpoints.sol:ResolvStakingCheckpoints",
+      "linkedByKey": "resolv-staking-implementation",
+      "deploymentNote": "Library linked by resolv-staking-implementation (Sourcify compilerSettings.libraries contracts/staking/libraries/ResolvStakingCheckpoints.sol:ResolvStakingCheckpoints); the stRESOLV proxy DELEGATECALLs it through the implementation."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "resolv-stusr",
+      "abiKey": "resolv-stusr-implementation",
+      "method": "underlyingToken",
+      "expectKey": "resolv-usr",
+      "note": "StUSR.underlyingToken() names the USR proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "resolv-wstusr",
+      "abiKey": "resolv-wstusr-implementation",
+      "method": "stUSRAddress",
+      "expectKey": "resolv-stusr",
+      "note": "WstUSR.stUSRAddress() names the stUSR proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "resolv-wstusr",
+      "abiKey": "resolv-wstusr-implementation",
+      "method": "usrAddress",
+      "expectKey": "resolv-usr",
+      "note": "WstUSR.usrAddress() names the USR proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "resolv-usr-requests-manager",
+      "abiKey": "resolv-usr-requests-manager",
+      "method": "ISSUE_TOKEN_ADDRESS",
+      "expectKey": "resolv-usr",
+      "note": "UsrExternalRequestsManager.ISSUE_TOKEN_ADDRESS() names the USR proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "resolv-rlp-requests-manager",
+      "abiKey": "resolv-rlp-requests-manager",
+      "method": "ISSUE_TOKEN_ADDRESS",
+      "expectKey": "resolv-rlp",
+      "note": "ExternalRequestsManager.ISSUE_TOKEN_ADDRESS() names the RLP proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "resolv-usr-counter",
+      "abiKey": "resolv-usr-counter",
+      "method": "SWAP_TOKEN_ADDRESS",
+      "expectKey": "resolv-usr",
+      "note": "TheCounter.SWAP_TOKEN_ADDRESS() of the USR Counter names the USR proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "resolv-rlp-counter",
+      "abiKey": "resolv-rlp-counter",
+      "method": "SWAP_TOKEN_ADDRESS",
+      "expectKey": "resolv-rlp",
+      "note": "TheCounter.SWAP_TOKEN_ADDRESS() of the RLP Counter names the RLP proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "resolv-stresolv",
+      "abiKey": "resolv-staking-implementation",
+      "method": "stakeToken",
+      "expectKey": "resolv-resolv",
+      "note": "ResolvStakingV2.stakeToken() names the RESOLV proxy"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Fee Collector 0x6E02e225…7f02 (docs page row)",
+      "reason": "No code at the pinned block on either provider (an externally owned account), so there is no contract to include."
+    },
+    {
+      "item": "Blueprint NFT by Resolv 0x2e1e87d0…059e (docs page row, an OpenSea collection)",
+      "reason": "No code at that address on Ethereum at the pinned block (two providers); the docs row names no chain."
+    },
+    {
+      "item": "The USR, RLP, wstUSR and RESOLV addresses of other chains (Base, BNB Chain, Berachain, HyperEVM, Soneium, TAC, Arbitrum, Plasma)",
+      "reason": "Ethereum mainnet only."
+    },
+    {
+      "item": "The six OpenZeppelin ProxyAdmin contracts of the proxies (USR 0x44a41b95…d921, RLP 0x65363087…66e9, stUSR 0xeb880586…fa37, wstUSR 0xd8978461…f7e5, RESOLV 0x8f3c8cfa…be37, stRESOLV 0x1400e080…5b4d)",
+      "reason": "Governance contracts, not on the docs page; each proxy's admin slot is checked to name its ProxyAdmin. The RESOLV and stRESOLV ProxyAdmins have no Sourcify match (Blockscout full verification only)."
+    },
+    {
+      "item": "Treasury, UsrRedemptionExtension, ExternalRequestsCoordinator, the USR and RLP price storages, RewardDistributor, AddressesWhitelist, ResolvStakingSilo and the treasury extensions and connectors",
+      "reason": "Not on the docs page (the version boundary is the docs list of the contracts users interact with); no included contract DELEGATECALLs them."
+    },
+    {
+      "item": "Vault Street (sibling product under the Resolv parent on DefiLlama)",
+      "reason": "Separate product."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the 10 Ethereum contracts of the Resolv docs Smart Contracts page (USR, RLP, stUSR, wstUSR, the USR and RLP Requests Managers, the USR and RLP Counters, RESOLV and stRESOLV), the implementation each proxy's EIP-1967 slot names at the pinned block and the library ResolvStakingV2 links.",
+    "Every audit report states commits of the private resolv-im/resolv-contracts repository (GitHub answers 404; resolv-im has no public repository), so no deployed file can be compared with a reviewed version.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

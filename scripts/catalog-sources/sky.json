@@ -1,0 +1,162 @@
+{
+  "id": "sky",
+  "name": "Sky",
+  "version": "2024-09-13 launch set · USDS, sUSDS, SKY, converters, Vat, Vow",
+  "deploymentSource": "https://github.com/sky-ecosystem/spells-mainnet/blob/4ab7b607d92fec88481fc57fd72e3d58cb4aa1de/archive/2024-09-13-DssSpell/DssSpell.sol#L164-L185",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-sky-2026-11-21.json",
+  "contracts": [
+    {
+      "key": "sky-implementation",
+      "address": "0x4e7991e5c547ce825bdeb665ee14a3274f9f61e0",
+      "role": "implementation",
+      "storage": "sky",
+      "compilationTarget": "src/SUsds.sol:SUsds",
+      "deploymentNote": "Chainlog SUSDS_IMP (ChainLog.getAddress at block 26392435 on drpc and mevblocker; chainlog.sky.money active list); 2024-09-13 spell SUSDS_IMP (DssSpell.sol L171)."
+    },
+    {
+      "key": "sky",
+      "address": "0xa3931d71877c0e7a3148cb7eb4463524fec27fbd",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "sky-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Chainlog SUSDS (ChainLog.getAddress at block 26392435 on drpc and mevblocker; chainlog.sky.money active list); 2024-09-13 spell SUSDS (DssSpell.sol L170)."
+    },
+    {
+      "key": "sky-usds",
+      "address": "0xdC035D45d973E3EC169d2276DDab16f1e407384F",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "sky-usds-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Chainlog USDS (ChainLog.getAddress at block 26392435 on drpc and mevblocker; chainlog.sky.money active list); 2024-09-13 spell USDS (DssSpell.sol L166). sUSDS.usds() names it at the pinned block."
+    },
+    {
+      "key": "sky-usds-implementation",
+      "address": "0x1923DfeE706A8E78157416C29cBCCFDe7cdF4102",
+      "role": "implementation",
+      "storage": "sky-usds",
+      "compilationTarget": "src/Usds.sol:Usds",
+      "deploymentNote": "Chainlog USDS_IMP (ChainLog.getAddress at block 26392435 on drpc and mevblocker; chainlog.sky.money active list); 2024-09-13 spell USDS_IMP (DssSpell.sol L167)."
+    },
+    {
+      "key": "sky-usds-join",
+      "address": "0x3C0f895007CA717Aa01c8693e59DF1e8C3777FEB",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/UsdsJoin.sol:UsdsJoin",
+      "deploymentNote": "Chainlog USDS_JOIN (ChainLog.getAddress at block 26392435 on drpc and mevblocker; chainlog.sky.money active list); 2024-09-13 spell USDS_JOIN (DssSpell.sol L168). sUSDS.usdsJoin() names it at the pinned block."
+    },
+    {
+      "key": "sky-dai-usds",
+      "address": "0x3225737a9Bbb6473CB4a45b7244ACa2BeFdB276A",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/DaiUsds.sol:DaiUsds",
+      "deploymentNote": "Chainlog DAI_USDS (ChainLog.getAddress at block 26392435 on drpc and mevblocker; chainlog.sky.money active list); 2024-09-13 spell DAI_USDS (DssSpell.sol L169)."
+    },
+    {
+      "key": "sky-token",
+      "address": "0x56072C95FAA701256059aa122697B133aDEd9279",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Sky.sol:Sky",
+      "deploymentNote": "Chainlog SKY (ChainLog.getAddress at block 26392435 on drpc and mevblocker; chainlog.sky.money active list); 2024-09-13 spell SKY (DssSpell.sol L172)."
+    },
+    {
+      "key": "sky-mkr-sky-launch",
+      "address": "0xBDcFCA946b6CDd965f99a839e4435Bcdc1bc470B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/MkrSky.sol:MkrSky",
+      "deploymentNote": "Launch MkrSky converter (two-way, MKR to SKY and SKY to MKR): 2024-09-13 spell MKR_SKY (DssSpell.sol L173). No longer in the chainlog: at block 26392435 MKR_SKY names the one-direction converter (sky-mkr-sky)."
+    },
+    {
+      "key": "sky-mkr-sky",
+      "address": "0xA1Ea1bA18E88C381C724a75F23a130420C403f9a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/MkrSky.sol:MkrSky",
+      "deploymentNote": "Current MkrSky converter (one direction, MKR to SKY, 2025): chainlog MKR_SKY at block 26392435 (ChainLog.getAddress on drpc and mevblocker; chainlog.sky.money active list). It replaced the launch converter (sky-mkr-sky-launch) after the 2024-09-13 spell."
+    },
+    {
+      "key": "sky-usds-psm-wrapper",
+      "address": "0xA188EEC8F81263234dA3622A406892F3D630f98c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/UsdsPsmWrapper.sol:UsdsPsmWrapper",
+      "deploymentNote": "Chainlog WRAPPER_USDS_LITE_PSM_USDC_A (ChainLog.getAddress at block 26392435 on drpc and mevblocker; chainlog.sky.money active list); 2024-09-13 spell WRAPPER_USDS_LITE_PSM_USDC_A (DssSpell.sol L185)."
+    },
+    {
+      "key": "sky-vat",
+      "address": "0x35D1b3F3D7966A1DFe207aa4514C12a259A0492B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Vat.sol:Vat",
+      "deploymentNote": "MCD core (deployed 2019, hevm-flattened from dss 6fd7de0): chainlog MCD_VAT at block 26392435 (ChainLog.getAddress on drpc and mevblocker; chainlog.sky.money active list). Not deployed by the 2024-09-13 spell; included because sUSDS, USDS_JOIN and the PSM wrapper call it (sUSDS.vat() names it at the pinned block)."
+    },
+    {
+      "key": "sky-vow",
+      "address": "0xA950524441892A31ebddF91d3cEEFa04Bf454466",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Vow.sol:Vow",
+      "deploymentNote": "MCD core (hevm-flattened from dss 6fd7de0): chainlog MCD_VOW at block 26392435 (ChainLog.getAddress on drpc and mevblocker; chainlog.sky.money active list). Not deployed by the 2024-09-13 spell; included because sUSDS holds it as the immutable vow (sUSDS.vow() names it at the pinned block)."
+    }
+  ],
+  "extraReads": [
+    { "kind": "call", "contract": "sky", "abiKey": "sky-implementation", "method": "version", "expect": "1" },
+    { "kind": "call", "contract": "sky-usds", "abiKey": "sky-usds-implementation", "method": "version", "expect": "1" },
+    { "kind": "call", "contract": "sky", "abiKey": "sky-implementation", "method": "vat", "expectKey": "sky-vat" },
+    { "kind": "call", "contract": "sky", "abiKey": "sky-implementation", "method": "vow", "expectKey": "sky-vow" },
+    { "kind": "call", "contract": "sky", "abiKey": "sky-implementation", "method": "usds", "expectKey": "sky-usds" },
+    { "kind": "call", "contract": "sky", "abiKey": "sky-implementation", "method": "usdsJoin", "expectKey": "sky-usds-join" },
+    { "kind": "call", "contract": "sky-usds-join", "method": "vat", "expectKey": "sky-vat" },
+    { "kind": "call", "contract": "sky-usds-join", "method": "usds", "expectKey": "sky-usds" },
+    { "kind": "call", "contract": "sky-dai-usds", "method": "usdsJoin", "expectKey": "sky-usds-join" },
+    { "kind": "call", "contract": "sky-dai-usds", "method": "usds", "expectKey": "sky-usds" },
+    { "kind": "call", "contract": "sky-mkr-sky-launch", "method": "sky", "expectKey": "sky-token" },
+    { "kind": "call", "contract": "sky-mkr-sky", "method": "sky", "expectKey": "sky-token" },
+    { "kind": "call", "contract": "sky-usds-psm-wrapper", "method": "usdsJoin", "expectKey": "sky-usds-join" },
+    { "kind": "call", "contract": "sky-usds-psm-wrapper", "method": "usds", "expectKey": "sky-usds" },
+    { "kind": "call", "contract": "sky-usds-psm-wrapper", "method": "vat", "expectKey": "sky-vat" },
+    { "kind": "call", "contract": "sky-usds-psm-wrapper", "method": "vow", "expectKey": "sky-vow" },
+    { "kind": "call", "contract": "sky-vow", "method": "vat", "expectKey": "sky-vat" }
+  ],
+  "interfaceResolution": {
+    "storage": "sky",
+    "note": "Interface calls are resolved only in the sUSDS implementation (storage of the sUSDS proxy): VatLike, UsdsJoinLike and UsdsLike resolve through supplements/external-calls.v1.json (sUSDS.vat(), usdsJoin(), usds() at the pinned block, also read two-provider in pinned-state-sky-2026-11-21.json) to sky-vat, sky-usds-join and the USDS implementation."
+  },
+  "notIncluded": [
+    {
+      "item": "Other contracts of the 2024-09-13 spell (Uniswap V2 USDS/SKY pair, Splitter, SplitterMom, FlapperUniV2, OracleWrapper, DssVestMintable SKY, StakingRewards USDS->SKY and USDS_01, VestedRewardsDistribution and its cron job)",
+      "reason": "Outside the version boundary chosen for this build: the USDS/sUSDS/SKY token set, its converters and wrapper, and the two MCD core contracts sUSDS calls."
+    },
+    {
+      "item": "Pre-existing MCD dependencies other than Vat and Vow (ChainLog, DssLitePsm USDC-A, Dai, DaiJoin, Pot)",
+      "reason": "Called by DaiUsds or the PSM wrapper but not called by sUSDS; outside the version boundary."
+    },
+    {
+      "item": "Later Sky contracts in the chainlog (stUSDS, LockstakeEngine, OFT adapters, later rewards contracts)",
+      "reason": "Deployed after the 2024-09-13 launch spell."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the 2024-09-13 Sky launch spell (USDS, sUSDS, UsdsJoin, DaiUsds, SKY, MkrSky, the LitePSM USDS wrapper) plus the MCD core contracts sUSDS calls (Vat and Vow, deployed in 2019).",
+    "Two MkrSky converters are included: the launch converter named by the spell (two-way) and the one-direction converter the chainlog names at the pinned block. Both compile src/MkrSky.sol, so a report bound to that path applies to both entries; only a report that reviewed both versions is bound there.",
+    "USDS and sUSDS are ERC1967 (UUPS) proxies; each implementation entry is the code at the pinned block.",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "supersedes": [
+    {
+      "buildId": "212bd83beb58b626f9463b5975edc611c8248d9a37afef336e8947575ef4122e",
+      "dataUrl": "/evidence/catalog/sky-212bd83beb58b626.json",
+      "reason": "sUSDS-only build (2 contracts, 51 functions); superseded by the Sky launch-set build of 2026-11-21, kept for history"
+    }
+  ]
+}

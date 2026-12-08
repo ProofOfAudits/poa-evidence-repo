@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-05-compoundv2-tob-2020-governance",
+ "origin": {
+  "url": "https://github.com/trailofbits/publications/blob/master/reviews/compound-governance.pdf",
+  "publisher": "Trail of Bits (trailofbits/publications)",
+  "fetchedAt": "2026-12-05T00:00:00Z",
+  "contentSha256": "a2a7f177a268335270d52c8abd01013f33827289ce7c527e83aff8471f74953c",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://docs.compound.finance/v2/security/"
+ },
+ "report": {
+  "title": "Compound Governance Security Assessment (Trail of Bits, February 28, 2020)",
+  "firmName": "Trail of Bits",
+  "publishedAt": "2020-02-28",
+  "reportUri": "https://github.com/trailofbits/publications/blob/master/reviews/compound-governance.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/compound-finance/compound-protocol",
+  "reviewedCommit": "55729b31b85220ab42e26d7b6db0ff6c0eb0dd23",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "compoundv2-tob-2020-governance-71331f31f0",
+   "kind": "included_contract",
+   "target": "contracts/Governance/GovernorAlpha.sol:GovernorAlpha",
+   "statement": "The report names GovernorAlpha.sol.",
+   "sourceLocation": {
+    "documentSha256": "a2a7f177a268335270d52c8abd01013f33827289ce7c527e83aff8471f74953c",
+    "locator": "page:8;section:Coverage",
+    "page": 8,
+    "quote": "Target: contracts/Governance/GovernorAlpha.sol",
+    "quoteSha256": "d45c8741c68970b3ab867445bde19c5895033e23ac23336b7f3162ccb5ff8c08"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · an earlier version was reviewed at compound-finance/compound-protocol@55729b31b852 (contracts/Governance/GovernorAlpha.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (74 changed lines) and no later review covers the change."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from Trail of Bits (trailofbits/publications); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes as reviewed; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-05 (part2lib HTML text and pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

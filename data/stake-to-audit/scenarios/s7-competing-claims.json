@@ -1,0 +1,5373 @@
+{
+  "schema": "sta-demo-scenario-evidence/1",
+  "notice": "UNAUDITED / DO NOT USE WITH REAL FUNDS. Local Anvil chain 31337 only. All identities are fictional; the token is a valueless local test token; keys are Anvil's public default development keys.",
+  "chainId": 31337,
+  "deployment": {
+    "appealImpl": "0x2d1309Fde5D8c1ab2c8036c26FadfE9d933Ce9E4",
+    "arbitrationImpl": "0x7138c235AFd7F38cE7224CEd2C2D80e2ea5ea490",
+    "chainId": 31337,
+    "claimsImpl": "0x87B6a0ab90d826189cC004Dc2ff16E2b472309db",
+    "demoToken": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+    "demoVault": "0x13093e4a28B977AafD892538dC06573857E1cBBb",
+    "demoVaultBeacon": "0x7350BB2a6dA976DFc0BC79976782776FF07dE490",
+    "demoVaultImpl": "0x54f569A3D4e9B68EA1fd9A226954093AC76B2475",
+    "demoVaultV2Impl": "0xd59aeacf5214D2FC9ACD5E4810965071436b7d7D",
+    "deployBlock": 0,
+    "escrowImpl": "0xC5888275e0a1ca13a26463318105957aa4d1feD7",
+    "factory": "0x850EC3780CeDfdb116E38B009d0bf7a1ef1b8b38",
+    "guardian": "0x8626f6940E2eb28930eFb4CeF49B2d1F2C9C1199",
+    "owner": "0xdD2FD4581271e230360230F9337D5c0430Bf44C0",
+    "protocol": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "registryImpl": "0x1ACcBD355245AbA93CE46D33ab1D0152CE33Fd00",
+    "vaultImpl": "0x8e4763E76c106C699903796818AA786d687f9fA3",
+    "version": 1
+  },
+  "scenario": {
+    "key": "s7-competing-claims",
+    "number": 7,
+    "title": "Two claims compete for limited capital",
+    "summary": "Two exploits, two claims on unit U1. The first reserves within the claim limit; the second gets the remaining primary headroom and then A's shared layer. Both settle and every ledger reconciles.",
+    "status": "passed",
+    "checks": [
+      {
+        "name": "terms hash (TypeScript port) equals registry.termsHash()",
+        "expected": "0x77949c744468f823ddc7d7612a5658b8df9b1acfd1f30411fbe828f97d3f731d",
+        "actual": "0x77949c744468f823ddc7d7612a5658b8df9b1acfd1f30411fbe828f97d3f731d",
+        "pass": true
+      },
+      {
+        "name": "EIP-712 enrolment digest for A matches escrow.enrolmentDigest",
+        "expected": "0x10efabdb9f94fc5249a3461fe77bf61e699af5e82da917e0a7ae7c17de0efd1b",
+        "actual": "0x10efabdb9f94fc5249a3461fe77bf61e699af5e82da917e0a7ae7c17de0efd1b",
+        "pass": true
+      },
+      {
+        "name": "EIP-712 enrolment digest for B matches escrow.enrolmentDigest",
+        "expected": "0x8148d3e700435af2ee850768912f4de31a43e51d3e53fef58827a89d935dbb7a",
+        "actual": "0x8148d3e700435af2ee850768912f4de31a43e51d3e53fef58827a89d935dbb7a",
+        "pass": true
+      },
+      {
+        "name": "EIP-712 enrolment digest for C matches escrow.enrolmentDigest",
+        "expected": "0x653e16f12fd31e27f1f88b88b157b1f485cbd52165de9252a47f8ce25a8a0515",
+        "actual": "0x653e16f12fd31e27f1f88b88b157b1f485cbd52165de9252a47f8ce25a8a0515",
+        "pass": true
+      },
+      {
+        "name": "phase is Active",
+        "expected": "2",
+        "actual": "2",
+        "pass": true
+      },
+      {
+        "name": "exploit exploit 1: attacker gained the vault balance",
+        "expected": "12000000000000000000000",
+        "actual": "12000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "exploit exploit 1: DemoVault drained",
+        "expected": "0",
+        "actual": "0",
+        "pass": true
+      },
+      {
+        "name": "claim 1: reservation of A recomputed from headroom (F-21, F-22)",
+        "expected": "0",
+        "actual": "0",
+        "pass": true
+      },
+      {
+        "name": "claim 1: reservation of B recomputed from headroom (F-21, F-22)",
+        "expected": "4000000000000000000000",
+        "actual": "4000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 1: reservation of C recomputed from headroom (F-21, F-22)",
+        "expected": "8000000000000000000000",
+        "actual": "8000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "exploit exploit 2: attacker gained the vault balance",
+        "expected": "6000000000000000000000",
+        "actual": "6000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "exploit exploit 2: DemoVault drained",
+        "expected": "0",
+        "actual": "0",
+        "pass": true
+      },
+      {
+        "name": "claim 2: reservation of A recomputed from headroom (F-21, F-22)",
+        "expected": "2500000000000000000000",
+        "actual": "2500000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: reservation of B recomputed from headroom (F-21, F-22)",
+        "expected": "1000000000000000000000",
+        "actual": "1000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: reservation of C recomputed from headroom (F-21, F-22)",
+        "expected": "2000000000000000000000",
+        "actual": "2000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: A reserved through its opt-in shared layer",
+        "expected": "true",
+        "actual": "true",
+        "pass": true
+      },
+      {
+        "name": "claim 2: maxApprovable = its reservation",
+        "expected": "5500000000000000000000",
+        "actual": "5500000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 1: status Settled",
+        "expected": "Settled",
+        "actual": "Settled",
+        "pass": true
+      },
+      {
+        "name": "claim 1: paidAmount equals min of all bounds (F-26)",
+        "expected": "12000000000000000000000",
+        "actual": "12000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 1: A paid recomputed by waterfall (F-27)",
+        "expected": "0",
+        "actual": "0",
+        "pass": true
+      },
+      {
+        "name": "claim 1: A reservation released",
+        "expected": "2500000000000000000000",
+        "actual": "2500000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "A ledger reconciles (available + reserved + paid + withdrawn = deposited)",
+        "expected": "5000000000000000000000",
+        "actual": "5000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 1: B paid recomputed by waterfall (F-27)",
+        "expected": "4000000000000000000000",
+        "actual": "4000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 1: B reservation released",
+        "expected": "1000000000000000000000",
+        "actual": "1000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "B ledger reconciles (available + reserved + paid + withdrawn = deposited)",
+        "expected": "10000000000000000000000",
+        "actual": "10000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 1: C paid recomputed by waterfall (F-27)",
+        "expected": "8000000000000000000000",
+        "actual": "8000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 1: C reservation released",
+        "expected": "2000000000000000000000",
+        "actual": "2000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "C ledger reconciles (available + reserved + paid + withdrawn = deposited)",
+        "expected": "20000000000000000000000",
+        "actual": "20000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 1: beneficiary credit increase",
+        "expected": "12000000000000000000000",
+        "actual": "12000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 1: claim deposit refunded to claimant (CA §8)",
+        "expected": "100000000000000000000",
+        "actual": "100000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: status Settled",
+        "expected": "Settled",
+        "actual": "Settled",
+        "pass": true
+      },
+      {
+        "name": "claim 2: paidAmount equals min of all bounds (F-26)",
+        "expected": "5500000000000000000000",
+        "actual": "5500000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: A paid recomputed by waterfall (F-27)",
+        "expected": "2500000000000000000000",
+        "actual": "2500000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: A reservation released",
+        "expected": "0",
+        "actual": "0",
+        "pass": true
+      },
+      {
+        "name": "A ledger reconciles (available + reserved + paid + withdrawn = deposited)",
+        "expected": "5000000000000000000000",
+        "actual": "5000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: B paid recomputed by waterfall (F-27)",
+        "expected": "1000000000000000000000",
+        "actual": "1000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: B reservation released",
+        "expected": "0",
+        "actual": "0",
+        "pass": true
+      },
+      {
+        "name": "B ledger reconciles (available + reserved + paid + withdrawn = deposited)",
+        "expected": "10000000000000000000000",
+        "actual": "10000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: C paid recomputed by waterfall (F-27)",
+        "expected": "2000000000000000000000",
+        "actual": "2000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: C reservation released",
+        "expected": "0",
+        "actual": "0",
+        "pass": true
+      },
+      {
+        "name": "C ledger reconciles (available + reserved + paid + withdrawn = deposited)",
+        "expected": "20000000000000000000000",
+        "actual": "20000000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: beneficiary credit increase",
+        "expected": "5500000000000000000000",
+        "actual": "5500000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "claim 2: claim deposit refunded to claimant (CA §8)",
+        "expected": "100000000000000000000",
+        "actual": "100000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "total paid = both payouts",
+        "expected": "17500000000000000000000",
+        "actual": "17500000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "total paid ≤ aggregate cap",
+        "expected": "true",
+        "actual": "true",
+        "pass": true
+      },
+      {
+        "name": "A paid ≤ limit",
+        "expected": "true",
+        "actual": "true",
+        "pass": true
+      },
+      {
+        "name": "B paid ≤ limit",
+        "expected": "true",
+        "actual": "true",
+        "pass": true
+      },
+      {
+        "name": "C paid ≤ limit",
+        "expected": "true",
+        "actual": "true",
+        "pass": true
+      },
+      {
+        "name": "Beneficiary withdraws both payouts: token balance increased by the credit",
+        "expected": "17500000000000000000000",
+        "actual": "17500000000000000000000",
+        "pass": true
+      },
+      {
+        "name": "escrow balance = deposited − paid",
+        "expected": "17500000000000000000000",
+        "actual": "17500000000000000000000",
+        "pass": true
+      }
+    ],
+    "steps": [
+      {
+        "kind": "tx",
+        "label": "Protocol deploys a fresh UpgradeableBeacon for the fictional DemoVault",
+        "hash": "0x87fc62f5c9fa690e79be1fb75ebb17b49afacfef35cfab6a1b752fe015b9a75d",
+        "block": "250",
+        "timestamp": "1806844247",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": null,
+        "fn": "constructor",
+        "gasUsed": "239959",
+        "balancesBefore": [],
+        "balancesAfter": []
+      },
+      {
+        "kind": "tx",
+        "label": "Protocol deploys the fictional DemoVault BeaconProxy",
+        "hash": "0x510d35404a81e6e0a169538655042352481d7b2d7153cd75e3f7c216a26ee264",
+        "block": "251",
+        "timestamp": "1806844248",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": null,
+        "fn": "constructor",
+        "gasUsed": "232414",
+        "balancesBefore": [],
+        "balancesAfter": []
+      },
+      {
+        "kind": "tx",
+        "label": "Protocol creates the campaign (terms hash computed off-chain)",
+        "hash": "0x1a938952bc8c05c4c574679fc64be1836aa1548b2817d866496e9cd2e8b01ec5",
+        "block": "252",
+        "timestamp": "1806844249",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x850EC3780CeDfdb116E38B009d0bf7a1ef1b8b38",
+        "fn": "createCampaign",
+        "gasUsed": "5948227",
+        "balancesBefore": [],
+        "balancesAfter": []
+      },
+      {
+        "kind": "tx",
+        "label": "Protocol mints valueless DemoToken for the reward, disclosure and adjudication budgets",
+        "hash": "0xe5d5f1f572248d01768dc732ee1d64ad02f89912049a52455e8d954ecda42fb8",
+        "block": "253",
+        "timestamp": "1806844250",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "mint",
+        "gasUsed": "33921",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "0"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "0"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "14200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "approve 9,000 to 0x9138…1700",
+        "hash": "0x852584a2b94552e6f1756481b5fbae4f274b8c79aed12b1d84ec6130444e1a6a",
+        "block": "254",
+        "timestamp": "1806844251",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "approve",
+        "gasUsed": "45969",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "0"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "14200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "0"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "14200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Protocol prefunds the RewardsVault",
+        "hash": "0x1f7cb0d642382f32989579d0088ed04650a21b17fbc4a5a08f23a1fad991f600",
+        "block": "255",
+        "timestamp": "1806844252",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x91384cbDc4567dA06361544a856810042e281700",
+        "fn": "fund",
+        "gasUsed": "195780",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "0"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "14200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "Enrolment opens",
+        "toTimestamp": "1806844308",
+        "block": "256"
+      },
+      {
+        "kind": "tx",
+        "label": "Auditor A mints a valueless bond",
+        "hash": "0xd1e3d260a7b865da4b22789ba8f09f14803a8b50b99ecc8ae556a45493ae15d7",
+        "block": "257",
+        "timestamp": "1806844309",
+        "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "mint",
+        "gasUsed": "33909",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "10433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "approve 5,000 to 0xA946…75c2",
+        "hash": "0xca054f26c8a0a031fef1d5a4d0cbfb797f1d17b26ba1cbb6e60ac5acf97a71ca",
+        "block": "258",
+        "timestamp": "1806844310",
+        "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "approve",
+        "gasUsed": "45981",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "10433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "10433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Auditor A enrols 5,000 on units {U0} with shared liability",
+        "hash": "0x4cddb35c7eb974720bc4120c118da5291e39958080a8925f225e7fc492d1ecf0",
+        "block": "259",
+        "timestamp": "1806844311",
+        "from": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "to": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+        "fn": "enrol",
+        "gasUsed": "344801",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "0"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "10433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "5000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Auditor B mints a valueless bond",
+        "hash": "0xb284b525d3bfb4a6efece0fdd50e8f311e8e81e788b07b4cbea3a30be01e068f",
+        "block": "260",
+        "timestamp": "1806844312",
+        "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "mint",
+        "gasUsed": "33921",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "5000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "5000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "21100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "approve 10,000 to 0xA946…75c2",
+        "hash": "0x177cf69e012541ff7c1ced3087ef8c2d05795f9b0a86ee1ac3fe894ab27d6f24",
+        "block": "261",
+        "timestamp": "1806844313",
+        "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "approve",
+        "gasUsed": "45981",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "5000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "21100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "5000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "21100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Auditor B enrols 10,000 on units {U0, U1}",
+        "hash": "0xf61d1f126b1c0538ecb9725f58f27f13bbd3b49946be8dece14487639e0dbeb0",
+        "block": "262",
+        "timestamp": "1806844314",
+        "from": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+        "to": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+        "fn": "enrol",
+        "gasUsed": "276413",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "5000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "21100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "15000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Auditor C mints a valueless bond",
+        "hash": "0x551c1118ed53e42bfbba5b2bbc597b4b99e508e95ec01cff96da1d00c087fe5b",
+        "block": "263",
+        "timestamp": "1806844315",
+        "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "mint",
+        "gasUsed": "33921",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "15000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "15000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "42666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "approve 20,000 to 0xA946…75c2",
+        "hash": "0x8d1007e1dcf7d7235c512a520a71d45457ac17e18bf65d08128f88ea199bee0a",
+        "block": "264",
+        "timestamp": "1806844316",
+        "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "approve",
+        "gasUsed": "45981",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "15000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "42666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "15000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "42666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Auditor C enrols 20,000 on units {U1, U2}",
+        "hash": "0x6a1bd2b3b3ac248a9a01fa2c5dbdca02a4f90c8d2c38b7909f63866ed22ecb32",
+        "block": "265",
+        "timestamp": "1806844317",
+        "from": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+        "to": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+        "fn": "enrol",
+        "gasUsed": "276413",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "15000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "42666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "Enrolment ends; coverage starts",
+        "toTimestamp": "1807449108",
+        "block": "266"
+      },
+      {
+        "kind": "tx",
+        "label": "Anyone activates the campaign (identity re-checked)",
+        "hash": "0x293f5a32cabb9f2a9ac7e293cfd37f54f7777b31354c17d8521adb0ff1ab1643",
+        "block": "267",
+        "timestamp": "1807449109",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0x930de474249e0f69d3162A5e5AF3094a74ac8D5F",
+        "fn": "activate",
+        "gasUsed": "148876",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Depositor mints valueless DemoToken",
+        "hash": "0xddbc563f3a4b6efdfe101ec7bd64e2aeb09f424cec7a8edb65a35fefa64c9ee0",
+        "block": "268",
+        "timestamp": "1807449110",
+        "from": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "mint",
+        "gasUsed": "51021",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "approve 12,000 to 0xfd47…47a3",
+        "hash": "0x12e9162999a60e1bab5453c3ac0beb1530729bdf6a3ccc147c789912bb51ac96",
+        "block": "269",
+        "timestamp": "1807449111",
+        "from": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "approve",
+        "gasUsed": "45981",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Depositor deposits 12,000 into the fictional DemoVault",
+        "hash": "0xc6e4f318320a64030d0768c5d23e1ce58ca3394417f9070b3c000bc8c997ef17",
+        "block": "270",
+        "timestamp": "1807449112",
+        "from": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+        "to": "0xfd471836031dc5108809d173a067e8486b9047a3",
+        "fn": "deposit",
+        "gasUsed": "104430",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "12000000000000000000000"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "One day of normal operation",
+        "toTimestamp": "1807535512",
+        "block": "271"
+      },
+      {
+        "kind": "tx",
+        "label": "Attacker deploys DemoExploit (exploit 1)",
+        "hash": "0x9f4636fd35d0d5f9a165368faf2d03486cbe54c4cfeec3fc66fdcd30373082bc",
+        "block": "272",
+        "timestamp": "1807535513",
+        "from": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+        "to": null,
+        "fn": "constructor",
+        "gasUsed": "384606",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "12000000000000000000000"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "12000000000000000000000"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Attacker runs DemoExploit.run(): flash loan \"repaid\" with a deposit (exploit 1)",
+        "hash": "0x251a33593040c85942d6618a83665b7e57402696f8d9f2b9bc0a228e623431ed",
+        "block": "273",
+        "timestamp": "1807535514",
+        "from": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+        "to": "0x40cca3da6cead6dada9e9ffc4c06e9039791876a",
+        "fn": "run",
+        "gasUsed": "136625",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "12000000000000000000000"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "34000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "One hour later the claimant files",
+        "toTimestamp": "1807539114",
+        "block": "274"
+      },
+      {
+        "kind": "tx",
+        "label": "Claimant mints the claim deposit",
+        "hash": "0x959b8f5c6aeb1e2fda5c1265b230334f38d327675e4dd6c833a35ae8568cdd46",
+        "block": "275",
+        "timestamp": "1807539115",
+        "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "mint",
+        "gasUsed": "33909",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28500000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "approve 100 to 0xa1D6…7aB6",
+        "hash": "0xf7d1d4d66e506cdc05dc48e3a89cc369f9ccf237f2e70912ec697848acd778f6",
+        "block": "276",
+        "timestamp": "1807539116",
+        "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "approve",
+        "gasUsed": "45969",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28500000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28500000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Claimant files a claim on the flashLoan leaf (unit U1) for 12,000",
+        "hash": "0x6d252017fbffbccda66284fe9c6fbf1f425f2dc9065cc1051c303a6f86751c8c",
+        "block": "277",
+        "timestamp": "1807539117",
+        "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "to": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+        "fn": "file",
+        "gasUsed": "1080840",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "0"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28500000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Depositor mints valueless DemoToken",
+        "hash": "0x674c31be987b5098b3551bf6fafb7e252ed32e49cf9afe431282f27382ef5932",
+        "block": "278",
+        "timestamp": "1807539118",
+        "from": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "mint",
+        "gasUsed": "51021",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "approve 6,000 to 0xfd47…47a3",
+        "hash": "0x231095a3db705916be066a432216827918b455a1b559a61bf99afbe645c9e32e",
+        "block": "279",
+        "timestamp": "1807539119",
+        "from": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "approve",
+        "gasUsed": "45981",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Depositor deposits 6,000 into the fictional DemoVault",
+        "hash": "0xaca27b39d5805c9d285fb09705a9b2b3663acc030a4fa3e33834be732e61d592",
+        "block": "280",
+        "timestamp": "1807539120",
+        "from": "0x09DB0a93B389bEF724429898f539AEB7ac2Dd55f",
+        "to": "0xfd471836031dc5108809d173a067e8486b9047a3",
+        "fn": "deposit",
+        "gasUsed": "70230",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "6000000000000000000000"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "One day of normal operation",
+        "toTimestamp": "1807625520",
+        "block": "281"
+      },
+      {
+        "kind": "tx",
+        "label": "Attacker deploys DemoExploit (exploit 2)",
+        "hash": "0x7f2f4aaf2f9c834913a9c2322ae194fbabc5d3016628e11c8a24fddf1f208ec3",
+        "block": "282",
+        "timestamp": "1807625521",
+        "from": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+        "to": null,
+        "fn": "constructor",
+        "gasUsed": "384606",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "6000000000000000000000"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "6000000000000000000000"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Attacker runs DemoExploit.run(): flash loan \"repaid\" with a deposit (exploit 2)",
+        "hash": "0x13c48b92a8279aa4e60b02073b6324c5dcdb2044d4960cdd363053ea43e8809e",
+        "block": "283",
+        "timestamp": "1807625522",
+        "from": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+        "to": "0x5b153c8e24ca62436ef836a1f179dd8ade2d5acd",
+        "fn": "run",
+        "gasUsed": "136625",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "6000000000000000000000"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "46000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "One hour later the claimant files",
+        "toTimestamp": "1807629122",
+        "block": "284"
+      },
+      {
+        "kind": "tx",
+        "label": "Claimant mints the claim deposit",
+        "hash": "0x321264124cdab67502aa6c0419d7ea547a2ab08b56dbcfdd23d0ec18e795e835",
+        "block": "285",
+        "timestamp": "1807629123",
+        "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "mint",
+        "gasUsed": "33909",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28500000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "approve 100 to 0xa1D6…7aB6",
+        "hash": "0x28740d4d9426da2ee22c6e0a01fb80fc348b56d8209c1660f70bf5b3077e0d11",
+        "block": "286",
+        "timestamp": "1807629124",
+        "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "to": "0x601d086ee8F66192523F6D47dA9E453daA75Bb9e",
+        "fn": "approve",
+        "gasUsed": "45969",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28500000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28500000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Claimant files a claim on the flashLoan leaf (unit U1) for 6,000",
+        "hash": "0x31fba797ac0bb08bab200a60a6d698950d62d5812436e0228a3f632ff52cbd79",
+        "block": "287",
+        "timestamp": "1807629125",
+        "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "to": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+        "fn": "file",
+        "gasUsed": "861410",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "100000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28500000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "Claim 1: response window ends, voting opens",
+        "toTimestamp": "1807798317",
+        "block": "288"
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 1 panel: seat 1 votes Approve 12,000",
+        "hash": "0x6027689eb55a72a1457a557fa8e526635b7934b54a884adddb86ae1896f147a2",
+        "block": "289",
+        "timestamp": "1807798318",
+        "from": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+        "to": "0xFA0A5be2448058C2E12ea74332357190e204eA0F",
+        "fn": "castVote",
+        "gasUsed": "415150",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 1 panel: seat 2 votes Approve 12,000",
+        "hash": "0x6e050d95f0697ad4ef4566de4cd136be45c283d90310ec3a016fef77cc5859a0",
+        "block": "290",
+        "timestamp": "1807798319",
+        "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+        "to": "0xFA0A5be2448058C2E12ea74332357190e204eA0F",
+        "fn": "castVote",
+        "gasUsed": "254327",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 1 panel: seat 3 votes Approve 12,000",
+        "hash": "0x8f0f8c83dddbf03d64a86238341e104c500504a38aca5be15fc9ee1030aa2bf7",
+        "block": "291",
+        "timestamp": "1807798320",
+        "from": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+        "to": "0xFA0A5be2448058C2E12ea74332357190e204eA0F",
+        "fn": "castVote",
+        "gasUsed": "256750",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "Claim 2: response window ends, voting opens",
+        "toTimestamp": "1807888325",
+        "block": "292"
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 2 panel: seat 1 votes Approve 5,500",
+        "hash": "0xf25a92f5c8887fb4c1fe6f48d3f1f5e919f19720f49c17fd23a500e690680488",
+        "block": "293",
+        "timestamp": "1807888326",
+        "from": "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc",
+        "to": "0xFA0A5be2448058C2E12ea74332357190e204eA0F",
+        "fn": "castVote",
+        "gasUsed": "243826",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 2 panel: seat 2 votes Approve 5,500",
+        "hash": "0xda4a591f9538390b0c68b4da9a6983b8fe8a1af960069dab9fad6faee22be702",
+        "block": "294",
+        "timestamp": "1807888327",
+        "from": "0x976EA74026E726554dB657fA54763abd0C3a0aa9",
+        "to": "0xFA0A5be2448058C2E12ea74332357190e204eA0F",
+        "fn": "castVote",
+        "gasUsed": "237227",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 2 panel: seat 3 votes Approve 5,500",
+        "hash": "0x086575940956a6b898b330f70816be06d18a3a8625e816561489c03b9eb6f6f6",
+        "block": "295",
+        "timestamp": "1807888328",
+        "from": "0x14dC79964da2C08b23698B3D3cc7Ca32193d9955",
+        "to": "0xFA0A5be2448058C2E12ea74332357190e204eA0F",
+        "fn": "castVote",
+        "gasUsed": "239638",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "Claim 1 panel: vote deadline",
+        "toTimestamp": "1808230317",
+        "block": "296"
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 1 panel: anyone closes voting",
+        "hash": "0x623328957d3ca283f2675b8e4e651e4c5df29672f9b0a6bd8e27c45da68a3266",
+        "block": "297",
+        "timestamp": "1808230318",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0xFA0A5be2448058C2E12ea74332357190e204eA0F",
+        "fn": "closeVoting",
+        "gasUsed": "180510",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "Claim 2 panel: vote deadline",
+        "toTimestamp": "1808320325",
+        "block": "298"
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 2 panel: anyone closes voting",
+        "hash": "0x313f27980e1ba837a1c4c0699add4da137f8eb163808f95e97f762b2d4bec346",
+        "block": "299",
+        "timestamp": "1808320326",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0xFA0A5be2448058C2E12ea74332357190e204eA0F",
+        "fn": "closeVoting",
+        "gasUsed": "180510",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "Claim 1: appeal window ends",
+        "toTimestamp": "1808489518",
+        "block": "300"
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 1: anyone finalises the ruling",
+        "hash": "0xef83a4300540932d5d3186fbf08e9775cf007aaa221a2d5931f07e735fce0142",
+        "block": "301",
+        "timestamp": "1808489519",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+        "fn": "finalize",
+        "gasUsed": "33622",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "warp",
+        "label": "Claim 2: appeal window ends",
+        "toTimestamp": "1808579526",
+        "block": "302"
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 2: anyone finalises the ruling",
+        "hash": "0xa421624a566ea1a9802a51aeb5da95dca716764199ff802daa3535a92232c9a3",
+        "block": "303",
+        "timestamp": "1808579527",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+        "fn": "finalize",
+        "gasUsed": "33622",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 1: anyone settles (pays 12,000)",
+        "hash": "0xb9787c4de20302a2cf7bc83d7b7c530ffee9b7982700516ed56835cf759ee527",
+        "block": "304",
+        "timestamp": "1808579528",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+        "fn": "settle",
+        "gasUsed": "317757",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Claim 2: anyone settles (pays 5,500)",
+        "hash": "0x9a676595529a4f73f956df06a7af38219e36fce1ed802658f801e4807aebff2e",
+        "block": "305",
+        "timestamp": "1808579529",
+        "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+        "to": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+        "fn": "settle",
+        "gasUsed": "205005",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      },
+      {
+        "kind": "tx",
+        "label": "Beneficiary withdraws both payouts",
+        "hash": "0xd66ee313edaf0f6609e8b7171d51ffce13fefa15ab08f844a632e7ca003ff15e",
+        "block": "306",
+        "timestamp": "1808579530",
+        "from": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "to": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+        "fn": "withdrawCredit",
+        "gasUsed": "67149",
+        "balancesBefore": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "35000000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "28400000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ],
+        "balancesAfter": [
+          {
+            "label": "BondEscrow",
+            "address": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+            "raw": "17500000000000000000000"
+          },
+          {
+            "label": "ClaimRegistry",
+            "address": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+            "raw": "200000000000000000000"
+          },
+          {
+            "label": "RewardsVault",
+            "address": "0x91384cbDc4567dA06361544a856810042e281700",
+            "raw": "9000000000000000000000"
+          },
+          {
+            "label": "Protocol",
+            "address": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "raw": "5200000000000000000000"
+          },
+          {
+            "label": "Claimant/beneficiary",
+            "address": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+            "raw": "45900000000000000000000"
+          },
+          {
+            "label": "Auditor A",
+            "address": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+            "raw": "5433333333333333333333"
+          },
+          {
+            "label": "Auditor B",
+            "address": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "raw": "11100000000000000000000"
+          },
+          {
+            "label": "Auditor C",
+            "address": "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65",
+            "raw": "22666666666666666666667"
+          },
+          {
+            "label": "DemoVault",
+            "address": "0xfd471836031dc5108809d173a067e8486b9047a3",
+            "raw": "0"
+          },
+          {
+            "label": "Attacker",
+            "address": "0xbDA5747bFD65F08deb54cb465eB87D40e51B197E",
+            "raw": "52000000000000000000000"
+          }
+        ]
+      }
+    ],
+    "startedAt": "2026-11-15T07:03:11.453Z",
+    "campaignId": "7",
+    "contracts": {
+      "registry": "0x930de474249e0f69d3162A5e5AF3094a74ac8D5F",
+      "escrow": "0xA946f177E5Ba883B57d6A86B36EE1c9CFF2f75c2",
+      "claims": "0xa1D62D064e23eFcb01919ab18c18C0b9C5397aB6",
+      "arbitration": "0xFA0A5be2448058C2E12ea74332357190e204eA0F",
+      "appeal": "0xc984FEdc871945d1d2412C340E760d927773E988",
+      "vault": "0x91384cbDc4567dA06361544a856810042e281700"
+    },
+    "fixture": {
+      "vault": "0xfd471836031dc5108809d173a067e8486b9047a3",
+      "beacon": "0xc351628eb244ec633d5f21fbd6621e1a683b1181",
+      "implementation": "0x54f569A3D4e9B68EA1fd9A226954093AC76B2475"
+    },
+    "leaves": [
+      {
+        "name": "deposit",
+        "selector": "0xb6b55f25",
+        "unitId": 0,
+        "leafHash": "0x8c33936baca6f65f3decc88f636780dc2d41b35971008b20dfff96b842cfc33f",
+        "proof": [
+          "0x89c3d08e2171819cef124ba705f90290b1721f50c15525502db74f1b28b5eed0",
+          "0xfcb993c7e25637a97ab8b05386529ca9afdc9b9ecf31715048f660f960ce4bca",
+          "0x007c45abec075c1fee0bddf11684931bd0b127e69171cbeafd355aed84c128c9"
+        ],
+        "inScopeTree": true,
+        "excluded": false
+      },
+      {
+        "name": "withdraw",
+        "selector": "0x2e1a7d4d",
+        "unitId": 0,
+        "leafHash": "0xd2ec147c7297a3315334568f03ecc79c21cce5461f8929f10b7be4be63fa87ad",
+        "proof": [
+          "0x975234f96a3b55d930a9f997ebd57eff3f2066b38016b481b380ac204c293c69",
+          "0xa212b8a41a59084310f0039a8f63efc269a3608992809f5b5026cace34b8be7d"
+        ],
+        "inScopeTree": true,
+        "excluded": false
+      },
+      {
+        "name": "sweep",
+        "selector": "0x35faa416",
+        "unitId": 0,
+        "leafHash": "0xfcb993c7e25637a97ab8b05386529ca9afdc9b9ecf31715048f660f960ce4bca",
+        "proof": [
+          "0x49aee6c7a02eff206910c202dd3262e721aa731e2316b9bba9c705e865214ea4",
+          "0x007c45abec075c1fee0bddf11684931bd0b127e69171cbeafd355aed84c128c9"
+        ],
+        "inScopeTree": true,
+        "excluded": true
+      },
+      {
+        "name": "flashLoan",
+        "selector": "0x2bd94e9c",
+        "unitId": 1,
+        "leafHash": "0x975234f96a3b55d930a9f997ebd57eff3f2066b38016b481b380ac204c293c69",
+        "proof": [
+          "0xd2ec147c7297a3315334568f03ecc79c21cce5461f8929f10b7be4be63fa87ad",
+          "0xa212b8a41a59084310f0039a8f63efc269a3608992809f5b5026cace34b8be7d"
+        ],
+        "inScopeTree": true,
+        "excluded": false
+      },
+      {
+        "name": "setFee",
+        "selector": "0x69fe0e2d",
+        "unitId": 2,
+        "leafHash": "0x89c3d08e2171819cef124ba705f90290b1721f50c15525502db74f1b28b5eed0",
+        "proof": [
+          "0x8c33936baca6f65f3decc88f636780dc2d41b35971008b20dfff96b842cfc33f",
+          "0xfcb993c7e25637a97ab8b05386529ca9afdc9b9ecf31715048f660f960ce4bca",
+          "0x007c45abec075c1fee0bddf11684931bd0b127e69171cbeafd355aed84c128c9"
+        ],
+        "inScopeTree": true,
+        "excluded": false
+      }
+    ],
+    "claimIds": [
+      "1",
+      "2"
+    ],
+    "bundles": [
+      {
+        "file": "s7-competing-claims-bundle-1.json",
+        "claimId": "1",
+        "evidenceHash": "0xfaf5513b40d12112541995654263ced32ccbbeb1eb7d0e54ee538a6dbf57f9fe"
+      },
+      {
+        "file": "s7-competing-claims-bundle-2.json",
+        "claimId": "2",
+        "evidenceHash": "0xa441f35eb9a95327e20c73e35fa273ebc3d8c5a1094e178e596bfe5c6b4cb7ab"
+      }
+    ],
+    "finishedAt": "2026-11-15T07:03:12.284Z"
+  }
+}

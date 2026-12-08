@@ -1,0 +1,2744 @@
+{
+  "id": "aavev2",
+  "name": "Aave V2",
+  "versionTemplate": "V2 · Ethereum main market · LendingPool revision {value}",
+  "versionRead": {
+    "method": "LENDINGPOOL_REVISION",
+    "abiKey": "aavev2-implementation",
+    "to": "aavev2",
+    "expect": "5"
+  },
+  "deploymentSource": "https://github.com/bgd-labs/aave-address-book/blob/6521e75801e53a710805b2cf4062bb961670f039/src/AaveV2Ethereum.sol",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-aavev2-2026-12-05.json",
+  "reportSummary": "reports/aavev2-sigmaprime-2021-01.summary.json",
+  "reportBindingPath": "(?!)",
+  "addressBook": {
+    "repo": "bgd-labs/aave-address-book",
+    "commit": "6521e75801e53a710805b2cf4062bb961670f039",
+    "file": "src/AaveV2Ethereum.sol",
+    "url": "https://github.com/bgd-labs/aave-address-book/blob/6521e75801e53a710805b2cf4062bb961670f039/src/AaveV2Ethereum.sol"
+  },
+  "contracts": [
+    {
+      "key": "aavev2",
+      "address": "0x7d2768dE32b0b80b7a3454c06BdAc94A69DDc7A9",
+      "addressBookName": "POOL",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aavev2-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/protocol/libraries/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aavev2-implementation",
+      "address": "0x02D84abD89Ee9DB409572f19B6e1596c301F3c81",
+      "addressBookName": "POOL_IMPL",
+      "role": "implementation",
+      "storage": "aavev2",
+      "compilationTarget": "src/contracts/protocol/lendingpool/LendingPool.sol:LendingPool"
+    },
+    {
+      "key": "aavev2-lib-reserve",
+      "address": "0xE58575ba47A348e3c2F9b7ec3EcCFBb189CcC6ec",
+      "role": "linked library",
+      "storage": "aavev2",
+      "linkedByKey": "aavev2-implementation",
+      "deploymentNote": "Library ReserveLogic, linked into the LendingPool implementation at this address (compilerSettings.libraries of its Sourcify verification); it runs by DELEGATECALL in the LendingPool storage.",
+      "compilationTarget": "contracts/protocol/libraries/logic/ReserveLogic.sol:ReserveLogic"
+    },
+    {
+      "key": "aavev2-lib-validation",
+      "address": "0x2fba77a9dD1CcA8c3B54Ce20191057EAa08402D6",
+      "role": "linked library",
+      "storage": "aavev2",
+      "linkedByKey": "aavev2-implementation",
+      "deploymentNote": "Library ValidationLogic, linked into the LendingPool implementation at this address (compilerSettings.libraries of its Sourcify verification); it runs by DELEGATECALL in the LendingPool storage.",
+      "compilationTarget": "src/contracts/protocol/libraries/logic/ValidationLogic.sol:ValidationLogic"
+    },
+    {
+      "key": "aavev2-lib-generic",
+      "address": "0xEae736E5D6560169f9285C62492f8a89fb4Ab790",
+      "role": "linked library",
+      "storage": "aavev2",
+      "linkedByKey": "aavev2-lib-validation",
+      "deploymentNote": "Library GenericLogic, linked into the ValidationLogic library at this address (compilerSettings.libraries of its Sourcify verification); it runs by DELEGATECALL in the LendingPool storage."
+    },
+    {
+      "key": "aavev2-configurator",
+      "address": "0x311Bb771e4F8952E6Da169b425E7e92d6Ac45756",
+      "addressBookName": "POOL_CONFIGURATOR",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aavev2-configurator-implementation",
+      "proxyKind": "eip1967",
+      "sourceRegistry": "blockscout",
+      "compilationTarget": "contracts/protocol/libraries/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aavev2-configurator-implementation",
+      "address": "0x246ca67522dF5895cD6cf8807Ec161954ea1bA61",
+      "addressBookName": "POOL_CONFIGURATOR_IMPL",
+      "role": "implementation",
+      "storage": "aavev2-configurator",
+      "compilationTarget": "src/v2EthPoolConfigurator/LendingPoolConfigurator/contracts/protocol/lendingpool/LendingPoolConfigurator.sol:LendingPoolConfigurator"
+    },
+    {
+      "key": "aavev2-addresses-provider",
+      "address": "0xB53C1a33016B2DC2fF3653530bfF1848a515c8c5",
+      "addressBookName": "POOL_ADDRESSES_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/protocol/configuration/LendingPoolAddressesProvider.sol:LendingPoolAddressesProvider"
+    },
+    {
+      "key": "aavev2-collateral-manager",
+      "address": "0xcc9632725266473ab5d42320E8Ae00437A1df3bB",
+      "addressBookName": "LENDING_POOL_COLLATERAL_MANAGER",
+      "role": "direct contract",
+      "storage": "aavev2",
+      "routingNote": "LendingPool.liquidationCall runs this contract by DELEGATECALL in the LendingPool storage: the LendingPool reads its address from LendingPoolAddressesProvider.getLendingPoolCollateralManager(), which names this address at the pinned block (two providers).",
+      "compilationTarget": "src/core/LendingPoolCollateralManager/LendingPoolCollateralManager/src/v2EthLendingPoolCollateralManager/LendingPoolCollateralManager/contracts/protocol/lendingpool/LendingPoolCollateralManager.sol:LendingPoolCollateralManager"
+    },
+    {
+      "key": "aavev2-oracle",
+      "address": "0xA50ba011c48153De246E5192C8f9258A2ba79Ca9",
+      "addressBookName": "ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "AaveOracle.sol:AaveOracle"
+    },
+    {
+      "key": "aavev2-lending-rate-oracle",
+      "address": "0x8A32f49FFbA88aba6EFF96F45D8BD1D4b3f35c7D",
+      "addressBookName": "LENDING_RATE_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "LendingRateOracle.sol:LendingRateOracle"
+    },
+    {
+      "key": "aavev2-data-provider",
+      "address": "0x057835Ad21a177dbdd3090bB1CAE03EaCF78Fc6d",
+      "addressBookName": "AAVE_PROTOCOL_DATA_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/misc/AaveProtocolDataProvider.sol:AaveProtocolDataProvider"
+    },
+    {
+      "key": "aavev2-addresses-provider-registry",
+      "address": "0x52D306e36E3B6B02c153d0266ff0f85d18BCD413",
+      "addressBookName": "POOL_ADDRESSES_PROVIDER_REGISTRY",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "browser/tests/Untitled.sol:LendingPoolAddressesProviderRegistry"
+    },
+    {
+      "key": "aavev2-incentives-controller",
+      "address": "0xd784927Ff2f95ba542BfC824c8a8a98F3495f6b5",
+      "addressBookName": "DEFAULT_INCENTIVES_CONTROLLER",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aavev2-incentives-controller-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aavev2-incentives-controller-implementation",
+      "address": "0xD9ED413bCF58c266F95fE6BA63B13cf79299CE31",
+      "role": "implementation",
+      "storage": "aavev2-incentives-controller",
+      "compilationTarget": "contracts/incentives/StakedTokenIncentivesController.sol:StakedTokenIncentivesController"
+    },
+    {
+      "key": "aavev2-rates-factory",
+      "address": "0xbD37610BBB1ddc2a22797F7e3f531B59902b7bA7",
+      "addressBookName": "RATES_FACTORY",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aavev2-rates-factory-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/contracts/transparent-proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy"
+    },
+    {
+      "key": "aavev2-rates-factory-implementation",
+      "address": "0xe20c172cC966Db632af50D8740583b091c8cEd80",
+      "role": "implementation",
+      "storage": "aavev2-rates-factory",
+      "compilationTarget": "src/v2-config-engine/V2RateStrategyFactory.sol:V2RateStrategyFactory"
+    },
+    {
+      "key": "aavev2-config-engine",
+      "address": "0x9eCed0293e7B73CFf4a2b4F9C82aAc8346158bd9",
+      "addressBookName": "CONFIG_ENGINE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/v2-config-engine/AaveV2ConfigEngine.sol:AaveV2ConfigEngine"
+    },
+    {
+      "key": "aavev2-paraswap-debt-swap-adapter",
+      "address": "0xAf5c88245CD02Ff3DF332EF1E1FfD5bc5D1d87cd",
+      "addressBookName": "DEBT_SWAP_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/ParaSwapDebtSwapAdapterV2.sol:ParaSwapDebtSwapAdapterV2"
+    },
+    {
+      "key": "aavev2-migration-helper",
+      "address": "0xd417D34D7aAf70B24FbC6b36808E3396c991C5e4",
+      "addressBookName": "MIGRATION_HELPER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/MigrationHelperMainnet.sol:MigrationHelperMainnet"
+    },
+    {
+      "key": "aavev2-paraswap-repay-adapter",
+      "address": "0x80Aca0C645fEdABaa20fd2Bf0Daf57885A309FE6",
+      "addressBookName": "REPAY_WITH_COLLATERAL_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ParaSwapRepayAdapter.sol:ParaSwapRepayAdapter"
+    },
+    {
+      "key": "aavev2-paraswap-liquidity-swap-adapter",
+      "address": "0x135896DE8421be2ec868E0b811006171D9df802A",
+      "addressBookName": "SWAP_COLLATERAL_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ParaSwapLiquiditySwapAdapter.sol:ParaSwapLiquiditySwapAdapter"
+    },
+    {
+      "key": "aavev2-ui-pool-data-provider",
+      "address": "0x00e50FAB64eBB37b87df06Aa46b8B35d5f1A4e1A",
+      "addressBookName": "UI_POOL_DATA_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/misc/UiPoolDataProviderV2V3.sol:UiPoolDataProviderV2V3"
+    },
+    {
+      "key": "aavev2-wallet-balance-provider",
+      "address": "0x8E8dAd5409E0263a51C0aB5055dA66Be28cFF922",
+      "addressBookName": "WALLET_BALANCE_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/misc/WalletBalanceProvider.sol:WalletBalanceProvider"
+    },
+    {
+      "key": "aavev2-weth-gateway",
+      "address": "0xa0d9C1E9E48Ca30c8d8C3B5D69FF5dc1f6DFfC24",
+      "addressBookName": "WETH_GATEWAY",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/WrappedTokenGatewayV2.sol:WrappedTokenGatewayV2"
+    },
+    {
+      "key": "aavev2-clinic-steward",
+      "address": "0x6A14eBe9A934c8EFE15C3811a999149472876b56",
+      "addressBookName": "CLINIC_STEWARD",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/maintenance/ClinicStewardV2.sol:ClinicStewardV2"
+    },
+    {
+      "key": "aavev2-emission-manager-executor",
+      "address": "0xEE56e2B3D491590B5b31738cC34d5232F378a8D5",
+      "addressBookName": "EMISSION_MANAGER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Executor.sol:Executor"
+    },
+    {
+      "key": "aavev2-atoken-impl-usdt",
+      "address": "0x9651F64Bd77550691EB2AeEb58188CB67F005902",
+      "role": "deployment class",
+      "storage": "Per-reserve aToken implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0x2CDE0f77CF5d54e9417480a8611AA2fEcD56BbD9"
+        }
+      ],
+      "routingNote": "aToken implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 2 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (USDT, RAI). The EIP-1967 slot of each reserve's aToken proxy names its own deployment (enumeration reserve-tokens). This entry is the USDT deployment.",
+      "compilationTarget": "src/contracts/v2EthAToken/AToken/@aave/protocol-v2/contracts/protocol/tokenization/AToken.sol:AToken"
+    },
+    {
+      "key": "aavev2-atoken-impl-wbtc",
+      "address": "0x5c7b3F858F8fBb4d1Fc525d51f82Cb5715c68c27",
+      "role": "implementation template",
+      "storage": "Per-reserve aToken implementation of the WBTC reserve (no storage of its own)",
+      "compilationTarget": "src/core/AToken/AToken/@aave/protocol-v2/contracts/protocol/tokenization/AToken.sol:AToken"
+    },
+    {
+      "key": "aavev2-atoken-impl-weth",
+      "address": "0x541dCd3F00Bcd1A683cc73E1b2A8693b602201f4",
+      "role": "deployment class",
+      "storage": "Per-reserve aToken implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0x1cC1cF0AfE797b96bd66a194F0Bf2f37040Bf326"
+        },
+        {
+          "address": "0x66706cEfeBd6268D853bA5112a3E9e99eF476d08"
+        },
+        {
+          "address": "0xc84E16357b4204523a80E9e4c0cFc8f8EC1613d3"
+        },
+        {
+          "address": "0x7b2a3CF972C3193F26CdeC6217D27379b6417bD0"
+        },
+        {
+          "address": "0x491bEF802bFD56Ddee8410F6190025f802a75ef2"
+        },
+        {
+          "address": "0x6BF3D969B9Cdf277d17f9B7787B1223Ab07b47d6"
+        },
+        {
+          "address": "0x7590dCc7AE7Ce770C1243808ddf5677cBd913257"
+        },
+        {
+          "address": "0xeDa678212EB1E9694fC1455b2426c7aF30f69Bd5"
+        },
+        {
+          "address": "0x1C050bCa8BAbe53Ef769d0d2e411f556e1a27E7B"
+        },
+        {
+          "address": "0xd78037ED778ec3E2FCDb03B622c42d2F1B66D469"
+        },
+        {
+          "address": "0xE994d6d8595741a6245bC3197fD66C10a3E75C5f"
+        },
+        {
+          "address": "0x3FC5bBafE3285257CCe2Ede6736F153F78274e67"
+        },
+        {
+          "address": "0xEa90db312783e45B98502f55a62a81a924F8D492"
+        },
+        {
+          "address": "0x333660C060F56Fcb5DE92dfEB3EbaF3F1834b04f"
+        },
+        {
+          "address": "0x00c92Eb9eba1e4F90233B5e4c846A97dDACE0F5B"
+        },
+        {
+          "address": "0xB5AE2299c71aFFDc2dAd3B53974D56d5651FDD35"
+        }
+      ],
+      "routingNote": "aToken implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 17 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (WETH, YFI, UNI, BUSD, DAI, LINK, MKR, sUSD, TUSD, USDC, CRV, GUSD, BAL, xSUSHI, USDP, DPI, FRAX). The EIP-1967 slot of each reserve's aToken proxy names its own deployment (enumeration reserve-tokens). This entry is the WETH deployment.",
+      "compilationTarget": "@aave/protocol-v2/contracts/protocol/tokenization/AToken.sol:AToken"
+    },
+    {
+      "key": "aavev2-atoken-impl-zrx",
+      "address": "0x019Ff0619e1D8Cd2d550940eC743fDE6d268AfE2",
+      "role": "deployment class",
+      "storage": "Per-reserve aToken implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0xDa5E8e1C3596D3Cc11a4dd5aD66b8f03B5410F8C"
+        },
+        {
+          "address": "0x651DBDe0E965cB0f8fe912c1b7a646a8F9b727D8"
+        },
+        {
+          "address": "0x42e7Aa661a08cC3cC93fe6dBDfD0Be0165D56411"
+        },
+        {
+          "address": "0xaaebd2881b7911A5d001425981FfeCC9051B3F38"
+        },
+        {
+          "address": "0x773B83931B1D06ABF0C108CB0193C7E53ef8Da9B"
+        },
+        {
+          "address": "0x665136da95F0ffA126Fd7b4233aeD52aFd3Ec45f"
+        },
+        {
+          "address": "0xa212E747EbA1435BdEc511D3Cab342E423EAdC02"
+        }
+      ],
+      "routingNote": "aToken implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 8 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (ZRX, AAVE, BAT, ENJ, KNC, MANA, REN, SNX). The EIP-1967 slot of each reserve's aToken proxy names its own deployment (enumeration reserve-tokens). This entry is the ZRX deployment.",
+      "compilationTarget": "contracts/protocol/tokenization/AToken.sol:AToken"
+    },
+    {
+      "key": "aavev2-atoken-impl-renfil",
+      "address": "0x5CAF29fD8efbe4ED0cfc43A8a211B276E9889583",
+      "role": "implementation template",
+      "storage": "Per-reserve aToken implementation of the renFIL reserve (no storage of its own)",
+      "sourceRegistry": "blockscout",
+      "compilationTarget": "contracts/protocol/tokenization/AToken.sol:AToken"
+    },
+    {
+      "key": "aavev2-atoken-impl-ampl",
+      "address": "0x1F32642b216d19DAEb1531862647195a626F4193",
+      "role": "implementation template",
+      "storage": "Per-reserve aToken implementation of the AMPL reserve (no storage of its own)",
+      "compilationTarget": "src/etherscan/1_0x6fBC3BE5ee5273598d1491D41bB45F6d05a7541A/AAmplToken/contracts/protocol/tokenization/ampl/AAmplToken.sol:AAmplToken"
+    },
+    {
+      "key": "aavev2-atoken-impl-fei",
+      "address": "0xAcF35Af93a65904C50ED93dfb010bAAdEBb4ccF0",
+      "role": "implementation template",
+      "storage": "Per-reserve aToken implementation of the FEI reserve (no storage of its own)",
+      "compilationTarget": "contracts/protocol/tokenization/AToken.sol:AToken"
+    },
+    {
+      "key": "aavev2-atoken-impl-steth",
+      "address": "0xbd233D4ffdAA9B7d1d3E6b18CCcb8D091142893a",
+      "role": "implementation template",
+      "storage": "Per-reserve aToken implementation of the stETH reserve (no storage of its own)",
+      "compilationTarget": "contracts/protocol/tokenization/lido/AStETH.sol:AStETH"
+    },
+    {
+      "key": "aavev2-atoken-impl-ens",
+      "address": "0xB2f4Fb41F01CdeF7c10F0e8aFbeB3cFA79d1686F",
+      "role": "implementation template",
+      "storage": "Per-reserve aToken implementation of the ENS reserve (no storage of its own)",
+      "compilationTarget": "contracts/protocol/tokenization/DelegationAwareAToken.sol:DelegationAwareAToken"
+    },
+    {
+      "key": "aavev2-atoken-impl-ust",
+      "address": "0x6C35faC782Be2Db776cdF777196a47916806892b",
+      "role": "deployment class",
+      "storage": "Per-reserve aToken implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0x0e9134467A273De42BE82D8764BF1E9cC0e0c8Ba"
+        },
+        {
+          "address": "0x893E606358205AD994e610ad48e8aEF98aEadDbe"
+        }
+      ],
+      "routingNote": "aToken implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 3 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (UST, CVX, LUSD). The EIP-1967 slot of each reserve's aToken proxy names its own deployment (enumeration reserve-tokens). This entry is the UST deployment.",
+      "compilationTarget": "contracts/protocol/tokenization/AToken.sol:AToken"
+    },
+    {
+      "key": "aavev2-atoken-impl-one-inch",
+      "address": "0x130FBED7dBA2b370f0F93b0Caea2cfD9b811D66D",
+      "role": "implementation template",
+      "storage": "Per-reserve aToken implementation of the ONE_INCH reserve (no storage of its own)",
+      "compilationTarget": "src/AToken.sol:AToken"
+    },
+    {
+      "key": "aavev2-vdebt-impl-usdt",
+      "address": "0x99E81EDbcab512d393638C087fD29c3DC6c9B00E",
+      "role": "deployment class",
+      "storage": "Per-reserve variable debt token implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0x52fdFB1157878f540DCB961561ce5F3b0bbe6f80"
+        },
+        {
+          "address": "0xDddE1FA049209Bc24B69D5fa316a56EfeC918D79"
+        },
+        {
+          "address": "0x8FEBfb5EaF456C1A420c0522DbC6ddbfb105e131"
+        },
+        {
+          "address": "0x7681A51C93465f8e4f7B15bBE74C5F621B2d8396"
+        },
+        {
+          "address": "0xCFC5923024E782Cb2862520CCfFD48Ad24e7825a"
+        },
+        {
+          "address": "0x3F87b818f94F3cC21e47FD3Bf015E8D8183A3E08"
+        },
+        {
+          "address": "0x8e12Af1ef540D740C5822799776a2Fd2730F8d06"
+        },
+        {
+          "address": "0x5a11383F867137781C205Fe334B148E697e18637"
+        },
+        {
+          "address": "0xB421eBfd0854705696B0bD1cc3BB53891eC4416B"
+        },
+        {
+          "address": "0xD0fe84864a9d599AEd7D77f16D9ac196E57eCE79"
+        },
+        {
+          "address": "0x1f57Cc62113C3a6346882DcF3Ed49120411ac2d2"
+        },
+        {
+          "address": "0x4aBF3e82D5f45A8D8E8C48B544bcA562e20EE2ff"
+        },
+        {
+          "address": "0x6C179Cc11aEe78e87c63d1c61B8602FaD6a1655d"
+        },
+        {
+          "address": "0x8133267827F41902d32F6f9d8D6aAAF080f2aF8F"
+        },
+        {
+          "address": "0x36166a0B13759632365d28dfe69f3f4e5974BAfB"
+        },
+        {
+          "address": "0x42F7895b2CA1F9870574958cF2BF6879d445F1a3"
+        },
+        {
+          "address": "0xc67c18F4620e003c78fd041Fb5172Cb20642FD47"
+        }
+      ],
+      "routingNote": "variable debt token implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 18 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (USDT, WBTC, WETH, YFI, UNI, BUSD, DAI, LINK, MKR, sUSD, TUSD, USDC, GUSD, BAL, xSUSHI, RAI, USDP, FRAX). The EIP-1967 slot of each reserve's variable debt token proxy names its own deployment (enumeration reserve-tokens). This entry is the USDT deployment.",
+      "compilationTarget": "@aave/protocol-v2/contracts/protocol/tokenization/VariableDebtToken.sol:VariableDebtToken"
+    },
+    {
+      "key": "aavev2-vdebt-impl-zrx",
+      "address": "0xBbf8C6fEeE29B0E803a3BA278B5abaB69c4cCa03",
+      "role": "deployment class",
+      "storage": "Per-reserve variable debt token implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0xa65329a5a62aB12338ACA9Cc82D42EA925D92a1f"
+        },
+        {
+          "address": "0xd241FEADA3B30378A60E754714cE764eF6bbeE60"
+        },
+        {
+          "address": "0xB2d271F2f861a585107AE5Ed94bf8F1E11eA9C8a"
+        },
+        {
+          "address": "0xe14c1bAe8249F470877F8B913657AAE57d9e8cd7"
+        },
+        {
+          "address": "0xDBC1Fa9204eaE23Eeb772eDB17129a9C525FDdAD"
+        },
+        {
+          "address": "0x151d8cf7C9E0d458C735a1cC7DA1bE0F102E207f"
+        },
+        {
+          "address": "0x224c9D333fD3E9cECD5C57605ce1a17BA35251a7"
+        },
+        {
+          "address": "0xCBd8e12555aE7949dC4AEa3A33385E25bfc4E0b2"
+        }
+      ],
+      "routingNote": "variable debt token implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 9 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (ZRX, AAVE, BAT, ENJ, KNC, MANA, REN, SNX, CRV). The EIP-1967 slot of each reserve's variable debt token proxy names its own deployment (enumeration reserve-tokens). This entry is the ZRX deployment.",
+      "compilationTarget": "contracts/protocol/tokenization/VariableDebtToken.sol:VariableDebtToken"
+    },
+    {
+      "key": "aavev2-vdebt-impl-renfil",
+      "address": "0x4B20f007d0c1567Ca8a6e80B8a8EE19Ac59C6a08",
+      "role": "deployment class",
+      "storage": "Per-reserve variable debt token implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0x174Cb5DEa424f96836F507665C4522dB55e43eD2"
+        },
+        {
+          "address": "0x1DdcF68f4C2600CBE534212765F964342a2faf02"
+        }
+      ],
+      "routingNote": "variable debt token implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 3 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (renFIL, DPI, FEI). The EIP-1967 slot of each reserve's variable debt token proxy names its own deployment (enumeration reserve-tokens). This entry is the renFIL deployment.",
+      "compilationTarget": "contracts/protocol/tokenization/VariableDebtToken.sol:VariableDebtToken"
+    },
+    {
+      "key": "aavev2-vdebt-impl-ampl",
+      "address": "0x3A38bbc6438d2CE2a9e8F116F315a23433755947",
+      "role": "implementation template",
+      "storage": "Per-reserve variable debt token implementation of the AMPL reserve (no storage of its own)",
+      "compilationTarget": "contracts/protocol/tokenization/ampl/AmplVariableDebtToken.sol:AmplVariableDebtToken"
+    },
+    {
+      "key": "aavev2-vdebt-impl-steth",
+      "address": "0xDe2c414b671d2DB93617D1592f0490c13674de24",
+      "role": "implementation template",
+      "storage": "Per-reserve variable debt token implementation of the stETH reserve (no storage of its own)",
+      "compilationTarget": "contracts/protocol/tokenization/lido/VariableDebtStETH.sol:VariableDebtStETH"
+    },
+    {
+      "key": "aavev2-vdebt-impl-ens",
+      "address": "0x2386694b2696015dB1a511AB9cD310e800F93055",
+      "role": "implementation template",
+      "storage": "Per-reserve variable debt token implementation of the ENS reserve (no storage of its own)",
+      "compilationTarget": "contracts/protocol/tokenization/VariableDebtToken.sol:VariableDebtToken"
+    },
+    {
+      "key": "aavev2-vdebt-impl-ust",
+      "address": "0xd8aBEdc9CE320752e77C4A8706E64212EdE834B9",
+      "role": "deployment class",
+      "storage": "Per-reserve variable debt token implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0xa2eC40E5e60d71144e16C92A4C78F8b38FEA7877"
+        },
+        {
+          "address": "0xEB1cfEF24F5B9d287F702AC6EbD301E606936B54"
+        }
+      ],
+      "routingNote": "variable debt token implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 3 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (UST, CVX, LUSD). The EIP-1967 slot of each reserve's variable debt token proxy names its own deployment (enumeration reserve-tokens). This entry is the UST deployment.",
+      "compilationTarget": "contracts/protocol/tokenization/VariableDebtToken.sol:VariableDebtToken"
+    },
+    {
+      "key": "aavev2-vdebt-impl-one-inch",
+      "address": "0x4d3707566Ee8a0ed6DE424a262050C7587da8152",
+      "role": "implementation template",
+      "storage": "Per-reserve variable debt token implementation of the ONE_INCH reserve (no storage of its own)",
+      "compilationTarget": "src/varDebt.sol:VariableDebtToken"
+    },
+    {
+      "key": "aavev2-sdebt-impl-usdt",
+      "address": "0xC61262D6ad449AC09B4087f46391Dd9A26b5888B",
+      "role": "deployment class",
+      "storage": "Per-reserve stable debt token implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0x4f279f2046870F77cd9Ce63497f8A2D8689ef804"
+        },
+        {
+          "address": "0xEd14b4E51B04d4d0211474a721F77C0817166c2f"
+        },
+        {
+          "address": "0xffaCA447191d8196C8Cf96E5912b732063DE4307"
+        },
+        {
+          "address": "0x54f514CA167e1fc19231dA9a48bB7AA6ffe4F10d"
+        },
+        {
+          "address": "0x49B6645a9aa05f1Be24893136100467276399470"
+        },
+        {
+          "address": "0xb44Fe5fA7A8fcF508984bE58bA807A22343B4493"
+        },
+        {
+          "address": "0x0fB427f800C5E39E7d8029e19F515300d4bb22C2"
+        },
+        {
+          "address": "0x22a8FD718924ab2f9dd4D0326DD8ab99Ef21D0b3"
+        },
+        {
+          "address": "0x1B80694AF3D4e617c747423f992F532B8baE098b"
+        },
+        {
+          "address": "0xe0bf71fF662e8bbeb911ACEa765f4b8be052F59b"
+        },
+        {
+          "address": "0xC4CFCE0b16199818Ad942a87902C9172ba005022"
+        },
+        {
+          "address": "0x6F4B277366e10F68003A0a65Ef8f118f3D60B67E"
+        },
+        {
+          "address": "0x00C15a6aaF1e48763B53A9dc8D2077551BA45Fee"
+        },
+        {
+          "address": "0x8DFF7Fda82976452b6FB957F549944e7af7A3e6F"
+        },
+        {
+          "address": "0x1363602E58e25929A15bE194a3D505Fd6F8BE751"
+        }
+      ],
+      "routingNote": "stable debt token implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 16 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (USDT, WBTC, WETH, ZRX, UNI, BAT, DAI, ENJ, KNC, LINK, MANA, MKR, REN, TUSD, USDC, LUSD). The EIP-1967 slot of each reserve's stable debt token proxy names its own deployment (enumeration reserve-tokens). This entry is the USDT deployment.",
+      "compilationTarget": "src/v2EthStableDebtToken/StableDebtToken/contracts/protocol/tokenization/StableDebtToken.sol:StableDebtToken"
+    },
+    {
+      "key": "aavev2-sdebt-impl-yfi",
+      "address": "0x802Bb38676B6E79C393a3E3EC73b8Af63578188a",
+      "role": "deployment class",
+      "storage": "Per-reserve stable debt token implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0xDFD091e40E79E06F7298bD09A652f3a739f457Bd"
+        },
+        {
+          "address": "0x8A36603a2a66182C9f1F81d22B7B95ff8DEeD432"
+        },
+        {
+          "address": "0x42321d7f519E9Bf2163B7B1685D379BC07A59C38"
+        },
+        {
+          "address": "0x49EfDDb938a77C78816eF9f9B7F811C16611FdFD"
+        },
+        {
+          "address": "0x288672D311Da6edC89765204A6d309701e7289d4"
+        },
+        {
+          "address": "0xEddC66EB4a0aD3be434cBb1c2E7d17cE805D7a28"
+        },
+        {
+          "address": "0x58571484BD57a87E359e46F82dFa9D13087b24a0"
+        }
+      ],
+      "routingNote": "stable debt token implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 8 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (YFI, AAVE, BUSD, SNX, sUSD, CRV, GUSD, BAL). The EIP-1967 slot of each reserve's stable debt token proxy names its own deployment (enumeration reserve-tokens). This entry is the YFI deployment.",
+      "compilationTarget": "contracts/protocol/tokenization/StableDebtToken.sol:StableDebtToken"
+    },
+    {
+      "key": "aavev2-sdebt-impl-xsushi",
+      "address": "0x0fF2eC6F80F83A54746DB9b9ac7F40ADBEfb3dB4",
+      "role": "deployment class",
+      "storage": "Per-reserve stable debt token implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0xf22b80D58a7cCDEd772E0997AE90a6C77940B051"
+        },
+        {
+          "address": "0x9C3440F4aACA3312b632bE4A07C0f97B15c31c8b"
+        },
+        {
+          "address": "0x0f2d35d52a65c4CC98e345C3B478E75f7E4B9c2a"
+        },
+        {
+          "address": "0x7E3Ddfceef69bEC3A38Fc9AE8D7A8c46D7788C6b"
+        },
+        {
+          "address": "0x1B669D5034143E272b5Ff548f2878735A2F3505A"
+        }
+      ],
+      "routingNote": "stable debt token implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 6 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (xSUSHI, renFIL, USDP, DPI, FRAX, FEI). The EIP-1967 slot of each reserve's stable debt token proxy names its own deployment (enumeration reserve-tokens). This entry is the xSUSHI deployment.",
+      "compilationTarget": "contracts/protocol/tokenization/StableDebtToken.sol:StableDebtToken"
+    },
+    {
+      "key": "aavev2-sdebt-impl-rai",
+      "address": "0xf37E202E587c6f63FD70F35C24Eb7f818CC5d01A",
+      "role": "implementation template",
+      "storage": "Per-reserve stable debt token implementation of the RAI reserve (no storage of its own)",
+      "compilationTarget": "StableDebtToken.sol:StableDebtToken"
+    },
+    {
+      "key": "aavev2-sdebt-impl-ampl",
+      "address": "0x0e8f4fc4c261d454b13C74507Bce8C38AA990361",
+      "role": "implementation template",
+      "storage": "Per-reserve stable debt token implementation of the AMPL reserve (no storage of its own)",
+      "compilationTarget": "contracts/protocol/tokenization/ampl/AmplStableDebtToken.sol:AmplStableDebtToken"
+    },
+    {
+      "key": "aavev2-sdebt-impl-steth",
+      "address": "0x8180949ac41EF18e844ff8dafE604a195d86Aea9",
+      "role": "implementation template",
+      "storage": "Per-reserve stable debt token implementation of the stETH reserve (no storage of its own)",
+      "compilationTarget": "contracts/protocol/tokenization/lido/StableDebtStETH.sol:StableDebtStETH"
+    },
+    {
+      "key": "aavev2-sdebt-impl-ens",
+      "address": "0x5746b5b6650Dd8d9B1d9D1bbf5E7f23e9761183F",
+      "role": "deployment class",
+      "storage": "Per-reserve stable debt token implementation (no storage of its own; it runs in each reserve token proxy)",
+      "sameSource": [
+        {
+          "address": "0x107ed1832647436a0D39F09e65f4aA920242C0BB"
+        },
+        {
+          "address": "0x10638C31Daeee246f0026f7174E1f30fB17010F5"
+        }
+      ],
+      "routingNote": "stable debt token implementation of one Aave V2 reserve each: the same verified sources, compiler and settings are deployed at 3 addresses with different constructor arguments (the reserve's pool, underlying asset and treasury), one per reserve (ENS, UST, CVX). The EIP-1967 slot of each reserve's stable debt token proxy names its own deployment (enumeration reserve-tokens). This entry is the ENS deployment.",
+      "compilationTarget": "contracts/protocol/tokenization/StableDebtToken.sol:StableDebtToken"
+    },
+    {
+      "key": "aavev2-sdebt-impl-one-inch",
+      "address": "0x9C2114Bf70774C36E9b8d6c790c9C14FF0d6799E",
+      "role": "implementation template",
+      "storage": "Per-reserve stable debt token implementation of the ONE_INCH reserve (no storage of its own)",
+      "compilationTarget": "src/stableDebt.sol:StableDebtToken"
+    },
+    {
+      "key": "aavev2-reserve-token-proxy",
+      "address": "0x3Ed3B47Dd13EC9a98b44e6204A523E766B225811",
+      "addressBookName": "USDT_A_TOKEN",
+      "role": "proxy class",
+      "storage": "Per-reserve token storage; the sample instance is the USDT aToken proxy",
+      "proxyOf": "aavev2-atoken-impl-usdt",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "aavev2-atoken-impl-usdt",
+        "aavev2-atoken-impl-wbtc",
+        "aavev2-atoken-impl-weth",
+        "aavev2-atoken-impl-zrx",
+        "aavev2-atoken-impl-renfil",
+        "aavev2-atoken-impl-ampl",
+        "aavev2-atoken-impl-fei",
+        "aavev2-atoken-impl-steth",
+        "aavev2-atoken-impl-ens",
+        "aavev2-atoken-impl-ust",
+        "aavev2-atoken-impl-one-inch",
+        "aavev2-vdebt-impl-usdt",
+        "aavev2-vdebt-impl-zrx",
+        "aavev2-vdebt-impl-renfil",
+        "aavev2-vdebt-impl-ampl",
+        "aavev2-vdebt-impl-steth",
+        "aavev2-vdebt-impl-ens",
+        "aavev2-vdebt-impl-ust",
+        "aavev2-vdebt-impl-one-inch",
+        "aavev2-sdebt-impl-usdt",
+        "aavev2-sdebt-impl-yfi",
+        "aavev2-sdebt-impl-xsushi",
+        "aavev2-sdebt-impl-rai",
+        "aavev2-sdebt-impl-ampl",
+        "aavev2-sdebt-impl-steth",
+        "aavev2-sdebt-impl-ens",
+        "aavev2-sdebt-impl-one-inch"
+      ],
+      "sampleNote": "InitializableImmutableAdminUpgradeabilityProxy (solc 0.6.12): all 111 reserve token proxies of the 37 reserves (aToken, stable debt token and variable debt token of each) have this runtime; the LendingPoolConfigurator deployed each one when the reserve was listed. Sample: the USDT_A_TOKEN proxy.",
+      "instances": {
+        "enumeration": "reserve-tokens"
+      },
+      "compilationTarget": "contracts/protocol/libraries/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aavev2-feed-usdt",
+      "address": "0xCB45B5c861a6468145b1720A620C38f55f736B74",
+      "addressBookName": "USDT_ORACLE",
+      "role": "deployment class",
+      "storage": "self",
+      "sameSource": [
+        {
+          "address": "0x190be7269f53b4C3d8057b8c7a058A750ded1356",
+          "addressBookNames": [
+            "BUSD_ORACLE"
+          ]
+        },
+        {
+          "address": "0x53a7856Cb3092E9c7C2c50e05E5b24462B7B9698",
+          "addressBookNames": [
+            "DAI_ORACLE"
+          ]
+        },
+        {
+          "address": "0x0B9a09cc52afc0d38ACcbd649aca1Da299d34454",
+          "addressBookNames": [
+            "USDC_ORACLE"
+          ]
+        },
+        {
+          "address": "0x774a7BC8b395A3F9879197D21cF6e7c6a2639937",
+          "addressBookNames": [
+            "UST_ORACLE"
+          ]
+        }
+      ],
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset). The same verified source, compiler and settings are deployed at 5 addresses with different constructor arguments; this entry is the USDT_ORACLE deployment.",
+      "compilationTarget": "lib/cl-synchronicity-price-adapter/src/contracts/CLSynchronicityPriceAdapterBaseToPeg.sol:CLSynchronicityPriceAdapterBaseToPeg"
+    },
+    {
+      "key": "aavev2-rate-strategy-usdt",
+      "address": "0x8A50d613d683c1c381aA027c4d922aE55Fd8A3B3",
+      "addressBookName": "USDT_INTEREST_RATE_STRATEGY",
+      "role": "deployment class",
+      "storage": "self",
+      "sameSource": [
+        {
+          "address": "0xdbcea77E2C4A0e6158a7555C249f28A8Da449178",
+          "addressBookNames": [
+            "WBTC_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x2D8A2d50D3158085180D32A9C0655b13bce81f22",
+          "addressBookNames": [
+            "WETH_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x2c206fa2127aB7f1CE3dc987daf683Ed5B9CF069",
+          "addressBookNames": [
+            "YFI_INTEREST_RATE_STRATEGY",
+            "LINK_INTEREST_RATE_STRATEGY",
+            "MKR_INTEREST_RATE_STRATEGY",
+            "CVX_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x6d457dbeEeF5512EaED999A89091a47aFDe93DE8",
+          "addressBookNames": [
+            "ZRX_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x87cCa171a2125efca9868F9Bc1FfD7B7c80dC5a3",
+          "addressBookNames": [
+            "UNI_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x91773a61759398d33C252F25A38DA77a51e0c9Ff",
+          "addressBookNames": [
+            "BAT_INTEREST_RATE_STRATEGY",
+            "MANA_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x2821B41F1fA07c0270A3f0de91B24B9766F312FD",
+          "addressBookNames": [
+            "BUSD_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x54bE9DB9E111EBCe28c702825154f8c49e1eE93E",
+          "addressBookNames": [
+            "DAI_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0xB0bC8B96Ac67E00CD652021647AFa6Ef9ACA9b6D",
+          "addressBookNames": [
+            "ENJ_INTEREST_RATE_STRATEGY",
+            "KNC_INTEREST_RATE_STRATEGY",
+            "REN_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x6855E5544Cd803BF24c9612b3F12C009116B0ee1",
+          "addressBookNames": [
+            "SNX_INTEREST_RATE_STRATEGY",
+            "xSUSHI_INTEREST_RATE_STRATEGY",
+            "USDP_INTEREST_RATE_STRATEGY",
+            "FRAX_INTEREST_RATE_STRATEGY",
+            "ENS_INTEREST_RATE_STRATEGY",
+            "ONE_INCH_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x1dbdD67B0EfD9C9C03bD6d2b8B3fD8191481d929",
+          "addressBookNames": [
+            "sUSD_INTEREST_RATE_STRATEGY",
+            "AMPL_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0xa7f107CEB25bd5bB8f6C91451c4d3f728bdAb40e",
+          "addressBookNames": [
+            "TUSD_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x013cDe9e76Fd7Cab355b9f884ad8EE4Ccb781278",
+          "addressBookNames": [
+            "USDC_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x35FE8C9924718f286463e659be35b4122eEe907F",
+          "addressBookNames": [
+            "CRV_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0xE85Bf1E770bc3dC52A25594C2c16059a01aA8406",
+          "addressBookNames": [
+            "GUSD_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0xB9ef53a48b1baD6415144262bB41F4a4EE2CD3F3",
+          "addressBookNames": [
+            "BAL_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x7B3217A81D1ADe9B0666feA260228102E8105e99",
+          "addressBookNames": [
+            "RAI_INTEREST_RATE_STRATEGY",
+            "UST_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x23A6A30F7301607b9bf0a577b0DDBD07920260C7",
+          "addressBookNames": [
+            "DPI_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0x77285e3CDD9a3CA67aEd9a3d7A3837bEbA0DBDdE",
+          "addressBookNames": [
+            "FEI_INTEREST_RATE_STRATEGY"
+          ]
+        },
+        {
+          "address": "0xD1A5d3eBf991293f0558268b03bca40976636DF4",
+          "addressBookNames": [
+            "LUSD_INTEREST_RATE_STRATEGY"
+          ]
+        }
+      ],
+      "routingNote": "Interest rate strategy the LendingPool reads for the reserve (ReserveData.interestRateStrategyAddress). The same verified source, compiler and settings are deployed at 21 addresses with different constructor arguments; this entry is the USDT_INTEREST_RATE_STRATEGY deployment.",
+      "compilationTarget": "src/dependencies/DefaultReserveInterestRateStrategy.sol:DefaultReserveInterestRateStrategy"
+    },
+    {
+      "key": "aavev2-feed-wbtc",
+      "address": "0xFD858c8bC5ac5e10f01018bC78471bb0DC392247",
+      "addressBookName": "WBTC_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/CLSynchronicityPriceAdapterPegToBase.sol:CLSynchronicityPriceAdapterPegToBase"
+    },
+    {
+      "key": "aavev2-feed-yfi",
+      "address": "0x949E6a1C7c20409b20faa3eA20cEf8ceC16B41F5",
+      "addressBookName": "YFI_ORACLE",
+      "role": "deployment class",
+      "storage": "self",
+      "sameSource": [
+        {
+          "address": "0xb7C850e4AfCeCbf4532A44AE610156E346CFa209",
+          "addressBookNames": [
+            "ZRX_ORACLE"
+          ]
+        },
+        {
+          "address": "0x67E0E09914089d7F50D0dCb55A85C9606A29008e",
+          "addressBookNames": [
+            "ENJ_ORACLE"
+          ]
+        },
+        {
+          "address": "0x2178B420243Fd8934a500f915112dbF07C4356FA",
+          "addressBookNames": [
+            "KNC_ORACLE"
+          ]
+        },
+        {
+          "address": "0x054B1406B06A5FA6eCcfa04f2EFB9F621d454089",
+          "addressBookNames": [
+            "REN_ORACLE"
+          ]
+        },
+        {
+          "address": "0xf05d9e94AF7eB79cE6123aF8034b53a0751222d2",
+          "addressBookNames": [
+            "sUSD_ORACLE"
+          ]
+        },
+        {
+          "address": "0xA7572674a3f2fD8045A6A3F6ffd4Bab40FC693be",
+          "addressBookNames": [
+            "TUSD_ORACLE"
+          ]
+        },
+        {
+          "address": "0x6215b7ee67f85B7DFe569F077a0D20dEd13a49c3",
+          "addressBookNames": [
+            "BAL_ORACLE"
+          ]
+        },
+        {
+          "address": "0xf8B9bD396f990780c5Fae80D97a83c31C799069D",
+          "addressBookNames": [
+            "RAI_ORACLE"
+          ]
+        },
+        {
+          "address": "0x37C6089246750CEad02C0140999cefA063283D4c",
+          "addressBookNames": [
+            "AMPL_ORACLE"
+          ]
+        },
+        {
+          "address": "0xa8FAE5a2f034c2EBDb06BFCc6CEE5CC61644A242",
+          "addressBookNames": [
+            "USDP_ORACLE"
+          ]
+        },
+        {
+          "address": "0x4d8725f7e86475fa91BDFD17828dB6800A67f4d1",
+          "addressBookNames": [
+            "FRAX_ORACLE"
+          ]
+        },
+        {
+          "address": "0x11F6f9b366C27819C3552009bcA9EEAd8d5D8FD7",
+          "addressBookNames": [
+            "LUSD_ORACLE"
+          ]
+        }
+      ],
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset). The same verified source, compiler and settings are deployed at 13 addresses with different constructor arguments; this entry is the YFI_ORACLE deployment.",
+      "compilationTarget": "src/contracts/CLSynchronicityPriceAdapterBaseToPeg.sol:CLSynchronicityPriceAdapterBaseToPeg"
+    },
+    {
+      "key": "aavev2-rate-strategy-aave",
+      "address": "0xd4cA26F2496195C4F886D464D8578368236bB747",
+      "addressBookName": "AAVE_INTEREST_RATE_STRATEGY",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Interest rate strategy the LendingPool reads for the reserve (ReserveData.interestRateStrategyAddress).",
+      "compilationTarget": "contracts/protocol/lendingpool/DefaultReserveInterestRateStrategy.sol:DefaultReserveInterestRateStrategy"
+    },
+    {
+      "key": "aavev2-feed-gusd",
+      "address": "0xEc6f4Cd64d28Ef32507e2dc399948aAe9Bbedd7e",
+      "addressBookName": "GUSD_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "ExtendedGusdPriceProxy.sol:ExtendedGusdPriceProxy"
+    },
+    {
+      "key": "aavev2-rate-strategy-renfil",
+      "address": "0x311C866D55456e465e314A3E9830276B438A73f0",
+      "addressBookName": "renFIL_INTEREST_RATE_STRATEGY",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Interest rate strategy the LendingPool reads for the reserve (ReserveData.interestRateStrategyAddress).",
+      "compilationTarget": "src/contracts/AaveV2ZeroInterestRateStrategy.sol:AaveV2ZeroInterestRateStrategy"
+    },
+    {
+      "key": "aavev2-feed-dpi",
+      "address": "0x92A6A444f5b433235297d849d2F93B405657234a",
+      "addressBookName": "DPI_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/misc-adapters/FixedPriceAdapter.sol:FixedPriceAdapter"
+    },
+    {
+      "key": "aavev2-feed-fei",
+      "address": "0xac3AF0f4A52C577Cc2C241dF51a01FDe3D06D93B",
+      "addressBookName": "FEI_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/FixedRatioSynchronicityPriceAdapterBaseToPeg.sol:FixedRatioSynchronicityPriceAdapterBaseToPeg"
+    },
+    {
+      "key": "aavev2-feed-steth",
+      "address": "0xADE6CBA6c45aa8E9d0337cAc3D2619eabc39D901",
+      "addressBookName": "stETH_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/StETHtoETHSynchronicityPriceAdapter.sol:StETHtoETHSynchronicityPriceAdapter"
+    },
+    {
+      "key": "aavev2-rate-strategy-steth",
+      "address": "0xff04ed5f7a6C3a0F1e5Ea20617F8C6f513D5A77c",
+      "addressBookName": "stETH_INTEREST_RATE_STRATEGY",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Interest rate strategy the LendingPool reads for the reserve (ReserveData.interestRateStrategyAddress).",
+      "compilationTarget": "contracts/protocol/lendingpool/DefaultReserveInterestRateStrategy.sol:DefaultReserveInterestRateStrategy"
+    },
+    {
+      "key": "aavev2-feed-ens",
+      "address": "0xd4641b75015E6536E8102D98479568D05D7123Db",
+      "addressBookName": "ENS_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "contracts/misc/EnsUsdToEnsEth.sol:EnsUsdToEnsEth"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "aave-address",
+      "contract": "aavev2-addresses-provider",
+      "getter": "getLendingPool",
+      "expectKey": "aavev2"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "aavev2-addresses-provider",
+      "getter": "getLendingPoolConfigurator",
+      "expectKey": "aavev2-configurator"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "aavev2-addresses-provider",
+      "getter": "getPriceOracle",
+      "expectKey": "aavev2-oracle"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "aavev2-addresses-provider",
+      "getter": "getLendingRateOracle",
+      "expectKey": "aavev2-lending-rate-oracle"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "aavev2-addresses-provider",
+      "getter": "getLendingPoolCollateralManager",
+      "expectKey": "aavev2-collateral-manager"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "WBTC_A_TOKEN",
+      "proxy": "0x9ff58f4ffb29fa2266ab25e75e2a8b3503311656",
+      "expectKey": "aavev2-atoken-impl-wbtc"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "renFIL_A_TOKEN",
+      "proxy": "0x514cd6756ccbe28772d4cb81bc3156ba9d1744aa",
+      "expectKey": "aavev2-atoken-impl-renfil"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "AMPL_A_TOKEN",
+      "proxy": "0x1e6bb68acec8fefbd87d192be09bb274170a0548",
+      "expectKey": "aavev2-atoken-impl-ampl"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "FEI_A_TOKEN",
+      "proxy": "0x683923db55fead99a79fa01a27eec3cb19679cc3",
+      "expectKey": "aavev2-atoken-impl-fei"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "stETH_A_TOKEN",
+      "proxy": "0x1982b2f5814301d4e9a8b0201555376e62f82428",
+      "expectKey": "aavev2-atoken-impl-steth"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "ENS_A_TOKEN",
+      "proxy": "0x9a14e23a58edf4efdcb360f68cd1b95ce2081a2f",
+      "expectKey": "aavev2-atoken-impl-ens"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "ONE_INCH_A_TOKEN",
+      "proxy": "0xb29130cbcc3f791f077eade0266168e808e5151e",
+      "expectKey": "aavev2-atoken-impl-one-inch"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "AMPL_V_TOKEN",
+      "proxy": "0xf013d90e4e4e3baf420dfea60735e75dbd42f1e1",
+      "expectKey": "aavev2-vdebt-impl-ampl"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "stETH_V_TOKEN",
+      "proxy": "0xa9deac9f00dc4310c35603fcd9d34d1a750f81db",
+      "expectKey": "aavev2-vdebt-impl-steth"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "ENS_V_TOKEN",
+      "proxy": "0x176808047cc9b7a2c9ae202c593ed42ddd7c0d13",
+      "expectKey": "aavev2-vdebt-impl-ens"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "ONE_INCH_V_TOKEN",
+      "proxy": "0xd7896c1b9b4455aff31473908eb15796ad2295da",
+      "expectKey": "aavev2-vdebt-impl-one-inch"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "RAI_S_TOKEN",
+      "proxy": "0x9c72b8476c33ae214ee3e8c20f0bc28496a62032",
+      "expectKey": "aavev2-sdebt-impl-rai"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "AMPL_S_TOKEN",
+      "proxy": "0x18152c9f77dadc737006e9430db913159645fa87",
+      "expectKey": "aavev2-sdebt-impl-ampl"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "stETH_S_TOKEN",
+      "proxy": "0x66457616dd8489df5d0afd8678f4a260088aaf55",
+      "expectKey": "aavev2-sdebt-impl-steth"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "ONE_INCH_S_TOKEN",
+      "proxy": "0x1278d6ed804d59d2d18a5aa5638dfd591a79af0a",
+      "expectKey": "aavev2-sdebt-impl-one-inch"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReservesList",
+      "expect": "0xdAC17F958D2ee523a2206206994597C13D831ec7,0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599,0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2,0x0bc529c00C6401aEF6D220BE8C6Ea1667F6Ad93e,0xE41d2489571d322189246DaFA5ebDe1F4699F498,0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984,0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9,0x0D8775F648430679A709E98d2b0Cb6250d2887EF,0x4Fabb145d64652a948d72533023f6E7A623C7C53,0x6B175474E89094C44Da98b954EedeAC495271d0F,0xF629cBd94d3791C9250152BD8dfBDF380E2a3B9c,0xdd974D5C2e2928deA5F71b9825b8b646686BD200,0x514910771AF9Ca656af840dff83E8264EcF986CA,0x0F5D2fB29fb7d3CFeE444a200298f468908cC942,0x9f8F72aA9304c8B593d555F12eF6589cC3A579A2,0x408e41876cCCDC0F92210600ef50372656052a38,0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F,0x57Ab1ec28D129707052df4dF418D58a2D46d5f51,0x0000000000085d4780B73119b644AE5ecd22b376,0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48,0xD533a949740bb3306d119CC777fa900bA034cd52,0x056Fd409E1d7A124BD7017459dFEa2F387b6d5Cd,0xba100000625a3754423978a60c9317c58a424e3D,0x8798249c2E607446EfB7Ad49eC89dD1865Ff4272,0xD5147bc8e386d91Cc5DBE72099DAC6C9b99276F5,0x03ab458634910AaD20eF5f1C8ee96F1D6ac54919,0xD46bA6D942050d489DBd938a2C909A5d5039A161,0x8E870D67F660D95d5be530380D0eC0bd388289E1,0x1494CA1F11D487c2bBe4543E90080AeBa4BA3C2b,0x853d955aCEf822Db058eb8505911ED77F175b99e,0x956F47F50A910163D8BF957Cf5846D573E7f87CA,0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84,0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72,0xa693B19d2931d498c5B318dF961919BB4aee87a5,0x4e3FBD56CD56c3e72c1403e103b45Db9da5B9D2B,0x111111111117dC0aa78b770fA6A738034120C302,0x5f98805A4E8be255a32880FDeC7F6728C6568bA0",
+      "note": "LendingPool.getReservesList() at the pinned block: the 37 reserves whose tokens the reserve-tokens list holds"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x3Ed3B47Dd13EC9a98b44e6204A523E766B225811",
+      "note": "LendingPool.getReserveData(USDT).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xe91D55AB2240594855aBd11b3faAE801Fd4c4687",
+      "note": "LendingPool.getReserveData(USDT).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x531842cEbbdD378f8ee36D171d6cC9C4fcf475Ec",
+      "note": "LendingPool.getReserveData(USDT).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x9ff58f4fFB29fA2266Ab25e75e2A8b3503311656",
+      "note": "LendingPool.getReserveData(WBTC).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x51B039b9AFE64B78758f8Ef091211b5387eA717c",
+      "note": "LendingPool.getReserveData(WBTC).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x9c39809Dec7F95F5e0713634a4D0701329B3b4d2",
+      "note": "LendingPool.getReserveData(WBTC).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x030bA81f1c18d280636F32af80b9AAd02Cf0854e",
+      "note": "LendingPool.getReserveData(WETH).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x4e977830ba4bd783C0BB7F15d3e243f73FF57121",
+      "note": "LendingPool.getReserveData(WETH).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xF63B34710400CAd3e044cFfDcAb00a0f32E33eCf",
+      "note": "LendingPool.getReserveData(WETH).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0bc529c00C6401aEF6D220BE8C6Ea1667F6Ad93e"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x5165d24277cD063F5ac44Efd447B27025e888f37",
+      "note": "LendingPool.getReserveData(YFI).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0bc529c00C6401aEF6D220BE8C6Ea1667F6Ad93e"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xca823F78C2Dd38993284bb42Ba9b14152082F7BD",
+      "note": "LendingPool.getReserveData(YFI).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0bc529c00C6401aEF6D220BE8C6Ea1667F6Ad93e"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x7EbD09022Be45AD993BAA1CEc61166Fcc8644d97",
+      "note": "LendingPool.getReserveData(YFI).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xE41d2489571d322189246DaFA5ebDe1F4699F498"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xDf7FF54aAcAcbFf42dfe29DD6144A69b629f8C9e",
+      "note": "LendingPool.getReserveData(ZRX).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xE41d2489571d322189246DaFA5ebDe1F4699F498"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x071B4323a24E73A5afeEbe34118Cd21B8FAAF7C3",
+      "note": "LendingPool.getReserveData(ZRX).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xE41d2489571d322189246DaFA5ebDe1F4699F498"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x85791D117A392097590bDeD3bD5abB8d5A20491A",
+      "note": "LendingPool.getReserveData(ZRX).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xB9D7CB55f463405CDfBe4E90a6D2Df01C2B92BF1",
+      "note": "LendingPool.getReserveData(UNI).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xD939F7430dC8D5a427f156dE1012A56C18AcB6Aa",
+      "note": "LendingPool.getReserveData(UNI).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x5BdB050A92CADcCfCDcCCBFC17204a1C9cC0Ab73",
+      "note": "LendingPool.getReserveData(UNI).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xFFC97d72E13E01096502Cb8Eb52dEe56f74DAD7B",
+      "note": "LendingPool.getReserveData(AAVE).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x079D6a3E844BcECf5720478A718Edb6575362C5f",
+      "note": "LendingPool.getReserveData(AAVE).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xF7DBA49d571745D9d7fcb56225B05BEA803EBf3C",
+      "note": "LendingPool.getReserveData(AAVE).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0D8775F648430679A709E98d2b0Cb6250d2887EF"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x05Ec93c0365baAeAbF7AefFb0972ea7ECdD39CF1",
+      "note": "LendingPool.getReserveData(BAT).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0D8775F648430679A709E98d2b0Cb6250d2887EF"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x277f8676FAcf4dAA5a6EA38ba511B7F65AA02f9F",
+      "note": "LendingPool.getReserveData(BAT).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0D8775F648430679A709E98d2b0Cb6250d2887EF"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xfc218A6Dfe6901CB34B1a5281FC6f1b8e7E56877",
+      "note": "LendingPool.getReserveData(BAT).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x4Fabb145d64652a948d72533023f6E7A623C7C53"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xA361718326c15715591c299427c62086F69923D9",
+      "note": "LendingPool.getReserveData(BUSD).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x4Fabb145d64652a948d72533023f6E7A623C7C53"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x4A7A63909A72D268b1D8a93a9395d098688e0e5C",
+      "note": "LendingPool.getReserveData(BUSD).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x4Fabb145d64652a948d72533023f6E7A623C7C53"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xbA429f7011c9fa04cDd46a2Da24dc0FF0aC6099c",
+      "note": "LendingPool.getReserveData(BUSD).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x028171bCA77440897B824Ca71D1c56caC55b68A3",
+      "note": "LendingPool.getReserveData(DAI).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x778A13D3eeb110A4f7bb6529F99c000119a08E92",
+      "note": "LendingPool.getReserveData(DAI).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x6C3c78838c761c6Ac7bE9F59fe808ea2A6E4379d",
+      "note": "LendingPool.getReserveData(DAI).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xF629cBd94d3791C9250152BD8dfBDF380E2a3B9c"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xaC6Df26a590F08dcC95D5a4705ae8abbc88509Ef",
+      "note": "LendingPool.getReserveData(ENJ).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xF629cBd94d3791C9250152BD8dfBDF380E2a3B9c"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x943DcCA156b5312Aa24c1a08769D67FEce4ac14C",
+      "note": "LendingPool.getReserveData(ENJ).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xF629cBd94d3791C9250152BD8dfBDF380E2a3B9c"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x38995F292a6E31b78203254fE1cdd5Ca1010A446",
+      "note": "LendingPool.getReserveData(ENJ).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdd974D5C2e2928deA5F71b9825b8b646686BD200"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x39C6b3e42d6A679d7D776778Fe880BC9487C2EDA",
+      "note": "LendingPool.getReserveData(KNC).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdd974D5C2e2928deA5F71b9825b8b646686BD200"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x9915dfb872778B2890a117DA1F35F335eb06B54f",
+      "note": "LendingPool.getReserveData(KNC).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdd974D5C2e2928deA5F71b9825b8b646686BD200"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x6B05D1c608015Ccb8e205A690cB86773A96F39f1",
+      "note": "LendingPool.getReserveData(KNC).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x514910771AF9Ca656af840dff83E8264EcF986CA"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xa06bC25B5805d5F8d82847D191Cb4Af5A3e873E0",
+      "note": "LendingPool.getReserveData(LINK).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x514910771AF9Ca656af840dff83E8264EcF986CA"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xFB4AEc4Cc858F2539EBd3D37f2a43eAe5b15b98a",
+      "note": "LendingPool.getReserveData(LINK).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x514910771AF9Ca656af840dff83E8264EcF986CA"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x0b8f12b1788BFdE65Aa1ca52E3e9F3Ba401be16D",
+      "note": "LendingPool.getReserveData(LINK).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0F5D2fB29fb7d3CFeE444a200298f468908cC942"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xa685a61171bb30d4072B338c80Cb7b2c865c873E",
+      "note": "LendingPool.getReserveData(MANA).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0F5D2fB29fb7d3CFeE444a200298f468908cC942"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xD86C74eA2224f4B8591560652b50035E4e5c0a3b",
+      "note": "LendingPool.getReserveData(MANA).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0F5D2fB29fb7d3CFeE444a200298f468908cC942"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x0A68976301e46Ca6Ce7410DB28883E309EA0D352",
+      "note": "LendingPool.getReserveData(MANA).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x9f8F72aA9304c8B593d555F12eF6589cC3A579A2"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xc713e5E149D5D0715DcD1c156a020976e7E56B88",
+      "note": "LendingPool.getReserveData(MKR).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x9f8F72aA9304c8B593d555F12eF6589cC3A579A2"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xC01C8E4b12a89456a9fD4e4e75B72546Bf53f0B5",
+      "note": "LendingPool.getReserveData(MKR).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x9f8F72aA9304c8B593d555F12eF6589cC3A579A2"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xba728eAd5e496BE00DCF66F650b6d7758eCB50f8",
+      "note": "LendingPool.getReserveData(MKR).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x408e41876cCCDC0F92210600ef50372656052a38"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xCC12AbE4ff81c9378D670De1b57F8e0Dd228D77a",
+      "note": "LendingPool.getReserveData(REN).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x408e41876cCCDC0F92210600ef50372656052a38"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x3356Ec1eFA75d9D150Da1EC7d944D9EDf73703B7",
+      "note": "LendingPool.getReserveData(REN).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x408e41876cCCDC0F92210600ef50372656052a38"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xcd9D82d33bd737De215cDac57FE2F7f04DF77FE0",
+      "note": "LendingPool.getReserveData(REN).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x35f6B052C598d933D69A4EEC4D04c73A191fE6c2",
+      "note": "LendingPool.getReserveData(SNX).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x8575c8ae70bDB71606A53AeA1c6789cB0fBF3166",
+      "note": "LendingPool.getReserveData(SNX).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x267EB8Cf715455517F9BD5834AeAE3CeA1EBdbD8",
+      "note": "LendingPool.getReserveData(SNX).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x57Ab1ec28D129707052df4dF418D58a2D46d5f51"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x6C5024Cd4F8A59110119C56f8933403A539555EB",
+      "note": "LendingPool.getReserveData(sUSD).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x57Ab1ec28D129707052df4dF418D58a2D46d5f51"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x30B0f7324feDF89d8eff397275F8983397eFe4af",
+      "note": "LendingPool.getReserveData(sUSD).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x57Ab1ec28D129707052df4dF418D58a2D46d5f51"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xdC6a3Ab17299D9C2A412B0e0a4C1f55446AE0817",
+      "note": "LendingPool.getReserveData(sUSD).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0000000000085d4780B73119b644AE5ecd22b376"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x101cc05f4A51C0319f570d5E146a8C625198e636",
+      "note": "LendingPool.getReserveData(TUSD).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0000000000085d4780B73119b644AE5ecd22b376"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x7f38d60D94652072b2C44a18c0e14A481EC3C0dd",
+      "note": "LendingPool.getReserveData(TUSD).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x0000000000085d4780B73119b644AE5ecd22b376"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x01C0eb1f8c6F1C1bF74ae028697ce7AA2a8b0E92",
+      "note": "LendingPool.getReserveData(TUSD).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xBcca60bB61934080951369a648Fb03DF4F96263C",
+      "note": "LendingPool.getReserveData(USDC).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xE4922afAB0BbaDd8ab2a88E0C79d884Ad337fcA6",
+      "note": "LendingPool.getReserveData(USDC).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x619beb58998eD2278e08620f97007e1116D5D25b",
+      "note": "LendingPool.getReserveData(USDC).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xD533a949740bb3306d119CC777fa900bA034cd52"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x8dAE6Cb04688C62d939ed9B68d32Bc62e49970b1",
+      "note": "LendingPool.getReserveData(CRV).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xD533a949740bb3306d119CC777fa900bA034cd52"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x9288059a74f589C919c7Cf1Db433251CdFEB874B",
+      "note": "LendingPool.getReserveData(CRV).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xD533a949740bb3306d119CC777fa900bA034cd52"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x00ad8eBF64F141f1C81e9f8f792d3d1631c6c684",
+      "note": "LendingPool.getReserveData(CRV).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x056Fd409E1d7A124BD7017459dFEa2F387b6d5Cd"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xD37EE7e4f452C6638c96536e68090De8cBcdb583",
+      "note": "LendingPool.getReserveData(GUSD).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x056Fd409E1d7A124BD7017459dFEa2F387b6d5Cd"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xf8aC64ec6Ff8E0028b37EB89772d21865321bCe0",
+      "note": "LendingPool.getReserveData(GUSD).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x056Fd409E1d7A124BD7017459dFEa2F387b6d5Cd"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x279AF5b99540c1A3A7E3CDd326e19659401eF99e",
+      "note": "LendingPool.getReserveData(GUSD).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xba100000625a3754423978a60c9317c58a424e3D"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x272F97b7a56a387aE942350bBC7Df5700f8a4576",
+      "note": "LendingPool.getReserveData(BAL).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xba100000625a3754423978a60c9317c58a424e3D"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xe569d31590307d05DA3812964F1eDd551D665a0b",
+      "note": "LendingPool.getReserveData(BAL).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xba100000625a3754423978a60c9317c58a424e3D"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x13210D4Fe0d5402bd7Ecbc4B5bC5cFcA3b71adB0",
+      "note": "LendingPool.getReserveData(BAL).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8798249c2E607446EfB7Ad49eC89dD1865Ff4272"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xF256CC7847E919FAc9B808cC216cAc87CCF2f47a",
+      "note": "LendingPool.getReserveData(xSUSHI).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8798249c2E607446EfB7Ad49eC89dD1865Ff4272"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x73Bfb81D7dbA75C904f430eA8BAe82DB0D41187B",
+      "note": "LendingPool.getReserveData(xSUSHI).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8798249c2E607446EfB7Ad49eC89dD1865Ff4272"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xfAFEDF95E21184E3d880bd56D4806c4b8d31c69A",
+      "note": "LendingPool.getReserveData(xSUSHI).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xD5147bc8e386d91Cc5DBE72099DAC6C9b99276F5"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x514cd6756CCBe28772d4Cb81bC3156BA9d1744aa",
+      "note": "LendingPool.getReserveData(renFIL).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xD5147bc8e386d91Cc5DBE72099DAC6C9b99276F5"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xcAad05C49E14075077915cB5C820EB3245aFb950",
+      "note": "LendingPool.getReserveData(renFIL).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xD5147bc8e386d91Cc5DBE72099DAC6C9b99276F5"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x348e2eBD5E962854871874E444F4122399c02755",
+      "note": "LendingPool.getReserveData(renFIL).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x03ab458634910AaD20eF5f1C8ee96F1D6ac54919"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xc9BC48c72154ef3e5425641a3c747242112a46AF",
+      "note": "LendingPool.getReserveData(RAI).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x03ab458634910AaD20eF5f1C8ee96F1D6ac54919"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x9C72B8476C33AE214ee3e8C20F0bc28496a62032",
+      "note": "LendingPool.getReserveData(RAI).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x03ab458634910AaD20eF5f1C8ee96F1D6ac54919"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xB5385132EE8321977FfF44b60cDE9fE9AB0B4e6b",
+      "note": "LendingPool.getReserveData(RAI).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xD46bA6D942050d489DBd938a2C909A5d5039A161"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x1E6bb68Acec8fefBD87D192bE09bb274170a0548",
+      "note": "LendingPool.getReserveData(AMPL).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xD46bA6D942050d489DBd938a2C909A5d5039A161"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x18152C9f77DAdc737006e9430dB913159645fa87",
+      "note": "LendingPool.getReserveData(AMPL).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xD46bA6D942050d489DBd938a2C909A5d5039A161"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xf013D90E4e4E3Baf420dFea60735e75dbd42f1e1",
+      "note": "LendingPool.getReserveData(AMPL).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8E870D67F660D95d5be530380D0eC0bd388289E1"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x2e8F4bdbE3d47d7d7DE490437AeA9915D930F1A3",
+      "note": "LendingPool.getReserveData(USDP).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8E870D67F660D95d5be530380D0eC0bd388289E1"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x2387119bc85A74e0BBcbe190d80676CB16F10D4F",
+      "note": "LendingPool.getReserveData(USDP).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8E870D67F660D95d5be530380D0eC0bd388289E1"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xFDb93B3b10936cf81FA59A02A7523B6e2149b2B7",
+      "note": "LendingPool.getReserveData(USDP).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x1494CA1F11D487c2bBe4543E90080AeBa4BA3C2b"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x6F634c6135D2EBD550000ac92F494F9CB8183dAe",
+      "note": "LendingPool.getReserveData(DPI).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x1494CA1F11D487c2bBe4543E90080AeBa4BA3C2b"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xa3953F07f389d719F99FC378ebDb9276177d8A6e",
+      "note": "LendingPool.getReserveData(DPI).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x1494CA1F11D487c2bBe4543E90080AeBa4BA3C2b"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x4dDff5885a67E4EffeC55875a3977D7E60F82ae0",
+      "note": "LendingPool.getReserveData(DPI).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x853d955aCEf822Db058eb8505911ED77F175b99e"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xd4937682df3C8aEF4FE912A96A74121C0829E664",
+      "note": "LendingPool.getReserveData(FRAX).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x853d955aCEf822Db058eb8505911ED77F175b99e"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x3916e3B6c84b161df1b2733dFfc9569a1dA710c2",
+      "note": "LendingPool.getReserveData(FRAX).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x853d955aCEf822Db058eb8505911ED77F175b99e"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xfE8F19B17fFeF0fDbfe2671F248903055AFAA8Ca",
+      "note": "LendingPool.getReserveData(FRAX).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x956F47F50A910163D8BF957Cf5846D573E7f87CA"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x683923dB55Fead99A79Fa01A27EeC3cB19679cC3",
+      "note": "LendingPool.getReserveData(FEI).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x956F47F50A910163D8BF957Cf5846D573E7f87CA"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xd89cF9E8A858F8B4b31Faf793505e112d6c17449",
+      "note": "LendingPool.getReserveData(FEI).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x956F47F50A910163D8BF957Cf5846D573E7f87CA"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xC2e10006AccAb7B45D9184FcF5b7EC7763f5BaAe",
+      "note": "LendingPool.getReserveData(FEI).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x1982b2F5814301d4e9a8b0201555376e62F82428",
+      "note": "LendingPool.getReserveData(stETH).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x66457616Dd8489dF5D0AFD8678F4A260088aAF55",
+      "note": "LendingPool.getReserveData(stETH).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xA9DEAc9f00Dc4310c35603FCD9D34d1A750f81Db",
+      "note": "LendingPool.getReserveData(stETH).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x9a14e23A58edf4EFDcB360f68cd1b95ce2081a2F",
+      "note": "LendingPool.getReserveData(ENS).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x34441FFD1948E49dC7a607882D0c38Efd0083815",
+      "note": "LendingPool.getReserveData(ENS).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC18360217D8F7Ab5e7c516566761Ea12Ce7F9D72"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x176808047cc9b7A2C9AE202c593ED42dDD7C0D13",
+      "note": "LendingPool.getReserveData(ENS).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xa693B19d2931d498c5B318dF961919BB4aee87a5"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xc2e2152647F4C26028482Efaf64b2Aa28779EFC4",
+      "note": "LendingPool.getReserveData(UST).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xa693B19d2931d498c5B318dF961919BB4aee87a5"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x7FDbfB0412700D94403c42cA3CAEeeA183F07B26",
+      "note": "LendingPool.getReserveData(UST).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xa693B19d2931d498c5B318dF961919BB4aee87a5"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xaf32001cf2E66C4C3af4205F6EA77112AA4160FE",
+      "note": "LendingPool.getReserveData(UST).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x4e3FBD56CD56c3e72c1403e103b45Db9da5B9D2B"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x952749E07d7157bb9644A894dFAF3Bad5eF6D918",
+      "note": "LendingPool.getReserveData(CVX).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x4e3FBD56CD56c3e72c1403e103b45Db9da5B9D2B"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xB01Eb1cE1Da06179136D561766fc2d609C5F55Eb",
+      "note": "LendingPool.getReserveData(CVX).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x4e3FBD56CD56c3e72c1403e103b45Db9da5B9D2B"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x4Ae5E4409C6Dbc84A00f9f89e4ba096603fb7d50",
+      "note": "LendingPool.getReserveData(CVX).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x111111111117dC0aa78b770fA6A738034120C302"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xB29130CBcC3F791f077eAdE0266168E808E5151e",
+      "note": "LendingPool.getReserveData(ONE_INCH).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x111111111117dC0aa78b770fA6A738034120C302"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x1278d6ED804d59d2d18a5Aa5638DfD591A79aF0a",
+      "note": "LendingPool.getReserveData(ONE_INCH).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x111111111117dC0aa78b770fA6A738034120C302"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xD7896C1B9b4455aFf31473908eB15796ad2295DA",
+      "note": "LendingPool.getReserveData(ONE_INCH).variableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x5f98805A4E8be255a32880FDeC7F6728C6568bA0"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xce1871f791548600cb59efbefFC9c38719142079",
+      "note": "LendingPool.getReserveData(LUSD).aTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x5f98805A4E8be255a32880FDeC7F6728C6568bA0"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x39f010127274b2dBdB770B45e1de54d974974526",
+      "note": "LendingPool.getReserveData(LUSD).stableDebtTokenAddress names this member of reserve-tokens"
+    },
+    {
+      "kind": "call",
+      "contract": "aavev2",
+      "abiKey": "aavev2-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x5f98805A4E8be255a32880FDeC7F6728C6568bA0"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x411066489AB40442d6Fc215aD7c64224120D33F2",
+      "note": "LendingPool.getReserveData(LUSD).variableDebtTokenAddress names this member of reserve-tokens"
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "reserve-tokens",
+      "list": {
+        "static": [
+          "0x3Ed3B47Dd13EC9a98b44e6204A523E766B225811",
+          "0xe91D55AB2240594855aBd11b3faAE801Fd4c4687",
+          "0x531842cEbbdD378f8ee36D171d6cC9C4fcf475Ec",
+          "0x9ff58f4fFB29fA2266Ab25e75e2A8b3503311656",
+          "0x51B039b9AFE64B78758f8Ef091211b5387eA717c",
+          "0x9c39809Dec7F95F5e0713634a4D0701329B3b4d2",
+          "0x030bA81f1c18d280636F32af80b9AAd02Cf0854e",
+          "0x4e977830ba4bd783C0BB7F15d3e243f73FF57121",
+          "0xF63B34710400CAd3e044cFfDcAb00a0f32E33eCf",
+          "0x5165d24277cD063F5ac44Efd447B27025e888f37",
+          "0xca823F78C2Dd38993284bb42Ba9b14152082F7BD",
+          "0x7EbD09022Be45AD993BAA1CEc61166Fcc8644d97",
+          "0xDf7FF54aAcAcbFf42dfe29DD6144A69b629f8C9e",
+          "0x071B4323a24E73A5afeEbe34118Cd21B8FAAF7C3",
+          "0x85791D117A392097590bDeD3bD5abB8d5A20491A",
+          "0xB9D7CB55f463405CDfBe4E90a6D2Df01C2B92BF1",
+          "0xD939F7430dC8D5a427f156dE1012A56C18AcB6Aa",
+          "0x5BdB050A92CADcCfCDcCCBFC17204a1C9cC0Ab73",
+          "0xFFC97d72E13E01096502Cb8Eb52dEe56f74DAD7B",
+          "0x079D6a3E844BcECf5720478A718Edb6575362C5f",
+          "0xF7DBA49d571745D9d7fcb56225B05BEA803EBf3C",
+          "0x05Ec93c0365baAeAbF7AefFb0972ea7ECdD39CF1",
+          "0x277f8676FAcf4dAA5a6EA38ba511B7F65AA02f9F",
+          "0xfc218A6Dfe6901CB34B1a5281FC6f1b8e7E56877",
+          "0xA361718326c15715591c299427c62086F69923D9",
+          "0x4A7A63909A72D268b1D8a93a9395d098688e0e5C",
+          "0xbA429f7011c9fa04cDd46a2Da24dc0FF0aC6099c",
+          "0x028171bCA77440897B824Ca71D1c56caC55b68A3",
+          "0x778A13D3eeb110A4f7bb6529F99c000119a08E92",
+          "0x6C3c78838c761c6Ac7bE9F59fe808ea2A6E4379d",
+          "0xaC6Df26a590F08dcC95D5a4705ae8abbc88509Ef",
+          "0x943DcCA156b5312Aa24c1a08769D67FEce4ac14C",
+          "0x38995F292a6E31b78203254fE1cdd5Ca1010A446",
+          "0x39C6b3e42d6A679d7D776778Fe880BC9487C2EDA",
+          "0x9915dfb872778B2890a117DA1F35F335eb06B54f",
+          "0x6B05D1c608015Ccb8e205A690cB86773A96F39f1",
+          "0xa06bC25B5805d5F8d82847D191Cb4Af5A3e873E0",
+          "0xFB4AEc4Cc858F2539EBd3D37f2a43eAe5b15b98a",
+          "0x0b8f12b1788BFdE65Aa1ca52E3e9F3Ba401be16D",
+          "0xa685a61171bb30d4072B338c80Cb7b2c865c873E",
+          "0xD86C74eA2224f4B8591560652b50035E4e5c0a3b",
+          "0x0A68976301e46Ca6Ce7410DB28883E309EA0D352",
+          "0xc713e5E149D5D0715DcD1c156a020976e7E56B88",
+          "0xC01C8E4b12a89456a9fD4e4e75B72546Bf53f0B5",
+          "0xba728eAd5e496BE00DCF66F650b6d7758eCB50f8",
+          "0xCC12AbE4ff81c9378D670De1b57F8e0Dd228D77a",
+          "0x3356Ec1eFA75d9D150Da1EC7d944D9EDf73703B7",
+          "0xcd9D82d33bd737De215cDac57FE2F7f04DF77FE0",
+          "0x35f6B052C598d933D69A4EEC4D04c73A191fE6c2",
+          "0x8575c8ae70bDB71606A53AeA1c6789cB0fBF3166",
+          "0x267EB8Cf715455517F9BD5834AeAE3CeA1EBdbD8",
+          "0x6C5024Cd4F8A59110119C56f8933403A539555EB",
+          "0x30B0f7324feDF89d8eff397275F8983397eFe4af",
+          "0xdC6a3Ab17299D9C2A412B0e0a4C1f55446AE0817",
+          "0x101cc05f4A51C0319f570d5E146a8C625198e636",
+          "0x7f38d60D94652072b2C44a18c0e14A481EC3C0dd",
+          "0x01C0eb1f8c6F1C1bF74ae028697ce7AA2a8b0E92",
+          "0xBcca60bB61934080951369a648Fb03DF4F96263C",
+          "0xE4922afAB0BbaDd8ab2a88E0C79d884Ad337fcA6",
+          "0x619beb58998eD2278e08620f97007e1116D5D25b",
+          "0x8dAE6Cb04688C62d939ed9B68d32Bc62e49970b1",
+          "0x9288059a74f589C919c7Cf1Db433251CdFEB874B",
+          "0x00ad8eBF64F141f1C81e9f8f792d3d1631c6c684",
+          "0xD37EE7e4f452C6638c96536e68090De8cBcdb583",
+          "0xf8aC64ec6Ff8E0028b37EB89772d21865321bCe0",
+          "0x279AF5b99540c1A3A7E3CDd326e19659401eF99e",
+          "0x272F97b7a56a387aE942350bBC7Df5700f8a4576",
+          "0xe569d31590307d05DA3812964F1eDd551D665a0b",
+          "0x13210D4Fe0d5402bd7Ecbc4B5bC5cFcA3b71adB0",
+          "0xF256CC7847E919FAc9B808cC216cAc87CCF2f47a",
+          "0x73Bfb81D7dbA75C904f430eA8BAe82DB0D41187B",
+          "0xfAFEDF95E21184E3d880bd56D4806c4b8d31c69A",
+          "0x514cd6756CCBe28772d4Cb81bC3156BA9d1744aa",
+          "0xcAad05C49E14075077915cB5C820EB3245aFb950",
+          "0x348e2eBD5E962854871874E444F4122399c02755",
+          "0xc9BC48c72154ef3e5425641a3c747242112a46AF",
+          "0x9C72B8476C33AE214ee3e8C20F0bc28496a62032",
+          "0xB5385132EE8321977FfF44b60cDE9fE9AB0B4e6b",
+          "0x1E6bb68Acec8fefBD87D192bE09bb274170a0548",
+          "0x18152C9f77DAdc737006e9430dB913159645fa87",
+          "0xf013D90E4e4E3Baf420dFea60735e75dbd42f1e1",
+          "0x2e8F4bdbE3d47d7d7DE490437AeA9915D930F1A3",
+          "0x2387119bc85A74e0BBcbe190d80676CB16F10D4F",
+          "0xFDb93B3b10936cf81FA59A02A7523B6e2149b2B7",
+          "0x6F634c6135D2EBD550000ac92F494F9CB8183dAe",
+          "0xa3953F07f389d719F99FC378ebDb9276177d8A6e",
+          "0x4dDff5885a67E4EffeC55875a3977D7E60F82ae0",
+          "0xd4937682df3C8aEF4FE912A96A74121C0829E664",
+          "0x3916e3B6c84b161df1b2733dFfc9569a1dA710c2",
+          "0xfE8F19B17fFeF0fDbfe2671F248903055AFAA8Ca",
+          "0x683923dB55Fead99A79Fa01A27EeC3cB19679cC3",
+          "0xd89cF9E8A858F8B4b31Faf793505e112d6c17449",
+          "0xC2e10006AccAb7B45D9184FcF5b7EC7763f5BaAe",
+          "0x1982b2F5814301d4e9a8b0201555376e62F82428",
+          "0x66457616Dd8489dF5D0AFD8678F4A260088aAF55",
+          "0xA9DEAc9f00Dc4310c35603FCD9D34d1A750f81Db",
+          "0x9a14e23A58edf4EFDcB360f68cd1b95ce2081a2F",
+          "0x34441FFD1948E49dC7a607882D0c38Efd0083815",
+          "0x176808047cc9b7A2C9AE202c593ED42dDD7C0D13",
+          "0xc2e2152647F4C26028482Efaf64b2Aa28779EFC4",
+          "0x7FDbfB0412700D94403c42cA3CAEeeA183F07B26",
+          "0xaf32001cf2E66C4C3af4205F6EA77112AA4160FE",
+          "0x952749E07d7157bb9644A894dFAF3Bad5eF6D918",
+          "0xB01Eb1cE1Da06179136D561766fc2d609C5F55Eb",
+          "0x4Ae5E4409C6Dbc84A00f9f89e4ba096603fb7d50",
+          "0xB29130CBcC3F791f077eAdE0266168E808E5151e",
+          "0x1278d6ED804d59d2d18a5Aa5638DfD591A79aF0a",
+          "0xD7896C1B9b4455aFf31473908eB15796ad2295DA",
+          "0xce1871f791548600cb59efbefFC9c38719142079",
+          "0x39f010127274b2dBdB770B45e1de54d974974526",
+          "0x411066489AB40442d6Fc215aD7c64224120D33F2"
+        ],
+        "source": "The aToken, stable debt token and variable debt token of each of the 37 reserves of LendingPool.getReservesList() at the pinned block, as LendingPool.getReserveData(asset) names them (aTokenAddress, stableDebtTokenAddress, variableDebtTokenAddress); each is checked by a two-provider extraReads call. The aToken and variable debt token addresses are also the *_A_TOKEN and *_V_TOKEN constants of src/AaveV2Ethereum.sol."
+      },
+      "note": "The 111 reserve token proxies at the pinned block; each proxy is assigned to the proxy class by its runtime and its EIP-1967 slot names one of the class implementations."
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Individual reserve token proxies (37 aTokens, 37 stable debt tokens and 37 variable debt tokens of the 37 reserves)",
+      "reason": "Per-reserve instances of one proxy code: one proxy-class entry (aavev2-reserve-token-proxy) with its 111 instances enumerated at the pinned block, and each implementation (or group of same-source implementations) is one entry."
+    },
+    {
+      "item": "Chainlink price feeds: UNI_ORACLE, CRV_ORACLE, AAVE_ORACLE, xSUSHI_ORACLE, renFIL_ORACLE, CVX_ORACLE, ONE_INCH_ORACLE, BAT_ORACLE, LINK_ORACLE, MANA_ORACLE, MKR_ORACLE, SNX_ORACLE (EACAggregatorProxy contracts)",
+      "reason": "Deployed and operated by Chainlink, not Aave: outside the protocol (as in the aave catalog). The Aave-deployed price adapters (CL synchronicity adapters, fixed-price and fixed-ratio adapters, the stETH, ENS and GUSD adapters) are included."
+    },
+    {
+      "item": "Underlying tokens (*_UNDERLYING), including AAVE_UNDERLYING 0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+      "reason": "Third-party token contracts listed as reserves (USDT, WBTC, WETH, stETH and others). The AAVE token is Aave code but is already in the aave catalog (aave-aave-token); each address is in one protocol only."
+    },
+    {
+      "item": "POOL_ADMIN (0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A)",
+      "reason": "The Aave Governance V3 Executor (level 1), already in the aave catalog as aave-acl-admin-executor (ACL_ADMIN of src/AaveV3Ethereum.sol); each address is in one protocol only."
+    },
+    {
+      "item": "COLLECTOR (0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c) and its implementation 0x83b7Ce402A0E756E901C4A9d1cAfa27cA9572afC",
+      "reason": "The Aave treasury Collector shared by V2 and V3, already in the aave catalog (aave-collector, aave-collector-implementation); each address is in one protocol only."
+    },
+    {
+      "item": "EMERGENCY_ADMIN (0x2CFe3ec4d5a6811f4B8067F0DE7e47DfA938Aa30)",
+      "reason": "A Safe 1.3.0 multisig account (GnosisSafeProxy, Sourcify match): Safe code deployed by the Safe proxy factory, not Aave code (as RISK_COUNCIL in the aave catalog)."
+    },
+    {
+      "item": "UI_INCENTIVE_DATA_PROVIDER (0xD01ab9a6577E1D84F142e44D49380e23A340387d)",
+      "reason": "Criterion 3 fails: Sourcify has no match for the address and Blockscout holds no verified source (checked 2026-12-05), so its code cannot be shown from a verified source."
+    },
+    {
+      "item": "The Aave V2 AMM market, the Aave Arc market and other Aave V2 deployments (src/AaveV2EthereumAMM.sol, src/AaveV2EthereumArc.sol)",
+      "reason": "Version boundary: this catalog is the Aave V2 Ethereum main market of src/AaveV2Ethereum.sol only; the other markets have their own address books."
+    }
+  ],
+  "limitations": [
+    "Reserve tokens are one proxy class: the class entry is one sample proxy (its code and its EIP-1967 slot read from two providers), and its 111 instances are the aToken, stable debt token and variable debt token of every reserve that LendingPool.getReserveData names at the pinned block (each read on two providers). Each instance's EIP-1967 slot names one of the class implementations. Per-reserve implementations deployed from the same verified sources, compiler and settings are deployment classes: the entry is one sample deployment and the others are listed with their own two-provider runtime reads.",
+    "Interest rate strategies and price adapters deployed at several addresses from the same verified sources, compiler and settings (aavev2-rate-strategy-usdt, aavev2-feed-usdt, aavev2-feed-yfi) are deployment classes: the entry is one sample deployment and the other deployments are listed with their own two-provider runtime reads. Their constructor arguments differ.",
+    "aavev2-configurator (the LendingPoolConfigurator proxy) and aavev2-atoken-impl-renfil (the renFIL aToken implementation) are not verified on Sourcify. Their sources come from Blockscout, which holds each as fully verified; the compile step recompiled each with the official solc and its runtime equals the onchain runtime byte for byte outside the immutable ranges.",
+    {
+      "computed": "library-source-check"
+    },
+    "Upgrade authority and role holders are not recorded in this build.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

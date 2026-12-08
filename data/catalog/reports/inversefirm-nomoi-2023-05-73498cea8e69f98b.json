@@ -1,0 +1,160 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "full-versions-2026-12-06-inversefirm-nomoi-2023-05",
+    "origin": {
+      "url": "https://www.inverse.finance/audits/firm-nomoi.pdf",
+      "publisher": "Inverse Finance (docs Audits page)",
+      "fetchedAt": "2026-12-06T00:00:00Z",
+      "contentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://docs.inverse.finance/inverse-finance/inverse-finance/technical/audits"
+    },
+    "report": {
+      "title": "Inverse Finance FiRM Audit (Nomoi, review started April 17, 2023; report updated May 11, 2023)",
+      "firmName": "Nomoi",
+      "publishedAt": "2023-05-11",
+      "reportUri": "https://www.inverse.finance/audits/firm-nomoi.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/InverseFinance/FiRM",
+      "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "reviewed-revision",
+        "kind": "reviewed_revision",
+        "target": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+        "statement": "The report states that Nomoi reviewed the InverseFinance/FiRM repository at commit c1274c8; it has no file list.",
+        "sourceLocation": {
+          "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+          "locator": "page:1;section:Introduction",
+          "page": 1,
+          "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+          "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "A whole-repository scope: every deployed FiRM file is compared with the file at c1274c8 (the fix commits of the Update notes are not reviewed commits)."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Fetched from www.inverse.finance/audits (linked by the Inverse Finance docs Audits page); no publisher signature.",
+        "claimId": null
+      },
+      {
+        "code": "reviewed_commit_unresolved",
+        "gate": "G2",
+        "detail": "Each binding compares the deployed file with every commit the report writes (part2lib.Registry) and passes tp_gate.py.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build with a pinned compiler has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The report states no file list and no exclusions.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-06 (pypdf 7.2.0)"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "blocked",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Fetched from www.inverse.finance/audits (linked by the Inverse Finance docs Audits page); no publisher signature.",
+        "claimId": null
+      },
+      {
+        "code": "reviewed_commit_unresolved",
+        "gate": "G2",
+        "detail": "Each binding compares the deployed file with every commit the report writes (part2lib.Registry) and passes tp_gate.py.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build with a pinned compiler has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The report states no file list and no exclusions.",
+        "claimId": null
+      }
+    ],
+    "validator": "build_inversefirm_bindings.py: document sha256 and every quote on its cited page (part2lib)"
+  },
+  "dateCitation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1",
+    "page": 1,
+    "quote": "This report was updated on Thursday, May 11, 2023.",
+    "quoteSha256": "803ef0186e54a58191eb5ee1621a85be8e0fe282d538c750fc19769be0344a0b"
+  },
+  "dateMeaning": "May 11, 2023 · report update date (page 1); review started April 17, 2023 on InverseFinance/FiRM at commit c1274c8",
+  "draft": false
+}

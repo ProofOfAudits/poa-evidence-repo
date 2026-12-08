@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "poa-hack-scope-packet-v1",
+  "itemId": "9134fba36831",
+  "firmId": "pessimistic",
+  "project": "DefiPlaza",
+  "classification": "in_scope_missed",
+  "summary": "In July 2024 an attacker used DeFiPlaza's single-token withdrawal to empty one token's reserve completely, then used tiny swaps against the empty reserve to drain the other tokens. This logic is in DeFiPlaza.sol, which Pessimistic reviewed in 2021; the deployed contract matches the reviewed code exactly and the report did not flag this issue.",
+  "exploit": {
+    "date": "2024-07-05",
+    "rootCause": "DeFiPlaza.removeLiquidity computes output = balance * (1 - (1-R)^16) in 64-bit fixed point. After a huge addMultiple the attacker holds ~99.99% of LP, (1-R)^16 rounds to 0, and the whole ETH reserve is paid out. swap() then uses initialInputBalance = 0, so a 1-wei input returns the entire output reserve; chaining 1-wei swaps drains every token (~$200k).",
+    "exploitedContracts": [
+      "DeFiPlaza 0xE68c1d72340aEeFe5Be76eDa63AE2f4bc7514110 (Ethereum): addMultiple, removeLiquidity, swap"
+    ],
+    "primarySources": [
+      {
+        "url": "https://web.archive.org/web/20250917231042/https://defiplaza.net/blog/post-mortem-of-defiplaza-ethereum-exploit/",
+        "kind": "postmortem",
+        "note": "Added by Reviewer B2. DefiPlaza post-mortem (Jazzer, Aug 23 2024): root cause is a rounding error in removeLiquidity when LPamount exceeds 15/16 of total LP. F_ rounds to zero at line 322, all liquidity of that token is removed, and a domino chain of swaps drains the other tokens. Line 322 matches DeFiPlaza.sol at the recheck commit de0c91f. This confirms A's reconstructed mechanism."
+      },
+      {
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/18c4aaf3549373b3c0f52dd0ed3e298264dbe1a8/src/test/2024-07/DeFiPlaza_exp.sol",
+        "kind": "poc",
+        "note": "Names DeFiPlaza and the call sequence addMultiple -> removeLiquidity(amount, ETH, 0) -> 1-wei swap chain; reason 'loss of precision'."
+      },
+      {
+        "url": "https://x.com/DecurityHQ/status/1809222922998808760",
+        "kind": "tx_analysis",
+        "note": "Decurity: hacked for ~$200k, tx 0xa245deda8553c6e4c575baff9b50ef35abf4c8f990f8f36897696f896f240e3a (MEV bot front-ran original attacker)."
+      }
+    ]
+  },
+  "audit": {
+    "reportUrl": "https://raw.githubusercontent.com/pessimistic-io/audits/d45fd8767d769729e378a82beb6fbcad7c131689/DeFi%20Plaza%20Security%20Analysis%20by%20Pessimistic.pdf",
+    "sha256": "04a3ad5210dbbc3b6d6521b5daada93355d413c1ccfaa97380c61ef4a8481bd9",
+    "scopeQuote": "'For the audit, we were provided with DeFi Plaza project on a private GitHub repository, commit 2644b7106e36b646194c0b5b27cbd61e749bc764. The scope of the audit included only files: \u2022 DeFiPlaza.sol \u2022 DFPgovernance.sol' ... 'For the recheck, we were provided with commit de0c91f09f92a3743df8f7a8cd3605523ad6c4f6.'",
+    "scopeLocator": "PDF p. 3 (printed), Project overview / Project description and Code base update",
+    "reviewedCommits": [
+      "OmegaSyndicate/DEX@2644b7106e36b646194c0b5b27cbd61e749bc764",
+      "OmegaSyndicate/DEX@de0c91f09f92a3743df8f7a8cd3605523ad6c4f6"
+    ],
+    "exploitedCodeInScope": true
+  },
+  "codeIdentity": {
+    "fileAtReviewedCommit": "https://github.com/OmegaSyndicate/DEX/blob/2644b7106e36b646194c0b5b27cbd61e749bc764/contracts/DeFiPlaza.sol#L302-L308",
+    "vulnerableLinesQuote": "F_ = (1 << 64) - (LPamount << 64) / totalSupply();   // (1-R) ... F_ = F_ * F_ >> 192; // (1-R)^16 (0.64 bits)  actualOutput = initialBalance * ((1 << 64) - F_) >> 64;  and swap(): outputAmount = netInputAmount * initialOutputBalance / ((initialInputBalance << 64) + netInputAmount);",
+    "note": "Same removeLiquidity line at recheck commit de0c91f (L318). Diff 2644b71 -> deployed source touches only comments, addMultiple 'previous' variable and safeTransfer; removeLiquidity and swap unchanged."
+  },
+  "priorDisclosure": {
+    "searched": "Full report text: removeLiquidity, precision, rounding, slippage, swap, reserve. Findings: Bug in DFPgov stopProgram (fixed); unchecked transfer return (fixed); insufficient documentation; code quality notes (addMultiple unused var, addLiquidity binomial comment, bootstrapNewToken underflow, missing events); notes Overpowered owner and Slippage protection (addLiquidity only).",
+    "finding": null
+  },
+  "confidence": "medium",
+  "gaps": [
+    "The step-by-step mechanism (rounding to zero in removeLiquidity, then zero-reserve swaps) is my reconstruction from the PoC call sequence and the verified source. No protocol post-mortem or named-firm write-up giving the mechanism was found. The PoC plus Decurity's tx alert name the contract and functions.",
+    "Tokens listed after the review (e.g., COMP, SPELL, DFP2) were changed by owner configuration; the attack does not depend on which tokens are listed.",
+    "Exploit tx trace not decoded on-chain; reserve-to-zero step inferred from the code.",
+    "The 2023 Pessimistic DefiPlaza Radix report covers a different (Radix) codebase and is not relevant."
+  ],
+  "reviewer": "A",
+  "deploymentMatch": "Sourcify v2 chain 1 address 0xE68c1d72340aEeFe5Be76eDa63AE2f4bc7514110: exact_match, contract DeFiPlaza, deployed tx 0x977372ab43d07d7f6687b63ba11dad7a896bf5e7a77d84aa6cf154ff7392eb5a block 13346613; DeFiPlaza.sol source is byte-identical (0 diff lines) to OmegaSyndicate/DEX@de0c91f (Pessimistic recheck commit).",
+  "otherReports": [
+    {
+      "url": "https://raw.githubusercontent.com/pessimistic-io/audits/d45fd8767d769729e378a82beb6fbcad7c131689/DefiPlaza%20Radix%20Security%20Analysis%20by%20Pessimistic.pdf",
+      "sha256": "1a05b4c42b393af6e5aaa6aa54ee7ad282c58af1ee0dd72db79a44a04f02b451",
+      "date": "2023-11-23"
+    }
+  ],
+  "secondReview": {
+    "agrees": true,
+    "reviewer": "B2",
+    "classification": "in_scope_missed",
+    "notes": "I derived this independently and reached the same class. DefiPlaza's own post-mortem names removeLiquidity rounding at 'line 322', which is the (1-R)^16 line at the reviewed recheck commit de0c91f. The report scopes DeFiPlaza.sol by name (p.3), and the verified deployed DeFiPlaza.sol has zero line differences from de0c91f. No finding in the report covers removeLiquidity, rounding or precision. Its only slippage note concerns addLiquidity. A's gap that 'no protocol post-mortem was found' is now closed; I added the post-mortem to primarySources.",
+    "evidence": [
+      {
+        "url": "https://web.archive.org/web/20250917231042/https://defiplaza.net/blog/post-mortem-of-defiplaza-ethereum-exploit/"
+      },
+      {
+        "url": "https://github.com/OmegaSyndicate/DEX/blob/de0c91f09f92a3743df8f7a8cd3605523ad6c4f6/contracts/DeFiPlaza.sol#L316-L324"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/pessimistic-io/audits/d45fd8767d769729e378a82beb6fbcad7c131689/DeFi%20Plaza%20Security%20Analysis%20by%20Pessimistic.pdf"
+      },
+      {
+        "url": "https://eth.blockscout.com/api/v2/smart-contracts/0xE68c1d72340aEeFe5Be76eDa63AE2f4bc7514110"
+      }
+    ]
+  }
+}

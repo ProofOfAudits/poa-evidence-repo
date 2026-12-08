@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-05-compoundv2-openzeppelin-2020-05",
+ "origin": {
+  "url": "https://www.openzeppelin.com/news/compound-comp-distribution-system-audit",
+  "publisher": "OpenZeppelin (openzeppelin.com/news)",
+  "fetchedAt": "2026-12-05T00:00:00Z",
+  "contentSha256": "82f32b9adfaf0e5ba2d0a9e48a2b929a2eab7a79ab4e0e482ea176c0983c5d98",
+  "etag": null,
+  "contentType": "text/html",
+  "discoveredVia": "https://docs.compound.finance/v2/security/"
+ },
+ "report": {
+  "title": "Compound COMP Distribution System Audit (OpenZeppelin, May 22, 2020)",
+  "firmName": "OpenZeppelin",
+  "publishedAt": "2020-05-22",
+  "reportUri": "https://www.openzeppelin.com/news/compound-comp-distribution-system-audit"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/compound-finance/compound-protocol",
+  "reviewedCommit": "a303a3259286869d0a4aae967d7cb9e55db39c37",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "compoundv2-openzeppelin-2020-05-8ef9294768",
+   "kind": "included_contract",
+   "target": "contracts/Comptroller.sol:Comptroller",
+   "statement": "The report names Comptroller.sol.",
+   "sourceLocation": {
+    "documentSha256": "82f32b9adfaf0e5ba2d0a9e48a2b929a2eab7a79ab4e0e482ea176c0983c5d98",
+    "locator": "page:1;section:Finding location",
+    "page": 1,
+    "quote": "https://github.com/compound-finance/compound-protocol-alpha/blob/a303a3259286869d0a4aae967d7cb9e55db39c37/contracts/Comptroller.sol",
+    "quoteSha256": "28e6f2707a02412665e1eaa69510de502ec21de434d993ab3716a65f58a0ae5c"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Withdrawn: an earlier version was reviewed at compound-finance/compound-protocol@a303a3259286 (contracts/Comptroller.sol; 761 changed lines), but Trail of Bits (Compound v2 Security Assessment (Trail of Bits, April 8, 2019)) also names this file and it states the reviewed commits 4c93c9363d5f, b7475c1a7c04, which no public repository holds; the change is not proven at every reviewed commit, so the file reads Audit found, code not confirmed."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from OpenZeppelin (openzeppelin.com/news); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes as reviewed; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-05 (part2lib HTML text and pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

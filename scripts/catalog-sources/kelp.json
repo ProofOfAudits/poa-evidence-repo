@@ -1,0 +1,382 @@
+{
+  "id": "kelp",
+  "name": "Kelp DAO (rsETH)",
+  "version": "Kelp DAO rsETH core · Ethereum · deposit pool, oracles, withdrawals, NodeDelegators (Kelp-DAO/LRT-rsETH)",
+  "deploymentSource": "https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-kelp-2026-11-30.json",
+  "reportSummary": "reports/kelp-mixbytes-2024-03.summary.json",
+  "reportBindingPath": "(?!)",
+  "notIncluded": [
+    {
+      "item": "Kernel and KernelDAO contracts of the docs page and README: KERNEL, KernelDepositPool, the Kernel merkle distributors, KernelVaultETH, TokenSwap",
+      "reason": "Kernel is a separate protocol; the version boundary is the rsETH core."
+    },
+    {
+      "item": "Gain vaults (agETH and its pools, rate providers, token wrappers) and the Kelp Earned Points (KEP) contracts",
+      "reason": "Separate products (Gain, points), outside the rsETH core."
+    },
+    {
+      "item": "Merkle and EIGEN distributors",
+      "reason": "Reward-distribution contracts, outside the rsETH core."
+    },
+    {
+      "item": "Total ETH value reader, OneETH Price Oracle, rsETH Rate Provider and rsETH Multi-Chain Rate Provider (docs page rows)",
+      "reason": "Read-side and cross-chain rate helpers; the scope is the contracts of the rsETH core named by the plan (config, token, deposit pool, oracle and price oracles, fee receiver, converter, withdrawal manager, unstaking vault, NodeDelegators)."
+    },
+    {
+      "item": "rsETH on other chains: LayerZero OFT adapter and EndpointV2, CCIP lockbox, L1 vaults, L2 pools, messengers, wrsETH, rate receivers",
+      "reason": "Cross-chain and L2 contracts are not Ethereum core."
+    },
+    {
+      "item": "ProxyFactory, ProxyAdmin contracts, TimelockController and the multisigs",
+      "reason": "Governance and proxy infrastructure, not protocol logic of the rsETH core."
+    },
+    {
+      "item": "The 5 legacy NodeDelegator proxies the README lists, UnlockedWithdrawalsInitializer and PubkeyRegistry",
+      "reason": "Not in LRTDepositPool.getNodeDelegatorQueue() at the pinned block, or not listed on the docs page."
+    },
+    {
+      "item": "Other chains and testnets",
+      "reason": "Outside the Ethereum core."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the rsETH core on Ethereum mainnet as the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113) lists it: rsETH, LRTConfig, LRTDepositPool, LRTOracle, the five price oracles (Chainlink, sfrxETH, ETHx, swETH, rETH), FeeReceiver, LRTConverter, LRTWithdrawalManager and LRTUnstakingVault, plus the implementations their EIP-1967 slots name at the pinned block and the 7 NodeDelegator proxies read from LRTDepositPool.getNodeDelegatorQueue().",
+    "Every listed contract is an OpenZeppelin TransparentUpgradeableProxy (EIP-1967). The NodeDelegator proxies are a proxy class (7 instances read on two providers); every member has the sample's exact runtime and an implementation slot that names the class implementation.",
+    "docs.kelpdao.xyz no longer resolves: the Kelp documentation is hosted at kerneldao.gitbook.io, the page used here. The page does not list the NodeDelegators; the Kelp-DAO/LRT-rsETH README lists the same 7 addresses as the on-chain queue.",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "contracts": [
+    {
+      "key": "kelp-rseth-implementation",
+      "address": "0x7159107483e623707C18C6E06cBc095bd0717783",
+      "role": "implementation",
+      "storage": "kelp-rseth",
+      "compilationTarget": "contracts/RSETH.sol:RSETH",
+      "deploymentNote": "Implementation of the rsETH proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-rseth",
+      "address": "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-rseth-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"rsETH\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-lrt-config-implementation",
+      "address": "0xd4F475A7DF199b3106F622A3A825Ff399D4dafCe",
+      "role": "implementation",
+      "storage": "kelp-lrt-config",
+      "compilationTarget": "contracts/LRTConfig.sol:LRTConfig",
+      "deploymentNote": "Implementation of the LRT Config proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-lrt-config",
+      "address": "0x947Cb49334e6571ccBFEF1f1f1178d8469D65ec7",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-lrt-config-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"LRT Config\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-lrt-deposit-pool-implementation",
+      "address": "0xEA38dFa108318288f36F13d06e821a64AcDA8320",
+      "role": "implementation",
+      "storage": "kelp-lrt-deposit-pool",
+      "compilationTarget": "contracts/LRTDepositPool.sol:LRTDepositPool",
+      "deploymentNote": "Implementation of the LRT Deposit Pool proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-lrt-deposit-pool",
+      "address": "0x036676389e48133B63a802f8635AD39E752D375D",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-lrt-deposit-pool-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"LRT Deposit Pool\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-lrt-oracle-implementation",
+      "address": "0xC59110239240761cCd3E670288443316e10Dd271",
+      "role": "implementation",
+      "storage": "kelp-lrt-oracle",
+      "compilationTarget": "contracts/LRTOracle.sol:LRTOracle",
+      "deploymentNote": "Implementation of the LRT Oracle proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-lrt-oracle",
+      "address": "0x349A73444b1a310BAe67ef67973022020d70020d",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-lrt-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"LRT Oracle\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-chainlink-price-oracle-implementation",
+      "address": "0xD73Cd1aaE045653474B873f3275BA2BE2744c8B4",
+      "role": "implementation",
+      "storage": "kelp-chainlink-price-oracle",
+      "compilationTarget": "contracts/oracles/ChainlinkPriceOracle.sol:ChainlinkPriceOracle",
+      "deploymentNote": "Implementation of the Chainlink Price Oracle proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-chainlink-price-oracle",
+      "address": "0x78C12ccE8346B936117655Dd3D70a2501Fd3d6e6",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-chainlink-price-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"Chainlink Price Oracle\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-sfrxeth-price-oracle-implementation",
+      "address": "0xD7DB9604EF925aF96CDa6B45026Be64C691C7704",
+      "role": "implementation",
+      "storage": "kelp-sfrxeth-price-oracle",
+      "compilationTarget": "contracts/oracles/SfrxETHPriceOracle.sol:SfrxETHPriceOracle",
+      "deploymentNote": "Implementation of the sfrxETH Price Oracle proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-sfrxeth-price-oracle",
+      "address": "0x8546A7C8C3C537914C3De24811070334568eF427",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-sfrxeth-price-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"sfrxETH Price Oracle\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-ethx-price-oracle-implementation",
+      "address": "0x3f258821a5ad28391e9Bb0B69A705fdf545BCab0",
+      "role": "implementation",
+      "storage": "kelp-ethx-price-oracle",
+      "compilationTarget": "contracts/oracles/EthXPriceOracle.sol:EthXPriceOracle",
+      "deploymentNote": "Implementation of the ETHx Price Oracle proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-ethx-price-oracle",
+      "address": "0x3D08ccb47ccCde84755924ED6B0642F9aB30dFd2",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-ethx-price-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"ETHx Price Oracle\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-sweth-price-oracle-implementation",
+      "address": "0xe7AB07D7EEB29031E7d2Ac083bF0d2Ef0E415334",
+      "role": "implementation",
+      "storage": "kelp-sweth-price-oracle",
+      "compilationTarget": "contracts/oracles/SwETHPriceOracle.sol:SwETHPriceOracle",
+      "deploymentNote": "Implementation of the swETH Price Oracle proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-sweth-price-oracle",
+      "address": "0xCB8f20a144bFA15066148A1F29F1091d15B25f93",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-sweth-price-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"swETH Price Oracle\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-reth-price-oracle-implementation",
+      "address": "0x4548A9300D890f6A7C8a5Da563bD2FFac4Ec229d",
+      "role": "implementation",
+      "storage": "kelp-reth-price-oracle",
+      "compilationTarget": "contracts/oracles/RETHPriceOracle.sol:RETHPriceOracle",
+      "deploymentNote": "Implementation of the rETH Price Oracle proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-reth-price-oracle",
+      "address": "0x585839c360872731Fc271183b9F703654ce08275",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-reth-price-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"rETH Price Oracle\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-fee-receiver-implementation",
+      "address": "0x868ceF33E29bF3037b5d4CF5C408EAEF29d96b33",
+      "role": "implementation",
+      "storage": "kelp-fee-receiver",
+      "compilationTarget": "contracts/FeeReceiver.sol:FeeReceiver",
+      "deploymentNote": "Implementation of the Fee Receiver proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-fee-receiver",
+      "address": "0xdbC3363De051550D122D9C623CBaff441AFb477C",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-fee-receiver-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"Fee Receiver\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-lrt-converter-implementation",
+      "address": "0x70dAf8B0BFc846cc98b71D2F8FfdC91f4D2bbd51",
+      "role": "implementation",
+      "storage": "kelp-lrt-converter",
+      "compilationTarget": "contracts/LRTConverter.sol:LRTConverter",
+      "deploymentNote": "Implementation of the LRT Converter proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-lrt-converter",
+      "address": "0x598dbcb99711E5577fF76ef4577417197B939Dfa",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-lrt-converter-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"LRT Converter\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-lrt-withdrawal-manager-implementation",
+      "address": "0x0eCde3F414D1A245246D121e37191d9a63684E19",
+      "role": "implementation",
+      "storage": "kelp-lrt-withdrawal-manager",
+      "compilationTarget": "contracts/LRTWithdrawalManager.sol:LRTWithdrawalManager",
+      "deploymentNote": "Implementation of the LRT Withdrawal Manager proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-lrt-withdrawal-manager",
+      "address": "0x62De59c08eB5dAE4b7E6F7a8cAd3006d6965ec16",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-lrt-withdrawal-manager-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"LRT Withdrawal Manager\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-lrt-unstaking-vault-implementation",
+      "address": "0x1fC8eEBd7E1E61cc2CCa005Ee0F0d08417E5a2a4",
+      "role": "implementation",
+      "storage": "kelp-lrt-unstaking-vault",
+      "compilationTarget": "contracts/LRTUnstakingVault.sol:LRTUnstakingVault",
+      "deploymentNote": "Implementation of the LRT Unstaking Vault proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Kelp docs Smart Contracts page, which lists the proxy."
+    },
+    {
+      "key": "kelp-lrt-unstaking-vault",
+      "address": "0xc66830E2667bc740c0BED9A71F18B14B8c8184bA",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "kelp-lrt-unstaking-vault-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as \"LRT Unstaking Vault\" under Deployed Contracts (Ethereum Mainnet) on the Kelp docs Smart Contracts page, Deployed Contracts (Ethereum Mainnet) (https://kerneldao.gitbook.io/kernel/getting-started/kelp/smart-contracts, HTML copy read 2026-11-30, sha256 b5b8671d…6ad113). TransparentUpgradeableProxy (OpenZeppelin); the admin is the ProxyAdmin the page lists."
+    },
+    {
+      "key": "kelp-node-delegator",
+      "address": "0xA86F75549c21f815f61053A39B0D97062fF6dc53",
+      "role": "implementation",
+      "storage": "kelp-node-delegator-proxy",
+      "compilationTarget": "contracts/NodeDelegator.sol:NodeDelegator",
+      "deploymentNote": "Implementation of the NodeDelegator proxies: the EIP-1967 implementation slot of all 7 proxies in LRTDepositPool.getNodeDelegatorQueue() names this address at the pinned block (two-provider reads). Not listed on the Kelp docs Smart Contracts page.",
+      "routingNote": "Implementation of the NodeDelegator proxies: each is a TransparentUpgradeableProxy that DELEGATECALLs every call to it, so the code runs on the proxy storage."
+    },
+    {
+      "key": "kelp-node-delegator-proxy",
+      "address": "0xFc561966ceaAa09f4d6CBa4AdD54778c2bF1cB85",
+      "role": "proxy class",
+      "storage": "Per-NodeDelegator proxy storage; the sample instance is not a selected NodeDelegator",
+      "proxyOf": "kelp-node-delegator",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "kelp-node-delegator"
+      ],
+      "instances": {
+        "enumeration": "node-delegator-proxies"
+      },
+      "sampleNote": "Sample: index 0 of LRTDepositPool.getNodeDelegatorQueue() (the README lists it as NodeDelegator Proxy index 0; Sourcify match). Per-NodeDelegator storage.",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Sample instance: see the sample note. The class lists all 7 NodeDelegator proxies of LRTDepositPool.getNodeDelegatorQueue() (two-provider reads; the same 7 addresses the README of Kelp-DAO/LRT-rsETH at 3dded885f6f797f5959aff449c3a30c5cbb6ce23 (ETH Mainnet, NodeDelegator Proxy Addresses) lists); every member has the sample's exact runtime and an EIP-1967 implementation slot that names the class implementation."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "kelp-lrt-deposit-pool",
+      "method": "lrtConfig",
+      "abiKey": "kelp-lrt-deposit-pool-implementation",
+      "expectKey": "kelp-lrt-config",
+      "note": "LRTDepositPool.lrtConfig() names LRTConfig"
+    },
+    {
+      "kind": "call",
+      "contract": "kelp-lrt-oracle",
+      "method": "lrtConfig",
+      "abiKey": "kelp-lrt-oracle-implementation",
+      "expectKey": "kelp-lrt-config",
+      "note": "LRTOracle.lrtConfig() names LRTConfig"
+    },
+    {
+      "kind": "call",
+      "contract": "kelp-lrt-withdrawal-manager",
+      "method": "lrtConfig",
+      "abiKey": "kelp-lrt-withdrawal-manager-implementation",
+      "expectKey": "kelp-lrt-config",
+      "note": "LRTWithdrawalManager.lrtConfig() names LRTConfig"
+    },
+    {
+      "kind": "call",
+      "contract": "kelp-lrt-converter",
+      "method": "lrtConfig",
+      "abiKey": "kelp-lrt-converter-implementation",
+      "expectKey": "kelp-lrt-config",
+      "note": "LRTConverter.lrtConfig() names LRTConfig"
+    },
+    {
+      "kind": "call",
+      "contract": "kelp-lrt-unstaking-vault",
+      "method": "lrtConfig",
+      "abiKey": "kelp-lrt-unstaking-vault-implementation",
+      "expectKey": "kelp-lrt-config",
+      "note": "LRTUnstakingVault.lrtConfig() names LRTConfig"
+    },
+    {
+      "kind": "call",
+      "contract": "kelp-lrt-config",
+      "method": "rsETH",
+      "abiKey": "kelp-lrt-config-implementation",
+      "expectKey": "kelp-rseth",
+      "note": "LRTConfig.rsETH() names RSETH"
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "node-delegator-proxies",
+      "note": "LRTDepositPool.getNodeDelegatorQueue() at the pinned block: the 7 NodeDelegator proxies (indexes 0 to 6).",
+      "list": {
+        "static": [
+          "0xFc561966ceaAa09f4d6CBa4AdD54778c2bF1cB85",
+          "0x395884D1974a839702bcFCBa176AC7871c788946",
+          "0x79f17234746344E0365D40be50d8d43DB9082c32",
+          "0x4C798C4653b1257D5149910523D7a6eeD5712F83",
+          "0xee5470E1519972C3eA95249d60EBD064af2D53D3",
+          "0x049EA11D337f185b1Aa910d98e8Fbd991f0FBA7B",
+          "0x545D69B99759E7b670Df243b882700121d6d3AB9"
+        ],
+        "source": "LRTDepositPool.getNodeDelegatorQueue() read on drpc and mevblocker at the pinned block"
+      }
+    }
+  ]
+}

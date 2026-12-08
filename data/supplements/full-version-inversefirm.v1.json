@@ -1,0 +1,988 @@
+{
+ "schemaVersion": "poa-scope-supplement-v1",
+ "generatedAt": "2026-12-03T00:00:00Z",
+ "reports": [
+  {
+   "firm": "Nomoi",
+   "title": "Inverse Finance FiRM Audit (Nomoi, review started April 17, 2023; report updated May 11, 2023)",
+   "dateLabel": "May 11, 2023 · report update date (page 1); review started April 17, 2023 on InverseFinance/FiRM at commit c1274c8",
+   "url": "https://www.inverse.finance/audits/firm-nomoi.pdf",
+   "sha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+   "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+   "reviewedVersion": "InverseFinance/FiRM: the whole repository at the commit the report states as reviewed (1 resolve); no file list.",
+   "id": "fv-inversefirm-nomoi-2023-05",
+   "protocolId": "inversefirm",
+   "candidatePath": "/evidence/supplements/candidates/inversefirm-nomoi-2023-05.json",
+   "gates": {
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "textExtractor": "pypdf 7.2.0 via part2lib.Docs (quotes checked whitespace-collapsed against the cited page)"
+  },
+  {
+   "firm": "Code4rena",
+   "title": "Inverse Finance contest Findings & Analysis Report (Code4rena, 2022-12-20; contest October 25 to 30, 2022)",
+   "dateLabel": "December 20, 2022 · report date (page header); contest repository code-423n4/2022-10-inverse",
+   "url": "https://code4rena.com/reports/2022-10-inverse",
+   "sha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+   "reviewedCommit": null,
+   "reviewedVersion": "The report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed.",
+   "id": "fv-inversefirm-c4-2022-10",
+   "protocolId": "inversefirm",
+   "candidatePath": "/evidence/supplements/candidates/inversefirm-c4-2022-10.json",
+   "gates": {
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "textExtractor": "HTML read as text via part2lib.Docs (tags removed, entities unescaped; one page; quotes checked whitespace-collapsed)"
+  }
+ ],
+ "bindings": [
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "DolaBorrowingRights.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/DBR.sol of that repository. The deployed source is a single-file verification (DolaBorrowingRights.sol): the DolaBorrowingRights contract body is compared with src/DBR.sol of InverseFinance/FiRM; every function row of this file runs code of DolaBorrowingRights. The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/DBR.sol",
+    "deployedSha256": "f1690d8194f80babad258aaf72b1debe813bfd247c2595b5c7775bff41b0a876",
+    "reviewedSha256": "9e083c9f07838e858e8b1214ad7ca053b0b6fd77abf439af2747ced83dcb17f1",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "DolaBorrowingRights.sol",
+   "file": "DBR.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": "Submitted by RaoulSchaffranek , also found by carlitox477 DBR.sol#L287 While a user borrows DOLA, his debt position in the",
+    "quoteSha256": "2340f37c8cfd80088d14ff9c392ae9abd5dc45a8539cd25849f3fba3cab1605c"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "f1690d8194f80babad258aaf72b1debe813bfd247c2595b5c7775bff41b0a876",
+    "reviewedSha256": null,
+    "changedLines": null
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "Fed.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/Fed.sol of that repository. The deployed source is a single-file verification (Fed.sol): the Fed contract body is compared with src/Fed.sol of InverseFinance/FiRM; every function row of this file runs code of Fed. The Fed contract body differs from the reviewed file's only in comments, whitespace, pragma or licence; the rest of the single file differs from the reviewed file (7 changed lines).",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/Fed.sol",
+    "deployedSha256": "f9b498a8bb208a1c735c56291235ea1e93e7ddfb32f6e17c9e442138b3e88bbe",
+    "reviewedSha256": "299a49c083cff1e8de0bb2dd62a090af7f13b31a5d3eccd025a4c5c71d45b3de",
+    "changedLines": 7,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "Fed.sol",
+   "file": "Fed.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": "INVEscrow.sol:35 INVEscrow.sol:47-48 Fed.sol:37-40 Fed.sol:50 Fed.sol:68 Oracle.sol:32 Oracle.sol:44",
+    "quoteSha256": "1ec0b488e83064e597907a2932b50d9715961b8e895c7feab37e32ba975414b5"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "f9b498a8bb208a1c735c56291235ea1e93e7ddfb32f6e17c9e442138b3e88bbe",
+    "reviewedSha256": null,
+    "changedLines": null
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "Market.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/Market.sol of that repository. The deployed source is a single-file verification (Market.sol): the Market contract body is compared with src/Market.sol of InverseFinance/FiRM; every function row of this file runs code of Market. The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/Market.sol",
+    "deployedSha256": "0c28faf88d783cf7b47aa891daa228aff80a54280838a678e1d0ab62b1ae2fd1",
+    "reviewedSha256": "53899a62f5c53d74f0120c5bb386f9e8aac9ad4ae056541d304dea05ed65505f",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "inversefirm-market-weth"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "Market.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/Market.sol of that repository. The deployed source is a single-file verification (Market.sol): the Market contract body is compared with src/Market.sol of InverseFinance/FiRM; every function row of this file runs code of Market. in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/Market.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (68 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/Market.sol",
+    "deployedSha256": "4a11b599d9581c88ba0f9c4575ece5ef7932fff55756df387d831f2ab37520fe",
+    "reviewedSha256": "53899a62f5c53d74f0120c5bb386f9e8aac9ad4ae056541d304dea05ed65505f",
+    "changedLines": 68,
+    "statements": {
+     "state": "differs",
+     "changed": 14
+    }
+   },
+   "contractIds": [
+    "inversefirm-market-wsteth"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "Market.sol",
+   "file": "Market.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": ", jwood , Lambda , peanuts , and codexploder https://github.com/code-423n4/2022-10-inverse/blob/3e81f0f5908ea99b36e6ab72f13488bbfe622183/src/Market.sol#L359",
+    "quoteSha256": "73b10ae736315c1f87244995bbd710037831572d7a237d7cbe649704757ff48e"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "0c28faf88d783cf7b47aa891daa228aff80a54280838a678e1d0ab62b1ae2fd1",
+    "reviewedSha256": null,
+    "changedLines": null
+   },
+   "contractIds": [
+    "inversefirm-market-weth"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "Market.sol",
+   "file": "Market.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": ", jwood , Lambda , peanuts , and codexploder https://github.com/code-423n4/2022-10-inverse/blob/3e81f0f5908ea99b36e6ab72f13488bbfe622183/src/Market.sol#L359",
+    "quoteSha256": "73b10ae736315c1f87244995bbd710037831572d7a237d7cbe649704757ff48e"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "4a11b599d9581c88ba0f9c4575ece5ef7932fff55756df387d831f2ab37520fe",
+    "reviewedSha256": null,
+    "changedLines": null
+   },
+   "contractIds": [
+    "inversefirm-market-wsteth"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "Oracle.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/Oracle.sol of that repository. The deployed source is a single-file verification (Oracle.sol): the Oracle contract body is compared with src/Oracle.sol of InverseFinance/FiRM; every function row of this file runs code of Oracle. The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/Oracle.sol",
+    "deployedSha256": "62af433f20a05f600ba419e5df4b9be1223ed766f88d4c41392f28567c66649f",
+    "reviewedSha256": "1782c2b006284e3bfd214e4b7e064028a0b93c049cf0fc2188b0459e82ad8391",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "Oracle.sol",
+   "file": "Oracle.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": "Oracle’s two-day feature can be gamed Submitted by Ruhum Oracle.sol#L124 The two-day feature of the oracle can be gamed where",
+    "quoteSha256": "064115e9a9e2de2634e1c32aa586669285921448b8321ca2e0c701afa2ec5167"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "62af433f20a05f600ba419e5df4b9be1223ed766f88d4c41392f28567c66649f",
+    "reviewedSha256": null,
+    "changedLines": null
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "SimpleERC20Escrow.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/escrows/SimpleERC20Escrow.sol of that repository. The deployed source is a single-file verification (SimpleERC20Escrow.sol): the SimpleERC20Escrow contract body is compared with src/escrows/SimpleERC20Escrow.sol of InverseFinance/FiRM; every function row of this file runs code of SimpleERC20Escrow. The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/escrows/SimpleERC20Escrow.sol",
+    "deployedSha256": "bd6bd2eedbb77b3205dd783732149f2200eb0c0103f95f019589e0f602dce24f",
+    "reviewedSha256": "156fed35390bca7dbbaf3524a443a83846066d91de417aae19b37d85074f2655",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "SimpleERC20Escrow.sol",
+   "file": "SimpleERC20Escrow.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": "Code BorrowController.sol:14 BorrowController.sol:26 SimpleERC20Escrow.sol:28 GovTokenEscrow.sol:33-34 INVEscrow.sol:35",
+    "quoteSha256": "bc1fedb8796f67f767d19fcf1b5af2d198c28eef0b111e868daaa8ac5ad23258"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "bd6bd2eedbb77b3205dd783732149f2200eb0c0103f95f019589e0f602dce24f",
+    "reviewedSha256": null,
+    "changedLines": null
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/BorrowController.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/BorrowController.sol of that repository. in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/BorrowController.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (195 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/BorrowController.sol",
+    "deployedSha256": "0cc1295e948db0b5ee788c5df3785b5e9dcd0e982473f6590f10f5e14bd0b879",
+    "reviewedSha256": "9b013b3e54dc301cf0493125c3a3aa2818e507ddbf3939b692f66a583639d6aa",
+    "changedLines": 195,
+    "statements": {
+     "state": "differs",
+     "changed": 86
+    }
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/BorrowController.sol",
+   "file": "BorrowController.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": "is different than address(0) . Affected Source Code BorrowController.sol:14 BorrowController.sol:26 SimpleERC20Escrow.sol:28",
+    "quoteSha256": "5d6709569dcb6df17e04267bb42ddba450193c9231f7141d24ec8251c39489e9"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "0cc1295e948db0b5ee788c5df3785b5e9dcd0e982473f6590f10f5e14bd0b879",
+    "reviewedSha256": null,
+    "changedLines": null
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/DbrDistributor.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/DbrDistributor.sol of that repository. in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/DbrDistributor.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (8 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/DbrDistributor.sol",
+    "deployedSha256": "ac8d1a0c2de18a7a17be7f9c353fccae6509f383da9b20baa9566ccd7c168545",
+    "reviewedSha256": "df78d19af1cfdfb39867d64c40bb783e315c5b17bafc66d885880f796b541c1f",
+    "changedLines": 8,
+    "statements": {
+     "state": "differs",
+     "changed": 8
+    }
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/Market.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/Market.sol of that repository. in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/Market.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (64 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/Market.sol",
+    "deployedSha256": "02e1df833bb68175b275092ecca744badaee090dd8daa9a88c372cbb332dd991",
+    "reviewedSha256": "53899a62f5c53d74f0120c5bb386f9e8aac9ad4ae056541d304dea05ed65505f",
+    "changedLines": 64,
+    "statements": {
+     "state": "differs",
+     "changed": 24
+    }
+   },
+   "contractIds": [
+    "inversefirm-market-cbbtc",
+    "inversefirm-market-dola-susde",
+    "inversefirm-market-savedola",
+    "inversefirm-market-yv-reusd-sdola"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/Market.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/Market.sol of that repository.",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/Market.sol",
+    "deployedSha256": "53899a62f5c53d74f0120c5bb386f9e8aac9ad4ae056541d304dea05ed65505f",
+    "reviewedSha256": "53899a62f5c53d74f0120c5bb386f9e8aac9ad4ae056541d304dea05ed65505f",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "inversefirm-market-crv",
+    "inversefirm-market-susde"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/Market.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/Market.sol of that repository. in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/Market.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (1 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/Market.sol",
+    "deployedSha256": "d7e1ae12e6d215d8fea0f2ec4f2bec5078ebdb706224b9a13caa223099b3c993",
+    "reviewedSha256": "53899a62f5c53d74f0120c5bb386f9e8aac9ad4ae056541d304dea05ed65505f",
+    "changedLines": 1,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   },
+   "contractIds": [
+    "inversefirm-market-cvxcrv"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/Market.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/Market.sol of that repository. in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/Market.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (53 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/Market.sol",
+    "deployedSha256": "12308a92a0a8fbc6adf0b3a4165bf8bfb11f680f3887f09fffa2280695eb51d8",
+    "reviewedSha256": "53899a62f5c53d74f0120c5bb386f9e8aac9ad4ae056541d304dea05ed65505f",
+    "changedLines": 53,
+    "statements": {
+     "state": "differs",
+     "changed": 14
+    }
+   },
+   "contractIds": [
+    "inversefirm-market-inv"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/Market.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/Market.sol of that repository. in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/Market.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (90 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/Market.sol",
+    "deployedSha256": "4a50c5f3fc439454d2734a85bff87ae7548d322abe4c7eb11562881243f932ce",
+    "reviewedSha256": "53899a62f5c53d74f0120c5bb386f9e8aac9ad4ae056541d304dea05ed65505f",
+    "changedLines": 90,
+    "statements": {
+     "state": "differs",
+     "changed": 46
+    }
+   },
+   "contractIds": [
+    "inversefirm-market-yvycrv"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/Market.sol",
+   "file": "Market.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": ", jwood , Lambda , peanuts , and codexploder https://github.com/code-423n4/2022-10-inverse/blob/3e81f0f5908ea99b36e6ab72f13488bbfe622183/src/Market.sol#L359",
+    "quoteSha256": "73b10ae736315c1f87244995bbd710037831572d7a237d7cbe649704757ff48e"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "02e1df833bb68175b275092ecca744badaee090dd8daa9a88c372cbb332dd991",
+    "reviewedSha256": null,
+    "changedLines": null
+   },
+   "contractIds": [
+    "inversefirm-market-cbbtc",
+    "inversefirm-market-dola-susde",
+    "inversefirm-market-savedola",
+    "inversefirm-market-yv-reusd-sdola"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/Market.sol",
+   "file": "Market.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": ", jwood , Lambda , peanuts , and codexploder https://github.com/code-423n4/2022-10-inverse/blob/3e81f0f5908ea99b36e6ab72f13488bbfe622183/src/Market.sol#L359",
+    "quoteSha256": "73b10ae736315c1f87244995bbd710037831572d7a237d7cbe649704757ff48e"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "53899a62f5c53d74f0120c5bb386f9e8aac9ad4ae056541d304dea05ed65505f",
+    "reviewedSha256": null,
+    "changedLines": null
+   },
+   "contractIds": [
+    "inversefirm-market-crv",
+    "inversefirm-market-susde"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/Market.sol",
+   "file": "Market.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": ", jwood , Lambda , peanuts , and codexploder https://github.com/code-423n4/2022-10-inverse/blob/3e81f0f5908ea99b36e6ab72f13488bbfe622183/src/Market.sol#L359",
+    "quoteSha256": "73b10ae736315c1f87244995bbd710037831572d7a237d7cbe649704757ff48e"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "d7e1ae12e6d215d8fea0f2ec4f2bec5078ebdb706224b9a13caa223099b3c993",
+    "reviewedSha256": null,
+    "changedLines": null
+   },
+   "contractIds": [
+    "inversefirm-market-cvxcrv"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/Market.sol",
+   "file": "Market.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": ", jwood , Lambda , peanuts , and codexploder https://github.com/code-423n4/2022-10-inverse/blob/3e81f0f5908ea99b36e6ab72f13488bbfe622183/src/Market.sol#L359",
+    "quoteSha256": "73b10ae736315c1f87244995bbd710037831572d7a237d7cbe649704757ff48e"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "12308a92a0a8fbc6adf0b3a4165bf8bfb11f680f3887f09fffa2280695eb51d8",
+    "reviewedSha256": null,
+    "changedLines": null
+   },
+   "contractIds": [
+    "inversefirm-market-inv"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/Market.sol",
+   "file": "Market.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": ", jwood , Lambda , peanuts , and codexploder https://github.com/code-423n4/2022-10-inverse/blob/3e81f0f5908ea99b36e6ab72f13488bbfe622183/src/Market.sol#L359",
+    "quoteSha256": "73b10ae736315c1f87244995bbd710037831572d7a237d7cbe649704757ff48e"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "4a50c5f3fc439454d2734a85bff87ae7548d322abe4c7eb11562881243f932ce",
+    "reviewedSha256": null,
+    "changedLines": null
+   },
+   "contractIds": [
+    "inversefirm-market-yvycrv"
+   ]
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/escrows/ConvexCurveEscrow.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/escrows/ConvexCurveEscrow.sol of that repository. in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/escrows/ConvexCurveEscrow.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (16 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/escrows/ConvexCurveEscrow.sol",
+    "deployedSha256": "c578c02d06ba0a8f81ac30341020f6d6ca8cdb838ae880d1b987689a3db180cc",
+    "reviewedSha256": "72280804a7dc2151338dcb3ae96924f708f003bed8df7cb5695aba8ce038f92e",
+    "changedLines": 16,
+    "statements": {
+     "state": "differs",
+     "changed": 14
+    }
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/escrows/INVEscrow.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/escrows/INVEscrow.sol of that repository. in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/escrows/INVEscrow.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (138 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/escrows/INVEscrow.sol",
+    "deployedSha256": "9ea4a931a4451f68473310464f075050bda70ba8fa06f802039f38167f7e7a82",
+    "reviewedSha256": "d90fc7dd633874528468020ded0e8f7043f9aa60b1d03739c1681e10ef18480b",
+    "changedLines": 138,
+    "statements": {
+     "state": "differs",
+     "changed": 61
+    }
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/escrows/INVEscrow.sol",
+   "file": "INVEscrow.sol",
+   "reportId": "fv-inversefirm-c4-2022-10",
+   "citation": {
+    "documentSha256": "f401546271702569a9f01a38a5cc222f7a773c2fdee679381475d61b535c3662",
+    "locator": "page:1;section:Findings and scope",
+    "page": 1,
+    "quote": "SimpleERC20Escrow.sol:28 GovTokenEscrow.sol:33-34 INVEscrow.sol:35 INVEscrow.sol:47-48 Fed.sol:37-40 Fed.sol:50 Fed.sol:68",
+    "quoteSha256": "54d6b30e78189ea24791f307815a5a6a0895663d43a3b64af828f5ea06dd4557"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "Audit found, code not confirmed: the report states no reviewed commit: its Scope names the C4 Inverse Finance contest repository (code-423n4/2022-10-inverse) without a commit, and the commits it writes are in links (finding links into the contest repository, an OpenZeppelin reference, a sponsor's fix link to FrontierV2) or in diffs and page data; commit_roles classifies them as ambiguous or fix, none as reviewed, so the deployed code was not compared with a reviewed version.",
+   "codeMatch": {
+    "state": "not-established",
+    "reviewedCommit": null,
+    "repo": null,
+    "repoPath": null,
+    "deployedSha256": "9ea4a931a4451f68473310464f075050bda70ba8fa06f802039f38167f7e7a82",
+    "reviewedSha256": null,
+    "changedLines": null
+   }
+  },
+  {
+   "protocolId": "inversefirm",
+   "sourcePath": "src/feeds/ConvexCurvePriceFeed.sol",
+   "file": "FiRM repository/",
+   "reportId": "fv-inversefirm-nomoi-2023-05",
+   "citation": {
+    "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+    "locator": "page:1;section:Introduction",
+    "page": 1,
+    "quote": "We reviewed the https://github.com/InverseFinance/FiRM repository at commit c1274c8.",
+    "quoteSha256": "8f1463f44b2c5b5fe4b7476381800d662f097becd843f63ae3a21cce1bb7dcf8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "Nomoi's report has no file list: its scope is the InverseFinance/FiRM repository at the commit it reviewed (page 1); this file is src/feeds/ConvexCurvePriceFeed.sol of that repository. The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "c1274c8f63da75d751944dde5f32223c4ee5d196",
+    "repo": "InverseFinance/FiRM",
+    "repoPath": "src/feeds/ConvexCurvePriceFeed.sol",
+    "deployedSha256": "c80e8465ab4bd71749f5c2443719387f65bbf9049019df834c46787cf8401968",
+    "reviewedSha256": "c533b410a3338b6cd3be8a9eb254fdd2cb7b510a3813bbabf09483f03570ac53",
+    "changedLines": 2,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  }
+ ],
+ "creditRulings": [
+  {
+   "protocolId": "inversefirm",
+   "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+   "sourcePath": "Market.sol",
+   "contractIds": [
+    "inversefirm-market-wsteth"
+   ],
+   "contracts": [
+    "Market"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/Market.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (68 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "inversefirm",
+   "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+   "sourcePath": "src/BorrowController.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/BorrowController.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (195 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "inversefirm",
+   "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+   "sourcePath": "src/DbrDistributor.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/DbrDistributor.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (8 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "inversefirm",
+   "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+   "sourcePath": "src/Market.sol",
+   "contractIds": [
+    "inversefirm-market-cbbtc",
+    "inversefirm-market-dola-susde",
+    "inversefirm-market-savedola",
+    "inversefirm-market-yv-reusd-sdola"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/Market.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (64 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "inversefirm",
+   "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+   "sourcePath": "src/Market.sol",
+   "contractIds": [
+    "inversefirm-market-cvxcrv"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/Market.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (1 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "inversefirm",
+   "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+   "sourcePath": "src/Market.sol",
+   "contractIds": [
+    "inversefirm-market-inv"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/Market.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (53 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "inversefirm",
+   "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+   "sourcePath": "src/Market.sol",
+   "contractIds": [
+    "inversefirm-market-yvycrv"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/Market.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (90 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "inversefirm",
+   "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+   "sourcePath": "src/escrows/ConvexCurveEscrow.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/escrows/ConvexCurveEscrow.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (16 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "inversefirm",
+   "documentSha256": "8a659bcedff42dd84db096327c0b53bf521d28cf14b46ac24b78145898584866",
+   "sourcePath": "src/escrows/INVEscrow.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at InverseFinance/FiRM@c1274c8f63da (src/escrows/INVEscrow.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (138 changed lines) and no later review covers the change."
+  }
+ ]
+}

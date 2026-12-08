@@ -1,0 +1,1837 @@
+{
+ "schemaVersion": "poa-audit-search-v1",
+ "searches": [
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "SafeMath.sol"
+   ],
+   "paths": [
+    "@openzeppelin/contracts/math/SafeMath.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-address-queue-storage",
+    "rocketpool-address-set-storage",
+    "rocketpool-auction-manager",
+    "rocketpool-dao-node-trusted",
+    "rocketpool-dao-node-trusted-actions",
+    "rocketpool-dao-node-trusted-proposals",
+    "rocketpool-dao-node-trusted-settings-minipool",
+    "rocketpool-dao-proposal",
+    "rocketpool-minipool-delegate",
+    "rocketpool-minipool-queue",
+    "rocketpool-minipool-status",
+    "rocketpool-network-fees",
+    "rocketpool-storage",
+    "rocketpool-token-reth",
+    "rocketpool-token-rpl",
+    "rocketpool-vault"
+   ],
+   "summary": "SafeMath.sol (OpenZeppelin Contracts 3.4.2, @openzeppelin/contracts/math/SafeMath.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 3.4.2 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "SignedSafeMath.sol"
+   ],
+   "paths": [
+    "@openzeppelin/contracts/math/SignedSafeMath.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-minipool-queue"
+   ],
+   "summary": "SignedSafeMath.sol (OpenZeppelin Contracts 3.4.2, @openzeppelin/contracts/math/SignedSafeMath.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 3.4.2 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "Clones.sol"
+   ],
+   "paths": [
+    "@openzeppelin/contracts/proxy/Clones.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-minipool-factory"
+   ],
+   "summary": "Clones.sol (OpenZeppelin Contracts 3.4.2, @openzeppelin/contracts/proxy/Clones.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 3.4.2 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "ERC20.sol"
+   ],
+   "paths": [
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-token-reth",
+    "rocketpool-token-rpl",
+    "rocketpool-vault"
+   ],
+   "summary": "ERC20.sol (OpenZeppelin Contracts 3.4.2, @openzeppelin/contracts/token/ERC20/ERC20.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 3.4.2 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "ERC20Burnable.sol"
+   ],
+   "paths": [
+    "@openzeppelin/contracts/token/ERC20/ERC20Burnable.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-token-rpl",
+    "rocketpool-vault"
+   ],
+   "summary": "ERC20Burnable.sol (OpenZeppelin Contracts 3.4.2, @openzeppelin/contracts/token/ERC20/ERC20Burnable.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 3.4.2 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "IERC20.sol"
+   ],
+   "paths": [
+    "@openzeppelin/contracts/token/ERC20/IERC20.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-dao-node-trusted-actions",
+    "rocketpool-token-rpl",
+    "rocketpool-vault"
+   ],
+   "summary": "IERC20.sol (OpenZeppelin Contracts 3.4.2, @openzeppelin/contracts/token/ERC20/IERC20.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 3.4.2 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "Context.sol"
+   ],
+   "paths": [
+    "@openzeppelin/contracts/utils/Context.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-token-reth",
+    "rocketpool-token-rpl",
+    "rocketpool-vault"
+   ],
+   "summary": "Context.sol (OpenZeppelin Contracts 3.4.2, @openzeppelin/contracts/utils/Context.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 3.4.2 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "SafeCast.sol"
+   ],
+   "paths": [
+    "@openzeppelin/contracts/utils/SafeCast.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-minipool-queue",
+    "rocketpool-network-fees"
+   ],
+   "summary": "SafeCast.sol (OpenZeppelin Contracts 3.4.2, @openzeppelin/contracts/utils/SafeCast.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 3.4.2 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "Clones.sol"
+   ],
+   "paths": [
+    "@openzeppelin4/contracts/proxy/Clones.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-megapool-factory"
+   ],
+   "summary": "Clones.sol (OpenZeppelin Contracts 4.9.6, @openzeppelin4/contracts/proxy/Clones.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 4.9.6 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "MerkleProof.sol"
+   ],
+   "paths": [
+    "@openzeppelin4/contracts/utils/cryptography/MerkleProof.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-merkle-distributor-mainnet"
+   ],
+   "summary": "MerkleProof.sol (OpenZeppelin Contracts 4.9.6, @openzeppelin4/contracts/utils/cryptography/MerkleProof.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 4.9.6 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "SafeCast.sol"
+   ],
+   "paths": [
+    "@openzeppelin4/contracts/utils/math/SafeCast.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-deposit-pool",
+    "rocketpool-megapool-delegate",
+    "rocketpool-megapool-penalties",
+    "rocketpool-minipool-manager",
+    "rocketpool-network-penalties",
+    "rocketpool-network-revenues",
+    "rocketpool-network-snapshots",
+    "rocketpool-network-snapshots-time"
+   ],
+   "summary": "SafeCast.sol (OpenZeppelin Contracts 4.9.6, @openzeppelin4/contracts/utils/math/SafeCast.sol): the Rocket Pool reports exclude OpenZeppelin libraries, and no OpenZeppelin audit in the openzeppelin-contracts audits folder names this file at a 4.9.6 commit (the folder holds the 2.0 audit of 2018, the 2022 Checkpoints and ERC4626 audits, the 4.9 release audit and the 5.x line). We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "RocketPoolToken.sol"
+   ],
+   "paths": [
+    "RocketPoolToken.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-token-rpl-fixed-supply"
+   ],
+   "summary": "RocketPoolToken.sol (the 2017 fixed-supply RPL token, Solidity 0.4.15, rocketTokenRPLFixedSupply): no report in the Rocket Pool audit archive reviews it; the 2021 reviews cover RocketTokenRPL, which swaps it. We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "RocketUpgradeOneDotFourDissolveHotfix.sol"
+   ],
+   "paths": [
+    "contracts/contract/upgrade/RocketUpgradeOneDotFourDissolveHotfix.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-upgrade-one-dot-four-dissolve-hotfix"
+   ],
+   "summary": "RocketUpgradeOneDotFourDissolveHotfix.sol (the Saturn 1 dissolve-parameter hotfix, branch v1.4-dissolve-hotfix): it postdates every report in the archive and no report names it. We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "RocketUpgradeOneDotThreeDotOne.sol"
+   ],
+   "paths": [
+    "contracts/contract/upgrade/RocketUpgradeOneDotThreeDotOne.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-upgrade-one-dot-three-dot-one"
+   ],
+   "summary": "RocketUpgradeOneDotThreeDotOne.sol: no report in the archive names this build of the file at a commit it states. We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  },
+  {
+   "protocolId": "rocketpool",
+   "files": [
+    "RocketNetworkSnapshotsTimeInterface.sol"
+   ],
+   "paths": [
+    "contracts/interface/network/RocketNetworkSnapshotsTimeInterface.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "rocketpool-megapool-penalties",
+    "rocketpool-network-penalties",
+    "rocketpool-network-revenues"
+   ],
+   "summary": "RocketNetworkSnapshotsTimeInterface.sol: no report in the archive names this build of the file at a commit it states. We read {n} reports: every report on rocketpool.net/protocol/security (Sigma Prime, Consensys Diligence, Trail of Bits, ChainSafe, Cantina, BailSec, Hashlock), the Rocket Pool DAO forum's Saturn 1 verification post and OpenZeppelin's 2022 ERC4626 audit.",
+   "manual": true,
+   "searchedAt": "2026-11-22",
+   "reports": [
+    {
+     "firm": "Cantina",
+     "title": "RocketPool Security Review (Saturn 1, Cantina Managed)",
+     "url": "https://rocketpool.net/files/audits/cantina-audit-saturn-1.pdf",
+     "sha256": "a0a86140f427f7328b5338051dcf4175a6e091415fd2a61b1ae0adff2e1a6366"
+    },
+    {
+     "firm": "BailSec",
+     "title": "RocketPool Saturn final report",
+     "url": "https://rocketpool.net/files/audits/bailsec-audit-saturn-1.pdf",
+     "sha256": "d245c8788e9cba03b518876bfeead4865b29cb8ab8bb41290358ad7efe4e11b6"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "RocketPool Saturn Upgrade Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-saturn-1.pdf",
+     "sha256": "b49a53277966d7dd85a8305bc7c2c754b4f72431bead58cd23dff63fbdd3ea22"
+    },
+    {
+     "firm": "Hashlock",
+     "title": "RocketPool smart contract audit (Saturn 1)",
+     "url": "https://rocketpool.net/files/audits/hashlock-audit-saturn-1.pdf",
+     "sha256": "727240c1fbe8062f0e8b8cf886eac925b4112f91a0e9a1ba4ceb36fd8d764d77"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Houston Hotfix Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-houston-hotfix-review.pdf",
+     "sha256": "4e4949e9f84410661c052a8106bb00c35fef45a19107497a5e39767c793bca17"
+    },
+    {
+     "firm": "ChainSafe",
+     "title": "Rocket Pool DAO Smart Contracts Update Review",
+     "url": "https://rocketpool.net/files/audits/chainsafe-audit-houston.pdf",
+     "sha256": "cce49d151adaf079aa8ecdc4ada3e807b57af4aa03de565f0f1fd025e7a831f5"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool (Houston)",
+     "url": "https://web.archive.org/web/20241005214602id_/https://diligence.consensys.io/audits/2023/12/rocket-pool-houston/",
+     "sha256": "0a31a64e6ff5ae30cabd1803e6253f30534ba2987c82bdf17d6ad32c256609a5"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool – Houston Upgrade Smart Contract Security Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-houston.pdf",
+     "sha256": "89b548f1d31ae508374fd2b89fadc6ba0368c8a612f0f642e6dd0c3100dbfb1a"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Atlas (v1.2)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-atlas.pdf",
+     "sha256": "298e82f617e5afbe9161b795c6be532507281e51c52d5f2aa68e872b182cd4e8"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Atlas Update Contract Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-atlas.pdf",
+     "sha256": "88da3a84d6ff32ff0958f3264a3b92d29f4dea2160921850c0f6498587fa581d"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Pre-Merge Upgrades (Redstone)",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit-redstone.pdf",
+     "sha256": "ebb6393c36741ac0d65695de3d82d2f110e301c8b2b2157f97b92631973d9e60"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+     "sha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412"
+    },
+    {
+     "firm": "Trail of Bits",
+     "title": "Rocket Pool Security Assessment",
+     "url": "https://raw.githubusercontent.com/trailofbits/publications/6a4445d996897587201347b82ff17a0a4adfcd3d/reviews/RocketPool.pdf",
+     "sha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b"
+    },
+    {
+     "firm": "Sigma Prime",
+     "title": "Rocket Pool Protocol Review",
+     "url": "https://rocketpool.net/files/audits/sigma-prime-audit.pdf",
+     "sha256": "d68bb98ae9b41f3bf13b01a68282c4c739942fcc022a3cca9c3a235e749b7fdc"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocketpool",
+     "url": "https://web.archive.org/web/20251219065354id_/https://diligence.security/audits/2021/04/rocketpool/",
+     "sha256": "d4434039f0da649ba079fa119dc2ad463a6d5833dcbdeaa8d8741296fec33c7a"
+    },
+    {
+     "firm": "OpenZeppelin",
+     "title": "OpenZeppelin ERC4626 Tokenized Vault Audit",
+     "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/5172e1681f05f4aa189b7740bf2c0316af67c3b3/audits/2022-10-ERC4626.pdf",
+     "sha256": "f8091632a78c268d31ba3abb558a7a96d5b1ae4ef600c9da8fca6a5998a8a832"
+    },
+    {
+     "firm": "ConsenSys Diligence",
+     "title": "Rocket Pool Redstone audit (image-only PDF: no text layer, so no quote can be checked)",
+     "url": "https://rocketpool.net/files/audits/consensys-audit-redstone.pdf",
+     "sha256": "575052016377e05475375ad429c2ef1ddd09b1ed8463a5c66084789a6dc46bb2"
+    }
+   ]
+  }
+ ]
+}

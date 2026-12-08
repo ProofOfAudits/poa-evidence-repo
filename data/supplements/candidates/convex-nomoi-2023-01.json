@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-28-convex-nomoi-2023-01",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/convex-eth/platform/4f22038387ca4ce014dec3d7f5781a8e28051c13/audit/convex-cvxcrv-staking-wrapper.pdf",
+  "publisher": "Convex Finance (convex-eth/platform audit/ folder)",
+  "fetchedAt": "2026-11-28T00:00:00Z",
+  "contentSha256": "384d86eb1e9e540e89fcd102eef643e2889082601490b5007fd64bd322ed3546",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://docs.convexfinance.com/convexfinance/faq/audits"
+ },
+ "report": {
+  "title": "CvxCrvStakingWrapper Audit",
+  "firmName": "Nomoi",
+  "publishedAt": "2023-01-20",
+  "reportUri": "https://raw.githubusercontent.com/convex-eth/platform/4f22038387ca4ce014dec3d7f5781a8e28051c13/audit/convex-cvxcrv-staking-wrapper.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/convex-eth/platform",
+  "reviewedCommit": null,
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "convex-nomoi-2023-01-fd7ae45d40",
+   "kind": "included_contract",
+   "target": "CvxCrvStakingWrapper.sol:CvxCrvStakingWrapper",
+   "statement": "The report names CvxCrvStakingWrapper Audit.",
+   "sourceLocation": {
+    "documentSha256": "384d86eb1e9e540e89fcd102eef643e2889082601490b5007fd64bd322ed3546",
+    "locator": "page:1;section:Title",
+    "page": 1,
+    "quote": "CvxCrvStakingWrapper Audit",
+    "quoteSha256": "b05b2bda38cf99b4ea538c03738f440c5ae706b9a4a2f81fcb8746dc572b1c5a"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed source is a flattened single file (CvxCrvStakingWrapper.sol): the CvxCrvStakingWrapper contract body is compared with CvxCrvStakingWrapper.sol; the other contracts inlined in the file (Address, Context, ERC20, IConvexDeposits, IERC20, IRewardHook, IRewardStaking, ReentrancyGuard, SafeERC20, SafeMath) are not credited by this binding. in scope · the reviewed commit is not public (no commit the report writes resolves in convex-eth/platform), so the deployed code could not be compared with it."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from convex-eth/platform's audit/ folder (linked by the Convex docs Audits page); the publisher is not authenticated.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-28 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

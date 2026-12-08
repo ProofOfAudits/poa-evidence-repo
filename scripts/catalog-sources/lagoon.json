@@ -1,0 +1,262 @@
+{
+  "id": "lagoon",
+  "name": "Lagoon",
+  "version": "Ethereum vault core \u00b7 v0.2.0, v0.5.0, v0.5.2 and v0.6.0",
+  "deploymentSource": "https://docs.lagoon.finance/resources/networks-and-addresses",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-lagoon-2026-12-06.json",
+  "storeRuntime": "hash",
+  "reportSummary": "reports/lagoon-nethermind-nm0822.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "lagoon-factory-implementation",
+      "address": "0x09c518c2932ac8866754be7e2988d6e6d5704654",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/protocol-v3/OptinProxyFactory.sol:OptinProxyFactory"
+    },
+    {
+      "key": "lagoon-factory",
+      "address": "0x8d6f5479b14348186fae9bc7e636e947c260f9b1",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "dependencies/@openzeppelin-contracts-5.0.0/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Lagoon lists this Ethereum address in its Networks & Addresses registry.",
+      "proxyKind": "eip1967",
+      "proxyOf": "lagoon-factory-implementation"
+    },
+    {
+      "key": "lagoon-registry-implementation",
+      "address": "0x8def66acf9c53e99611a9ea167d0d5019c3826b3",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/protocol-v2/ProtocolRegistry.sol:ProtocolRegistry"
+    },
+    {
+      "key": "lagoon-registry",
+      "address": "0x6da4d1859ba1d02d095d2246142cdad52233e27c",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Lagoon lists this Ethereum address in its Networks & Addresses registry.",
+      "proxyKind": "eip1967",
+      "proxyOf": "lagoon-registry-implementation"
+    },
+    {
+      "key": "lagoon-logic-v05",
+      "address": "0xe50554ec802375c9c3f9c087a8a7bb8c26d3dedf",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/v0.5.0/Vault.sol:Vault",
+      "deploymentNote": "Lagoon lists this Ethereum address in its Networks & Addresses registry."
+    },
+    {
+      "key": "lagoon-logic-v06",
+      "address": "0x6c77c47fb8168e22976c3b0338cb1769c952249f",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/v0.6.0/vault/Vault-v0.6.0.sol:LagoonVault",
+      "deploymentNote": "Lagoon lists this Ethereum address in its Networks & Addresses registry."
+    },
+    {
+      "key": "lagoon-roles-lib",
+      "address": "0xcf72fe14858b815c5f975a2f22211765be53719d",
+      "role": "linked library",
+      "storage": "self",
+      "compilationTarget": "src/v0.6.0/libraries/RolesLib.sol:RolesLib",
+      "linkedByKey": "lagoon-logic-v06"
+    },
+    {
+      "key": "lagoon-vault-lib",
+      "address": "0x5601fef79f0517fe177e143bd0de4996cfe84bf2",
+      "role": "linked library",
+      "storage": "self",
+      "compilationTarget": "src/v0.6.0/libraries/VaultLib.sol:VaultLib",
+      "linkedByKey": "lagoon-logic-v06"
+    },
+    {
+      "key": "lagoon-erc7540-lib",
+      "address": "0xd0d59413fdc165902517536eb3275c3d05eb6d94",
+      "role": "linked library",
+      "storage": "self",
+      "compilationTarget": "src/v0.6.0/libraries/ERC7540Lib.sol:ERC7540Lib",
+      "linkedByKey": "lagoon-logic-v06"
+    },
+    {
+      "key": "lagoon-fee-lib",
+      "address": "0xa6d7c3bc7af0105b551935ec5536ec1810e9454c",
+      "role": "linked library",
+      "storage": "self",
+      "compilationTarget": "src/v0.6.0/libraries/FeeLib.sol:FeeLib",
+      "sourceRegistry": "blockscout",
+      "linkedByKey": "lagoon-logic-v06"
+    },
+    {
+      "key": "lagoon-erc20-lib",
+      "address": "0x4a27bf274c56c607c366638d2a818c90f86f2649",
+      "role": "linked library",
+      "storage": "self",
+      "compilationTarget": "src/v0.6.0/libraries/ERC20Lib.sol:ERC20Lib",
+      "sourceRegistry": "blockscout",
+      "linkedByKey": "lagoon-logic-v06"
+    },
+    {
+      "key": "lagoon-guardrails-lib",
+      "address": "0x8a26b3faca5341c4d1dcade4e539e061844e7480",
+      "role": "linked library",
+      "storage": "self",
+      "compilationTarget": "src/v0.6.0/libraries/GuardrailsLib.sol:GuardrailsLib",
+      "sourceRegistry": "blockscout",
+      "linkedByKey": "lagoon-logic-v06"
+    },
+    {
+      "key": "lagoon-accessable-lib",
+      "address": "0xebbfd59f1484d055615808815ff02269c8433b56",
+      "role": "linked library",
+      "storage": "self",
+      "compilationTarget": "src/v0.6.0/libraries/AccessableLib.sol:AccessableLib",
+      "sourceRegistry": "blockscout",
+      "linkedByKey": "lagoon-logic-v06"
+    },
+    {
+      "key": "lagoon-beacon-factory",
+      "address": "0x09c8803f7dc251f9faae5f56e3b91f8a6d0b70ee",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/BeaconProxyFactory.sol:BeaconProxyFactory",
+      "deploymentNote": "The Lagoon DefiLlama adapter lists this address. Its implementation() getter names the v0.5 vault logic at the pin."
+    },
+    {
+      "key": "lagoon-sample-v06",
+      "address": "0x5de7b3d84545f5de2857424971854bedb09e83d6",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "src/proxy/LagoonVaultProxy.sol:LagoonVaultProxy",
+      "sourceRegistry": "blockscout",
+      "deploymentNote": "Factory ProxyDeployed event at block 26,385,579 names this representative v0.6 vault proxy.",
+      "proxyKind": "eip1967",
+      "proxyOf": "lagoon-logic-v06"
+    },
+    {
+      "key": "lagoon-sample-v05",
+      "address": "0x58126ea908ee01caaa2c9e52ca67a69220fe4089",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "src/proxy/OptinProxy.sol:OptinProxy",
+      "sourceRegistry": "blockscout",
+      "deploymentNote": "A representative OptinProxy deployed through the Lagoon factory; EIP-1967 admin slot points to lagoon-delay-proxy-admin.",
+      "proxyKind": "eip1967",
+      "proxyOf": "lagoon-logic-v05",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "lagoon-delay-proxy-admin",
+          "note": "EIP-1967 admin slot points to the sample DelayProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "lagoon-delay-proxy-admin",
+      "address": "0x43f289c2043cc8f1a50cf1b4cf109fc61152fd2e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/proxy/DelayProxyAdmin.sol:DelayProxyAdmin",
+      "sourceRegistry": "blockscout",
+      "deploymentNote": "Custom DelayProxyAdmin deployed by lagoon-sample-v05's constructor and read from its EIP-1967 admin slot at the pin (two providers)."
+    },
+    {
+      "key": "lagoon-sample-beacon-beacon",
+      "address": "0x707d622cda4b5459e7dcee8ba8e429f154f96a27",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol:UpgradeableBeacon",
+      "deploymentNote": "The pinned beacon slot on the sample BeaconProxy names this address."
+    },
+    {
+      "key": "lagoon-sample-beacon",
+      "address": "0x07ed467acd4ffd13023046968b0859781cb90d9b",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/beacon/BeaconProxy.sol:BeaconProxy",
+      "deploymentNote": "A representative Lagoon BeaconProxy at the pin.",
+      "proxyKind": "eip1967-beacon",
+      "proxyOf": "lagoon-logic-v06",
+      "beacon": "lagoon-sample-beacon-beacon"
+    },
+    {
+      "key": "lagoon-vault-init",
+      "address": "0xa4e052faf5ba0cf2db3a7b1a9ed568499034ea77",
+      "role": "direct contract",
+      "storage": "Per-vault proxy storage (DELEGATECALL from lagoon-logic-v06.initialize)",
+      "compilationTarget": "src/v0.6.0/vault/VaultInit.sol:VaultInit",
+      "deploymentNote": "Immutable INITIALIZATION delegatecall target deployed by lagoon-logic-v06's constructor (tx 0x8531c400… at block 25,151,691) and called via DELEGATECALL during Vault-v0.6.0.initialize()."
+    },
+    {
+      "key": "lagoon-logic-v052",
+      "address": "0x8a051dd8f97b1725dc60f0f69cacc1d3e12ff92c",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/v0.5.2/Vault.sol:Vault",
+      "deploymentNote": "Whitelisted v0.5.2 Vault logic added to ProtocolRegistry at block 26,124,857 (never removed; lagoon-sample-v052 delegates to it at the pin). Listed in Lagoon docs Version History and Audits."
+    },
+    {
+      "key": "lagoon-sample-v052",
+      "address": "0x936facdf10c8c36294e7b9d28345255539d81bc7",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "src/proxy/OptinProxy.sol:OptinProxy",
+      "deploymentNote": "Factory ProxyDeployed vault instance whose EIP-1967 implementation slot delegates to lagoon-logic-v052 at block 26,392,435 (two providers). Sourcify match.",
+      "proxyKind": "eip1967",
+      "proxyOf": "lagoon-logic-v052"
+    },
+    {
+      "key": "lagoon-logic-v02",
+      "address": "0x097c94fbf0afa1b994af7ea13ecb5ab609602976",
+      "role": "direct contract",
+      "storage": "Curated Usual BeaconProxy storage (external beacon 0x45b6969152a186bafc524048f36a160fac096d50 excluded as Blockscout partial only)",
+      "compilationTarget": "src/vault/Vault.sol:Vault",
+      "deploymentNote": "Legacy curated Usual Vault implementation (v0.2.0-era src/vault/Vault.sol, Sourcify exact_match) returned by 0x45b69691…implementation() at the pin (two providers)."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "lagoon-beacon-factory",
+      "method": "implementation()",
+      "expectKey": "lagoon-logic-v05"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "De-whitelisted ProtocolRegistry vault logics (0x23FBdA54849E8904154c8F8436A59b95B1D397Cb Vault_v0_5_0; prerelease v0.6.0 logics 0xfa74576133e64c84E24F3a8205c9C69a02053e1C, 0xF8ce398f05849A00A962dE8dE16a0af6aFF60eB1, 0x70274C69Ef1fA492506394D982391c6f3008e785)",
+      "reason": "Removed from ProtocolRegistry via LogicRemoved events at blocks 24,943,714 and 25,180,970–25,181,045 and absent from Lagoon docs. 0xF8ce… and 0x7027… have 0 active factory proxies at the pin; 0xfa74… (3 proxies) links VaultLib 0xb0b6… and ERC7540Lib 0x21da… with no Sourcify match and partial-only Blockscout verification; 0x23FB… is an unadvertised custom fork (commented-out whitelist writes) used by a single pre-removal vault 0x01f461a0…"
+    },
+    {
+      "item": "Curated Usual UpgradeableBeacon 0x45b6969152a186bafc524048f36a160fac096d50",
+      "reason": "Sourcify HTTP 404 and Blockscout partial verification only (is_fully_verified: false); its verified Sourcify exact_match implementation lagoon-logic-v02 (0x097c94fb…) is included."
+    },
+    {
+      "item": "Superseded proxy implementations (OptinProxyFactory v2 0x245d1c090cf14b1b1a3d25e34c327ee7c9b38d18 and earlier ProtocolRegistry v1)",
+      "reason": "Replaced prior to the pinned block (and 0x245d1c09… is HTTP 404 on Sourcify and Blockscout)."
+    },
+    {
+      "item": "Other individual vaults, Factory/Registry standard OpenZeppelin ProxyAdmins, per-vault DelayProxyAdmins, Safe custody accounts, and Zodiac Roles modifiers",
+      "reason": "The core catalog uses representative samples per proxy deployment path (lagoon-sample-v06, lagoon-sample-v05, lagoon-sample-beacon, and lagoon-delay-proxy-admin); custody Safes and Zodiac modules are external contracts."
+    },
+    {
+      "item": "v0.6 vault proxy sample 0xC9b7\u2026d838",
+      "reason": "Both providers returned empty code for this screening address at the catalog block. The catalog uses a factory-deployed v0.6 sample with code at the block."
+    },
+    {
+      "item": "Non-Ethereum Lagoon deployments and testnets",
+      "reason": "Ethereum mainnet only (chainId 1)."
+    }
+  ],
+  "limitations": [
+    "lagoon-logic-v06.initialize() DELEGATECALLs the constructor-deployed immutable VaultInit contract (lagoon-vault-init), whose functions are indexed directly in the catalog; the low-level DELEGATECALL edge stays dynamic in the call graph.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

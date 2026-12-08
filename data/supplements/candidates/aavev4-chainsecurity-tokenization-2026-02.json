@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-06-aavev4-chainsecurity-tokenization-2026-02",
+ "origin": {
+  "url": "https://github.com/aave/aave-v4/blob/c1856d565a7b63b7c7e75a2797064eb981af15f4/audits/2026-02-10_TokenizationSpoke_ChainSecurity.pdf",
+  "publisher": "Aave Labs (aave/aave-v4 audits/ folder on GitHub)",
+  "fetchedAt": "2026-12-06T00:00:00Z",
+  "contentSha256": "a138d418106fdab11c2435672dd93912335e5e7dc5578435062bd2efe5aae405",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://github.com/aave/aave-v4/tree/main/audits"
+ },
+ "report": {
+  "title": "Code Assessment of the Aave V4 Tokenization Spoke Smart Contracts (ChainSecurity, February 24th, 2026)",
+  "firmName": "ChainSecurity",
+  "publishedAt": "2026-02-24",
+  "reportUri": "https://github.com/aave/aave-v4/blob/c1856d565a7b63b7c7e75a2797064eb981af15f4/audits/2026-02-10_TokenizationSpoke_ChainSecurity.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/aave/aave-v4",
+  "reviewedCommit": "c3b92877ec49c791e7eaaf77afe73eabd9bb7b1e",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "aavev4-chainsecurity-tokenization-2026-02-ec66d0842d",
+   "kind": "included_contract",
+   "target": "src/spoke/TokenizationSpoke.sol:TokenizationSpoke",
+   "statement": "The report names TokenizationSpoke.sol.",
+   "sourceLocation": {
+    "documentSha256": "a138d418106fdab11c2435672dd93912335e5e7dc5578435062bd2efe5aae405",
+    "locator": "page:5;section:2.1 Scope",
+    "page": 5,
+    "quote": "src/spoke/TokenizationSpoke.sol",
+    "quoteSha256": "ec66d0842dd8e7c4fd68bc44f692b61d95b81ca1e58d0ac2bc4382d3e574bca6"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Withdrawn: an earlier version was reviewed at aave/aave-v4@c3b92877ec49 (src/spoke/TokenizationSpoke.sol; 14 changed lines), but Blackthorn (Security Review For Aave Labs (Blackthorn collaborative audit, February 10 - February 24, 2026)) names this file in its Files list (p. 5, written in private-use glyphs for t and f) and the deployed code is the same code as the file at 1486b5165b0d (fvlib.compare: identical), a commit that report states as reviewed; the change is not proven against every review, so the file reads Audit found, code not confirmed."
+  },
+  {
+   "claimId": "aavev4-chainsecurity-tokenization-2026-02-5064d94d05",
+   "kind": "included_contract",
+   "target": "src/spoke/instances/TokenizationSpokeInstance.sol:TokenizationSpokeInstance",
+   "statement": "The report names TokenizationSpokeInstance.sol.",
+   "sourceLocation": {
+    "documentSha256": "a138d418106fdab11c2435672dd93912335e5e7dc5578435062bd2efe5aae405",
+    "locator": "page:5;section:2.1 Scope",
+    "page": 5,
+    "quote": "src/spoke/instances/TokenizationSpokeInstance.sol",
+    "quoteSha256": "5064d94d05cd43ee1ab19056263565754eb5c76717476c00e51f1e7e122ac88c"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Withdrawn: an earlier version was reviewed at aave/aave-v4@4ffe2a4ed272 (src/spoke/instances/TokenizationSpokeInstance.sol; 11 changed lines), but Blackthorn (Security Review For Aave Labs (Blackthorn collaborative audit, February 10 - February 24, 2026)) names this file in its Files list (p. 4, written in private-use glyphs for t and f) and the deployed code is the same code as the file at 1486b5165b0d (fvlib.compare: identical), a commit that report states as reviewed; the change is not proven against every review, so the file reads Audit found, code not confirmed."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from Aave Labs (aave/aave-v4 audits/ folder on GitHub); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-06 (pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

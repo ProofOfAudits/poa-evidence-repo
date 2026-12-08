@@ -1,0 +1,1729 @@
+{
+  "id": "rocketpool",
+  "name": "Rocket Pool",
+  "version": "v1.4 (Saturn 1) · every network contract RocketStorage names",
+  "deploymentSource": "https://github.com/rocket-pool/docs.rocketpool.net/blob/b4271bd5a2a6c3e917f16641cada998c25e3ed42/docs/en/protocol/contracts-integrations.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-rocketpool-2026-11-22.json",
+  "deploymentDoc": {
+    "repo": "rocket-pool/docs.rocketpool.net",
+    "commit": "b4271bd5a2a6c3e917f16641cada998c25e3ed42",
+    "file": "docs/en/protocol/contracts-integrations.md",
+    "url": "https://github.com/rocket-pool/docs.rocketpool.net/blob/b4271bd5a2a6c3e917f16641cada998c25e3ed42/docs/en/protocol/contracts-integrations.md"
+  },
+  "reportSummary": "reports/rocketpool-cantina-saturn-1.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "rocketpool-storage",
+      "address": "0x1d8f8f00cfa6758d7be78336684788fb0ee0fa46",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/contracts/contract/RocketStorage.sol:RocketStorage",
+      "deploymentDoc": {
+        "line": 157,
+        "label": "rocketStorage (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "The Rocket Pool registry and eternal storage, deployed at genesis and never upgraded. RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketStorage\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-vault",
+      "address": "0x3bdc69c4e5e13e52a65f5583c23efb9636b469d6",
+      "role": "direct contract",
+      "storage": "self, plus RocketStorage (eternal storage) for settings and registry reads",
+      "compilationTarget": "/contracts/contract/RocketVault.sol:RocketVault",
+      "deploymentDoc": {
+        "line": 165,
+        "label": "rocketVault (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketVault\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-token-rpl",
+      "address": "0xd33526068d116ce69f19a9ee46f0bd304f21a51f",
+      "role": "direct contract",
+      "storage": "self, plus RocketStorage (eternal storage) for settings and registry reads",
+      "compilationTarget": "/contracts/contract/token/RocketTokenRPL.sol:RocketTokenRPL",
+      "deploymentDoc": {
+        "line": 159,
+        "label": "rocketTokenRPL (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketTokenRPL\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-token-rpl-fixed-supply",
+      "address": "0xb4efd85c19999d84251304bda99e90b92300bd93",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "RocketPoolToken.sol:RocketPoolToken",
+      "deploymentDoc": {
+        "line": 160,
+        "label": "rocketTokenRPLFixedSupply (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "The original fixed-supply RPL token (RocketPoolToken, Solidity 0.4.15, 2017); RocketTokenRPL swaps it 1:1 for the inflationary RPL. RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketTokenRPLFixedSupply\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-token-reth",
+      "address": "0xae78736cd615f374d3085123a210448e74fc6393",
+      "role": "direct contract",
+      "storage": "self, plus RocketStorage (eternal storage) for settings and registry reads",
+      "compilationTarget": "/contracts/contract/token/RocketTokenRETH.sol:RocketTokenRETH",
+      "deploymentDoc": {
+        "line": 158,
+        "label": "rocketTokenRETH (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketTokenRETH\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-auction-manager",
+      "address": "0x1a2f00d187c9388fda3bf2dc46a6b4740849ecce",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/auction/RocketAuctionManager.sol:RocketAuctionManager",
+      "deploymentDoc": {
+        "line": 114,
+        "label": "rocketAuctionManager (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketAuctionManager\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-deposit-pool",
+      "address": "0xce15294273cfb9d9b628f4d61636623decdf4fdc",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/deposit/RocketDepositPool.sol:RocketDepositPool",
+      "deploymentDoc": {
+        "line": 136,
+        "label": "rocketDepositPool (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDepositPool\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-minipool-delegate",
+      "address": "0x03d30466d199ef540823fe2a22cae2e3b9343bb0",
+      "role": "direct contract",
+      "storage": "Each minipool's own storage (the code runs by DELEGATECALL in the minipool), plus RocketStorage",
+      "compilationTarget": "contracts/contract/minipool/RocketMinipoolDelegate.sol:RocketMinipoolDelegate",
+      "deploymentDoc": {
+        "line": 140,
+        "label": "rocketMinipoolDelegate (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMinipoolDelegate\"))) names this address at the pinned block on two providers.",
+      "routingNote": "Not called directly: minipools (Atlas clones of RocketMinipoolBase and pre-Atlas RocketMinipool contracts) DELEGATECALL to their stored delegate, which is this contract once delegateUpgrade() has run or useLatestDelegate is set."
+    },
+    {
+      "key": "rocketpool-minipool-manager",
+      "address": "0xe54b8c641fd96de5d6747f47c19964c6b824d62c",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/minipool/RocketMinipoolManager.sol:RocketMinipoolManager",
+      "deploymentDoc": {
+        "line": 142,
+        "label": "rocketMinipoolManager (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMinipoolManager\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-minipool-queue",
+      "address": "0x9e966733e3e9bfa56af95f762921859417cf6faa",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/minipool/RocketMinipoolQueue.sol:RocketMinipoolQueue",
+      "deploymentDoc": {
+        "line": 144,
+        "label": "rocketMinipoolQueue (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMinipoolQueue\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-minipool-penalty",
+      "address": "0xe64ac47b6e2fecfcdea35147fe61af9894a06ba6",
+      "role": "direct contract",
+      "storage": "self, plus RocketStorage (eternal storage) for settings and registry reads",
+      "compilationTarget": "/contracts/contract/minipool/RocketMinipoolPenalty.sol:RocketMinipoolPenalty",
+      "deploymentDoc": {
+        "line": 143,
+        "label": "rocketMinipoolPenalty (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMinipoolPenalty\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-network-balances",
+      "address": "0x1d9f14c6bfd8358b589964bad8665add248e9473",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/network/RocketNetworkBalances.sol:RocketNetworkBalances",
+      "deploymentDoc": {
+        "line": 146,
+        "label": "rocketNetworkBalances (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNetworkBalances\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-network-fees",
+      "address": "0xf824e2d69dc7e7c073162c2bde87da4746d27a0f",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/network/RocketNetworkFees.sol:RocketNetworkFees",
+      "deploymentDoc": {
+        "line": 147,
+        "label": "rocketNetworkFees (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNetworkFees\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-network-prices",
+      "address": "0x25e54bf48369b8fb25bb79d3a3ff7f3ba448e382",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/network/RocketNetworkPrices.sol:RocketNetworkPrices",
+      "deploymentDoc": {
+        "line": 149,
+        "label": "rocketNetworkPrices (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNetworkPrices\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-network-penalties",
+      "address": "0xed0493de30e82be7c16c8925c7204ce9d1136b3a",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/network/RocketNetworkPenalties.sol:RocketNetworkPenalties",
+      "deploymentDoc": {
+        "line": 148,
+        "label": "rocketNetworkPenalties (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNetworkPenalties\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-rewards-pool",
+      "address": "0xcba5951fc706fc783b7c142dae8576ebe29c41fd",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/rewards/RocketRewardsPool.sol:RocketRewardsPool",
+      "deploymentDoc": {
+        "line": 155,
+        "label": "rocketRewardsPool (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketRewardsPool\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-claim-dao",
+      "address": "0xfb2f2ab63dcf412ced6cde5f4f809215ed0c81aa",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/rewards/RocketClaimDAO.sol:RocketClaimDAO",
+      "deploymentDoc": {
+        "line": 115,
+        "label": "rocketClaimDAO (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketClaimDAO\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-node-deposit",
+      "address": "0x6b13698c306a297fee1383cdc2c65d63781d2d47",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/node/RocketNodeDeposit.sol:RocketNodeDeposit",
+      "deploymentDoc": {
+        "line": 150,
+        "label": "rocketNodeDeposit (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNodeDeposit\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-node-manager",
+      "address": "0xcf2d76a7499d3acb5a22ce83c027651e8d76e250",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/node/RocketNodeManager.sol:RocketNodeManager",
+      "deploymentDoc": {
+        "line": 153,
+        "label": "rocketNodeManager (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNodeManager\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-node-staking",
+      "address": "0xedfc7dcae43ff954577a2875a9d805874490ee3e",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/node/RocketNodeStaking.sol:RocketNodeStaking",
+      "deploymentDoc": {
+        "line": 154,
+        "label": "rocketNodeStaking (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNodeStaking\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-proposal",
+      "address": "0x1e94e6131ba5b4f193d2a1067517136c52ddf102",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/RocketDAOProposal.sol:RocketDAOProposal",
+      "deploymentDoc": {
+        "line": 124,
+        "label": "rocketDAOProposal (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProposal\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-node-trusted",
+      "address": "0xb8e783882b11ff4f6cef3c501ea0f4b960152cc9",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/dao/node/RocketDAONodeTrusted.sol:RocketDAONodeTrusted",
+      "deploymentDoc": {
+        "line": 116,
+        "label": "rocketDAONodeTrusted (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAONodeTrusted\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-node-trusted-proposals",
+      "address": "0xb0ec3f657ef43a615ab480fa8d5a53bf2c2f05d5",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/dao/node/RocketDAONodeTrustedProposals.sol:RocketDAONodeTrustedProposals",
+      "deploymentDoc": {
+        "line": 118,
+        "label": "rocketDAONodeTrustedProposals (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAONodeTrustedProposals\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-node-trusted-actions",
+      "address": "0x029d946f28f93399a5b0d09c879fc8c94e596aeb",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/dao/node/RocketDAONodeTrustedActions.sol:RocketDAONodeTrustedActions",
+      "deploymentDoc": {
+        "line": 117,
+        "label": "rocketDAONodeTrustedActions (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAONodeTrustedActions\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-node-trusted-upgrade",
+      "address": "0x9290aa076a2f1418a4e414e3d83ae03ca8e1ad10",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/node/RocketDAONodeTrustedUpgrade.sol:RocketDAONodeTrustedUpgrade",
+      "deploymentDoc": {
+        "line": 123,
+        "label": "rocketDAONodeTrustedUpgrade (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAONodeTrustedUpgrade\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-node-trusted-settings-members",
+      "address": "0xda1ab39e62e0a5297af44c7064e501b0613f0d01",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/dao/node/settings/RocketDAONodeTrustedSettingsMembers.sol:RocketDAONodeTrustedSettingsMembers",
+      "deploymentDoc": {
+        "line": 119,
+        "label": "rocketDAONodeTrustedSettingsMembers (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAONodeTrustedSettingsMembers\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-node-trusted-settings-proposals",
+      "address": "0xad038f8994a6bd51c8a72d3721ced83401d4d2b0",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/dao/node/settings/RocketDAONodeTrustedSettingsProposals.sol:RocketDAONodeTrustedSettingsProposals",
+      "deploymentDoc": {
+        "line": 121,
+        "label": "rocketDAONodeTrustedSettingsProposals (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAONodeTrustedSettingsProposals\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-node-trusted-settings-minipool",
+      "address": "0xe535fa45e12d748393c117c6d8eebe1a7d124d95",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/node/settings/RocketDAONodeTrustedSettingsMinipool.sol:RocketDAONodeTrustedSettingsMinipool",
+      "deploymentDoc": {
+        "line": 120,
+        "label": "rocketDAONodeTrustedSettingsMinipool (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAONodeTrustedSettingsMinipool\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol",
+      "address": "0xcac25e88276a333cf9d4196d112d93af67ef809a",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/RocketDAOProtocol.sol:RocketDAOProtocol",
+      "deploymentDoc": {
+        "line": 125,
+        "label": "rocketDAOProtocol (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocol\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-proposals",
+      "address": "0xcf7f6e23cd8189b7f56b14f66e11241c8ac0f03b",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/RocketDAOProtocolProposals.sol:RocketDAOProtocolProposals",
+      "deploymentDoc": {
+        "line": 127,
+        "label": "rocketDAOProtocolProposals (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolProposals\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-actions",
+      "address": "0xb50d513de40ee70a662c39207b4382a693f9e08d",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/dao/protocol/RocketDAOProtocolActions.sol:RocketDAOProtocolActions",
+      "deploymentDoc": {
+        "line": 126,
+        "label": "rocketDAOProtocolActions (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolActions\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-settings-inflation",
+      "address": "0x1d4aaeae7c8b75a8e5ab589a84516853dbddd735",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/settings/RocketDAOProtocolSettingsInflation.sol:RocketDAOProtocolSettingsInflation",
+      "deploymentDoc": {
+        "line": 131,
+        "label": "rocketDAOProtocolSettingsInflation (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolSettingsInflation\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-settings-rewards",
+      "address": "0x8857610ba0a7cafd4dbe1120bff03e9c74fc4124",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/settings/RocketDAOProtocolSettingsRewards.sol:RocketDAOProtocolSettingsRewards",
+      "deploymentDoc": {
+        "line": 135,
+        "label": "rocketDAOProtocolSettingsRewards (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolSettingsRewards\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-settings-auction",
+      "address": "0x364f989a3c9a1f66cb51b9043680974ea08c0d18",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/settings/RocketDAOProtocolSettingsAuction.sol:RocketDAOProtocolSettingsAuction",
+      "deploymentDoc": {
+        "line": 129,
+        "label": "rocketDAOProtocolSettingsAuction (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolSettingsAuction\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-settings-node",
+      "address": "0xb02b883303e658ddcd58d3871dc4ca0c91f0fc9d",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/settings/RocketDAOProtocolSettingsNode.sol:RocketDAOProtocolSettingsNode",
+      "deploymentDoc": {
+        "line": 134,
+        "label": "rocketDAOProtocolSettingsNode (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolSettingsNode\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-settings-network",
+      "address": "0x67fd03a5095197d1ad1f932bc55e022c420b1153",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/settings/RocketDAOProtocolSettingsNetwork.sol:RocketDAOProtocolSettingsNetwork",
+      "deploymentDoc": {
+        "line": 133,
+        "label": "rocketDAOProtocolSettingsNetwork (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolSettingsNetwork\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-settings-deposit",
+      "address": "0x227be8dd01df8ad9bed0178e4f8cec2996c5c365",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/settings/RocketDAOProtocolSettingsDeposit.sol:RocketDAOProtocolSettingsDeposit",
+      "deploymentDoc": {
+        "line": 130,
+        "label": "rocketDAOProtocolSettingsDeposit (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolSettingsDeposit\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-settings-minipool",
+      "address": "0xaef94c3650aa13d7a2456477fc374a16b94b9152",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/settings/RocketDAOProtocolSettingsMinipool.sol:RocketDAOProtocolSettingsMinipool",
+      "deploymentDoc": {
+        "line": 132,
+        "label": "rocketDAOProtocolSettingsMinipool (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolSettingsMinipool\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-merkle-distributor-mainnet",
+      "address": "0xe4e2612ee8d7fdc8518faea85770a3b9c886e2f5",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/rewards/RocketMerkleDistributorMainnet.sol:RocketMerkleDistributorMainnet",
+      "deploymentDoc": {
+        "line": 137,
+        "label": "rocketMerkleDistributorMainnet (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMerkleDistributorMainnet\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-node-trusted-settings-rewards",
+      "address": "0x7322c24752f79c05ffd1e2a6fcb97020c1c264f1",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/dao/node/settings/RocketDAONodeTrustedSettingsRewards.sol:RocketDAONodeTrustedSettingsRewards",
+      "deploymentDoc": {
+        "line": 122,
+        "label": "rocketDAONodeTrustedSettingsRewards (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAONodeTrustedSettingsRewards\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-smoothing-pool",
+      "address": "0xd4e96ef8eee8678dbff4d535e033ed1a4f7605b7",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/rewards/RocketSmoothingPool.sol:RocketSmoothingPool",
+      "deploymentDoc": {
+        "line": 156,
+        "label": "rocketSmoothingPool (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketSmoothingPool\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-node-distributor-factory",
+      "address": "0xe228017f77b3e0785e794e4c0a8a6b935bb4037c",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/node/RocketNodeDistributorFactory.sol:RocketNodeDistributorFactory",
+      "deploymentDoc": {
+        "line": 152,
+        "label": "rocketNodeDistributorFactory (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNodeDistributorFactory\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-node-distributor-delegate",
+      "address": "0x35a85d4c115801395e6e3abaa784fb05826f129d",
+      "role": "direct contract",
+      "storage": "Each node distributor's own storage (the code runs by DELEGATECALL in the distributor), plus RocketStorage",
+      "compilationTarget": "contracts/contract/node/RocketNodeDistributorDelegate.sol:RocketNodeDistributorDelegate",
+      "deploymentDoc": {
+        "line": 151,
+        "label": "rocketNodeDistributorDelegate (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNodeDistributorDelegate\"))) names this address at the pinned block on two providers.",
+      "routingNote": "Not called directly: each node's fee distributor (a RocketNodeDistributor created by RocketNodeDistributorFactory) DELEGATECALLs to the delegate RocketStorage names, this contract."
+    },
+    {
+      "key": "rocketpool-minipool-factory",
+      "address": "0x7b8c48256caf462670f84c7e849cab216922b8d3",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/minipool/RocketMinipoolFactory.sol:RocketMinipoolFactory",
+      "deploymentDoc": {
+        "line": 141,
+        "label": "rocketMinipoolFactory (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMinipoolFactory\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-minipool-base",
+      "address": "0x560656c8947564363497e9c78a8bdeff8d3eff33",
+      "role": "direct contract",
+      "storage": "Each minipool's own storage (an EIP-1167 clone runs this code), plus RocketStorage",
+      "compilationTarget": "contracts/contract/minipool/RocketMinipoolBase.sol:RocketMinipoolBase",
+      "deploymentDoc": {
+        "line": 138,
+        "label": "rocketMinipoolBase (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMinipoolBase\"))) names this address at the pinned block on two providers.",
+      "routingNote": "Every minipool created since Atlas (v1.2) is an EIP-1167 clone of this contract (45-byte runtime, for example 0x3B7FE9305625D77d99532EB52C72eF8023C422fb): RocketMinipoolFactory.deployContract calls Clones.cloneDeterministic on this address. A clone runs this code with its own storage and DELEGATECALLs every other call to its stored rocketMinipoolDelegate (the RocketStorage one when useLatestDelegate is set)."
+    },
+    {
+      "key": "rocketpool-minipool-bond-reducer",
+      "address": "0xde8ab526b19fca2d5a57c4a78b698041717be591",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/minipool/RocketMinipoolBondReducer.sol:RocketMinipoolBondReducer",
+      "deploymentDoc": {
+        "line": 139,
+        "label": "rocketMinipoolBondReducer (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMinipoolBondReducer\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-network-snapshots",
+      "address": "0xe37f2d9dfb7397caf671df5190a5dfb601028f17",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/network/RocketNetworkSnapshots.sol:RocketNetworkSnapshots",
+      "deploymentDoc": {
+        "line": 166,
+        "label": "rocketNetworkSnapshots (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNetworkSnapshots\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-network-snapshots-time",
+      "address": "0x569f5b3024054ab4049a50df223a747afe18a891",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/network/RocketNetworkSnapshotsTime.sol:RocketNetworkSnapshotsTime",
+      "deploymentDoc": {
+        "line": 185,
+        "label": "rocketNetworkSnapshotsTime (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNetworkSnapshotsTime\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-network-voting",
+      "address": "0x994a9c49230fec0c127b8f42d6c5288f02610aed",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/network/RocketNetworkVoting.sol:RocketNetworkVoting",
+      "deploymentDoc": {
+        "line": 167,
+        "label": "rocketNetworkVoting (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNetworkVoting\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-settings-proposals",
+      "address": "0xf6ad771dfb1cd10c66f688e251b5e5c21cbfdf81",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/settings/RocketDAOProtocolSettingsProposals.sol:RocketDAOProtocolSettingsProposals",
+      "deploymentDoc": {
+        "line": 168,
+        "label": "rocketDAOProtocolSettingsProposals (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolSettingsProposals\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-verifier",
+      "address": "0xc4d85aa3e318c38005f6d73cc53e5a2b4223723a",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/RocketDAOProtocolVerifier.sol:RocketDAOProtocolVerifier",
+      "deploymentDoc": {
+        "line": 169,
+        "label": "rocketDAOProtocolVerifier (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolVerifier\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-security",
+      "address": "0x84ae6d61df5c6ba7196b5c76bcb112b8a689ad37",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/security/RocketDAOSecurity.sol:RocketDAOSecurity",
+      "deploymentDoc": {
+        "line": 170,
+        "label": "rocketDAOSecurity (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOSecurity\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-security-actions",
+      "address": "0xeaa442df4bb5394c66c8024efb4979bec89eb59a",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/security/RocketDAOSecurityActions.sol:RocketDAOSecurityActions",
+      "deploymentDoc": {
+        "line": 171,
+        "label": "rocketDAOSecurityActions (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOSecurityActions\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-security-proposals",
+      "address": "0x334b9b1a6f9d7531efb13746482ff40f1c2a0c4e",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/security/RocketDAOSecurityProposals.sol:RocketDAOSecurityProposals",
+      "deploymentDoc": {
+        "line": 172,
+        "label": "rocketDAOSecurityProposals (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOSecurityProposals\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-settings-security",
+      "address": "0xc9d771aaf504f33bb3c8a7e67ea9f1881f837cff",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/settings/RocketDAOProtocolSettingsSecurity.sol:RocketDAOProtocolSettingsSecurity",
+      "deploymentDoc": {
+        "line": 173,
+        "label": "rocketDAOProtocolSettingsSecurity (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolSettingsSecurity\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-proposal",
+      "address": "0x2d627a50dc1c4eda73e42858e8460b0ecf300b25",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/RocketDAOProtocolProposal.sol:RocketDAOProtocolProposal",
+      "deploymentDoc": {
+        "line": 128,
+        "label": "rocketDAOProtocolProposal (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolProposal\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-megapool-factory",
+      "address": "0xd5bffeaa9f373b9c367132772faa0b88e3f0e38b",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/megapool/RocketMegapoolFactory.sol:RocketMegapoolFactory",
+      "deploymentDoc": {
+        "line": 176,
+        "label": "rocketMegapoolFactory (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMegapoolFactory\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-megapool-proxy",
+      "address": "0x1b389d76a04d01026c5f5b0a125d4ccf26f9cd51",
+      "role": "direct contract",
+      "storage": "Each megapool's own storage (an EIP-1167 clone runs this code), plus RocketStorage",
+      "compilationTarget": "contracts/contract/megapool/RocketMegapoolProxy.sol:RocketMegapoolProxy",
+      "deploymentDoc": {
+        "line": 177,
+        "label": "rocketMegapoolProxy (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMegapoolProxy\"))) names this address at the pinned block on two providers.",
+      "routingNote": "Every megapool is an EIP-1167 clone of this contract: RocketMegapoolFactory.deployContract calls Clones.cloneDeterministic on this address. A clone runs this code with its own storage and DELEGATECALLs every other call to its stored rocketMegapoolDelegate (the RocketStorage one when useLatestDelegate is set)."
+    },
+    {
+      "key": "rocketpool-megapool-manager",
+      "address": "0xf2ccd522ba5ffeda28fe0389963845d61f342034",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/megapool/RocketMegapoolManager.sol:RocketMegapoolManager",
+      "deploymentDoc": {
+        "line": 178,
+        "label": "rocketMegapoolManager (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMegapoolManager\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-megapool-delegate",
+      "address": "0xca3dd4bee7c174903dbf66c3897c27e9adaaebdd",
+      "role": "direct contract",
+      "storage": "Each megapool's own storage (the code runs by DELEGATECALL in the megapool), plus RocketStorage",
+      "compilationTarget": "contracts/contract/megapool/RocketMegapoolDelegate.sol:RocketMegapoolDelegate",
+      "deploymentDoc": {
+        "line": 175,
+        "label": "rocketMegapoolDelegate (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMegapoolDelegate\"))) names this address at the pinned block on two providers.",
+      "routingNote": "Not called directly: each megapool (an EIP-1167 clone of RocketMegapoolProxy) DELEGATECALLs to its stored delegate, which is this contract at the pinned block unless the megapool kept an earlier one."
+    },
+    {
+      "key": "rocketpool-megapool-penalties",
+      "address": "0xa2afc3c2d8ea4ebdbe925cade17c29517630e6ab",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/megapool/RocketMegapoolPenalties.sol:RocketMegapoolPenalties",
+      "deploymentDoc": {
+        "line": 184,
+        "label": "rocketMegapoolPenalties (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMegapoolPenalties\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-network-revenues",
+      "address": "0x9d9708da8e0200dd8dd9ad09e0aaf184ad260842",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/network/RocketNetworkRevenues.sol:RocketNetworkRevenues",
+      "deploymentDoc": {
+        "line": 182,
+        "label": "rocketNetworkRevenues (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketNetworkRevenues\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-protocol-settings-megapool",
+      "address": "0x40628faac22383327b9f7bbc86cd1857050a2dce",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/protocol/settings/RocketDAOProtocolSettingsMegapool.sol:RocketDAOProtocolSettingsMegapool",
+      "deploymentDoc": {
+        "line": 180,
+        "label": "rocketDAOProtocolSettingsMegapool (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOProtocolSettingsMegapool\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-dao-security-upgrade",
+      "address": "0x950baf0358164339114914169bf16754789b5dc4",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/dao/security/RocketDAOSecurityUpgrade.sol:RocketDAOSecurityUpgrade",
+      "deploymentDoc": {
+        "line": 181,
+        "label": "rocketDAOSecurityUpgrade (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketDAOSecurityUpgrade\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-address-queue-storage",
+      "address": "0x44e31944e1a6f3b8f805e105b130f8bdb7e2ebd8",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/util/AddressQueueStorage.sol:AddressQueueStorage",
+      "deploymentDoc": {
+        "line": 112,
+        "label": "addressQueueStorage (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"addressQueueStorage\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-address-set-storage",
+      "address": "0xd4ae2511df21f367792ba4d67c6eb032171c6a16",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/util/AddressSetStorage.sol:AddressSetStorage",
+      "deploymentDoc": {
+        "line": 113,
+        "label": "addressSetStorage (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"addressSetStorage\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-beacon-state-verifier",
+      "address": "0xe9a114c50f26001443b91079ab5573a90d2d8469",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/util/BeaconStateVerifier.sol:BeaconStateVerifier",
+      "deploymentDoc": {
+        "line": 183,
+        "label": "beaconStateVerifier (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"beaconStateVerifier\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-linked-list-storage",
+      "address": "0x52590e8aac140e2020f8f51695719922ebccb6d6",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "contracts/contract/util/LinkedListStorage.sol:LinkedListStorage",
+      "deploymentDoc": {
+        "line": 179,
+        "label": "linkedListStorage (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"linkedListStorage\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-minipool-status",
+      "address": "0xa52451b9d25eef02be42b3a8161a18f947f8a6a5",
+      "role": "direct contract",
+      "storage": "RocketStorage (eternal storage)",
+      "compilationTarget": "/contracts/contract/minipool/RocketMinipoolStatus.sol:RocketMinipoolStatus",
+      "deploymentDoc": {
+        "line": 145,
+        "label": "rocketMinipoolStatus (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "A v1.0 contract that later releases stopped calling but never deregistered: contract.exists is still true for it. RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketMinipoolStatus\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-upgrade-one-dot-one",
+      "address": "0xc680a22b4f03977f69b51a09f3dbe922eb77c8fe",
+      "role": "direct contract",
+      "storage": "self, plus RocketStorage (eternal storage) for settings and registry reads",
+      "compilationTarget": "/contracts/contract/upgrade/RocketUpgradeOneDotOne.sol:RocketUpgradeOneDotOne",
+      "deploymentDoc": {
+        "line": 161,
+        "label": "rocketUpgradeOneDotOne (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "An executed one-shot upgrade contract that RocketStorage still registers (contract.exists is true); execute() reverts once executed. RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketUpgradeOneDotOne\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-upgrade-one-dot-two",
+      "address": "0x9a0b5d3101d111ea0edd573d45ef2208cc97984a",
+      "role": "direct contract",
+      "storage": "self, plus RocketStorage (eternal storage) for settings and registry reads",
+      "compilationTarget": "contracts/contract/upgrade/RocketUpgradeOneDotTwo.sol:RocketUpgradeOneDotTwo",
+      "deploymentDoc": {
+        "line": 162,
+        "label": "rocketUpgradeOneDotTwo (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "An executed one-shot upgrade contract that RocketStorage still registers (contract.exists is true); execute() reverts once executed. RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketUpgradeOneDotTwo\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-upgrade-one-dot-three",
+      "address": "0x5dc69083b68cdb5c9ca492a0a5ec581e529fb73c",
+      "role": "direct contract",
+      "storage": "self, plus RocketStorage (eternal storage) for settings and registry reads",
+      "compilationTarget": "contracts/contract/upgrade/RocketUpgradeOneDotThree.sol:RocketUpgradeOneDotThree",
+      "deploymentDoc": {
+        "line": 163,
+        "label": "rocketUpgradeOneDotThree (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "An executed one-shot upgrade contract that RocketStorage still registers (contract.exists is true); execute() reverts once executed. RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketUpgradeOneDotThree\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-upgrade-one-dot-three-dot-one",
+      "address": "0xc2c81454427b1e53fdf5d3b45561e3c18f90f9ed",
+      "role": "direct contract",
+      "storage": "self, plus RocketStorage (eternal storage) for settings and registry reads",
+      "compilationTarget": "contracts/contract/upgrade/RocketUpgradeOneDotThreeDotOne.sol:RocketUpgradeOneDotThreeDotOne",
+      "deploymentDoc": {
+        "line": 164,
+        "label": "rocketUpgradeOneDotThreeDotOne (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "An executed one-shot upgrade contract that RocketStorage still registers (contract.exists is true); execute() reverts once executed. RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketUpgradeOneDotThreeDotOne\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-upgrade-one-dot-four",
+      "address": "0x5b3b5c76391662e56d0ff72f31b89c409316c8ba",
+      "role": "direct contract",
+      "storage": "self, plus RocketStorage (eternal storage) for settings and registry reads",
+      "compilationTarget": "contracts/contract/upgrade/RocketUpgradeOneDotFour.sol:RocketUpgradeOneDotFour",
+      "deploymentDoc": {
+        "line": 186,
+        "label": "rocketUpgradeOneDotFour (All Active Deployed Protocol Contracts, Mainnet)"
+      },
+      "deploymentNote": "An executed one-shot upgrade contract that RocketStorage still registers (contract.exists is true); execute() reverts once executed. RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketUpgradeOneDotFour\"))) names this address at the pinned block on two providers."
+    },
+    {
+      "key": "rocketpool-upgrade-one-dot-four-dissolve-hotfix",
+      "address": "0x91003ad0e47d3b963467a22f2a42f92fdc161d22",
+      "role": "direct contract",
+      "storage": "self, plus RocketStorage (eternal storage) for settings and registry reads",
+      "compilationTarget": "contracts/contract/upgrade/RocketUpgradeOneDotFourDissolveHotfix.sol:RocketUpgradeOneDotFourDissolveHotfix",
+      "deploymentNote": "Not on the docs page: the Saturn 1 dissolve-parameter hotfix (rocket-pool/rocketpool branch v1.4-dissolve-hotfix, commit 491f703a), an executed one-shot upgrade contract RocketStorage registers. RocketStorage.getAddress(keccak256(abi.encodePacked(\"contract.address\", \"rocketUpgradeOneDotFourDissolveHotfix\"))) names this address at the pinned block on two providers."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xce68a690cac84e71aff5511a714548ba234ca18986ba93c3a5574a3f3b577364"
+      ],
+      "expectKey": "rocketpool-storage",
+      "note": "RocketStorage contract.address registry entry for \"rocketStorage\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x41c30d91bfaf5fa8d610263b0554366f2159a2b6807bf2fdbeb8f2b21a62f17b"
+      ],
+      "expectKey": "rocketpool-vault",
+      "note": "RocketStorage contract.address registry entry for \"rocketVault\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x1b80652f417157fe4774177f7d33c8b600483b9193e3f00d2ab1ace8fa6bdc9c"
+      ],
+      "expectKey": "rocketpool-token-rpl",
+      "note": "RocketStorage contract.address registry entry for \"rocketTokenRPL\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x7f227f747264181847dafd3e9ad89929dc29a48ea4cae5c58bbd3e0a2aca891d"
+      ],
+      "expectKey": "rocketpool-token-rpl-fixed-supply",
+      "note": "RocketStorage contract.address registry entry for \"rocketTokenRPLFixedSupply\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xe3744443225bff7cc22028be036b80de58057d65a3fdca0a3df329f525e31ccc"
+      ],
+      "expectKey": "rocketpool-token-reth",
+      "note": "RocketStorage contract.address registry entry for \"rocketTokenRETH\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x3529261887590817b9b931a9692767b03da89a12f7760b608b926f262520d949"
+      ],
+      "expectKey": "rocketpool-auction-manager",
+      "note": "RocketStorage contract.address registry entry for \"rocketAuctionManager\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x65dd923ddfc8d8ae6088f80077201d2403cbd565f0ba25e09841e2799ec90bb2"
+      ],
+      "expectKey": "rocketpool-deposit-pool",
+      "note": "RocketStorage contract.address registry entry for \"rocketDepositPool\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x030d229c9fdc22a22d018c55733a2b9958801ffc58eec381e462f500eb6dd7d6"
+      ],
+      "expectKey": "rocketpool-minipool-delegate",
+      "note": "RocketStorage contract.address registry entry for \"rocketMinipoolDelegate\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xe9dfec9339b94a131861a58f1bb4ac4c1ce55c7ffe8550e0b6ebcfde87bb012f"
+      ],
+      "expectKey": "rocketpool-minipool-manager",
+      "note": "RocketStorage contract.address registry entry for \"rocketMinipoolManager\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x7f602045a039da8ac7709e3205cd54db6d7d9a1113dff494a3b44d1caba908ca"
+      ],
+      "expectKey": "rocketpool-minipool-queue",
+      "note": "RocketStorage contract.address registry entry for \"rocketMinipoolQueue\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x6884de1ce045c84c7c4e4b204c4ea7eaf63c114eb3ed61984c4fd2c0cef6acb6"
+      ],
+      "expectKey": "rocketpool-minipool-penalty",
+      "note": "RocketStorage contract.address registry entry for \"rocketMinipoolPenalty\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x7630e125f1c009e5fc974f6dae77c6d5b1802979b36e6d7145463c21782af01e"
+      ],
+      "expectKey": "rocketpool-network-balances",
+      "note": "RocketStorage contract.address registry entry for \"rocketNetworkBalances\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x034cd2ba322813e095f0f5279fe7959f6a89e44e2f0f497703d997c9bc1ba0e0"
+      ],
+      "expectKey": "rocketpool-network-fees",
+      "note": "RocketStorage contract.address registry entry for \"rocketNetworkFees\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xf0de2459ea3014c17544dae653d0a2712abaa43f062fbd0b6da8e03cf5a97356"
+      ],
+      "expectKey": "rocketpool-network-prices",
+      "note": "RocketStorage contract.address registry entry for \"rocketNetworkPrices\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x347d4afae87d97b9278a63383047fd8514d4041bc1acab3bf23dc4e54d3e7eb5"
+      ],
+      "expectKey": "rocketpool-network-penalties",
+      "note": "RocketStorage contract.address registry entry for \"rocketNetworkPenalties\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x46c2b81204bf2f9dad36168c4aa8891f039200535328e7da10bb73514970fae4"
+      ],
+      "expectKey": "rocketpool-rewards-pool",
+      "note": "RocketStorage contract.address registry entry for \"rocketRewardsPool\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x9f962f7366a154518619713c3762e0c7ff40312cf36c6139b71f6d1980c5fcd6"
+      ],
+      "expectKey": "rocketpool-claim-dao",
+      "note": "RocketStorage contract.address registry entry for \"rocketClaimDAO\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xc5f0e8e643416573963c05884a77dfc5eba3461eb8d39b60a0a58aedca955fa5"
+      ],
+      "expectKey": "rocketpool-node-deposit",
+      "note": "RocketStorage contract.address registry entry for \"rocketNodeDeposit\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xaf00be55c9fb8f543c04e0aa0d70351b880c1bfafffd15b60065a4a50c85ec94"
+      ],
+      "expectKey": "rocketpool-node-manager",
+      "note": "RocketStorage contract.address registry entry for \"rocketNodeManager\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x8fc06385de84508eaf7eb3d75b93167987c9629589fe0a868a2b4e0e90862dd8"
+      ],
+      "expectKey": "rocketpool-node-staking",
+      "note": "RocketStorage contract.address registry entry for \"rocketNodeStaking\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xe573065eee7d8e11eae3bce165aa0a54c8ee616fe7724710384024d387a0a63f"
+      ],
+      "expectKey": "rocketpool-dao-proposal",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProposal\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x9a354e1bb2e38ca826db7a8d061cfb0ed7dbd83d241a2cbe4fd5218f9bb4333f"
+      ],
+      "expectKey": "rocketpool-dao-node-trusted",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAONodeTrusted\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x6fa8f44e1dca6b1918fe0f362d40c767b51deb24cecbbbbc5998a32c4bbd528f"
+      ],
+      "expectKey": "rocketpool-dao-node-trusted-proposals",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAONodeTrustedProposals\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x0db039c744237e4ce5ef78a0f054ce1d90d4c567f771ca22f1b89eed7a7b901c"
+      ],
+      "expectKey": "rocketpool-dao-node-trusted-actions",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAONodeTrustedActions\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xc4d8121668414b370f17b1b2491632caaa0782c14a891769bf34bd9718ba7193"
+      ],
+      "expectKey": "rocketpool-dao-node-trusted-upgrade",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAONodeTrustedUpgrade\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x35892cd5ef87e2f4b3c234f833b932091704e2ab89e2cb30a61907e30582efbe"
+      ],
+      "expectKey": "rocketpool-dao-node-trusted-settings-members",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAONodeTrustedSettingsMembers\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x9340beae3035f31d6d713f0446316355f13d7d9c8da2429d3e40129ca12b2736"
+      ],
+      "expectKey": "rocketpool-dao-node-trusted-settings-proposals",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAONodeTrustedSettingsProposals\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x80020d929213e614757468e02d4b9a93a3e3e1a846a0bfcda2b0a4c6670649af"
+      ],
+      "expectKey": "rocketpool-dao-node-trusted-settings-minipool",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAONodeTrustedSettingsMinipool\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xdd8392ea82afe5d437031f1c54f58ffdabbe6bd40476c61bf349c74639bc99bb"
+      ],
+      "expectKey": "rocketpool-dao-protocol",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocol\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xef2e22821a4475e079169ab11816e834c99a8c2cc6b2ad6d625d969e37e8cc7e"
+      ],
+      "expectKey": "rocketpool-dao-protocol-proposals",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolProposals\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xd6651be6e5a0fb6fef5963f5d7d30f8e8be70d28ce478e036590ae4fbd8f7ed6"
+      ],
+      "expectKey": "rocketpool-dao-protocol-actions",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolActions\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x36b7eef85823b64ca08056c771cf2b8dd4f9f4491b3adfa282c1d3dd7b847af8"
+      ],
+      "expectKey": "rocketpool-dao-protocol-settings-inflation",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolSettingsInflation\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x3ad4f859a8131d0f6f1460405f2f1ae75831e5545f71f91a5125524636e35e53"
+      ],
+      "expectKey": "rocketpool-dao-protocol-settings-rewards",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolSettingsRewards\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x9fa541d9c31273da008c6ca42a7318602de8149204c1f2c7aeadd4b431cae1ed"
+      ],
+      "expectKey": "rocketpool-dao-protocol-settings-auction",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolSettingsAuction\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x8ca4d6d0606ce014df1d1195bf14ab56b1115c8ab25bf8c7d3ea96995ecd3da3"
+      ],
+      "expectKey": "rocketpool-dao-protocol-settings-node",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolSettingsNode\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x282fd49dacaf2128d6f069f81013ec59ae7081a236fbad29f69dd2383662ce5c"
+      ],
+      "expectKey": "rocketpool-dao-protocol-settings-network",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolSettingsNetwork\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x876d8a498b5341a6b5897a8239bfb0347e2b8d81fe9401d355c1e4b0ecebedaa"
+      ],
+      "expectKey": "rocketpool-dao-protocol-settings-deposit",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolSettingsDeposit\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xcabd9a4f404c4ffb362a3c40647a1a12f3bdaa2ad3bbcdb92ea716c2ea3ff22b"
+      ],
+      "expectKey": "rocketpool-dao-protocol-settings-minipool",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolSettingsMinipool\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x759d15219b5adbaf4ec95ee41b49b3f96fcff9be0258e4a1cd69074965f237d1"
+      ],
+      "expectKey": "rocketpool-merkle-distributor-mainnet",
+      "note": "RocketStorage contract.address registry entry for \"rocketMerkleDistributorMainnet\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x7eae136e4c9e33f2116a33c30141d00a502e78bc9d2f11c0bc1d1921ba93ce1a"
+      ],
+      "expectKey": "rocketpool-dao-node-trusted-settings-rewards",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAONodeTrustedSettingsRewards\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x822231720aef9b264db1d9ca053137498f759c28b243f45c44db1d39d6bce46e"
+      ],
+      "expectKey": "rocketpool-smoothing-pool",
+      "note": "RocketStorage contract.address registry entry for \"rocketSmoothingPool\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xea051094896ef3b09ab1b794ad5ea695a5ff3906f74a9328e2c16db69d0f3123"
+      ],
+      "expectKey": "rocketpool-node-distributor-factory",
+      "note": "RocketStorage contract.address registry entry for \"rocketNodeDistributorFactory\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xfb3483c04a4c870b23f9315ce407aceff6ee8dd58eb34aa5becfb781351d3fb8"
+      ],
+      "expectKey": "rocketpool-node-distributor-delegate",
+      "note": "RocketStorage contract.address registry entry for \"rocketNodeDistributorDelegate\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xfb0f50bff686bccae374f760b571e6fe3df00e74d626badb12a8c8f6ddeecf3d"
+      ],
+      "expectKey": "rocketpool-minipool-factory",
+      "note": "RocketStorage contract.address registry entry for \"rocketMinipoolFactory\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x9afc4bad3cdfd058e9199bd5a6b3ad0bb9e3aa924fba17c620c6a9800c45321d"
+      ],
+      "expectKey": "rocketpool-minipool-base",
+      "note": "RocketStorage contract.address registry entry for \"rocketMinipoolBase\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xc582fcd768126c28d6611f75b950535210f1d5f90fcf7f66f61e0a297ae2c8a0"
+      ],
+      "expectKey": "rocketpool-minipool-bond-reducer",
+      "note": "RocketStorage contract.address registry entry for \"rocketMinipoolBondReducer\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xef27338bd03b62faa0eaa677490d4a98a821e044d70d76339d384aa33e96c86b"
+      ],
+      "expectKey": "rocketpool-network-snapshots",
+      "note": "RocketStorage contract.address registry entry for \"rocketNetworkSnapshots\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x5860447bc519a299684af42c46eaf2f2660e7cbe465c46b36f702cdacfb41f9a"
+      ],
+      "expectKey": "rocketpool-network-snapshots-time",
+      "note": "RocketStorage contract.address registry entry for \"rocketNetworkSnapshotsTime\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x0253ad77dfa7370430edf1ea3f22b8f4c30d11c3bf777cb98c244a3d324c768d"
+      ],
+      "expectKey": "rocketpool-network-voting",
+      "note": "RocketStorage contract.address registry entry for \"rocketNetworkVoting\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x5aa44b41e40cd45c081364aad7a61c1f32e659ec04db2ab21b4b81488165d219"
+      ],
+      "expectKey": "rocketpool-dao-protocol-settings-proposals",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolSettingsProposals\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x291212f76742cbb717c62de79220fa5b91be71967707e5d114883b7b306c0cd5"
+      ],
+      "expectKey": "rocketpool-dao-protocol-verifier",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolVerifier\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x72244aef95b32bf9d0fd65a6e3212550a59abd181a93cfc66753a7197c36df07"
+      ],
+      "expectKey": "rocketpool-dao-security",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOSecurity\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xc1ee9d243c0090c328600cc77e262b1a0a6877fdc610d5918c702b919f6ffd00"
+      ],
+      "expectKey": "rocketpool-dao-security-actions",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOSecurityActions\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xd615a96d4712b095cb2b361bf3b92d16e28023d809fbff89fc4947bc7a83bd9c"
+      ],
+      "expectKey": "rocketpool-dao-security-proposals",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOSecurityProposals\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x87336d3db0f2d2ad242d7fb1fed28c752c24fa617f404ed98ee246f9b27671b3"
+      ],
+      "expectKey": "rocketpool-dao-protocol-settings-security",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolSettingsSecurity\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x355805c7e5994fe7e34a6e0b6ec05ece109683be593325479733ffa1350dafe8"
+      ],
+      "expectKey": "rocketpool-dao-protocol-proposal",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolProposal\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x0daa0d715a7b4f4224221c135ef0a61050b0d8b23f030d7c9bb8128781b94eb0"
+      ],
+      "expectKey": "rocketpool-megapool-factory",
+      "note": "RocketStorage contract.address registry entry for \"rocketMegapoolFactory\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x7bf5049133be050bebadf1b72f025b975d6fb4a18d15fe2c9611753edeb25292"
+      ],
+      "expectKey": "rocketpool-megapool-proxy",
+      "note": "RocketStorage contract.address registry entry for \"rocketMegapoolProxy\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x2a2b4a8dd1ebf36039ccacb8955595756efac973c96d20c49559e03f5c7154ae"
+      ],
+      "expectKey": "rocketpool-megapool-manager",
+      "note": "RocketStorage contract.address registry entry for \"rocketMegapoolManager\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x545ae0a88400bfdb684d4c4645ecafa0a1d9b7d552c288cde0014b9570fb26a3"
+      ],
+      "expectKey": "rocketpool-megapool-delegate",
+      "note": "RocketStorage contract.address registry entry for \"rocketMegapoolDelegate\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xe253286a5d5839aae062c9fb55828abb611205499f0152eedaeaa85bfcdee758"
+      ],
+      "expectKey": "rocketpool-megapool-penalties",
+      "note": "RocketStorage contract.address registry entry for \"rocketMegapoolPenalties\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x8f9e2ad2dfaf148af699eed576646085970cad645107033c3eed729180249a5f"
+      ],
+      "expectKey": "rocketpool-network-revenues",
+      "note": "RocketStorage contract.address registry entry for \"rocketNetworkRevenues\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x050542cbc919928ae1e180204ac202686dff54c5e7cec1d4c169340aca42e679"
+      ],
+      "expectKey": "rocketpool-dao-protocol-settings-megapool",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOProtocolSettingsMegapool\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x43656778aa233312cea1568285c59e8a8d1a86a2bde8cce9acd630c1b0a6eba6"
+      ],
+      "expectKey": "rocketpool-dao-security-upgrade",
+      "note": "RocketStorage contract.address registry entry for \"rocketDAOSecurityUpgrade\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x2addccd64dd43c4ef1213c10626c6170f7f9bb5f4a96dfbbabddcbed2b170fc4"
+      ],
+      "expectKey": "rocketpool-address-queue-storage",
+      "note": "RocketStorage contract.address registry entry for \"addressQueueStorage\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x8b4d8aed962734b7d06d04f965f3793ad1bbf0a61133d3ad89386824b7a54b7b"
+      ],
+      "expectKey": "rocketpool-address-set-storage",
+      "note": "RocketStorage contract.address registry entry for \"addressSetStorage\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x5a6367e6222199e9e1cbd0452d13a79590451226ef0963b81b55f3b08a73b949"
+      ],
+      "expectKey": "rocketpool-beacon-state-verifier",
+      "note": "RocketStorage contract.address registry entry for \"beaconStateVerifier\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x4161f285b5ecde00ac6efedd44eb63318b08f717e48e69fe4ddf2127aa4fe66c"
+      ],
+      "expectKey": "rocketpool-linked-list-storage",
+      "note": "RocketStorage contract.address registry entry for \"linkedListStorage\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x7c3fe01dd4b2b75ac9c1fde2dfd6a57b0439279d8b21867dc28fe0a6081eea09"
+      ],
+      "expectKey": "rocketpool-minipool-status",
+      "note": "RocketStorage contract.address registry entry for \"rocketMinipoolStatus\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x4ea6c7ba148d1fb1d4d1d6c9480de774296c59d0d87ea7ef2afb29e4ce02b56f"
+      ],
+      "expectKey": "rocketpool-upgrade-one-dot-one",
+      "note": "RocketStorage contract.address registry entry for \"rocketUpgradeOneDotOne\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xd0cc35be13f9712ba6ab3e7eeb84144dd9e03f6caa7399c90a6c7401c5197ce3"
+      ],
+      "expectKey": "rocketpool-upgrade-one-dot-two",
+      "note": "RocketStorage contract.address registry entry for \"rocketUpgradeOneDotTwo\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xffed7a652674c8f86fc571d91ebcaad3cdbeffcd4400763fe1abf5eeeb6c746a"
+      ],
+      "expectKey": "rocketpool-upgrade-one-dot-three",
+      "note": "RocketStorage contract.address registry entry for \"rocketUpgradeOneDotThree\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x67aec9c98b1fb7c1245444845f9e0d9e2e67743f7058945b601acc242a3ba441"
+      ],
+      "expectKey": "rocketpool-upgrade-one-dot-three-dot-one",
+      "note": "RocketStorage contract.address registry entry for \"rocketUpgradeOneDotThreeDotOne\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0x4c75c94032a93f2b8a2b8ddab69221fa02962499a1647e08e19fb14202ae7290"
+      ],
+      "expectKey": "rocketpool-upgrade-one-dot-four",
+      "note": "RocketStorage contract.address registry entry for \"rocketUpgradeOneDotFour\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getAddress",
+      "args": [
+        "0xf2a03a0c7eede24482cb62b722d36b3f3d46fedefadb2b1a92cb3f52dde9fca8"
+      ],
+      "expectKey": "rocketpool-upgrade-one-dot-four-dissolve-hotfix",
+      "note": "RocketStorage contract.address registry entry for \"rocketUpgradeOneDotFourDissolveHotfix\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-storage",
+      "method": "getString",
+      "args": [
+        "0x7e9a8418e3cb3a35d39fd8f9eb7270d174a25d27a14e7c14cb1a96d475bb2bac"
+      ],
+      "expect": "1.4",
+      "note": "RocketStorage string \"protocol.version\", which RocketUpgradeOneDotFour.execute() sets to \"1.4\""
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-minipool-manager",
+      "method": "getMinipoolCount",
+      "expect": "42317",
+      "note": "Minipools RocketMinipoolManager counts at the pinned block (pre-Atlas RocketMinipool contracts and Atlas-or-later clones of RocketMinipoolBase, including destroyed ones it still lists)"
+    },
+    {
+      "kind": "call",
+      "contract": "rocketpool-megapool-manager",
+      "method": "getValidatorCount",
+      "expect": "5642",
+      "note": "Megapool validators RocketMegapoolManager counts at the pinned block"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "casperDeposit (0x00000000219ab540356cbb839cbe05303d7705fa, registered in RocketStorage)",
+      "reason": "The Ethereum beacon-chain deposit contract (DepositContract, Solidity 0.6.11), not Rocket Pool code."
+    },
+    {
+      "item": "Pre-Atlas minipools (contracts/contract/minipool/RocketMinipool.sol, 3,816-byte runtime, for example 0x32a5b0E4e8C700E4f6c873Ab8Ff6b1d468c84C8a)",
+      "reason": "Created by the v1.0 and v1.1 RocketMinipoolManager and factory, which RocketStorage no longer names, so the creation events cannot be counted from a configured factory. Their own code only manages the delegate address and forwards every other call by DELEGATECALL; the RocketMinipoolDelegate they run at the pinned block is included when they use the latest delegate."
+    },
+    {
+      "item": "Earlier RocketMinipoolDelegate and RocketMegapoolDelegate deployments that some minipools and megapools still store (for example 0xA347C391bc8f740CAbA37672157c8aAcD08Ac567 and 0xE7E0DDc778D6332c449dc0789c1c8b7c1c6154C2)",
+      "reason": "Not named in RocketStorage at the pinned block. A minipool keeps its stored delegate until its owner calls delegateUpgrade() or sets useLatestDelegate."
+    },
+    {
+      "item": "Per-node fee distributors (RocketNodeDistributor, created by RocketNodeDistributorFactory)",
+      "reason": "Per-node proxies; the factory has no isX(address) getter to check a sample against, and every call DELEGATECALLs to rocketNodeDistributorDelegate, which is included."
+    },
+    {
+      "item": "rocketSwapRouter (0x16D5A408e807db8eF7c578279BEeEe6b228f1c1C, listed on the docs page)",
+      "reason": "The docs mark it as not registered in RocketStorage; a periphery swap router, outside the registry boundary."
+    },
+    {
+      "item": "rETH and RPL on other chains, Hoodi testnet deployments, management committee multisigs",
+      "reason": "Ethereum mainnet protocol contracts only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is every network contract RocketStorage (0x1d8f8f00cfa6758d7bE78336684788Fb0ee0Fa46) names at the pinned block: each entry's address is read with RocketStorage.getAddress(keccak256(\"contract.address\" + name)) on two providers, and RocketStorage's protocol.version string reads \"1.4\" (Saturn 1). The names come from the v1.4 deployment plan (test/_helpers/deployer.js at tag v1.4) and the earlier upgrade contracts.",
+    "Minipools and megapools are EIP-1167 clones of RocketMinipoolBase and RocketMegapoolProxy that DELEGATECALL to a delegate address held in their own storage. No supported proxy kind models a storage-held delegate, so the base, the proxy and both delegates are entries of their own (with a routing note), and the instance counts are two-provider reads of the managers' counters rather than a per-instance class.",
+    "Contracts from several releases are live at once (Solidity 0.4.15, 0.7.6, 0.8.18 and 0.8.30 builds), so files under the same path differ between catalog contracts. Each scope binding names the catalog contracts whose deployed file it was compared with.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

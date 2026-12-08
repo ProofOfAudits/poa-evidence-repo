@@ -1,0 +1,517 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "aave-reports-2026-11-16-aave-mixbytes-v3-1",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2024-05-02_MixBytes_AaveV3.1.pdf",
+  "publisher": "aave-dao",
+  "fetchedAt": "2026-11-16T14:09:29Z",
+  "contentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+  "etag": "\"8a8b1d83c0e88b8521375cf17ae975a512ae724db5eca1c84f52bc87b39a98f5\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": null
+ },
+ "report": {
+  "title": "Aave V3.1.0 Security Audit Report",
+  "firmName": "MixBytes",
+  "publishedAt": "2024-05-02",
+  "reportUri": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2024-05-02_MixBytes_AaveV3.1.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/aave-dao/aave-v3-origin",
+  "reviewedCommit": "ec60c001358ee6ddf316f79461d21f0a1c3ed7a5",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-statement",
+   "kind": "methodology_limit",
+   "target": "scope:file-list",
+   "statement": "The report lists the files the audit covered.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:8;section:1.4 Project Dashboard: Project Scope",
+    "page": 8,
+    "quote": "The audit covered the following ﬁles:",
+    "quoteSha256": "c34b243eca154a14d9c71653c3250dc18e72e6ba924a27167788511817c5efc0"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-aaveprotocoldataprovider",
+   "kind": "included_contract",
+   "target": "src/core/contracts/misc/AaveProtocolDataProvider.sol",
+   "statement": "The audit covered src/core/contracts/misc/AaveProtocolDataProvider.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:8;section:1.4 Project Dashboard: Project Scope",
+    "page": 8,
+    "quote": "src/core/contracts/misc/AaveProtocolDataProvider.sol",
+    "quoteSha256": "57ae1e4f53257da161bfaf4748f4849d4c972da00a24b7666b39582dd726e939"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-l2encoder",
+   "kind": "included_contract",
+   "target": "src/core/contracts/misc/L2Encoder.sol",
+   "statement": "The audit covered src/core/contracts/misc/L2Encoder.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:8;section:1.4 Project Dashboard: Project Scope",
+    "page": 8,
+    "quote": "src/core/contracts/misc/L2Encoder.sol",
+    "quoteSha256": "7d4745996d5e8ecd316b532cd52fb641528870acf05ef2495cc73405cc1ebc75"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-reserveconfiguration",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/conﬁguration/ReserveConﬁguration.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/conﬁguration/ReserveConﬁguration.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:8;section:1.4 Project Dashboard: Project Scope",
+    "page": 8,
+    "quote": "src/core/contracts/protocol/libraries/conﬁguration/ReserveConﬁguration.sol",
+    "quoteSha256": "d431f1b86a96f6db3f6ade67d1a8a269e0371f7782abe4c0bb34d2ad0ebac9f9"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Written with the U+FB01 ligature (“ﬁ”) in the extracted text, so the bind key keeps it; under the SPEC path rule it does not match the plain \"fi\" source path."
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-errors",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/helpers/Errors.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/helpers/Errors.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/helpers/Errors.sol",
+    "quoteSha256": "1889c0658dd9fd89ecad4d09f8e0c0d5ed8fac7bcdeebd087789a1a90dac0664"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-borrowlogic",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/logic/BorrowLogic.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/logic/BorrowLogic.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/logic/BorrowLogic.sol",
+    "quoteSha256": "cd044242b64b15b2284407fd49a448ba9b1ef1f60578543613c104d8ff8d9822"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-bridgelogic",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/logic/BridgeLogic.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/logic/BridgeLogic.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/logic/BridgeLogic.sol",
+    "quoteSha256": "3dc1675a3d3bcbfbd39cdb10bdaf95696f61f574f0f2accdca6138885692bd52"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-configuratorlogic",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/logic/ConﬁguratorLogic.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/logic/ConﬁguratorLogic.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/logic/ConﬁguratorLogic.sol",
+    "quoteSha256": "510808574f4c5d1280d84580c0175a7cad86d58f1d3a22ede3b6a2d8083b68af"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Written with the U+FB01 ligature (“ﬁ”) in the extracted text, so the bind key keeps it; under the SPEC path rule it does not match the plain \"fi\" source path."
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-flashloanlogic",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/logic/FlashLoanLogic.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/logic/FlashLoanLogic.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/logic/FlashLoanLogic.sol",
+    "quoteSha256": "3bbafb6dee3982ddb1fe17f08bcddc188041b52b6a16302a4eaef024568beee1"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-liquidationlogic",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/logic/LiquidationLogic.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/logic/LiquidationLogic.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/logic/LiquidationLogic.sol",
+    "quoteSha256": "b29a7fd3d2f93c819ba2e450f74dc6e7c85b9ac437df6e5227a764f95843f1ac"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-poollogic",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/logic/PoolLogic.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/logic/PoolLogic.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/logic/PoolLogic.sol",
+    "quoteSha256": "3f31667ffe2a3ef393f0d7a7a48448bd10a62085c551d9dcccafcae3d1a55c64"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-reservelogic",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/logic/ReserveLogic.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/logic/ReserveLogic.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/logic/ReserveLogic.sol",
+    "quoteSha256": "c6447ac5424ca26164c71a469fd036d10098d07f3576a33567f8bd9c73f88094"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-supplylogic",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/logic/SupplyLogic.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/logic/SupplyLogic.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/logic/SupplyLogic.sol",
+    "quoteSha256": "332d43c15527c60344ede80ee1eb6ec103395df06477f20d384234f0b67f69f5"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-validationlogic",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/logic/ValidationLogic.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/logic/ValidationLogic.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/logic/ValidationLogic.sol",
+    "quoteSha256": "96751906fbebeb13f53199b9e32c55d8ec78c06e86afbb3d67d4e11046303dbd"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-configuratorinputtypes",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/types/ConﬁguratorInputTypes.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/types/ConﬁguratorInputTypes.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/types/ConﬁguratorInputTypes.sol",
+    "quoteSha256": "d3284d57646fdee02d52b8827412670442abf8666125f68c72a2d45e3a94a39c"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Written with the U+FB01 ligature (“ﬁ”) in the extracted text, so the bind key keeps it; under the SPEC path rule it does not match the plain \"fi\" source path."
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-datatypes",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/libraries/types/DataTypes.sol",
+   "statement": "The audit covered src/core/contracts/protocol/libraries/types/DataTypes.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/libraries/types/DataTypes.sol",
+    "quoteSha256": "66679dff45fe5d5f19ff529d5fd53300955fa961e7e193fc280d8624abe6c545"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-defaultreserveinterestratestrategyv2",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/pool/DefaultReserveInterestRateStrategyV2.sol",
+   "statement": "The audit covered src/core/contracts/protocol/pool/DefaultReserveInterestRateStrategyV2.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/pool/DefaultReserveInterestRateStrategyV2.sol",
+    "quoteSha256": "ce62b2a5f23be6be97a5aa99286df546d99502bf234f15061748ac61a554bf2e"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-l2pool",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/pool/L2Pool.sol",
+   "statement": "The audit covered src/core/contracts/protocol/pool/L2Pool.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/pool/L2Pool.sol",
+    "quoteSha256": "1a979d35454f31839009ea10db3c850b04ce14d4efb76d08e5e514952489e775"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-poolconfigurator",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/pool/PoolConﬁgurator.sol",
+   "statement": "The audit covered src/core/contracts/protocol/pool/PoolConﬁgurator.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/pool/PoolConﬁgurator.sol",
+    "quoteSha256": "0894bc777f867917a84cead9def63ea8a3faebcb886b57a591ad2866bcf38f7a"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Written with the U+FB01 ligature (“ﬁ”) in the extracted text, so the bind key keeps it; under the SPEC path rule it does not match the plain \"fi\" source path."
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-pool",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/pool/Pool.sol",
+   "statement": "The audit covered src/core/contracts/protocol/pool/Pool.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/pool/Pool.sol",
+    "quoteSha256": "e91d8c147551ec25497bb25f1139d725e5e752f8b166f3dc5335825063ddf8fa"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-atoken",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/tokenization/AToken.sol",
+   "statement": "The audit covered src/core/contracts/protocol/tokenization/AToken.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:9;section:1.4 Project Dashboard: Project Scope",
+    "page": 9,
+    "quote": "src/core/contracts/protocol/tokenization/AToken.sol",
+    "quoteSha256": "5c679f76a12667ada7264ee4080dbf59a6a12541da5eba9b2b901733827ec291"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-stabledebttoken",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/tokenization/StableDebtToken.sol",
+   "statement": "The audit covered src/core/contracts/protocol/tokenization/StableDebtToken.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:10;section:1.4 Project Dashboard: Project Scope",
+    "page": 10,
+    "quote": "src/core/contracts/protocol/tokenization/StableDebtToken.sol",
+    "quoteSha256": "d8544516da4817f12b80d837dfe5baa51ede744bef558f4340e8fcce763b5f97"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-variabledebttoken",
+   "kind": "included_contract",
+   "target": "src/core/contracts/protocol/tokenization/VariableDebtToken.sol",
+   "statement": "The audit covered src/core/contracts/protocol/tokenization/VariableDebtToken.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:10;section:1.4 Project Dashboard: Project Scope",
+    "page": 10,
+    "quote": "src/core/contracts/protocol/tokenization/VariableDebtToken.sol",
+    "quoteSha256": "24d1fe34be4b677737e2414d460f40da6bd1cf2020220b14d9c54696015b0eaf"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-atokeninstance",
+   "kind": "included_contract",
+   "target": "src/core/instances/ATokenInstance.sol",
+   "statement": "The audit covered src/core/instances/ATokenInstance.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:10;section:1.4 Project Dashboard: Project Scope",
+    "page": 10,
+    "quote": "src/core/instances/ATokenInstance.sol",
+    "quoteSha256": "983f708209b4f814c308a4daba7f80cd04ce52c7d74748b3e1c9d5d52a0853e6"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-l2poolinstance",
+   "kind": "included_contract",
+   "target": "src/core/instances/L2PoolInstance.sol",
+   "statement": "The audit covered src/core/instances/L2PoolInstance.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:10;section:1.4 Project Dashboard: Project Scope",
+    "page": 10,
+    "quote": "src/core/instances/L2PoolInstance.sol",
+    "quoteSha256": "b04ca62e0d515311c0cd0a278281618c2327120fff435eb9a6d3402d3c44457f"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-poolconfiguratorinstance",
+   "kind": "included_contract",
+   "target": "src/core/instances/PoolConﬁguratorInstance.sol",
+   "statement": "The audit covered src/core/instances/PoolConﬁguratorInstance.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:10;section:1.4 Project Dashboard: Project Scope",
+    "page": 10,
+    "quote": "src/core/instances/PoolConﬁguratorInstance.sol",
+    "quoteSha256": "34673066b2f3d68bb93e75bf6c1a3a7815644e456131f073588ee124660e54dd"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Written with the U+FB01 ligature (“ﬁ”) in the extracted text, so the bind key keeps it; under the SPEC path rule it does not match the plain \"fi\" source path."
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-poolinstance",
+   "kind": "included_contract",
+   "target": "src/core/instances/PoolInstance.sol",
+   "statement": "The audit covered src/core/instances/PoolInstance.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:10;section:1.4 Project Dashboard: Project Scope",
+    "page": 10,
+    "quote": "src/core/instances/PoolInstance.sol",
+    "quoteSha256": "565394508bd27e45bbb9052e1c2893c54ede3621261ef57ffa88dfcb1c3c5e98"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-stabledebttokeninstance",
+   "kind": "included_contract",
+   "target": "src/core/instances/StableDebtTokenInstance.sol",
+   "statement": "The audit covered src/core/instances/StableDebtTokenInstance.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:10;section:1.4 Project Dashboard: Project Scope",
+    "page": 10,
+    "quote": "src/core/instances/StableDebtTokenInstance.sol",
+    "quoteSha256": "f6531a4e7218f0ab68cb2e2c5732a5c80a2df926017717dda86e81de2797fcdd"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-scope-variabledebttokeninstance",
+   "kind": "included_contract",
+   "target": "src/core/instances/VariableDebtTokenInstance.sol",
+   "statement": "The audit covered src/core/instances/VariableDebtTokenInstance.sol.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:10;section:1.4 Project Dashboard: Project Scope",
+    "page": 10,
+    "quote": "src/core/instances/VariableDebtTokenInstance.sol",
+    "quoteSha256": "cfc92ae5da497057d3abdbb81dfa77bb619940fc33a5fa81d8750bc06a124a32"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-mixbytes-v3-1-reviewed-revision",
+   "kind": "reviewed_revision",
+   "target": "ec60c001358ee6ddf316f79461d21f0a1c3ed7a5",
+   "statement": "The report states ec60c00135 is the reviewed code of aave-dao/aave-v3-origin.",
+   "sourceLocation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:8;section:1.4 Project Dashboard: Project Log",
+    "page": 8,
+    "quote": "09.04.2024 ec60c001358ee6ddf316f79461d21f0a1c3ed7a5 Commit for the audit",
+    "quoteSha256": "13276b5b3a4c6718b0324f39f181ea45f8646a38bb6c91d6dc8f188b8113187f"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Full SHA resolved with gh api repos/<repo>/commits/<sha> (check_specs.py)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the aave-dao/aave-v3-origin repository audits folder, not from MixBytes's own site.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro/poa-evidence-collector 2026-11-16 (Aave report specs, docs/evidence/supplements-2026-11-16)"
+ },
+ "publicationState": "candidate"
+}

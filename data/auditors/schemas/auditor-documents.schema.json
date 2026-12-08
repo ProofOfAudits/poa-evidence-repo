@@ -1,0 +1,507 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POA auditor documents v1",
+  "description": "One record per stored document SHA-256 (report, report part, addendum, contest results page, post-mortem). A URL is not a document and a document is not an engagement. Uses only the keywords implemented by .agents/skills/poa-evidence-collector/scripts/validate_candidate.py (load_schema + schema_errors). Rules the subset cannot express (non-empty arrays, cross-file references, conditional fields) are listed in contract.md section 9 and checked by acceptance checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "generator",
+    "documents"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "poa-auditor-documents-v1"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generator": {
+      "$ref": "#/$defs/generator"
+    },
+    "documents": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/document"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Lowercase hex SHA-256."
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$",
+      "description": "Full immutable Git commit (resolve-commit immutable:true)."
+    },
+    "firmId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "description": "Canonical firm ID from firms.v1.json (contract.md section 3)."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+      "description": "YYYY, YYYY-MM or YYYY-MM-DD, as precise as the source states."
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "locator",
+        "page",
+        "quote",
+        "quoteSha256",
+        "candidatePath",
+        "claimId"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locator returned by collect.py cite: page:N[;section:S] or uri:https://...#Lx[-Ly]."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoteSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file holding the same claim, when one exists."
+        },
+        "claimId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional label of what this citation supports (for example type, period, date, reviewers, scope, H-01). Added at integration for the collection track's metadata citations."
+        }
+      },
+      "description": "Exact span from a stored document, produced by collect.py cite. Same fields as a candidate claim's sourceLocation."
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "version",
+        "evidenceStore"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceStore": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Always POA_EVIDENCE_STORE; never a secret."
+        }
+      }
+    },
+    "citationOrNull": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "locator",
+        "page",
+        "quote",
+        "quoteSha256",
+        "candidatePath",
+        "claimId"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locator returned by collect.py cite: page:N[;section:S] or uri:https://...#Lx[-Ly]."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoteSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file holding the same claim, when one exists."
+        },
+        "claimId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional label of what this citation supports (for example type, period, date, reviewers, scope, H-01). Added at integration for the collection track's metadata citations."
+        }
+      },
+      "description": "Exact span from a stored document, produced by collect.py cite. Same fields as a candidate claim's sourceLocation."
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "firmId",
+        "title",
+        "role",
+        "publishedAt",
+        "origins",
+        "contentType",
+        "candidatePath",
+        "validation",
+        "engagementIds",
+        "readBy",
+        "notes",
+        "firmSpellingsOnRows",
+        "rowBound"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "firmId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+          "description": "Author firm; null for incident sources written by a protocol or third party."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "report",
+            "report_part",
+            "addendum",
+            "fix_review",
+            "contest_report",
+            "contest_results",
+            "post_mortem",
+            "exploit_writeup",
+            "disclosure",
+            "announcement",
+            "other"
+          ]
+        },
+        "publishedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+        },
+        "origins": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "publisher",
+              "channel",
+              "fetchedAt",
+              "finalUrl"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "pattern": "^https://"
+              },
+              "publisher": {
+                "type": "string",
+                "minLength": 1,
+                "description": "origin.publisher from collect.py fetch (a channel, not a firm)."
+              },
+              "channel": {
+                "enum": [
+                  "firm_official",
+                  "protocol_official_repo",
+                  "protocol_official_site",
+                  "platform_official",
+                  "third_party"
+                ]
+              },
+              "fetchedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "finalUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "URL after redirects, when it differs or was recorded by fetch."
+              }
+            }
+          },
+          "description": "Every URL that served these exact bytes (fetch duplicate:true appends here). At least one."
+        },
+        "contentType": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file for this document; required for report roles."
+        },
+        "validation": {
+          "$ref": "#/$defs/validationOrNull"
+        },
+        "engagementIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "readBy": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "dataFile",
+              "entryId"
+            ],
+            "properties": {
+              "dataFile": {
+                "type": "string",
+                "minLength": 1
+              },
+              "entryId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "description": "Existing catalog/supplement entries that read this same document (dedupe trail), e.g. supplements/library-scope.v1.json#lib-aave-aave."
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "firmSpellingsOnRows": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Firm strings exactly as written on the rows that read this document (input to alias checks)."
+        },
+        "rowBound": {
+          "type": "boolean",
+          "description": "true when at least one catalog, supplement or demo row reads this document."
+        }
+      }
+    },
+    "validationOrNull": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "valid",
+        "gates",
+        "blockers",
+        "command",
+        "validatedAt"
+      ],
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "gates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "SCHEMA",
+            "INVARIANT",
+            "G0",
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7"
+          ],
+          "properties": {
+            "SCHEMA": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "INVARIANT": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G0": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G1": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G2": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G3": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G4": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G5": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G6": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G7": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            }
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact validate_candidate.py --json --document <blob> --text <txt> <candidate> command run."
+        },
+        "validatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

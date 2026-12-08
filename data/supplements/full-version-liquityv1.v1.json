@@ -1,0 +1,1968 @@
+{
+ "schemaVersion": "poa-scope-supplement-v1",
+ "generatedAt": "2026-12-03T00:00:00Z",
+ "reports": [
+  {
+   "firm": "Coinspect",
+   "title": "Liquity Smart Contract Audit (March 2021, v210330)",
+   "dateLabel": "March 2021 · title page (Prepared for Liquity, March 2021, version v210330); audit from March 1, 2021 up to commit dd7f59b9",
+   "url": "https://www.coinspect.com/doc/Liquity%20%2D%20Smart%20Contract%20Audit%202021%2Epdf",
+   "sha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+   "reviewedVersion": "liquity/dev: every commit the report writes as reviewed (1 resolve); the scope list (Introduction) name the files.",
+   "id": "fv-liquityv1-coinspect-2021-03",
+   "protocolId": "liquityv1",
+   "candidatePath": "/evidence/supplements/candidates/liquityv1-coinspect-2021-03.json",
+   "gates": {
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "textExtractor": "pypdf 7.2.0 via part2lib.Docs (quotes checked whitespace-collapsed against the cited page)"
+  },
+  {
+   "firm": "Trail of Bits",
+   "title": "Liquity Security Assessment (January 13, 2021)",
+   "dateLabel": "January 13, 2021 · title page (initial report December 18, 2020; Appendix G Fix Log added January 13, 2021); review of commit f0df3ef",
+   "url": "https://github.com/trailofbits/publications/blob/master/reviews/Liquity.pdf",
+   "sha256": "130c6523e88e34f991ebea9e7b143689a60e19fbec396fef5af4ccfd2ae79efe",
+   "reviewedCommit": "f0df3efa5a5f05b205752184cfce107c5bd6e06c",
+   "reviewedVersion": "liquity/dev: every commit the report writes as reviewed (1 resolve); the finding Target fields (Findings) name the files.",
+   "id": "fv-liquityv1-tob-2021-01",
+   "protocolId": "liquityv1",
+   "candidatePath": "/evidence/supplements/candidates/liquityv1-tob-2021-01.json",
+   "gates": {
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "textExtractor": "pypdf 7.2.0 via part2lib.Docs (quotes checked whitespace-collapsed against the cited page)"
+  },
+  {
+   "firm": "Trail of Bits",
+   "title": "Liquity Protocol and Stability Pool Final Report (Security Assessment, March 25, 2021)",
+   "dateLabel": "March 25, 2021 · title page (initial report February 12, 2021; StabilityPool review results added March 25, 2021); versions 8cec3fd and 2f05955",
+   "url": "https://github.com/trailofbits/publications/blob/master/reviews/LiquityProtocolandStabilityPoolFinalReport.pdf",
+   "sha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+   "reviewedCommit": "2f0595542247fad4c30a2e2372024db21ef3ec33",
+   "reviewedVersion": "liquity/dev: every commit the report writes as reviewed (3 resolve); the finding Target fields (Findings) name the files.",
+   "id": "fv-liquityv1-tob-2021-03",
+   "protocolId": "liquityv1",
+   "candidatePath": "/evidence/supplements/candidates/liquityv1-tob-2021-03.json",
+   "gates": {
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "textExtractor": "pypdf 7.2.0 via part2lib.Docs (quotes checked whitespace-collapsed against the cited page)"
+  }
+ ],
+ "bindings": [
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "MultiTroveGetter.sol",
+   "file": "MultiTroveGetter.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "49e0dd1154d00683c468515fa53184efa5ed29f6c26c4af90ee7d565366b935d MultiTroveGetter.sol",
+    "quoteSha256": "062adef050ae50718f54b2e16fb37750ad630d92dfe13a7c6e7bb47c70a7db38"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "The deployed source is a flattened single file (MultiTroveGetter.sol): the MultiTroveGetter contract body is compared with packages/contracts/contracts/MultiTroveGetter.sol; the inlined ISortedTroves body has the same code as packages/contracts/contracts/Interfaces/ISortedTroves.sol at the same commit; the inlined TroveManager differs from its file at that commit. The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/MultiTroveGetter.sol",
+    "deployedSha256": "ceeb889331b6ea1c601cb983088e527347e0e7a87d5c98831e00dad032a2a8b0",
+    "reviewedSha256": "49e0dd1154d00683c468515fa53184efa5ed29f6c26c4af90ee7d565366b935d",
+    "changedLines": 5192,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/ActivePool.sol",
+   "file": "contracts/ActivePool.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "05c843751679ff0189a7ed5182aa743d7bd9360934d3dbca54571e9eac0327c7 ActivePool.sol",
+    "quoteSha256": "c69a4229523872f5ed9308a7b89b2b67b405664858db1015665923df1e09d7ea"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/ActivePool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/ActivePool.sol",
+    "deployedSha256": "0f5144d52ee7ed69b7adee7ec9987759312748fa7d183d3c9c0be661b4b0471b",
+    "reviewedSha256": "05c843751679ff0189a7ed5182aa743d7bd9360934d3dbca54571e9eac0327c7",
+    "changedLines": 2,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/BorrowerOperations.sol",
+   "file": "contracts/BorrowerOperations.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "2ca1ccd4de76bad7c1bbae1969df879574720dfb2e83e46a6f0546ee39055570 BorrowerOperations.sol",
+    "quoteSha256": "7623ee1d189f41892e028a69ca9e8182693ad703db791cd35d39e186bc02cb20"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/BorrowerOperations.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (5 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/BorrowerOperations.sol",
+    "deployedSha256": "b4108d5e529a3bb3ffb1f9a865c8653024e07c5949aa8f6964799fbd2dc03a65",
+    "reviewedSha256": "2ca1ccd4de76bad7c1bbae1969df879574720dfb2e83e46a6f0546ee39055570",
+    "changedLines": 5,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/BorrowerOperations.sol",
+   "file": "contracts/BorrowerOperations.sol",
+   "reportId": "fv-liquityv1-tob-2021-01",
+   "citation": {
+    "documentSha256": "130c6523e88e34f991ebea9e7b143689a60e19fbec396fef5af4ccfd2ae79efe",
+    "locator": "page:23;section:Findings",
+    "page": 23,
+    "quote": "Target: TroveManager.sol, BorrowerOperations.sol",
+    "quoteSha256": "e066028c139c8f14b0be39ffd13a46606fb3431ec886fbb7a1f7f4802469ca48"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@f0df3efa5a5f (packages/contracts/contracts/BorrowerOperations.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (711 changed lines) and no later review covers the change. The report has no file list: it reviewed liquity/dev at commit f0df3ef (Project Dashboard) and names deployed files in the Target field of its findings (TroveManager.sol, BorrowerOperations.sol, LUSDToken.sol, LQTYToken.sol, LockupContractFactory.sol), the location label the audit search reads as a naming. The ten commits of its Fix Log (Appendix G, \"Fixed. In commit ...\") are not reviewed commits (commit_roles classifies them as ambiguous) and give no credit.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "f0df3efa5a5f05b205752184cfce107c5bd6e06c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/BorrowerOperations.sol",
+    "deployedSha256": "b4108d5e529a3bb3ffb1f9a865c8653024e07c5949aa8f6964799fbd2dc03a65",
+    "reviewedSha256": "12ab19a7deac8e0222ec30236068a0562f32561c7cfaa31a651ac1761542a741",
+    "changedLines": 711,
+    "statements": {
+     "state": "differs",
+     "changed": 469
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/CollSurplusPool.sol",
+   "file": "contracts/CollSurplusPool.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "f96053d377ae700609dcd14da609738782c6b48c81f35665ec0d758f11ae12e1 CollSurplusPool.sol",
+    "quoteSha256": "4083cf269a785265bf9c96e67387e834367639f19175fb9a782a6493406111d9"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/CollSurplusPool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/CollSurplusPool.sol",
+    "deployedSha256": "886fe1068b322b9f0a44dc174486c202ada839b4c3871ef001f2bd7eb005354c",
+    "reviewedSha256": "f96053d377ae700609dcd14da609738782c6b48c81f35665ec0d758f11ae12e1",
+    "changedLines": 2,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/DefaultPool.sol",
+   "file": "contracts/DefaultPool.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "70594a39dc93cf8781fade93e4cc7962d086748788596fe2a824c47a446e65df DefaultPool.sol",
+    "quoteSha256": "557805bdee7f919b26f26e8880f26e2c5690ffc8217e3170d522645a8fbfb7e6"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/DefaultPool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/DefaultPool.sol",
+    "deployedSha256": "26a6b79a89ca29986bde3bb13d5fd14912257847822575d08a54c1a7eb7a9db5",
+    "reviewedSha256": "70594a39dc93cf8781fade93e4cc7962d086748788596fe2a824c47a446e65df",
+    "changedLines": 2,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/AggregatorV3Interface.sol",
+   "file": "contracts/Dependencies/AggregatorV3Interface.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "b2ebef44df63d7e32405e0eb398a5868123c5f1800005c02d44d53cec38a28df Dependencies/AggregatorV3Interface.sol",
+    "quoteSha256": "93200a0d665e62319d4eb8e2d10be5512c45b400c99b8bc8475c97a4b8cfbaa8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/AggregatorV3Interface.sol",
+    "deployedSha256": "b2ebef44df63d7e32405e0eb398a5868123c5f1800005c02d44d53cec38a28df",
+    "reviewedSha256": "b2ebef44df63d7e32405e0eb398a5868123c5f1800005c02d44d53cec38a28df",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/BaseMath.sol",
+   "file": "contracts/Dependencies/BaseMath.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "fada1c3c95dcfa780a6d03bab5e1f329201a30ec94140b54818559f9e720cbc4 Dependencies/BaseMath.sol",
+    "quoteSha256": "c81320bbedfd5d1289dca8a943bd96465ea2567e0700c0243dc808d3c51ae4ce"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/BaseMath.sol",
+    "deployedSha256": "fada1c3c95dcfa780a6d03bab5e1f329201a30ec94140b54818559f9e720cbc4",
+    "reviewedSha256": "fada1c3c95dcfa780a6d03bab5e1f329201a30ec94140b54818559f9e720cbc4",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/CheckContract.sol",
+   "file": "contracts/Dependencies/CheckContract.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "aa32079b9f38a1669beb9fefe2e0af95fc543e1b717617713f00a648f0dc4b66 Dependencies/CheckContract.sol",
+    "quoteSha256": "b206eb5b42812bc79dc3969e7f44667c1ab98416c6b4e28ca03f185fd3a8894c"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/CheckContract.sol",
+    "deployedSha256": "aa32079b9f38a1669beb9fefe2e0af95fc543e1b717617713f00a648f0dc4b66",
+    "reviewedSha256": "aa32079b9f38a1669beb9fefe2e0af95fc543e1b717617713f00a648f0dc4b66",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "liquityv1-active-pool",
+    "liquityv1-borrower-operations",
+    "liquityv1-community-issuance",
+    "liquityv1-hint-helpers",
+    "liquityv1-lqty-staking",
+    "liquityv1-price-feed",
+    "liquityv1-sorted-troves",
+    "liquityv1-stability-pool",
+    "liquityv1-trove-manager",
+    "liquityv1-unipool"
+   ]
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/CheckContract.sol",
+   "file": "contracts/Dependencies/CheckContract.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "aa32079b9f38a1669beb9fefe2e0af95fc543e1b717617713f00a648f0dc4b66 Dependencies/CheckContract.sol",
+    "quoteSha256": "b206eb5b42812bc79dc3969e7f44667c1ab98416c6b4e28ca03f185fd3a8894c"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/CheckContract.sol",
+    "deployedSha256": "1d76b7edc3d9aa9d1b30eb9b9c684e2d26b6811a2cbf6e8d1ab00d9e2324db1a",
+    "reviewedSha256": "aa32079b9f38a1669beb9fefe2e0af95fc543e1b717617713f00a648f0dc4b66",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "liquityv1-coll-surplus-pool",
+    "liquityv1-default-pool",
+    "liquityv1-lockup-contract-factory"
+   ]
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/IERC20.sol",
+   "file": "contracts/Dependencies/IERC20.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "64f3e9f771f7ba660ba11cf966318da692834288126f5b58601d8ba3ffc1a3fa Dependencies/IERC20.sol",
+    "quoteSha256": "a320d6a6848e0441e92589719ac5ee8252a942ad9890a218e6ddd04f23c83454"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/IERC20.sol",
+    "deployedSha256": "64f3e9f771f7ba660ba11cf966318da692834288126f5b58601d8ba3ffc1a3fa",
+    "reviewedSha256": "64f3e9f771f7ba660ba11cf966318da692834288126f5b58601d8ba3ffc1a3fa",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "liquityv1-borrower-operations",
+    "liquityv1-community-issuance",
+    "liquityv1-lqty-staking",
+    "liquityv1-trove-manager",
+    "liquityv1-unipool"
+   ]
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/IERC20.sol",
+   "file": "contracts/Dependencies/IERC20.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "64f3e9f771f7ba660ba11cf966318da692834288126f5b58601d8ba3ffc1a3fa Dependencies/IERC20.sol",
+    "quoteSha256": "a320d6a6848e0441e92589719ac5ee8252a942ad9890a218e6ddd04f23c83454"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/IERC20.sol",
+    "deployedSha256": "ecd1537d8d16deb3e726cba1f31637a9847d75a656532cf7d90418be36666d21",
+    "reviewedSha256": "64f3e9f771f7ba660ba11cf966318da692834288126f5b58601d8ba3ffc1a3fa",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "liquityv1-lockup-contract"
+   ]
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/LiquityBase.sol",
+   "file": "contracts/Dependencies/LiquityBase.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "9fb35c0f0d7df453a61dee9b4f8e7e16cf66fcea4c3031f3ba78b202dab6eb32 Dependencies/LiquityBase.sol",
+    "quoteSha256": "3edbeffa3684059876d5acbeaacfb276b5db32620a5fedfef57b90fe98dc3e0b"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/Dependencies/LiquityBase.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (4 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/LiquityBase.sol",
+    "deployedSha256": "a290cf752c79d305a02a6d8d357d36a8f105fd1b63582b1c3d08e3f1e34bae2a",
+    "reviewedSha256": "9fb35c0f0d7df453a61dee9b4f8e7e16cf66fcea4c3031f3ba78b202dab6eb32",
+    "changedLines": 4,
+    "statements": {
+     "state": "differs",
+     "changed": 4
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/LiquityMath.sol",
+   "file": "contracts/Dependencies/LiquityMath.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "0d418289d7ba0ab052d1fff29b3c832bd809175d9bd69b8cd5552184a5e1bf17 Dependencies/LiquityMath.sol",
+    "quoteSha256": "19c029248d4f7482f5d55c85b9955cc90d3557bc0e8360e4a2d8a5f740d671a9"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/LiquityMath.sol",
+    "deployedSha256": "0d418289d7ba0ab052d1fff29b3c832bd809175d9bd69b8cd5552184a5e1bf17",
+    "reviewedSha256": "0d418289d7ba0ab052d1fff29b3c832bd809175d9bd69b8cd5552184a5e1bf17",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/LiquitySafeMath128.sol",
+   "file": "contracts/Dependencies/LiquitySafeMath128.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "93aa3e470a6e581ea7e515d2e34737f5e619af229637054ac09f0d303c0bddd2 Dependencies/LiquitySafeMath128.sol",
+    "quoteSha256": "c523f398c9db7f3c6488db85c74d98519cb5c05b3d2f56dad35e62781058ee1c"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/LiquitySafeMath128.sol",
+    "deployedSha256": "93aa3e470a6e581ea7e515d2e34737f5e619af229637054ac09f0d303c0bddd2",
+    "reviewedSha256": "93aa3e470a6e581ea7e515d2e34737f5e619af229637054ac09f0d303c0bddd2",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/Ownable.sol",
+   "file": "contracts/Dependencies/Ownable.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "645208d3053f1ee614b73776e9c638f4529062bfc3333fa06ba5663d9193405b Dependencies/Ownable.sol",
+    "quoteSha256": "8b4ae81a6cbc6801865a636068efa746f005915d1621d0e840eecd8e20ddacb9"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/Ownable.sol",
+    "deployedSha256": "645208d3053f1ee614b73776e9c638f4529062bfc3333fa06ba5663d9193405b",
+    "reviewedSha256": "645208d3053f1ee614b73776e9c638f4529062bfc3333fa06ba5663d9193405b",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "liquityv1-active-pool",
+    "liquityv1-borrower-operations",
+    "liquityv1-community-issuance",
+    "liquityv1-hint-helpers",
+    "liquityv1-lqty-staking",
+    "liquityv1-price-feed",
+    "liquityv1-sorted-troves",
+    "liquityv1-stability-pool",
+    "liquityv1-trove-manager",
+    "liquityv1-unipool"
+   ]
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/Ownable.sol",
+   "file": "contracts/Dependencies/Ownable.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "645208d3053f1ee614b73776e9c638f4529062bfc3333fa06ba5663d9193405b Dependencies/Ownable.sol",
+    "quoteSha256": "8b4ae81a6cbc6801865a636068efa746f005915d1621d0e840eecd8e20ddacb9"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/Ownable.sol",
+    "deployedSha256": "06f596a92ed626e15b659b553a499bb7ac5f2cd3ade991f4e4a91694a8e9b16a",
+    "reviewedSha256": "645208d3053f1ee614b73776e9c638f4529062bfc3333fa06ba5663d9193405b",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "liquityv1-coll-surplus-pool",
+    "liquityv1-default-pool",
+    "liquityv1-lockup-contract-factory"
+   ]
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/SafeMath.sol",
+   "file": "contracts/Dependencies/SafeMath.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "caa5397440fd9a0988eb40c136bd7a58baad05012edcf244f6b586e167e531f6 Dependencies/SafeMath.sol",
+    "quoteSha256": "1dd832096b1c3174617a30f74038b7de66636f2ef9cfb246a11abd3989f428ba"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/SafeMath.sol",
+    "deployedSha256": "caa5397440fd9a0988eb40c136bd7a58baad05012edcf244f6b586e167e531f6",
+    "reviewedSha256": "caa5397440fd9a0988eb40c136bd7a58baad05012edcf244f6b586e167e531f6",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "liquityv1-active-pool",
+    "liquityv1-borrower-operations",
+    "liquityv1-community-issuance",
+    "liquityv1-hint-helpers",
+    "liquityv1-lqty-staking",
+    "liquityv1-lqty-token",
+    "liquityv1-lusd-token",
+    "liquityv1-price-feed",
+    "liquityv1-sorted-troves",
+    "liquityv1-stability-pool",
+    "liquityv1-trove-manager",
+    "liquityv1-unipool"
+   ]
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Dependencies/SafeMath.sol",
+   "file": "contracts/Dependencies/SafeMath.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "caa5397440fd9a0988eb40c136bd7a58baad05012edcf244f6b586e167e531f6 Dependencies/SafeMath.sol",
+    "quoteSha256": "1dd832096b1c3174617a30f74038b7de66636f2ef9cfb246a11abd3989f428ba"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Dependencies/SafeMath.sol",
+    "deployedSha256": "85c276a6d71817414ea8c290c76826a3658152b9606aaf5cdee201a0b29749b1",
+    "reviewedSha256": "caa5397440fd9a0988eb40c136bd7a58baad05012edcf244f6b586e167e531f6",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "liquityv1-coll-surplus-pool",
+    "liquityv1-default-pool",
+    "liquityv1-lockup-contract-factory"
+   ]
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/HintHelpers.sol",
+   "file": "contracts/HintHelpers.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "fbe0e6a4f1e6392bdfde3fba7df869821666aefcbc3d3137fffef4b4308a672c HintHelpers.sol",
+    "quoteSha256": "51cadfb17cfda33c2eb91332c9de73fe67ac5b1cdffd6d3605d19fe81f4b46a1"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/HintHelpers.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (1 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/HintHelpers.sol",
+    "deployedSha256": "11ebcb20cf2f0634754596d1dc935f937387b0e3fed21c2d9aeccd159789104f",
+    "reviewedSha256": "fbe0e6a4f1e6392bdfde3fba7df869821666aefcbc3d3137fffef4b4308a672c",
+    "changedLines": 1,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/IActivePool.sol",
+   "file": "contracts/Interfaces/IActivePool.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "37ab65ec774a51a0d5739e9dac82bfe85f9804109a91a26345d49ae61a5b50bb Interfaces/IActivePool.sol",
+    "quoteSha256": "3750bb50c5530248a008d02ca256d458869d58071fa1ce464d34fc172c6e770a"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/IActivePool.sol",
+    "deployedSha256": "37ab65ec774a51a0d5739e9dac82bfe85f9804109a91a26345d49ae61a5b50bb",
+    "reviewedSha256": "37ab65ec774a51a0d5739e9dac82bfe85f9804109a91a26345d49ae61a5b50bb",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/IBorrowerOperations.sol",
+   "file": "contracts/Interfaces/IBorrowerOperations.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "a96e534c2e6db810aedf53af759702410ba19b9be7169709a73c5ad4695f7102 Interfaces/IBorrowerOperations.sol",
+    "quoteSha256": "042425781c2c1e541402cc6e3bcfcc4317ba4183a50a6bc34df6183322249fd5"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/IBorrowerOperations.sol",
+    "deployedSha256": "a96e534c2e6db810aedf53af759702410ba19b9be7169709a73c5ad4695f7102",
+    "reviewedSha256": "a96e534c2e6db810aedf53af759702410ba19b9be7169709a73c5ad4695f7102",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/ICollSurplusPool.sol",
+   "file": "contracts/Interfaces/ICollSurplusPool.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "0de2b49acec5c18204a493d9bef11072a767111402928e62a0fe76dd569f3c09 Interfaces/ICollSurplusPool.sol",
+    "quoteSha256": "bfd47719979adeb88af40ffa0108a692498feb999ae8e37e1ccb65d52766537d"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ICollSurplusPool.sol",
+    "deployedSha256": "0de2b49acec5c18204a493d9bef11072a767111402928e62a0fe76dd569f3c09",
+    "reviewedSha256": "0de2b49acec5c18204a493d9bef11072a767111402928e62a0fe76dd569f3c09",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/ICommunityIssuance.sol",
+   "file": "contracts/Interfaces/ICommunityIssuance.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "1b25e623b3db2a2d18dd30d347823e8640f601747a3632fb941d9bcdf84fd898 Interfaces/ICommunityIssuance.sol",
+    "quoteSha256": "8d62f31e52eebdbd37e54478778b08ebc736f930d17d23284d29a57743b03f80"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ICommunityIssuance.sol",
+    "deployedSha256": "1b25e623b3db2a2d18dd30d347823e8640f601747a3632fb941d9bcdf84fd898",
+    "reviewedSha256": "1b25e623b3db2a2d18dd30d347823e8640f601747a3632fb941d9bcdf84fd898",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/IDefaultPool.sol",
+   "file": "contracts/Interfaces/IDefaultPool.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "30fdd16e7aa47d77d8174391302da8ada43c9e77951eb6dee463914f693ff781 Interfaces/IDefaultPool.sol",
+    "quoteSha256": "aa6d84fd9fcb5f4ec0f2dd499b8ebad54a5ac394c19e4ea6eef2bab532aa151f"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/IDefaultPool.sol",
+    "deployedSha256": "30fdd16e7aa47d77d8174391302da8ada43c9e77951eb6dee463914f693ff781",
+    "reviewedSha256": "30fdd16e7aa47d77d8174391302da8ada43c9e77951eb6dee463914f693ff781",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/ILQTYStaking.sol",
+   "file": "contracts/Interfaces/ILQTYStaking.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "a00fad92e67bae55bde265e4fa6ab3ebed7f1db5b55c9e2f85ef28317d40f28b Interfaces/ILQTYStaking.sol",
+    "quoteSha256": "6fc02ec63c90c35527695fe24885ffca4b9ff6f61a281ceb61ec95a3f47b1861"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ILQTYStaking.sol",
+    "deployedSha256": "a00fad92e67bae55bde265e4fa6ab3ebed7f1db5b55c9e2f85ef28317d40f28b",
+    "reviewedSha256": "a00fad92e67bae55bde265e4fa6ab3ebed7f1db5b55c9e2f85ef28317d40f28b",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/ILQTYToken.sol",
+   "file": "contracts/Interfaces/ILQTYToken.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "6d54ecced315fda5a33ddeaf729f178fd55cb5d0990fa7157272fdf1efa2b9df Interfaces/ILQTYToken.sol",
+    "quoteSha256": "f2f26a72eab8ca9c2410e72495824b11188eafb9969fbf3752b61bb27ba853f4"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ILQTYToken.sol",
+    "deployedSha256": "c1772a6e0ac94307eefc9e8ded72de108722e39a42df615c2a161c52a2e071fe",
+    "reviewedSha256": "6d54ecced315fda5a33ddeaf729f178fd55cb5d0990fa7157272fdf1efa2b9df",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "liquityv1-lockup-contract-factory"
+   ]
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/ILQTYToken.sol",
+   "file": "contracts/Interfaces/ILQTYToken.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "6d54ecced315fda5a33ddeaf729f178fd55cb5d0990fa7157272fdf1efa2b9df Interfaces/ILQTYToken.sol",
+    "quoteSha256": "f2f26a72eab8ca9c2410e72495824b11188eafb9969fbf3752b61bb27ba853f4"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ILQTYToken.sol",
+    "deployedSha256": "6d54ecced315fda5a33ddeaf729f178fd55cb5d0990fa7157272fdf1efa2b9df",
+    "reviewedSha256": "6d54ecced315fda5a33ddeaf729f178fd55cb5d0990fa7157272fdf1efa2b9df",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "contractIds": [
+    "liquityv1-lqty-staking",
+    "liquityv1-trove-manager",
+    "liquityv1-unipool"
+   ]
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/ILUSDToken.sol",
+   "file": "contracts/Interfaces/ILUSDToken.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "30ce23ad28599dbf8c1273ff7d622a804297194fb0c3be89da25548f0b7c67a1 Interfaces/ILUSDToken.sol",
+    "quoteSha256": "5d7b2079402a957e2bbb1a42e7181123ea3d832cc5018494131cb1cdaf977a6b"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ILUSDToken.sol",
+    "deployedSha256": "30ce23ad28599dbf8c1273ff7d622a804297194fb0c3be89da25548f0b7c67a1",
+    "reviewedSha256": "30ce23ad28599dbf8c1273ff7d622a804297194fb0c3be89da25548f0b7c67a1",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/ILockupContractFactory.sol",
+   "file": "contracts/Interfaces/ILockupContractFactory.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "7e7c6a8d9f4dc43a6f02b1de70175a5964f7ef6e835492d426f8aa1854e20358 Interfaces/ILockupContractFactory.sol",
+    "quoteSha256": "7f01f38d17097b23a02273bb9eeb45aed09c1d4d612b1bed8d606745e9f2d111"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ILockupContractFactory.sol",
+    "deployedSha256": "7e7c6a8d9f4dc43a6f02b1de70175a5964f7ef6e835492d426f8aa1854e20358",
+    "reviewedSha256": "7e7c6a8d9f4dc43a6f02b1de70175a5964f7ef6e835492d426f8aa1854e20358",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/IPool.sol",
+   "file": "contracts/Interfaces/IPool.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "eafec838102636d0d8cbddc817cdf201ed7d6bd4a981d9edf6b54a1c2eb6ba7c Interfaces/IPool.sol",
+    "quoteSha256": "3333df380ff708d4ca217c578b31d36bfb1fa52205853b99aa2510d91c16e253"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/IPool.sol",
+    "deployedSha256": "eafec838102636d0d8cbddc817cdf201ed7d6bd4a981d9edf6b54a1c2eb6ba7c",
+    "reviewedSha256": "eafec838102636d0d8cbddc817cdf201ed7d6bd4a981d9edf6b54a1c2eb6ba7c",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/IPriceFeed.sol",
+   "file": "contracts/Interfaces/IPriceFeed.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "b30789ec4ee77a4bd502aee8f1ca7b3368fc9250eac83ab4fbd737fdd094d2c1 Interfaces/IPriceFeed.sol",
+    "quoteSha256": "0cbe9bb02a4fb21511396ae2f990abbb4cc88accc2ab49a65829dc587073ec78"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/IPriceFeed.sol",
+    "deployedSha256": "b30789ec4ee77a4bd502aee8f1ca7b3368fc9250eac83ab4fbd737fdd094d2c1",
+    "reviewedSha256": "b30789ec4ee77a4bd502aee8f1ca7b3368fc9250eac83ab4fbd737fdd094d2c1",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/ISortedTroves.sol",
+   "file": "contracts/Interfaces/ISortedTroves.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "1756c28b2f3e6c8cc2a76cb041311862fe6471cc4f0aa09c46f76be16d714a6e Interfaces/ISortedTroves.sol",
+    "quoteSha256": "99700ecf878b0d6b6b9893d1968cac9121404756f6d15dab98b3bb4c93c15555"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ISortedTroves.sol",
+    "deployedSha256": "1756c28b2f3e6c8cc2a76cb041311862fe6471cc4f0aa09c46f76be16d714a6e",
+    "reviewedSha256": "1756c28b2f3e6c8cc2a76cb041311862fe6471cc4f0aa09c46f76be16d714a6e",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/IStabilityPool.sol",
+   "file": "contracts/Interfaces/IStabilityPool.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "f2ae8a3cd138028fdba9d310ff79c00e1b1a843ef0fa1ebc272726172c7dbde0 Interfaces/IStabilityPool.sol",
+    "quoteSha256": "ffbcdc49dec739c7be5a0400beb0e9774ab27faeac1fe46f5c8b72ad1f14187c"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/IStabilityPool.sol",
+    "deployedSha256": "f2ae8a3cd138028fdba9d310ff79c00e1b1a843ef0fa1ebc272726172c7dbde0",
+    "reviewedSha256": "f2ae8a3cd138028fdba9d310ff79c00e1b1a843ef0fa1ebc272726172c7dbde0",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/ITellorCaller.sol",
+   "file": "contracts/Interfaces/ITellorCaller.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "3e743e3da65e5a3333140807fee464bd32655b6bf945436c1fa78709ae9d9a63 Interfaces/ITellorCaller.sol",
+    "quoteSha256": "2d46d1827a1534798a95bd744e2eb06b11b4ab47f56d0f1c84f1fd826c8bb2cf"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ITellorCaller.sol",
+    "deployedSha256": "3e743e3da65e5a3333140807fee464bd32655b6bf945436c1fa78709ae9d9a63",
+    "reviewedSha256": "3e743e3da65e5a3333140807fee464bd32655b6bf945436c1fa78709ae9d9a63",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/Interfaces/ITroveManager.sol",
+   "file": "contracts/Interfaces/ITroveManager.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "0976c8be61fa1cc23a3883dedbcc40a8132ad7a8a45b9e865aa1e4f8a1437b7a Interfaces/ITroveManager.sol",
+    "quoteSha256": "8f1f7e1e385a55f5f46c4a977b39ca81f6ed1d120ea9a650da7001129f5685b9"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ITroveManager.sol",
+    "deployedSha256": "0976c8be61fa1cc23a3883dedbcc40a8132ad7a8a45b9e865aa1e4f8a1437b7a",
+    "reviewedSha256": "0976c8be61fa1cc23a3883dedbcc40a8132ad7a8a45b9e865aa1e4f8a1437b7a",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LPRewards/Dependencies/Address.sol",
+   "file": "contracts/LPRewards/Dependencies/Address.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "7a6f9acee77ad6aa4db616c473d507a5726698c3bd9005d6c54d8258c3cb6480 LPRewards/Dependencies/Address.sol",
+    "quoteSha256": "e6716b3ecf87e8faa408697b4578e8b749738178b67d3cba4407a2e5187e03f8"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LPRewards/Dependencies/Address.sol",
+    "deployedSha256": "05a6a49cf9cc82c283f36d65e20f1e16fbf850588cb3312ad3c52f15eb4b6a12",
+    "reviewedSha256": "7a6f9acee77ad6aa4db616c473d507a5726698c3bd9005d6c54d8258c3cb6480",
+    "changedLines": 2,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LPRewards/Dependencies/SafeERC20.sol",
+   "file": "contracts/LPRewards/Dependencies/SafeERC20.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "3681852ced35083475b9e0ce52a421ebe92168c5e9c3a7582888db8e6233a3a7 LPRewards/Dependencies/SafeERC20.sol",
+    "quoteSha256": "ef25006d3abfad7684a1e46852d2a5254d6893ab618806f937ec501fc128e0c3"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LPRewards/Dependencies/SafeERC20.sol",
+    "deployedSha256": "2bd09642c108993133303aa419f9edef8e94bcbab44411208e7e9e3da014c639",
+    "reviewedSha256": "3681852ced35083475b9e0ce52a421ebe92168c5e9c3a7582888db8e6233a3a7",
+    "changedLines": 2,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LPRewards/Unipool.sol",
+   "file": "contracts/LPRewards/Unipool.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "86ac8233f2b2b4b243f64becf9747d2a3eb0bef4ca53c79011f0b1e8a4dbb1a0 LPRewards/Unipool.sol",
+    "quoteSha256": "ca2f55bc7ed08dd4e5608b1dc01b98c0699155caea7a8b1f3d94998f138c95af"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LPRewards/Unipool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (20 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LPRewards/Unipool.sol",
+    "deployedSha256": "d1ddbfe704546ac7230deca7c0d723be2885d616ca6552c9d64bb1af3e017476",
+    "reviewedSha256": "86ac8233f2b2b4b243f64becf9747d2a3eb0bef4ca53c79011f0b1e8a4dbb1a0",
+    "changedLines": 20,
+    "statements": {
+     "state": "differs",
+     "changed": 7
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LPRewards/Unipool.sol",
+   "file": "contracts/LPRewards/Unipool.sol",
+   "reportId": "fv-liquityv1-tob-2021-03",
+   "citation": {
+    "documentSha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+    "locator": "page:12;section:Findings",
+    "page": 12,
+    "quote": "Target: Unipool.sol",
+    "quoteSha256": "926badc7d745cfa76709a04894e3367cba3f89f8ab25404a73fde47e66e35592"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@2f0595542247 (packages/contracts/contracts/LPRewards/Unipool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (20 changed lines) and no later review covers the change. The report has no file list: it reviewed liquity/dev at 8cec3fd and the StabilityPool at 2f05955 (Project Dashboard, Version) and names deployed files in the Target field of its findings (Unipool.sol, PriceFeed.sol, StabilityPool.sol), the location label the audit search reads as a naming.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "2f0595542247fad4c30a2e2372024db21ef3ec33",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LPRewards/Unipool.sol",
+    "deployedSha256": "d1ddbfe704546ac7230deca7c0d723be2885d616ca6552c9d64bb1af3e017476",
+    "reviewedSha256": "86ac8233f2b2b4b243f64becf9747d2a3eb0bef4ca53c79011f0b1e8a4dbb1a0",
+    "changedLines": 20,
+    "statements": {
+     "state": "differs",
+     "changed": 7
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LQTY/CommunityIssuance.sol",
+   "file": "contracts/LQTY/CommunityIssuance.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "ac5b84db980ac9571cb2442889beffc80ba9c61568522cf4aaa9c1c0c30c3ee9 LQTY/CommunityIssuance.sol",
+    "quoteSha256": "1f2eae06ad8aadc02bed4d52187b671dc190d0236c34624c949d871b9ca1422b"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LQTY/CommunityIssuance.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (4 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LQTY/CommunityIssuance.sol",
+    "deployedSha256": "1fc12d7125f2f1f7355b45da8e1158f307b6eff870f4b80f8d4d902e18ca22b6",
+    "reviewedSha256": "ac5b84db980ac9571cb2442889beffc80ba9c61568522cf4aaa9c1c0c30c3ee9",
+    "changedLines": 4,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LQTY/LQTYStaking.sol",
+   "file": "contracts/LQTY/LQTYStaking.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "ec68a3021cc91bc53803ea26325d71645bafffce7e11ce23baaae485e0b4453e LQTY/LQTYStaking.sol",
+    "quoteSha256": "33fb0759af00ce3ab1e416230370e20a70d8261abfd31facfb0ed18a6d9a0ffc"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LQTY/LQTYStaking.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (4 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LQTY/LQTYStaking.sol",
+    "deployedSha256": "7f4e2c6d99990370d7c148becf6686fbfa93b71df2f33a44dcb48af820c4c3d3",
+    "reviewedSha256": "ec68a3021cc91bc53803ea26325d71645bafffce7e11ce23baaae485e0b4453e",
+    "changedLines": 4,
+    "statements": {
+     "state": "differs",
+     "changed": 3
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LQTY/LQTYToken.sol",
+   "file": "contracts/LQTY/LQTYToken.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "233e30ac84bc80b76db368716480f1c815834f3a0280bc92e5b7c794803376e2 LQTY/LQTYToken.sol",
+    "quoteSha256": "eef95f41ebf615a6c5e1ae4847fb098a415c8feecf8009a761fb8487b481d864"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LQTY/LQTYToken.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (61 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LQTY/LQTYToken.sol",
+    "deployedSha256": "371e3f8ac735d1d6d84a14ee1053da760375d1f899598575cd60dcbb458475f2",
+    "reviewedSha256": "233e30ac84bc80b76db368716480f1c815834f3a0280bc92e5b7c794803376e2",
+    "changedLines": 61,
+    "statements": {
+     "state": "differs",
+     "changed": 36
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LQTY/LQTYToken.sol",
+   "file": "contracts/LQTY/LQTYToken.sol",
+   "reportId": "fv-liquityv1-tob-2021-01",
+   "citation": {
+    "documentSha256": "130c6523e88e34f991ebea9e7b143689a60e19fbec396fef5af4ccfd2ae79efe",
+    "locator": "page:19;section:Findings",
+    "page": 19,
+    "quote": "Target: LUSDToken.sol, LQTYToken.sol",
+    "quoteSha256": "029c97596b34043b9998223ab284f77bb74277d5185ce5cf83aa27a0891895af"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@f0df3efa5a5f (packages/contracts/contracts/LQTY/LQTYToken.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (190 changed lines) and no later review covers the change. The report has no file list: it reviewed liquity/dev at commit f0df3ef (Project Dashboard) and names deployed files in the Target field of its findings (TroveManager.sol, BorrowerOperations.sol, LUSDToken.sol, LQTYToken.sol, LockupContractFactory.sol), the location label the audit search reads as a naming. The ten commits of its Fix Log (Appendix G, \"Fixed. In commit ...\") are not reviewed commits (commit_roles classifies them as ambiguous) and give no credit.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "f0df3efa5a5f05b205752184cfce107c5bd6e06c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LQTY/LQTYToken.sol",
+    "deployedSha256": "371e3f8ac735d1d6d84a14ee1053da760375d1f899598575cd60dcbb458475f2",
+    "reviewedSha256": "be79f126f11a86f1ff91f047a22133b196648a36badd694c4033f5e546bf9695",
+    "changedLines": 190,
+    "statements": {
+     "state": "differs",
+     "changed": 97
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LQTY/LockupContract.sol",
+   "file": "contracts/LQTY/LockupContract.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "557f141e6dc650da5412966772168abb74e324c7bf47ac308930de7c09063425 LQTY/LockupContract.sol",
+    "quoteSha256": "18a79d364e7a03620d437f50d2c51ca0434b2167f37580dcf23806e12edd6af2"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LQTY/LockupContract.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (1 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LQTY/LockupContract.sol",
+    "deployedSha256": "5fc8266e38d1bba891a215ca938a2db6dfb4ff77596236486b6d677f64c5623c",
+    "reviewedSha256": "557f141e6dc650da5412966772168abb74e324c7bf47ac308930de7c09063425",
+    "changedLines": 1,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LQTY/LockupContractFactory.sol",
+   "file": "contracts/LQTY/LockupContractFactory.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "94fc9bd46be3ea8e2648843b7cbfd23a2241b7f9e5d82865ecee34065e9c3761 LQTY/LockupContractFactory.sol",
+    "quoteSha256": "08469a955239823d657b4c860ad5ef6cb92d4285a2dfe1a486326f66ca312022"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LQTY/LockupContractFactory.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LQTY/LockupContractFactory.sol",
+    "deployedSha256": "b2dc6b655a1b4cbfd3d2a67ee3562aadc0f62cc973b753f8e61ba603396ec925",
+    "reviewedSha256": "94fc9bd46be3ea8e2648843b7cbfd23a2241b7f9e5d82865ecee34065e9c3761",
+    "changedLines": 2,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LQTY/LockupContractFactory.sol",
+   "file": "contracts/LQTY/LockupContractFactory.sol",
+   "reportId": "fv-liquityv1-tob-2021-01",
+   "citation": {
+    "documentSha256": "130c6523e88e34f991ebea9e7b143689a60e19fbec396fef5af4ccfd2ae79efe",
+    "locator": "page:31;section:Findings",
+    "page": 31,
+    "quote": "Target: LockupContractFactory.sol, OneYearLockupContract.sol,",
+    "quoteSha256": "6350dd35b567742c6fe35237197182bdc10eac9e7b7cbf264e87625342945564"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@f0df3efa5a5f (packages/contracts/contracts/LQTY/LockupContractFactory.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (169 changed lines) and no later review covers the change. The report has no file list: it reviewed liquity/dev at commit f0df3ef (Project Dashboard) and names deployed files in the Target field of its findings (TroveManager.sol, BorrowerOperations.sol, LUSDToken.sol, LQTYToken.sol, LockupContractFactory.sol), the location label the audit search reads as a naming. The ten commits of its Fix Log (Appendix G, \"Fixed. In commit ...\") are not reviewed commits (commit_roles classifies them as ambiguous) and give no credit.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "f0df3efa5a5f05b205752184cfce107c5bd6e06c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LQTY/LockupContractFactory.sol",
+    "deployedSha256": "b2dc6b655a1b4cbfd3d2a67ee3562aadc0f62cc973b753f8e61ba603396ec925",
+    "reviewedSha256": "b7467f0e548a50a478fb1b9010f418eb806336d10b0f80b0f3640afe6442e045",
+    "changedLines": 169,
+    "statements": {
+     "state": "differs",
+     "changed": 114
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LUSDToken.sol",
+   "file": "contracts/LUSDToken.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "d51c34e6b5b779da4ec2016fac2261d93432b8ea67cf76d31fbf677acb659969 LUSDToken.sol",
+    "quoteSha256": "a06ba02beb824b47e946a85b7f7f606976db296711de0636d6851b19d73ee92e"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LUSDToken.sol",
+    "deployedSha256": "d51c34e6b5b779da4ec2016fac2261d93432b8ea67cf76d31fbf677acb659969",
+    "reviewedSha256": "d51c34e6b5b779da4ec2016fac2261d93432b8ea67cf76d31fbf677acb659969",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/LUSDToken.sol",
+   "file": "contracts/LUSDToken.sol",
+   "reportId": "fv-liquityv1-tob-2021-01",
+   "citation": {
+    "documentSha256": "130c6523e88e34f991ebea9e7b143689a60e19fbec396fef5af4ccfd2ae79efe",
+    "locator": "page:19;section:Findings",
+    "page": 19,
+    "quote": "Target: LUSDToken.sol, LQTYToken.sol",
+    "quoteSha256": "029c97596b34043b9998223ab284f77bb74277d5185ce5cf83aa27a0891895af"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "An earlier version was reviewed at liquity/dev@f0df3efa5a5f (packages/contracts/contracts/LUSDToken.sol; 72 changed lines); a later credited review saw the deployed code, so the change is covered: Coinspect (Liquity Smart Contract Audit (March 2021, v210330)). The report has no file list: it reviewed liquity/dev at commit f0df3ef (Project Dashboard) and names deployed files in the Target field of its findings (TroveManager.sol, BorrowerOperations.sol, LUSDToken.sol, LQTYToken.sol, LockupContractFactory.sol), the location label the audit search reads as a naming. The ten commits of its Fix Log (Appendix G, \"Fixed. In commit ...\") are not reviewed commits (commit_roles classifies them as ambiguous) and give no credit.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "f0df3efa5a5f05b205752184cfce107c5bd6e06c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/LUSDToken.sol",
+    "deployedSha256": "d51c34e6b5b779da4ec2016fac2261d93432b8ea67cf76d31fbf677acb659969",
+    "reviewedSha256": "1f604adbe1abf8390e70b3a30da535d9426942896d18d9a393eb8b50cedbe599",
+    "changedLines": 72,
+    "statements": {
+     "state": "differs",
+     "changed": 50
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/PriceFeed.sol",
+   "file": "contracts/PriceFeed.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "c3aca0fbbfb62c00d376feacf5af41f95654a9a43aee837b9a164a0ff03bd2f2 PriceFeed.sol",
+    "quoteSha256": "461fb49de6fce0c3e0433001f8797ea011d9f66d78f09044178c10f9f9bf34fd"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/PriceFeed.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/PriceFeed.sol",
+    "deployedSha256": "2e70415dfb9a478ec53295da62bc596247d77ae51390df3309d0399ed06811d5",
+    "reviewedSha256": "c3aca0fbbfb62c00d376feacf5af41f95654a9a43aee837b9a164a0ff03bd2f2",
+    "changedLines": 2,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/PriceFeed.sol",
+   "file": "contracts/PriceFeed.sol",
+   "reportId": "fv-liquityv1-tob-2021-03",
+   "citation": {
+    "documentSha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+    "locator": "page:13;section:Findings",
+    "page": 13,
+    "quote": "Target: PriceFeed.sol",
+    "quoteSha256": "44b287879d603d157a6d2aa6cccad5d3d8c4aeb21c5e1a55acefc114485ee96e"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@2f0595542247 (packages/contracts/contracts/PriceFeed.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change. The report has no file list: it reviewed liquity/dev at 8cec3fd and the StabilityPool at 2f05955 (Project Dashboard, Version) and names deployed files in the Target field of its findings (Unipool.sol, PriceFeed.sol, StabilityPool.sol), the location label the audit search reads as a naming.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "2f0595542247fad4c30a2e2372024db21ef3ec33",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/PriceFeed.sol",
+    "deployedSha256": "2e70415dfb9a478ec53295da62bc596247d77ae51390df3309d0399ed06811d5",
+    "reviewedSha256": "c3aca0fbbfb62c00d376feacf5af41f95654a9a43aee837b9a164a0ff03bd2f2",
+    "changedLines": 2,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/SortedTroves.sol",
+   "file": "contracts/SortedTroves.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:5;section:Introduction",
+    "page": 5,
+    "quote": "dd41a2af476319a1843abcef17dc52b3c6715c05329772874910b7f9041d1106 SortedTroves.sol",
+    "quoteSha256": "5828c18970e811d5fd35dd8a1d7514b48e5576e4f896ac8f648cda499c50437a"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/SortedTroves.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/SortedTroves.sol",
+    "deployedSha256": "480a8a4bb3f396e9279d9025843c388fd9d625749e780373d103290d17fbafc0",
+    "reviewedSha256": "dd41a2af476319a1843abcef17dc52b3c6715c05329772874910b7f9041d1106",
+    "changedLines": 2,
+    "statements": {
+     "state": "differs",
+     "changed": 1
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/StabilityPool.sol",
+   "file": "contracts/StabilityPool.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "9468eae6f8518dee798083af24817c26ed3c742494095b65e63b95a984c7ac97 StabilityPool.sol",
+    "quoteSha256": "081e87ef48a507a6f6c661c035a0ef1e9c0610bbf0b85b24e246a763c6e30996"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/StabilityPool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (8 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/StabilityPool.sol",
+    "deployedSha256": "2c738180512f3da9b02efe500b025153da752c121d814579f449652bbe3f56ab",
+    "reviewedSha256": "9468eae6f8518dee798083af24817c26ed3c742494095b65e63b95a984c7ac97",
+    "changedLines": 8,
+    "statements": {
+     "state": "differs",
+     "changed": 6
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/StabilityPool.sol",
+   "file": "contracts/StabilityPool.sol",
+   "reportId": "fv-liquityv1-tob-2021-03",
+   "citation": {
+    "documentSha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+    "locator": "page:15;section:Findings",
+    "page": 15,
+    "quote": "Target: StabilityPool.sol",
+    "quoteSha256": "3ff8cee8e207f78028abac93ade0550297c0d69352f3b306763fafbc14543393"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@2f0595542247 (packages/contracts/contracts/StabilityPool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (24 changed lines) and no later review covers the change. The report has no file list: it reviewed liquity/dev at 8cec3fd and the StabilityPool at 2f05955 (Project Dashboard, Version) and names deployed files in the Target field of its findings (Unipool.sol, PriceFeed.sol, StabilityPool.sol), the location label the audit search reads as a naming.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "2f0595542247fad4c30a2e2372024db21ef3ec33",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/StabilityPool.sol",
+    "deployedSha256": "2c738180512f3da9b02efe500b025153da752c121d814579f449652bbe3f56ab",
+    "reviewedSha256": "653ff5472f848e32d3a77af13c9e52d4beb9fc1ea2297913e9d49ea175f83027",
+    "changedLines": 24,
+    "statements": {
+     "state": "differs",
+     "changed": 6
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/TroveManager.sol",
+   "file": "contracts/TroveManager.sol",
+   "reportId": "fv-liquityv1-coinspect-2021-03",
+   "citation": {
+    "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+    "locator": "page:4;section:Introduction",
+    "page": 4,
+    "quote": "a5616665b77782ca6ee3b2c0cb8505600f7a47ec4f66f915bda1b4fd60e543d1 TroveManager.sol",
+    "quoteSha256": "dc3a89c6012da83e9c14e8482e3db5acf19d6baff4ded8471b19183da8e7f800"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/TroveManager.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (23 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/TroveManager.sol",
+    "deployedSha256": "0b0ba14dc297938b98aa7f130924b3525706fa6b3736fa663c72c40f483f1895",
+    "reviewedSha256": "a5616665b77782ca6ee3b2c0cb8505600f7a47ec4f66f915bda1b4fd60e543d1",
+    "changedLines": 23,
+    "statements": {
+     "state": "differs",
+     "changed": 12
+    }
+   }
+  },
+  {
+   "protocolId": "liquityv1",
+   "sourcePath": "contracts/TroveManager.sol",
+   "file": "contracts/TroveManager.sol",
+   "reportId": "fv-liquityv1-tob-2021-01",
+   "citation": {
+    "documentSha256": "130c6523e88e34f991ebea9e7b143689a60e19fbec396fef5af4ccfd2ae79efe",
+    "locator": "page:23;section:Findings",
+    "page": 23,
+    "quote": "Target: TroveManager.sol, BorrowerOperations.sol",
+    "quoteSha256": "e066028c139c8f14b0be39ffd13a46606fb3431ec886fbb7a1f7f4802469ca48"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@f0df3efa5a5f (packages/contracts/contracts/TroveManager.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (1400 changed lines) and no later review covers the change. The report has no file list: it reviewed liquity/dev at commit f0df3ef (Project Dashboard) and names deployed files in the Target field of its findings (TroveManager.sol, BorrowerOperations.sol, LUSDToken.sol, LQTYToken.sol, LockupContractFactory.sol), the location label the audit search reads as a naming. The ten commits of its Fix Log (Appendix G, \"Fixed. In commit ...\") are not reviewed commits (commit_roles classifies them as ambiguous) and give no credit.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "f0df3efa5a5f05b205752184cfce107c5bd6e06c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/TroveManager.sol",
+    "deployedSha256": "0b0ba14dc297938b98aa7f130924b3525706fa6b3736fa663c72c40f483f1895",
+    "reviewedSha256": "2777ae4a5ee4c24720ebd11b3e17b176ace193d209d3d9979ada0a0e77f9d44b",
+    "changedLines": 1400,
+    "statements": {
+     "state": "differs",
+     "changed": 870
+    }
+   }
+  }
+ ],
+ "creditRulings": [
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "MultiTroveGetter.sol",
+   "contracts": [
+    "ISortedTroves"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "dd7f59b980e7dab1cebc84c017db3a2c4caa522c",
+    "repo": "liquity/dev",
+    "repoPath": "packages/contracts/contracts/Interfaces/ISortedTroves.sol",
+    "deployedSha256": "ceeb889331b6ea1c601cb983088e527347e0e7a87d5c98831e00dad032a2a8b0",
+    "reviewedSha256": "1756c28b2f3e6c8cc2a76cb041311862fe6471cc4f0aa09c46f76be16d714a6e",
+    "changedLines": 5262,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The inlined ISortedTroves contract body of the flattened MultiTroveGetter.sol is compared with packages/contracts/contracts/Interfaces/ISortedTroves.sol of liquity/dev at dd7f59b980e7, a commit the report states as reviewed, whose scope list names that file: the same code (differs only in comments, whitespace, pragma or licence)."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "MultiTroveGetter.sol",
+   "contracts": [
+    "TroveManager"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/TroveManager.sol): the inlined TroveManager contract body of the flattened MultiTroveGetter.sol differs from it (12 normalized statements) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/ActivePool.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/ActivePool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/BorrowerOperations.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/BorrowerOperations.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (5 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "130c6523e88e34f991ebea9e7b143689a60e19fbec396fef5af4ccfd2ae79efe",
+   "sourcePath": "contracts/BorrowerOperations.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@f0df3efa5a5f (packages/contracts/contracts/BorrowerOperations.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (711 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/CollSurplusPool.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/CollSurplusPool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/DefaultPool.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/DefaultPool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/Dependencies/LiquityBase.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/Dependencies/LiquityBase.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (4 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/HintHelpers.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/HintHelpers.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (1 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/LPRewards/Unipool.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LPRewards/Unipool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (20 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+   "sourcePath": "contracts/LPRewards/Unipool.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@2f0595542247 (packages/contracts/contracts/LPRewards/Unipool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (20 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/LQTY/CommunityIssuance.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LQTY/CommunityIssuance.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (4 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/LQTY/LQTYStaking.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LQTY/LQTYStaking.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (4 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/LQTY/LQTYToken.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LQTY/LQTYToken.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (61 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "130c6523e88e34f991ebea9e7b143689a60e19fbec396fef5af4ccfd2ae79efe",
+   "sourcePath": "contracts/LQTY/LQTYToken.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@f0df3efa5a5f (packages/contracts/contracts/LQTY/LQTYToken.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (190 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/LQTY/LockupContract.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LQTY/LockupContract.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (1 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/LQTY/LockupContractFactory.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/LQTY/LockupContractFactory.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "130c6523e88e34f991ebea9e7b143689a60e19fbec396fef5af4ccfd2ae79efe",
+   "sourcePath": "contracts/LQTY/LockupContractFactory.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@f0df3efa5a5f (packages/contracts/contracts/LQTY/LockupContractFactory.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (169 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/PriceFeed.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/PriceFeed.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+   "sourcePath": "contracts/PriceFeed.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@2f0595542247 (packages/contracts/contracts/PriceFeed.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/SortedTroves.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/SortedTroves.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/StabilityPool.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/StabilityPool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (8 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+   "sourcePath": "contracts/StabilityPool.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@2f0595542247 (packages/contracts/contracts/StabilityPool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (24 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "734b315a445d2ac0763276f668693d1e48005627513895bf756ddf9972db3488",
+   "sourcePath": "contracts/TroveManager.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@dd7f59b980e7 (packages/contracts/contracts/TroveManager.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (23 changed lines) and no later review covers the change."
+  },
+  {
+   "protocolId": "liquityv1",
+   "documentSha256": "130c6523e88e34f991ebea9e7b143689a60e19fbec396fef5af4ccfd2ae79efe",
+   "sourcePath": "contracts/TroveManager.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at liquity/dev@f0df3efa5a5f (packages/contracts/contracts/TroveManager.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (1400 changed lines) and no later review covers the change."
+  }
+ ]
+}

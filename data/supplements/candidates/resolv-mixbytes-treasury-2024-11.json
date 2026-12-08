@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-06-resolv-mixbytes-treasury-2024-11",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/mixbytes/audits_public/e3f0972e56ec9deb38c7a59a5e0e334b57cf9149/Resolv/Treasury/Resolv%20Treasury%20Security%20Audit%20Report.pdf",
+  "publisher": "MixBytes (the Resolv folder of the mixbytes audits_public repository, linked from the Resolv docs Security page)",
+  "fetchedAt": "2026-12-06T00:00:00Z",
+  "contentSha256": "bcce58b39a0caf458b15540add37d9b024a4eb774ddea82cd483aabcb3ffca23",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://docs.resolv.xyz/litepaper/resources/security"
+ },
+ "report": {
+  "title": "Resolv Treasury Security Audit Report (MixBytes, November 4, 2024)",
+  "firmName": "MixBytes",
+  "publishedAt": "2024-11-04",
+  "reportUri": "https://raw.githubusercontent.com/mixbytes/audits_public/e3f0972e56ec9deb38c7a59a5e0e334b57cf9149/Resolv/Treasury/Resolv%20Treasury%20Security%20Audit%20Report.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/resolv-im/resolv-contracts",
+  "reviewedCommit": null,
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "resolv-mixbytes-treasury-2024-11-78d750e75e",
+   "kind": "included_contract",
+   "target": "contracts/ExternalRequestsManager.sol:ExternalRequestsManager",
+   "statement": "The report's scope names ExternalRequestsManager.sol.",
+   "sourceLocation": {
+    "documentSha256": "bcce58b39a0caf458b15540add37d9b024a4eb774ddea82cd483aabcb3ffca23",
+    "locator": "page:9;section:1.4 Project Dashboard (Project Scope)",
+    "page": 9,
+    "quote": "contracts/ExternalRequestsManager.sol ExternalRequestsManager.sol",
+    "quoteSha256": "ea1349a342f0ee4d8442660e5f4adf03a8d7f72d1b493008a5302688ccad76cd"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · the reviewed commit is not public (the report states the reviewed commits 2357c0eb, 65f66422 of resolv-im/resolv-contracts (private); GitHub answers 404 for those repositories; the public third-party copies of resolv-contracts on GitHub (kevinkuo0320/resolv-contracts-public, dzmbs/resolv-contracts) do not hold them), so the deployed code was not compared with a reviewed version."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from MixBytes (the Resolv folder of the mixbytes audits_public repository, linked from the Resolv docs Security page); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Every commit the report writes as reviewed is in a private repository and cannot be fetched, so no binding compares code.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-06 (pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

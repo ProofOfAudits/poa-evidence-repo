@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-04-cooler-hickup-consolidator-2024-11",
+ "origin": {
+  "url": "https://storage.googleapis.com/olympusdao-landing-page-reports/audits/2024_10_LoanConsolidator_Audit.pdf",
+  "publisher": "Olympus (olympusdao-landing-page-reports, linked from the Olympus docs Audits page)",
+  "fetchedAt": "2026-12-04T00:00:00Z",
+  "contentSha256": "9f17ca31733e63997ba34bfa08a9b95321f1f16eaec4fe8c6efc658a1ec3951e",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://docs.olympusdao.finance/main/security/audits"
+ },
+ "report": {
+  "title": "OlympusDAO Security Review, 4 November 2024 (Cooler Loans LoanConsolidator)",
+  "firmName": "HickupHH3",
+  "publishedAt": "2024-11-04",
+  "reportUri": "https://storage.googleapis.com/olympusdao-landing-page-reports/audits/2024_10_LoanConsolidator_Audit.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/OlympusDAO/olympus-v3",
+  "reviewedCommit": "95479d5d4a9bb941c60c7a8347709d9fc895b819",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "cooler-hickup-consolidator-2024-11-646ac087e1",
+   "kind": "included_contract",
+   "target": "src/interfaces/maker-dao/IERC3156FlashLender.sol:IERC3156FlashLender",
+   "statement": "The report's scope names IERC3156FlashLender.sol.",
+   "sourceLocation": {
+    "documentSha256": "9f17ca31733e63997ba34bfa08a9b95321f1f16eaec4fe8c6efc658a1ec3951e",
+    "locator": "page:3;section:Audit Scope",
+    "page": 3,
+    "quote": "interfaces/maker-dao/IERC3156FlashLender.sol",
+    "quoteSha256": "3492884e558a3de8bf4b1967c6612b6ee7a60e9546c9419a7b7b71251b55d607"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "cooler-hickup-consolidator-2024-11-64c5f88814",
+   "kind": "included_contract",
+   "target": "src/modules/CHREG/CHREG.v1.sol:CHREG",
+   "statement": "The report's scope names CHREG.v1.sol.",
+   "sourceLocation": {
+    "documentSha256": "9f17ca31733e63997ba34bfa08a9b95321f1f16eaec4fe8c6efc658a1ec3951e",
+    "locator": "page:3;section:Audit Scope",
+    "page": 3,
+    "quote": "modules/CHREG/CHREG.v1.sol",
+    "quoteSha256": "9671f47cb208a85878c727e34084718a8ee38ed501ffcf8f70146e7056f51f03"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed file differs from the reviewed file only in import statements, comments, whitespace, pragma or licence."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from Olympus (olympusdao-landing-page-reports, linked from the Olympus docs Audits page); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-04 (pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

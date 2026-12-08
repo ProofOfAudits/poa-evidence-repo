@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-03-meth-oz-v5-0",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/49b5ab9509722e9f60e2ca27d36db73c104b431d/audits/2023-10-v5.0.pdf",
+  "publisher": "OpenZeppelin (OpenZeppelin/openzeppelin-contracts audits folder)",
+  "fetchedAt": "2026-12-03T00:00:00Z",
+  "contentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://github.com/OpenZeppelin/openzeppelin-contracts/tree/master/audits"
+ },
+ "report": {
+  "title": "Contracts 5.0 Release Audit",
+  "firmName": "OpenZeppelin",
+  "publishedAt": "2023-10-03",
+  "reportUri": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/49b5ab9509722e9f60e2ca27d36db73c104b431d/audits/2023-10-v5.0.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+  "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "meth-oz-v5-0-b32241c0af",
+   "kind": "included_contract",
+   "target": "lib/openzeppelin-contracts-v5/contracts/proxy/Proxy.sol:Proxy",
+   "statement": "The report's scope list names Proxy.sol.",
+   "sourceLocation": {
+    "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+    "locator": "page:7;section:Scope Phase 2",
+    "page": 7,
+    "quote": "Proxy.sol",
+    "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · an earlier version was reviewed at OpenZeppelin/openzeppelin-contracts@8fff87558944 (contracts/proxy/Proxy.sol, the file at e47b53bce499 on the main line); the deployed code is the file at f715365ec405 (OpenZeppelin Contracts releases v5.0.0 to v5.4.0), which changed it after the review (3 normalized statements differ: the _beforeFallback hook was removed as the fix of the report's CR-01, pull request #4502 at fix commit 5a0e133, and fix commits are not reviewed commits), and no later review of the file at the same code is held (the 5.6 audit reviewed a later version: its diff from v5.4.0)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from OpenZeppelin (OpenZeppelin/openzeppelin-contracts audits folder); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-03 (pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

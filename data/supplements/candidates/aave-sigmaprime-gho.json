@@ -1,0 +1,88 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-aave-sigmaprime-gho",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/aave/gho-core/c6335a0bb9cba099960c5378b1ff0db190b8da8f/audits/2023-07-06_SigmaPrime.pdf",
+  "publisher": "aave",
+  "fetchedAt": "2026-11-21T21:55:00Z",
+  "contentSha256": "a9802056abcbf0eb06ad98fc82499c7c9c4b054cbcba79371f2641a2f564fba9",
+  "etag": null,
+  "contentType": "application/octet-stream",
+  "discoveredVia": "github:aave/gho-core audits/"
+ },
+ "report": {
+  "title": "GHO Stablecoin security assessment",
+  "firmName": "Sigma Prime",
+  "publishedAt": null,
+  "reportUri": "https://raw.githubusercontent.com/aave/gho-core/c6335a0bb9cba099960c5378b1ff0db190b8da8f/audits/2023-07-06_SigmaPrime.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/aave/gho-core",
+  "reviewedCommit": "790e6d22d340665c906d41c6be32fc5b09a5bad6",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "aave-sigmaprime-gho-scope-ghotoken",
+   "kind": "included_contract",
+   "target": "lib/gho-core/src/contracts/gho/GhoToken.sol:GhoToken",
+   "statement": "The report names GhoToken.sol (page:11;section:GHO-03).",
+   "sourceLocation": {
+    "documentSha256": "a9802056abcbf0eb06ad98fc82499c7c9c4b054cbcba79371f2641a2f564fba9",
+    "locator": "page:11;section:GHO-03",
+    "page": 11,
+    "quote": "Asset GhoToken.sol",
+    "quoteSha256": "4b04e03f9dac8a8aec4608f46fd2362af62ebe51cad55da2a0e80aa9dc1153a3"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the aave repository, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "The report gives a file list and states no exclusions.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-21 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

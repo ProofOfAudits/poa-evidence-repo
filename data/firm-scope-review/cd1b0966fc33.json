@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "poa-hack-scope-packet-v1",
+  "itemId": "cd1b0966fc33",
+  "firmId": "sherlock",
+  "project": "Sentiment",
+  "classification": "in_scope_missed",
+  "summary": "Sentiment's Balancer LP price oracle could be fooled by Balancer's read-only reentrancy, which let an attacker borrow against inflated collateral in April 2023. That oracle was in the Sherlock contest scope, the deployed code matches it, and the report did not flag the issue. Balancer only disclosed this attack class publicly in February 2023, after the contest ended.",
+  "exploit": {
+    "date": "2023-04-04",
+    "rootCause": "Balancer Vault read-only reentrancy during exitPool with native ETH payout: WeightedBalancerLPOracle.getPrice() (view) reads vault.getPoolTokens() balances (not yet updated) and BPT totalSupply() (already reduced), inflating the BPT price ~16x.",
+    "exploitedContracts": [
+      "WeightedBalancerLPOracle 0x16f3ae9c1727ee38c98417ca08ba785bb7641b5b (Arbitrum)"
+    ],
+    "primarySources": [
+      {
+        "url": "https://hackmd.io/@sentimentxyz/SJCySo1z2",
+        "kind": "postmortem"
+      },
+      {
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/18c4aaf3549373b3c0f52dd0ed3e298264dbe1a8/src/test/2023-04/Sentiment_exp.sol",
+        "kind": "poc"
+      }
+    ]
+  },
+  "audit": {
+    "reportUrl": "https://raw.githubusercontent.com/sherlock-protocol/sherlock-reports/497f7158dcd99b7cc6512638e5da4465086832ad/audits/2022.10.18%20-%20Final%20-%20Sentiment%20Audit%20Report.pdf",
+    "sha256": "b27fadd42417dad9eb42d6f8855a697bcf4271fb26179622277226f15503f3bc",
+    "scopeQuote": "Scope \u2022 Protocol @ 4e4587 \u2022 Controller @ a2ddbc \u2022 Oracle @ 59b26a All contracts in the folders (that represent the repos above) except contracts in any test folder.",
+    "scopeLocator": "PDF page 2 (pypdf index 1), section 'Scope'",
+    "reviewedCommits": [
+      "sentimentxyz/oracle@59b26a3d8c295208437aad36c470386c9729a4bc",
+      "sentimentxyz/protocol@4e45871e4540df0f189f6c89deb8d34f24930120"
+    ],
+    "exploitedCodeInScope": true
+  },
+  "codeIdentity": {
+    "fileAtReviewedCommit": "https://github.com/sentimentxyz/oracle/blob/59b26a3d8c295208437aad36c470386c9729a4bc/src/balancer/WeightedBalancerLPOracle.sol#L43-L67",
+    "vulnerableLinesQuote": "function getPrice(address token) external view returns (uint) { (address[] memory poolTokens, uint256[] memory balances, ) = vault.getPoolTokens(IPool(token).getPoolId()); ... return invariant.mulDown(temp).divDown(IPool(token).totalSupply()); }  (no Balancer reentrancy check)"
+  },
+  "priorDisclosure": {
+    "searched": "Full text of all 69 pages for reentr, Balancer, getPoolTokens, Weighted, read-only; judging repo 2022-08-sentiment-judging (per earlier case). Only reentrancy finding is M-6 ERC777 via Account.sweepTo; Balancer mentions only M-1 stale Chainlink and M-2 BalancerController registration.",
+    "finding": null
+  },
+  "confidence": "medium",
+  "gaps": [
+    "Caveat for publication: the enabling flaw is Balancer's read-only reentrancy, publicly disclosed by Balancer on 2023-02-07 (forum post 4345), after the contest ended 2022-09-19.",
+    "Sherlock is a contest platform; the miss belongs to that contest engagement.",
+    "Later Sherlock Sentiment update reports (Nov/Dec 2022, Jan 2023) have 0 matches for WeightedBalancer/getPoolTokens; V2 report (Aug 2024) post-dates the exploit.",
+    "Deployment evidence (3-RPC runtime match, Sourcify exact match to a0d64ed6 which differs from 59b26a only in pragma) reused from incident-cases/sentiment-sherlock.json."
+  ],
+  "reviewer": "A",
+  "reusedCase": "docs/evidence/firm-leaderboard/incident-cases/sentiment-sherlock.json",
+  "deploymentMatch": "0x16f3ae9c runtime identical on 3 archive RPCs at block 77026912; Sourcify exact_match to sentimentxyz/oracle@a0d64ed6, which equals 59b26a except pragma ^0.8.15 -> ^0.8.17.",
+  "otherReports": [
+    {
+      "url": "https://raw.githubusercontent.com/sherlock-protocol/sherlock-reports/497f7158dcd99b7cc6512638e5da4465086832ad/audits/2023.01.21%20-%20Final%20-%20Sentiment%20January%20Update%20Audit%20Report.pdf",
+      "sha256": "c6b1d2d40b1b970b18bb5e36519c0b4515c840d0a2d203708a9cf9913aaf6025",
+      "date": "2023-01-21"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sherlock-protocol/sherlock-reports/497f7158dcd99b7cc6512638e5da4465086832ad/audits/2023.01.24%20-%20Final%20-%20Sentiment%20December%20Update%20Audit%20Report.pdf",
+      "sha256": "7c0d04418bbf3d4e5c84138c6474724ce10821a0738718d2585d2d7ffe09c0dc",
+      "date": "2023-01-24"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sherlock-protocol/sherlock-reports/497f7158dcd99b7cc6512638e5da4465086832ad/audits/2023.01.24%20-%20Final%20-%20Sentiment%20November%20Update%20Audit%20Report.pdf",
+      "sha256": "5cea38ec7f454b8d731c64c765628c7f6ffe5f690b4fde067aa0caaca850e4b3",
+      "date": "2023-01-24"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/sherlock-protocol/sherlock-reports/497f7158dcd99b7cc6512638e5da4465086832ad/audits/2024.08.24%20-%20Final%20-%20Sentiment%20V2%20Audit%20Report.pdf",
+      "sha256": "3342564bd68621cda8c4c790c895165363369a72e4821e9ad402f963355a5be1",
+      "date": "2024-08-24"
+    }
+  ],
+  "secondReview": {
+    "agrees": true,
+    "reviewer": "B2",
+    "classification": "in_scope_missed",
+    "notes": "I derived this independently and reached the same class. The scope is 'all contracts in the folders' for Oracle @ 59b26a (p.1), which includes src/balancer/WeightedBalancerLPOracle.sol. getPrice reads vault.getPoolTokens() with no reentrancy check (L44-47), and the exploited oracle on Sourcify differs only in the pragma. No Sentiment report before the exploit has a finding on the Balancer LP oracle. The Dec 2022 update's H-1 (view-only reentrancy in the Curve wstETH-ETH oracle) concerns a different contract outside that update's scope (oracle PRs #47 and #48). Caveat for publication: the Balancer trigger lives in an external dependency and was disclosed publicly only on 2023-02-07, after the review. The exploited function itself is in-scope Sentiment code.",
+    "evidence": [
+      {
+        "url": "https://hackmd.io/@sentimentxyz/SJCySo1z2"
+      },
+      {
+        "url": "https://github.com/SunWeb3Sec/DeFiHackLabs/blob/18c4aaf3549373b3c0f52dd0ed3e298264dbe1a8/src/test/2023-04/Sentiment_exp.sol"
+      },
+      {
+        "url": "https://github.com/sentimentxyz/oracle/blob/59b26a3d8c295208437aad36c470386c9729a4bc/src/balancer/WeightedBalancerLPOracle.sol#L43-L67"
+      },
+      {
+        "url": "https://sourcify.dev/server/v2/contract/42161/0x16F3ae9C1727ee38c98417cA08BA785BB7641b5B?fields=sources"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/sherlock-protocol/sherlock-reports/497f7158dcd99b7cc6512638e5da4465086832ad/audits/2022.10.18%20-%20Final%20-%20Sentiment%20Audit%20Report.pdf"
+      },
+      {
+        "url": "https://forum.balancer.fi/t/reentrancy-vulnerability-scope-expanded/4345"
+      }
+    ]
+  }
+}

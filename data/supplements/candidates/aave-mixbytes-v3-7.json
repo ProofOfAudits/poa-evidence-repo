@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "supp-2026-11-13-trace-aave-mixbytes-v3-7",
+  "origin": {
+    "url": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2026-03-26_MixBytes_Aave-v3.7.pdf",
+    "publisher": "MixBytes",
+    "fetchedAt": "2026-11-13T04:42:03Z",
+    "contentSha256": "1eabc75a22aee65225cbf81afd09ee67ee3cb427066ad8a066a222b89a896b6b",
+    "etag": "\"91ec9f2eda32154086970603463e3b9f5ce373bb5ddde1a473fa75800b56513b\"",
+    "contentType": "application/octet-stream",
+    "discoveredVia": null
+  },
+  "report": {
+    "title": "Aave v3.7 security audit",
+    "firmName": "MixBytes",
+    "publishedAt": "2026-03-30",
+    "reportUri": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2026-03-26_MixBytes_Aave-v3.7.pdf"
+  },
+  "reviewedCode": {
+    "repositoryUrl": "https://github.com/aave-dao/aave-v3-origin",
+    "reviewedCommit": "75145ad021c123a14d9190c67bd30e6867e22cb7",
+    "recheckCommit": null,
+    "chainId": null,
+    "deploymentAddress": null
+  },
+  "claims": [
+    {
+      "claimId": "aave-mixbytes-v3-7-revision",
+      "kind": "reviewed_revision",
+      "target": "75145ad021c123a14d9190c67bd30e6867e22cb7",
+      "statement": "The report names commit 75145ad0 as the reviewed code.",
+      "sourceLocation": {
+        "documentSha256": "1eabc75a22aee65225cbf81afd09ee67ee3cb427066ad8a066a222b89a896b6b",
+        "locator": "page:7;section:Versions Log",
+        "page": 7,
+        "quote": "75145ad021c123a14d9190c67bd30e6867e22cb7",
+        "quoteSha256": "32e7aacff973d0e29b7a6bbeeef3a0f3df42beb90d21b35cbb56429fb7b4aad6"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "Resolved with resolve-commit (immutable)."
+    },
+    {
+      "claimId": "aave-mixbytes-v3-7-method",
+      "kind": "methodology_limit",
+      "target": "scope:v3.7-changes",
+      "statement": "The audit was a manual review of the scoped v3.7 changes.",
+      "sourceLocation": {
+        "documentSha256": "1eabc75a22aee65225cbf81afd09ee67ee3cb427066ad8a066a222b89a896b6b",
+        "locator": "page:4;section:Audit Overview",
+        "page": 4,
+        "quote": "through manual review of the scoped changes",
+        "quoteSha256": "0396d0b00de829759c0b788105d7fcc437b1d462308a9e9725a32fdecc2befa0"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "Change review of v3.7: code in a listed file that v3.7 did not change was not necessarily reviewed."
+    },
+    {
+      "claimId": "aave-mixbytes-v3-7-revision-initial",
+      "kind": "reviewed_revision",
+      "target": "922e2258c516aa72790c9fbfa1af41d0bfa4596f",
+      "statement": "The versions log lists commit 922e2258 as the initial commit.",
+      "sourceLocation": {
+        "documentSha256": "1eabc75a22aee65225cbf81afd09ee67ee3cb427066ad8a066a222b89a896b6b",
+        "locator": "page:7;section:Versions Log",
+        "page": 7,
+        "quote": "922e2258c516aa72790c9fbfa1af41d0bfa4596f",
+        "quoteSha256": "b2841698472b0b81e35318bfeb1fb10b5f0dd076226ef4475fa9c809cd3ff28f"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "Resolved with resolve-commit (immutable)."
+    },
+    {
+      "claimId": "aave-mixbytes-v3-7-scope-supplylogic",
+      "kind": "included_contract",
+      "target": "src/contracts/protocol/libraries/logic/SupplyLogic.sol:SupplyLogic",
+      "statement": "The report's scope table lists src/contracts/protocol/libraries/logic/SupplyLogic.sol.",
+      "sourceLocation": {
+        "documentSha256": "1eabc75a22aee65225cbf81afd09ee67ee3cb427066ad8a066a222b89a896b6b",
+        "locator": "page:6;section:Scope of Audit",
+        "page": 6,
+        "quote": "src/ contracts/ protocol/ libraries/ logic/ SupplyLogic.sol",
+        "quoteSha256": "09cf6b7f827f70589d4d1211f8729eb1fd2be257e4ccade25451ae3d5f096857"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "pdftotext splits the table cell into path segments; the file is the joined path."
+    }
+  ],
+  "codeLinkage": {
+    "status": "unlinked",
+    "sourceBundleSha256": null,
+    "compiler": null,
+    "matchQuality": null,
+    "transformations": [],
+    "verifier": null
+  },
+  "blockers": [
+    {
+      "code": "publisher_unverified",
+      "gate": "G0",
+      "detail": "Fetched from the aave-dao/aave-v3-origin repository audits folder, not from MixBytes' own site. Same document as the catalog's Aave report; this entry adds the SupplyLogic.sol scope row.",
+      "claimId": null
+    },
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "No deterministic build with a pinned compiler has been reproduced.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+      "claimId": null
+    }
+  ],
+  "extraction": {
+    "method": "ai",
+    "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-13"
+  },
+  "publicationState": "candidate"
+}

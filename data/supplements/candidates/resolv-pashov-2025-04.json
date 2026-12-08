@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-06-resolv-pashov-2025-04",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/pashov/audits/481e046221e18984d242ac11fd18231f69f22181/team/pdf/Resolv-security-review_2025-04-15.pdf",
+  "publisher": "Pashov Audit Group (team/pdf of the pashov audits repository, linked from the Resolv docs Security page)",
+  "fetchedAt": "2026-12-06T00:00:00Z",
+  "contentSha256": "3ee122da66483baf91a97ddbce90dfa21acf863e931a763e75e2d99dd5385355",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://docs.resolv.xyz/litepaper/resources/security"
+ },
+ "report": {
+  "title": "Resolv Security Review (Pashov Audit Group, April 15 to 17, 2025; staking)",
+  "firmName": "Pashov Audit Group",
+  "publishedAt": "2025-04-17",
+  "reportUri": "https://raw.githubusercontent.com/pashov/audits/481e046221e18984d242ac11fd18231f69f22181/team/pdf/Resolv-security-review_2025-04-15.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/resolv-im/resolv-contracts",
+  "reviewedCommit": null,
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "resolv-pashov-2025-04-9b01b56603",
+   "kind": "included_contract",
+   "target": "contracts/staking/libraries/ResolvStakingCheckpoints.sol:ResolvStakingCheckpoints",
+   "statement": "The report's scope names the ResolvStakingCheckpoints contract.",
+   "sourceLocation": {
+    "documentSha256": "3ee122da66483baf91a97ddbce90dfa21acf863e931a763e75e2d99dd5385355",
+    "locator": "page:5;section:6. Security Assessment Summary (Scope)",
+    "page": 5,
+    "quote": "in scope of the audit: ResolvStakingSilo ResolvStaking ResolvStakingCheckpoints ResolvStakingErrors ResolvStakingEvents ResolvStakingStructs",
+    "quoteSha256": "3c0a7d414a146ac80c74324f442480323bf22dd7bbe7d35e9aa5454157996676"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · the reviewed commit is not public (the report states the reviewed commits 8c57a2d7, a3ae84fc of resolv-im/resolv-contracts (private); GitHub answers 404 for those repositories; the public third-party copies of resolv-contracts on GitHub (kevinkuo0320/resolv-contracts-public, dzmbs/resolv-contracts) do not hold them), so the deployed code was not compared with a reviewed version. The report's Scope lists contracts by name; it names the ResolvStakingCheckpoints contract of this file."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from Pashov Audit Group (team/pdf of the pashov audits repository, linked from the Resolv docs Security page); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Every commit the report writes as reviewed is in a private repository and cannot be fetched, so no binding compares code.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-06 (pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-22-spark-cantina-alm-v180",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/sparkdotfi/spark-alm-controller/59ce1211d7f29577778b56ff7bd2e9f36d175e98/audits/v180-cantina-audit.pdf",
+  "publisher": "sparkdotfi",
+  "fetchedAt": "2026-11-22T00:00:00Z",
+  "contentSha256": "7a3cb0949c631e7e7e4371f8f8a5efbffdfb8dd5b2e296972dc72bf954c57bed",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "github:sparkdotfi/spark-alm-controller audits (linked from https://docs.spark.finance/dev/security/security-and-audits)"
+ },
+ "report": {
+  "title": "Sky: Spark ALM Controller v1.8 Security Review",
+  "firmName": "Cantina",
+  "publishedAt": "2025-11-14",
+  "reportUri": "https://raw.githubusercontent.com/sparkdotfi/spark-alm-controller/59ce1211d7f29577778b56ff7bd2e9f36d175e98/audits/v180-cantina-audit.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/sparkdotfi/spark-alm-controller",
+  "reviewedCommit": "7be959378fe48117f7a06796f94e240345428982",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "spark-cantina-alm-v180-9608178eeb",
+   "kind": "included_contract",
+   "target": "src/RateLimits.sol:RateLimits",
+   "statement": "The report names RateLimits.sol (report body).",
+   "sourceLocation": {
+    "documentSha256": "7a3cb0949c631e7e7e4371f8f8a5efbffdfb8dd5b2e296972dc72bf954c57bed",
+    "locator": "page:6;section:report body (p.6)",
+    "page": 6,
+    "quote": "two rate limits in play: 1. The standard RateLimits.sol rate limit per exchange. 2. The isOtcSwapReady(exchange)",
+    "quoteSha256": "28fa80f41a08748b1e5c002fa9669edd18e3a81e02f0a3105c29c554edffcda9"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed file differs from the reviewed file only in import statements, comments, whitespace, pragma or licence."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Preserved from a sparkdotfi repository's audits folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report states (strict_match.py).",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-22 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

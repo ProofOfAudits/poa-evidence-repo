@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-22-rocketpool-sigma-prime-deposit",
+ "origin": {
+  "url": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf",
+  "publisher": "rocket-pool (rocketpool.net)",
+  "fetchedAt": "2026-11-22T00:00:00Z",
+  "contentSha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://rocketpool.net/protocol/security"
+ },
+ "report": {
+  "title": "Rocket Pool Protocol Eth2 Deposit Mechanism Review",
+  "firmName": "Sigma Prime",
+  "publishedAt": "2021-11-30",
+  "reportUri": "https://rocketpool.net/files/audits/sigma-prime-fix-review.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/rocket-pool/rocketpool",
+  "reviewedCommit": "b16ba59373bd865bc9c77c3f71ec6c696a4237d8",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "rocketpool-sigma-prime-deposit-38dfd4a288",
+   "kind": "included_contract",
+   "target": "contracts/contract/minipool/RocketMinipoolDelegate.sol:RocketMinipoolDelegate",
+   "statement": "The report names RocketMinipoolDelegate.sol (finding asset).",
+   "sourceLocation": {
+    "documentSha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412",
+    "locator": "page:9;section:finding asset",
+    "page": 9,
+    "quote": "Asset rocketpool: RocketMinipoolDelegate.sol",
+    "quoteSha256": "542d0500ca5f152bd1b63b99a52594802c8f2f97918c2d06f9335ef9da23a359"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "An earlier version was reviewed at rocket-pool/rocketpool@76d8506a9d8d (contracts/contract/minipool/RocketMinipoolDelegate.sol; 704 changed lines); a later credited review saw the deployed code, so the change is covered: Cantina (RocketPool Security Review (Saturn 1, Cantina Managed)); BailSec (RocketPool Saturn final report)."
+  },
+  {
+   "claimId": "rocketpool-sigma-prime-deposit-a0b8307d64",
+   "kind": "included_contract",
+   "target": "contracts/contract/minipool/RocketMinipoolManager.sol:RocketMinipoolManager",
+   "statement": "The report names RocketMinipoolManager.sol (finding asset).",
+   "sourceLocation": {
+    "documentSha256": "d3c8bea4bb6e096d0b8db915b124110045591fb863dbf65b0a588fc15e250412",
+    "locator": "page:7;section:finding asset",
+    "page": 7,
+    "quote": "Asset rocketpool: RocketMinipoolManager.sol",
+    "quoteSha256": "2d26199fa45d413fff5d7184fb210f1c07adff6c06ea55ea8457193cc4a372c3"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "An earlier version was reviewed at rocket-pool/rocketpool@912c07e30105 (contracts/contract/minipool/RocketMinipoolManager.sol; 592 changed lines); a later credited review saw the deployed code, so the change is covered: Cantina (RocketPool Security Review (Saturn 1, Cantina Managed)); BailSec (RocketPool Saturn final report)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from rocketpool.net/files/audits, a firm's public repository or an archived copy, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report states (strict_match.py).",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-22 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

@@ -1,0 +1,160 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "full-versions-2026-12-03-uniswapv3-trailofbits-2021-03",
+    "origin": {
+      "url": "https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/audits/tob/audit.pdf",
+      "publisher": "Uniswap (audits/ folders of Uniswap/v3-core and Uniswap/v3-periphery)",
+      "fetchedAt": "2026-12-03T00:00:00Z",
+      "contentSha256": "952beb3ede2983760f71a17698b646a4ee829e3f31140f19036cec821d947d36",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://github.com/Uniswap/docs/blob/2faea6d012b202651a23121d9f18c8cdb10353da/content/protocols/v3/deployments/v3-ethereum-deployments.mdx"
+    },
+    "report": {
+      "title": "Uniswap V3 Core Security Assessment",
+      "firmName": "Trail of Bits",
+      "publishedAt": "2021-03-12",
+      "reportUri": "https://github.com/Uniswap/v3-core/blob/5ea68a77cb541c6b3812df783be71ba8c081e25f/audits/tob/audit.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/Uniswap/v3-core",
+      "reviewedCommit": "99223f33fd69a9e024f00bd8eea17b029d3f8f2d",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "reviewed-revision",
+        "kind": "reviewed_revision",
+        "target": "99223f33fd69a9e024f00bd8eea17b029d3f8f2d",
+        "statement": "The report states that the assessment worked from commit 99223f3 of the uniswap-v3-core repository (now Uniswap/v3-core); it has no file list.",
+        "sourceLocation": {
+          "documentSha256": "952beb3ede2983760f71a17698b646a4ee829e3f31140f19036cec821d947d36",
+          "locator": "page:4;section:Executive Summary",
+          "page": 4,
+          "quote": "working from 99223f3 from the uniswap-v3-core repository",
+          "quoteSha256": "d8a6afbf0f804202228657a3d54b7e0015d712c4cbbcd2824e0bdfaa4c2bd4e4"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "A whole-repository scope: every deployed v3-core file is compared with the file at 99223f3."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Fetched from the audits folder of Uniswap/v3-core, not from the firm's own site.",
+        "claimId": null
+      },
+      {
+        "code": "reviewed_commit_unresolved",
+        "gate": "G2",
+        "detail": "Each binding compares the deployed file with every commit the report writes (part2lib.Registry) and passes tp_gate.py.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build with a pinned compiler has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The report states no file list and no exclusions.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-03 (pypdf 7.2.0)"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "blocked",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Fetched from the audits folder of Uniswap/v3-core, not from the firm's own site.",
+        "claimId": null
+      },
+      {
+        "code": "reviewed_commit_unresolved",
+        "gate": "G2",
+        "detail": "Each binding compares the deployed file with every commit the report writes (part2lib.Registry) and passes tp_gate.py.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build with a pinned compiler has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The report states no file list and no exclusions.",
+        "claimId": null
+      }
+    ],
+    "validator": "build_uniswapv3_bindings.py: document sha256 and every quote on its cited page (part2lib)"
+  },
+  "dateCitation": {
+    "documentSha256": "952beb3ede2983760f71a17698b646a4ee829e3f31140f19036cec821d947d36",
+    "locator": "page:1",
+    "page": 1,
+    "quote": "Uniswap V3 Core Security Assessment March 12, 2021",
+    "quoteSha256": "da8b9d92ae246330c64ffc1803bf753d191ce2f782e3ddb07ac85e99c3c2f148"
+  },
+  "dateMeaning": "12 Mar 2021 · report date",
+  "draft": false
+}

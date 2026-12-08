@@ -1,0 +1,1149 @@
+{
+  "id": "eigenlayer",
+  "name": "EigenLayer",
+  "versionTemplate": "{value} · StrategyManager 1.13.0",
+  "versionRead": {
+    "method": "version",
+    "abiKey": "eigenlayer-protocol-registry-implementation",
+    "to": "eigenlayer-protocol-registry",
+    "pattern": "^v?\\d+\\.\\d+\\.\\d+$",
+    "expect": "1.13.1"
+  },
+  "deploymentSource": "https://github.com/Layr-Labs/eigenlayer-contracts-zeus-metadata/blob/04a3d55226d020b8e21a154220d54a87e19ecafe/environment/mainnet/manifest.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-eigenlayer-2026-11-21.json",
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "Layr-Labs/eigenlayer-contracts-zeus-metadata",
+    "commit": "04a3d55226d020b8e21a154220d54a87e19ecafe",
+    "file": "environment/mainnet/manifest.json",
+    "url": "https://github.com/Layr-Labs/eigenlayer-contracts-zeus-metadata/blob/04a3d55226d020b8e21a154220d54a87e19ecafe/environment/mainnet/manifest.json"
+  },
+  "contracts": [
+    {
+      "key": "eigenlayer-implementation",
+      "address": "0xa7536c85898dc424c6bfe8592f983661f830656a",
+      "role": "implementation",
+      "storage": "eigenlayer",
+      "deployments": {
+        "pointer": "/contracts/static/StrategyManager_Impl/address"
+      },
+      "compilationTarget": "src/contracts/core/StrategyManager.sol:StrategyManager"
+    },
+    {
+      "key": "eigenlayer",
+      "address": "0x858646372cc42e1a627fce94aa7a7033e7cf075a",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/StrategyManager_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-delegation-manager-implementation",
+      "address": "0x6a8bed4062c895130e2d09ba442d3ecead5df6c2",
+      "role": "implementation",
+      "storage": "eigenlayer-delegation-manager",
+      "deployments": {
+        "pointer": "/contracts/static/DelegationManager_Impl/address"
+      },
+      "compilationTarget": "src/contracts/core/DelegationManager.sol:DelegationManager"
+    },
+    {
+      "key": "eigenlayer-delegation-manager",
+      "address": "0x39053d51b77dc0d36036fc1fcc8cb819df8ef37a",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-delegation-manager-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/DelegationManager_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-eigen-pod-manager-implementation",
+      "address": "0xd22dd829779adbf3869fb224f703452f7f95e9db",
+      "role": "implementation",
+      "storage": "eigenlayer-eigen-pod-manager",
+      "deployments": {
+        "pointer": "/contracts/static/EigenPodManager_Impl/address"
+      },
+      "compilationTarget": "src/contracts/pods/EigenPodManager.sol:EigenPodManager"
+    },
+    {
+      "key": "eigenlayer-eigen-pod-manager",
+      "address": "0x91e677b07f7af907ec9a428aafa9fc14a0d3a338",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-eigen-pod-manager-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/EigenPodManager_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-avs-directory-implementation",
+      "address": "0xcd35cef328b496fa9d70a8d7c34ef3434614862b",
+      "role": "implementation",
+      "storage": "eigenlayer-avs-directory",
+      "deployments": {
+        "pointer": "/contracts/static/AVSDirectory_Impl/address"
+      },
+      "compilationTarget": "src/contracts/core/AVSDirectory.sol:AVSDirectory"
+    },
+    {
+      "key": "eigenlayer-avs-directory",
+      "address": "0x135dda560e946695d6f155dacafc6f1f25c1f5af",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-avs-directory-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/AVSDirectory_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-rewards-coordinator-implementation",
+      "address": "0xa0673c53980665a706352412d2538ba005403c26",
+      "role": "implementation",
+      "storage": "eigenlayer-rewards-coordinator",
+      "deployments": {
+        "pointer": "/contracts/static/RewardsCoordinator_Impl/address"
+      },
+      "compilationTarget": "src/contracts/core/RewardsCoordinator.sol:RewardsCoordinator"
+    },
+    {
+      "key": "eigenlayer-rewards-coordinator",
+      "address": "0x7750d328b314effa365a0402ccfd489b80b0adda",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-rewards-coordinator-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/RewardsCoordinator_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-permission-controller-implementation",
+      "address": "0x36dd260abf606172875e6b5b7a96b435dc74eed2",
+      "role": "implementation",
+      "storage": "eigenlayer-permission-controller",
+      "deployments": {
+        "pointer": "/contracts/static/PermissionController_Impl/address"
+      },
+      "compilationTarget": "src/contracts/permissions/PermissionController.sol:PermissionController"
+    },
+    {
+      "key": "eigenlayer-permission-controller",
+      "address": "0x25e5f8b1e7adf44518d35d5b2271f114e081f0e5",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-permission-controller-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/PermissionController_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-allocation-manager-implementation",
+      "address": "0xda2a68d318a571dd550f2ecbcb09bf50497e97c4",
+      "role": "implementation",
+      "storage": "eigenlayer-allocation-manager",
+      "deployments": {
+        "pointer": "/contracts/static/AllocationManager_Impl/address"
+      },
+      "compilationTarget": "src/contracts/core/AllocationManager.sol:AllocationManager"
+    },
+    {
+      "key": "eigenlayer-allocation-manager",
+      "address": "0x948a420b8cc1d6bfd0b6087c2e7c344a2cd0bc39",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-allocation-manager-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/AllocationManager_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-emissions-controller-implementation",
+      "address": "0x29db9526f3a95f3059a5d3a9a05b611eba7dca01",
+      "role": "implementation",
+      "storage": "eigenlayer-emissions-controller",
+      "deployments": {
+        "pointer": "/contracts/static/EmissionsController_Impl/address"
+      },
+      "compilationTarget": "src/contracts/core/EmissionsController.sol:EmissionsController"
+    },
+    {
+      "key": "eigenlayer-emissions-controller",
+      "address": "0x619f988b4ea2f896ed068d84ce6f52550d6ace84",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-emissions-controller-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/EmissionsController_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-strategy-factory-implementation",
+      "address": "0xbbc4124c74c567396181fbfbae746b80619d2b76",
+      "role": "implementation",
+      "storage": "eigenlayer-strategy-factory",
+      "deployments": {
+        "pointer": "/contracts/static/StrategyFactory_Impl/address"
+      },
+      "compilationTarget": "src/contracts/strategies/StrategyFactory.sol:StrategyFactory"
+    },
+    {
+      "key": "eigenlayer-strategy-factory",
+      "address": "0x5e4c39ad7a3e881585e383db9827eb4811f6f647",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-strategy-factory-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/StrategyFactory_Proxy/address"
+      },
+      "compilationTarget": "lib/eigenlayer-contracts/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-eigen-strategy-implementation",
+      "address": "0x509aadb99487182b21ff4e9e7eb362a9ea8e8f40",
+      "role": "implementation",
+      "storage": "eigenlayer-eigen-strategy",
+      "deployments": {
+        "pointer": "/contracts/static/EigenStrategy_Impl/address"
+      },
+      "compilationTarget": "src/contracts/strategies/EigenStrategy.sol:EigenStrategy"
+    },
+    {
+      "key": "eigenlayer-eigen-strategy",
+      "address": "0xacb55c530acdb2849e6d4f36992cd8c9d50ed8f7",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-eigen-strategy-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/EigenStrategy_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-eigen-implementation",
+      "address": "0x2c4a81e257381f87f5a5c4bd525116466d972e50",
+      "role": "implementation",
+      "storage": "eigenlayer-eigen",
+      "deployments": {
+        "pointer": "/contracts/static/Eigen_Impl/address"
+      },
+      "compilationTarget": "src/contracts/token/Eigen.sol:Eigen"
+    },
+    {
+      "key": "eigenlayer-eigen",
+      "address": "0xec53bf9167f50cdeb3ae105f56099aaab9061f83",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-eigen-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/Eigen_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-backing-eigen-implementation",
+      "address": "0xf2b225815f70c9b327dc9db758a36c92a4279b17",
+      "role": "implementation",
+      "storage": "eigenlayer-backing-eigen",
+      "deployments": {
+        "pointer": "/contracts/static/BackingEigen_Impl/address"
+      },
+      "compilationTarget": "src/contracts/token/BackingEigen.sol:BackingEigen"
+    },
+    {
+      "key": "eigenlayer-backing-eigen",
+      "address": "0x83e9115d334d248ce39a6f36144aeab5b3456e75",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-backing-eigen-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/BackingEigen_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-backing-eigen-proxy-admin",
+          "note": "EIP-1967 admin slot: the bEIGEN ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-release-manager-implementation",
+      "address": "0xd0cb07df397b122bb7ebaa453356f21f8ff813bd",
+      "role": "implementation",
+      "storage": "eigenlayer-release-manager",
+      "deployments": {
+        "pointer": "/contracts/static/ReleaseManager_Impl/address"
+      },
+      "compilationTarget": "src/contracts/core/ReleaseManager.sol:ReleaseManager"
+    },
+    {
+      "key": "eigenlayer-release-manager",
+      "address": "0xeda3cad031c0cf367cf3f517ee0dc98f9ba80c8f",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-release-manager-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/ReleaseManager_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-task-mailbox-implementation",
+      "address": "0xa2a9d0f957d81a0f8134f68803240f1cad81c55e",
+      "role": "implementation",
+      "storage": "eigenlayer-task-mailbox",
+      "deployments": {
+        "pointer": "/contracts/static/TaskMailbox_Impl/address"
+      },
+      "compilationTarget": "src/contracts/avs/task/TaskMailbox.sol:TaskMailbox"
+    },
+    {
+      "key": "eigenlayer-task-mailbox",
+      "address": "0x132b466d9d5723531f68797519dfed701ac2c749",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-task-mailbox-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/TaskMailbox_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-cross-chain-registry-implementation",
+      "address": "0xdc2354fadd4bf0f9857038381917d0089880642c",
+      "role": "implementation",
+      "storage": "eigenlayer-cross-chain-registry",
+      "deployments": {
+        "pointer": "/contracts/static/CrossChainRegistry_Impl/address"
+      },
+      "compilationTarget": "src/contracts/multichain/CrossChainRegistry.sol:CrossChainRegistry"
+    },
+    {
+      "key": "eigenlayer-cross-chain-registry",
+      "address": "0x9376a5863f2193cde13e1ab7c678f22554e2ea2b",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-cross-chain-registry-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/CrossChainRegistry_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-key-registrar-implementation",
+      "address": "0x0f939726ab8514c13546804311149a8cc244c219",
+      "role": "implementation",
+      "storage": "eigenlayer-key-registrar",
+      "deployments": {
+        "pointer": "/contracts/static/KeyRegistrar_Impl/address"
+      },
+      "compilationTarget": "src/contracts/permissions/KeyRegistrar.sol:KeyRegistrar"
+    },
+    {
+      "key": "eigenlayer-key-registrar",
+      "address": "0x54f4bc6bdebe479173a2bbdc31dd7178408a57a4",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-key-registrar-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/KeyRegistrar_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-operator-table-updater-implementation",
+      "address": "0x8c4f429e6d884899ebf4602bd2691920b056adf7",
+      "role": "implementation",
+      "storage": "eigenlayer-operator-table-updater",
+      "deployments": {
+        "pointer": "/contracts/static/OperatorTableUpdater_Impl/address"
+      },
+      "compilationTarget": "src/contracts/multichain/OperatorTableUpdater.sol:OperatorTableUpdater"
+    },
+    {
+      "key": "eigenlayer-operator-table-updater",
+      "address": "0x5557e1fe3068a1e823ce5dcd052c6c352e2617b5",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-operator-table-updater-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/OperatorTableUpdater_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-ecdsa-certificate-verifier-implementation",
+      "address": "0x2d52c39461795835b1f8f6cd242f4955aac040dc",
+      "role": "implementation",
+      "storage": "eigenlayer-ecdsa-certificate-verifier",
+      "deployments": {
+        "pointer": "/contracts/static/ECDSACertificateVerifier_Impl/address"
+      },
+      "compilationTarget": "src/contracts/multichain/ECDSACertificateVerifier.sol:ECDSACertificateVerifier"
+    },
+    {
+      "key": "eigenlayer-ecdsa-certificate-verifier",
+      "address": "0xd0930ee96d07de4f9d493c259232222e46b6ec25",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-ecdsa-certificate-verifier-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/ECDSACertificateVerifier_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-bn254-certificate-verifier-implementation",
+      "address": "0x9907690007b7ecfe1e03f96beca1a957fae3ead2",
+      "role": "implementation",
+      "storage": "eigenlayer-bn254-certificate-verifier",
+      "deployments": {
+        "pointer": "/contracts/static/BN254CertificateVerifier_Impl/address"
+      },
+      "compilationTarget": "src/contracts/multichain/BN254CertificateVerifier.sol:BN254CertificateVerifier"
+    },
+    {
+      "key": "eigenlayer-bn254-certificate-verifier",
+      "address": "0x3f55654b2b2b86bb11be2f72657f9c33bf88120a",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-bn254-certificate-verifier-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/BN254CertificateVerifier_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-protocol-registry-implementation",
+      "address": "0x611c5b2fe677a3c09e4d58a1fe40fd6547d5e29e",
+      "role": "implementation",
+      "storage": "eigenlayer-protocol-registry",
+      "deployments": {
+        "pointer": "/contracts/static/ProtocolRegistry_Impl/address"
+      },
+      "compilationTarget": "src/contracts/core/ProtocolRegistry.sol:ProtocolRegistry"
+    },
+    {
+      "key": "eigenlayer-protocol-registry",
+      "address": "0x27a84740fdded5b7d66d9bb6e5d1dea6eb0c0129",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "eigenlayer-protocol-registry-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/contracts/static/ProtocolRegistry_Proxy/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-allocation-manager-view",
+      "address": "0x0d4e5723daad06510cfd6864b8eb8a08cf0c4a34",
+      "role": "direct contract",
+      "storage": "eigenlayer-allocation-manager",
+      "deployments": {
+        "pointer": "/contracts/static/AllocationManagerView_Impl/address"
+      },
+      "compilationTarget": "src/contracts/core/AllocationManagerView.sol:AllocationManagerView",
+      "routingNote": "AllocationManager's fallback forwards the view functions it does not define to this contract with DELEGATECALL (AllocationManager.viewImplementation() at the pinned block), so they run in the AllocationManager proxy's storage."
+    },
+    {
+      "key": "eigenlayer-strategy-base-beacon",
+      "address": "0x0ed6703c298d28ae0878d1b28e88ca87f9662fe9",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/contracts/static/StrategyBase_Beacon/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol:UpgradeableBeacon",
+      "routingNote": "UpgradeableBeacon: implementation() names eigenlayer-strategy-base-implementation at the pinned block; every eigenlayer-strategy-base-proxy instance reads it on each call."
+    },
+    {
+      "key": "eigenlayer-strategy-base-implementation",
+      "address": "0x8f6be4a906376bb4481e78cbf6fc783cc0f8d1ce",
+      "role": "implementation",
+      "storage": "Per-strategy BeaconProxy storage; the sample instance is one strategy",
+      "deployments": {
+        "pointer": "/contracts/static/StrategyBase_Impl/address"
+      },
+      "compilationTarget": "src/contracts/strategies/StrategyBase.sol:StrategyBase"
+    },
+    {
+      "key": "eigenlayer-strategy-base-proxy",
+      "address": "0x391110141abf4c003dd9325ab1921e976e84a802",
+      "role": "proxy class",
+      "storage": "Per-strategy BeaconProxy storage; the sample instance is one strategy",
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/beacon/BeaconProxy.sol:BeaconProxy",
+      "proxyOf": "eigenlayer-strategy-base-implementation",
+      "proxyKind": "eip1967-beacon",
+      "beacon": "eigenlayer-strategy-base-beacon",
+      "sampleNote": "Sample: the strategy StrategyFactory.deployNewStrategy created for token 0xf371084ec66a4d93c8e902af0ff99f42151b7b6b (StrategySetForToken, block 24823197), the last before the pinned block.",
+      "instances": {
+        "factory": "eigenlayer-strategy-factory",
+        "event": "StrategySetForToken(address,address)",
+        "indexedProxy": false,
+        "dataWord": 1,
+        "createdFor": false,
+        "fromBlock": 20493178
+      }
+    },
+    {
+      "key": "eigenlayer-duration-vault-strategy-beacon",
+      "address": "0x0fce0a591d96bb76883323ef555867111e2050a9",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/contracts/static/DurationVaultStrategy_Beacon/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/beacon/UpgradeableBeacon.sol:UpgradeableBeacon",
+      "routingNote": "UpgradeableBeacon: implementation() names eigenlayer-duration-vault-strategy-implementation at the pinned block; every eigenlayer-duration-vault-strategy-proxy instance reads it on each call."
+    },
+    {
+      "key": "eigenlayer-duration-vault-strategy-implementation",
+      "address": "0xc946787cfd6c155886c673bf9815c841c1718903",
+      "role": "implementation",
+      "storage": "Per-vault BeaconProxy storage; the sample instance is one vault",
+      "deployments": {
+        "pointer": "/contracts/static/DurationVaultStrategy_Impl/address"
+      },
+      "compilationTarget": "src/contracts/strategies/DurationVaultStrategy.sol:DurationVaultStrategy"
+    },
+    {
+      "key": "eigenlayer-duration-vault-strategy-proxy",
+      "address": "0x2134028adabe52464e2e3170961f74f4f52d0f51",
+      "role": "proxy class",
+      "storage": "Per-vault BeaconProxy storage; the sample instance is one vault",
+      "compilationTarget": "lib/openzeppelin-contracts-v4.9.0/contracts/proxy/beacon/BeaconProxy.sol:BeaconProxy",
+      "proxyOf": "eigenlayer-duration-vault-strategy-implementation",
+      "proxyKind": "eip1967-beacon",
+      "beacon": "eigenlayer-duration-vault-strategy-beacon",
+      "sampleNote": "Sample: the duration vault StrategyFactory.deployDurationVaultStrategy created for wstETH 0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0 (DurationVaultDeployed, block 24897231), the last before the pinned block.",
+      "instances": {
+        "factory": "eigenlayer-strategy-factory",
+        "event": "DurationVaultDeployed(address,address,address,uint32,uint256,uint256,string,address,uint32)",
+        "indexedProxy": true,
+        "createdFor": false,
+        "fromBlock": 20493178
+      }
+    },
+    {
+      "key": "eigenlayer-eigen-pod-beacon",
+      "address": "0x5a2a4f2f3c18f09179b6703e63d9edd165909073",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/contracts/static/EigenPod_Beacon/address"
+      },
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol:UpgradeableBeacon",
+      "routingNote": "UpgradeableBeacon: implementation() names eigenlayer-eigen-pod-implementation at the pinned block; every eigenlayer-eigen-pod-proxy instance reads it on each call."
+    },
+    {
+      "key": "eigenlayer-eigen-pod-implementation",
+      "address": "0x53cc2d82e08370fe1e44a96f69cec7d5b54ae868",
+      "role": "implementation",
+      "storage": "Per-staker EigenPod storage; the sample instance is one pod",
+      "deployments": {
+        "pointer": "/contracts/static/EigenPod_Impl/address"
+      },
+      "compilationTarget": "src/contracts/pods/EigenPod.sol:EigenPod"
+    },
+    {
+      "key": "eigenlayer-eigen-pod-proxy",
+      "address": "0x8363808a770065f4b3c98117ba7c98fa87a3c656",
+      "role": "proxy class",
+      "storage": "Per-staker EigenPod storage; the sample instance is one pod",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/beacon/BeaconProxy.sol:BeaconProxy",
+      "proxyOf": "eigenlayer-eigen-pod-implementation",
+      "proxyKind": "eip1967-beacon",
+      "beacon": "eigenlayer-eigen-pod-beacon",
+      "sampleNote": "Sample: the EigenPod EigenPodManager created for pod owner 0x8e6e67eae578598501814ba7bee0ed5ebd6e3e0a (PodDeployed, block 26361499), the last before the pinned block.",
+      "instances": {
+        "factory": "eigenlayer-eigen-pod-manager",
+        "event": "PodDeployed(address,address)",
+        "indexedProxy": true,
+        "createdFor": false,
+        "fromBlock": 17445564
+      }
+    },
+    {
+      "key": "eigenlayer-strategy-base-tvl-limits-implementation",
+      "address": "0xb427e2eb4bb33ee3f1ee72dc9e347e8625a72230",
+      "role": "implementation",
+      "storage": "Per-strategy TransparentUpgradeableProxy storage (12 LST strategies)",
+      "deployments": {
+        "pointer": "/contracts/static/StrategyBaseTVLLimits_Impl/address"
+      },
+      "compilationTarget": "src/contracts/strategies/StrategyBaseTVLLimits.sol:StrategyBaseTVLLimits"
+    },
+    {
+      "key": "eigenlayer-strategy-base-tvl-limits",
+      "address": "0x93c4b944d05dfe6df7645a86cd2206016c51564d",
+      "role": "proxy class",
+      "storage": "Per-strategy TransparentUpgradeableProxy storage; the sample instance is the stETH strategy",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "eigenlayer-strategy-base-tvl-limits-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "eigenlayer-strategy-base-tvl-limits-implementation"
+      ],
+      "deployments": {
+        "pointer": "/contracts/instances/0/address"
+      },
+      "sampleNote": "Sample: the stETH strategy (zeus manifest instances[0]). The rETH, cbETH, sfrxETH, lsETH, mETH strategies have the same proxy runtime and implementation. The other six LST strategies are the second proxy build (eigenlayer-strategy-base-tvl-limits-build-2), whose runtime differs only in the CBOR metadata.",
+      "instancesSource": "https://github.com/Layr-Labs/eigenlayer-contracts-zeus-metadata/blob/04a3d55226d020b8e21a154220d54a87e19ecafe/environment/mainnet/manifest.json (contracts.instances, StrategyBaseTVLLimits)",
+      "sameCode": [
+        {
+          "address": "0x1bee69b7dfffa4e2d53c2a2df135c388ad25dcd2",
+          "label": "StrategyBaseTVLLimits (rETH)",
+          "implementation": "eigenlayer-strategy-base-tvl-limits-implementation",
+          "deployments": {
+            "pointer": "/contracts/instances/1/address"
+          }
+        },
+        {
+          "address": "0x54945180db7943c0ed0fee7edab2bd24620256bc",
+          "label": "StrategyBaseTVLLimits (cbETH)",
+          "implementation": "eigenlayer-strategy-base-tvl-limits-implementation",
+          "deployments": {
+            "pointer": "/contracts/instances/2/address"
+          }
+        },
+        {
+          "address": "0x8ca7a5d6f3acd3a7a8bc468a8cd0fb14b6bd28b6",
+          "label": "StrategyBaseTVLLimits (sfrxETH)",
+          "implementation": "eigenlayer-strategy-base-tvl-limits-implementation",
+          "deployments": {
+            "pointer": "/contracts/instances/9/address"
+          }
+        },
+        {
+          "address": "0xae60d8180437b5c34bb956822ac2710972584473",
+          "label": "StrategyBaseTVLLimits (lsETH)",
+          "implementation": "eigenlayer-strategy-base-tvl-limits-implementation",
+          "deployments": {
+            "pointer": "/contracts/instances/10/address"
+          }
+        },
+        {
+          "address": "0x298afb19a105d59e74658c4c334ff360bade6dd2",
+          "label": "StrategyBaseTVLLimits (mETH)",
+          "implementation": "eigenlayer-strategy-base-tvl-limits-implementation",
+          "deployments": {
+            "pointer": "/contracts/instances/11/address"
+          }
+        }
+      ],
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot of the sample: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-strategy-base-tvl-limits-build-2",
+      "address": "0x9d7ed45ee2e8fc5482fa2428f15c971e6369011d",
+      "role": "proxy class",
+      "storage": "Per-strategy TransparentUpgradeableProxy storage; the sample instance is the ETHx strategy",
+      "compilationTarget": "TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "eigenlayer-strategy-base-tvl-limits-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "eigenlayer-strategy-base-tvl-limits-implementation"
+      ],
+      "deployments": {
+        "pointer": "/contracts/instances/3/address"
+      },
+      "sampleNote": "Sample: the ETHx strategy (zeus manifest instances[3]). The ankrETH, OETH, osETH, swETH, wBETH strategies have the same proxy runtime and implementation. This proxy build differs from eigenlayer-strategy-base-tvl-limits only in the CBOR metadata (Sourcify partial match).",
+      "instancesSource": "https://github.com/Layr-Labs/eigenlayer-contracts-zeus-metadata/blob/04a3d55226d020b8e21a154220d54a87e19ecafe/environment/mainnet/manifest.json (contracts.instances, StrategyBaseTVLLimits)",
+      "sameCode": [
+        {
+          "address": "0x13760f50a9d7377e4f20cb8cf9e4c26586c658ff",
+          "label": "StrategyBaseTVLLimits (ankrETH)",
+          "implementation": "eigenlayer-strategy-base-tvl-limits-implementation",
+          "deployments": {
+            "pointer": "/contracts/instances/4/address"
+          }
+        },
+        {
+          "address": "0xa4c637e0f704745d182e4d38cab7e7485321d059",
+          "label": "StrategyBaseTVLLimits (OETH)",
+          "implementation": "eigenlayer-strategy-base-tvl-limits-implementation",
+          "deployments": {
+            "pointer": "/contracts/instances/5/address"
+          }
+        },
+        {
+          "address": "0x57ba429517c3473b6d34ca9acd56c0e735b94c02",
+          "label": "StrategyBaseTVLLimits (osETH)",
+          "implementation": "eigenlayer-strategy-base-tvl-limits-implementation",
+          "deployments": {
+            "pointer": "/contracts/instances/6/address"
+          }
+        },
+        {
+          "address": "0x0fe4f44bee93503346a3ac9ee5a26b130a5796d6",
+          "label": "StrategyBaseTVLLimits (swETH)",
+          "implementation": "eigenlayer-strategy-base-tvl-limits-implementation",
+          "deployments": {
+            "pointer": "/contracts/instances/7/address"
+          }
+        },
+        {
+          "address": "0x7ca911e83dabf90c90dd3de5411a10f1a6112184",
+          "label": "StrategyBaseTVLLimits (wBETH)",
+          "implementation": "eigenlayer-strategy-base-tvl-limits-implementation",
+          "deployments": {
+            "pointer": "/contracts/instances/8/address"
+          }
+        }
+      ],
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "eigenlayer-proxy-admin",
+          "note": "EIP-1967 admin slot of the sample: the core ProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-pauser-registry",
+      "address": "0xb8765ed72235d279c3fb53936e4606db0ef12806",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/contracts/static/PauserRegistry_Impl/address"
+      },
+      "compilationTarget": "src/contracts/permissions/PauserRegistry.sol:PauserRegistry"
+    },
+    {
+      "key": "eigenlayer-empty-contract",
+      "address": "0x70323bc7261136a002ab392f921d67ea52096dcf",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/contracts/static/EmptyContract_Impl/address"
+      },
+      "compilationTarget": "src/test/mocks/EmptyContract.sol:EmptyContract",
+      "routingNote": "Placeholder implementation the deploy scripts give a new TransparentUpgradeableProxy before its first upgrade; no proxy names it at the pinned block."
+    },
+    {
+      "key": "eigenlayer-reward-all-stakers-action-generator",
+      "address": "0x0903a99b35424069b31ea690ca8bdadcc02be4e5",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/contracts/static/RewardAllStakersActionGenerator_Impl/address"
+      },
+      "compilationTarget": "src/RewardAllStakersActionGenerator.sol:RewardAllStakersActionGenerator"
+    },
+    {
+      "key": "eigenlayer-token-hopper",
+      "address": "0x3374d2e654ffbfecd35d3f2ac3e915b394dd7e7d",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/contracts/static/TokenHopper_Impl/address"
+      },
+      "compilationTarget": "src/TokenHopper.sol:TokenHopper"
+    },
+    {
+      "key": "eigenlayer-signed-distributor",
+      "address": "0x035bdaeab85e47710c27eda7fd754ba80ad4ad02",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Listed as SignedDistributor in the eigenlayer-contracts README Mainnet table (https://github.com/Layr-Labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/README.md); not in the zeus manifest.",
+      "compilationTarget": "src/contracts/SignedDistributor.sol:SignedDistributor"
+    },
+    {
+      "key": "eigenlayer-proxy-admin",
+      "address": "0x8b9566ada63b64d1e1dcf1418b43fd1433b72444",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Listed as OZ: Proxy Admin in the eigenlayer-contracts README Mainnet table (https://github.com/Layr-Labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/README.md); the EIP-1967 admin of every core proxy at the pinned block.",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin"
+    },
+    {
+      "key": "eigenlayer-backing-eigen-proxy-admin",
+      "address": "0x3f5ab2d4418d38568705bfd6672630fcc3435cc9",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not listed in the README or the zeus manifest: read from the EIP-1967 admin slot of the bEIGEN proxy at the pinned block (slotReads of eigenlayer-backing-eigen).",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin"
+    },
+    {
+      "key": "eigenlayer-timelock",
+      "address": "0xc06fd4f821eac1ff1ae8067b36342899b57baa2d",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Listed as OZ: TimelockController in the eigenlayer-contracts README Mainnet table (https://github.com/Layr-Labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/README.md).",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol:TimelockController"
+    },
+    {
+      "key": "eigenlayer-backing-eigen-timelock",
+      "address": "0x738130bc8eade1bc65a9c056dea636835896bc53",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Listed as OZ: TimelockController (BEIGEN) in the eigenlayer-contracts README Mainnet table (https://github.com/Layr-Labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/README.md).",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol:TimelockController"
+    },
+    {
+      "key": "eigenlayer-gnosis-safe-singleton",
+      "address": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+      "role": "singleton template",
+      "storage": "Per-Safe storage of the governance Safes (eigenlayer-gnosis-safe-proxy instances)",
+      "compilationTarget": "contracts/GnosisSafe.sol:GnosisSafe",
+      "deploymentNote": "Safe 1.3.0 singleton (GnosisSafe, canonical address of safe-deployments v1.3.0); slot 0 of five EigenLayer governance Safes names it at the pinned block.",
+      "slotReads": [
+        {
+          "slot": "0x0",
+          "expect": "zero",
+          "note": "A singleton has no singleton pointer in slot 0"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-gnosis-safe-proxy",
+      "address": "0x5050389572f2d220ad927ccbea0d406831012390",
+      "role": "proxy class",
+      "storage": "Per-Safe storage (owners, threshold, modules); the sample instance is the Pauser Multisig",
+      "compilationTarget": "GnosisSafeProxy.sol:GnosisSafeProxy",
+      "proxyOf": "eigenlayer-gnosis-safe-singleton",
+      "proxyKind": "safe-singleton-slot0",
+      "singletons": [
+        "eigenlayer-gnosis-safe-singleton"
+      ],
+      "deploymentNote": "The EigenLayer governance Safes on Safe 1.3.0, listed in the eigenlayer-contracts README Mainnet table (Multisigs, https://github.com/Layr-Labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/README.md).",
+      "sampleNote": "Sample: the Pauser Multisig. Pauser, Community, Executor, Operations and Foundation Multisigs have the same GnosisSafeProxy runtime and slot 0 names the Safe 1.3.0 singleton.",
+      "sameCode": [
+        {
+          "address": "0xfea47018d632a77ba579846c840d5706705dc598",
+          "label": "Community Multisig"
+        },
+        {
+          "address": "0x369e6f597e22eab55ffb173c6d9cd234bd699111",
+          "label": "Executor Multisig"
+        },
+        {
+          "address": "0xbe1685c81aa44ff9fb319dd389addd9374383e90",
+          "label": "Operations Multisig"
+        },
+        {
+          "address": "0xbb00dda2832850a43840a3a86515e3fe226865f2",
+          "label": "Foundation Multisig"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-safe-singleton",
+      "address": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+      "role": "singleton template",
+      "storage": "Per-Safe storage of the governance Safes (eigenlayer-safe-proxy instances)",
+      "compilationTarget": "contracts/Safe.sol:Safe",
+      "deploymentNote": "Safe 1.4.1 singleton (canonical address of safe-deployments v1.4.1, the singleton of the safe catalog); slot 0 of three EigenLayer governance Safes names it at the pinned block.",
+      "slotReads": [
+        {
+          "slot": "0x0",
+          "expect": "zero",
+          "note": "A singleton has no singleton pointer in slot 0"
+        }
+      ]
+    },
+    {
+      "key": "eigenlayer-safe-proxy",
+      "address": "0x461854d84ee845f905e0ecf6c288ddeeb4a9533f",
+      "role": "proxy class",
+      "storage": "Per-Safe storage (owners, threshold, modules); the sample instance is the Protocol Council Multisig",
+      "compilationTarget": "contracts/proxies/SafeProxy.sol:SafeProxy",
+      "proxyOf": "eigenlayer-safe-singleton",
+      "proxyKind": "safe-singleton-slot0",
+      "singletons": [
+        "eigenlayer-safe-singleton"
+      ],
+      "deploymentNote": "The EigenLayer governance Safes on Safe 1.4.1, listed in the eigenlayer-contracts README Mainnet table (Multisigs, https://github.com/Layr-Labs/eigenlayer-contracts/blob/29b57bf1010366d840b55213634efe72f66b6358/README.md).",
+      "sampleNote": "Sample: the Protocol Council Multisig. Protocol Council, BEIGEN Executor and Multichain Deployer Multisigs have the same SafeProxy runtime and slot 0 names the Safe 1.4.1 singleton. The Multichain Deployer Multisig itself has no Sourcify match; its runtime equals the sample's.",
+      "sameCode": [
+        {
+          "address": "0x942eaf324971440384e4ca0ffa39fc3bb369d67d",
+          "label": "BEIGEN Executor Multisig"
+        },
+        {
+          "address": "0xa3053ef25f1f7d9d55a7655372b8a31d0f40eca9",
+          "label": "Multichain Deployer Multisig"
+        }
+      ]
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "eigenlayer",
+      "abiKey": "eigenlayer-implementation",
+      "method": "version",
+      "expect": "1.13.0",
+      "note": "StrategyManager is still 1.13.0 (not changed by 1.13.1)"
+    },
+    {
+      "kind": "call",
+      "contract": "eigenlayer-delegation-manager",
+      "abiKey": "eigenlayer-delegation-manager-implementation",
+      "method": "version",
+      "expect": "1.13.1"
+    },
+    {
+      "kind": "call",
+      "contract": "eigenlayer-allocation-manager",
+      "abiKey": "eigenlayer-allocation-manager-implementation",
+      "method": "viewImplementation",
+      "expectKey": "eigenlayer-allocation-manager-view"
+    },
+    {
+      "kind": "call",
+      "contract": "eigenlayer-strategy-factory",
+      "abiKey": "eigenlayer-strategy-factory-implementation",
+      "method": "strategyBeacon",
+      "expectKey": "eigenlayer-strategy-base-beacon"
+    },
+    {
+      "kind": "call",
+      "contract": "eigenlayer-strategy-factory",
+      "abiKey": "eigenlayer-strategy-factory-implementation",
+      "method": "durationVaultBeacon",
+      "expectKey": "eigenlayer-duration-vault-strategy-beacon"
+    },
+    {
+      "kind": "call",
+      "contract": "eigenlayer-eigen-pod-manager",
+      "abiKey": "eigenlayer-eigen-pod-manager-implementation",
+      "method": "eigenPodBeacon",
+      "expectKey": "eigenlayer-eigen-pod-beacon"
+    },
+    {
+      "kind": "call",
+      "contract": "eigenlayer-proxy-admin",
+      "method": "owner",
+      "expect": "0x369e6F597e22EaB55fFb173C6d9cD234BD699111",
+      "note": "Core ProxyAdmin owner: the Executor Multisig (an eigenlayer-gnosis-safe-proxy instance)"
+    },
+    {
+      "kind": "call",
+      "contract": "eigenlayer-backing-eigen-proxy-admin",
+      "method": "owner",
+      "expect": "0x942eaF324971440384e4cA0ffA39fC3bb369D67d",
+      "note": "bEIGEN ProxyAdmin owner: the BEIGEN Executor Multisig (an eigenlayer-safe-proxy instance)"
+    },
+    {
+      "kind": "call",
+      "contract": "eigenlayer-gnosis-safe-singleton",
+      "method": "VERSION",
+      "expect": "1.3.0"
+    },
+    {
+      "kind": "call",
+      "contract": "eigenlayer-safe-singleton",
+      "method": "VERSION",
+      "expect": "1.4.1"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Individual strategies, duration vaults and EigenPods (BeaconProxy instances)",
+      "reason": "Per-instance. Each is one proxy-class entry (eigenlayer-strategy-base-proxy, eigenlayer-duration-vault-strategy-proxy, eigenlayer-eigen-pod-proxy) with a sample instance and the factory's creation-event count."
+    },
+    {
+      "item": "Base and other destination-chain deployments, and the Sepolia and Hoodi testnets",
+      "reason": "Ethereum mainnet only."
+    },
+    {
+      "item": "Earlier implementations and contracts no longer referenced by the 1.13.1 manifest",
+      "reason": "Not part of the deployed version at the pinned block."
+    },
+    {
+      "item": "Modules, guards and fallback handlers of the governance Safes",
+      "reason": "Chosen per Safe; not EigenLayer code."
+    }
+  ],
+  "limitations": [
+    "The deployment is EigenLayer 1.13.1 (zeus manifest deployedVersion 1.13.1; ProtocolRegistry.version() and DelegationManager.version() return 1.13.1 at the pinned block). StrategyManager was not changed by 1.13.1 and its version() still returns 1.13.0.",
+    "Implementations come from different releases (v1.9.0 to v1.13.1, per the zeus manifest lastUpdatedIn). A file path can therefore have different content in different contracts; each binding records the deployed file it was checked against.",
+    "The strategy, duration vault and EigenPod entries are BeaconProxy classes: source and runtime come from one sample instance. The instance counts come from the factory's creation events read from one provider (the free drpc plan limits eth_getLogs to 100 blocks), not from two. Strategies created by earlier StrategyFactory implementations may run other BeaconProxy bytecode; only the sample's runtime is checked.",
+    "The 12 LST strategies of the zeus manifest (StrategyBaseTVLLimits) are two TransparentUpgradeableProxy classes, one per proxy build (the builds differ only in the CBOR metadata). Every instance is read on two providers: its runtime equals its class sample's and its implementation slot names the one StrategyBaseTVLLimits implementation.",
+    "The eight governance Safes are Safe accounts: two Safe proxy classes (1.3.0 and 1.4.1) whose listed instances keep the singleton in slot 0. Owners, thresholds and modules are per-Safe state.",
+    "AllocationManagerView runs in the AllocationManager proxy's storage: AllocationManager forwards its view functions to it with DELEGATECALL.",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "supersedes": [
+    {
+      "buildId": "2c5a08512bfe6818b63b01f574155f62464e424ee802637106c6ab139ed62459",
+      "dataUrl": "/evidence/catalog/eigenlayer-2c5a08512bfe6818.json",
+      "reason": "StrategyManager-only build (2 contracts, 53 functions, label 1.13.0 · StrategyManager); superseded by the full EigenLayer 1.13.1 build of 2026-11-21, kept for history"
+    }
+  ]
+}

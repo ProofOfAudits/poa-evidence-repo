@@ -1,0 +1,139 @@
+{
+ "schemaVersion": "poa-scope-supplement-v1",
+ "generatedAt": "2026-12-02T00:00:00Z",
+ "reports": [
+  {
+   "id": "exa2-rocketpool-bokconsulting-2017-10",
+   "protocolId": "rocketpool",
+   "firm": "Bok Consulting Pty Ltd",
+   "title": "RocketPool Presale And Crowdsale Contracts Audit",
+   "dateLabel": "27 Oct 2017 · audit completed (commit 'Audit completed' of the audit repository)",
+   "url": "https://raw.githubusercontent.com/bokkypoobah/RocketpoolCrowdsaleAudit/1fc70452b884bcadf84622e7a702a9fa40abcbae/audit/README.md",
+   "sha256": "e15ae18dd515a377724404f1218176604637fecb811bd0078f6bc85f8963b58d",
+   "reviewedCommit": "ddaba0e9f6b02bb150ab6aa2ca8d12af246adb17",
+   "candidatePath": "/evidence/supplements/candidates/exa2-rocketpool-bokconsulting-2017-10.json",
+   "gates": {
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "reviewedVersion": "Commits the report states it reviewed (2 resolve): darcius/rocketpool-crowdsale@5af99719; darcius/rocketpool-crowdsale@ddaba0e9; the scope list (Code Review) names the files.",
+   "textKind": "markdown",
+   "textExtractor": "pypdf 7.1.1 via part2lib.Docs (quotes checked whitespace-collapsed against the cited page; a Markdown or HTML report is one page)",
+   "note": "Published by the auditor (BokkyPooBah, Bok Consulting) in the GitHub repository bokkypoobah/RocketpoolCrowdsaleAudit."
+  },
+  {
+   "id": "exa2-aave-certora-2025-03",
+   "protocolId": "aave",
+   "firm": "Certora",
+   "title": "Security Assessment Report: SVROracleSteward",
+   "dateLabel": "March 2025 · draft report (review 6 to 10 Mar 2025)",
+   "url": "https://raw.githubusercontent.com/bgd-labs/aave-stewards/50f44b39ce50b415357f9cee68ebe12595b9c840/audits/2025_03_10_SvrOracleSteward_Certora.pdf",
+   "sha256": "5c2d062a957d1a93fd19503297742b89696084222713446467b95ba37b286793",
+   "reviewedCommit": "119bfeaefa97aa4a0ef0ccfde9f99265c07af373",
+   "candidatePath": "/evidence/supplements/candidates/exa2-aave-certora-2025-03.json",
+   "gates": {
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "reviewedVersion": "Commits the report states it reviewed (1 resolve): aave-dao/aave-stewards@119bfeae; the scope list (Project Scope) names the files.",
+   "textKind": "pdftotext",
+   "textExtractor": "pypdf 7.1.1 via part2lib.Docs (quotes checked whitespace-collapsed against the cited page; a Markdown or HTML report is one page)",
+   "draft": true
+  }
+ ],
+ "bindings": [
+  {
+   "protocolId": "rocketpool",
+   "sourcePath": "RocketPoolToken.sol",
+   "file": "RocketPoolToken.sol",
+   "reportId": "exa2-rocketpool-bokconsulting-2017-10",
+   "citation": {
+    "documentSha256": "e15ae18dd515a377724404f1218176604637fecb811bd0078f6bc85f8963b58d",
+    "locator": "page:1;section:Code Review",
+    "page": 1,
+    "quote": "contract RocketPoolToken",
+    "quoteSha256": "31e25c661877cecf3729968b95894f2ab5f485e4b57a84d787d4c7772c707ac0"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "The deployed source is a flattened single file (RocketPoolToken.sol): the RocketPoolToken contract body is compared with contracts/RocketPoolToken.sol; the other contracts inlined in the file (Owned, SafeMath, SalesAgentInterface, StandardToken) are not credited by this binding. The RocketPoolToken contract body differs from the reviewed file's only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "ddaba0e9f6b02bb150ab6aa2ca8d12af246adb17",
+    "repo": "darcius/rocketpool-crowdsale",
+    "repoPath": "contracts/RocketPoolToken.sol",
+    "deployedSha256": "d0c3a393e25160ce86a49fe84151cff3f51be55a5d1ddcc2675adaf331f14ab8",
+    "reviewedSha256": "8746166d755f8273e9594cbddf9fa47a32f7a35e2e30a5998b5f8a5023b6110b",
+    "changedLines": 152,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "aave",
+   "sourcePath": "src/risk/SvrOracleSteward.sol",
+   "file": "src/risk/SvrOracleSteward.sol",
+   "reportId": "exa2-aave-certora-2025-03",
+   "citation": {
+    "documentSha256": "5c2d062a957d1a93fd19503297742b89696084222713446467b95ba37b286793",
+    "locator": "page:3;section:Project Scope",
+    "page": 3,
+    "quote": "src/risk/SvrOracleSteward.sol",
+    "quoteSha256": "dd6cd12c73ef1b60350f41cf42d021b7908e93a559a6cee3b8f3f2a1b6d21d5d"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-list",
+   "note": "in scope · an earlier version was reviewed at aave-dao/aave-stewards@119bfeaefa97 (src/risk/SvrOracleSteward.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "119bfeaefa97aa4a0ef0ccfde9f99265c07af373",
+    "repo": "aave-dao/aave-stewards",
+    "repoPath": "src/risk/SvrOracleSteward.sol",
+    "deployedSha256": "9bd7b53b6e1284d33cf5e4265eb90f7e6ed53d4f54caa14dea791479dfa2c5e3",
+    "reviewedSha256": "d7e406c4a20d2bb7f55782b74ba3f074937572e94915163497664423acc5dc93",
+    "changedLines": 2,
+    "statements": {
+     "state": "differs",
+     "changed": 2
+    }
+   }
+  }
+ ],
+ "creditRulings": [
+  {
+   "protocolId": "rocketpool",
+   "documentSha256": "e15ae18dd515a377724404f1218176604637fecb811bd0078f6bc85f8963b58d",
+   "sourcePath": "RocketPoolToken.sol",
+   "contracts": [
+    "Owned",
+    "SafeMath",
+    "SalesAgentInterface",
+    "StandardToken"
+   ],
+   "ruling": "withdrawn",
+   "note": "Bok Consulting Pty Ltd names contract RocketPoolToken, the file of the RocketPoolToken contract, whose body is the code compared. The deployed RocketPoolToken.sol is a flattened file that also inlines Owned, SafeMath, SalesAgentInterface, StandardToken: Owned, SafeMath, SalesAgentInterface, StandardToken are named by the report's scope but not compared by this binding. The credit is withdrawn for them."
+  },
+  {
+   "protocolId": "aave",
+   "documentSha256": "5c2d062a957d1a93fd19503297742b89696084222713446467b95ba37b286793",
+   "sourcePath": "src/risk/SvrOracleSteward.sol",
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "in scope · an earlier version was reviewed at aave-dao/aave-stewards@119bfeaefa97 (src/risk/SvrOracleSteward.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change."
+  }
+ ]
+}

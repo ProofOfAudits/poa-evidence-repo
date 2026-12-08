@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-euler-bailsec-swapverifier",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/euler-xyz/evk-periphery/115779f5ec8a894be1124daf04c8516c01bc5a7c/audits/BailSec%20EVK%20Periphery%20Oracle%20Hook%20SwapVerifier.pdf",
+  "publisher": "euler-xyz",
+  "fetchedAt": "2026-11-21T00:00:00Z",
+  "contentSha256": "36cc7d8bc2bd7fbe5a565d3341cd81f546bd88763a81e19f8af2615824bf2b26",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "github:euler-xyz/evk-periphery audits/"
+ },
+ "report": {
+  "title": "Euler Auxiliary audit (oracle, hook target, SwapVerifier)",
+  "firmName": "BailSec",
+  "publishedAt": null,
+  "reportUri": "https://raw.githubusercontent.com/euler-xyz/evk-periphery/115779f5ec8a894be1124daf04c8516c01bc5a7c/audits/BailSec%20EVK%20Periphery%20Oracle%20Hook%20SwapVerifier.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": null,
+  "reviewedCommit": "87b425bfc84dca50e30f26f8d5014c722e61c8d1",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "fv-euler-bailsec-swapverifier-7e528a11c4",
+   "kind": "included_contract",
+   "target": "src/Swaps/SwapVerifier.sol:SwapVerifier",
+   "statement": "The report names SwapVerifier.sol (scope-list).",
+   "sourceLocation": {
+    "documentSha256": "36cc7d8bc2bd7fbe5a565d3341cd81f546bd88763a81e19f8af2615824bf2b26",
+    "locator": "page:3;section:Project Details",
+    "page": 3,
+    "quote": "SwapVerifier.sol",
+    "quoteSha256": "db45f472c74b0a245de95c6f24665f2911689923bd5e33aff11aa91e5abf5ebd"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "codeMatch compares eae25d382b, the commit the report states that is closest to the deployed file (8 normalized statements differ); 87b425bf is the latest reviewed commit holding it."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the project's GitHub audits folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Reviewed commits are taken from the report text (or the repository's audit tag) and resolved in the repository; each binding compares the deployed file with the file at that commit.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-21 (pypdf)"
+ },
+ "publicationState": "candidate"
+}

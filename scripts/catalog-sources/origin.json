@@ -1,0 +1,332 @@
+{
+  "id": "origin",
+  "name": "Origin Ether (OETH)",
+  "version": "OETH · Ethereum · the OETH Registry table: token, wrapper, vault, zapper, two strategies",
+  "deploymentSource": "https://docs.originprotocol.com/registry/contracts/oeth-registry",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-origin-2026-12-05.json",
+  "deploymentRegistry": {
+    "format": "json-key",
+    "repo": "OriginProtocol/origin-dollar",
+    "commit": "519e3c8499e0040eb73ee74e78664c91685768c6",
+    "folder": "contracts/deployments/mainnet",
+    "url": "https://github.com/OriginProtocol/origin-dollar/tree/519e3c8499e0040eb73ee74e78664c91685768c6/contracts/deployments/mainnet"
+  },
+  "reportSummary": "reports/origin-openzeppelin-2025-09.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "origin-oeth",
+      "address": "0x856c4Efb76C1D1AE02e20CEB03A2A6a08b0b8dC3",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "origin-oeth-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/proxies/Proxies.sol:OETHProxy",
+      "deployments": {
+        "file": "OETHProxy.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed as Origin Ether (ERC-20) on the Origin docs OETH Registry page, Ethereum table (https://docs.originprotocol.com/registry/contracts/oeth-registry, Markdown copy read 2026-12-05, sha256 ae5e07d3…a12db), and in deployments/mainnet/OETHProxy.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Origin InitializeGovernedUpgradeabilityProxy: its EIP-1967 implementation slot names the OETH implementation at the pinned block (two providers); the governor is kept in Governable's own slot, so the EIP-1967 admin slot is unused."
+    },
+    {
+      "key": "origin-oeth-implementation",
+      "address": "0xD86756dBb01e75A11AaDaCB75c8495759ED92033",
+      "role": "implementation",
+      "storage": "origin-oeth",
+      "compilationTarget": "contracts/token/OETH.sol:OETH",
+      "deployments": {
+        "file": "OETH.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/OETH.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Implementation of the OETH token proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "origin-woeth",
+      "address": "0xDcEe70654261AF21C44c093C300eD3Bb97b78192",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "origin-woeth-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/proxies/Proxies.sol:WOETHProxy",
+      "deployments": {
+        "file": "WOETHProxy.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed as Wrapped OETH (ERC-4626) on the Origin docs OETH Registry page, Ethereum table (https://docs.originprotocol.com/registry/contracts/oeth-registry, Markdown copy read 2026-12-05, sha256 ae5e07d3…a12db), and in deployments/mainnet/WOETHProxy.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Origin InitializeGovernedUpgradeabilityProxy: its EIP-1967 implementation slot names the WOETH implementation at the pinned block (two providers); the governor is kept in Governable's own slot, so the EIP-1967 admin slot is unused."
+    },
+    {
+      "key": "origin-woeth-implementation",
+      "address": "0x388782b21275F75255f3ee08e23Bd3991d4eB830",
+      "role": "implementation",
+      "storage": "origin-woeth",
+      "compilationTarget": "contracts/token/WOETH.sol:WOETH",
+      "deployments": {
+        "file": "WOETH.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/WOETH.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Implementation of the Wrapped OETH proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "origin-vault",
+      "address": "0x39254033945AA2E4809Cc2977E7087BEE48bd7Ab",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "origin-vault-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/proxies/Proxies.sol:OETHVaultProxy",
+      "deployments": {
+        "file": "OETHVaultProxy.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed as Vault on the Origin docs OETH Registry page, Ethereum table (https://docs.originprotocol.com/registry/contracts/oeth-registry, Markdown copy read 2026-12-05, sha256 ae5e07d3…a12db), and in deployments/mainnet/OETHVaultProxy.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Origin InitializeGovernedUpgradeabilityProxy: its EIP-1967 implementation slot names the OETHVault implementation at the pinned block (two providers); the governor is kept in Governable's own slot, so the EIP-1967 admin slot is unused."
+    },
+    {
+      "key": "origin-vault-implementation",
+      "address": "0x0E979edF516f88119fa2843fA3f08A9643F8e575",
+      "role": "implementation",
+      "storage": "origin-vault",
+      "compilationTarget": "contracts/vault/OETHVault.sol:OETHVault",
+      "deployments": {
+        "file": "OETHVault.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/OETHVault.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Implementation of the OETH vault proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "origin-zapper",
+      "address": "0xDA0485c1E74A7ef690E99D8286C243942eDAa07B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vault/OETHZapper.sol:OETHZapper",
+      "deployments": {
+        "file": "OETHZapper.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed as Zapper on the Origin docs OETH Registry page, Ethereum table (https://docs.originprotocol.com/registry/contracts/oeth-registry, Markdown copy read 2026-12-05, sha256 ae5e07d3…a12db), and in deployments/mainnet/OETHZapper.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Not upgradeable; OETHZapper.oToken(), vault() and wOToken() name the OETH, vault and WOETH proxies at the pinned block (two providers)."
+    },
+    {
+      "key": "origin-compounding-staking",
+      "address": "0x25e1d468B14005716111d5e8464573e5135275f4",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "origin-compounding-staking-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/proxies/InitializeGovernedUpgradeabilityProxy.sol:InitializeGovernedUpgradeabilityProxy",
+      "deployments": {
+        "file": "CompoundingStakingStrategyProxy.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed as Compounding Staking Strategy on the Origin docs OETH Registry page, Ethereum table (https://docs.originprotocol.com/registry/contracts/oeth-registry, Markdown copy read 2026-12-05, sha256 ae5e07d3…a12db), and in deployments/mainnet/CompoundingStakingStrategyProxy.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Origin InitializeGovernedUpgradeabilityProxy: its EIP-1967 implementation slot names the CompoundingStakingStrategy implementation at the pinned block (two providers); the governor is kept in Governable's own slot, so the EIP-1967 admin slot is unused."
+    },
+    {
+      "key": "origin-compounding-staking-implementation",
+      "address": "0x689Dd7a91cC353de2b8B1b09Cd9DBd57f7546dCe",
+      "role": "implementation",
+      "storage": "origin-compounding-staking",
+      "compilationTarget": "contracts/strategies/NativeStaking/CompoundingStakingStrategy.sol:CompoundingStakingStrategy",
+      "deployments": {
+        "file": "CompoundingStakingStrategy.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/CompoundingStakingStrategy.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Implementation of the Compounding Staking Strategy proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "origin-compounding-staking-view",
+      "address": "0xb7992eFDa9aBBaC3522336A626191D198fa37145",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/strategies/NativeStaking/CompoundingStakingView.sol:CompoundingStakingStrategyView",
+      "deployments": {
+        "file": "CompoundingStakingStrategyView.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed as Compounding Staking Strategy View on the Origin docs OETH Registry page, Ethereum table (https://docs.originprotocol.com/registry/contracts/oeth-registry, Markdown copy read 2026-12-05, sha256 ae5e07d3…a12db), and in deployments/mainnet/CompoundingStakingStrategyView.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Read-only helper; CompoundingStakingStrategyView.stakingStrategy() names the Compounding Staking Strategy proxy at the pinned block (two providers)."
+    },
+    {
+      "key": "origin-beacon-proofs",
+      "address": "0xc4444C5D9e7C1a5A0a01c5E4b11692d589DcAF22",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/beacon/BeaconProofs.sol:BeaconProofs",
+      "deployments": {
+        "file": "BeaconProofs.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed as BeaconProofs on the Origin docs OETH Registry page, Ethereum table (https://docs.originprotocol.com/registry/contracts/oeth-registry, Markdown copy read 2026-12-05, sha256 ae5e07d3…a12db), and in deployments/mainnet/BeaconProofs.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Beacon chain proof verifier the Compounding Staking Strategy calls (CompoundingStakingStrategy.BEACON_PROOFS() names it at the pinned block, two providers); called with CALL/STATICCALL, not DELEGATECALL."
+    },
+    {
+      "key": "origin-curve-amo",
+      "address": "0xba0e352AB5c13861C26e4E773e7a833C3A223FE6",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "origin-curve-amo-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/proxies/Proxies.sol:OETHCurveAMOProxy",
+      "deployments": {
+        "file": "OETHCurveAMOProxy.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed as Curve OETH+WETH (AMO) Strategy on the Origin docs OETH Registry page, Ethereum table (https://docs.originprotocol.com/registry/contracts/oeth-registry, Markdown copy read 2026-12-05, sha256 ae5e07d3…a12db), and in deployments/mainnet/OETHCurveAMOProxy.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Origin InitializeGovernedUpgradeabilityProxy: its EIP-1967 implementation slot names the CurveAMOStrategy implementation at the pinned block (two providers); the governor is kept in Governable's own slot, so the EIP-1967 admin slot is unused."
+    },
+    {
+      "key": "origin-curve-amo-implementation",
+      "address": "0x2C08fa7F2c44753267d4b6783cFc2fF2F53797c5",
+      "role": "implementation",
+      "storage": "origin-curve-amo",
+      "compilationTarget": "contracts/strategies/CurveAMOStrategy.sol:CurveAMOStrategy",
+      "deployments": {
+        "file": "OETHCurveAMOStrategy.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/OETHCurveAMOStrategy.json (hardhat-deploy, /address) of OriginProtocol/origin-dollar at 519e3c84 (master, the last commit that changed deployments/mainnet before the pinned block). Implementation of the Curve OETH+WETH AMO strategy proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "origin-vault",
+      "abiKey": "origin-vault-implementation",
+      "method": "getAllStrategies",
+      "expect": "0xba0e352AB5c13861C26e4E773e7a833C3A223FE6,0x25e1d468B14005716111d5e8464573e5135275f4",
+      "note": "OETHVault.getAllStrategies() lists exactly the two strategies of the docs Ethereum table: the Curve AMO and the Compounding Staking Strategy proxies"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-vault",
+      "abiKey": "origin-vault-implementation",
+      "method": "defaultStrategy",
+      "expectKey": "origin-compounding-staking",
+      "note": "OETHVault.defaultStrategy() names the Compounding Staking Strategy proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-vault",
+      "abiKey": "origin-vault-implementation",
+      "method": "oUSD",
+      "expectKey": "origin-oeth",
+      "note": "OETHVault.oUSD() names the OETH proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-vault",
+      "abiKey": "origin-vault-implementation",
+      "method": "asset",
+      "expect": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "note": "OETHVault.asset() is WETH"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-woeth",
+      "abiKey": "origin-woeth-implementation",
+      "method": "asset",
+      "expectKey": "origin-oeth",
+      "note": "WOETH.asset() names the OETH proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-zapper",
+      "abiKey": "origin-zapper",
+      "method": "oToken",
+      "expectKey": "origin-oeth",
+      "note": "OETHZapper.oToken() names the OETH proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-zapper",
+      "abiKey": "origin-zapper",
+      "method": "vault",
+      "expectKey": "origin-vault",
+      "note": "OETHZapper.vault() names the vault proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-zapper",
+      "abiKey": "origin-zapper",
+      "method": "wOToken",
+      "expectKey": "origin-woeth",
+      "note": "OETHZapper.wOToken() names the WOETH proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-compounding-staking",
+      "abiKey": "origin-compounding-staking-implementation",
+      "method": "vaultAddress",
+      "expectKey": "origin-vault",
+      "note": "CompoundingStakingStrategy.vaultAddress() names the vault proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-compounding-staking",
+      "abiKey": "origin-compounding-staking-implementation",
+      "method": "BEACON_PROOFS",
+      "expectKey": "origin-beacon-proofs",
+      "note": "CompoundingStakingStrategy.BEACON_PROOFS() names BeaconProofs"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-compounding-staking-view",
+      "abiKey": "origin-compounding-staking-view",
+      "method": "stakingStrategy",
+      "expectKey": "origin-compounding-staking",
+      "note": "CompoundingStakingStrategyView.stakingStrategy() names the Compounding Staking Strategy proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-curve-amo",
+      "abiKey": "origin-curve-amo-implementation",
+      "method": "vaultAddress",
+      "expectKey": "origin-vault",
+      "note": "CurveAMOStrategy.vaultAddress() names the vault proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "origin-curve-amo",
+      "abiKey": "origin-curve-amo-implementation",
+      "method": "oToken",
+      "expectKey": "origin-oeth",
+      "note": "CurveAMOStrategy.oToken() names the OETH proxy"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "OUSD (OUSDProxy, OUSD vault VaultProxy, WrappedOUSD) and its strategies",
+      "reason": "Origin Dollar is a separate product (the OUSD Registry page). Files OETH shares with it (contracts/token/OUSD.sol, the vault base contracts) are in the catalog only as source files of the OETH contracts."
+    },
+    {
+      "item": "The contracts of the \"Deprecated\" table of the OETH Registry page (the earlier native staking strategies and fee accumulators, the SSV compounding strategy and view, the Supernova and Convex AMOs, the Aura, Morpho, frxETH and Lido withdrawal strategies, Dripper, FixedRateDripper, Harvester, Harvester Simple, CoW Harvester, Buyback, Oracle Router, the wOETH LayerZero adapter, the Governor / Timelock)",
+      "reason": "Listed as deprecated; none is a strategy of the vault at the pinned block (OETHVault.getAllStrategies() lists only the Curve AMO and the Compounding Staking Strategy), and the two strategies' harvester is the strategist Safe, not a harvester contract."
+    },
+    {
+      "item": "OETH / ETH Price Feed 0x703118C4…f563 (\"Chainlink Oracle\" on the OETH Registry page)",
+      "reason": "A Chainlink EACAggregatorProxy (solc 0.6.6), Chainlink code, not Origin code."
+    },
+    {
+      "item": "wOETH and the OETH / wOETH exchange-rate feeds on Arbitrum, Base and Optimism",
+      "reason": "Ethereum mainnet only."
+    },
+    {
+      "item": "Other OETH-named entries of deployments/mainnet not on the OETH Registry page (OETHVaultValueChecker, OETHVaultLens and its proxy, WOETHCCIPZapper, OETHBuyback, OETHbV3RemoteStrategyProxy, the earlier OETHVaultCore and OETHVaultAdmin implementations)",
+      "reason": "Not on the docs Ethereum table (the version boundary); the vault at the pinned block is the single OETHVault implementation, and no catalog contract calls these."
+    },
+    {
+      "item": "Origin ARM (the ARM Registry page) and Origin Sonic / Super OETH on other chains",
+      "reason": "Separate products with their own registry pages."
+    },
+    {
+      "item": "The strategist and governance Safe accounts (0x4FF1b9D9…1971 strategist, 0x35918cDE…e69F governor) and the FeeSplitter trustee 0xbbE56118…0464",
+      "reason": "Multisig and governance accounts and a fee recipient, not OETH product code; not on the docs Ethereum table."
+    },
+    {
+      "item": "The Curve OETH/WETH pool 0xcc7d5785…C2A8 and its gauge, the beacon chain deposit contract, the SSV network and WETH",
+      "reason": "Other projects' contracts the strategies call externally (the Curve pool and gauge are Vyper)."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the Ethereum table of the Origin docs OETH Registry page: OETH, Wrapped OETH, the Vault, the Zapper, the Compounding Staking Strategy, its View, BeaconProofs and the Curve OETH+WETH AMO Strategy, with the implementation each proxy's EIP-1967 slot names at the pinned block. The table's eighth Origin row, the OETH / ETH Price Feed, is a Chainlink aggregator and not included.",
+    "At the pinned block the vault's strategies are exactly the two strategies of the table (OETHVault.getAllStrategies(), two providers); the docs copy was read on 2026-12-05, after the pinned block, and every listed address is the one deployments/mainnet holds at 519e3c84.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

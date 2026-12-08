@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-22-ethena-pashov-ena-lp",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/pashov/audits/5550be96af284b3cf67b9d7dbbdbeb95c2502fe8/team/pdf/Ethena-security-review.pdf",
+  "publisher": "pashov",
+  "fetchedAt": "2026-11-22T00:00:00Z",
+  "contentSha256": "032b3da874931825cb6408e3701d1e2a9c0986568d35cb125cf18b94234976d9",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "github:pashov/audits"
+ },
+ "report": {
+  "title": "Ethena Security Review (ENA, EthenaLPStaking)",
+  "firmName": "Pashov Audit Group",
+  "publishedAt": "2023-12-22",
+  "reportUri": "https://raw.githubusercontent.com/pashov/audits/5550be96af284b3cf67b9d7dbbdbeb95c2502fe8/team/pdf/Ethena-security-review.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": null,
+  "reviewedCommit": "d74901ab42048e142ad53cf4cdfa98a5a82c4ef7",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "ethena-pashov-ena-lp-82ef6a58b8",
+   "kind": "included_contract",
+   "target": "contracts/ENA.sol:ENA",
+   "statement": "The report names the ENA contract (contract-named).",
+   "sourceLocation": {
+    "documentSha256": "032b3da874931825cb6408e3701d1e2a9c0986568d35cb125cf18b94234976d9",
+    "locator": "page:5;section:Scope",
+    "page": 5,
+    "quote": "in scope of the audit: EthenaLPStaking ENA",
+    "quoteSha256": "22b6bc04a6c7e4b5b26efe36cf44bd0cef348476e6ea759609892e48526ab01f"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · the reviewed commit is not public (d74901ab42048e142ad53cf4cdfa98a5a82c4ef7 in ethena-labs/ethena), so the deployed code could not be compared with it."
+  },
+  {
+   "claimId": "ethena-pashov-ena-lp-aaf178b4d5",
+   "kind": "included_contract",
+   "target": "contracts/EthenaLPStaking.sol:EthenaLPStaking",
+   "statement": "The report names the EthenaLPStaking contract (contract-named).",
+   "sourceLocation": {
+    "documentSha256": "032b3da874931825cb6408e3701d1e2a9c0986568d35cb125cf18b94234976d9",
+    "locator": "page:5;section:Scope",
+    "page": 5,
+    "quote": "in scope of the audit: EthenaLPStaking ENA",
+    "quoteSha256": "22b6bc04a6c7e4b5b26efe36cf44bd0cef348476e6ea759609892e48526ab01f"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · the reviewed commit is not public (d74901ab42048e142ad53cf4cdfa98a5a82c4ef7 in ethena-labs/ethena), so the deployed code could not be compared with it."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the Ethena docs audits page or a public repository, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report states (strict_match.py); commits in private repositories cannot be read.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-22 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

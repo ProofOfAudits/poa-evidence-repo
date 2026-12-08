@@ -1,0 +1,293 @@
+{
+  "id": "renzo",
+  "name": "Renzo",
+  "version": "Renzo ezETH core · Ethereum",
+  "deploymentSource": "https://docs.renzoprotocol.com/docs/contracts/ethereum-mainnet",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-renzo-2026-11-30.json",
+  "reportSummary": "reports/renzo-nethermind-2025-04.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "renzo-ezeth-implementation",
+      "address": "0x9bd289b14dd6e0782af82eeb3fcfeed4354cda2c",
+      "role": "implementation",
+      "storage": "renzo-ezeth",
+      "compilationTarget": "contracts/token/EzEthToken.sol:EzEthToken",
+      "deploymentNote": "Implementation of the ezETH token proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists proxies only."
+    },
+    {
+      "key": "renzo-ezeth",
+      "address": "0xbf5495Efe5DB9ce00f80364C8B423567e58d2110",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "renzo-ezeth-implementation",
+      "proxyKind": "eip1967",
+      "deploymentNote": "Listed as \"Renzo $ezETH - Renzo Liquid Restaking ETH token (EigenLayer Mainnet)\" on the Renzo docs Ethereum Mainnet contracts page (https://docs.renzoprotocol.com/docs/contracts/ethereum-mainnet, Markdown copy read 2026-11-30, sha256 d1c721cf…19009a). TransparentUpgradeableProxy (OpenZeppelin), EIP-1967 implementation slot."
+    },
+    {
+      "key": "renzo-restake-manager-implementation",
+      "address": "0xd5b3be349ed0b7c82dbd9271ce3739a381fc7aa0",
+      "role": "implementation",
+      "storage": "renzo-restake-manager",
+      "compilationTarget": "contracts/RestakeManager.sol:RestakeManager",
+      "deploymentNote": "Implementation of the RestakeManager proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists proxies only."
+    },
+    {
+      "key": "renzo-restake-manager",
+      "address": "0x74a09653A083691711cF8215a6ab074BB4e99ef5",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "renzo-restake-manager-implementation",
+      "proxyKind": "eip1967",
+      "deploymentNote": "Listed as \"Renzo Restake Manager Contract\" on the Renzo docs Ethereum Mainnet contracts page (https://docs.renzoprotocol.com/docs/contracts/ethereum-mainnet, Markdown copy read 2026-11-30, sha256 d1c721cf…19009a). TransparentUpgradeableProxy (OpenZeppelin), EIP-1967 implementation slot."
+    },
+    {
+      "key": "renzo-withdraw-queue-implementation",
+      "address": "0xf821a5cff2cdd014c6e6bbb8e05b81c3d7e98003",
+      "role": "implementation",
+      "storage": "renzo-withdraw-queue",
+      "compilationTarget": "contracts/Withdraw/WithdrawQueue.sol:WithdrawQueue",
+      "deploymentNote": "Implementation of the WithdrawQueue proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists proxies only."
+    },
+    {
+      "key": "renzo-withdraw-queue",
+      "address": "0x5efc9D10E42FB517456f4ac41EB5e2eBe42C8918",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "renzo-withdraw-queue-implementation",
+      "proxyKind": "eip1967",
+      "deploymentNote": "Listed as \"Renzo Withdrawal Contract\" on the Renzo docs Ethereum Mainnet contracts page (https://docs.renzoprotocol.com/docs/contracts/ethereum-mainnet, Markdown copy read 2026-11-30, sha256 d1c721cf…19009a). TransparentUpgradeableProxy (OpenZeppelin), EIP-1967 implementation slot."
+    },
+    {
+      "key": "renzo-role-manager-implementation",
+      "address": "0xf39d85893eed84339b3c0b724d46ca70f12de5e2",
+      "role": "implementation",
+      "storage": "renzo-role-manager",
+      "compilationTarget": "contracts/Permissions/RoleManager.sol:RoleManager",
+      "deploymentNote": "Implementation of the RoleManager (RestakeManager.roleManager()) proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists proxies only."
+    },
+    {
+      "key": "renzo-role-manager",
+      "address": "0x4994efc62101a9e3f885d872514c2dc7b3235849",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "renzo-role-manager-implementation",
+      "proxyKind": "eip1967",
+      "deploymentNote": "Not listed on the Renzo docs Ethereum Mainnet contracts page (https://docs.renzoprotocol.com/docs/contracts/ethereum-mainnet, Markdown copy read 2026-11-30, sha256 d1c721cf…19009a); RoleManager (RestakeManager.roleManager()) is named by the getter given below at the pinned block (two providers). TransparentUpgradeableProxy (OpenZeppelin), EIP-1967 implementation slot."
+    },
+    {
+      "key": "renzo-oracle-implementation",
+      "address": "0xf206406dc547b3ed138063eab4631b2e1766dbcf",
+      "role": "implementation",
+      "storage": "renzo-oracle",
+      "compilationTarget": "contracts/Oracle/RenzoOracle.sol:RenzoOracle",
+      "deploymentNote": "Implementation of the RenzoOracle (RestakeManager.renzoOracle()) proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists proxies only."
+    },
+    {
+      "key": "renzo-oracle",
+      "address": "0x5a12796f7e7ebbbc8a402667d266d2e65a814042",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "renzo-oracle-implementation",
+      "proxyKind": "eip1967",
+      "deploymentNote": "Not listed on the Renzo docs Ethereum Mainnet contracts page (https://docs.renzoprotocol.com/docs/contracts/ethereum-mainnet, Markdown copy read 2026-11-30, sha256 d1c721cf…19009a); RenzoOracle (RestakeManager.renzoOracle()) is named by the getter given below at the pinned block (two providers). TransparentUpgradeableProxy (OpenZeppelin), EIP-1967 implementation slot."
+    },
+    {
+      "key": "renzo-deposit-queue-implementation",
+      "address": "0x24aa958c90b7973dc16c63c9992f69e1767377ae",
+      "role": "implementation",
+      "storage": "renzo-deposit-queue",
+      "compilationTarget": "contracts/Deposits/DepositQueue.sol:DepositQueue",
+      "deploymentNote": "Implementation of the DepositQueue (RestakeManager.depositQueue()) proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists proxies only."
+    },
+    {
+      "key": "renzo-deposit-queue",
+      "address": "0xf2f305d14dcd8aaef887e0428b3c9534795d0d60",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "renzo-deposit-queue-implementation",
+      "proxyKind": "eip1967",
+      "deploymentNote": "Not listed on the Renzo docs Ethereum Mainnet contracts page (https://docs.renzoprotocol.com/docs/contracts/ethereum-mainnet, Markdown copy read 2026-11-30, sha256 d1c721cf…19009a); DepositQueue (RestakeManager.depositQueue()) is named by the getter given below at the pinned block (two providers). TransparentUpgradeableProxy (OpenZeppelin), EIP-1967 implementation slot."
+    },
+    {
+      "key": "renzo-weth-unwrapper-implementation",
+      "address": "0xedac9e95df445acf19958b75aee365ebe5ddca3c",
+      "role": "implementation",
+      "storage": "renzo-weth-unwrapper",
+      "compilationTarget": "contracts/Delegation/utils/WETHUnwrapper.sol:WETHUnwrapper",
+      "deploymentNote": "Implementation of the WETHUnwrapper (OperatorDelegator.wethUnwrapper() of both operator delegators) proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the docs page, which lists proxies only."
+    },
+    {
+      "key": "renzo-weth-unwrapper",
+      "address": "0x85e1157b1f3d1384a6a67679b761517916c4b5ee",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "renzo-weth-unwrapper-implementation",
+      "proxyKind": "eip1967",
+      "deploymentNote": "Not listed on the Renzo docs Ethereum Mainnet contracts page (https://docs.renzoprotocol.com/docs/contracts/ethereum-mainnet, Markdown copy read 2026-11-30, sha256 d1c721cf…19009a); WETHUnwrapper (OperatorDelegator.wethUnwrapper() of both operator delegators) is named by the getter given below at the pinned block (two providers). TransparentUpgradeableProxy (OpenZeppelin), EIP-1967 implementation slot."
+    },
+    {
+      "key": "renzo-operator-delegator-implementation",
+      "address": "0x489a36e43aba883b60e5a6cc43d05738479e7589",
+      "role": "implementation",
+      "storage": "renzo-operator-delegator",
+      "compilationTarget": "contracts/Delegation/OperatorDelegator.sol:OperatorDelegator",
+      "routingNote": "Implementation of the OperatorDelegator proxies: each is a TransparentUpgradeableProxy that DELEGATECALLs every call to it, so the code runs on the proxy storage.",
+      "deploymentNote": "Implementation of the OperatorDelegator proxies: the EIP-1967 implementation slot of both proxies RestakeManager.operatorDelegators(i) names (i < getOperatorDelegatorsLength() = 2) names this address at the pinned block (two providers). Not listed on the docs page."
+    },
+    {
+      "key": "renzo-operator-delegator-lib",
+      "address": "0xc1d304a25d8a0e9053b1cdd2345e5730520c6ae6",
+      "role": "linked library",
+      "storage": "renzo-operator-delegator (DELEGATECALL from the OperatorDelegator)",
+      "compilationTarget": "contracts/Delegation/utils/OperatorDelegatorLib.sol:OperatorDelegatorLib",
+      "linkedByKey": "renzo-operator-delegator-implementation",
+      "deploymentNote": "Library linked by renzo-operator-delegator-implementation (Sourcify compilerSettings.libraries contracts/Delegation/OperatorDelegator.sol:OperatorDelegatorLib); every OperatorDelegator DELEGATECALLs it."
+    },
+    {
+      "key": "renzo-operator-delegator",
+      "address": "0x38cdb1a8207264c1a07c42c43a4c3ed4bfab7cea",
+      "role": "proxy class",
+      "storage": "Per-OperatorDelegator proxy storage; the sample instance is one OperatorDelegator",
+      "proxyOf": "renzo-operator-delegator-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "renzo-operator-delegator-implementation"
+      ],
+      "instances": {
+        "enumeration": "operator-delegators"
+      },
+      "sampleNote": "Sample: RestakeManager.operatorDelegators(0) at the pinned block (Sourcify exact_match). Per-OperatorDelegator storage.",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Sample instance: see the sample note. The class lists both OperatorDelegator proxies of RestakeManager.operatorDelegators(i), i < getOperatorDelegatorsLength() = 2 (two-provider reads); every member has the sample's exact runtime and an EIP-1967 implementation slot that names the class implementation. The docs page does not list them."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "renzo-restake-manager",
+      "abiKey": "renzo-restake-manager-implementation",
+      "method": "ezETH",
+      "expectKey": "renzo-ezeth",
+      "note": "RestakeManager.ezETH() names the ezETH proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "renzo-restake-manager",
+      "abiKey": "renzo-restake-manager-implementation",
+      "method": "roleManager",
+      "expectKey": "renzo-role-manager",
+      "note": "RestakeManager.roleManager() names the RoleManager proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "renzo-restake-manager",
+      "abiKey": "renzo-restake-manager-implementation",
+      "method": "renzoOracle",
+      "expectKey": "renzo-oracle",
+      "note": "RestakeManager.renzoOracle() names the RenzoOracle proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "renzo-restake-manager",
+      "abiKey": "renzo-restake-manager-implementation",
+      "method": "depositQueue",
+      "expectKey": "renzo-deposit-queue",
+      "note": "RestakeManager.depositQueue() names the DepositQueue proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "renzo-withdraw-queue",
+      "abiKey": "renzo-withdraw-queue-implementation",
+      "method": "restakeManager",
+      "expectKey": "renzo-restake-manager",
+      "note": "WithdrawQueue.restakeManager() names the RestakeManager proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "renzo-withdraw-queue",
+      "abiKey": "renzo-withdraw-queue-implementation",
+      "method": "renzoOracle",
+      "expectKey": "renzo-oracle",
+      "note": "WithdrawQueue.renzoOracle() names the RenzoOracle proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "renzo-withdraw-queue",
+      "abiKey": "renzo-withdraw-queue-implementation",
+      "method": "ezETH",
+      "expectKey": "renzo-ezeth",
+      "note": "WithdrawQueue.ezETH() names the ezETH proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "renzo-deposit-queue",
+      "abiKey": "renzo-deposit-queue-implementation",
+      "method": "withdrawQueue",
+      "expectKey": "renzo-withdraw-queue",
+      "note": "DepositQueue.withdrawQueue() names the WithdrawQueue proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "renzo-operator-delegator",
+      "abiKey": "renzo-operator-delegator-implementation",
+      "method": "restakeManager",
+      "expectKey": "renzo-restake-manager",
+      "note": "OperatorDelegator.restakeManager() names the RestakeManager proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "renzo-operator-delegator",
+      "abiKey": "renzo-operator-delegator-implementation",
+      "method": "wethUnwrapper",
+      "expectKey": "renzo-weth-unwrapper",
+      "note": "OperatorDelegator.wethUnwrapper() names the WETHUnwrapper proxy"
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "operator-delegators",
+      "note": "RestakeManager.operatorDelegators(i) for i < getOperatorDelegatorsLength() = 2 at the pinned block.",
+      "list": {
+        "static": [
+          "0x38cdb1a8207264c1a07c42c43a4c3ed4bfab7cea",
+          "0x125b367c16c5858f11e12948404f7a1371a0fda3"
+        ],
+        "source": "RestakeManager.operatorDelegators(0..1) read on drpc and mevblocker at the pinned block"
+      }
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "pzETH, REZ, ezREZ, ezEIGEN and the REZ staking contract",
+      "reason": "Other products and tokens."
+    },
+    {
+      "item": "Bridge contracts: xERC20 ezETH, xRenzoBridge, xERC20 factory, lockbox, L2 contracts",
+      "reason": "Cross-chain contracts."
+    },
+    {
+      "item": "EigenLayer StrategyManager (docs page row)",
+      "reason": "Covered by the eigenlayer entry."
+    },
+    {
+      "item": "ProxyAdmin, multisigs, timelock and managed vaults",
+      "reason": "Governance and other products."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the ezETH core on Ethereum: the docs page rows ezETH, RestakeManager and WithdrawQueue, the contracts their getters name, and the implementations at the pinned block.",
+    "Every audit states commits of the private Renzo-Protocol/Contracts repository; none is public, so no file is compared.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

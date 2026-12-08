@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-03-uniswapv2-dapporg-2020-05",
+ "origin": {
+  "url": "https://dapp.org.uk/reports/uniswapv2.html",
+  "publisher": "dapp.org (dapp.org.uk)",
+  "fetchedAt": "2026-12-03T00:00:00Z",
+  "contentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+  "etag": null,
+  "contentType": "text/html",
+  "discoveredVia": "https://github.com/dapp-org/uniswap-v2-report"
+ },
+ "report": {
+  "title": "Uniswap V2 Audit Report",
+  "firmName": "dapp.org",
+  "publishedAt": "2020-05-06",
+  "reportUri": "https://dapp.org.uk/reports/uniswapv2.html"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/Uniswap/v2-core",
+  "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "uniswapv2-dapporg-2020-05-2beeb2de91",
+   "kind": "included_contract",
+   "target": "UniswapV2Factory.sol:UniswapV2Factory",
+   "statement": "The report's scope is the repository: The audit team carried out a general code review and security analysis of the smart contracts of uniswap-v2-core.",
+   "sourceLocation": {
+    "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The audit team carried out a general code review and security analysis of the smart contracts of uniswap-v2-core",
+    "quoteSha256": "cb75689419fd1444423ef0d231eea34d23892bb8df41cd1910c0288ab9d152ab"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "dapp.org's report has no file list: its scope is the uniswap-v2-core repository (now Uniswap/v2-core) at the commit it states (\"This work was carried out against the following git repositories: uniswap-v2-core at commit 8160750\", the Summary); the UniswapV2Factory contract is contracts/UniswapV2Factory.sol of that repository. The deployed source is a flattened single file (UniswapV2Factory.sol): the UniswapV2Factory contract body is compared with contracts/UniswapV2Factory.sol; the inlined IUniswapV2Pair body has the same code as contracts/interfaces/IUniswapV2Pair.sol at the same commit. The UniswapV2Factory contract body differs from the reviewed file's only in comments, whitespace, pragma or licence."
+  },
+  {
+   "claimId": "uniswapv2-dapporg-2020-05-7c804fe8ac",
+   "kind": "included_contract",
+   "target": "UniswapV2Pair.sol:UniswapV2Pair",
+   "statement": "The report's scope is the repository: The audit team carried out a general code review and security analysis of the smart contracts of uniswap-v2-core.",
+   "sourceLocation": {
+    "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The audit team carried out a general code review and security analysis of the smart contracts of uniswap-v2-core",
+    "quoteSha256": "cb75689419fd1444423ef0d231eea34d23892bb8df41cd1910c0288ab9d152ab"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "dapp.org's report has no file list: its scope is the uniswap-v2-core repository (now Uniswap/v2-core) at the commit it states (\"This work was carried out against the following git repositories: uniswap-v2-core at commit 8160750\", the Summary); the UniswapV2Pair contract is contracts/UniswapV2Pair.sol of that repository. The deployed source is a flattened single file (UniswapV2Pair.sol): the UniswapV2Pair contract body is compared with contracts/UniswapV2Pair.sol; the inlined IERC20, IUniswapV2Callee, IUniswapV2Factory, Math, SafeMath, UQ112x112, UniswapV2ERC20 bodies have the same code as contracts/interfaces/IERC20.sol, contracts/interfaces/IUniswapV2Callee.sol, contracts/interfaces/IUniswapV2Factory.sol, contracts/libraries/Math.sol, contracts/libraries/SafeMath.sol, contracts/libraries/UQ112x112.sol, contracts/UniswapV2ERC20.sol at the same commit. The UniswapV2Pair contract body differs from the reviewed file's only in comments, whitespace, pragma or licence."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from dapp.org.uk; no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler is recorded in this candidate.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode match is recorded in this candidate.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-03 (part2lib HTML text)"
+ },
+ "publicationState": "candidate"
+}

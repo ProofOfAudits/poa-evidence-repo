@@ -1,0 +1,70 @@
+{
+  "id": "theo",
+  "name": "Theo",
+  "version": "Ethereum thUSD core",
+  "deploymentSource": "https://docs.theo.xyz/developers/deployed-addresses.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-theo-2026-12-06.json",
+  "storeRuntime": "hash",
+  "reportSummary": "reports/theo-zellic-thusd.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "theo-thusd-implementation",
+      "address": "0xcd04f57464d25f257089a286aab47df096d300ad",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/thusd/ThUSD.sol:ThUSD"
+    },
+    {
+      "key": "theo-thusd",
+      "address": "0xa3fe5c7596024e6811e14f029937d5bd8ae485b3",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "theo-thusd-implementation"
+    },
+    {
+      "key": "theo-sthusd-implementation",
+      "address": "0x342487f9fe31d199dda8c89a1c34cc647c5a7dc3",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/thusd/SthUSD.sol:SthUSD"
+    },
+    {
+      "key": "theo-sthusd",
+      "address": "0xa808bc9775cb41c52c7842f8b50427fe7a770326",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "theo-sthusd-implementation"
+    },
+    {
+      "key": "theo-mint-x26-redeem-thusd-minter",
+      "address": "0x2d99ac801dc0edadd53f5688fef2317932e8696e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/thusd/ThUSDMinter.sol:ThUSDMinter"
+    },
+    {
+      "key": "theo-theowhitelist",
+      "address": "0x14d38a3ed85ebddb3e22ff022e38e645a311f388",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/TheoWhitelist.sol:TheoWhitelist"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "thBILL, metals, adapters, Safe, OFTs and other networks",
+      "reason": "This catalog covers the documented Ethereum thUSD and sthUSD core."
+    }
+  ],
+  "limitations": [
+    {
+      "computed": "not-included"
+    }
+  ]
+}

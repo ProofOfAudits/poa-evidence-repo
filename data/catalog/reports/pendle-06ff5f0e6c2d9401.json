@@ -1,0 +1,177 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "try-pendle-63e08e69377b1713",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/pendle-finance/pendle-core-v2-public/87685c89d05087535e9b9647eeda0e3d297d1f06/audits/main%20codebase/ChainSecurity-2024/ChainSecurity.pdf",
+      "publisher": "pendle-finance",
+      "fetchedAt": "2026-11-11T15:59:59Z",
+      "contentSha256": "63e08e69377b1713593b390783d2ec74c21b727eaffe5538bf9e0b684fb48903",
+      "etag": "\"3a855247d41b0a99ddc87563c443a20f2bc1bae54fc94f9fa313990b2c3d5ee6\"",
+      "contentType": "application/octet-stream",
+      "discoveredVia": null
+    },
+    "report": {
+      "title": "Pendle V2 code assessment",
+      "firmName": "ChainSecurity",
+      "publishedAt": "2024-08-15",
+      "reportUri": "https://raw.githubusercontent.com/pendle-finance/pendle-core-v2-public/87685c89d05087535e9b9647eeda0e3d297d1f06/audits/main%20codebase/ChainSecurity-2024/ChainSecurity.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/pendle-finance/pendle-core-v2-public",
+      "reviewedCommit": "979d55419b65b2565964021f50da25b36acd6d32",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "scope-TokenHelper.sol",
+        "kind": "included_contract",
+        "target": "TokenHelper.sol:TokenHelper",
+        "statement": "TokenHelper.sol is listed in the original report scope.",
+        "sourceLocation": {
+          "documentSha256": "63e08e69377b1713593b390783d2ec74c21b727eaffe5538bf9e0b684fb48903",
+          "locator": "page:5;section:Scope",
+          "page": 5,
+          "quote": "TokenHelper.sol",
+          "quoteSha256": "537ddb39a693fd75e998ac816c0aab80bb97f8e29a11144febd074fb16d31e50"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "Documented file/contract scope only. Does not establish function attestation, current deployment applicability or POA coverage."
+      },
+      {
+        "claimId": "scope-MiniHelpers.sol",
+        "kind": "included_contract",
+        "target": "MiniHelpers.sol:MiniHelpers",
+        "statement": "MiniHelpers.sol is listed in the original report scope.",
+        "sourceLocation": {
+          "documentSha256": "63e08e69377b1713593b390783d2ec74c21b727eaffe5538bf9e0b684fb48903",
+          "locator": "page:5;section:Scope",
+          "page": 5,
+          "quote": "MiniHelpers.sol",
+          "quoteSha256": "1763152e777b2a1f656a7af4b8a2444644f5ddf6bb62ecdf0899e8528d0f5c95"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "Documented file/contract scope only. Does not establish function attestation, current deployment applicability or POA coverage."
+      },
+      {
+        "claimId": "reviewed-revision",
+        "kind": "reviewed_revision",
+        "target": "979d55419b65b2565964021f50da25b36acd6d32",
+        "statement": "The report identifies the reviewed revision 979d55419b65b2565964021f50da25b36acd6d32.",
+        "sourceLocation": {
+          "documentSha256": "63e08e69377b1713593b390783d2ec74c21b727eaffe5538bf9e0b684fb48903",
+          "locator": "page:5;section:Reviewed revision",
+          "page": 5,
+          "quote": "979d55419b65b2565964021f50da25b36acd6d32",
+          "quoteSha256": "720209e99e7487dfdf2b0ef30d45be5da35b7f5568c2454233e594de046bdea7"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "Full immutable SHA resolved through the collector; this is not a deployment/build match."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build with a pinned compiler has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "Exclusions and dependency applicability have not been exhaustively reconciled for this imported build.",
+        "claimId": null
+      },
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Report preserved from the official protocol repository; independent auditor-channel authenticity has not been authenticated.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "poa-evidence-collector/1.0 + catalog-export/1"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build with a pinned compiler has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "Exclusions and dependency applicability have not been exhaustively reconciled for this imported build.",
+        "claimId": null
+      },
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Report preserved from the official protocol repository; independent auditor-channel authenticity has not been authenticated.",
+        "claimId": null
+      }
+    ]
+  },
+  "dateCitation": {
+    "documentSha256": "63e08e69377b1713593b390783d2ec74c21b727eaffe5538bf9e0b684fb48903",
+    "locator": "page:1",
+    "page": 1,
+    "quote": "August 15, 2024",
+    "quoteSha256": "b67ebc70b153b4d73daa51b6f03752e73c4986874349acf2cc1f0e45c5b3ea8b"
+  },
+  "dateMeaning": "15 August 2024 \u00b7 report date (V2 core scope)",
+  "draft": false
+}

@@ -1,0 +1,60 @@
+# Adding protocols (every session, every agent, every person)
+
+This repository is the **only** place new protocol evidence goes. Do not add evidence to the website repo
+(`ProofOfAudits/veersec`); its `public/evidence` copy is frozen at the 55-protocol release `fd0269ca` and will be
+removed once the site reads from MongoDB.
+
+## 0. If this repository does not exist or you have no copy
+
+1. Check: `gh api repos/ProofOfAudits/poa-evidence-repo`. If it answers, clone it: `git clone https://github.com/ProofOfAudits/poa-evidence-repo.git`.
+2. If it does not exist and you cannot create it (GitHub 403), **stop and ask the owner** to create
+   `ProofOfAudits/poa-evidence-repo` (public, empty). Do not create it under another account and do not put evidence anywhere else.
+3. If it exists but is empty, it is seeded from the website repo exactly as follows, nothing else:
+   `products/proofofaudits/frontend/public/evidence` → `data/`, `src/lib/server/evidence/release.generated.json` →
+   `release.json`, `scripts/verify-function-catalog.mjs`, `scripts/evidence-sync.mjs` and `scripts/catalog-sources/`
+   → `scripts/`. Then `npm run check` and `npm run verify` must pass before the first push.
+
+## 1. Who takes which protocol
+
+Protocols are numbered in `data/catalog/index.json` order. Before starting, open a **draft PR** titled
+`#<n> <Protocol name>` (for example `#61 Balancer V3`). A number with an open PR belongs to that session. Never work
+on a number someone else has a PR for. One branch and one PR per protocol (or one per batch you finish together):
+`protocol/<n>-<id>`, for example `protocol/61-balancerv3`.
+
+## 2. Save your work early
+
+Push your branch at least every hour and before your session or credits run out, even when unfinished. Work that
+exists only inside a session's sandbox is lost when it resets. Unfinished work goes in the draft PR with a
+`STATUS.md` saying what is done and what is open.
+
+## 3. What "done" means for a protocol
+
+All of these, or it stays a draft:
+
+- Every deployed contract of the protocol at the pinned block (Ethereum block **26,392,435**) is in the build,
+  including proxies, their implementations, clones, facets and linked libraries. Missed contracts are found and added.
+- Every callable function has exactly one of the four statuses (README). **Zero unchecked.** No "screening",
+  "preliminary" or ABI-only labels.
+- Each status comes from the file that defines the function: the report is downloaded and hashed, the page and quoted
+  line that put that file in scope are recorded, the reviewed commit is identified, and the deployed source is
+  compared with the source at that commit (same code / earlier version / not comparable).
+- `npm run check` and `npm run verify` pass, and the four status checks of the website repo pass for the protocol.
+- Every row that existed before is unchanged (compare the export of `main` with yours).
+- A second reviewer (another session or person) has approved the PR.
+
+Use the skills in `ProofOfAudits/veersec` `.kiro/skills/` (`poa-add-protocol`, `poa-evidence-collector`): they give the
+search order for reports and the exact comparison rules.
+
+## 4. Merging and going live
+
+1. Run `npm run manifest` after your last data change, so `release.json` lists every file.
+2. Merge the PR into `main` only when everything in step 3 is true. Merge one PR at a time; rebase on `main` first.
+3. The `main` workflow runs the checks again and uploads the release to MongoDB. The website shows the active release
+   from MongoDB. No website deploy is needed.
+
+## 5. Never
+
+- Put secrets, database URIs, tokens or keys in any file. MongoDB credentials exist only as the repository secret.
+- Put internal notes here (steering files, task logs, owner questions). This repository is public.
+- Commit audit report PDFs. Reference them by URL, SHA-256, page and quote.
+- Force-push `main`, edit another protocol's data, or change a published row without a PR that says why.

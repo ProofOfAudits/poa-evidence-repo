@@ -1,0 +1,966 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POA row auditors v1 (join result for one call/function row)",
+  "description": "What a function, node, callee, waterfall file or trace-frame row receives after joining its existing evidence sources with the metrics snapshot. verdict is copied unchanged from the existing evidence entry and is never an output of this join.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "rowKey",
+    "verdict",
+    "snapshot",
+    "firms"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "poa-row-auditors-v1"
+    },
+    "rowKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "protocolId",
+        "key"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "function",
+            "node",
+            "external_call",
+            "callee_file",
+            "trace_frame"
+          ]
+        },
+        "protocolId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Catalog function id, node id, interface, address:sourcePath or analysisId#frameIndex."
+        }
+      }
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "byte-match",
+            "in-scope",
+            "no-audit",
+            "not-checked"
+          ]
+        }
+      },
+      "description": "Read-only copy of StatusEntry.status / CallEvidence.status."
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "generatedAt",
+        "reason"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "current",
+            "stale",
+            "unavailable"
+          ]
+        },
+        "generatedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "firms": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "firmId",
+          "displayName",
+          "applicable",
+          "counters",
+          "detection",
+          "tag",
+          "measurement"
+        ],
+        "properties": {
+          "firmId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Canonical name, or the report's string when unresolved."
+          },
+          "applicable": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "documentSha256",
+                "engagementId",
+                "type",
+                "basis"
+              ],
+              "properties": {
+                "documentSha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "engagementId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"
+                },
+                "type": {
+                  "enum": [
+                    "original_audit",
+                    "upgrade_review",
+                    "fix_recheck",
+                    "contest",
+                    null
+                  ]
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "SourceBasis or byte-match of the existing source."
+                }
+              }
+            }
+          },
+          "counters": {
+            "$ref": "#/$defs/countersOrNull"
+          },
+          "detection": {
+            "$ref": "#/$defs/detection"
+          },
+          "tag": {
+            "$ref": "#/$defs/tag"
+          },
+          "measurement": {
+            "$ref": "#/$defs/firmMeasurementOrNull"
+          }
+        }
+      },
+      "description": "Empty unless verdict.status is byte-match or in-scope. One entry per firmId, in the order of the row's existing firms."
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Lowercase hex SHA-256."
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$",
+      "description": "Full immutable Git commit (resolve-commit immutable:true)."
+    },
+    "firmId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "description": "Canonical firm ID from firms.v1.json (contract.md section 3)."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+      "description": "YYYY, YYYY-MM or YYYY-MM-DD, as precise as the source states."
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "locator",
+        "page",
+        "quote",
+        "quoteSha256",
+        "candidatePath",
+        "claimId"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locator returned by collect.py cite: page:N[;section:S] or uri:https://...#Lx[-Ly]."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoteSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file holding the same claim, when one exists."
+        },
+        "claimId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional label of what this citation supports (for example type, period, date, reviewers, scope, H-01). Added at integration for the collection track's metadata citations."
+        }
+      },
+      "description": "Exact span from a stored document, produced by collect.py cite. Same fields as a candidate claim's sourceLocation."
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "version",
+        "evidenceStore"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceStore": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Always POA_EVIDENCE_STORE; never a secret."
+        }
+      }
+    },
+    "citationOrNull": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "locator",
+        "page",
+        "quote",
+        "quoteSha256",
+        "candidatePath",
+        "claimId"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locator returned by collect.py cite: page:N[;section:S] or uri:https://...#Lx[-Ly]."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoteSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file holding the same claim, when one exists."
+        },
+        "claimId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional label of what this citation supports (for example type, period, date, reviewers, scope, H-01). Added at integration for the collection track's metadata citations."
+        }
+      },
+      "description": "Exact span from a stored document, produced by collect.py cite. Same fields as a candidate claim's sourceLocation."
+    },
+    "countersOrNull": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "originalAudits",
+        "upgradeReviews",
+        "fixRechecks",
+        "contests",
+        "documents",
+        "unverifiedEngagements"
+      ],
+      "properties": {
+        "originalAudits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "upgradeReviews": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fixRechecks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "documents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unverifiedEngagements": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "counters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "originalAudits",
+        "upgradeReviews",
+        "fixRechecks",
+        "contests",
+        "documents",
+        "unverifiedEngagements"
+      ],
+      "properties": {
+        "originalAudits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "upgradeReviews": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fixRechecks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "documents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unverifiedEngagements": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "percent",
+        "caught",
+        "missed",
+        "sampleSize",
+        "bySeverity",
+        "assessedEngagements",
+        "assessmentDate",
+        "oldestAssessmentDate",
+        "wilsonLower95",
+        "recordIds"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "measured",
+            "not_measured",
+            "unavailable"
+          ]
+        },
+        "percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "caught/(caught+missed)*100, one decimal, round half up; null unless measured."
+        },
+        "caught": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sampleSize": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bySeverity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "critical",
+            "high",
+            "medium"
+          ],
+          "properties": {
+            "critical": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "caught",
+                "missed",
+                "percent"
+              ],
+              "properties": {
+                "caught": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "missed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "percent": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            },
+            "high": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "caught",
+                "missed",
+                "percent"
+              ],
+              "properties": {
+                "caught": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "missed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "percent": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            },
+            "medium": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "caught",
+                "missed",
+                "percent"
+              ],
+              "properties": {
+                "caught": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "missed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "percent": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        },
+        "assessedEngagements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "assessmentDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+          "description": "Latest independentAssessment.assessedAt counted."
+        },
+        "oldestAssessmentDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+        },
+        "wilsonLower95": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "recordIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "label",
+        "reason",
+        "provisional"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "not_measured",
+            "limited_sample",
+            "strong",
+            "moderate",
+            "low_detection",
+            "metrics_unavailable"
+          ]
+        },
+        "label": {
+          "enum": [
+            "Not measured",
+            "Limited sample",
+            "Strong",
+            "Moderate",
+            "Low detection",
+            "Metrics unavailable"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "no_assessed_issues",
+            "firm_unresolved",
+            "firm_conflict",
+            "small_sample",
+            "few_engagements",
+            "few_critical_high",
+            "stale_assessment",
+            "graded",
+            "snapshot_missing",
+            "snapshot_invalid",
+            "snapshot_hash_mismatch"
+          ]
+        },
+        "provisional": {
+          "const": true
+        }
+      }
+    },
+    "severityCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caught",
+        "missed",
+        "percent"
+      ],
+      "properties": {
+        "caught": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "severityCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "informational",
+        "other"
+      ],
+      "properties": {
+        "critical": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "high": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "medium": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "low": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "informational": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "other": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "statusCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fixed",
+        "partiallyFixed",
+        "acknowledged",
+        "open",
+        "other",
+        "notStated"
+      ],
+      "properties": {
+        "fixed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partiallyFixed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "acknowledged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "open": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "other": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notStated": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "knownMiss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engagementId",
+        "issueId",
+        "title",
+        "severity",
+        "sourceUrl",
+        "documentSha256",
+        "page"
+      ],
+      "properties": {
+        "engagementId": {
+          "$ref": "#/$defs/id"
+        },
+        "issueId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low",
+            "informational",
+            "other"
+          ]
+        },
+        "sourceUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      }
+    },
+    "knownMisses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "bySeverity",
+        "items"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bySeverity": {
+          "$ref": "#/$defs/severityCounts"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/knownMiss"
+          }
+        }
+      },
+      "description": "Later issues attributed by scope AND commit match only."
+    },
+    "firmMeasurementOrNull": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "reason",
+        "findings",
+        "otherSeverityLabels",
+        "fixStatus",
+        "fixedOrAcknowledgedPercent",
+        "knownMisses",
+        "unattributedLaterIssues",
+        "searchedSourceIds",
+        "searchedAt",
+        "engagementsMeasured",
+        "engagementsHeld",
+        "unmeasured"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "measured",
+            "not_measured"
+          ]
+        },
+        "reason": {
+          "enum": [
+            null,
+            "no_report_text",
+            "report_text_unreadable",
+            "report_bytes_changed",
+            "results_not_held",
+            "no_findings_list",
+            "not_yet_read",
+            "no_report_held"
+          ]
+        },
+        "findings": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "total",
+            "bySeverity"
+          ],
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "bySeverity": {
+              "$ref": "#/$defs/severityCounts"
+            }
+          }
+        },
+        "otherSeverityLabels": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Severity labels of the other bucket, verbatim and sorted."
+        },
+        "fixStatus": {
+          "$ref": "#/$defs/statusCounts"
+        },
+        "fixedOrAcknowledgedPercent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "(fixed + acknowledged) / findings * 100, one decimal, round half up; null when there are no findings or no finding states a status."
+        },
+        "knownMisses": {
+          "$ref": "#/$defs/knownMisses"
+        },
+        "unattributedLaterIssues": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "searchedSourceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "searchedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "engagementsMeasured": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "engagementsHeld": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unmeasured": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "engagementId",
+              "reason"
+            ],
+            "properties": {
+              "engagementId": {
+                "$ref": "#/$defs/id"
+              },
+              "reason": {
+                "enum": [
+                  "no_report_text",
+                  "report_text_unreadable",
+                  "report_bytes_changed",
+                  "results_not_held",
+                  "no_findings_list",
+                  "not_yet_read",
+                  "no_report_held"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "description": "Sums over the firm's measured engagements, with the held engagements that are not measured and why. Null for an unresolved firm, a firm conflict or an unavailable snapshot."
+    }
+  }
+}

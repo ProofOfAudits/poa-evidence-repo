@@ -1,0 +1,579 @@
+{
+  "id": "liquidcollective",
+  "name": "Liquid Collective",
+  "version": "v1.3.0 (LsETH) · Ethereum",
+  "deploymentSource": "https://docs.liquidcollective.io/eth/deployments",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-liquidcollective-2026-12-03.json",
+  "deploymentRegistry": {
+    "format": "json-key",
+    "repo": "liquid-collective/liquid-collective-protocol",
+    "commit": "cd7007a29d44261742da20192116f46ee8005b98",
+    "folder": "deployments/mainnet",
+    "url": "https://github.com/liquid-collective/liquid-collective-protocol/tree/cd7007a29d44261742da20192116f46ee8005b98/deployments/mainnet"
+  },
+  "reportSummary": "reports/liquidcollective-certora-2026-03.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "liquidcollective-river",
+      "address": "0x8c1BEd5b9a0928467c9B1341Da1D7BD5e10b6549",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "liquidcollective-river-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/src/TUPProxy.sol:TUPProxy",
+      "deployments": {
+        "file": "River_Proxy.json",
+        "key": "address"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3A5b4db174a3CC17d8cE40C5B04272737195151b",
+          "note": "EIP-1967 admin slot: the RiverProxyFirewall (the TUPProxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as River (LsETH) on the Liquid Collective docs Deployment Addresses page, Ethereum table, Mainnet column (https://docs.liquidcollective.io/eth/deployments, HTML copy read 2026-12-03, sha256 f9630e1a…edd42), and in deployments/mainnet/River_Proxy.json (hardhat-deploy, /address) of liquid-collective/liquid-collective-protocol at cd7007a2 (branch chore/mainnet-upgrade). TUPProxy (OpenZeppelin TransparentUpgradeableProxy with a pause flag): its EIP-1967 implementation slot names the RiverV1 1.3.0 implementation at the pinned block (two providers), and its EIP-1967 admin slot names the RiverProxyFirewall."
+    },
+    {
+      "key": "liquidcollective-river-implementation",
+      "address": "0x0056f9ed62dAa4dc3F972340C92326AcCddd1a9D",
+      "role": "implementation",
+      "storage": "liquidcollective-river",
+      "compilationTarget": "contracts/src/River.1.sol:RiverV1",
+      "deployments": {
+        "file": "RiverV1_Implementation_1_3_0.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/RiverV1_Implementation_1_3_0.json (hardhat-deploy, /address, solc 0.8.34) of liquid-collective/liquid-collective-protocol at cd7007a2 (\"feat(abis) mainnet implementation artifacts\", branch chore/mainnet-upgrade; main lists the 1.2.1 implementations only). Implementation of the River proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "liquidcollective-allowlist",
+      "address": "0xebc83Bb472b2816Ec5B5de8D34F0eFc9088BB2ce",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "liquidcollective-allowlist-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/src/TUPProxy.sol:TUPProxy",
+      "deployments": {
+        "file": "Allowlist_Proxy.json",
+        "key": "address"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x854e42A12ed8BBAFb75f99D4a1499e219947C70a",
+          "note": "EIP-1967 admin slot: the AllowlistProxyFirewall (the TUPProxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as Allowlist on the Liquid Collective docs Deployment Addresses page, Ethereum table, Mainnet column (https://docs.liquidcollective.io/eth/deployments, HTML copy read 2026-12-03, sha256 f9630e1a…edd42), and in deployments/mainnet/Allowlist_Proxy.json (hardhat-deploy, /address) of liquid-collective/liquid-collective-protocol at cd7007a2 (branch chore/mainnet-upgrade). TUPProxy (OpenZeppelin TransparentUpgradeableProxy with a pause flag): its EIP-1967 implementation slot names the AllowlistV1 1.3.0 implementation at the pinned block (two providers), and its EIP-1967 admin slot names the AllowlistProxyFirewall."
+    },
+    {
+      "key": "liquidcollective-allowlist-implementation",
+      "address": "0xCC1c4c94f0df9B4930f8aCf6C92F92e2e36F151D",
+      "role": "implementation",
+      "storage": "liquidcollective-allowlist",
+      "compilationTarget": "contracts/src/Allowlist.1.sol:AllowlistV1",
+      "deployments": {
+        "file": "AllowlistV1_Implementation_1_3_0.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/AllowlistV1_Implementation_1_3_0.json (hardhat-deploy, /address, solc 0.8.34) of liquid-collective/liquid-collective-protocol at cd7007a2 (\"feat(abis) mainnet implementation artifacts\", branch chore/mainnet-upgrade; main lists the 1.2.1 implementations only). Implementation of the Allowlist proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "liquidcollective-operators-registry",
+      "address": "0x1235f1b60df026B2620e48E735C422425E06b725",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "liquidcollective-operators-registry-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/src/TUPProxy.sol:TUPProxy",
+      "deployments": {
+        "file": "OperatorsRegistry_Proxy.json",
+        "key": "address"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x1d1FD2d8C87Fed864708bbab84c2Da54254F5a12",
+          "note": "EIP-1967 admin slot: the OperatorsRegistryProxyFirewall (the TUPProxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as OperatorsRegistry on the Liquid Collective docs Deployment Addresses page, Ethereum table, Mainnet column (https://docs.liquidcollective.io/eth/deployments, HTML copy read 2026-12-03, sha256 f9630e1a…edd42), and in deployments/mainnet/OperatorsRegistry_Proxy.json (hardhat-deploy, /address) of liquid-collective/liquid-collective-protocol at cd7007a2 (branch chore/mainnet-upgrade). TUPProxy (OpenZeppelin TransparentUpgradeableProxy with a pause flag): its EIP-1967 implementation slot names the OperatorsRegistryV1 1.3.0 implementation at the pinned block (two providers), and its EIP-1967 admin slot names the OperatorsRegistryProxyFirewall."
+    },
+    {
+      "key": "liquidcollective-operators-registry-implementation",
+      "address": "0x0170AEAb7B86805d5e7ff19FcDDF62F19575C37B",
+      "role": "implementation",
+      "storage": "liquidcollective-operators-registry",
+      "compilationTarget": "contracts/src/OperatorsRegistry.1.sol:OperatorsRegistryV1",
+      "deployments": {
+        "file": "OperatorsRegistryV1_Implementation_1_3_0.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/OperatorsRegistryV1_Implementation_1_3_0.json (hardhat-deploy, /address, solc 0.8.34) of liquid-collective/liquid-collective-protocol at cd7007a2 (\"feat(abis) mainnet implementation artifacts\", branch chore/mainnet-upgrade; main lists the 1.2.1 implementations only). Implementation of the OperatorsRegistry proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "liquidcollective-oracle",
+      "address": "0x895a57eD71025D51fe4080530A3489D92E230683",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "liquidcollective-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/src/TUPProxy.sol:TUPProxy",
+      "deployments": {
+        "file": "Oracle_Proxy.json",
+        "key": "address"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x1FeA87DbC20f8c4846Ac7d69f48d379Da8BE91f2",
+          "note": "EIP-1967 admin slot: the OracleProxyFirewall (the TUPProxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as Oracle on the Liquid Collective docs Deployment Addresses page, Ethereum table, Mainnet column (https://docs.liquidcollective.io/eth/deployments, HTML copy read 2026-12-03, sha256 f9630e1a…edd42), and in deployments/mainnet/Oracle_Proxy.json (hardhat-deploy, /address) of liquid-collective/liquid-collective-protocol at cd7007a2 (branch chore/mainnet-upgrade). TUPProxy (OpenZeppelin TransparentUpgradeableProxy with a pause flag): its EIP-1967 implementation slot names the OracleV1 1.3.0 implementation at the pinned block (two providers), and its EIP-1967 admin slot names the OracleProxyFirewall."
+    },
+    {
+      "key": "liquidcollective-oracle-implementation",
+      "address": "0x2a0cD2854d1F20b93487f438012d7045e398880d",
+      "role": "implementation",
+      "storage": "liquidcollective-oracle",
+      "compilationTarget": "contracts/src/Oracle.1.sol:OracleV1",
+      "deployments": {
+        "file": "OracleV1_Implementation_1_3_0.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/OracleV1_Implementation_1_3_0.json (hardhat-deploy, /address, solc 0.8.34) of liquid-collective/liquid-collective-protocol at cd7007a2 (\"feat(abis) mainnet implementation artifacts\", branch chore/mainnet-upgrade; main lists the 1.2.1 implementations only). Implementation of the Oracle proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "liquidcollective-redeem-manager",
+      "address": "0x080b3a41390b357Ad7e8097644d1DEDf57AD3375",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "liquidcollective-redeem-manager-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/src/TUPProxy.sol:TUPProxy",
+      "deployments": {
+        "file": "RedeemManager_Proxy.json",
+        "key": "address"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x2fDeF0b5e87Cf840FfE46E3A5318b1d59960DfCd",
+          "note": "EIP-1967 admin slot: the RedeemManagerProxyFirewall (the TUPProxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as RedeemManager on the Liquid Collective docs Deployment Addresses page, Ethereum table, Mainnet column (https://docs.liquidcollective.io/eth/deployments, HTML copy read 2026-12-03, sha256 f9630e1a…edd42), and in deployments/mainnet/RedeemManager_Proxy.json (hardhat-deploy, /address) of liquid-collective/liquid-collective-protocol at cd7007a2 (branch chore/mainnet-upgrade). TUPProxy (OpenZeppelin TransparentUpgradeableProxy with a pause flag): its EIP-1967 implementation slot names the RedeemManagerV1 1.3.0 implementation at the pinned block (two providers), and its EIP-1967 admin slot names the RedeemManagerProxyFirewall."
+    },
+    {
+      "key": "liquidcollective-redeem-manager-implementation",
+      "address": "0xA56e13712436189f61aB9fDA1292b26Cf9FEf9F8",
+      "role": "implementation",
+      "storage": "liquidcollective-redeem-manager",
+      "compilationTarget": "contracts/src/RedeemManager.1.sol:RedeemManagerV1",
+      "deployments": {
+        "file": "RedeemManagerV1_Implementation_1_3_0.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/RedeemManagerV1_Implementation_1_3_0.json (hardhat-deploy, /address, solc 0.8.34) of liquid-collective/liquid-collective-protocol at cd7007a2 (\"feat(abis) mainnet implementation artifacts\", branch chore/mainnet-upgrade; main lists the 1.2.1 implementations only). Implementation of the RedeemManager proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "liquidcollective-el-fee-recipient",
+      "address": "0x7D16d2c4e96BCFC8f815E15b771aC847EcbDB48b",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "liquidcollective-el-fee-recipient-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/src/TUPProxy.sol:TUPProxy",
+      "deployments": {
+        "file": "ELFeeRecipient_Proxy.json",
+        "key": "address"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x8EE3fC0Bcd7B57429203751C5bE5fdf1AB8409f3",
+          "note": "EIP-1967 admin slot: the proxyAdministrator Safe 0x8EE3fC0B…09f3 (the TUPProxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as ELFeeRecipient on the Liquid Collective docs Deployment Addresses page, Ethereum table, Mainnet column (https://docs.liquidcollective.io/eth/deployments, HTML copy read 2026-12-03, sha256 f9630e1a…edd42), and in deployments/mainnet/ELFeeRecipient_Proxy.json (hardhat-deploy, /address) of liquid-collective/liquid-collective-protocol at cd7007a2 (branch chore/mainnet-upgrade). TUPProxy (OpenZeppelin TransparentUpgradeableProxy with a pause flag): its EIP-1967 implementation slot names the ELFeeRecipientV1 1.3.0 implementation at the pinned block (two providers), and its EIP-1967 admin slot names the proxyAdministrator Safe 0x8EE3fC0B…09f3."
+    },
+    {
+      "key": "liquidcollective-el-fee-recipient-implementation",
+      "address": "0xbdA8Cc728b0BC6fE634b9D26667f6Cf4b03f73AA",
+      "role": "implementation",
+      "storage": "liquidcollective-el-fee-recipient",
+      "compilationTarget": "contracts/src/ELFeeRecipient.1.sol:ELFeeRecipientV1",
+      "deployments": {
+        "file": "ELFeeRecipientV1_Implementation_1_3_0.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/ELFeeRecipientV1_Implementation_1_3_0.json (hardhat-deploy, /address, solc 0.8.34) of liquid-collective/liquid-collective-protocol at cd7007a2 (\"feat(abis) mainnet implementation artifacts\", branch chore/mainnet-upgrade; main lists the 1.2.1 implementations only). Implementation of the ELFeeRecipient proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "liquidcollective-coverage-fund",
+      "address": "0x32Aac358b627B9FEaa971CC33304027A41e49a81",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "liquidcollective-coverage-fund-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/src/TUPProxy.sol:TUPProxy",
+      "deployments": {
+        "file": "CoverageFund_Proxy.json",
+        "key": "address"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x8EE3fC0Bcd7B57429203751C5bE5fdf1AB8409f3",
+          "note": "EIP-1967 admin slot: the proxyAdministrator Safe 0x8EE3fC0B…09f3 (the TUPProxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as CoverageFund on the Liquid Collective docs Deployment Addresses page, Ethereum table, Mainnet column (https://docs.liquidcollective.io/eth/deployments, HTML copy read 2026-12-03, sha256 f9630e1a…edd42), and in deployments/mainnet/CoverageFund_Proxy.json (hardhat-deploy, /address) of liquid-collective/liquid-collective-protocol at cd7007a2 (branch chore/mainnet-upgrade). TUPProxy (OpenZeppelin TransparentUpgradeableProxy with a pause flag): its EIP-1967 implementation slot names the CoverageFundV1 1.3.0 implementation at the pinned block (two providers), and its EIP-1967 admin slot names the proxyAdministrator Safe 0x8EE3fC0B…09f3."
+    },
+    {
+      "key": "liquidcollective-coverage-fund-implementation",
+      "address": "0xd4067A7d6b3E0FEC19307e7B89b4FC38867765E3",
+      "role": "implementation",
+      "storage": "liquidcollective-coverage-fund",
+      "compilationTarget": "contracts/src/CoverageFund.1.sol:CoverageFundV1",
+      "deployments": {
+        "file": "CoverageFundV1_Implementation_1_3_0.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/CoverageFundV1_Implementation_1_3_0.json (hardhat-deploy, /address, solc 0.8.34) of liquid-collective/liquid-collective-protocol at cd7007a2 (\"feat(abis) mainnet implementation artifacts\", branch chore/mainnet-upgrade; main lists the 1.2.1 implementations only). Implementation of the CoverageFund proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "liquidcollective-withdraw",
+      "address": "0x0AFd81862eEA47322Cf85Db39D3D07e8A3c25154",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "liquidcollective-withdraw-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/src/TUPProxy.sol:TUPProxy",
+      "deployments": {
+        "file": "Withdraw_Proxy.json",
+        "key": "address"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x8EE3fC0Bcd7B57429203751C5bE5fdf1AB8409f3",
+          "note": "EIP-1967 admin slot: the proxyAdministrator Safe 0x8EE3fC0B…09f3 (the TUPProxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as Withdraw on the Liquid Collective docs Deployment Addresses page, Ethereum table, Mainnet column (https://docs.liquidcollective.io/eth/deployments, HTML copy read 2026-12-03, sha256 f9630e1a…edd42), and in deployments/mainnet/Withdraw_Proxy.json (hardhat-deploy, /address) of liquid-collective/liquid-collective-protocol at cd7007a2 (branch chore/mainnet-upgrade). TUPProxy (OpenZeppelin TransparentUpgradeableProxy with a pause flag): its EIP-1967 implementation slot names the WithdrawV1 1.3.0 implementation at the pinned block (two providers), and its EIP-1967 admin slot names the proxyAdministrator Safe 0x8EE3fC0B…09f3."
+    },
+    {
+      "key": "liquidcollective-withdraw-implementation",
+      "address": "0x0C3C4B761AB0d6fF500bC9a49f5EA2F7b79Af4f6",
+      "role": "implementation",
+      "storage": "liquidcollective-withdraw",
+      "compilationTarget": "contracts/src/Withdraw.1.sol:WithdrawV1",
+      "deployments": {
+        "file": "WithdrawV1_Implementation_1_3_0.json",
+        "key": "address"
+      },
+      "deploymentNote": "Listed in deployments/mainnet/WithdrawV1_Implementation_1_3_0.json (hardhat-deploy, /address, solc 0.8.34) of liquid-collective/liquid-collective-protocol at cd7007a2 (\"feat(abis) mainnet implementation artifacts\", branch chore/mainnet-upgrade; main lists the 1.2.1 implementations only). Implementation of the Withdraw proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "liquidcollective-firewall",
+      "address": "0xd745A68c705F5aa75DFf528540678288ed2aD9eE",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "contracts/src/Firewall.sol:Firewall",
+      "deployments": {
+        "file": "RiverFirewall.json",
+        "key": "address"
+      },
+      "sameSource": [
+        {
+          "address": "0x3A5b4db174a3CC17d8cE40C5B04272737195151b",
+          "deployments": {
+            "file": "RiverProxyFirewall.json",
+            "key": "address"
+          },
+          "note": "RiverProxyFirewall 0x3A5b4db174a3CC17d8cE40C5B04272737195151b: listed in deployments/mainnet/RiverProxyFirewall.json at cd7007a2; its destination() names the river proxy and it is the EIP-1967 proxy admin of River at the pinned block (two providers)"
+        },
+        {
+          "address": "0xF1b958564edF538dDa1302D3D81eB58eE204B87F",
+          "deployments": {
+            "file": "AllowlistFirewall.json",
+            "key": "address"
+          },
+          "note": "AllowlistFirewall 0xF1b958564edF538dDa1302D3D81eB58eE204B87F: listed in deployments/mainnet/AllowlistFirewall.json at cd7007a2; its destination() names the allowlist proxy and it is the governor-facing admin of Allowlist (getAdmin) at the pinned block (two providers)"
+        },
+        {
+          "address": "0x854e42A12ed8BBAFb75f99D4a1499e219947C70a",
+          "deployments": {
+            "file": "AllowlistProxyFirewall.json",
+            "key": "address"
+          },
+          "note": "AllowlistProxyFirewall 0x854e42A12ed8BBAFb75f99D4a1499e219947C70a: listed in deployments/mainnet/AllowlistProxyFirewall.json at cd7007a2; its destination() names the allowlist proxy and it is the EIP-1967 proxy admin of Allowlist at the pinned block (two providers)"
+        },
+        {
+          "address": "0xAF5ae0768291C4ADC57Cb7e1482F336b4Faa4291",
+          "deployments": {
+            "file": "OperatorsRegistryFirewall.json",
+            "key": "address"
+          },
+          "note": "OperatorsRegistryFirewall 0xAF5ae0768291C4ADC57Cb7e1482F336b4Faa4291: listed in deployments/mainnet/OperatorsRegistryFirewall.json at cd7007a2; its destination() names the operators-registry proxy and it is the governor-facing admin of OperatorsRegistry (getAdmin) at the pinned block (two providers)"
+        },
+        {
+          "address": "0x1d1FD2d8C87Fed864708bbab84c2Da54254F5a12",
+          "deployments": {
+            "file": "OperatorsRegistryProxyFirewall.json",
+            "key": "address"
+          },
+          "note": "OperatorsRegistryProxyFirewall 0x1d1FD2d8C87Fed864708bbab84c2Da54254F5a12: listed in deployments/mainnet/OperatorsRegistryProxyFirewall.json at cd7007a2; its destination() names the operators-registry proxy and it is the EIP-1967 proxy admin of OperatorsRegistry at the pinned block (two providers)"
+        },
+        {
+          "address": "0x9842a4eF1968b7FCb0eB970D6B9840Cd061f2Ab7",
+          "deployments": {
+            "file": "OracleFirewall.json",
+            "key": "address"
+          },
+          "note": "OracleFirewall 0x9842a4eF1968b7FCb0eB970D6B9840Cd061f2Ab7: listed in deployments/mainnet/OracleFirewall.json at cd7007a2; its destination() names the oracle proxy and it is the governor-facing admin of Oracle (getAdmin) at the pinned block (two providers)"
+        },
+        {
+          "address": "0x1FeA87DbC20f8c4846Ac7d69f48d379Da8BE91f2",
+          "deployments": {
+            "file": "OracleProxyFirewall.json",
+            "key": "address"
+          },
+          "note": "OracleProxyFirewall 0x1FeA87DbC20f8c4846Ac7d69f48d379Da8BE91f2: listed in deployments/mainnet/OracleProxyFirewall.json at cd7007a2; its destination() names the oracle proxy and it is the EIP-1967 proxy admin of Oracle at the pinned block (two providers)"
+        },
+        {
+          "address": "0x2fDeF0b5e87Cf840FfE46E3A5318b1d59960DfCd",
+          "deployments": {
+            "file": "RedeemManagerProxyFirewall.json",
+            "key": "address"
+          },
+          "note": "RedeemManagerProxyFirewall 0x2fDeF0b5e87Cf840FfE46E3A5318b1d59960DfCd: listed in deployments/mainnet/RedeemManagerProxyFirewall.json at cd7007a2; its destination() names the redeem-manager proxy and it is the EIP-1967 proxy admin of RedeemManager at the pinned block (two providers)"
+        }
+      ],
+      "deploymentNote": "RiverFirewall: listed in deployments/mainnet/RiverFirewall.json (hardhat-deploy, /address) of liquid-collective/liquid-collective-protocol at cd7007a2. Firewall forwards (CALL, not DELEGATECALL) admin calls to its immutable destination: the admin may call every function, the executor only the selectors allowExecutor enabled. River.getAdmin() names this Firewall at the pinned block (two providers). The eight other Firewalls (sameSource) deploy the same verified source with another destination; they are the admins of the core proxies or implementations at the pinned block. Not on the docs Deployment Addresses page, which lists proxies only."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "liquidcollective-river",
+      "abiKey": "liquidcollective-river-implementation",
+      "method": "getOracle",
+      "expectKey": "liquidcollective-oracle",
+      "note": "River.getOracle() names the oracle proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-river",
+      "abiKey": "liquidcollective-river-implementation",
+      "method": "getOperatorsRegistry",
+      "expectKey": "liquidcollective-operators-registry",
+      "note": "River.getOperatorsRegistry() names the operators-registry proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-river",
+      "abiKey": "liquidcollective-river-implementation",
+      "method": "getAllowlist",
+      "expectKey": "liquidcollective-allowlist",
+      "note": "River.getAllowlist() names the allowlist proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-river",
+      "abiKey": "liquidcollective-river-implementation",
+      "method": "getRedeemManager",
+      "expectKey": "liquidcollective-redeem-manager",
+      "note": "River.getRedeemManager() names the redeem-manager proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-river",
+      "abiKey": "liquidcollective-river-implementation",
+      "method": "getELFeeRecipient",
+      "expectKey": "liquidcollective-el-fee-recipient",
+      "note": "River.getELFeeRecipient() names the el-fee-recipient proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-river",
+      "abiKey": "liquidcollective-river-implementation",
+      "method": "getCoverageFund",
+      "expectKey": "liquidcollective-coverage-fund",
+      "note": "River.getCoverageFund() names the coverage-fund proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-withdraw",
+      "abiKey": "liquidcollective-withdraw-implementation",
+      "method": "getRiver",
+      "expectKey": "liquidcollective-river",
+      "note": "getRiver() names the River proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-redeem-manager",
+      "abiKey": "liquidcollective-redeem-manager-implementation",
+      "method": "getRiver",
+      "expectKey": "liquidcollective-river",
+      "note": "getRiver() names the River proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-operators-registry",
+      "abiKey": "liquidcollective-operators-registry-implementation",
+      "method": "getRiver",
+      "expectKey": "liquidcollective-river",
+      "note": "getRiver() names the River proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-oracle",
+      "abiKey": "liquidcollective-oracle-implementation",
+      "method": "getRiver",
+      "expectKey": "liquidcollective-river",
+      "note": "getRiver() names the River proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-river",
+      "abiKey": "liquidcollective-river-implementation",
+      "method": "getAdmin",
+      "expect": "0xd745A68c705F5aa75DFf528540678288ed2aD9eE",
+      "note": "getAdmin() (Administrable) names its Firewall"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-allowlist",
+      "abiKey": "liquidcollective-allowlist-implementation",
+      "method": "getAdmin",
+      "expect": "0xF1b958564edF538dDa1302D3D81eB58eE204B87F",
+      "note": "getAdmin() (Administrable) names its Firewall"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-operators-registry",
+      "abiKey": "liquidcollective-operators-registry-implementation",
+      "method": "getAdmin",
+      "expect": "0xAF5ae0768291C4ADC57Cb7e1482F336b4Faa4291",
+      "note": "getAdmin() (Administrable) names its Firewall"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-oracle",
+      "abiKey": "liquidcollective-oracle-implementation",
+      "method": "getAdmin",
+      "expect": "0x9842a4eF1968b7FCb0eB970D6B9840Cd061f2Ab7",
+      "note": "getAdmin() (Administrable) names its Firewall"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-firewall",
+      "method": "destination",
+      "expectKey": "liquidcollective-river",
+      "note": "RiverFirewall.destination() names the river proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-firewall",
+      "method": "destination",
+      "expectKey": "liquidcollective-river",
+      "note": "RiverProxyFirewall.destination() names the river proxy",
+      "at": "0x3A5b4db174a3CC17d8cE40C5B04272737195151b"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-firewall",
+      "method": "destination",
+      "expectKey": "liquidcollective-allowlist",
+      "note": "AllowlistFirewall.destination() names the allowlist proxy",
+      "at": "0xF1b958564edF538dDa1302D3D81eB58eE204B87F"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-firewall",
+      "method": "destination",
+      "expectKey": "liquidcollective-allowlist",
+      "note": "AllowlistProxyFirewall.destination() names the allowlist proxy",
+      "at": "0x854e42A12ed8BBAFb75f99D4a1499e219947C70a"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-firewall",
+      "method": "destination",
+      "expectKey": "liquidcollective-operators-registry",
+      "note": "OperatorsRegistryFirewall.destination() names the operators-registry proxy",
+      "at": "0xAF5ae0768291C4ADC57Cb7e1482F336b4Faa4291"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-firewall",
+      "method": "destination",
+      "expectKey": "liquidcollective-operators-registry",
+      "note": "OperatorsRegistryProxyFirewall.destination() names the operators-registry proxy",
+      "at": "0x1d1FD2d8C87Fed864708bbab84c2Da54254F5a12"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-firewall",
+      "method": "destination",
+      "expectKey": "liquidcollective-oracle",
+      "note": "OracleFirewall.destination() names the oracle proxy",
+      "at": "0x9842a4eF1968b7FCb0eB970D6B9840Cd061f2Ab7"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-firewall",
+      "method": "destination",
+      "expectKey": "liquidcollective-oracle",
+      "note": "OracleProxyFirewall.destination() names the oracle proxy",
+      "at": "0x1FeA87DbC20f8c4846Ac7d69f48d379Da8BE91f2"
+    },
+    {
+      "kind": "call",
+      "contract": "liquidcollective-firewall",
+      "method": "destination",
+      "expectKey": "liquidcollective-redeem-manager",
+      "note": "RedeemManagerProxyFirewall.destination() names the redeem-manager proxy",
+      "at": "0x2fDeF0b5e87Cf840FfE46E3A5318b1d59960DfCd"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "TLC (Liquid Collective governance token) 0xb5Fe6946…9632, its TLCProxyFirewall and the TLC_GlobalUnlockSchedule migrations",
+      "reason": "Governance token with vesting, outside the LsETH staking contracts of the version boundary; the Certora March 2026 review lists TLC.1.sol as out of scope."
+    },
+    {
+      "item": "ProtocolMetrics 0xf19345Ea…c7d4 (proxy) and its implementation",
+      "reason": "Read-only metrics contract on the docs page, outside the eight staking contracts of the version boundary."
+    },
+    {
+      "item": "WLSETH and the LsETH L2 tokens (Base, Linea, Zircuit) and the PendleLsETHSY adapter",
+      "reason": "WLSETH is not deployed on Ethereum mainnet (docs page); the L2 tokens are on other chains; the Pendle adapter is Pendle code."
+    },
+    {
+      "item": "Earlier implementations (0.4.0 to 1.2.1) in deployments/mainnet",
+      "reason": "No proxy names them at the pinned block."
+    },
+    {
+      "item": "proxyAdministrator and governor Safe accounts (0x8EE3fC0B…09f3, 0xE3208Aa9…b3a5) and the executor",
+      "reason": "Multisig and operator accounts, not protocol code."
+    },
+    {
+      "item": "Hoodi testnet deployments",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the eight staking contracts of the Liquid Collective docs Deployment Addresses page (River, OperatorsRegistry, Oracle, Allowlist, CoverageFund, Withdraw, ELFeeRecipient, RedeemManager): each TUPProxy and the 1.3.0 implementation its EIP-1967 slot names at the pinned block, plus the nine Firewall contracts that are the admins of those proxies and implementations at the pinned block.",
+    "The docs page states \"Current protocol version: v1.2.1\"; the implementations at the pinned block are the 1.3.0 builds (solc 0.8.34) of deployments/mainnet/*_Implementation_1_3_0.json at cd7007a2 on branch chore/mainnet-upgrade.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

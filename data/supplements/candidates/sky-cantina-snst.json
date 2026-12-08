@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-sky-cantina-snst",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/sky-ecosystem/sdai/79812602f210731bd4fba5e14e84ea2e27588563/audit/20240703-cantina-report-maker-snst.pdf",
+  "publisher": "sky-ecosystem/sdai",
+  "fetchedAt": "2026-11-21T22:00:00Z",
+  "contentSha256": "a76b36c39d0084a389b66ccfc6dd63afd1f96563fef069448f276899ed751878",
+  "etag": "\"2f1e6a4e32386cc7c87c84f1535012ad2c09a6d4549857f73d1b5d9ca79690b7\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": "github:sky-ecosystem/sdai audit folder"
+ },
+ "report": {
+  "title": "Maker DAO: SNST Security Review",
+  "firmName": "Cantina",
+  "publishedAt": "2024-07-03",
+  "reportUri": "https://raw.githubusercontent.com/sky-ecosystem/sdai/79812602f210731bd4fba5e14e84ea2e27588563/audit/20240703-cantina-report-maker-snst.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/sky-ecosystem/sdai",
+  "reviewedCommit": "3d0a270536d1adab591a1b38be8018040fbb50b2",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "sky-cantina-snst-scope-susds",
+   "kind": "included_contract",
+   "target": "src/SUsds.sol:SUsds",
+   "statement": "The report's 3.1.1 names SNst.sol. The deployed file was renamed after the review.",
+   "sourceLocation": {
+    "documentSha256": "a76b36c39d0084a389b66ccfc6dd63afd1f96563fef069448f276899ed751878",
+    "locator": "page:5;section:3.1.1",
+    "page": 5,
+    "quote": "Context: SNst.sol#L202-L204",
+    "quoteSha256": "b2f94e6b7db68ea327a8f1904d000d376488fb7d78d094ab3f9b0bacbe8b7d70"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The report's findings target SNst.sol (3.1.1 cites SNst.sol#L202-L204); Cantina reviewed sdai/tree/snst at 47bfad40 and the fixes at 3d0a2705. SNst.sol was renamed SUsds.sol; after the renames nsr→ssr, Nst→Usds (identifiers only; strings left as written), the deployed file has the same code as the reviewed file; 36 normalized statements differ in string literals only (the token name, the symbol, revert messages, the governance key \"nsr\" (now \"ssr\"))."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the protocol's GitHub audit folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Report text names the reviewed commits; no deterministic build of them has been linked to the deployment.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "The report states no scope exclusions.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-21 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

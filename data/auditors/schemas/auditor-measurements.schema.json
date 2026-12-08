@@ -1,0 +1,741 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POA auditor measurements v1",
+  "description": "Per-engagement findings, fix status and later issues read from cited report spans (plan D1-D7). Every number is a count of cited records; nothing here is a detection score and nothing here changes a verdict. Uses only the keywords implemented by .agents/skills/poa-evidence-collector/scripts/validate_candidate.py (load_schema + schema_errors). Cross-file rules M1-M8 live in validate.ts and manifests/build/measurements.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "generator",
+    "rule",
+    "searchedAt",
+    "sources",
+    "issueSources",
+    "engagements"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "poa-auditor-measurements-v1"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generator": {
+      "$ref": "#/$defs/generator"
+    },
+    "rule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "searchedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Date (YYYY-MM-DD) of the later-issue search; null before any search."
+    },
+    "sources": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "issueSources": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/issueSource"
+      }
+    },
+    "engagements": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/engagement"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Lowercase hex SHA-256."
+    },
+    "sha256OrNull": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Lowercase hex SHA-256, or null."
+    },
+    "commitOrNull": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$",
+      "description": "Full immutable Git commit, or null when the source states none."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "locator",
+        "page",
+        "quote",
+        "quoteSha256",
+        "candidatePath",
+        "claimId"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locator returned by collect.py cite: page:N[;section:S] or uri:https://...#Lx[-Ly]."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoteSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file holding the same claim, when one exists."
+        },
+        "claimId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional label of what this citation supports (for example type, period, date, reviewers, scope, H-01). Added at integration for the collection track's metadata citations."
+        }
+      },
+      "description": "Exact span from a stored document, produced by collect.py cite. Same fields as a candidate claim's sourceLocation."
+    },
+    "citationOrNull": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "locator",
+        "page",
+        "quote",
+        "quoteSha256",
+        "candidatePath",
+        "claimId"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locator returned by collect.py cite: page:N[;section:S] or uri:https://...#Lx[-Ly]."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoteSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file holding the same claim, when one exists."
+        },
+        "claimId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional label of what this citation supports (for example type, period, date, reviewers, scope, H-01). Added at integration for the collection track's metadata citations."
+        }
+      },
+      "description": "Exact span from a stored document, produced by collect.py cite. Same fields as a candidate claim's sourceLocation."
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "version",
+        "evidenceStore"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceStore": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Always POA_EVIDENCE_STORE; never a secret."
+        }
+      }
+    },
+    "validationOrNull": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "valid",
+        "gates",
+        "blockers",
+        "command",
+        "validatedAt"
+      ],
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "gates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "SCHEMA",
+            "INVARIANT",
+            "G0",
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5",
+            "G6",
+            "G7"
+          ],
+          "properties": {
+            "SCHEMA": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "INVARIANT": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G0": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G1": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G2": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G3": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G4": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G5": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G6": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            },
+            "G7": {
+              "enum": [
+                "passed",
+                "failed",
+                "blocked",
+                "not_applicable"
+              ]
+            }
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact validate_candidate.py --json --document <blob> --text <txt> <candidate> command run."
+        },
+        "validatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "name",
+        "kind",
+        "url",
+        "query",
+        "fetchedAt",
+        "contentSha256",
+        "protocolIds",
+        "resultCount",
+        "notes"
+      ],
+      "properties": {
+        "sourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "later_audit",
+            "contest",
+            "exploit_database",
+            "bug_bounty",
+            "advisory",
+            "post_mortem"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "query": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "contentSha256": {
+          "$ref": "#/$defs/sha256OrNull"
+        },
+        "protocolIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "resultCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "description": "One searched source (plan D5): what was searched, when, and the SHA-256 of the fetched content."
+    },
+    "issueSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "url",
+        "publisher",
+        "kind",
+        "title",
+        "fetchedAt",
+        "candidatePath",
+        "validation"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "post_mortem",
+            "exploit_writeup",
+            "disclosure",
+            "later_audit",
+            "advisory"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "candidatePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validation": {
+          "$ref": "#/$defs/validationOrNull"
+        }
+      },
+      "description": "A later-issue source document that is not in documents.v1.json, with its own validated candidate."
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "findingId",
+        "title",
+        "severityAsStated",
+        "statusAsStated",
+        "citation",
+        "statusCitation"
+      ],
+      "properties": {
+        "findingId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severityAsStated": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The report's own severity label, verbatim."
+        },
+        "statusAsStated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "description": "The report's own fix status label, verbatim; null when the report states none."
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "statusCitation": {
+          "$ref": "#/$defs/citationOrNull"
+        }
+      },
+      "description": "One finding of the engagement's own report."
+    },
+    "laterIssue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issueId",
+        "title",
+        "severityAsStated",
+        "sourceDocumentSha256",
+        "citation",
+        "affectedFiles",
+        "laterCommit",
+        "scope",
+        "commit",
+        "outcome",
+        "reason",
+        "reportedAs"
+      ],
+      "properties": {
+        "issueId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "severityAsStated": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceDocumentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "affectedFiles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "laterCommit": {
+          "$ref": "#/$defs/commitOrNull"
+        },
+        "scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "match",
+            "scopeFile",
+            "citation"
+          ],
+          "properties": {
+            "match": {
+              "type": "boolean"
+            },
+            "scopeFile": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "citation": {
+              "$ref": "#/$defs/citationOrNull"
+            }
+          }
+        },
+        "commit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "match",
+            "basis",
+            "citation"
+          ],
+          "properties": {
+            "match": {
+              "type": "boolean"
+            },
+            "basis": {
+              "enum": [
+                null,
+                "same_commit",
+                "stated_present_at_commit"
+              ]
+            },
+            "citation": {
+              "$ref": "#/$defs/citationOrNull"
+            }
+          }
+        },
+        "outcome": {
+          "enum": [
+            "attributed_miss",
+            "unattributed",
+            "reported_by_engagement"
+          ]
+        },
+        "reason": {
+          "enum": [
+            null,
+            "earlier_commit_not_stated",
+            "later_commit_not_stated",
+            "later_commit_differs",
+            "file_not_in_scope",
+            "scope_not_stated",
+            "different_code"
+          ]
+        },
+        "reportedAs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "description": "An issue found by another source. attributed_miss only when scope AND commit both match (rule)."
+    },
+    "engagement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "engagementId",
+        "state",
+        "notMeasuredReason",
+        "documentSha256",
+        "textExtractor",
+        "candidatePath",
+        "validation",
+        "findings",
+        "totalsCitation",
+        "searchedSourceIds",
+        "laterIssues",
+        "notes"
+      ],
+      "properties": {
+        "engagementId": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "measured",
+            "not_measured"
+          ]
+        },
+        "notMeasuredReason": {
+          "enum": [
+            null,
+            "no_report_text",
+            "report_text_unreadable",
+            "report_bytes_changed",
+            "results_not_held",
+            "no_findings_list"
+          ]
+        },
+        "documentSha256": {
+          "$ref": "#/$defs/sha256OrNull"
+        },
+        "textExtractor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "validation": {
+          "$ref": "#/$defs/validationOrNull"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "totalsCitation": {
+          "$ref": "#/$defs/citationOrNull"
+        },
+        "searchedSourceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "laterIssues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/laterIssue"
+          }
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "description": "The measurement of one engagement in engagements.v1.json."
+    }
+  }
+}

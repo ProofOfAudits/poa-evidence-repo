@@ -1,0 +1,236 @@
+{
+  "id": "safe",
+  "name": "Safe",
+  "versionTemplate": "Smart Account {value}",
+  "versionRead": {
+    "method": "VERSION",
+    "abiKey": "safe",
+    "to": "safe",
+    "expect": "1.4.1"
+  },
+  "deploymentSource": "https://github.com/safe-global/safe-deployments/tree/ca9cb0d2d5f5175fc8e41d579f356748d2bc1c62/src/assets/v1.4.1",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-safe-2026-11-21.json",
+  "deploymentRegistry": {
+    "repo": "safe-global/safe-deployments",
+    "commit": "ca9cb0d2d5f5175fc8e41d579f356748d2bc1c62",
+    "folder": "src/assets/v1.4.1",
+    "url": "https://github.com/safe-global/safe-deployments/tree/ca9cb0d2d5f5175fc8e41d579f356748d2bc1c62/src/assets/v1.4.1"
+  },
+  "contracts": [
+    {
+      "key": "safe",
+      "address": "0x41675C099F32341bf84BFc5382aF534df5C7461a",
+      "role": "singleton template",
+      "storage": "Per-account Safe proxy not selected",
+      "deployments": {
+        "file": "safe.json"
+      },
+      "compilationTarget": "contracts/Safe.sol:Safe",
+      "slotReads": [
+        {
+          "slot": "0x0",
+          "expect": "zero",
+          "note": "A singleton has no singleton pointer in slot 0"
+        }
+      ]
+    },
+    {
+      "key": "safe-l2",
+      "address": "0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+      "role": "singleton template",
+      "storage": "Per-account Safe proxy not selected",
+      "deployments": {
+        "file": "safe_l2.json"
+      },
+      "compilationTarget": "contracts/SafeL2.sol:SafeL2",
+      "slotReads": [
+        {
+          "slot": "0x0",
+          "expect": "zero",
+          "note": "A singleton has no singleton pointer in slot 0"
+        }
+      ]
+    },
+    {
+      "key": "safe-proxy-factory",
+      "address": "0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "file": "safe_proxy_factory.json"
+      },
+      "compilationTarget": "contracts/proxies/SafeProxyFactory.sol:SafeProxyFactory"
+    },
+    {
+      "key": "safe-proxy",
+      "address": "0x6a4bc6feb7f72b0d56a5f828b3455d4c96365992",
+      "role": "proxy class",
+      "storage": "Per-account SafeProxy storage; the sample instance is not a selected account",
+      "compilationTarget": "contracts/proxies/SafeProxy.sol:SafeProxy",
+      "proxyOf": "safe",
+      "proxyKind": "safe-singleton-slot0",
+      "singletons": [
+        "safe",
+        "safe-l2"
+      ],
+      "sampleNote": "Sample instance created by the 1.4.1 SafeProxyFactory for the Safe singleton (ProxyCreation event, block window 18940707-18950706). Every SafeProxy the factory creates has the same runtime code.",
+      "instances": {
+        "factory": "safe-proxy-factory",
+        "event": "ProxyCreation(address,address)",
+        "indexedProxy": true,
+        "fromBlock": 17440707
+      }
+    },
+    {
+      "key": "safe-compatibility-fallback-handler",
+      "address": "0xfd0732Dc9E303f09fCEf3a7388Ad10A83459Ec99",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "file": "compatibility_fallback_handler.json"
+      },
+      "compilationTarget": "contracts/handler/CompatibilityFallbackHandler.sol:CompatibilityFallbackHandler",
+      "routingNote": "Default fallback handler: a Safe account forwards unknown calls to it with CALL, appending the original sender."
+    },
+    {
+      "key": "safe-token-callback-handler",
+      "address": "0xeDCF620325E82e3B9836eaaeFdc4283E99Dd7562",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/handler/TokenCallbackHandler.sol:TokenCallbackHandler",
+      "deploymentNote": "Deployed by the v1.4.1 deploy script (https://github.com/safe-global/safe-smart-account/blob/bf943f80fec5ac647159d26161446ac5d716a294/src/deploy/deploy_handlers.ts) at block 17440631; not listed in safe-deployments v1.4.1."
+    },
+    {
+      "key": "safe-multi-send",
+      "address": "0x38869bf66a61cF6bDB996A6aE40D5853Fd43B526",
+      "role": "direct contract",
+      "storage": "Safe account storage (DELEGATECALL)",
+      "deployments": {
+        "file": "multi_send.json"
+      },
+      "compilationTarget": "contracts/libraries/MultiSend.sol:MultiSend",
+      "routingNote": "The Safe account (a SafeProxy instance) calls this contract with DELEGATECALL; its functions then run in the account's storage."
+    },
+    {
+      "key": "safe-multi-send-call-only",
+      "address": "0x9641d764fc13c8B624c04430C7356C1C7C8102e2",
+      "role": "direct contract",
+      "storage": "Safe account storage (DELEGATECALL)",
+      "deployments": {
+        "file": "multi_send_call_only.json"
+      },
+      "compilationTarget": "contracts/libraries/MultiSendCallOnly.sol:MultiSendCallOnly",
+      "routingNote": "The Safe account (a SafeProxy instance) calls this contract with DELEGATECALL; its functions then run in the account's storage."
+    },
+    {
+      "key": "safe-sign-message-lib",
+      "address": "0xd53cd0aB83D845Ac265BE939c57F53AD838012c9",
+      "role": "direct contract",
+      "storage": "Safe account storage (DELEGATECALL)",
+      "deployments": {
+        "file": "sign_message_lib.json"
+      },
+      "compilationTarget": "contracts/libraries/SignMessageLib.sol:SignMessageLib",
+      "routingNote": "The Safe account (a SafeProxy instance) calls this contract with DELEGATECALL; its functions then run in the account's storage."
+    },
+    {
+      "key": "safe-create-call",
+      "address": "0x9b35Af71d77eaf8d7e40252370304687390A1A52",
+      "role": "direct contract",
+      "storage": "Safe account storage (DELEGATECALL)",
+      "deployments": {
+        "file": "create_call.json"
+      },
+      "compilationTarget": "contracts/libraries/CreateCall.sol:CreateCall",
+      "routingNote": "The Safe account (a SafeProxy instance) calls this contract with DELEGATECALL; its functions then run in the account's storage."
+    },
+    {
+      "key": "safe-simulate-tx-accessor",
+      "address": "0x3d4BA2E0884aa488718476ca2FB8Efc291A46199",
+      "role": "direct contract",
+      "storage": "Safe account storage (DELEGATECALL)",
+      "deployments": {
+        "file": "simulate_tx_accessor.json"
+      },
+      "compilationTarget": "contracts/accessors/SimulateTxAccessor.sol:SimulateTxAccessor",
+      "routingNote": "Called by DELEGATECALL through StorageAccessible.simulateAndRevert of a Safe account; simulate() only allows DELEGATECALL."
+    },
+    {
+      "key": "safe-migration",
+      "address": "0x526643F69b81B008F46d95CD5ced5eC0edFFDaC6",
+      "role": "direct contract",
+      "storage": "Safe account storage (DELEGATECALL)",
+      "deployments": {
+        "file": "safe_migration.json"
+      },
+      "compilationTarget": "contracts/libraries/SafeMigration.sol:SafeMigration",
+      "routingNote": "The Safe account (a SafeProxy instance) calls this contract with DELEGATECALL; its functions then run in the account's storage."
+    },
+    {
+      "key": "safe-to-l2-migration",
+      "address": "0xfF83F6335d8930cBad1c0D439A841f01888D9f69",
+      "role": "direct contract",
+      "storage": "Safe account storage (DELEGATECALL)",
+      "deployments": {
+        "file": "safe_to_l2_migration.json"
+      },
+      "compilationTarget": "contracts/libraries/SafeToL2Migration.sol:SafeToL2Migration",
+      "routingNote": "The Safe account (a SafeProxy instance) calls this contract with DELEGATECALL; its functions then run in the account's storage."
+    },
+    {
+      "key": "safe-to-l2-setup",
+      "address": "0xBD89A1CE4DDe368FFAB0eC35506eEcE0b1fFdc54",
+      "role": "direct contract",
+      "storage": "Safe account storage (DELEGATECALL)",
+      "deployments": {
+        "file": "safe_to_l2_setup.json"
+      },
+      "compilationTarget": "contracts/libraries/SafeToL2Setup.sol:SafeToL2Setup",
+      "routingNote": "Called by DELEGATECALL from Safe.setup (the setup \"to\" target) of a new Safe account."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "safe-l2",
+      "method": "VERSION",
+      "expect": "1.4.1"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Individual Safe accounts (SafeProxy instances)",
+      "reason": "Per-account. The SafeProxy class is one entry (safe-proxy), with the instance count from SafeProxyFactory ProxyCreation events."
+    },
+    {
+      "item": "SafeProxy instances created by other factories (for example the 1.3.0 factory) whose slot 0 now names a 1.4.1 singleton",
+      "reason": "Not created by the 1.4.1 SafeProxyFactory, so not counted."
+    },
+    {
+      "item": "Modules, guards and fallback handlers other than the 1.4.1 handlers",
+      "reason": "Chosen per account; not part of the safe-deployments v1.4.1 set."
+    },
+    {
+      "item": "zkSync and other non-canonical deployments listed in safe-deployments",
+      "reason": "Ethereum mainnet canonical addresses only."
+    }
+  ],
+  "limitations": [
+    "Safe and SafeL2 are singleton templates. A Safe account is a SafeProxy that keeps its singleton address in storage slot 0 and forwards every call to it with DELEGATECALL; owners, threshold, modules, guard and fallback handler are per-account state and need a specific account address.",
+    "The safe-proxy entry is the SafeProxy class: its source and runtime come from one sample instance, and every proxy the 1.4.1 SafeProxyFactory creates has the same runtime code. The instance count comes from ProxyCreation events read from one provider (the free drpc plan limits eth_getLogs to 100 blocks), not from two.",
+    "MultiSend, MultiSendCallOnly, SignMessageLib, CreateCall, SimulateTxAccessor, SafeMigration, SafeToL2Migration and SafeToL2Setup are called by DELEGATECALL from a Safe account, so their functions run in that account's storage.",
+    "TokenCallbackHandler is deployed by the v1.4.1 deploy script but is not listed in safe-deployments v1.4.1.",
+    "The Ackee report reviewed 1.4.0 (commit eb93dbb, fix review cb4b2b1). 1.4.1 changes one line in ModuleManager (PR #572, not re-audited according to Safe) and the VERSION string. Reports on 1.3.0 are credited only for files whose 1.4.1 code is the same apart from comments and formatting.",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "supersedes": [
+    {
+      "buildId": "b5093b03bbdc39729df554637ab42ac3223d0a01bf4b3cfc4df06271274c524d",
+      "dataUrl": "/evidence/catalog/safe-b5093b03bbdc3972.json",
+      "reason": "Singleton-only build (1 contract, 32 functions); superseded by the full Safe 1.4.1 build of 2026-11-21, kept for history"
+    }
+  ]
+}

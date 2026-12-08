@@ -1,0 +1,617 @@
+{
+  "id": "fluid",
+  "name": "Fluid (Instadapp)",
+  "version": "Ethereum · Liquidity layer, Lending (fTokens) and Vault T1 (Instadapp/fluid-contracts-public deployments/deployments.md)",
+  "deploymentSource": "https://github.com/Instadapp/fluid-contracts-public/blob/404d73f91e6806f881f8dabeb30494f93f9e99b7/deployments/deployments.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-fluid-2026-11-28.json",
+  "deploymentDoc": {
+    "repo": "Instadapp/fluid-contracts-public",
+    "commit": "404d73f91e6806f881f8dabeb30494f93f9e99b7",
+    "file": "deployments/deployments.md",
+    "sha256": "b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c"
+  },
+  "reportSummary": "reports/fluid-mixbytes-liquidity-2025-12.summary.json",
+  "reportBindingPath": "(?!)",
+  "notIncluded": [
+    {
+      "item": "Fluid DEX (DexFactory 0x91716c4eda1fb55e84bf8b4c7085f84285c19085, DexT1 pools, their admin, shift and operation modules), DEX resolvers and Fluid DEX Lite (FluidDexLite 0xbbcb91440523216e2b87052a99f69c604a7b6e00, deprecated in deployments.md)",
+      "reason": "Fluid DEX is a separate DefiLlama product and outside this version boundary (plan Decision 4)."
+    },
+    {
+      "item": "Smart vaults T2, T3 and T4 (VaultT2/T3/T4 Admin, Secondary/Operate modules and DeploymentLogic, and their 80 vaults of the VaultFactory enumeration)",
+      "reason": "Smart collateral and smart debt vaults built on Fluid DEX, outside this version boundary (plan Decision 4); recorded in the enumeration as members outside every class."
+    },
+    {
+      "item": "Earlier VaultT1 code versions: vaults 1-10 (v1.0.0, admin 0x8730d7a5af435678b2686289eeb6a74a042081e6, secondary 0x836580dc0b1ff9351c58c173cd1da8b31a536733) and the 51 vaults of v1.1.0 (secondary 0xbd6c8ee7cb9a13333e043c4d5fcf3ac125f7f890)",
+      "reason": "Other code than the vaults the current VaultT1DeploymentLogic deploys (plan Decision 4 names that logic and its modules); recorded in the enumeration as members outside every class."
+    },
+    {
+      "item": "FluidLiquidityDummyImpl 0xCc331daf69752BEcE3DC98dBC63eAcd5092266A2",
+      "reason": "ABI-only contract kept in the proxy's EIP-1967 slot; the infinite proxy never calls it (read as a slot and getDummyImplementation())."
+    },
+    {
+      "item": "Resolvers (LiquidityResolver, LendingResolver, VaultResolver, VaultT1Resolver, VaultPositionsResolver, VaultLiquidationResolver, VaultTicksBranchesResolver, RevenueResolver, StakingRewardsResolver, StakingMerkleResolver, StETHResolver, SmartLendingResolver)",
+      "reason": "Read-only helpers for frontends that the core contracts never call (plan Decision 4)."
+    },
+    {
+      "item": "Reserve contract (ReserveContractProxy 0x264786ef916af64a1db19f513f24a3681734ce92 and its implementation and auth handler), the fToken rebalancer",
+      "reason": "Treasury and rebalancing contract outside this version boundary (plan Decision 4)."
+    },
+    {
+      "item": "Config handlers and auths (RatesAuth, LimitsAuth, PauseAuth, CollectRevenueAuth, WithdrawLimitAuth, LiquidityTokenAuth, VaultFeeRewardsAuth, PaybackOnBehalfAuth, ListTokenAuth, VaultFactoryOwner, buffer rate, Ethena rate, max borrow, liquidity config and expand percent handlers), the FluidTimelockController and the team multisig",
+      "reason": "Governance-side tools that hold an auth role on Liquidity or the factories; outside this version boundary."
+    },
+    {
+      "item": "Oracles and center prices (oracleV1_DEPRECATED, oracleV2, contract rates) and the vault rewards and lending staking rewards contracts",
+      "reason": "Per-market price and incentive contracts outside this version boundary (plan Decision 4 names the Lending rewards rate model only)."
+    },
+    {
+      "item": "Merkle distributors, stETH protocol (StETHQueue), Fluid Lite (iETHv2), smart lending (SmartLendingFactory, fSL tokens), the Fluid wallet, WETH wrappers, buyback and liquidation periphery, deployers (DeployerFactory, MiniDeployer, SStore2Deployer)",
+      "reason": "Other products and periphery, outside this version boundary (plan Decision 4)."
+    },
+    {
+      "item": "Deployments on Arbitrum, Base, Polygon, Plasma, BNB and Sui",
+      "reason": "Other chains; this build is Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the Fluid Liquidity layer, Lending and Vault T1 on Ethereum as listed in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c): FluidLiquidityProxy and the four modules its getSigsImplementation(bytes4) names at the pinned block (admin, user, rollback and Zircuit transfer modules, selector-routed facets), LendingFactory, the fToken and native-underlying fToken classes of LendingFactory.allTokens(), the lending rewards rate model fUSDC and fUSDT name, VaultFactory, the current VaultT1DeploymentLogic with its VaultT1Admin and VaultT1Secondary, and the VaultT1 vaults those modules serve.",
+    "fTokens and VaultT1 vaults are instance classes: each entry is one sample, and an instance is a listed address whose runtime equals the sample's outside its immutable ranges (two providers at the pinned block). The VaultFactory lists 182 vaults (getVaultAddress(1..182)); 41 have the current VaultT1 code; the other 141 (earlier VaultT1 versions and smart vaults T2-T4) are recorded as outside every class.",
+    "The audit reports state their reviewed commits in Instadapp/fluid-contracts, a private repository; Instadapp/fluid-contracts-public holds one squashed snapshot commit. A stated commit is compared only where GitHub serves it from the public repository (Statemind's final commit f5a07116); every other stated commit is not public, so those credits are weak (commit not public).",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "contracts": [
+    {
+      "key": "fluid-liquidity",
+      "address": "0x52aa899454998be5b000ad077a46bbe360f4e497",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/liquidity/proxy.sol:FluidLiquidityProxy",
+      "deploymentDoc": {
+        "line": 160,
+        "label": "Liquidity"
+      },
+      "slotReads": [
+        {
+          "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+          "expect": "0xcc331daf69752bece3dc98dbc63eacd5092266a2",
+          "note": "The Instadapp infinite proxy keeps its dummy implementation (FluidLiquidityDummyImpl, an ABI-only contract listed under \"### LiquidityDummyImpl\" that the fallback never calls) in the EIP-1967 implementation slot; every call is routed by selector (getSigsImplementation(bytes4))."
+        }
+      ],
+      "routingNote": "Instadapp infinite proxy: the fallback DELEGATECALLs each selector to the module getSigsImplementation(bytes4) names at the pinned block (the four selector-routed modules of this build); a selector without a module reverts.",
+      "deploymentNote": "Listed under \"### Liquidity\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c)."
+    },
+    {
+      "key": "fluid-liquidity-admin-module",
+      "address": "0xea78fabc13d603895fe9efe8bb4a4f2c56e5698e",
+      "role": "selector-routed facet",
+      "storage": "fluid-liquidity",
+      "compilationTarget": "contracts/liquidity/adminModule/mainMainnet.sol:FluidLiquidityAdminModuleMainnet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fluid-liquidity",
+        "method": "getSigsImplementation"
+      },
+      "deploymentDoc": {
+        "line": 171,
+        "label": "AdminModule"
+      },
+      "deploymentNote": "Listed under \"### AdminModule\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c). FluidLiquidityProxy.getSigsImplementation(bytes4) names it at the pinned block for the selectors listed in its routing (LogSetImplementation at block 25,007,782)."
+    },
+    {
+      "key": "fluid-liquidity-user-module",
+      "address": "0x4bdc8816f2f56914b66ebf3786d78872d3a73ab7",
+      "role": "selector-routed facet",
+      "storage": "fluid-liquidity",
+      "compilationTarget": "contracts/liquidity/userModule/mainMainnet.sol:FluidLiquidityUserModuleMainnet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fluid-liquidity",
+        "method": "getSigsImplementation"
+      },
+      "deploymentDoc": {
+        "line": 182,
+        "label": "UserModule"
+      },
+      "deploymentNote": "Listed under \"### UserModule\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c). FluidLiquidityProxy.getSigsImplementation(bytes4) names it at the pinned block for operate and operateOnBehalfOf (LogSetImplementation at block 24,779,519)."
+    },
+    {
+      "key": "fluid-liquidity-rollback-module",
+      "address": "0x463874c5a102ceea919d63f748a433304d1bd1c0",
+      "role": "selector-routed facet",
+      "storage": "fluid-liquidity",
+      "compilationTarget": "contracts/infiniteProxy/rollbackModule/main.sol:InfiniteProxyRollbackModule",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fluid-liquidity",
+        "method": "getSigsImplementation"
+      },
+      "deploymentDoc": {
+        "line": 8936,
+        "label": "InfiniteProxyRollbackModule"
+      },
+      "deploymentNote": "Listed under \"### InfiniteProxyRollbackModule\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c). FluidLiquidityProxy.getSigsImplementation(bytes4) names it at the pinned block for the selectors listed in its routing (LogSetImplementation at block 24,649,359)."
+    },
+    {
+      "key": "fluid-liquidity-zircuit-transfer-module",
+      "address": "0x9191b9539dd588db81076900defdd79cb1115f72",
+      "role": "selector-routed facet",
+      "storage": "fluid-liquidity",
+      "compilationTarget": "contracts/liquidity/zircuitTransferModule/main.sol:FluidLiquidityZircuitTransferModule",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fluid-liquidity",
+        "method": "getSigsImplementation"
+      },
+      "deploymentNote": "Not listed in deployments.md: the module FluidLiquidityProxy.getSigsImplementation(bytes4) names at the pinned block for four selectors (registered by LogSetImplementation at block 20,678,887 and never removed). Its source is not in fluid-contracts-public; Sourcify holds an exact match."
+    },
+    {
+      "key": "fluid-lending-factory",
+      "address": "0x54b91a0d94cb471f37f949c60f7fa7935b551d03",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/protocols/lending/lendingFactory/main.sol:FluidLendingFactory",
+      "deploymentDoc": {
+        "line": 204,
+        "label": "LendingFactory"
+      },
+      "deploymentNote": "Listed under \"### LendingFactory\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c)."
+    },
+    {
+      "key": "fluid-ftoken",
+      "address": "0x9fb7b4477576fe5b32be4c1843afb1e55f251b33",
+      "role": "instance class",
+      "storage": "Per-fToken storage; the sample is fUSDC",
+      "compilationTarget": "contracts/protocols/lending/fToken/main.sol:fToken",
+      "instances": {
+        "enumeration": "lending-ftokens"
+      },
+      "deploymentDoc": {
+        "line": 637,
+        "label": "fToken_fUSDC"
+      },
+      "deploymentNote": "Listed under \"### fToken_fUSDC\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c). Sample of the fToken class.",
+      "sampleNote": "Every token of LendingFactory.allTokens() whose runtime equals this sample (fUSDC) outside its immutable ranges is an instance of this class."
+    },
+    {
+      "key": "fluid-ftoken-native-underlying",
+      "address": "0x90551c1795392094fe6d29b758eccd233cfaa260",
+      "role": "instance class",
+      "storage": "Per-fToken storage; the sample is fWETH",
+      "compilationTarget": "contracts/protocols/lending/fToken/nativeUnderlying/fTokenNativeUnderlying.sol:fTokenNativeUnderlying",
+      "instances": {
+        "enumeration": "lending-ftokens"
+      },
+      "deploymentDoc": {
+        "line": 658,
+        "label": "fToken_fWETH"
+      },
+      "deploymentNote": "Listed under \"### fToken_fWETH\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c). Sample of the native-underlying fToken class.",
+      "sampleNote": "Every token of LendingFactory.allTokens() whose runtime equals this sample (fWETH) outside its immutable ranges is an instance of this class."
+    },
+    {
+      "key": "fluid-lending-rewards-rate-model",
+      "address": "0x724d0c9497fa89b2c6a4585e08380c91a92ab9b6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/protocols/lending/lendingRewardsRateModel/main.sol:FluidLendingRewardsRateModel",
+      "deploymentDoc": {
+        "line": 757,
+        "label": "fUSDC_fUSDT_Rewards"
+      },
+      "deploymentNote": "Listed under \"### fUSDC_fUSDT_Rewards\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c). At the pinned block fUSDC and fUSDT getData() name it as their lending rewards rate model; no other fToken of LendingFactory.allTokens() names one."
+    },
+    {
+      "key": "fluid-vault-factory",
+      "address": "0x324c5dc1fc42c7a4d43d92df1eba58a54d13bf2d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/protocols/vault/factory/main.sol:FluidVaultFactory",
+      "deploymentDoc": {
+        "line": 215,
+        "label": "VaultFactory"
+      },
+      "deploymentNote": "Listed under \"### VaultFactory\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c)."
+    },
+    {
+      "key": "fluid-vault-t1-deployment-logic",
+      "address": "0xf4b87b0a2315534a8233724b87f2a8e3197ad649",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/protocols/vault/factory/deploymentLogics/vaultT1Logic.sol:FluidVaultT1DeploymentLogic",
+      "deploymentDoc": {
+        "line": 248,
+        "label": "VaultT1DeploymentLogic"
+      },
+      "deploymentNote": "Listed under \"### VaultT1DeploymentLogic\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c). VaultFactory.isVaultDeploymentLogic names it at the pinned block."
+    },
+    {
+      "key": "fluid-vault-t1",
+      "address": "0x9b3207736dbf0a04d292071b814821032152605a",
+      "role": "instance class",
+      "storage": "Per-vault storage; the sample is vault 160 (VaultT1_reUSD_USDC)",
+      "compilationTarget": "contracts/protocols/vault/vaultT1/coreModule/main.sol:FluidVaultT1",
+      "instances": {
+        "enumeration": "vaults"
+      },
+      "deploymentDoc": {
+        "line": 2643,
+        "label": "VaultT1_reUSD_USDC"
+      },
+      "deploymentNote": "Listed under \"### VaultT1_reUSD_USDC\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c). VaultFactory.getVaultAddress(160) names it. Sample of the VaultT1 class whose constantsView() names the VaultT1Admin and VaultT1Secondary of the current VaultT1DeploymentLogic.",
+      "sampleNote": "Every vault of the vaults enumeration whose runtime equals this sample outside its immutable ranges is an instance of this class (an exact Sourcify match; vaults 100-155 of the same code are partial matches).",
+      "routingNote": "The vault's fallback DELEGATECALLs every selector it does not define to its admin implementation (fluid-vault-t1-admin) for a global or vault auth of the VaultFactory; rebalance() and the absorb step of liquidate() DELEGATECALL its secondary implementation (fluid-vault-t1-secondary). Both addresses are immutables, read from constantsView() on two providers."
+    },
+    {
+      "key": "fluid-vault-t1-admin",
+      "address": "0x5ddf07980add152d518ae463269e1a97e93ee1a9",
+      "role": "direct contract",
+      "storage": "Per-vault storage (DELEGATECALL from each VaultT1 vault)",
+      "compilationTarget": "contracts/protocols/vault/vaultT1/adminModule/main.sol:FluidVaultT1Admin",
+      "deploymentDoc": {
+        "line": 226,
+        "label": "VaultT1Admin"
+      },
+      "deploymentNote": "Listed under \"### VaultT1Admin\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c). The sample vault's constantsView().adminImplementation and VaultT1DeploymentLogic.ADMIN_IMPLEMENTATION() name it at the pinned block.",
+      "routingNote": "Called by DELEGATECALL from the fallback of each VaultT1 vault: its functions run in the vault's storage, for a global or vault auth of the VaultFactory."
+    },
+    {
+      "key": "fluid-vault-t1-secondary",
+      "address": "0x98711192e2be92302cb6263e6fcf99169146b9fb",
+      "role": "direct contract",
+      "storage": "Per-vault storage (DELEGATECALL from each VaultT1 vault)",
+      "compilationTarget": "contracts/protocols/vault/vaultT1/coreModule/main2.sol:FluidVaultT1Secondary",
+      "deploymentDoc": {
+        "line": 237,
+        "label": "VaultT1Secondary"
+      },
+      "deploymentNote": "Listed under \"### VaultT1Secondary\" (mainnet row) in Instadapp/fluid-contracts-public deployments/deployments.md at 404d73f9 (sha256 b787ebf5ecfa4989bcdc4f370f840dc556d550fc8f496f06e57fe464e1e6c91c). The sample vault's constantsView().secondaryImplementation and VaultT1DeploymentLogic.SECONDARY_IMPLEMENTATION() name it at the pinned block.",
+      "routingNote": "Called by DELEGATECALL from each VaultT1 vault (rebalance() and the absorb step of liquidate()): its functions run in the vault's storage."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "fluid-liquidity",
+      "method": "getDummyImplementation",
+      "expect": "0xCc331daf69752BEcE3DC98dBC63eAcd5092266A2",
+      "note": "FluidLiquidityProxy.getDummyImplementation() names FluidLiquidityDummyImpl (deployments.md \"### LiquidityDummyImpl\"), the ABI-only contract kept in the EIP-1967 slot"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-lending-factory",
+      "method": "LIQUIDITY",
+      "expectKey": "fluid-liquidity",
+      "note": "LendingFactory.LIQUIDITY() names the Liquidity proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-ftoken",
+      "method": "getData",
+      "expectKey": "fluid-liquidity",
+      "note": "fUSDC getData() first value (liquidity_) names the Liquidity proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-ftoken-native-underlying",
+      "method": "getData",
+      "expectKey": "fluid-liquidity",
+      "note": "fWETH getData() first value (liquidity_) names the Liquidity proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-lending-rewards-rate-model",
+      "method": "FTOKEN",
+      "expectKey": "fluid-ftoken",
+      "note": "FluidLendingRewardsRateModel.FTOKEN() names fUSDC, the fToken class sample"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-lending-rewards-rate-model",
+      "method": "FTOKEN2",
+      "expect": "0x5C20B550819128074FD538Edf79791733ccEdd18",
+      "note": "FluidLendingRewardsRateModel.FTOKEN2() names fUSDT (a member of the fToken class)"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-factory",
+      "method": "totalVaults",
+      "expect": "182",
+      "note": "VaultFactory.totalVaults(): the vaults enumeration lists getVaultAddress(1..182)"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-factory",
+      "method": "isVaultDeploymentLogic",
+      "args": [
+        "0xF4b87B0A2315534A8233724b87f2a8E3197ad649"
+      ],
+      "expect": "true",
+      "note": "VaultFactory.isVaultDeploymentLogic(VaultT1DeploymentLogic)"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-factory",
+      "method": "isVault",
+      "args": [
+        "0x9b3207736dbf0a04d292071b814821032152605a"
+      ],
+      "expect": "true",
+      "note": "VaultFactory.isVault(sample vault 160)"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-factory",
+      "method": "getVaultAddress",
+      "args": [
+        "160"
+      ],
+      "expectKey": "fluid-vault-t1",
+      "note": "VaultFactory.getVaultAddress(160) names the VaultT1 sample"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-t1-deployment-logic",
+      "method": "LIQUIDITY",
+      "expectKey": "fluid-liquidity",
+      "note": "VaultT1DeploymentLogic.LIQUIDITY()"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-t1-deployment-logic",
+      "method": "ADMIN_IMPLEMENTATION",
+      "expectKey": "fluid-vault-t1-admin",
+      "note": "VaultT1DeploymentLogic.ADMIN_IMPLEMENTATION()"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-t1-deployment-logic",
+      "method": "SECONDARY_IMPLEMENTATION",
+      "expectKey": "fluid-vault-t1-secondary",
+      "note": "VaultT1DeploymentLogic.SECONDARY_IMPLEMENTATION()"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-t1",
+      "method": "constantsView",
+      "field": "liquidity",
+      "expectKey": "fluid-liquidity",
+      "note": "sample vault constantsView().liquidity"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-t1",
+      "method": "constantsView",
+      "field": "factory",
+      "expectKey": "fluid-vault-factory",
+      "note": "sample vault constantsView().factory"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-t1",
+      "method": "constantsView",
+      "field": "adminImplementation",
+      "expectKey": "fluid-vault-t1-admin",
+      "note": "sample vault constantsView().adminImplementation (the fallback's DELEGATECALL target)"
+    },
+    {
+      "kind": "call",
+      "contract": "fluid-vault-t1",
+      "method": "constantsView",
+      "field": "secondaryImplementation",
+      "expectKey": "fluid-vault-t1-secondary",
+      "note": "sample vault constantsView().secondaryImplementation (rebalance and absorb DELEGATECALL target)"
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "lending-ftokens",
+      "note": "LendingFactory.allTokens() at the pinned block: every fToken the factory created.",
+      "list": {
+        "contract": "fluid-lending-factory",
+        "method": "allTokens"
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "vaults",
+      "note": "VaultFactory.getVaultAddress(vaultId) for vaultId 1 to totalVaults() = 182 at the pinned block: every vault the factory deployed (VaultT1 and smart vaults T2-T4).",
+      "list": {
+        "static": [
+          "0xeabbfca72f8a8bf14c4ac59e69ecb2eb69f0811c",
+          "0xbec491fef7b4f666b270f9d5e5c3f443cbf20991",
+          "0xa0f83fc5885cebc0420ce7c7b139adc80c4f4d91",
+          "0x51197586f6a9e2571868b6ffaef308f3bdfed3ae",
+          "0x1c2bb46f36561bc4f05a94bd50916496aa501078",
+          "0x40d9b8417e6e1dcd358f04e3328bced061018a82",
+          "0x4045720a33193b4fe66c94dfbc8d37b0b4d9b469",
+          "0xbfadea65591235f38809076e14803ac84acf3f97",
+          "0xf55b8e9f0c51ace009f4b41d03321675d4c643b3",
+          "0xdf16adaf80584b2723f3ba1eb7a601338ba18c4e",
+          "0x0c8c77b7ff4c2af7f6cebbe67350a490e3dd6cb3",
+          "0xe16a6f5359abb1f61ce71e25dd0932e3e00b00eb",
+          "0x82b27fa821419f5689381b565a8b0786aa2548de",
+          "0x1982cc7b1570c2503282d0a0b41f69b3b28fdcc3",
+          "0xb4f3bf2d96139563777c0231899ce06ee95cc946",
+          "0xeaef563015634a9d0ee6cf1357a3b205c35e028d",
+          "0x3996464c0fcca8183e13ea5e5e74375e2c8744dd",
+          "0xbc345229c1b52e4c30530c614bb487323ba38da5",
+          "0xf2c8f54447cbd591c396b0dd7ac15faf552d0fa4",
+          "0x92643e964ca4b2c165a95ca919b0a819aca6d5f1",
+          "0x6f72895cf6904489bcd862c941c3d02a3ee4f03e",
+          "0x3a0b7c8840d74d39552ef53f586dd8c3d1234c40",
+          "0xad439b9d61b25af1ca4cd211e3ecb9afbaaed84a",
+          "0x991416539e9da46db233bccbaea38c4f852776d4",
+          "0x03271c337c86a6fd89625a2820e48621dc2a128b",
+          "0xf74cb9d69ada3559903149cfd60fd57ceaf95f30",
+          "0x1c6068ec051f0ac1688ca1fe76810fa9c8644278",
+          "0x5dae640956711e11016c1b27cf9968ba5b4a69cc",
+          "0x01c7c1c41dea58b043e700efb23dc077f12a125e",
+          "0xe6b5d1cdc4935295c84772c4700932b4bfc93274",
+          "0x69deb634edc47a35b7b05056768d957f029cbc0a",
+          "0xb242508306db9a52932a754d2f408ca0cb479135",
+          "0x6e0cdb09eb33cd3894c905e0dff9289b95a86fff",
+          "0x57fed7c9b3c763999c519264931790cbca331417",
+          "0xb58634a962a579bd01c392451a718cb5d74dfb53",
+          "0xa9ff23cff9439c418da08ce7954a92e46311761e",
+          "0xb9bb0b2354884b4b9dbddaeb01feecf507695e33",
+          "0x2d38ca861ac948bf90cc682fc1455138173c1923",
+          "0x5896d226882cedd99ea30d25dbc5025b5706144b",
+          "0x274d1171f06e976a4f545e6d4bf017bedc51f752",
+          "0x97950bf81f5605d2d0be37f28a33a752d6f16bdf",
+          "0x5eb4ba0c320b59f825cc8d2291f672247aa5d06f",
+          "0xd173a445fa0584ec76ac4abab50ffa39aba5448c",
+          "0x528cf7dbbff878e02e48e83de5097f8071af768d",
+          "0x3e11b9aeb9c7dbbda4dd41477223cc2f3f24b9d7",
+          "0x221e35b5655a1eeb3c42c4defc39648531f6c9cf",
+          "0x01f0d07fde184614216e76782c6b7df663f5375e",
+          "0x59fa2f51f5c8fffceb538180ec47a869ec3dbd4a",
+          "0x47b6e2c8a0cb072198f17ccc6c7634dcc7126c3e",
+          "0xe210d8ded13abe836a10e8aa956dd424658d0034",
+          "0xdce03288f9a109150f314ed0ca9b59a690300d9d",
+          "0x4e564a29c1fc18ed9b66e5754a37fca0c8a980ff",
+          "0xf7fa55d14c71241e3c970e30c509ff58b5f5d557",
+          "0xd9a7dcdc57c6e44f00740dc73664fa456b983669",
+          "0xb0f2b58af3f17f1a3377c37f6e85ea41c369d1c7",
+          "0x2f3780e21caba1bedfb24e37c97917def304dffa",
+          "0xd4b34f90930645eaf53e05edd2950f93ee0d5eb7",
+          "0x7ed2cbd4c98a6e151d2a48792c1e45e4f0cd57d1",
+          "0xe58ed61ff0c9db46c8772ff7286b6b187d4fe68f",
+          "0x81a0dd6c5ddb8474b483c31309b66d7173263cbb",
+          "0x20b32c597633f12b44cfafe0ab27408028ca0f6a",
+          "0xaf861f04304216a0ceea709d87556c826109e7f3",
+          "0x31e0c0e4f060eb6f8a802c568b8a8d30d3dedaa5",
+          "0x73fc4272c310cf52e0b69b363c33911380b41987",
+          "0x1b4ec865915872aec7a30423fda2584c9fa894c5",
+          "0xb98eea7132f1de6ec24d4ee4afbdf4d63ef1a9f0",
+          "0x8fb5c0896c70b0056a09249ecef7e7ee01f037af",
+          "0x75580d4be33c61700969583fdaec566ca84e5b69",
+          "0x2f6c2a725ea6c4304cdc92b49f637a7735362ef5",
+          "0x903c5704df7bf307e27e9e3de76ea295bc1a2970",
+          "0xc752107ae8447d85cd5c06da7089956fe85dfdab",
+          "0xd170252cbec41235795d938ca19857ca4d7824a1",
+          "0x75904e18b461eb60692264d40adb0973d8f33b98",
+          "0xb4a15526d427f4d20b0dadaf3bab4177c85a699a",
+          "0x70ea404452ef24527c53271169e9b0651d38b354",
+          "0x7fe0b032cb5982af72498f96be3dd6566f7b7de8",
+          "0x469d8c7990b9072eef05d6349224621a71176213",
+          "0x9a64e3eb9c2f917cbadde75ad23bb402257acf2e",
+          "0x025c1494b7d15aa931e011f6740e0b46b2136cb9",
+          "0x153a0d021aed5d20d9e59e8b9ecc9e3e9276f6c3",
+          "0x121fa331c070e8e304973f7bb0bb25f0b7e4a042",
+          "0x4d649348087282d8a78328cf34045c13a2d7b9e8",
+          "0xb6d5de17efdbd6081c47ec69eb27cf3f24aa48b5",
+          "0x75305a6a8977e998573076fa3293a235e23c32ad",
+          "0xe6867f586ca5f630093247b910e448a92f3d0f67",
+          "0x258d4e760b08a6929ef23ab0dce5ce2837fe61a5",
+          "0x633ff7d875fc123b4baf24741dfd95782a586bd3",
+          "0xd312bf768de0c9e3709ff707ab4847b197a49160",
+          "0x888f89dd277a3e69c3607f67ded93877ed359ba7",
+          "0x1810278703934b8e9e68cf535bdbb46d920f0470",
+          "0xb24ebfe45bf2c6edd12186fd17550527f9cbeb3f",
+          "0x7503b58bb29937e7e2980f70d3fd021b7ebea6d0",
+          "0x989a44cb4dbb7ebe20e0abf3c1e1d727bf90f881",
+          "0xec57933d49a55b644837a3c7bf98ebb8ad780191",
+          "0xbee8d906bac00610d8056c88eeec5e9e9d48104c",
+          "0x43d1ca906c72f09d96291b4913d7255e241f428d",
+          "0x96b2a29823d475468ee6f15e07878adf79e8199b",
+          "0xb170b94befe21098966aa9905da6a2f569463a21",
+          "0xaeac94d417bf8d8bb3a44507100ab8c0d3b12ca1",
+          "0x348ad11db2c90e7fdf8e57420c569f76dbe38a59",
+          "0xf140ea1c1d657eaab802ff7626dc220cd4007ce7",
+          "0x1581f8c3de000b9a1cde85caf68ec979d76a7b5e",
+          "0x18d31f2e1374574df8309f92305008beb49d3618",
+          "0x7ca57429d74eeda2ae0aae009277cb140d2b4901",
+          "0xe6c11881fa562e1553ac3877d3a2306e84c237ef",
+          "0xe3739d4849b57a5578f883f17bfad9afa1fc8e16",
+          "0x9714427bd5a212ef6779ef46577771a39f55fa3d",
+          "0x9f64b16071387bcfd63a1ea7a518e22597575f14",
+          "0x6388eefd6b462662ac295d7b436cbca8651beaf4",
+          "0xee327311d8640156e87ec33ea55fcbf2309e0ce6",
+          "0x984636a30ed2b4a61fb7150ced644096349275d3",
+          "0x676fb78e26fd8f0483371c741fb16a7dd49911bb",
+          "0x1145d942d8595e5e6dbe1746e8d8b2124134b031",
+          "0x9f1f074eb64470f804b34e6948132b8aae17028f",
+          "0x57a9f4e109ecef8990bc794df0d159fb29861f2a",
+          "0x4b4a0a7fdef77c524191133e77353a77e1c512d5",
+          "0xece156bed5af2621b80b87ff4fe8fd3a929e3644",
+          "0xa953ef70afc35bcc77fa9414c2d583024a113663",
+          "0x238207734adbd22037af0437ef65f13babbd1917",
+          "0x3fbbb642cb0419e6c796af3ae5b32be39a44c12e",
+          "0xb94887d3a6fb124901800b79aea69b732b71450a",
+          "0x87882fb36c59344798d4cac68396a9bafa60131d",
+          "0x78ec4dfb48f9dee98a1793854e94b5eaf4305516",
+          "0x9683c81850b725ab73fcaa0dda7eb5749d11edf7",
+          "0x0a90ed6964f6ba56902fd35ee11857a810dd5543",
+          "0x91d5884a57e4a3718654b462b32cc628b2c6a39a",
+          "0x4b5fa15996c2e23b35e64f0ca62d30c4945e53cb",
+          "0xa272016f333702e52d066e0bbb20db5c19fafa6e",
+          "0x6215524825971dd99830a155cdad91fa2a17b88a",
+          "0xc6eaa3d82b650bbf31f4fd3d58aeb94e2213c674",
+          "0xb59e3987a18e6e88a60b673585d535f2ab9ff089",
+          "0x8f4920064d548ad20cce6c20056c7c437b712cd2",
+          "0xacb58522296b514a0796179c48f85297f0cecb87",
+          "0xecb05340b48688275a3cc8ab1314f6478c666587",
+          "0x44d1a2632fe4ec817fb05b7a003c3194dd561a04",
+          "0xb7f51d4985ff28b1dcbec3924996339bb0b7e9b0",
+          "0x5668c53c6188ba0a311e28b54d7822771d9bdeea",
+          "0x71a3bd2b2214e51e33144590948aa88beaff2e44",
+          "0xe3cac7cc6b0eed28e16331f08be7948bbfcb5acc",
+          "0x1e6ce96d65901e0779c17e83258e07d2f8962fa4",
+          "0x4095a3a8efe779d283102377669778900212d856",
+          "0x79a97b1fa1d89c04e42e9452b1e772190c383dad",
+          "0x528af0f4ad74f84c624c6eaf04ecbfe6a3d7a770",
+          "0x0e19b64f3a79feee12df1b6f239929c6ab6c7ed0",
+          "0x01510793df6ad5c1a8ae592158713176cbd17a62",
+          "0xaf1a5ce79f93b9f157cd10b3aabef151236ba6b7",
+          "0xc8ea45f5af4eeb4dd226928d7e93440547b59c7d",
+          "0x1632d655caa579e348946218c3ae760382f3411f",
+          "0x5f36cdfeb6a37f22d71d57fc4e7a0a0eedc70208",
+          "0xcf3d09da35bc6af5d80544daa97f4afddc4d7437",
+          "0xbc4e61930ce55c80a11a0f79a3b9898f227dfca6",
+          "0x13f82c0c281a3b973a7288d3ebc468495aa4eed7",
+          "0x23e4df0b4830c6ed5f0df8ea343c7e4a59e3482b",
+          "0xfae78322463168c65b688bb275f187ae8629ef46",
+          "0x0ef41f6d8b4ee47bc40e7874787024c8186213d5",
+          "0xf75c00d25e76032aa4d31da9d49f06e4f2a771e9",
+          "0xe0e722e9daf03b468a05aca6cce8d2e9f91d1e6d",
+          "0x304c57c9e27fc79856762c712dd075fa6aecabf2",
+          "0x40d0aa5041d4c591d26a5ce59fb62629d0c23b8d",
+          "0x9b3207736dbf0a04d292071b814821032152605a",
+          "0xbbe29582232cf6450d71a3b53535ce58035fabe2",
+          "0x767dd0dec9f68bb85028708066337a758e06ad7b",
+          "0xc8c9ef21613eb49f6959252154ee8632e40a67ce",
+          "0x57ef7cdcdb639742fcd4ff88edb00bbdad1929f9",
+          "0x6724c81397512197bf981629795f7af76557e183",
+          "0x21b204f9e2e0371085c7774d43e0cc7954a20f64",
+          "0x46a719593378079f242fab86f0d7dea50d84f28b",
+          "0x56a25029b116a7aa329d5e6357e8679e824f6c83",
+          "0x04f461756d3799bfa05f1a367c41faba09743791",
+          "0x18aecd810742a6ae160f4c641fbbb14f15b7ed55",
+          "0x009d7471fc3bd28fc45495d38978287fdf39416d",
+          "0x4aff5c338453d0ef0165900ca174cce3e9c46dff",
+          "0x1d3fadd621946c104d72bc2d01a79acdf9719eba",
+          "0xf562813aa89ef640a002efa237e336f3ec053765",
+          "0x26a5f44aac931f2abc1c89236a6dfde3ebeed997",
+          "0xc16f5c0996b80a4ae4f75652bbe684b6f6b808eb",
+          "0x0faa99e9662d5b6000f525b830ca2d054cdb8339",
+          "0x7e1874cdc9195163c23a1bb38b83e136b0b1d8e5",
+          "0xe6214008ab48e27c7289c7a8a9844ca49314d05c",
+          "0x1449fa85260fd18edb742f9e2dfb2f2bade65c84",
+          "0x1e3a423bbd2820b08a7dca2e5d683c143bb11c53",
+          "0x0b8a681ed46ea8ec6b97d686df0631fbf84b03d2"
+        ],
+        "source": "VaultFactory 0x324c5Dc1fC42c7a4D43d92df1eBA58a54d13Bf2d getVaultAddress(1) to getVaultAddress(182), eth_call on https://ethereum.drpc.org at block 26392435 (read 2026-11-28); totalVaults() = 182 is a two-provider extraRead of this build. Each member is then read on two providers at the pinned block."
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash",
+      "others": {
+        "note": "Vaults of other code than the current VaultT1 class: vaults 1-10 (VaultT1 v1.0.0), 51 vaults of VaultT1 v1.1.0 (secondary 0xbd6c8ee7cb9a13333e043c4d5fcf3ac125f7f890) and 80 smart vaults T2, T3 and T4 (Fluid DEX based), outside this version boundary."
+      }
+    }
+  ]
+}

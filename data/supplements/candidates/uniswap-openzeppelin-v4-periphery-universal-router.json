@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "supp-2026-11-13-trace-uniswap-openzeppelin-v4-periphery-universal-router",
+  "origin": {
+    "url": "https://raw.githubusercontent.com/Uniswap/universal-router/3be05ae044039af7610414da0ac36e4944eea566/audit/OpenZeppelin_audit_periphery_universal_router.pdf",
+    "publisher": "Uniswap",
+    "fetchedAt": "2026-11-13T09:14:09Z",
+    "contentSha256": "ee86897a21639066f8245c4f04baa0b152d2115db5dc7444f172076cf743cb9f",
+    "etag": "\"35ff0e932413ef7ebb8ca7501807c80c5d6988ad712c90471524638e6a10ee97\"",
+    "contentType": "application/octet-stream",
+    "discoveredVia": "github:Uniswap/universal-router"
+  },
+  "report": {
+    "title": "Uniswap V4 Periphery and Universal Router Audit",
+    "firmName": "OpenZeppelin",
+    "publishedAt": "2024-09-05",
+    "reportUri": "https://raw.githubusercontent.com/Uniswap/universal-router/3be05ae044039af7610414da0ac36e4944eea566/audit/OpenZeppelin_audit_periphery_universal_router.pdf"
+  },
+  "reviewedCode": {
+    "repositoryUrl": "https://github.com/Uniswap/universal-router",
+    "reviewedCommit": null,
+    "recheckCommit": null,
+    "chainId": null,
+    "deploymentAddress": null
+  },
+  "claims": [
+    {
+      "claimId": "uniswap-openzeppelin-v4-periphery-universal-router-scope-focus",
+      "kind": "methodology_limit",
+      "target": "scope:v4-integration",
+      "statement": "The universal-router files were reviewed with a focus on the v4 integration.",
+      "sourceLocation": {
+        "documentSha256": "ee86897a21639066f8245c4f04baa0b152d2115db5dc7444f172076cf743cb9f",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "with a focus on the part related to v4 integration",
+        "quoteSha256": "56229aaa7346d3782e1484cb42719aae9cc09c84b4a037397f067f4c242fbd3e"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": null
+    },
+    {
+      "claimId": "uniswap-openzeppelin-v4-periphery-universal-router-scope-ur",
+      "kind": "included_contract",
+      "target": "contracts/UniversalRouter.sol:UniversalRouter",
+      "statement": "The universal-router scope tree lists UniversalRouter.sol under contracts.",
+      "sourceLocation": {
+        "documentSha256": "ee86897a21639066f8245c4f04baa0b152d2115db5dc7444f172076cf743cb9f",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "contracts\n├── UniversalRouter.sol",
+        "quoteSha256": "060c90a5ea4951951cb80efef0399cc247a396ceaea1906e2f2d23e4279bfd0c"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": null
+    }
+  ],
+  "codeLinkage": {
+    "status": "unlinked",
+    "sourceBundleSha256": null,
+    "compiler": null,
+    "matchQuality": null,
+    "transformations": [],
+    "verifier": null
+  },
+  "blockers": [
+    {
+      "code": "publisher_unverified",
+      "gate": "G0",
+      "detail": "Fetched from the Uniswap/universal-router repository audit folder, not from OpenZeppelin's own site.",
+      "claimId": null
+    },
+    {
+      "code": "reviewed_commit_unresolved",
+      "gate": "G2",
+      "detail": "The report names universal-router commit 4ce107d (short sha only), so no reviewed commit is recorded.",
+      "claimId": null
+    },
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "No deterministic build with a pinned compiler has been reproduced.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+      "claimId": null
+    }
+  ],
+  "extraction": {
+    "method": "ai",
+    "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-13"
+  },
+  "publicationState": "candidate"
+}

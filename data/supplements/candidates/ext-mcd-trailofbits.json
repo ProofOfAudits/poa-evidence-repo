@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "ext-2026-11-13-ext-mcd-trailofbits",
+  "origin": {
+    "url": "https://raw.githubusercontent.com/makerdao/mcd-security/9b3289082eeb35b0375426f8afafcc583bfb59eb/Audit%20Reports/TOB_MakerDAO_Final_Report.pdf",
+    "publisher": "Trail of Bits",
+    "fetchedAt": "2026-11-13T16:21:54Z",
+    "contentSha256": "c8bbd2a107626ec96d4f61c663beb9be85c86eadc85c82debcefc2a7f0dfa458",
+    "etag": "\"88fe04f340eb3b79941b73422e58ecdfbddb8420d866060d6a6c8b00ceeb6c9a\"",
+    "contentType": "application/octet-stream",
+    "discoveredVia": null
+  },
+  "report": {
+    "title": "MCD Core Smart Contracts Security Assessment",
+    "firmName": "Trail of Bits",
+    "publishedAt": "2019-08-30",
+    "reportUri": "https://raw.githubusercontent.com/makerdao/mcd-security/9b3289082eeb35b0375426f8afafcc583bfb59eb/Audit%20Reports/TOB_MakerDAO_Final_Report.pdf"
+  },
+  "reviewedCode": {
+    "repositoryUrl": "https://github.com/makerdao/dss",
+    "reviewedCommit": null,
+    "recheckCommit": null,
+    "chainId": null,
+    "deploymentAddress": null
+  },
+  "claims": [
+    {
+      "claimId": "ext-mcd-trailofbits-scope-vat",
+      "kind": "included_contract",
+      "target": "Vat",
+      "statement": "The engagement goals name the Vat contract among the Dai Stablecoin System contracts.",
+      "sourceLocation": {
+        "documentSha256": "c8bbd2a107626ec96d4f61c663beb9be85c86eadc85c82debcefc2a7f0dfa458",
+        "locator": "page:7;section:Engagement Goals",
+        "page": 7,
+        "quote": "Dai Stablecoin System (DSS) contracts (e.g., Cat, Jug, Vat)",
+        "quoteSha256": "7f60b299df7f1069d1e3fa15dfeffa60d88075bdbe5b78c36d5a4b7cd132f80b"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "The report names the contract, not the file name; the deployed source file is Vat.sol."
+    }
+  ],
+  "codeLinkage": {
+    "status": "unlinked",
+    "sourceBundleSha256": null,
+    "compiler": null,
+    "matchQuality": null,
+    "transformations": [],
+    "verifier": null
+  },
+  "blockers": [
+    {
+      "code": "publisher_unverified",
+      "gate": "G0",
+      "detail": "Fetched from the makerdao/mcd-security repository, not from Trail of Bits' own site.",
+      "claimId": null
+    },
+    {
+      "code": "reviewed_commit_unresolved",
+      "gate": "G2",
+      "detail": "The engagement goals name contracts, not a commit.",
+      "claimId": null
+    },
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "No deterministic build with a pinned compiler has been reproduced.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+      "claimId": null
+    },
+    {
+      "code": "exclusions_not_stated",
+      "gate": "G5",
+      "detail": "The report states engagement goals; this candidate records no exclusion claim.",
+      "claimId": null
+    }
+  ],
+  "extraction": {
+    "method": "ai",
+    "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-13"
+  },
+  "publicationState": "candidate"
+}

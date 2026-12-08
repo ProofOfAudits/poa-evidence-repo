@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-pendle-watchpug-spendle",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/pendle-finance/pendle-core-v2-public/82e69f0b2279c85f250a87cb0fe16a2b432ebb72/audits/sPendle/WatchPug.pdf",
+  "publisher": "pendle-finance",
+  "fetchedAt": "2026-11-21T00:00:00Z",
+  "contentSha256": "71a0577bc74645e08eefe8d9d31c46ac0c3c16288dc55280e6398c63d41e8357",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "github:pendle-finance/pendle-core-v2-public audits/"
+ },
+ "report": {
+  "title": "sPENDLE audit",
+  "firmName": "WatchPug",
+  "publishedAt": null,
+  "reportUri": "https://raw.githubusercontent.com/pendle-finance/pendle-core-v2-public/82e69f0b2279c85f250a87cb0fe16a2b432ebb72/audits/sPendle/WatchPug.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/pendle-finance/pendle-core-v2-public",
+  "reviewedCommit": null,
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "fv-pendle-watchpug-spendle-41cb3c2faf",
+   "kind": "included_contract",
+   "target": "lib/pendle-core-v2/contracts/LiquidityMining/sPendle/StakedPendle.sol:StakedPendle",
+   "statement": "The report names StakedPendle.sol (finding target).",
+   "sourceLocation": {
+    "documentSha256": "71a0577bc74645e08eefe8d9d31c46ac0c3c16288dc55280e6398c63d41e8357",
+    "locator": "page:5;section:Findings",
+    "page": 5,
+    "quote": "StakedPendle.sol",
+    "quoteSha256": "46b8c3ba4db784937d62c8767d9cb0246f7312e1cb8832ba032ba436962ca55d"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "A finding of the report targets StakedPendle.sol (finding context or a link to the file); the file is contracts/LiquidityMining/sPendle/StakedPendle.sol of pendle-core-v2-public. The reviewed commits (134b10de, 3b457f8b, e2312608 of pendle-core-v2) are in Pendle's private repository, so the deployed code cannot be compared with them; the binding is limited to the contracts deployed from the sPENDLE and MarketV7 code."
+  },
+  {
+   "claimId": "fv-pendle-watchpug-spendle-87703591ee",
+   "kind": "included_contract",
+   "target": "contracts/pendle/contracts/core/Market/PendleGauge.sol:PendleGauge",
+   "statement": "The report names PendleGauge.sol (finding target).",
+   "sourceLocation": {
+    "documentSha256": "71a0577bc74645e08eefe8d9d31c46ac0c3c16288dc55280e6398c63d41e8357",
+    "locator": "page:15;section:Findings",
+    "page": 15,
+    "quote": "PendleGauge.sol",
+    "quoteSha256": "b2c64fda19a9819c3ccab3bdf5a6be3f868bee200eea244e5f0106bca41bcb16"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "A finding of the report targets PendleGauge.sol (finding context or a link to the file); the file is contracts/core/Market/PendleGauge.sol of pendle-core-v2-public. The reviewed commits (134b10de, 3b457f8b, e2312608 of pendle-core-v2) are in Pendle's private repository, so the deployed code cannot be compared with them; the binding is limited to the contracts deployed from the sPENDLE and MarketV7 code."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the project's GitHub audits folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Reviewed commits are taken from the report text and resolved in the public repository where they exist; each binding compares the deployed file with the file at that commit, or says the commit is private.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-21 (pypdf)"
+ },
+ "publicationState": "candidate"
+}

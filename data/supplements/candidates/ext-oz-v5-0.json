@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "ext-2026-11-13-ext-oz-v5-0",
+  "origin": {
+    "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/efaa6f78ab1dde05416246e801c0baaf4f900d49/audits/2023-10-v5.0.pdf",
+    "publisher": "OpenZeppelin",
+    "fetchedAt": "2026-11-13T16:22:00Z",
+    "contentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+    "etag": "\"e73c3b9f21b3564c27248eb33bc6fa697fdba2fd9a666f9d801c1dffed9b3779\"",
+    "contentType": "application/octet-stream",
+    "discoveredVia": null
+  },
+  "report": {
+    "title": "Contracts 5.0 Release Audit",
+    "firmName": "OpenZeppelin",
+    "publishedAt": "2023-10-03",
+    "reportUri": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/efaa6f78ab1dde05416246e801c0baaf4f900d49/audits/2023-10-v5.0.pdf"
+  },
+  "reviewedCode": {
+    "repositoryUrl": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+    "reviewedCommit": null,
+    "recheckCommit": null,
+    "chainId": null,
+    "deploymentAddress": null
+  },
+  "claims": [
+    {
+      "claimId": "ext-oz-v5-0-scope-erc1967proxy",
+      "kind": "included_contract",
+      "target": "contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "statement": "Phase 2 lists proxy/ERC1967/ERC1967Proxy.sol in scope.",
+      "sourceLocation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope Phase 2",
+        "page": 7,
+        "quote": "ERC1967Proxy.sol",
+        "quoteSha256": "03601a468d213b66f40bb5cf750e8f078e668dc90dfafcc8e83622d95d8dfbd3"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": null
+    },
+    {
+      "claimId": "ext-oz-v5-0-scope-proxy",
+      "kind": "included_contract",
+      "target": "contracts/proxy/Proxy.sol:Proxy",
+      "statement": "Phase 2 lists proxy/Proxy.sol in scope.",
+      "sourceLocation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope Phase 2",
+        "page": 7,
+        "quote": "ERC1967Utils.sol │ ├── Proxy.sol",
+        "quoteSha256": "e106f9f1195fa561fae712491487f06a5a9a80a310cd09f396f2ff2c1bec336f"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": null
+    }
+  ],
+  "codeLinkage": {
+    "status": "unlinked",
+    "sourceBundleSha256": null,
+    "compiler": null,
+    "matchQuality": null,
+    "transformations": [],
+    "verifier": null
+  },
+  "blockers": [
+    {
+      "code": "reviewed_commit_unresolved",
+      "gate": "G2",
+      "detail": "Phase 2 (proxies) names short commit 8fff875 only.",
+      "claimId": null
+    },
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "No deterministic build with a pinned compiler has been reproduced.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+      "claimId": null
+    },
+    {
+      "code": "exclusions_not_stated",
+      "gate": "G5",
+      "detail": "The report lists the files in scope per phase; this candidate records no exclusion claim.",
+      "claimId": null
+    }
+  ],
+  "extraction": {
+    "method": "ai",
+    "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-13"
+  },
+  "publicationState": "candidate"
+}

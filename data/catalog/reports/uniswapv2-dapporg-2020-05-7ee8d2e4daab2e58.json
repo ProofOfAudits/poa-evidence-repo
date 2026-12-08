@@ -1,0 +1,160 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "full-versions-2026-12-03-uniswapv2-dapporg-2020-05",
+    "origin": {
+      "url": "https://dapp.org.uk/reports/uniswapv2.html",
+      "publisher": "dapp.org (dapp.org.uk)",
+      "fetchedAt": "2026-12-03T00:00:00Z",
+      "contentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+      "etag": null,
+      "contentType": "text/html",
+      "discoveredVia": "https://github.com/dapp-org/uniswap-v2-report"
+    },
+    "report": {
+      "title": "Uniswap V2 Audit Report",
+      "firmName": "dapp.org",
+      "publishedAt": "2020-05-06",
+      "reportUri": "https://dapp.org.uk/reports/uniswapv2.html"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/Uniswap/v2-core",
+      "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "reviewed-revision",
+        "kind": "reviewed_revision",
+        "target": "816075049f811f1b061bca81d5d040b96f4c07eb",
+        "statement": "The report states that the work was carried out against uniswap-v2-core (now Uniswap/v2-core) at commit 8160750; it has no file list.",
+        "sourceLocation": {
+          "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+          "locator": "page:1;section:Summary",
+          "page": 1,
+          "quote": "This work was carried out against the following git repositories: uniswap-v2-core at commit 8160750",
+          "quoteSha256": "bd7ec1c7b3af07aaa005e9a070bebb88a689c0bbdd0a71d05582d1351fd65c23"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "A whole-repository scope: every deployed v2-core contract is compared with its file at 8160750. The periphery was reviewed during ongoing development at no stated commit."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Fetched from dapp.org.uk; no publisher signature.",
+        "claimId": null
+      },
+      {
+        "code": "reviewed_commit_unresolved",
+        "gate": "G2",
+        "detail": "Each binding compares the deployed file with every commit the report writes (part2lib.Registry) and passes tp_gate.py.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build with a pinned compiler is recorded in this catalog entry.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode match is recorded in this catalog entry.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The report states no file list and no exclusions.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-03 (part2lib HTML text)"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "blocked",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Fetched from dapp.org.uk; no publisher signature.",
+        "claimId": null
+      },
+      {
+        "code": "reviewed_commit_unresolved",
+        "gate": "G2",
+        "detail": "Each binding compares the deployed file with every commit the report writes (part2lib.Registry) and passes tp_gate.py.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build with a pinned compiler is recorded in this catalog entry.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode match is recorded in this catalog entry.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The report states no file list and no exclusions.",
+        "claimId": null
+      }
+    ],
+    "validator": "build_uniswapv2_bindings.py: document sha256 and every quote on its cited page (part2lib)"
+  },
+  "dateCitation": {
+    "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+    "locator": "page:1",
+    "page": 1,
+    "quote": "last updated: 06.05.2020",
+    "quoteSha256": "e959657e4514eeaf09240408c3c59ec2addc9d0038a714663fde80dfd57cafac"
+  },
+  "dateMeaning": "6 May 2020 · last updated (review 8 Jan to 30 Apr 2020)",
+  "draft": false
+}

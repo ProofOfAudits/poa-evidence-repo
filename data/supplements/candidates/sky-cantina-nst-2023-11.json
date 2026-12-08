@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-sky-cantina-nst-2023-11",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/sky-ecosystem/usds/d65551dbc11cfe1afcc4718ab790663b99d766af/audit/20231124-cantina-report-review-makerdao-nst.pdf",
+  "publisher": "sky-ecosystem/usds",
+  "fetchedAt": "2026-11-21T22:00:00Z",
+  "contentSha256": "1ed12c37a8af05896b1c034967595f8d17c7c96ae10bbe9b46519dc8c5848516",
+  "etag": "\"2fce85012d31e562de9205c4bd099eacf693bc841c5ec4803650255e108d57f0\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": "github:sky-ecosystem/usds audit folder"
+ },
+ "report": {
+  "title": "MakerDAO: NST Security Review (November 2023)",
+  "firmName": "Cantina",
+  "publishedAt": "2023-11-24",
+  "reportUri": "https://raw.githubusercontent.com/sky-ecosystem/usds/d65551dbc11cfe1afcc4718ab790663b99d766af/audit/20231124-cantina-report-review-makerdao-nst.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/sky-ecosystem/usds",
+  "reviewedCommit": "93abbc714ffa5662cdb264865829752e2ea63df9",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "sky-cantina-nst-2023-11-scope-usdsjoin",
+   "kind": "included_contract",
+   "target": "src/UsdsJoin.sol:UsdsJoin",
+   "statement": "The report's 3.1.2 names NstJoin.sol. The deployed file was renamed after the review.",
+   "sourceLocation": {
+    "documentSha256": "1ed12c37a8af05896b1c034967595f8d17c7c96ae10bbe9b46519dc8c5848516",
+    "locator": "page:5;section:3.1.2",
+    "page": 5,
+    "quote": "Context: NstJoin.sol#L48",
+    "quoteSha256": "3e6a868c3555a6eae4e91c591fab053b1bc2ca4be97d1f80563861a0ebc21d3a"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Finding 3.1.2 (Dependence on NstJoin to be the only minter of Nst) targets NstJoin.sol; Cantina reviewed nst at 721f870a and the fixes at 93abbc71. NstJoin.sol was renamed UsdsJoin.sol; after the renames Nst→Usds (identifiers only; strings left as written), the deployed file has the same code as the reviewed file."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the protocol's GitHub audit folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Report text names the reviewed commits; no deterministic build of them has been linked to the deployment.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "The report states no scope exclusions.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-21 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

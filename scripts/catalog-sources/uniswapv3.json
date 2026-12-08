@@ -1,0 +1,365 @@
+{
+  "id": "uniswapv3",
+  "name": "Uniswap V3",
+  "version": "V3 · Ethereum deployment (v3-core 1.0.0, v3-periphery 1.0.0, swap-router-contracts 1.1.0)",
+  "deploymentSource": "https://github.com/Uniswap/docs/blob/2faea6d012b202651a23121d9f18c8cdb10353da/content/protocols/v3/deployments/v3-ethereum-deployments.mdx",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-uniswapv3-2026-12-03.json",
+  "deploymentDoc": {
+    "repo": "Uniswap/docs",
+    "commit": "2faea6d012b202651a23121d9f18c8cdb10353da",
+    "file": "content/protocols/v3/deployments/v3-ethereum-deployments.mdx",
+    "url": "https://github.com/Uniswap/docs/blob/2faea6d012b202651a23121d9f18c8cdb10353da/content/protocols/v3/deployments/v3-ethereum-deployments.mdx"
+  },
+  "reportSummary": "reports/uniswapv3-trailofbits-2021-03.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "uniswapv3-factory",
+      "address": "0x1F98431c8aD98523631AE4a59f267346ea31F984",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/UniswapV3Factory.sol:UniswapV3Factory",
+      "deploymentDoc": {
+        "line": 14,
+        "label": "UniswapV3Factory"
+      },
+      "deploymentNote": "Listed as UniswapV3Factory on the Uniswap docs v3 Ethereum deployments page at 2faea6d0 (sha256 2d5b0ce7…a703af), deployed from @uniswap/v3-core 1.0.0. Not upgradeable; createPool deploys each UniswapV3Pool with CREATE2 (UniswapV3PoolDeployer)."
+    },
+    {
+      "key": "uniswapv3-pool",
+      "address": "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+      "role": "instance class",
+      "storage": "Per-pool storage; the sample pool is not a selected pool",
+      "compilationTarget": "contracts/UniswapV3Pool.sol:UniswapV3Pool",
+      "instances": {
+        "enumeration": "pool-samples"
+      },
+      "addressRead": {
+        "contract": "uniswapv3-factory",
+        "method": "getPool",
+        "args": [
+          "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          500
+        ]
+      },
+      "sampleNote": "Sample pool: USDC/WETH 0.05% (UniswapV3Factory.getPool(USDC, WETH, 500) names it at the pinned block on two providers), Sourcify match. Every pool is a CREATE2 deployment of the factory's embedded UniswapV3Pool creation code; pools differ only in immutables (factory, token0, token1, fee, tickSpacing, maxLiquidityPerTick, the NoDelegateCall original address) and storage.",
+      "deploymentNote": "Created by the UniswapV3Factory of the docs page (createPool, CREATE2); the docs page names the ETH/USDC 0.3% pool 0x8ad599c3…d6e8 as its example. Not listed by address."
+    },
+    {
+      "key": "uniswapv3-position-manager",
+      "address": "0xC36442b4a4522E871399CD717aBDD847Ab11FE88",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/NonfungiblePositionManager.sol:NonfungiblePositionManager",
+      "deploymentDoc": {
+        "line": 24,
+        "label": "NonfungiblePositionManager"
+      },
+      "deploymentNote": "Listed as NonfungiblePositionManager on the Uniswap docs v3 Ethereum deployments page at 2faea6d0, deployed from @uniswap/v3-periphery 1.0.0. Not upgradeable; its private immutable _tokenDescriptor (no getter) is the descriptor proxy the same page lists."
+    },
+    {
+      "key": "uniswapv3-position-descriptor",
+      "address": "0xEe6A57eC80ea46401049E92587E52f5Ec1c24785",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "uniswapv3-position-descriptor-implementation",
+      "proxyKind": "eip1967",
+      "deploymentDoc": {
+        "line": 23,
+        "label": "TransparentUpgradeableProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "address",
+          "expectKey": "uniswapv3-proxy-admin",
+          "note": "EIP-1967 admin slot: the ProxyAdmin of this TransparentUpgradeableProxy"
+        }
+      ],
+      "deploymentNote": "Listed as TransparentUpgradeableProxy on the Uniswap docs v3 Ethereum deployments page at 2faea6d0 (OpenZeppelin Contracts v3.4.1-solc-0.7-2). The NonfungibleTokenPositionDescriptor proxy: its EIP-1967 implementation slot names the listed NonfungibleTokenPositionDescriptor and its admin slot the listed ProxyAdmin at the pinned block."
+    },
+    {
+      "key": "uniswapv3-position-descriptor-implementation",
+      "address": "0x91ae842A5Ffd8d12023116943e72A606179294f3",
+      "role": "implementation",
+      "storage": "uniswapv3-position-descriptor",
+      "compilationTarget": "contracts/NonfungibleTokenPositionDescriptor.sol:NonfungibleTokenPositionDescriptor",
+      "deploymentDoc": {
+        "line": 22,
+        "label": "NonfungibleTokenPositionDescriptor"
+      },
+      "deploymentNote": "Listed as NonfungibleTokenPositionDescriptor on the Uniswap docs v3 Ethereum deployments page at 2faea6d0; links the NFTDescriptor library of the same page (Sourcify compilerSettings.libraries)."
+    },
+    {
+      "key": "uniswapv3-nft-descriptor",
+      "address": "0x42B24A95702b9986e82d421cC3568932790A48Ec",
+      "role": "linked library",
+      "storage": "uniswapv3-position-descriptor",
+      "linkedByKey": "uniswapv3-position-descriptor-implementation",
+      "compilationTarget": "contracts/libraries/NFTDescriptor.sol:NFTDescriptor",
+      "deploymentDoc": {
+        "line": 21,
+        "label": "NFTDescriptor"
+      },
+      "routingNote": "Linked library of NonfungibleTokenPositionDescriptor (Sourcify compilerSettings.libraries contracts/libraries/NFTDescriptor.sol:NFTDescriptor); its external function constructTokenURI runs by DELEGATECALL from the descriptor, in the descriptor proxy's storage.",
+      "deploymentNote": "Listed as NFTDescriptor on the Uniswap docs v3 Ethereum deployments page at 2faea6d0; Sourcify match."
+    },
+    {
+      "key": "uniswapv3-proxy-admin",
+      "address": "0xB753548F6E010e7e680BA186F9Ca1BdAB2E90cf2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "ProxyAdmin.sol:ProxyAdmin",
+      "deploymentDoc": {
+        "line": 17,
+        "label": "ProxyAdmin"
+      },
+      "deploymentNote": "Listed as ProxyAdmin on the Uniswap docs v3 Ethereum deployments page at 2faea6d0 (OpenZeppelin Contracts v3.4.1-solc-0.7-2). The admin of the descriptor proxy (EIP-1967 admin slot, two providers); owner() is read at the pinned block."
+    },
+    {
+      "key": "uniswapv3-swap-router",
+      "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/SwapRouter.sol:SwapRouter",
+      "deploymentDoc": {
+        "line": 20,
+        "label": "SwapRouter"
+      },
+      "deploymentNote": "Listed as SwapRouter on the Uniswap docs v3 Ethereum deployments page at 2faea6d0, deployed from @uniswap/v3-periphery 1.0.0."
+    },
+    {
+      "key": "uniswapv3-swap-router-02",
+      "address": "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/SwapRouter02.sol:SwapRouter02",
+      "deploymentDoc": {
+        "line": 27,
+        "label": "SwapRouter02"
+      },
+      "deploymentNote": "Listed as SwapRouter02 on the Uniswap docs v3 Ethereum deployments page at 2faea6d0, deployed from @uniswap/swap-router-contracts 1.1.0 (routes v2 and v3)."
+    },
+    {
+      "key": "uniswapv3-quoter",
+      "address": "0xb27308f9F90D607463bb33eA1BeBb41C27CE5AB6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/lens/Quoter.sol:Quoter",
+      "deploymentDoc": {
+        "line": 19,
+        "label": "Quoter"
+      },
+      "deploymentNote": "Listed as Quoter on the Uniswap docs v3 Ethereum deployments page at 2faea6d0, deployed from @uniswap/v3-periphery 1.0.0."
+    },
+    {
+      "key": "uniswapv3-quoter-v2",
+      "address": "0x61fFE014bA17989E743c5F6cB21bF9697530B21e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/lens/QuoterV2.sol:QuoterV2",
+      "deploymentDoc": {
+        "line": 26,
+        "label": "QuoterV2"
+      },
+      "deploymentNote": "Listed as QuoterV2 on the Uniswap docs v3 Ethereum deployments page at 2faea6d0."
+    },
+    {
+      "key": "uniswapv3-tick-lens",
+      "address": "0xbfd8137f7d1516D3ea5cA83523914859ec47F573",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/lens/TickLens.sol:TickLens",
+      "deploymentDoc": {
+        "line": 18,
+        "label": "TickLens"
+      },
+      "deploymentNote": "Listed as TickLens on the Uniswap docs v3 Ethereum deployments page at 2faea6d0, deployed from @uniswap/v3-periphery 1.0.0."
+    },
+    {
+      "key": "uniswapv3-migrator",
+      "address": "0xA5644E29708357803b5A882D272c41cC0dF92B34",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/V3Migrator.sol:V3Migrator",
+      "deploymentDoc": {
+        "line": 25,
+        "label": "V3Migrator"
+      },
+      "deploymentNote": "Listed as V3Migrator on the Uniswap docs v3 Ethereum deployments page at 2faea6d0, deployed from @uniswap/v3-periphery 1.0.0."
+    },
+    {
+      "key": "uniswapv3-interface-multicall",
+      "address": "0x1F98415757620B543A52E61c46B32eB19261F984",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/lens/UniswapInterfaceMulticall.sol:UniswapInterfaceMulticall",
+      "deploymentDoc": {
+        "line": 15,
+        "label": "Multicall"
+      },
+      "deploymentNote": "Listed as Multicall on the Uniswap docs v3 Ethereum deployments page at 2faea6d0; Sourcify verifies it as v3-periphery's UniswapInterfaceMulticall."
+    },
+    {
+      "key": "uniswapv3-multicall2",
+      "address": "0x5BA1e12693Dc8F9c48aAD8770482f4739bEeD696",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Multicall2.sol:Multicall2",
+      "deploymentDoc": {
+        "line": 16,
+        "label": "Multicall2"
+      },
+      "deploymentNote": "Listed as Multicall2 on the Uniswap docs v3 Ethereum deployments page at 2faea6d0 (the makerdao/multicall Multicall2, solc 0.8.2, one file)."
+    },
+    {
+      "key": "uniswapv3-staker",
+      "address": "0xe34139463bA50bD61336E0c446Bd8C0867c6fE65",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/UniswapV3Staker.sol:UniswapV3Staker",
+      "deploymentDoc": {
+        "line": 30,
+        "label": "v3StakerAddress"
+      },
+      "deploymentNote": "Listed as v3StakerAddress on the Uniswap docs v3 Ethereum deployments page at 2faea6d0 (Uniswap/v3-staker); its factory() and nonfungiblePositionManager() name the listed factory and position manager at the pinned block."
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "pool-samples",
+      "note": "Two sample UniswapV3Pool instances, not every pool: the Sourcify-verified USDC/WETH 0.05% pool (getPool(USDC, WETH, 500), the class sample) and the ETH/USDC 0.3% pool the docs page names (getPool(USDC, WETH, 3000)). The number of pools the factory created is not recorded (see limitations).",
+      "list": {
+        "static": [
+          "0x88e6A0c2dDD26FEEb64F039a2c41296FcB3f5640",
+          "0x8ad599c3a0ff1de082011efddc58f1908eb6e6d8"
+        ],
+        "source": "UniswapV3Factory.getPool(0xA0b86991…eB48, 0xC02aaA39…6Cc2, 500 and 3000) at block 26392435 on two providers (extraReads), and the example pool of the docs page (Uniswap/docs 2faea6d0 v3-ethereum-deployments.mdx, Uniswap Pool Deployments). Each member is then read on two providers at the pinned block."
+      },
+      "compare": "outside-immutables"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "uniswapv3-factory",
+      "method": "getPool",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        3000
+      ],
+      "note": "UniswapV3Factory.getPool(USDC, WETH, 3000): the ETH/USDC 0.3% pool 0x8ad599c3…d6e8 of the docs page (second enumeration member)"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-factory",
+      "method": "owner",
+      "note": "UniswapV3Factory.owner() at the pinned block (not a listed contract)"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-pool",
+      "method": "factory",
+      "expectKey": "uniswapv3-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-position-manager",
+      "method": "factory",
+      "expectKey": "uniswapv3-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-swap-router",
+      "method": "factory",
+      "expectKey": "uniswapv3-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-swap-router-02",
+      "method": "factory",
+      "expectKey": "uniswapv3-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-swap-router-02",
+      "method": "positionManager",
+      "expectKey": "uniswapv3-position-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-quoter",
+      "method": "factory",
+      "expectKey": "uniswapv3-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-quoter-v2",
+      "method": "factory",
+      "expectKey": "uniswapv3-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-migrator",
+      "method": "factory",
+      "expectKey": "uniswapv3-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-migrator",
+      "method": "nonfungiblePositionManager",
+      "expectKey": "uniswapv3-position-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-staker",
+      "method": "factory",
+      "expectKey": "uniswapv3-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-staker",
+      "method": "nonfungiblePositionManager",
+      "expectKey": "uniswapv3-position-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv3-proxy-admin",
+      "method": "owner"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Pools other than the two samples",
+      "reason": "Every pool runs the same UniswapV3Pool code (one instance-class entry); the pools are not enumerated."
+    },
+    {
+      "item": "Permit2 0x000000000022D473030F116dDEE9F6B43aC78BA3 and UniversalRouter 0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+      "reason": "Listed on the v3 page too, but they are the uniswap (V4) catalog's uniswap-permit2 and uniswap-universal-router-2-0 entries; each address is in one protocol only."
+    },
+    {
+      "item": "UniswapV3Factory owner at the pinned block (owner() read, 0xf2371551…cbf5a)",
+      "reason": "Not on the v3 Ethereum deployments page."
+    },
+    {
+      "item": "Uniswap V2 contracts that SwapRouter02 and V3Migrator call (UniswapV2Factory, pairs)",
+      "reason": "Uniswap V2, another protocol version."
+    },
+    {
+      "item": "Sepolia deployments and the other chains' v3 deployments",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the Mainnet column of the Uniswap docs v3 Ethereum deployments page at Uniswap/docs 2faea6d0, without Permit2 and UniversalRouter (in the uniswap V4 catalog), plus the UniswapV3Pool class.",
+    "UniswapV3Pool is one instance-class entry checked on two sample pools (the getPool reads and the docs example); the number of pools the factory created is not counted.",
+    "The NonfungibleTokenPositionDescriptor is behind an OpenZeppelin 3.4 TransparentUpgradeableProxy: the proxy entry is the proxy's own code, the implementation entry and its linked NFTDescriptor library run in the proxy's storage.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

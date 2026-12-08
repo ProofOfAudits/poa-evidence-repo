@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "ext-2026-11-13-ext-usds-cantina",
+  "origin": {
+    "url": "https://raw.githubusercontent.com/sky-ecosystem/usds/d65551dbc11cfe1afcc4718ab790663b99d766af/audit/20240926-cantina-report-review-makerdao-usds.pdf",
+    "publisher": "Cantina",
+    "fetchedAt": "2026-11-13T16:21:53Z",
+    "contentSha256": "4231acb9bb5ae4c26373df39ddc25cde03be8f109983ec7e756df80ff240741a",
+    "etag": "\"53eeeae4ab70d179c176dd9348975edadca3f67a89370ed88c0f0398ac34a104\"",
+    "contentType": "application/octet-stream",
+    "discoveredVia": null
+  },
+  "report": {
+    "title": "MakerDAO: USDS Token Security Review",
+    "firmName": "Cantina",
+    "publishedAt": "2024-09-26",
+    "reportUri": "https://raw.githubusercontent.com/sky-ecosystem/usds/d65551dbc11cfe1afcc4718ab790663b99d766af/audit/20240926-cantina-report-review-makerdao-usds.pdf"
+  },
+  "reviewedCode": {
+    "repositoryUrl": "https://github.com/sky-ecosystem/usds",
+    "reviewedCommit": null,
+    "recheckCommit": null,
+    "chainId": null,
+    "deploymentAddress": null
+  },
+  "claims": [
+    {
+      "claimId": "ext-usds-cantina-scope-files",
+      "kind": "included_contract",
+      "target": "ERC1967Proxy.sol:ERC1967Proxy",
+      "statement": "The review names the USDS proxy file ERC1967Proxy.sol and the implementation Usds.sol.",
+      "sourceLocation": {
+        "documentSha256": "4231acb9bb5ae4c26373df39ddc25cde03be8f109983ec7e756df80ff240741a",
+        "locator": "page:4;section:Security Review Summary",
+        "page": 4,
+        "quote": "ERC1967Proxy.sol @ dbb6104c Usds.sol @ 45bf759b",
+        "quoteSha256": "e13246d863d1f78df716bf76e47bc9a1ecfc5e0335a24432fd703298a785ef7f"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": null
+    }
+  ],
+  "codeLinkage": {
+    "status": "unlinked",
+    "sourceBundleSha256": null,
+    "compiler": null,
+    "matchQuality": null,
+    "transformations": [],
+    "verifier": null
+  },
+  "blockers": [
+    {
+      "code": "publisher_unverified",
+      "gate": "G0",
+      "detail": "Fetched from the sky-ecosystem/usds repository audit folder, not from Cantina's own site.",
+      "claimId": null
+    },
+    {
+      "code": "reviewed_commit_unresolved",
+      "gate": "G2",
+      "detail": "The report names short commits only (ERC1967Proxy.sol @ dbb6104c, Usds.sol @ 45bf759b).",
+      "claimId": null
+    },
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "No deterministic build with a pinned compiler has been reproduced.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+      "claimId": null
+    },
+    {
+      "code": "exclusions_not_stated",
+      "gate": "G5",
+      "detail": "The report lists the reviewed files; this candidate records no exclusion claim.",
+      "claimId": null
+    }
+  ],
+  "extraction": {
+    "method": "ai",
+    "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-13"
+  },
+  "publicationState": "candidate"
+}

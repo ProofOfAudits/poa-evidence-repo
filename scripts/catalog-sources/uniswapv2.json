@@ -1,0 +1,154 @@
+{
+  "id": "uniswapv2",
+  "name": "Uniswap V2",
+  "version": "V2 · Ethereum deployment (v2-core 1.0.0, v2-periphery UniswapV2Router02)",
+  "deploymentSource": "https://github.com/Uniswap/docs/blob/2faea6d012b202651a23121d9f18c8cdb10353da/content/protocols/v2/deployments.mdx",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-uniswapv2-2026-12-03.json",
+  "deploymentDoc": {
+    "repo": "Uniswap/docs",
+    "commit": "2faea6d012b202651a23121d9f18c8cdb10353da",
+    "file": "content/protocols/v2/deployments.mdx",
+    "url": "https://github.com/Uniswap/docs/blob/2faea6d012b202651a23121d9f18c8cdb10353da/content/protocols/v2/deployments.mdx"
+  },
+  "reportSummary": "reports/uniswapv2-dapporg-2020-05.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "uniswapv2-factory",
+      "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "UniswapV2Factory.sol:UniswapV2Factory",
+      "deploymentDoc": {
+        "line": 15,
+        "label": "Factory Contract Address (Mainnet)"
+      },
+      "deploymentNote": "Listed as the Mainnet Factory Contract Address on the Uniswap docs v2 deployments page at 2faea6d0 (sha256 dddf9d85…c9ba7b), deployed from Uniswap/v2-core 1.0.0. Not upgradeable; createPair deploys each UniswapV2Pair with CREATE2. Sourcify holds a flattened single file (UniswapV2Factory.sol)."
+    },
+    {
+      "key": "uniswapv2-pair",
+      "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+      "role": "instance class",
+      "storage": "Per-pair storage; the sample pair is not a selected pair",
+      "compilationTarget": "UniswapV2Pair.sol:UniswapV2Pair",
+      "instances": {
+        "enumeration": "pair-samples"
+      },
+      "addressRead": {
+        "contract": "uniswapv2-factory",
+        "method": "getPair",
+        "args": [
+          "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+          "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+        ]
+      },
+      "sampleNote": "Sample pair: USDC/WETH (UniswapV2Factory.getPair(USDC, WETH) names it at the pinned block on two providers), Sourcify match (a flattened single file, UniswapV2Pair.sol). Every pair is a CREATE2 deployment of the factory's embedded UniswapV2Pair creation code; the pair has no immutables, so every pair has the same runtime and differs only in storage.",
+      "deploymentNote": "Created by the UniswapV2Factory of the docs page (createPair, CREATE2). Not listed by address."
+    },
+    {
+      "key": "uniswapv2-router-02",
+      "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "UniswapV2Router02.sol:UniswapV2Router02",
+      "deploymentDoc": {
+        "line": 15,
+        "label": "V2Router02 Contract Address (Mainnet)"
+      },
+      "deploymentNote": "Listed as the Mainnet V2Router02 Contract Address on the Uniswap docs v2 deployments page at 2faea6d0, from Uniswap/v2-periphery. Not upgradeable; its factory() names the listed factory at the pinned block. Sourcify holds a flattened single file (UniswapV2Router02.sol)."
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "pair-samples",
+      "note": "Two sample UniswapV2Pair instances, not every pair: the Sourcify-verified USDC/WETH pair (getPair(USDC, WETH), the class sample) and the WETH/USDT pair (getPair(WETH, USDT)). The number of pairs is UniswapV2Factory.allPairsLength() at the pinned block (an extraRead); the pairs are not listed.",
+      "list": {
+        "static": [
+          "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "0x0d4a11d5EEaaC28EC3F61d100daF4d40471f1852"
+        ],
+        "source": "UniswapV2Factory.getPair(0xA0b86991…eB48, 0xC02aaA39…6Cc2) and getPair(0xC02aaA39…6Cc2, 0xdAC17F95…1ec7) at block 26392435 on two providers (addressRead and extraReads). Each member is then read on two providers at the pinned block."
+      },
+      "compare": "outside-immutables"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "uniswapv2-factory",
+      "method": "getPair",
+      "args": [
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      ],
+      "note": "UniswapV2Factory.getPair(WETH, USDT): the WETH/USDT pair 0x0d4a11d5…1852 (second enumeration member)"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv2-factory",
+      "method": "allPairsLength",
+      "note": "UniswapV2Factory.allPairsLength() at the pinned block: the number of pairs the factory created (not listed)"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv2-factory",
+      "method": "feeTo",
+      "note": "UniswapV2Factory.feeTo() at the pinned block (not a listed contract)"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv2-factory",
+      "method": "feeToSetter",
+      "note": "UniswapV2Factory.feeToSetter() at the pinned block (not a listed contract)"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv2-pair",
+      "method": "factory",
+      "expectKey": "uniswapv2-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv2-router-02",
+      "method": "factory",
+      "expectKey": "uniswapv2-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswapv2-router-02",
+      "method": "WETH",
+      "note": "UniswapV2Router02.WETH() at the pinned block (WETH9, not a listed contract)"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Pairs other than the two samples",
+      "reason": "Every pair runs the same UniswapV2Pair code (one instance-class entry); the pairs are not enumerated. Their number is the factory's allPairsLength() at the pinned block."
+    },
+    {
+      "item": "UniswapV2Router01 0xf164fC0Ec4E93095b804a4795bBe1e041497b92a",
+      "reason": "Not on the Uniswap docs v2 deployments page (which lists the Factory and Router02 only)."
+    },
+    {
+      "item": "UniswapV2Factory feeTo and feeToSetter at the pinned block (feeTo() and feeToSetter() reads)",
+      "reason": "Not on the v2 deployments page."
+    },
+    {
+      "item": "Uniswap V3 and V4 contracts that call Uniswap V2 (SwapRouter02, V3Migrator, UniversalRouter)",
+      "reason": "The uniswapv3 and uniswap (V4) catalogs; each address is in one protocol only."
+    },
+    {
+      "item": "Sepolia deployments and the other chains' v2 deployments",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the Mainnet row of the Uniswap docs v2 deployments page at Uniswap/docs 2faea6d0 (Factory and V2Router02), plus the UniswapV2Pair class.",
+    "UniswapV2Pair is one instance-class entry checked on two sample pairs; the number of pairs is the factory's allPairsLength() at the pinned block, the pairs themselves are not listed or read.",
+    "Sourcify holds each contract as a flattened single file; each function is compared by the body of its contract with that contract's file in the reviewed repository.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

@@ -1,0 +1,659 @@
+{
+  "id": "maple",
+  "name": "Maple Finance",
+  "version": "Maple V2 pool core · Ethereum · Globals, factories, syrupUSDC and syrupUSDT pools (maple-labs/maple-core-v2)",
+  "deploymentSource": "https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-maple-2026-11-30.json",
+  "reportSummary": "reports/maple-cantina-2026-10.summary.json",
+  "reportBindingPath": "(?!)",
+  "notIncluded": [
+    {
+      "item": "Individual loans (open-term and fixed-term MapleProxy instances) and their per-loan state",
+      "reason": "The loans are created in large numbers by the loan factories; the loan implementations are in this version (maple-open-term-loan, maple-fixed-term-loan), the instances are not."
+    },
+    {
+      "item": "The syrupUSDG pool and the Maple Institutional pools (Secured Lending 1 to 3) with their pool managers, loan managers, withdrawal managers, delegate covers and SyrupRouter, and every pool the registry lists as inactive",
+      "reason": "The version boundary is the syrupUSDC and syrupUSDT pools; other pools use the same implementations and are separate deployments."
+    },
+    {
+      "item": "Modular strategies: the strategy factories, MapleStrategyManager and underlying strategy instances, MapleStrategyManagerFactory, MapleStrategyDeployer, MapleLiquidityRouter, and the Aave, Sky, basic and allocation strategy implementations of the registry",
+      "reason": "Added by the November 2026 release as a separate strategy layer; this version covers the pool core (Globals, factories, pool, pool manager, withdrawal manager, loan manager, loans)."
+    },
+    {
+      "item": "Older implementation versions the factories still hold (fixed-term loan V400 to V600, loan manager V200, PoolManager V100 to V400, queue withdrawal manager V100 and V200, open-term loan V101 and V200, cyclical V100, Globals V2 to V301, loan migrators and initializers)",
+      "reason": "Only the default version of each factory (the implementation new instances get) is in this version."
+    },
+    {
+      "item": "The first fixed-term loan factory (fixedTermLoanFactory V1, default version 0), the Liquidator factory and implementation, the pool deployers V1 to V4, the fixed-term refinancer V1 and borrower actions",
+      "reason": "Superseded or not named by the plan scope; the current deployer, factory and refinancer are in this version."
+    },
+    {
+      "item": "PoolPermissionManager, the protocol and xMPL health checkers, accounting checker, treasury, syrup rate provider, SyrupDrip, MPL user actions and the Governor Timelock",
+      "reason": "Not named by the version scope (pool core); the timelock and helpers are separate contracts."
+    },
+    {
+      "item": "MPL, SYRUP, xMPL and stSYRUP tokens and their migrators, the recapitalization module, the SYRUP OFT adapter, MapleCCIPReceiver and every cross-chain syrup token",
+      "reason": "Tokens and cross-chain contracts are outside the lending core."
+    },
+    {
+      "item": "Maple V1, Maple RWA, Base L2 and every other chain; USDC, WETH, WBTC, USDS and Aave contracts the registry lists as external",
+      "reason": "Outside the Ethereum V2 core, or contracts of other protocols."
+    },
+    {
+      "item": "Initializers and migrators of the factory versions, ProxyAdmin-like actors, multisigs and admin addresses",
+      "reason": "Not deployed logic of the pool core, or one-shot upgrade helpers."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the Maple V2 pool core on Ethereum mainnet as the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth lists it: the Globals proxy and implementation, the pool deployer, fee manager and refinancers, the seven loan, loan manager, pool manager and withdrawal manager factories, the implementation each factory names as its default version at the pinned block, and the syrupUSDC and syrupUSDT pools with their pool manager, queue withdrawal manager, open-term loan manager, delegate cover and SyrupRouter.",
+    "The Globals proxy is a NonTransparentProxy. The pool managers, queue withdrawal managers and open-term loan managers are MapleProxy instances (proxy-factory Proxy) of the factories; each of them is a proxy class with the syrupUSDC instance as sample and the syrupUSDT instance as a listed same-code instance whose EIP-1967 slot names the class implementation. The loan and legacy-manager implementations are code entries; their instances are not in this version.",
+    "The registry also lists the November 2026 modular strategy release (strategy managers, strategies, liquidity router), the syrupUSDG and Maple Institutional pools and older factory versions; they are listed under not included.",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "contracts": [
+    {
+      "key": "maple-globals-implementation",
+      "address": "0xaFaAa45bc170384F07188d04C6412fa3716826a8",
+      "role": "implementation",
+      "storage": "maple-globals",
+      "compilationTarget": "modules/globals/contracts/MapleGlobals.sol:MapleGlobals",
+      "deploymentNote": "MapleGlobals implementation v5.0.0 (registry: Proxies/globalsV500 Implementation). The EIP-1967 implementation slot of the Globals proxy names this address at the pinned block (two-provider read). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-globals",
+      "address": "0x804a6F5F667170F545Bf14e5DDB48C70B788390C",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "modules/globals-v2/modules/non-transparent-proxy/contracts/NonTransparentProxy.sol:NonTransparentProxy",
+      "proxyOf": "maple-globals-implementation",
+      "proxyKind": "eip1967",
+      "deploymentNote": "Registry: Singletons/globals. NonTransparentProxy (maple-labs/non-transparent-proxy) in front of MapleGlobals. Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-pool-deployer",
+      "address": "0x0EFD7a4B98a4eC8bf7d7Ec9F30a3274B0B51c075",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "modules/pool/contracts/MaplePoolDeployer.sol:MaplePoolDeployer",
+      "deploymentNote": "Registry: Singletons/poolDeployerV5 (MaplePoolDeployer v5.0.0, new in the November 2026 release). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-loan-fee-manager",
+      "address": "0xFeACa6A5703E6F9DE0ebE0975C93AE34c00523F2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "modules/loan-v401/contracts/MapleLoanFeeManager.sol:MapleLoanFeeManager",
+      "deploymentNote": "Registry: Singletons/feeManager (MapleLoanFeeManager, loan-v401). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-fixed-term-refinancer",
+      "address": "0x27ea6e67FB62AB2A603d4ACBc9377D7a9A0fd5e3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/Refinancer.sol:Refinancer",
+      "deploymentNote": "Registry: Singletons/fixedTermRefinancerV2. Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-open-term-refinancer",
+      "address": "0x653D4947620B73a433cAbBc9DFb068c3e9c18984",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/MapleRefinancer.sol:MapleRefinancer",
+      "deploymentNote": "Registry: Singletons/openTermRefinancer. Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-pool-manager-factory",
+      "address": "0xE463cD473EcC1d1A4ecF20b62624D84DD20a8339",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "modules/pool-v2/contracts/proxy/PoolManagerFactory.sol:PoolManagerFactory",
+      "deploymentNote": "Registry: Factories/poolManagerFactory. A MapleProxyFactory; its mapleGlobals() names the Globals proxy and its default version names the implementation below (two-provider reads). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-withdrawal-manager-queue-factory",
+      "address": "0xca33105902E8d232DDFb9f71Ff3D79C7E7f2C4e5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "modules/withdrawal-manager-queue/contracts/proxy/MapleWithdrawalManagerFactory.sol:MapleWithdrawalManagerFactory",
+      "deploymentNote": "Registry: Factories/withdrawalManagerQueueFactory. A MapleProxyFactory; its mapleGlobals() names the Globals proxy and its default version names the implementation below (two-provider reads). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-open-term-loan-manager-factory",
+      "address": "0x90b14505221a24039A2D11Ad5862339db97Cc160",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/LoanManagerFactory.sol:LoanManagerFactory",
+      "deploymentNote": "Registry: Factories/openTermLoanManagerFactory. A MapleProxyFactory; its mapleGlobals() names the Globals proxy and its default version names the implementation below (two-provider reads). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-open-term-loan-factory",
+      "address": "0x6Fad515Fc046DD17166453A79725f50b917b7cF6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/MapleLoanFactory.sol:MapleLoanFactory",
+      "deploymentNote": "Registry: Factories/openTermLoanFactory. A MapleProxyFactory; its mapleGlobals() names the Globals proxy and its default version names the implementation below (two-provider reads). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-fixed-term-loan-factory",
+      "address": "0xeA067DB5B32CE036Ee5D8607DBB02f544768dBC6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "modules/fixed-term-loan/contracts/MapleLoanFactory.sol:MapleLoanFactory",
+      "deploymentNote": "Registry: Factories/fixedTermLoanFactoryV2. A MapleProxyFactory; its mapleGlobals() names the Globals proxy and its default version names the implementation below (two-provider reads). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-fixed-term-loan-manager-factory",
+      "address": "0x1551717AE4FdCB65ed028F7fB7abA39908f6A7A6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "modules/pool-v2/contracts/proxy/LoanManagerFactory.sol:LoanManagerFactory",
+      "deploymentNote": "Registry: Factories/fixedTermLoanManagerFactory. A MapleProxyFactory; its mapleGlobals() names the Globals proxy and its default version names the implementation below (two-provider reads). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-withdrawal-manager-cyclical-factory",
+      "address": "0xb9e25B584dc4a7C9d47aEF577f111fBE5705773B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "modules/withdrawal-manager/contracts/WithdrawalManagerFactory.sol:WithdrawalManagerFactory",
+      "deploymentNote": "Registry: Factories/withdrawalManagerCyclicalFactory. A MapleProxyFactory; its mapleGlobals() names the Globals proxy and its default version names the implementation below (two-provider reads). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-pool-manager",
+      "address": "0x47feAa096Efe5D44ED9378A29705C47C60ffC3B5",
+      "role": "implementation",
+      "storage": "maple-pool-manager-proxy",
+      "compilationTarget": "modules/pool/contracts/MaplePoolManager.sol:MaplePoolManager",
+      "routingNote": "Implementation of the pool managers: each is a MapleProxy created by PoolManagerFactory that DELEGATECALLs every call to it, so the code runs on the pool manager's own storage.",
+      "deploymentNote": "PoolManager v5.0.0 (registry: Proxies/PoolManagerV500 Implementation). PoolManagerFactory.implementationOf(500) names it (default version 500) and the EIP-1967 slot of both Syrup pool managers names it at the pinned block (two-provider reads). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-withdrawal-manager-queue",
+      "address": "0x9dafEE2BFC8eeb46C4fa80c998BC0C7e4804C644",
+      "role": "implementation",
+      "storage": "maple-withdrawal-manager-queue-proxy",
+      "compilationTarget": "modules/withdrawal-manager-queue/contracts/MapleWithdrawalManager.sol:MapleWithdrawalManager",
+      "routingNote": "Implementation of the queue withdrawal managers: each is a MapleProxy that DELEGATECALLs every call to it, so the code runs on the withdrawal manager's own storage.",
+      "deploymentNote": "Queue WithdrawalManager v2.0.1 (registry: Proxies/WithdrawalManagerQueueV201 Implementation). The queue factory's default version 201 names it and the EIP-1967 slot of both Syrup withdrawal managers names it at the pinned block (two-provider reads). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-open-term-loan-manager",
+      "address": "0xbAD003DA1e107f537Ae2f687f5FE7a7aFFe9B241",
+      "role": "implementation",
+      "storage": "maple-open-term-loan-manager-proxy",
+      "compilationTarget": "contracts/LoanManager.sol:LoanManager",
+      "routingNote": "Implementation of the open-term loan managers: each is a MapleProxy that DELEGATECALLs every call to it, so the code runs on the loan manager's own storage.",
+      "deploymentNote": "Open-term LoanManager v1.0.0 (registry: Proxies/OpenTermLoanManagerV100 Implementation). The factory's default version 100 names it and the EIP-1967 slot of both Syrup loan managers names it at the pinned block (two-provider reads). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-open-term-loan",
+      "address": "0xEeaDb66693d63cFCF3E4D942D2812D4aE9443Fc1",
+      "role": "direct contract",
+      "storage": "Each open-term loan's own storage (MapleProxy instances DELEGATECALL this code)",
+      "compilationTarget": "contracts/MapleLoan.sol:MapleLoan",
+      "routingNote": "Implementation of the open-term loans: each is a MapleProxy created by the factory that DELEGATECALLs every call to it, so the code runs on the loan's own storage. The individual loans are not in this version (see notIncluded).",
+      "deploymentNote": "Open-term loan v2.0.1 (registry: Proxies/openTermLoanV201 Implementation). OpenTermLoanFactory.implementationOf(201) names it at the pinned block (default version 201, two-provider read). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-fixed-term-loan",
+      "address": "0xe1714CEEB10683448E40bFE73c9F493662ff5b7e",
+      "role": "direct contract",
+      "storage": "Each fixed-term loan's own storage (MapleProxy instances DELEGATECALL this code)",
+      "compilationTarget": "contracts/MapleLoan.sol:MapleLoan",
+      "routingNote": "Implementation of the fixed-term loans: each is a MapleProxy created by the factory that DELEGATECALLs every call to it, so the code runs on the loan's own storage. The individual loans are not in this version (see notIncluded).",
+      "deploymentNote": "Fixed-term loan v6.0.1 (registry: Proxies/fixedTermLoanV601 Implementation). The fixed-term loan factory V2 default version 601 names it (two-provider read). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-fixed-term-loan-manager",
+      "address": "0x5b97c9DccE2693844b90Cea40ba1fD15Bf99Eb01",
+      "role": "direct contract",
+      "storage": "Each fixed-term loan manager's own storage (MapleProxy instances DELEGATECALL this code)",
+      "compilationTarget": "contracts/LoanManager.sol:LoanManager",
+      "routingNote": "Implementation of the fixed-term loan managers of the pools the registry lists as inactive: each is a MapleProxy that DELEGATECALLs every call to it. Neither Syrup pool has one at the pinned block.",
+      "deploymentNote": "Fixed-term LoanManager v3.0.1 (registry: Proxies/fixedTermLoanManagerV301 Implementation). The factory's default version 301 names it (two-provider read). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-withdrawal-manager-cyclical",
+      "address": "0xCc4e684916aA7Fa0E4fAEF2359B49A755f89C75b",
+      "role": "direct contract",
+      "storage": "Each cyclical withdrawal manager's own storage (MapleProxy instances DELEGATECALL this code)",
+      "compilationTarget": "modules/withdrawal-manager-cyclical/contracts/MapleWithdrawalManager.sol:MapleWithdrawalManager",
+      "routingNote": "Implementation of the cyclical withdrawal managers of the pools the registry lists as inactive: each is a MapleProxy that DELEGATECALLs every call to it. Neither Syrup pool has one at the pinned block.",
+      "deploymentNote": "Cyclical WithdrawalManager v1.1.0 (registry: Proxies/WithdrawalManagerCyclicalV110 Implementation). The cyclical factory's default version 110 names it (two-provider read). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-pool-manager-proxy",
+      "address": "0x7aD5fFa5fdF509E30186F4609c2f6269f4B6158F",
+      "role": "proxy class",
+      "storage": "Per-pool MapleProxy storage; the sample instance is the syrupUSDC pool manager",
+      "proxyOf": "maple-pool-manager",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "maple-pool-manager"
+      ],
+      "sampleNote": "Sample: the syrupUSDC PoolManager (registry Pools/syrupUSDC/PoolManager; Sourcify match). Per-pool storage.",
+      "compilationTarget": "modules/maple-proxy-factory/modules/proxy-factory/contracts/Proxy.sol:Proxy",
+      "instancesSource": "https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md",
+      "sameCode": [
+        {
+          "address": "0x0cdA32E08B48bFDDbc7eE96B44b09cf286F9E21a",
+          "label": "PoolManager of the syrupUSDT pool",
+          "implementation": "maple-pool-manager"
+        }
+      ],
+      "deploymentNote": "Sample instance: the PoolManager of the syrupUSDC pool (Pools/syrupUSDC in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth). The class lists both Syrup pools' instances: syrupUSDT's has the sample's exact runtime and an EIP-1967 implementation slot that names the class implementation (two-provider reads)."
+    },
+    {
+      "key": "maple-withdrawal-manager-queue-proxy",
+      "address": "0x1bc47a0Dd0FdaB96E9eF982fdf1F34DC6207cfE3",
+      "role": "proxy class",
+      "storage": "Per-pool MapleProxy storage; the sample instance is the syrupUSDC withdrawal manager",
+      "proxyOf": "maple-withdrawal-manager-queue",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "maple-withdrawal-manager-queue"
+      ],
+      "sampleNote": "Sample: the syrupUSDC WithdrawalManagerQueue (registry Pools/syrupUSDC/WithdrawalManagerQueue; Sourcify exact_match). Per-pool storage.",
+      "compilationTarget": "modules/withdrawal-manager-queue/modules/maple-proxy-factory/modules/proxy-factory/contracts/Proxy.sol:Proxy",
+      "instancesSource": "https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md",
+      "sameCode": [
+        {
+          "address": "0x86eBDf902d800F2a82038290B6DBb2A5eE29eB8C",
+          "label": "WithdrawalManagerQueue of the syrupUSDT pool",
+          "implementation": "maple-withdrawal-manager-queue"
+        }
+      ],
+      "deploymentNote": "Sample instance: the WithdrawalManagerQueue of the syrupUSDC pool (Pools/syrupUSDC in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth). The class lists both Syrup pools' instances: syrupUSDT's has the sample's exact runtime and an EIP-1967 implementation slot that names the class implementation (two-provider reads)."
+    },
+    {
+      "key": "maple-open-term-loan-manager-proxy",
+      "address": "0x6ACEb4cAbA81Fa6a8065059f3A944fb066A10fAc",
+      "role": "proxy class",
+      "storage": "Per-pool MapleProxy storage; the sample instance is the syrupUSDC open-term loan manager",
+      "proxyOf": "maple-open-term-loan-manager",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "maple-open-term-loan-manager"
+      ],
+      "sampleNote": "Sample: the syrupUSDC OpenTermLoanManager (registry Pools/syrupUSDC/OpenTermLoanManager; Sourcify match). Per-pool storage.",
+      "compilationTarget": "Proxy.sol:Proxy",
+      "instancesSource": "https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md",
+      "sameCode": [
+        {
+          "address": "0x616022E54324eF9c13B99c229Dac8ea69AF4FAFf",
+          "label": "OpenTermLoanManager of the syrupUSDT pool",
+          "implementation": "maple-open-term-loan-manager"
+        }
+      ],
+      "deploymentNote": "Sample instance: the OpenTermLoanManager of the syrupUSDC pool (Pools/syrupUSDC in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth). The class lists both Syrup pools' instances: syrupUSDT's has the sample's exact runtime and an EIP-1967 implementation slot that names the class implementation (two-provider reads)."
+    },
+    {
+      "key": "maple-pool",
+      "address": "0x80ac24aA929eaF5013f6436cdA2a7ba190f5Cc0b",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "MaplePool.sol:MaplePool",
+      "sameSource": [
+        {
+          "address": "0x356B8d89c1e1239Cbbb9dE4815c39A1474d5BA7D",
+          "note": "MaplePool of the syrupUSDT pool 0x356B8d89c1e1239Cbbb9dE4815c39A1474d5BA7D (named by the registry Pools/syrupUSDT and by the pool's own getters at the pinned block, two providers)"
+        }
+      ],
+      "deploymentNote": "MaplePool of the syrupUSDC pool (registry Pools/syrupUSDC/syrupUSDCPool). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth. The syrupUSDT pool deploys the same source at another address."
+    },
+    {
+      "key": "maple-pool-delegate-cover",
+      "address": "0x9e62FE15d0E99cE2b30CE0D256e9Ab7b6893AfF5",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "contracts/MaplePoolDelegateCover.sol:MaplePoolDelegateCover",
+      "sameSource": [
+        {
+          "address": "0x610d99d86d48b385b2ed17a0063e53B5c98E15A1",
+          "note": "MaplePoolDelegateCover of the syrupUSDT pool 0x610d99d86d48b385b2ed17a0063e53B5c98E15A1 (named by the registry Pools/syrupUSDT and by the pool's own getters at the pinned block, two providers)"
+        }
+      ],
+      "deploymentNote": "MaplePoolDelegateCover of the syrupUSDC pool (registry Pools/syrupUSDC/PoolDelegateCover). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth. The syrupUSDT pool deploys the same source at another address."
+    },
+    {
+      "key": "maple-syrup-router",
+      "address": "0x134cCaaA4F1e4552eC8aEcb9E4A2360dDcF8df76",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "modules/syrup-router/contracts/SyrupRouter.sol:SyrupRouter",
+      "deploymentNote": "SyrupRouter of the syrupUSDC pool (registry Pools/syrupUSDC/SyrupRouter). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth."
+    },
+    {
+      "key": "maple-syrup-router-usdt",
+      "address": "0xF007476Bb27430795138C511F18F821e8D1e5Ee2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "SyrupRouter.sol:SyrupRouter",
+      "deploymentNote": "SyrupRouter of the syrupUSDT pool (registry Pools/syrupUSDT/SyrupRouter). Listed in the Maple address registry for Ethereum (https://github.com/maple-labs/address-registry/blob/dcfa876d95a2f2dd0158f0597f2882e324b5e876/MapleAddressRegistryETH.md, raw file read 2026-11-30, sha256 14dadda4…ea1fc4), which the Maple docs Contract Addresses page (https://docs.maple.finance/technical-resources/protocol-overview/smart-contract-addresses, markdown copy sha256 215bd060…f42563) names as the source of truth. Sourcify holds it as a single flattened file, the syrupUSDC router as the syrup-router module, so it is its own entry."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "maple-pool",
+      "method": "manager",
+      "abiKey": "maple-pool",
+      "expectKey": "maple-pool-manager-proxy",
+      "note": "MaplePool.manager() names the syrupUSDC PoolManager"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool",
+      "method": "manager",
+      "abiKey": "maple-pool",
+      "at": "0x356B8d89c1e1239Cbbb9dE4815c39A1474d5BA7D",
+      "expect": "0x0cdA32E08B48bFDDbc7eE96B44b09cf286F9E21a",
+      "note": "MaplePool.manager() of the syrupUSDT pool names the syrupUSDT PoolManager"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool-manager-proxy",
+      "method": "pool",
+      "abiKey": "maple-pool-manager",
+      "expectKey": "maple-pool",
+      "note": "PoolManager.pool() of the syrupUSDC pool manager names MaplePool"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool-manager-proxy",
+      "method": "pool",
+      "abiKey": "maple-pool-manager",
+      "at": "0x0cdA32E08B48bFDDbc7eE96B44b09cf286F9E21a",
+      "expect": "0x356B8d89c1e1239Cbbb9dE4815c39A1474d5BA7D",
+      "note": "PoolManager.pool() of the syrupUSDT pool manager names the syrupUSDT pool"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool-manager-proxy",
+      "method": "withdrawalManager",
+      "abiKey": "maple-pool-manager",
+      "expectKey": "maple-withdrawal-manager-queue-proxy",
+      "note": "PoolManager.withdrawalManager() names the syrupUSDC queue withdrawal manager"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool-manager-proxy",
+      "method": "withdrawalManager",
+      "abiKey": "maple-pool-manager",
+      "at": "0x0cdA32E08B48bFDDbc7eE96B44b09cf286F9E21a",
+      "expect": "0x86eBDf902d800F2a82038290B6DBb2A5eE29eB8C",
+      "note": "PoolManager.withdrawalManager() of the syrupUSDT pool manager names its queue withdrawal manager"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool-manager-proxy",
+      "method": "globals",
+      "abiKey": "maple-pool-manager",
+      "expectKey": "maple-globals",
+      "note": "PoolManager.globals() names the Globals proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-withdrawal-manager-queue-proxy",
+      "method": "pool",
+      "abiKey": "maple-withdrawal-manager-queue",
+      "expectKey": "maple-pool",
+      "note": "WithdrawalManager.pool() names MaplePool (syrupUSDC)"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-withdrawal-manager-queue-proxy",
+      "method": "pool",
+      "abiKey": "maple-withdrawal-manager-queue",
+      "at": "0x86eBDf902d800F2a82038290B6DBb2A5eE29eB8C",
+      "expect": "0x356B8d89c1e1239Cbbb9dE4815c39A1474d5BA7D",
+      "note": "WithdrawalManager.pool() of the syrupUSDT withdrawal manager names the syrupUSDT pool"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-syrup-router",
+      "method": "pool",
+      "abiKey": "maple-syrup-router",
+      "expectKey": "maple-pool",
+      "note": "SyrupRouter.pool() names MaplePool (syrupUSDC)"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-syrup-router-usdt",
+      "method": "pool",
+      "abiKey": "maple-syrup-router-usdt",
+      "expect": "0x356B8d89c1e1239Cbbb9dE4815c39A1474d5BA7D",
+      "note": "SyrupRouter.pool() of the syrupUSDT router names the syrupUSDT pool"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool-manager-factory",
+      "method": "defaultVersion",
+      "expect": "500",
+      "note": "pool manager factory.defaultVersion() = 500"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool-manager-factory",
+      "method": "implementationOf",
+      "args": [
+        "500"
+      ],
+      "expectKey": "maple-pool-manager",
+      "note": "implementationOf(500) names maple-pool-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool-manager-factory",
+      "method": "mapleGlobals",
+      "expectKey": "maple-globals",
+      "note": "mapleGlobals() names the Globals proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-withdrawal-manager-queue-factory",
+      "method": "defaultVersion",
+      "expect": "201",
+      "note": "withdrawal manager queue factory.defaultVersion() = 201"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-withdrawal-manager-queue-factory",
+      "method": "implementationOf",
+      "args": [
+        "201"
+      ],
+      "expectKey": "maple-withdrawal-manager-queue",
+      "note": "implementationOf(201) names maple-withdrawal-manager-queue"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-withdrawal-manager-queue-factory",
+      "method": "mapleGlobals",
+      "expectKey": "maple-globals",
+      "note": "mapleGlobals() names the Globals proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-open-term-loan-manager-factory",
+      "method": "defaultVersion",
+      "expect": "100",
+      "note": "open term loan manager factory.defaultVersion() = 100"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-open-term-loan-manager-factory",
+      "method": "implementationOf",
+      "args": [
+        "100"
+      ],
+      "expectKey": "maple-open-term-loan-manager",
+      "note": "implementationOf(100) names maple-open-term-loan-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-open-term-loan-manager-factory",
+      "method": "mapleGlobals",
+      "expectKey": "maple-globals",
+      "note": "mapleGlobals() names the Globals proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-open-term-loan-factory",
+      "method": "defaultVersion",
+      "expect": "201",
+      "note": "open term loan factory.defaultVersion() = 201"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-open-term-loan-factory",
+      "method": "implementationOf",
+      "args": [
+        "201"
+      ],
+      "expectKey": "maple-open-term-loan",
+      "note": "implementationOf(201) names maple-open-term-loan"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-open-term-loan-factory",
+      "method": "mapleGlobals",
+      "expectKey": "maple-globals",
+      "note": "mapleGlobals() names the Globals proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-fixed-term-loan-factory",
+      "method": "defaultVersion",
+      "expect": "601",
+      "note": "fixed term loan factory.defaultVersion() = 601"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-fixed-term-loan-factory",
+      "method": "implementationOf",
+      "args": [
+        "601"
+      ],
+      "expectKey": "maple-fixed-term-loan",
+      "note": "implementationOf(601) names maple-fixed-term-loan"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-fixed-term-loan-factory",
+      "method": "mapleGlobals",
+      "expectKey": "maple-globals",
+      "note": "mapleGlobals() names the Globals proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-fixed-term-loan-manager-factory",
+      "method": "defaultVersion",
+      "expect": "301",
+      "note": "fixed term loan manager factory.defaultVersion() = 301"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-fixed-term-loan-manager-factory",
+      "method": "implementationOf",
+      "args": [
+        "301"
+      ],
+      "expectKey": "maple-fixed-term-loan-manager",
+      "note": "implementationOf(301) names maple-fixed-term-loan-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-fixed-term-loan-manager-factory",
+      "method": "mapleGlobals",
+      "expectKey": "maple-globals",
+      "note": "mapleGlobals() names the Globals proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-withdrawal-manager-cyclical-factory",
+      "method": "defaultVersion",
+      "expect": "110",
+      "note": "withdrawal manager cyclical factory.defaultVersion() = 110"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-withdrawal-manager-cyclical-factory",
+      "method": "implementationOf",
+      "args": [
+        "110"
+      ],
+      "expectKey": "maple-withdrawal-manager-cyclical",
+      "note": "implementationOf(110) names maple-withdrawal-manager-cyclical"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-withdrawal-manager-cyclical-factory",
+      "method": "mapleGlobals",
+      "expectKey": "maple-globals",
+      "note": "mapleGlobals() names the Globals proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool-manager-factory",
+      "method": "isInstance",
+      "args": [
+        "0x7aD5fFa5fdF509E30186F4609c2f6269f4B6158F"
+      ],
+      "expect": "true",
+      "note": "PoolManagerFactory.isInstance(syrupUSDC pool manager)"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-pool-manager-factory",
+      "method": "isInstance",
+      "args": [
+        "0x0cdA32E08B48bFDDbc7eE96B44b09cf286F9E21a"
+      ],
+      "expect": "true",
+      "note": "PoolManagerFactory.isInstance(syrupUSDT pool manager)"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-withdrawal-manager-queue-factory",
+      "method": "isInstance",
+      "args": [
+        "0x1bc47a0Dd0FdaB96E9eF982fdf1F34DC6207cfE3"
+      ],
+      "expect": "true",
+      "note": "queue factory isInstance(syrupUSDC withdrawal manager)"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-withdrawal-manager-queue-factory",
+      "method": "isInstance",
+      "args": [
+        "0x86eBDf902d800F2a82038290B6DBb2A5eE29eB8C"
+      ],
+      "expect": "true",
+      "note": "queue factory isInstance(syrupUSDT withdrawal manager)"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-open-term-loan-manager-factory",
+      "method": "isInstance",
+      "args": [
+        "0x6ACEb4cAbA81Fa6a8065059f3A944fb066A10fAc"
+      ],
+      "expect": "true",
+      "note": "OpenTermLoanManagerFactory.isInstance(syrupUSDC loan manager)"
+    },
+    {
+      "kind": "call",
+      "contract": "maple-open-term-loan-manager-factory",
+      "method": "isInstance",
+      "args": [
+        "0x616022E54324eF9c13B99c229Dac8ea69AF4FAFf"
+      ],
+      "expect": "true",
+      "note": "OpenTermLoanManagerFactory.isInstance(syrupUSDT loan manager)"
+    }
+  ]
+}

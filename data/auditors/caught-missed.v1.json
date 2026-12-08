@@ -1,0 +1,470 @@
+{
+  "schemaVersion": "poa-auditor-caught-missed-v1",
+  "generatedAt": "2026-11-14T05:17:04Z",
+  "generator": {
+    "tool": ".agents/tasks/auditor-evidence/manifests/build/to_contract.py",
+    "version": "1",
+    "evidenceStore": "POA_EVIDENCE_STORE"
+  },
+  "rule": "Detection = caught / (caught + missed) x 100, using only approved, independently assessed issues from the same reviewed scope and cohort. AI extraction never adjudicates.",
+  "records": [],
+  "rejectedCandidates": [
+    {
+      "candidateId": "cand-eigenlayer-m1-c4-h-01",
+      "engagementId": "consensys-diligence-eigenlayer-m1",
+      "firmId": "consensys-diligence",
+      "reason": "no_independent_assessment",
+      "detail": "Unadjudicated AI-extracted candidate. No independent assessor has ruled it caught or missed against the same reviewed commit and scope; see whyNotValidated.",
+      "citation": {
+        "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+        "locator": "page:1",
+        "page": 1,
+        "quote": "[H-01] Slot and block number proofs not required for verification of withdrawal (multiple withdrawals possible)",
+        "quoteSha256": "2b13ad1df87370deec16f3e5a47b579a5f9dde40a4adfbdc880380bd4c1a240f",
+        "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+        "claimId": "H-01",
+        "field": "issue"
+      },
+      "additionalCitations": [
+        {
+          "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "Alex the Entreprenerd (judge) commented",
+          "quoteSha256": "460a6ada1575012dcb1afe94b649426a9d28a6482556f9a412803fad2a7d0f5e",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+          "claimId": "judge",
+          "field": "issue"
+        },
+        {
+          "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "2023-04-eigenlayer/blob/5e4872358cd2bda1936c29f460ece2308af4def6/src/contracts/pods/EigenPod.sol",
+          "quoteSha256": "a620e52b40b51fdc73737603a2e39257298aff957f31c4f1984b2a676a7991e8",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+          "claimId": "commit",
+          "field": "issue"
+        },
+        {
+          "documentSha256": "f53361c97c3b0faf4b26f4c62ebfdb702b2d44f7d51f64916a82316bcd9fe239",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "The review was conducted over three weeks, from March 22, 2023, to April 11, 2023, by Dominik Muhs and Heiko Fisch.",
+          "quoteSha256": "23854a76d73095178fe6f19e680a16fbb1bf9702e555d70e52d6e36d29e645e8",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/consensys-diligence-eigenlayer-m1--f53361c97c3b.json",
+          "claimId": "period",
+          "field": "firm"
+        },
+        {
+          "documentSha256": "f53361c97c3b0faf4b26f4c62ebfdb702b2d44f7d51f64916a82316bcd9fe239",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "Our review focused on the commit hash 0aa1dc7b65f3a7a7b718d6c8bd847612cbf2ae08.",
+          "quoteSha256": "b6d83e6bc809a10c032c9ab5146ac6acad3208ab2101a09a619e8a1bc68f9a4f",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/consensys-diligence-eigenlayer-m1--f53361c97c3b.json",
+          "claimId": "commit",
+          "field": "firm"
+        },
+        {
+          "documentSha256": "872f914c283b0392e216736a81cc745a16c4b1a93c7a4ce2d2db794491993595",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "EigenLayer has completed one security audit with Consensys Diligence and is currently concluding a second independent audit with Sigma Prime.",
+          "quoteSha256": "d2e21114bdc0e95909ead64564617b3515c7ac60ac139ebf212837281ad8db6a",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--872f914c283b.json",
+          "claimId": "known",
+          "field": "cohort"
+        },
+        {
+          "documentSha256": "872f914c283b0392e216736a81cc745a16c4b1a93c7a4ce2d2db794491993595",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "All findings of the following audits are considered out-of-scope:",
+          "quoteSha256": "f96f7c803c4062c5f50fe1413a8c7527c151c042e3b371167efc11e8f609e384",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--872f914c283b.json",
+          "claimId": "known2",
+          "field": "cohort"
+        }
+      ],
+      "issueId": "H-01",
+      "issueSourceId": "code4rena-eigenlayer-2023-04",
+      "severity": "high",
+      "severityAssessedBy": "Code4rena judge (Alex the Entreprenerd)",
+      "proposedOutcome": "missed",
+      "whyNotValidated": [
+        "Different commits: Diligence reviewed 0aa1dc7b65f3a7a7b718d6c8bd847612cbf2ae08; the contest findings link 5e4872358cd2bda1936c29f460ece2308af4def6 in the contest repository. Nobody has shown the vulnerable code is identical at both commits.",
+        "The contest README made Diligence findings out of scope, so the judge did not compare this issue with the Diligence report. No independent assessor has decided whether Diligence reported it.",
+        "The affected file has not been mapped to Diligence's appendix scope list.",
+        "Kiro's matching is AI extraction, which can only produce candidates."
+      ],
+      "toValidate": "An approved assessor (not AI) confirms the issue exists unchanged at 0aa1dc7b, in a file in Diligence's scope, and is absent from the Diligence report; records approval and date."
+    },
+    {
+      "candidateId": "cand-eigenlayer-m1-c4-h-02",
+      "engagementId": "consensys-diligence-eigenlayer-m1",
+      "firmId": "consensys-diligence",
+      "reason": "no_independent_assessment",
+      "detail": "Unadjudicated AI-extracted candidate. No independent assessor has ruled it caught or missed against the same reviewed commit and scope; see whyNotValidated.",
+      "citation": {
+        "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+        "locator": "page:1",
+        "page": 1,
+        "quote": "[H-02] It is impossible to slash queued withdrawals that contain a malicious strategy due to a misplacement of the ++i increment",
+        "quoteSha256": "f9825edb9806df2e2ceef657f2d640e8eb2d2600a821119a19eceae9bebc155b",
+        "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+        "claimId": "H-02",
+        "field": "issue"
+      },
+      "additionalCitations": [
+        {
+          "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "Alex the Entreprenerd (judge) commented",
+          "quoteSha256": "460a6ada1575012dcb1afe94b649426a9d28a6482556f9a412803fad2a7d0f5e",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+          "claimId": "judge",
+          "field": "issue"
+        },
+        {
+          "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "2023-04-eigenlayer/blob/5e4872358cd2bda1936c29f460ece2308af4def6/src/contracts/pods/EigenPod.sol",
+          "quoteSha256": "a620e52b40b51fdc73737603a2e39257298aff957f31c4f1984b2a676a7991e8",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+          "claimId": "commit",
+          "field": "issue"
+        },
+        {
+          "documentSha256": "f53361c97c3b0faf4b26f4c62ebfdb702b2d44f7d51f64916a82316bcd9fe239",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "The review was conducted over three weeks, from March 22, 2023, to April 11, 2023, by Dominik Muhs and Heiko Fisch.",
+          "quoteSha256": "23854a76d73095178fe6f19e680a16fbb1bf9702e555d70e52d6e36d29e645e8",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/consensys-diligence-eigenlayer-m1--f53361c97c3b.json",
+          "claimId": "period",
+          "field": "firm"
+        },
+        {
+          "documentSha256": "f53361c97c3b0faf4b26f4c62ebfdb702b2d44f7d51f64916a82316bcd9fe239",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "Our review focused on the commit hash 0aa1dc7b65f3a7a7b718d6c8bd847612cbf2ae08.",
+          "quoteSha256": "b6d83e6bc809a10c032c9ab5146ac6acad3208ab2101a09a619e8a1bc68f9a4f",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/consensys-diligence-eigenlayer-m1--f53361c97c3b.json",
+          "claimId": "commit",
+          "field": "firm"
+        },
+        {
+          "documentSha256": "872f914c283b0392e216736a81cc745a16c4b1a93c7a4ce2d2db794491993595",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "EigenLayer has completed one security audit with Consensys Diligence and is currently concluding a second independent audit with Sigma Prime.",
+          "quoteSha256": "d2e21114bdc0e95909ead64564617b3515c7ac60ac139ebf212837281ad8db6a",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--872f914c283b.json",
+          "claimId": "known",
+          "field": "cohort"
+        },
+        {
+          "documentSha256": "872f914c283b0392e216736a81cc745a16c4b1a93c7a4ce2d2db794491993595",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "All findings of the following audits are considered out-of-scope:",
+          "quoteSha256": "f96f7c803c4062c5f50fe1413a8c7527c151c042e3b371167efc11e8f609e384",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--872f914c283b.json",
+          "claimId": "known2",
+          "field": "cohort"
+        }
+      ],
+      "issueId": "H-02",
+      "issueSourceId": "code4rena-eigenlayer-2023-04",
+      "severity": "high",
+      "severityAssessedBy": "Code4rena judge (Alex the Entreprenerd)",
+      "proposedOutcome": "missed",
+      "whyNotValidated": [
+        "Different commits: Diligence reviewed 0aa1dc7b65f3a7a7b718d6c8bd847612cbf2ae08; the contest findings link 5e4872358cd2bda1936c29f460ece2308af4def6 in the contest repository. Nobody has shown the vulnerable code is identical at both commits.",
+        "The contest README made Diligence findings out of scope, so the judge did not compare this issue with the Diligence report. No independent assessor has decided whether Diligence reported it.",
+        "The affected file has not been mapped to Diligence's appendix scope list.",
+        "Kiro's matching is AI extraction, which can only produce candidates."
+      ],
+      "toValidate": "An approved assessor (not AI) confirms the issue exists unchanged at 0aa1dc7b, in a file in Diligence's scope, and is absent from the Diligence report; records approval and date."
+    },
+    {
+      "candidateId": "cand-eigenlayer-m1-c4-m-01",
+      "engagementId": "consensys-diligence-eigenlayer-m1",
+      "firmId": "consensys-diligence",
+      "reason": "no_independent_assessment",
+      "detail": "Unadjudicated AI-extracted candidate. No independent assessor has ruled it caught or missed against the same reviewed commit and scope; see whyNotValidated.",
+      "citation": {
+        "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+        "locator": "page:1",
+        "page": 1,
+        "quote": "[M-01] A staker with verified over-commitment can potentially bypass slashing completely",
+        "quoteSha256": "34f4d6e978698ce25a7a8172e468d87285c4f0de8569567b40ecce2d466b2638",
+        "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+        "claimId": "M-01",
+        "field": "issue"
+      },
+      "additionalCitations": [
+        {
+          "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "Alex the Entreprenerd (judge) commented",
+          "quoteSha256": "460a6ada1575012dcb1afe94b649426a9d28a6482556f9a412803fad2a7d0f5e",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+          "claimId": "judge",
+          "field": "issue"
+        },
+        {
+          "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "2023-04-eigenlayer/blob/5e4872358cd2bda1936c29f460ece2308af4def6/src/contracts/pods/EigenPod.sol",
+          "quoteSha256": "a620e52b40b51fdc73737603a2e39257298aff957f31c4f1984b2a676a7991e8",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+          "claimId": "commit",
+          "field": "issue"
+        },
+        {
+          "documentSha256": "f53361c97c3b0faf4b26f4c62ebfdb702b2d44f7d51f64916a82316bcd9fe239",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "The review was conducted over three weeks, from March 22, 2023, to April 11, 2023, by Dominik Muhs and Heiko Fisch.",
+          "quoteSha256": "23854a76d73095178fe6f19e680a16fbb1bf9702e555d70e52d6e36d29e645e8",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/consensys-diligence-eigenlayer-m1--f53361c97c3b.json",
+          "claimId": "period",
+          "field": "firm"
+        },
+        {
+          "documentSha256": "f53361c97c3b0faf4b26f4c62ebfdb702b2d44f7d51f64916a82316bcd9fe239",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "Our review focused on the commit hash 0aa1dc7b65f3a7a7b718d6c8bd847612cbf2ae08.",
+          "quoteSha256": "b6d83e6bc809a10c032c9ab5146ac6acad3208ab2101a09a619e8a1bc68f9a4f",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/consensys-diligence-eigenlayer-m1--f53361c97c3b.json",
+          "claimId": "commit",
+          "field": "firm"
+        },
+        {
+          "documentSha256": "872f914c283b0392e216736a81cc745a16c4b1a93c7a4ce2d2db794491993595",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "EigenLayer has completed one security audit with Consensys Diligence and is currently concluding a second independent audit with Sigma Prime.",
+          "quoteSha256": "d2e21114bdc0e95909ead64564617b3515c7ac60ac139ebf212837281ad8db6a",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--872f914c283b.json",
+          "claimId": "known",
+          "field": "cohort"
+        },
+        {
+          "documentSha256": "872f914c283b0392e216736a81cc745a16c4b1a93c7a4ce2d2db794491993595",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "All findings of the following audits are considered out-of-scope:",
+          "quoteSha256": "f96f7c803c4062c5f50fe1413a8c7527c151c042e3b371167efc11e8f609e384",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--872f914c283b.json",
+          "claimId": "known2",
+          "field": "cohort"
+        }
+      ],
+      "issueId": "M-01",
+      "issueSourceId": "code4rena-eigenlayer-2023-04",
+      "severity": "medium",
+      "severityAssessedBy": "Code4rena judge (Alex the Entreprenerd)",
+      "proposedOutcome": "missed",
+      "whyNotValidated": [
+        "Different commits: Diligence reviewed 0aa1dc7b65f3a7a7b718d6c8bd847612cbf2ae08; the contest findings link 5e4872358cd2bda1936c29f460ece2308af4def6 in the contest repository. Nobody has shown the vulnerable code is identical at both commits.",
+        "The contest README made Diligence findings out of scope, so the judge did not compare this issue with the Diligence report. No independent assessor has decided whether Diligence reported it.",
+        "The affected file has not been mapped to Diligence's appendix scope list.",
+        "Kiro's matching is AI extraction, which can only produce candidates."
+      ],
+      "toValidate": "An approved assessor (not AI) confirms the issue exists unchanged at 0aa1dc7b, in a file in Diligence's scope, and is absent from the Diligence report; records approval and date."
+    },
+    {
+      "candidateId": "cand-eigenlayer-m1-c4-m-02",
+      "engagementId": "consensys-diligence-eigenlayer-m1",
+      "firmId": "consensys-diligence",
+      "reason": "no_independent_assessment",
+      "detail": "Unadjudicated AI-extracted candidate. No independent assessor has ruled it caught or missed against the same reviewed commit and scope; see whyNotValidated.",
+      "citation": {
+        "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+        "locator": "page:1",
+        "page": 1,
+        "quote": "[M-02] A malicious strategy can permanently DoS all currently pending withdrawals that contain it",
+        "quoteSha256": "1ca2af4528176bc5d38f75e7016e0f1fe9a5665a2840f18095edcea3527b5914",
+        "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+        "claimId": "M-02",
+        "field": "issue"
+      },
+      "additionalCitations": [
+        {
+          "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "Alex the Entreprenerd (judge) commented",
+          "quoteSha256": "460a6ada1575012dcb1afe94b649426a9d28a6482556f9a412803fad2a7d0f5e",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+          "claimId": "judge",
+          "field": "issue"
+        },
+        {
+          "documentSha256": "fc640fe4e231709f01631446a6c50b2e4bd3719e3697aaac73236d23930a1b83",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "2023-04-eigenlayer/blob/5e4872358cd2bda1936c29f460ece2308af4def6/src/contracts/pods/EigenPod.sol",
+          "quoteSha256": "a620e52b40b51fdc73737603a2e39257298aff957f31c4f1984b2a676a7991e8",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--fc640fe4e231.json",
+          "claimId": "commit",
+          "field": "issue"
+        },
+        {
+          "documentSha256": "f53361c97c3b0faf4b26f4c62ebfdb702b2d44f7d51f64916a82316bcd9fe239",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "The review was conducted over three weeks, from March 22, 2023, to April 11, 2023, by Dominik Muhs and Heiko Fisch.",
+          "quoteSha256": "23854a76d73095178fe6f19e680a16fbb1bf9702e555d70e52d6e36d29e645e8",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/consensys-diligence-eigenlayer-m1--f53361c97c3b.json",
+          "claimId": "period",
+          "field": "firm"
+        },
+        {
+          "documentSha256": "f53361c97c3b0faf4b26f4c62ebfdb702b2d44f7d51f64916a82316bcd9fe239",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "Our review focused on the commit hash 0aa1dc7b65f3a7a7b718d6c8bd847612cbf2ae08.",
+          "quoteSha256": "b6d83e6bc809a10c032c9ab5146ac6acad3208ab2101a09a619e8a1bc68f9a4f",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/consensys-diligence-eigenlayer-m1--f53361c97c3b.json",
+          "claimId": "commit",
+          "field": "firm"
+        },
+        {
+          "documentSha256": "872f914c283b0392e216736a81cc745a16c4b1a93c7a4ce2d2db794491993595",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "EigenLayer has completed one security audit with Consensys Diligence and is currently concluding a second independent audit with Sigma Prime.",
+          "quoteSha256": "d2e21114bdc0e95909ead64564617b3515c7ac60ac139ebf212837281ad8db6a",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--872f914c283b.json",
+          "claimId": "known",
+          "field": "cohort"
+        },
+        {
+          "documentSha256": "872f914c283b0392e216736a81cc745a16c4b1a93c7a4ce2d2db794491993595",
+          "locator": "page:1",
+          "page": 1,
+          "quote": "All findings of the following audits are considered out-of-scope:",
+          "quoteSha256": "f96f7c803c4062c5f50fe1413a8c7527c151c042e3b371167efc11e8f609e384",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/code4rena-eigenlayer-2023-04--872f914c283b.json",
+          "claimId": "known2",
+          "field": "cohort"
+        }
+      ],
+      "issueId": "M-02",
+      "issueSourceId": "code4rena-eigenlayer-2023-04",
+      "severity": "medium",
+      "severityAssessedBy": "Code4rena judge (Alex the Entreprenerd)",
+      "proposedOutcome": "missed",
+      "whyNotValidated": [
+        "Different commits: Diligence reviewed 0aa1dc7b65f3a7a7b718d6c8bd847612cbf2ae08; the contest findings link 5e4872358cd2bda1936c29f460ece2308af4def6 in the contest repository. Nobody has shown the vulnerable code is identical at both commits.",
+        "The contest README made Diligence findings out of scope, so the judge did not compare this issue with the Diligence report. No independent assessor has decided whether Diligence reported it.",
+        "The affected file has not been mapped to Diligence's appendix scope list.",
+        "Kiro's matching is AI extraction, which can only produce candidates."
+      ],
+      "toValidate": "An approved assessor (not AI) confirms the issue exists unchanged at 0aa1dc7b, in a file in Diligence's scope, and is absent from the Diligence report; records approval and date."
+    },
+    {
+      "candidateId": "cand-morpho-blue-cantina-3.1.1",
+      "engagementId": "openzeppelin-morpho-blue",
+      "firmId": "openzeppelin",
+      "reason": "no_independent_assessment",
+      "detail": "Unadjudicated AI-extracted candidate. No independent assessor has ruled it caught or missed against the same reviewed commit and scope; see whyNotValidated.",
+      "citation": {
+        "documentSha256": "f7e915136ce41c7e159e0ef42440864c9f1cdeead6fd16891063e52b8a1dfec0",
+        "locator": "page:5",
+        "page": 5,
+        "quote": "3.1.1 Insuﬃcient non existent token check can be weaponised",
+        "quoteSha256": "b9cde721d19852ff63bd577787c10d14c9b4e9fdd77abfbd83a694d6b709e5a7",
+        "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/cantina-morpho-blue-competition--f7e915136ce4.json",
+        "claimId": "H-1",
+        "field": "issue"
+      },
+      "additionalCitations": [
+        {
+          "documentSha256": "f7e915136ce41c7e159e0ef42440864c9f1cdeead6fd16891063e52b8a1dfec0",
+          "locator": "page:5",
+          "page": 5,
+          "quote": "Context: SafeTransferLib.sol",
+          "quoteSha256": "d1478c5a136c3f9296fab07864927285d8007dc7cf30e08b7c4dfb80a3bbb01e",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/cantina-morpho-blue-competition--f7e915136ce4.json",
+          "claimId": "H-1-ctx",
+          "field": "issue"
+        },
+        {
+          "documentSha256": "f7e915136ce41c7e159e0ef42440864c9f1cdeead6fd16891063e52b8a1dfec0",
+          "locator": "page:4",
+          "page": 4,
+          "quote": "Critical Risk: 0 • High Risk: 1 • Medium Risk: 8",
+          "quoteSha256": "868537ee81c78d302c30ba2b9839734cd0afa6aecd7e1bf37ba832fdafa79a16",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/cantina-morpho-blue-competition--f7e915136ce4.json",
+          "claimId": "totals",
+          "field": "issue"
+        },
+        {
+          "documentSha256": "a47b50009f40eff2c3f72c7e7b12d7d3c2b805fa71d7bf16be97ecc2e7e62137",
+          "locator": "page:4",
+          "page": 4,
+          "quote": "SafeTransferLib.sol",
+          "quoteSha256": "a665420f816499515fcc2aab13a1b6e39ee5381bd1748d5a25a146499df8f8d2",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/openzeppelin-morpho-blue--a47b50009f40.json",
+          "claimId": "scope-stl",
+          "field": "firm"
+        },
+        {
+          "documentSha256": "a47b50009f40eff2c3f72c7e7b12d7d3c2b805fa71d7bf16be97ecc2e7e62137",
+          "locator": "page:2",
+          "page": 2,
+          "quote": "N-08 SafeTransferLib Does Not Revert on Zero Address",
+          "quoteSha256": "e17e9ce604de7b167e9b1a0883f91a438d47599c24875916f404d303ffcc7c4b",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/openzeppelin-morpho-blue--a47b50009f40.json",
+          "claimId": "N-08",
+          "field": "firm"
+        },
+        {
+          "documentSha256": "a47b50009f40eff2c3f72c7e7b12d7d3c2b805fa71d7bf16be97ecc2e7e62137",
+          "locator": "page:3",
+          "page": 3,
+          "quote": "Timeline From 2023-08-28 To 2023-09-11",
+          "quoteSha256": "5a3b72952f014b3417d1c3bca0cb6d2496533955115db2b715efb370e0de179e",
+          "candidatePath": ".agents/tasks/auditor-evidence/manifests/candidates/openzeppelin-morpho-blue--a47b50009f40.json",
+          "claimId": "period",
+          "field": "firm"
+        }
+      ],
+      "issueId": "3.1.1",
+      "issueSourceId": "cantina-morpho-blue-competition",
+      "severity": "high",
+      "severityAssessedBy": "Cantina competition judging (per report)",
+      "proposedOutcome": "missed_or_partially_caught",
+      "whyNotValidated": [
+        "The competition report states no commit, so same-revision scope with OpenZeppelin's bdcf70a cannot be shown.",
+        "OpenZeppelin note N-08 (SafeTransferLib does not revert on the zero address) is related but describes a different condition than missing code at a token address; deciding caught vs missed needs a human assessor.",
+        "Kiro's matching is AI extraction, which can only produce candidates."
+      ],
+      "toValidate": "Pin the competition commit (contest repository or Cantina page), confirm SafeTransferLib is unchanged from bdcf70a, then have an approved assessor rule caught/partial/missed against N-08."
+    }
+  ],
+  "emptyReason": "No collected evidence contains an independent assessment that maps a later-found issue to the same reviewed commit and scope of a specific firm engagement and rules it caught or missed. Contest judges rated severity and validity only; nobody compared those issues with the earlier firm reports. Every firm's detection metric is therefore 'Not measured'. No human approver has been designated by the owner, so no record can be approved (contract.md section 6).",
+  "cohortLeads": [
+    {
+      "leadId": "lead-pendle-v2-liquidity-mining-2022",
+      "engagementIds": [
+        "watchpug-pendle-v2-part2",
+        "christoph-michel-pendle-v2-lm",
+        "dingbats-pendle-v2-part2",
+        "0xleastwood-pendle-v2-lm"
+      ],
+      "why": "WatchPug Part 2 names commit 6b7ec5e22cc07617fd531dc71b1b2d2031aa68fe and Christoph Michel names short commit 6b7ec5e for the liquidity-mining contracts in July-August 2022, so the two reviews look like one cohort. Dingbats reviewed 2be5ad0d; 0xleastwood names no commit. Their findings could be cross-compared, but the repository is private (resolve-commit failed) and no assessor has compared them. These contracts do not cover any current POA row (audit-search records them as earlier code)."
+    }
+  ]
+}

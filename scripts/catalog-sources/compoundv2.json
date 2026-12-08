@@ -1,0 +1,821 @@
+{
+  "id": "compoundv2",
+  "name": "Compound V2",
+  "version": "V2 · Ethereum · the Comptroller (Unitroller) and the 20 cToken markets it lists",
+  "deploymentSource": "https://github.com/compound-finance/compound-protocol/blob/a3214f67b73310d547e00fc578e8355911c9d376/networks/mainnet.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-compoundv2-2026-12-05.json",
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "compound-finance/compound-protocol",
+    "commit": "a3214f67b73310d547e00fc578e8355911c9d376",
+    "file": "networks/mainnet.json",
+    "sha256": "b76118f81f29eaad0081fe39850d68eb364b562854c40c68b678ac17f42a5f56",
+    "url": "https://github.com/compound-finance/compound-protocol/blob/a3214f67b73310d547e00fc578e8355911c9d376/networks/mainnet.json"
+  },
+  "reportSummary": "reports/compoundv2-openzeppelin-2019-08.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "compoundv2-unitroller",
+      "address": "0x3d9819210A31b4961b30EF54bE2aeD79B9c9Cd3B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Unitroller.sol:Unitroller",
+      "deployments": {
+        "pointer": "/Contracts/Unitroller"
+      },
+      "slotReads": [
+        {
+          "slot": "0x2",
+          "expectKey": "compoundv2-comptroller",
+          "note": "UnitrollerAdminStorage comptrollerImplementation (slot 2) names the Comptroller implementation"
+        },
+        {
+          "slot": "0x3",
+          "expect": "zero",
+          "note": "UnitrollerAdminStorage pendingComptrollerImplementation (slot 3) is zero: no upgrade is pending"
+        }
+      ],
+      "routingNote": "Comptroller proxy and storage (not an EIP-1967 proxy): its fallback DELEGATECALLs every call it does not define to comptrollerImplementation(), the address in storage slot 2, which names compoundv2-comptroller at the pinned block (slot read and getter, two providers). Its own functions are the admin and upgrade functions (_setPendingImplementation, _acceptImplementation, _setPendingAdmin, _acceptAdmin).",
+      "deploymentNote": "Listed as \"Unitroller\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/Unitroller). The Comptroller address of every cToken market (comptroller() of each market at the pinned block, two providers). Sourcify holds a flattened single file (Unitroller.sol)."
+    },
+    {
+      "key": "compoundv2-comptroller",
+      "address": "0xBafE01ff935C7305907c33BF824352eE5979B526",
+      "role": "direct contract",
+      "storage": "compoundv2-unitroller",
+      "compilationTarget": "contracts/Comptroller.sol:Comptroller",
+      "routingNote": "Comptroller implementation: the Unitroller DELEGATECALLs to it, so its functions run in the Unitroller's storage (Unitroller.comptrollerImplementation() names it at the pinned block, two providers).",
+      "deploymentNote": "Not listed by address in the registry (compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56) lists earlier Comptroller implementations): the Unitroller's comptrollerImplementation() and storage slot 2 name it at the pinned block (two providers). OpenZeppelin's Compound Comprehensive Protocol Audit (March 2022) names it as the deployed Comptroller implementation."
+    },
+    {
+      "key": "compoundv2-cerc20-delegate",
+      "address": "0x3363BAe2Fc44dA742Df13CD3ee94b6bB868ea376",
+      "role": "direct contract",
+      "storage": "Each CErc20Delegator market (its code runs in the delegator's storage)",
+      "compilationTarget": "contracts/CErc20Delegate.sol:CErc20Delegate",
+      "routingNote": "CErc20Delegate implementation of the 13 CErc20Delegator markets: each delegator forwards its calls to implementation() with DELEGATECALL (delegateToImplementation and its fallback), so these functions run in the market's storage. implementation() of every delegator market names it at the pinned block (two providers).",
+      "deploymentNote": "Not listed by address in the registry (compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56) lists earlier delegates): implementation() of each of the 13 CErc20Delegator markets names it at the pinned block (two providers)."
+    },
+    {
+      "key": "compoundv2-cerc20",
+      "address": "0x39AA39c021dfbaE8faC545936693aC917d5E7563",
+      "role": "instance class",
+      "storage": "Per-market storage (each cToken market holds its own state)",
+      "compilationTarget": "CErc20.sol:CErc20",
+      "instances": {
+        "enumeration": "markets"
+      },
+      "deployments": {
+        "pointer": "/Contracts/cUSDC"
+      },
+      "sampleNote": "Sample market: cUSDC (Unitroller.getAllMarkets() lists it at the pinned block). The class is every listed market whose runtime equals the sample's (5: cBAT, cREP, cUSDC, cZRX, cSAI); CErc20 (solc 0.5.8, the May 2019 launch markets; not upgradeable). The markets have no immutables, so they differ only in storage.",
+      "routingNote": "Not a proxy: the market's code is this contract (no implementation slot; its EIP-1967 slots are zero at the pinned block).",
+      "deploymentNote": "Listed as \"cUSDC\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/cUSDC). Every member is listed by Unitroller.getAllMarkets() at the pinned block (two providers); members not in the registry: none."
+    },
+    {
+      "key": "compoundv2-cwbtc-legacy",
+      "address": "0xC11b1268C1A384e55C48c2391d8d480264A3A7F4",
+      "role": "instance class",
+      "storage": "Per-market storage (each cToken market holds its own state)",
+      "compilationTarget": "CErc20.sol:CErc20",
+      "instances": {
+        "enumeration": "markets"
+      },
+      "deployments": {
+        "pointer": "/Contracts/cWBTC"
+      },
+      "sampleNote": "Sample market: cWBTC (Unitroller.getAllMarkets() lists it at the pinned block). The class is every listed market whose runtime equals the sample's (1: cWBTC); CErc20 (solc 0.5.8; the legacy cWBTC market, deployed apart from the launch markets with a different runtime). The markets have no immutables, so they differ only in storage.",
+      "routingNote": "Not a proxy: the market's code is this contract (no implementation slot; its EIP-1967 slots are zero at the pinned block).",
+      "deploymentNote": "Listed as \"cWBTC\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/cWBTC). Every member is listed by Unitroller.getAllMarkets() at the pinned block (two providers); members not in the registry: none."
+    },
+    {
+      "key": "compoundv2-cether",
+      "address": "0x4Ddc2D193948926D02f9B1fE9e1daa0718270ED5",
+      "role": "instance class",
+      "storage": "Per-market storage (each cToken market holds its own state)",
+      "compilationTarget": "CEther.sol:CEther",
+      "instances": {
+        "enumeration": "markets"
+      },
+      "deployments": {
+        "pointer": "/Contracts/cETH"
+      },
+      "sampleNote": "Sample market: cETH (Unitroller.getAllMarkets() lists it at the pinned block). The class is every listed market whose runtime equals the sample's (1: cETH); CEther (solc 0.5.8; not upgradeable). The markets have no immutables, so they differ only in storage.",
+      "routingNote": "Not a proxy: the market's code is this contract (no implementation slot; its EIP-1967 slots are zero at the pinned block).",
+      "deploymentNote": "Listed as \"cETH\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/cETH). Every member is listed by Unitroller.getAllMarkets() at the pinned block (two providers); members not in the registry: none."
+    },
+    {
+      "key": "compoundv2-cdai-delegator",
+      "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+      "role": "instance class",
+      "storage": "Per-market storage (each cToken market holds its own state)",
+      "compilationTarget": "CErc20Delegator.sol:CErc20Delegator",
+      "instances": {
+        "enumeration": "markets"
+      },
+      "deployments": {
+        "pointer": "/Contracts/cDAI"
+      },
+      "sampleNote": "Sample market: cDAI (Unitroller.getAllMarkets() lists it at the pinned block). The class is every listed market whose runtime equals the sample's (1: cDAI); CErc20Delegator (solc 0.5.12, the cDAI market of November 2019). The markets have no immutables, so they differ only in storage.",
+      "routingNote": "CErc20Delegator: each function forwards the call to implementation() (compoundv2-cerc20-delegate at the pinned block, two providers) with DELEGATECALL; the market's state lives in the delegator.",
+      "deploymentNote": "Listed as \"cDAI\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/cDAI). Every member is listed by Unitroller.getAllMarkets() at the pinned block (two providers); members not in the registry: none."
+    },
+    {
+      "key": "compoundv2-cusdt-delegator",
+      "address": "0xf650C3d88D12dB855b8bf7D11Be6C55A4e07dCC9",
+      "role": "instance class",
+      "storage": "Per-market storage (each cToken market holds its own state)",
+      "compilationTarget": "contracts/CErc20Delegator.sol:CErc20Delegator",
+      "instances": {
+        "enumeration": "markets"
+      },
+      "deployments": {
+        "pointer": "/Contracts/cUSDT"
+      },
+      "sampleNote": "Sample market: cUSDT (Unitroller.getAllMarkets() lists it at the pinned block). The class is every listed market whose runtime equals the sample's (1: cUSDT); CErc20Delegator (solc 0.5.16, the cUSDT market of 2020). The markets have no immutables, so they differ only in storage.",
+      "routingNote": "CErc20Delegator: each function forwards the call to implementation() (compoundv2-cerc20-delegate at the pinned block, two providers) with DELEGATECALL; the market's state lives in the delegator.",
+      "deploymentNote": "Listed as \"cUSDT\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/cUSDT). Every member is listed by Unitroller.getAllMarkets() at the pinned block (two providers); members not in the registry: none."
+    },
+    {
+      "key": "compoundv2-delegator-2020",
+      "address": "0x35A18000230DA775CAc24873d00Ff85BccdeD550",
+      "role": "instance class",
+      "storage": "Per-market storage (each cToken market holds its own state)",
+      "compilationTarget": "contracts/CErc20Delegator.sol:CErc20Delegator",
+      "instances": {
+        "enumeration": "markets"
+      },
+      "deployments": {
+        "pointer": "/Contracts/cUNI"
+      },
+      "sampleNote": "Sample market: cUNI (Unitroller.getAllMarkets() lists it at the pinned block). The class is every listed market whose runtime equals the sample's (3: cUNI, cCOMP, cTUSD); CErc20Delegator (solc 0.5.17; cUNI, cCOMP and cTUSD). The markets have no immutables, so they differ only in storage.",
+      "routingNote": "CErc20Delegator: each function forwards the call to implementation() (compoundv2-cerc20-delegate at the pinned block, two providers) with DELEGATECALL; the market's state lives in the delegator.",
+      "deploymentNote": "Listed as \"cUNI\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/cUNI). Every member is listed by Unitroller.getAllMarkets() at the pinned block (two providers); members not in the registry: none."
+    },
+    {
+      "key": "compoundv2-cwbtc2-delegator",
+      "address": "0xccF4429DB6322D5C611ee964527D42E5d685DD6a",
+      "role": "instance class",
+      "storage": "Per-market storage (each cToken market holds its own state)",
+      "compilationTarget": "contracts/CErc20Delegator.sol:CErc20Delegator",
+      "instances": {
+        "enumeration": "markets"
+      },
+      "deployments": {
+        "pointer": "/Contracts/cWBTC2"
+      },
+      "sampleNote": "Sample market: cWBTC2 (Unitroller.getAllMarkets() lists it at the pinned block). The class is every listed market whose runtime equals the sample's (1: cWBTC2); CErc20Delegator (solc 0.5.17; the cWBTC2 market). The markets have no immutables, so they differ only in storage.",
+      "routingNote": "CErc20Delegator: each function forwards the call to implementation() (compoundv2-cerc20-delegate at the pinned block, two providers) with DELEGATECALL; the market's state lives in the delegator.",
+      "deploymentNote": "Listed as \"cWBTC2\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/cWBTC2). Every member is listed by Unitroller.getAllMarkets() at the pinned block (two providers); members not in the registry: none."
+    },
+    {
+      "key": "compoundv2-clink-delegator",
+      "address": "0xFAce851a4921ce59e912d19329929CE6da6EB0c7",
+      "role": "instance class",
+      "storage": "Per-market storage (each cToken market holds its own state)",
+      "compilationTarget": "contracts/CErc20Delegator.sol:CErc20Delegator",
+      "instances": {
+        "enumeration": "markets"
+      },
+      "deployments": {
+        "pointer": "/Contracts/cLINK"
+      },
+      "sampleNote": "Sample market: cLINK (Unitroller.getAllMarkets() lists it at the pinned block). The class is every listed market whose runtime equals the sample's (1: cLINK); CErc20Delegator (solc 0.5.16; the cLINK market). The markets have no immutables, so they differ only in storage.",
+      "routingNote": "CErc20Delegator: each function forwards the call to implementation() (compoundv2-cerc20-delegate at the pinned block, two providers) with DELEGATECALL; the market's state lives in the delegator.",
+      "deploymentNote": "Listed as \"cLINK\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/cLINK). Every member is listed by Unitroller.getAllMarkets() at the pinned block (two providers); members not in the registry: none."
+    },
+    {
+      "key": "compoundv2-delegator-2021",
+      "address": "0x95b4eF2869eBD94BEb4eEE400a99824BF5DC325b",
+      "role": "instance class",
+      "storage": "Per-market storage (each cToken market holds its own state)",
+      "compilationTarget": "contracts/CErc20Delegator.sol:CErc20Delegator",
+      "instances": {
+        "enumeration": "markets"
+      },
+      "deployments": {
+        "pointer": "/Contracts/cMKR"
+      },
+      "sampleNote": "Sample market: cMKR (Unitroller.getAllMarkets() lists it at the pinned block). The class is every listed market whose runtime equals the sample's (6: cMKR, cSUSHI, cAAVE, cYFI, cUSDP, cFEI); CErc20Delegator (solc 0.5.16; cMKR, cSUSHI, cAAVE, cYFI, cUSDP and cFEI). The markets have no immutables, so they differ only in storage.",
+      "routingNote": "CErc20Delegator: each function forwards the call to implementation() (compoundv2-cerc20-delegate at the pinned block, two providers) with DELEGATECALL; the market's state lives in the delegator.",
+      "deploymentNote": "Listed as \"cMKR\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/cMKR). Every member is listed by Unitroller.getAllMarkets() at the pinned block (two providers); members not in the registry: cUSDP, cFEI."
+    },
+    {
+      "key": "compoundv2-irm-whitepaper",
+      "address": "0xBAE04CbF96391086dC643e842b517734E214D698",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "WhitePaperInterestRateModel.sol:WhitePaperInterestRateModel",
+      "deployments": {
+        "pointer": "/Contracts/Base200bps_Slope3000bps"
+      },
+      "sameCode": [
+        {
+          "address": "0xa1046abfc2598F48C44Fb320d281d3F3c0733c9a",
+          "label": "Base500bps_Slope1200bps",
+          "deployments": {
+            "pointer": "/Contracts/Base500bps_Slope1200bps"
+          },
+          "note": "Listed as \"Base500bps_Slope1200bps\" in the registry; same runtime as the sample (two providers)."
+        }
+      ],
+      "deploymentNote": "Listed as \"Base200bps_Slope3000bps\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/Base200bps_Slope3000bps). Interest rate model of cBAT, cREP, cWBTC, cZRX (sample) and cSAI (the same-code deployment): interestRateModel() of those markets names these deployments at the pinned block (two providers)."
+    },
+    {
+      "key": "compoundv2-irm-jump-v2-usdt",
+      "address": "0xFB564da37B41b2F6B6EDcc3e56FbF523bD9F2012",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "JumpRateModelV2.sol:JumpRateModelV2",
+      "deployments": {
+        "pointer": "/Contracts/IRM_USDT_Updateable"
+      },
+      "deploymentNote": "Listed as \"IRM_USDT_Updateable\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/IRM_USDT_Updateable). Interest rate model of cDAI, cUSDT, cTUSD, cUSDP and cFEI: interestRateModel() of those markets names it at the pinned block (two providers)."
+    },
+    {
+      "key": "compoundv2-irm-legacy-jump-eth",
+      "address": "0xF9583618169920c544Ec89795a346F487cB5a227",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/LegacyJumpRateModelV2.sol:LegacyJumpRateModelV2",
+      "deploymentNote": "Not listed by address in the registry (compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56)). Interest rate model of cETH: interestRateModel() of those markets names it at the pinned block (two providers)."
+    },
+    {
+      "key": "compoundv2-irm-legacy-jump-usdc",
+      "address": "0xD8EC56013EA119E7181d231E5048f90fBbe753c0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/LegacyJumpRateModelV2.sol:LegacyJumpRateModelV2",
+      "deployments": {
+        "pointer": "/Contracts/IRM_USDC_Updateable"
+      },
+      "deploymentNote": "Listed as \"IRM_USDC_Updateable\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/IRM_USDC_Updateable). Interest rate model of cUSDC: interestRateModel() of those markets names it at the pinned block (two providers)."
+    },
+    {
+      "key": "compoundv2-irm-jump-v2",
+      "address": "0xd88B94128Ff2B8Cf2d7886cd1C1E46757418cA2A",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/JumpRateModelV2.sol:JumpRateModelV2",
+      "deployments": {
+        "pointer": "/Contracts/IRM_UNI_Updateable"
+      },
+      "sameCode": [
+        {
+          "address": "0xd956188795ca6F4A74092ddca33E0Ea4cA3a1395",
+          "label": "IRM_COMP_Updateable",
+          "deployments": {
+            "pointer": "/Contracts/IRM_COMP_Updateable"
+          },
+          "note": "Listed as \"IRM_COMP_Updateable\" in the registry; same runtime as the sample (two providers)."
+        },
+        {
+          "address": "0xF2e5dB36B0682f2CD6bC805c3a4236194e01f4D5",
+          "label": "wbtc2_irm",
+          "deployments": {
+            "pointer": "/Contracts/wbtc2_irm"
+          },
+          "note": "Listed as \"wbtc2_irm\" in the registry; same runtime as the sample (two providers)."
+        }
+      ],
+      "deploymentNote": "Listed as \"IRM_UNI_Updateable\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/IRM_UNI_Updateable). Interest rate model of cCOMP (sample), and through the same-code deployments cUNI, cLINK, cMKR, cSUSHI, cAAVE, cYFI and cWBTC2: interestRateModel() of those markets names these deployments at the pinned block (two providers)."
+    },
+    {
+      "key": "compoundv2-price-oracle",
+      "address": "0x8CF42B08AD13761345531b839487aA4d113955d9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/PriceOracle/PriceOracle.sol:PriceOracle",
+      "deploymentNote": "Not listed in the registry (compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56) lists the earlier oracles): Unitroller.oracle() names it at the pinned block (two providers). A Chainlink-feed price oracle (solc 0.8.7, Ownable2Step); the Chainlink feeds it reads are not included."
+    },
+    {
+      "key": "compoundv2-maximillion",
+      "address": "0xf859A1AD94BcF445A406B892eF0d3082f4174088",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Maximillion.sol:Maximillion",
+      "deployments": {
+        "pointer": "/Contracts/Maximillion"
+      },
+      "deploymentNote": "Listed as \"Maximillion\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/Maximillion). Repays cETH borrows on behalf of an account; its cEther() names the cETH market at the pinned block (two providers). Sourcify holds a flattened single file."
+    },
+    {
+      "key": "compoundv2-compound-lens",
+      "address": "0xdCbDb7306c6Ff46f77B349188dC18cEd9DF30299",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/Lens/CompoundLens.sol:CompoundLens",
+      "deployments": {
+        "pointer": "/Contracts/CompoundLens"
+      },
+      "deploymentNote": "Listed as \"CompoundLens\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/CompoundLens). A read-only helper (no state) that batches market, account and governance reads."
+    },
+    {
+      "key": "compoundv2-reservoir",
+      "address": "0x2775b1c75658Be0F640272CCb8c72ac986009e38",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/Reservoir.sol:Reservoir",
+      "deployments": {
+        "pointer": "/Contracts/Reservoir"
+      },
+      "deploymentNote": "Listed as \"Reservoir\" in compound-finance/compound-protocol networks/mainnet.json at a3214f67 (sha256 b76118f8…2a5f56), the deployment registry of Compound V2 (Contracts/Reservoir). Drips COMP to the Comptroller: its target() names the Unitroller and its token() names COMP at the pinned block (two providers)."
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "markets",
+      "note": "Unitroller.getAllMarkets() at the pinned block (the Comptroller ABI on the Unitroller): the 20 cToken markets of Compound V2, deprecated markets included. Each member belongs to the class whose sample has its runtime.",
+      "list": {
+        "contract": "compoundv2-unitroller",
+        "abiKey": "compoundv2-comptroller",
+        "method": "getAllMarkets"
+      },
+      "compare": "exact"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "compoundv2-unitroller",
+      "method": "comptrollerImplementation",
+      "expectKey": "compoundv2-comptroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-unitroller",
+      "method": "pendingComptrollerImplementation",
+      "expect": "0x0000000000000000000000000000000000000000",
+      "note": "No Comptroller upgrade is pending at the pinned block."
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-unitroller",
+      "method": "admin",
+      "expect": "0x6d903f6003cca6255D85CcA4D3B5E5146dC33925",
+      "note": "The Unitroller admin is the Compound Timelock 0x6d903f60…C33925 (in the compound catalog)."
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-unitroller",
+      "abiKey": "compoundv2-comptroller",
+      "method": "oracle",
+      "expectKey": "compoundv2-price-oracle"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-comptroller",
+      "method": "getCompAddress",
+      "expect": "0xc00e94Cb662C3520282E6f5717214004A7f26888",
+      "note": "The COMP token the Comptroller distributes (in the compound catalog)."
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-maximillion",
+      "method": "cEther",
+      "expectKey": "compoundv2-cether"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-reservoir",
+      "method": "target",
+      "expectKey": "compoundv2-unitroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-reservoir",
+      "method": "token",
+      "expect": "0xc00e94Cb662C3520282E6f5717214004A7f26888",
+      "note": "COMP (in the compound catalog)."
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cerc20",
+      "at": "0x6C8c6b02E7b2BE14d4fA6022Dfd6d75921D90E4E",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cBAT.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cerc20",
+      "at": "0x6C8c6b02E7b2BE14d4fA6022Dfd6d75921D90E4E",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-whitepaper",
+      "note": "cBAT.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cdai-delegator",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cdai-delegator",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-jump-v2-usdt",
+      "note": "cDAI.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cdai-delegator",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cDAI.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cether",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cether",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-legacy-jump-eth",
+      "note": "cETH.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cerc20",
+      "at": "0x158079Ee67Fce2f58472A96584A73C7Ab9AC95c1",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cREP.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cerc20",
+      "at": "0x158079Ee67Fce2f58472A96584A73C7Ab9AC95c1",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-whitepaper",
+      "note": "cREP.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cerc20",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cerc20",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-legacy-jump-usdc",
+      "note": "cUSDC.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cusdt-delegator",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cusdt-delegator",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-jump-v2-usdt",
+      "note": "cUSDT.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cusdt-delegator",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cUSDT.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cwbtc-legacy",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cwbtc-legacy",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-whitepaper",
+      "note": "cWBTC.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cerc20",
+      "at": "0xB3319f5D18Bc0D84dD1b4825Dcde5d5f7266d407",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cZRX.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cerc20",
+      "at": "0xB3319f5D18Bc0D84dD1b4825Dcde5d5f7266d407",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-whitepaper",
+      "note": "cZRX.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cerc20",
+      "at": "0xF5DCe57282A584D2746FaF1593d3121Fcac444dC",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cSAI.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cerc20",
+      "at": "0xF5DCe57282A584D2746FaF1593d3121Fcac444dC",
+      "method": "interestRateModel",
+      "expect": "0xa1046abfc2598F48C44Fb320d281d3F3c0733c9a",
+      "note": "cSAI.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2020",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2020",
+      "method": "interestRateModel",
+      "expect": "0xd956188795ca6F4A74092ddca33E0Ea4cA3a1395",
+      "note": "cUNI.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2020",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cUNI.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2020",
+      "at": "0x70e36f6BF80a52b3B46b3aF8e106CC0ed743E8e4",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cCOMP.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2020",
+      "at": "0x70e36f6BF80a52b3B46b3aF8e106CC0ed743E8e4",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-jump-v2",
+      "note": "cCOMP.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2020",
+      "at": "0x70e36f6BF80a52b3B46b3aF8e106CC0ed743E8e4",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cCOMP.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cwbtc2-delegator",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cwbtc2-delegator",
+      "method": "interestRateModel",
+      "expect": "0xF2e5dB36B0682f2CD6bC805c3a4236194e01f4D5",
+      "note": "cWBTC2.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-cwbtc2-delegator",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cWBTC2.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2020",
+      "at": "0x12392F67bdf24faE0AF363c24aC620a2f67DAd86",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cTUSD.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2020",
+      "at": "0x12392F67bdf24faE0AF363c24aC620a2f67DAd86",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-jump-v2-usdt",
+      "note": "cTUSD.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2020",
+      "at": "0x12392F67bdf24faE0AF363c24aC620a2f67DAd86",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cTUSD.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-clink-delegator",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-clink-delegator",
+      "method": "interestRateModel",
+      "expect": "0xd956188795ca6F4A74092ddca33E0Ea4cA3a1395",
+      "note": "cLINK.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-clink-delegator",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cLINK.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "method": "interestRateModel",
+      "expect": "0xd956188795ca6F4A74092ddca33E0Ea4cA3a1395",
+      "note": "cMKR.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cMKR.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x4B0181102A0112A2ef11AbEE5563bb4a3176c9d7",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cSUSHI.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x4B0181102A0112A2ef11AbEE5563bb4a3176c9d7",
+      "method": "interestRateModel",
+      "expect": "0xd956188795ca6F4A74092ddca33E0Ea4cA3a1395",
+      "note": "cSUSHI.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x4B0181102A0112A2ef11AbEE5563bb4a3176c9d7",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cSUSHI.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0xe65cdB6479BaC1e22340E4E755fAE7E509EcD06c",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cAAVE.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0xe65cdB6479BaC1e22340E4E755fAE7E509EcD06c",
+      "method": "interestRateModel",
+      "expect": "0xd956188795ca6F4A74092ddca33E0Ea4cA3a1395",
+      "note": "cAAVE.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0xe65cdB6479BaC1e22340E4E755fAE7E509EcD06c",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cAAVE.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x80a2AE356fc9ef4305676f7a3E2Ed04e12C33946",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cYFI.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x80a2AE356fc9ef4305676f7a3E2Ed04e12C33946",
+      "method": "interestRateModel",
+      "expect": "0xd956188795ca6F4A74092ddca33E0Ea4cA3a1395",
+      "note": "cYFI.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x80a2AE356fc9ef4305676f7a3E2Ed04e12C33946",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cYFI.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x041171993284df560249B57358F931D9eB7b925D",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cUSDP.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x041171993284df560249B57358F931D9eB7b925D",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-jump-v2-usdt",
+      "note": "cUSDP.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x041171993284df560249B57358F931D9eB7b925D",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cUSDP.implementation()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x7713DD9Ca933848F6819F38B8352D9A15EA73F67",
+      "method": "comptroller",
+      "expectKey": "compoundv2-unitroller",
+      "note": "cFEI.comptroller()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x7713DD9Ca933848F6819F38B8352D9A15EA73F67",
+      "method": "interestRateModel",
+      "expectKey": "compoundv2-irm-jump-v2-usdt",
+      "note": "cFEI.interestRateModel()"
+    },
+    {
+      "kind": "call",
+      "contract": "compoundv2-delegator-2021",
+      "at": "0x7713DD9Ca933848F6819F38B8352D9A15EA73F67",
+      "method": "implementation",
+      "expectKey": "compoundv2-cerc20-delegate",
+      "note": "cFEI.implementation()"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "COMP 0xc00e94Cb…A7f26888 and the Timelock 0x6d903f60…C33925",
+      "reason": "In the compound catalog (scripts/catalog-sources/compound.json); each address is in one catalog only. The Timelock is the Unitroller admin and COMP is the token the Comptroller distributes."
+    },
+    {
+      "item": "GovernorBravoDelegator 0xc0Da0293…7B66529 (and its implementation 0x6f6e4785…be6f7a) and GovernorAlpha 0xc0dA01a0…7323E38",
+      "reason": "Compound governance, not the V2 money market, and no longer in charge: at the pinned block the Timelock's admin() is CompoundGovernor 0x309a862b…04c8c0, the governor of the compound catalog."
+    },
+    {
+      "item": "Earlier Comptroller implementations (StdComptroller to StdComptrollerG5 and the others in the registry) and earlier CToken delegates (cDaiDelegate, cUsdtDelegate, cUniDelegate, cCOMPDelegate, cWBTC2Delegate, cLINKDelegate, cMKRDelegate, cSUSHIDelegate, cAAVEDelegate, cYFIDelegate, cTUSDDelegate)",
+      "reason": "Replaced: at the pinned block the Unitroller names compoundv2-comptroller and every CErc20Delegator market names compoundv2-cerc20-delegate (two providers)."
+    },
+    {
+      "item": "Earlier price oracles of the registry (PriceFeed UniswapAnchoredView 0x6D2299C4…2Ad1071, PriceData 0xc629C26d…278a79, PriceOracleProxy 0xDDc46a3B…764Ec4, PriceOracle 0x02557a5E…272c904) and the Poster",
+      "reason": "Not the Comptroller's oracle: Unitroller.oracle() names compoundv2-price-oracle at the pinned block (two providers)."
+    },
+    {
+      "item": "Interest rate models of the registry that no listed market uses",
+      "reason": "No market's interestRateModel() names them at the pinned block."
+    },
+    {
+      "item": "The markets' underlying tokens and the Chainlink feeds the price oracle reads",
+      "reason": "Other projects' contracts, called externally."
+    },
+    {
+      "item": "CrowdProposalFactory and the Uniswap pairs of the registry",
+      "reason": "Governance helper and other projects' contracts, not the V2 money market."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the Compound V2 money market at the pinned block: the Unitroller and the Comptroller implementation it names, the 20 markets Unitroller.getAllMarkets() lists (as nine instance classes, one per distinct runtime: the CErc20Delegator markets share one CErc20Delegate implementation, but their delegator code comes in six versions), the CErc20Delegate implementation, the interest rate models the markets name, the price oracle the Unitroller names, and the registry's Maximillion, CompoundLens and Reservoir. None of the proxies is EIP-1967: the Unitroller keeps its implementation in storage slot 2 and each delegator in its implementation variable, read with getters on two providers.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

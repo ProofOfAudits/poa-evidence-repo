@@ -1,0 +1,1850 @@
+{
+  "id": "compound",
+  "name": "Compound",
+  "version": "III · Ethereum · 6 Comet markets",
+  "deploymentSource": "https://github.com/compound-finance/comet/tree/f766f51583c23acc33b2a7824654ef2029a96804/deployments/mainnet",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-compound-2026-11-21.json",
+  "deploymentRegistry": {
+    "format": "json-key",
+    "repo": "compound-finance/comet",
+    "commit": "f766f51583c23acc33b2a7824654ef2029a96804",
+    "folder": "deployments/mainnet",
+    "url": "https://github.com/compound-finance/comet/tree/f766f51583c23acc33b2a7824654ef2029a96804/deployments/mainnet"
+  },
+  "contracts": [
+    {
+      "key": "compound-implementation",
+      "address": "0x0b07565a8ef48170e15918b251ebd95109b23255",
+      "role": "implementation",
+      "storage": "compound"
+    },
+    {
+      "key": "compound-extension-a70a0227",
+      "address": "0xa70a0227028ad005f4fc9376a82cd1462e3aaedc",
+      "role": "extension delegate",
+      "storage": "compound",
+      "routedBy": {
+        "kind": "comet-extension-delegate",
+        "contract": "compound",
+        "getter": "extensionDelegate()"
+      }
+    },
+    {
+      "key": "compound",
+      "address": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "compound-implementation",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "compound-usds-implementation",
+      "address": "0x9f12a1e87987941daa709297317fc33052fe1830",
+      "role": "implementation",
+      "storage": "compound-market-proxy",
+      "compilationTarget": "contracts/CometWithExtendedAssetList.sol:CometWithExtendedAssetList",
+      "deploymentNote": "Implementation of the USDS Comet market: the EIP-1967 implementation slot of its proxy 0x5d409e56d886231adaf00c8775665ad0f9897b56 (comet deployments/mainnet/usds/roots.json \"comet\") names it at the pinned block. Configurator.deploy creates a new implementation on every governance configuration change."
+    },
+    {
+      "key": "compound-usdt-implementation",
+      "address": "0xd8e843aba728b375acc45e47d08f1879bf7b80b9",
+      "role": "implementation",
+      "storage": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "compilationTarget": "contracts/CometWithExtendedAssetList.sol:CometWithExtendedAssetList",
+      "deploymentNote": "Implementation of the USDT Comet market: the EIP-1967 implementation slot of its proxy 0x3afdc9bca9213a35503b077a6072f3d0d5ab0840 (comet deployments/mainnet/usdt/roots.json \"comet\") names it at the pinned block. Configurator.deploy creates a new implementation on every governance configuration change."
+    },
+    {
+      "key": "compound-wbtc-implementation",
+      "address": "0xb7f86b94e5c302e66fafd5b61b909a9ddd573ed6",
+      "role": "implementation",
+      "storage": "0xe85dc543813b8c2cfeaac371517b925a166a9293",
+      "compilationTarget": "contracts/CometWithExtendedAssetList.sol:CometWithExtendedAssetList",
+      "deploymentNote": "Implementation of the WBTC Comet market: the EIP-1967 implementation slot of its proxy 0xe85dc543813b8c2cfeaac371517b925a166a9293 (comet deployments/mainnet/wbtc/roots.json \"comet\") names it at the pinned block. Configurator.deploy creates a new implementation on every governance configuration change."
+    },
+    {
+      "key": "compound-weth-implementation",
+      "address": "0x2a0c96f742dbe81bab9b13628f7f070ff1a5c8f9",
+      "role": "implementation",
+      "storage": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "compilationTarget": "contracts/CometWithExtendedAssetList.sol:CometWithExtendedAssetList",
+      "deploymentNote": "Implementation of the WETH Comet market: the EIP-1967 implementation slot of its proxy 0xa17581a9e3356d9a858b789d68b4d866e593ae94 (comet deployments/mainnet/weth/roots.json \"comet\") names it at the pinned block. Configurator.deploy creates a new implementation on every governance configuration change."
+    },
+    {
+      "key": "compound-wsteth-implementation",
+      "address": "0x4881f67b54944f0f6ce11409c0a911d4fe6a23f9",
+      "role": "implementation",
+      "storage": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "compilationTarget": "contracts/CometWithExtendedAssetList.sol:CometWithExtendedAssetList",
+      "deploymentNote": "Implementation of the wstETH Comet market: the EIP-1967 implementation slot of its proxy 0x3d0bb1ccab520a66e607822fc55bc921738fafe3 (comet deployments/mainnet/wsteth/roots.json \"comet\") names it at the pinned block. Configurator.deploy creates a new implementation on every governance configuration change."
+    },
+    {
+      "key": "compound-usds-extension",
+      "address": "0xd4ec911b8fd79139736950235a93d3ea9c3f68ed",
+      "role": "extension delegate",
+      "storage": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "compilationTarget": "contracts/CometExtAssetList.sol:CometExtAssetList",
+      "routedBy": {
+        "kind": "comet-extension-delegate",
+        "contract": "compound-usds-implementation",
+        "getter": "extensionDelegate()",
+        "at": "0x5d409e56d886231adaf00c8775665ad0f9897b56"
+      },
+      "deploymentNote": "extensionDelegate() of the USDS Comet proxy 0x5d409e56d886231adaf00c8775665ad0f9897b56 at the pinned block. The USDS implementation's fallback DELEGATECALLs every selector it does not define to this contract, in the market proxy's storage."
+    },
+    {
+      "key": "compound-usdt-extension",
+      "address": "0xe3458a0bdbd5a413d3731595c5eb7c4cd6a14dd1",
+      "role": "extension delegate",
+      "storage": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "compilationTarget": "contracts/CometExtAssetList.sol:CometExtAssetList",
+      "routedBy": {
+        "kind": "comet-extension-delegate",
+        "contract": "compound-usdt-implementation",
+        "getter": "extensionDelegate()",
+        "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840"
+      },
+      "deploymentNote": "extensionDelegate() of the USDT Comet proxy 0x3afdc9bca9213a35503b077a6072f3d0d5ab0840 at the pinned block. The USDT implementation's fallback DELEGATECALLs every selector it does not define to this contract, in the market proxy's storage."
+    },
+    {
+      "key": "compound-wbtc-extension",
+      "address": "0x4f4d5a808e2448cb12df7ac12efb12888fd9bdd5",
+      "role": "extension delegate",
+      "storage": "0xe85dc543813b8c2cfeaac371517b925a166a9293",
+      "compilationTarget": "contracts/CometExtAssetList.sol:CometExtAssetList",
+      "routedBy": {
+        "kind": "comet-extension-delegate",
+        "contract": "compound-wbtc-implementation",
+        "getter": "extensionDelegate()",
+        "at": "0xe85dc543813b8c2cfeaac371517b925a166a9293"
+      },
+      "deploymentNote": "extensionDelegate() of the WBTC Comet proxy 0xe85dc543813b8c2cfeaac371517b925a166a9293 at the pinned block. The WBTC implementation's fallback DELEGATECALLs every selector it does not define to this contract, in the market proxy's storage."
+    },
+    {
+      "key": "compound-weth-extension",
+      "address": "0x16f3532e6af45a2c51b6c77b1267cef34a9cf3b3",
+      "role": "extension delegate",
+      "storage": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "compilationTarget": "contracts/CometExtAssetList.sol:CometExtAssetList",
+      "routedBy": {
+        "kind": "comet-extension-delegate",
+        "contract": "compound-weth-implementation",
+        "getter": "extensionDelegate()",
+        "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94"
+      },
+      "deploymentNote": "extensionDelegate() of the WETH Comet proxy 0xa17581a9e3356d9a858b789d68b4d866e593ae94 at the pinned block. The WETH implementation's fallback DELEGATECALLs every selector it does not define to this contract, in the market proxy's storage."
+    },
+    {
+      "key": "compound-wsteth-extension",
+      "address": "0x055e53f50b84fd91c4be367220efd36c3d091e1f",
+      "role": "extension delegate",
+      "storage": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "compilationTarget": "contracts/CometExtAssetList.sol:CometExtAssetList",
+      "routedBy": {
+        "kind": "comet-extension-delegate",
+        "contract": "compound-wsteth-implementation",
+        "getter": "extensionDelegate()",
+        "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3"
+      },
+      "deploymentNote": "extensionDelegate() of the wstETH Comet proxy 0x3d0bb1ccab520a66e607822fc55bc921738fafe3 at the pinned block. The wstETH implementation's fallback DELEGATECALLs every selector it does not define to this contract, in the market proxy's storage."
+    },
+    {
+      "key": "compound-market-proxy",
+      "address": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "role": "proxy class",
+      "storage": "self",
+      "compilationTarget": "contracts/vendor/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "compound-usds-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "compound-implementation",
+        "compound-usds-implementation",
+        "compound-usdt-implementation",
+        "compound-wbtc-implementation",
+        "compound-weth-implementation",
+        "compound-wsteth-implementation"
+      ],
+      "deployments": {
+        "file": "usds/roots.json",
+        "key": "comet"
+      },
+      "sampleNote": "Sample instance: the USDS Comet proxy. All six mainnet Comet proxies (comet deployments/mainnet/*/roots.json \"comet\") have this exact runtime; each one routes to its own market implementation.",
+      "instancesSource": "https://github.com/compound-finance/comet/tree/f766f51583c23acc33b2a7824654ef2029a96804/deployments/mainnet",
+      "sameCode": [
+        {
+          "address": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+          "label": "USDC Comet (cUSDCv3)",
+          "implementation": "compound-implementation",
+          "deployments": {
+            "file": "usdc/roots.json",
+            "key": "comet"
+          },
+          "note": "Also catalogued on its own as compound (the proxy surface of the earlier USDC-only build)."
+        },
+        {
+          "address": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+          "label": "USDT Comet (cUSDTv3)",
+          "implementation": "compound-usdt-implementation",
+          "deployments": {
+            "file": "usdt/roots.json",
+            "key": "comet"
+          }
+        },
+        {
+          "address": "0xe85dc543813b8c2cfeaac371517b925a166a9293",
+          "label": "WBTC Comet (cWBTCv3)",
+          "implementation": "compound-wbtc-implementation",
+          "deployments": {
+            "file": "wbtc/roots.json",
+            "key": "comet"
+          }
+        },
+        {
+          "address": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+          "label": "WETH Comet (cWETHv3)",
+          "implementation": "compound-weth-implementation",
+          "deployments": {
+            "file": "weth/roots.json",
+            "key": "comet"
+          }
+        },
+        {
+          "address": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+          "label": "wstETH Comet (cwstETHv3)",
+          "implementation": "compound-wsteth-implementation",
+          "deployments": {
+            "file": "wsteth/roots.json",
+            "key": "comet"
+          }
+        }
+      ],
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "compound-proxy-admin",
+          "note": "EIP-1967 admin slot: CometProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "compound-asset-list-usdc",
+      "address": "0x9971966f42d7d6da7d1841091f02a5b1a620e1f2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AssetList.sol:AssetList",
+      "deploymentNote": "assetList() of the USDC Comet market at the pinned block; created by AssetListFactory when the market implementation was deployed.",
+      "routingNote": "The USDC market implementation reads its collateral configuration from this contract (getAssetInfo) with STATICCALL; it holds no state other than immutables."
+    },
+    {
+      "key": "compound-asset-list-usds",
+      "address": "0xc3a14f69ff08236a1b4f3ba2ce5e7820af735b4c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AssetList.sol:AssetList",
+      "deploymentNote": "assetList() of the USDS Comet market at the pinned block; created by AssetListFactory when the market implementation was deployed.",
+      "routingNote": "The USDS market implementation reads its collateral configuration from this contract (getAssetInfo) with STATICCALL; it holds no state other than immutables."
+    },
+    {
+      "key": "compound-asset-list-usdt",
+      "address": "0x180bb7ee82d613ec1ed5ca22fb03c92acc4a62fa",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AssetList.sol:AssetList",
+      "deploymentNote": "assetList() of the USDT Comet market at the pinned block; created by AssetListFactory when the market implementation was deployed.",
+      "routingNote": "The USDT market implementation reads its collateral configuration from this contract (getAssetInfo) with STATICCALL; it holds no state other than immutables."
+    },
+    {
+      "key": "compound-asset-list-wbtc",
+      "address": "0xac5a078d85d6aac093789aa1ac9b260c6f15779e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AssetList.sol:AssetList",
+      "deploymentNote": "assetList() of the WBTC Comet market at the pinned block; created by AssetListFactory when the market implementation was deployed.",
+      "routingNote": "The WBTC market implementation reads its collateral configuration from this contract (getAssetInfo) with STATICCALL; it holds no state other than immutables."
+    },
+    {
+      "key": "compound-asset-list-weth",
+      "address": "0xbd75c31c5b6144910dfade70d71aa51dede5be1d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AssetList.sol:AssetList",
+      "deploymentNote": "assetList() of the WETH Comet market at the pinned block; created by AssetListFactory when the market implementation was deployed.",
+      "routingNote": "The WETH market implementation reads its collateral configuration from this contract (getAssetInfo) with STATICCALL; it holds no state other than immutables."
+    },
+    {
+      "key": "compound-asset-list-wsteth",
+      "address": "0xdf3c3646b1218387c1b91cd70c5b0e4050bdc202",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AssetList.sol:AssetList",
+      "deploymentNote": "assetList() of the wstETH Comet market at the pinned block; created by AssetListFactory when the market implementation was deployed.",
+      "routingNote": "The wstETH market implementation reads its collateral configuration from this contract (getAssetInfo) with STATICCALL; it holds no state other than immutables."
+    },
+    {
+      "key": "compound-asset-list-factory",
+      "address": "0x3ff744cf6078714bb9d3c4fe5ab37fa6d05dec4e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AssetListFactory.sol:AssetListFactory",
+      "deploymentNote": "assetListFactory() of the USDC, USDS, USDT and WBTC extension delegates at the pinned block.",
+      "sameCode": [
+        {
+          "address": "0xea2a6e7b41505d62d404f927f991edc9e45883c2",
+          "label": "AssetListFactory of the WETH and wstETH markets",
+          "note": "assetListFactory() of the WETH and wstETH extension delegates; same runtime."
+        }
+      ]
+    },
+    {
+      "key": "compound-comet-factory-extended",
+      "address": "0x1fa408992e74a42d1787e28b880c451452e8c958",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/CometFactoryWithExtendedAssetList.sol:CometFactoryWithExtendedAssetList",
+      "deployments": {
+        "file": "wbtc/roots.json",
+        "key": "cometFactory"
+      },
+      "routingNote": "Configurator.deploy calls clone(config) to create a new market implementation.",
+      "sameCode": [
+        {
+          "address": "0xba8f83fffc7097cbcd89fe323d31753cfac33867",
+          "label": "CometFactoryWithExtendedAssetList of the WETH and wstETH markets",
+          "note": "Configurator.factory(WETH and wstETH Comet) at the pinned block; same runtime."
+        }
+      ]
+    },
+    {
+      "key": "compound-comet-factory-1c1853bc",
+      "address": "0x1c1853bc7c6bff0d276da53972c0b1a066db1ae7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/CometFactory.sol:CometFactory",
+      "deploymentNote": "Earlier CometFactory: the Configurator's SetFactory events set it for USDC (2022-08, first factory) at block 15331592 and replaced it at block 15867243. It is not the factory of any market at the pinned block (Configurator.factory reads), so it no longer creates implementations."
+    },
+    {
+      "key": "compound-comet-factory-a7f7de6c",
+      "address": "0xa7f7de6ccad4d83d81676717053883337ac2c1b4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/CometFactory.sol:CometFactory",
+      "deploymentNote": "Earlier CometFactory: the Configurator's SetFactory events set it for USDC and WETH at block 15867243 (USDC) and 16477039 (WETH) and replaced it at block 21772250 (USDC) and 21868079 (WETH). It is not the factory of any market at the pinned block (Configurator.factory reads), so it no longer creates implementations."
+    },
+    {
+      "key": "compound-comet-factory-698a949f",
+      "address": "0x698a949f3b4f7a5dde236106f25fa0eaca0fcef1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/CometFactory.sol:CometFactory",
+      "deploymentNote": "Earlier CometFactory: the Configurator's SetFactory events set it for USDT, wstETH and USDS at block 20243751 (USDT), 20760511 (wstETH) and 21034882 (USDS) and replaced it at block 21772250 (USDS, USDT) and 21868079 (wstETH). It is not the factory of any market at the pinned block (Configurator.factory reads), so it no longer creates implementations."
+    },
+    {
+      "key": "compound-configurator",
+      "address": "0x316f9708bb98af7da9c68c1c3b5e79039cd336e3",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/ConfiguratorProxy.sol:ConfiguratorProxy",
+      "proxyOf": "compound-configurator-implementation",
+      "proxyKind": "eip1967",
+      "deployments": [
+        {
+          "file": "usdc/roots.json",
+          "key": "configurator"
+        },
+        {
+          "file": "usds/roots.json",
+          "key": "configurator"
+        },
+        {
+          "file": "usdt/roots.json",
+          "key": "configurator"
+        },
+        {
+          "file": "wbtc/roots.json",
+          "key": "configurator"
+        },
+        {
+          "file": "weth/roots.json",
+          "key": "configurator"
+        },
+        {
+          "file": "wsteth/roots.json",
+          "key": "configurator"
+        }
+      ],
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "compound-proxy-admin",
+          "note": "EIP-1967 admin slot: CometProxyAdmin"
+        }
+      ]
+    },
+    {
+      "key": "compound-configurator-implementation",
+      "address": "0xcfc1fa6b7ca982176529899d99af6473ad80df4f",
+      "role": "implementation",
+      "storage": "compound-configurator",
+      "compilationTarget": "contracts/Configurator.sol:Configurator"
+    },
+    {
+      "key": "compound-proxy-admin",
+      "address": "0x1ec63b5883c3481134fd50d5daebc83ecd2e8779",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/CometProxyAdmin.sol:CometProxyAdmin",
+      "deploymentNote": "EIP-1967 admin of every Comet proxy and of the Configurator proxy at the pinned block; owned by the Timelock."
+    },
+    {
+      "key": "compound-rewards",
+      "address": "0x1b0e765f6224c21223aea2af16c1c46e38885a40",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/CometRewards.sol:CometRewards",
+      "deployments": [
+        {
+          "file": "usdc/roots.json",
+          "key": "rewards"
+        },
+        {
+          "file": "usds/roots.json",
+          "key": "rewards"
+        },
+        {
+          "file": "usdt/roots.json",
+          "key": "rewards"
+        },
+        {
+          "file": "wbtc/roots.json",
+          "key": "rewards"
+        },
+        {
+          "file": "weth/roots.json",
+          "key": "rewards"
+        },
+        {
+          "file": "wsteth/roots.json",
+          "key": "rewards"
+        }
+      ]
+    },
+    {
+      "key": "compound-bulker",
+      "address": "0xa397a8c2086c554b531c02e29f3291c9704b00c7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/bulkers/MainnetBulker.sol:MainnetBulker",
+      "deployments": [
+        {
+          "file": "usdc/roots.json",
+          "key": "bulker"
+        },
+        {
+          "file": "usds/roots.json",
+          "key": "bulker"
+        },
+        {
+          "file": "usdt/roots.json",
+          "key": "bulker"
+        },
+        {
+          "file": "wbtc/roots.json",
+          "key": "bulker"
+        },
+        {
+          "file": "weth/roots.json",
+          "key": "bulker"
+        }
+      ]
+    },
+    {
+      "key": "compound-bulker-wsteth",
+      "address": "0x2c776041ccfe903071af44aa147368a9c8eea518",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/bulkers/MainnetBulkerWithWstETHSupport.sol:MainnetBulkerWithWstETHSupport",
+      "deployments": {
+        "file": "wsteth/roots.json",
+        "key": "bulker"
+      }
+    },
+    {
+      "key": "compound-feed-00c03abc",
+      "address": "0x00c03abc59b978ecda0a118ca8b0061ea6121101",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/RateBasedCorrelatedAssetsPriceOracle.sol:RateBasedCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"ezETH / wstETH CAPO Price Feed\": the price feed of wstETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-04eab657",
+      "address": "0x04eab657b065238aa67c3879f4d71bfdd09c2796",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ReverseMultiplicativePriceFeed.sol:ReverseMultiplicativePriceFeed",
+      "deploymentNote": "Compound price feed adapter \"USDC / wstETH price feed\": the price feed of wstETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-0746928e",
+      "address": "0x0746928e47f858944d189996829ca711f64461a7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ReverseMultiplicativePriceFeed.sol:ReverseMultiplicativePriceFeed",
+      "deploymentNote": "Compound price feed adapter \"USDT / wstETH price feed\": the price feed of wstETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-0a4f4f9e",
+      "address": "0x0a4f4f9e84fc4f674f0d209f94d41fafe5af887d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ScalingPriceFeed.sol:ScalingPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"cbBTC / USD\": the price feed of USDC, USDT markets at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sameCode": [
+        {
+          "address": "0x2d09142eae60fd8bd454a276e95aebdffd05722d",
+          "label": "cbBTC / USD",
+          "note": "Same runtime (same constructor arguments)."
+        }
+      ]
+    },
+    {
+      "key": "compound-feed-0af91e13",
+      "address": "0x0af91e13383fd771f21b40b79421b2d59e8214c2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/RsETHCorrelatedAssetsPriceOracle.sol:RsETHCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"rsETH / wstETH CAPO Price Feed\": the price feed of wstETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-0ca9231a",
+      "address": "0x0ca9231a11c242206139a6dd8bf532f885516f96",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/RateBasedCorrelatedAssetsPriceOracle.sol:RateBasedCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"rswETH / ETH CAPO Price Feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-1933f7e5",
+      "address": "0x1933f7e5f8b0423fbab28ce9c8c39c2cc414027b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ReverseMultiplicativePriceFeed.sol:ReverseMultiplicativePriceFeed",
+      "deploymentNote": "Compound price feed adapter \"tBTC / ETH price feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-23a982b7",
+      "address": "0x23a982b74a3236a5f2297856d4391b2edbbb5549",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ScalingPriceFeed.sol:ScalingPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"CBETH / ETH\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-31b844db",
+      "address": "0x31b844dbc7cdbaa27d22fd6d54986836d023bf3f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/PriceFeedWith4626Support.sol:PriceFeedWith4626Support",
+      "deploymentNote": "Compound price feed adapter \"sUSDS / USD price feed\": the price feed of USDS market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-40fcee8c",
+      "address": "0x40fcee8cdda01522846d197df9d9c1199b1cb1d3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ReverseMultiplicativePriceFeed.sol:ReverseMultiplicativePriceFeed",
+      "deploymentNote": "Compound price feed adapter \"USDC / BTC price feed\": the price feed of WBTC market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-4f12633d",
+      "address": "0x4f12633d511dc3049de1ea923b7047fbed0070d2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/RateBasedCorrelatedAssetsPriceOracle.sol:RateBasedCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"weETH / USD CAPO SVR Price Feed\": the price feed of USDC, USDS, USDT markets at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-5546198b",
+      "address": "0x5546198be8479dcd69044e90f50783ba1a25a8f5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/PriceFeedWith4626Support.sol:PriceFeedWith4626Support",
+      "deploymentNote": "Compound price feed adapter \"pufETH / ETH price feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-5641af9a",
+      "address": "0x5641af9ab0794afcc5c9b036f6e01144ba42e747",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/RateBasedCorrelatedAssetsPriceOracle.sol:RateBasedCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"weETH / ETH CAPO Price Feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-57a71a9c",
+      "address": "0x57a71a9c632b2e6d8b0eb9a157888a3fc87400d1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ReverseMultiplicativePriceFeed.sol:ReverseMultiplicativePriceFeed",
+      "deploymentNote": "Compound price feed adapter \"cbBTC / ETH price feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-584a6bb8",
+      "address": "0x584a6bb85fc446642217be0f6491c9d652f33b72",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/RETHCorrelatedAssetsPriceOracle.sol:RETHCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"rETH / ETH CAPO Price Feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-5abcfc8a",
+      "address": "0x5abcfc8a649ac15ff7d41c0dd0d53af3bbb7f876",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/RsETHCorrelatedAssetsPriceOracle.sol:RsETHCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"rsETH / ETH CAPO Price Feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-60f20583",
+      "address": "0x60f2058379716a64a7a5d29219397e79bc552194",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/ChainlinkCorrelatedAssetsPriceOracle.sol:ChainlinkCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"mETH / USD CAPO SVR Price Feed\": the price feed of USDT market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-72e9b6f9",
+      "address": "0x72e9b6f907365d76c6192ad49c0c5ba356b7fa48",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ConstantPriceFeed.sol:ConstantPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"Constant price feed\": the price feed of wstETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-7783a5c7",
+      "address": "0x7783a5c7656d75ed1144379c25142b7e43da5f5e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/MultiplicativePriceFeed.sol:MultiplicativePriceFeed",
+      "deploymentNote": "Compound price feed adapter \"tETH / ETH price feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-7b03a016",
+      "address": "0x7b03a016dbc36db8e05c480192fadcdb0a06bc37",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ScalingPriceFeed.sol:ScalingPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"TBTC / USD\": the price feed of USDC, USDT markets at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sameCode": [
+        {
+          "address": "0xaa9527bf3183a96fe6e55831c96de5cd988d3484",
+          "label": "TBTC / USD",
+          "note": "Same runtime (same constructor arguments)."
+        }
+      ]
+    },
+    {
+      "key": "compound-feed-7badab71",
+      "address": "0x7badab7109afbbf48ecd8d6498caacd2630b45b9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ConstantPriceFeed.sol:ConstantPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"Constant price feed\": the price feed of USDC, USDS, USDT, WBTC markets at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-835b9284",
+      "address": "0x835b92840b721d3a66eb9da7fc4adf092a8f77e7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/PriceFeedWith4626Support.sol:PriceFeedWith4626Support",
+      "deploymentNote": "Compound price feed adapter \"wOETH / ETH price feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-87641f6b",
+      "address": "0x87641f6bc5ad796ea2f30af2a79ab2cf30f74188",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ScalingPriceFeed.sol:ScalingPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"tETH / wstETH Exchange Rate\": the price feed of wstETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-8a5c2e36",
+      "address": "0x8a5c2e36e02fb1ba95c9a3e96e6e16bbbdae9aaa",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ReverseMultiplicativePriceFeed.sol:ReverseMultiplicativePriceFeed",
+      "deploymentNote": "Compound price feed adapter \"USDT / BTC price feed\": the price feed of WBTC market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-8c74b281",
+      "address": "0x8c74b2811d2f1ad65517adb5c65773c1e520ed2f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/ERC4626CorrelatedAssetsPriceOracle.sol:ERC4626CorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"sFRAX / USD CAPO Price Feed\": the price feed of USDT market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-91359ce8",
+      "address": "0x91359ce8989cb610a4127777828e667f23b94ee9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/WstETHCorrelatedAssetsPriceOracle.sol:WstETHCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"wstETH / ETH CAPO Price Feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-9f4001c7",
+      "address": "0x9f4001c75295049dc5d566acfb27054d1fa1af35",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/ChainlinkCorrelatedAssetsPriceOracle.sol:ChainlinkCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"ETHx / ETH CAPO Price Feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-a2699232",
+      "address": "0xa2699232b341881b1ed85d91592b7c259e029acf",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/WstETHCorrelatedAssetsPriceOracle.sol:WstETHCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"wstETH / USD CAPO SVR Price Feed\": the price feed of USDC, USDS, USDT markets at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-b6e04307",
+      "address": "0xb6e043072c5815b75e0ee0cb31ed33bd089fca84",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ScalingPriceFeed.sol:ScalingPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"USDT / ETH\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-c8e4c3f5",
+      "address": "0xc8e4c3f58d5fc4409522503927ecea057ebba1fc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/WBTCPriceFeed.sol:WBTCPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"Custom price feed for WBTC / USD\": the price feed of USDC, USDT markets at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-d6a48f6f",
+      "address": "0xd6a48f6f687a5fef8a69834c49514b747012cf1c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/ChainlinkCorrelatedAssetsPriceOracle.sol:ChainlinkCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"rsETH / USD CAPO SVR Price Feed\": the price feed of USDC market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-d72ac1bc",
+      "address": "0xd72ac1bce9177cfe7aeb5d0516a38c88a64ce0ab",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ConstantPriceFeed.sol:ConstantPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"Constant price feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-d98be00b",
+      "address": "0xd98be00b5d27fc98112bde293e487f8d4ca57d07",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/MultiplicativePriceFeed.sol:MultiplicativePriceFeed",
+      "deploymentNote": "Compound price feed adapter \"WBTC / USD price feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-df08cd1b",
+      "address": "0xdf08cd1b9d40a106b49b74f70c1cca60596ededc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/ChainlinkCorrelatedAssetsPriceOracle.sol:ChainlinkCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"osETH / ETH CAPO Price Feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-e51a17c2",
+      "address": "0xe51a17c21b4cd878cdae305df9bacc3477425282",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ReverseMultiplicativePriceFeed.sol:ReverseMultiplicativePriceFeed",
+      "deploymentNote": "Compound price feed adapter \"WETH / wstETH price feed\": the price feed of wstETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-ef819fe6",
+      "address": "0xef819fe60af67698567f03095a029ae1a1935007",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ScalingPriceFeed.sol:ScalingPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"SKY / USD\": the price feed of USDS market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-f1cee2a8",
+      "address": "0xf1cee2a82cc42246c8c38253f118abb6caad715b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ReverseMultiplicativePriceFeed.sol:ReverseMultiplicativePriceFeed",
+      "deploymentNote": "Compound price feed adapter \"weETH / wstETH price feed\": the price feed of wstETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL."
+    },
+    {
+      "key": "compound-feed-f5600f17",
+      "address": "0xf5600f17f7d3d87d0e0fdafe01dbe513919c6bf8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/capo/contracts/RateBasedCorrelatedAssetsPriceOracle.sol:RateBasedCorrelatedAssetsPriceOracle",
+      "deploymentNote": "Compound price feed adapter \"ezETH / ETH CAPO Price Feed\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-feed-fd528296",
+      "address": "0xfd5282968119c348c1e47fbcadd13069d9857bf2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/pricefeeds/ScalingPriceFeed.sol:ScalingPriceFeed",
+      "deploymentNote": "Compound price feed adapter \"USDC / ETH\": the price feed of WETH market at the pinned block (getAssetInfo or baseTokenPriceFeed reads).",
+      "routingNote": "Comet calls latestRoundData() through getPrice with STATICCALL.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "compound-timelock",
+      "address": "0x6d903f6003cca6255d85cca4d3b5e5146dc33925",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Timelock.sol:Timelock",
+      "deploymentNote": "governor() of every Comet market and owner() of CometProxyAdmin at the pinned block."
+    },
+    {
+      "key": "compound-governor",
+      "address": "0x309a862bbc1a00e45506cb8a802d1ff10004c8c0",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "compound-governor-implementation",
+      "proxyKind": "eip1967",
+      "deploymentNote": "admin() of the Timelock at the pinned block.",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "compound-governor-proxy-admin",
+          "note": "EIP-1967 admin slot: the ProxyAdmin the proxy created"
+        }
+      ]
+    },
+    {
+      "key": "compound-governor-implementation",
+      "address": "0x501eb63a2120418c581b3bd31cf190b0a0616752",
+      "role": "implementation",
+      "storage": "compound-governor",
+      "compilationTarget": "contracts/CompoundGovernor.sol:CompoundGovernor"
+    },
+    {
+      "key": "compound-governor-proxy-admin",
+      "address": "0x725ed7f44f0888aec1b7630ab1acdced91e0591a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "EIP-1967 admin of the CompoundGovernor proxy at the pinned block (created by that proxy); owned by the Timelock."
+    },
+    {
+      "key": "compound-comp",
+      "address": "0xc00e94cb662c3520282e6f5717214004a7f26888",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Comp.sol:Comp",
+      "deployments": [
+        {
+          "file": "usds/roots.json",
+          "key": "COMP"
+        },
+        {
+          "file": "usdt/roots.json",
+          "key": "COMP"
+        },
+        {
+          "file": "wbtc/roots.json",
+          "key": "COMP"
+        }
+      ]
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "compound-usds-implementation",
+      "at": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "method": "extensionDelegate",
+      "expectKey": "compound-usds-extension",
+      "note": "USDS Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "extensionDelegate",
+      "expectKey": "compound-usdt-extension",
+      "note": "USDT Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wbtc-implementation",
+      "at": "0xe85dc543813b8c2cfeaac371517b925a166a9293",
+      "method": "extensionDelegate",
+      "expectKey": "compound-wbtc-extension",
+      "note": "WBTC Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "extensionDelegate",
+      "expectKey": "compound-weth-extension",
+      "note": "WETH Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "extensionDelegate",
+      "expectKey": "compound-wsteth-extension",
+      "note": "wstETH Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-implementation",
+      "at": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "method": "assetList",
+      "expectKey": "compound-asset-list-usdc",
+      "note": "USDC Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usds-implementation",
+      "at": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "method": "assetList",
+      "expectKey": "compound-asset-list-usds",
+      "note": "USDS Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "assetList",
+      "expectKey": "compound-asset-list-usdt",
+      "note": "USDT Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wbtc-implementation",
+      "at": "0xe85dc543813b8c2cfeaac371517b925a166a9293",
+      "method": "assetList",
+      "expectKey": "compound-asset-list-wbtc",
+      "note": "WBTC Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "assetList",
+      "expectKey": "compound-asset-list-weth",
+      "note": "WETH Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "assetList",
+      "expectKey": "compound-asset-list-wsteth",
+      "note": "wstETH Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-extension-a70a0227",
+      "method": "assetListFactory",
+      "expectKey": "compound-asset-list-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usds-extension",
+      "method": "assetListFactory",
+      "expectKey": "compound-asset-list-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-extension",
+      "method": "assetListFactory",
+      "expectKey": "compound-asset-list-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wbtc-extension",
+      "method": "assetListFactory",
+      "expectKey": "compound-asset-list-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-extension",
+      "method": "assetListFactory",
+      "expect": "0xEA2a6E7B41505d62d404F927F991Edc9E45883c2"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-extension",
+      "method": "assetListFactory",
+      "expect": "0xEA2a6E7B41505d62d404F927F991Edc9E45883c2"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-configurator-implementation",
+      "at": "0x316f9708bb98af7da9c68c1c3b5e79039cd336e3",
+      "method": "factory",
+      "args": [
+        "0xc3d688B66703497DAA19211EEdff47f25384cdc3"
+      ],
+      "note": "Configurator.factory(USDC Comet)",
+      "expectKey": "compound-comet-factory-extended"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-configurator-implementation",
+      "at": "0x316f9708bb98af7da9c68c1c3b5e79039cd336e3",
+      "method": "factory",
+      "args": [
+        "0x5D409e56D886231aDAf00c8775665AD0f9897b56"
+      ],
+      "note": "Configurator.factory(USDS Comet)",
+      "expectKey": "compound-comet-factory-extended"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-configurator-implementation",
+      "at": "0x316f9708bb98af7da9c68c1c3b5e79039cd336e3",
+      "method": "factory",
+      "args": [
+        "0x3Afdc9BCA9213A35503b077a6072F3D0d5AB0840"
+      ],
+      "note": "Configurator.factory(USDT Comet)",
+      "expectKey": "compound-comet-factory-extended"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-configurator-implementation",
+      "at": "0x316f9708bb98af7da9c68c1c3b5e79039cd336e3",
+      "method": "factory",
+      "args": [
+        "0xe85Dc543813B8c2CFEaAc371517b925a166a9293"
+      ],
+      "note": "Configurator.factory(WBTC Comet)",
+      "expectKey": "compound-comet-factory-extended"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-configurator-implementation",
+      "at": "0x316f9708bb98af7da9c68c1c3b5e79039cd336e3",
+      "method": "factory",
+      "args": [
+        "0xA17581A9E3356d9A858b789D68B4d866e593aE94"
+      ],
+      "note": "Configurator.factory(WETH Comet)",
+      "expect": "0xBa8F83ffFC7097CBcD89fe323D31753CfaC33867"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-configurator-implementation",
+      "at": "0x316f9708bb98af7da9c68c1c3b5e79039cd336e3",
+      "method": "factory",
+      "args": [
+        "0x3D0bb1ccaB520A66e607822fC55BC921738fAFE3"
+      ],
+      "note": "Configurator.factory(wstETH Comet)",
+      "expect": "0xBa8F83ffFC7097CBcD89fe323D31753CfaC33867"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-proxy-admin",
+      "method": "owner",
+      "expectKey": "compound-timelock"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-implementation",
+      "at": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "method": "getAssetInfo",
+      "args": [
+        1
+      ],
+      "field": "priceFeed",
+      "note": "USDC asset 1 (0x2260fac5e5542a773aa44fbcfedf7c193bc2c599)",
+      "expectKey": "compound-feed-c8e4c3f5"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-implementation",
+      "at": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "method": "getAssetInfo",
+      "args": [
+        5
+      ],
+      "field": "priceFeed",
+      "note": "USDC asset 5 (0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0)",
+      "expectKey": "compound-feed-a2699232"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-implementation",
+      "at": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "method": "getAssetInfo",
+      "args": [
+        6
+      ],
+      "field": "priceFeed",
+      "note": "USDC asset 6 (0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf)",
+      "expectKey": "compound-feed-0a4f4f9e"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-implementation",
+      "at": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "method": "getAssetInfo",
+      "args": [
+        7
+      ],
+      "field": "priceFeed",
+      "note": "USDC asset 7 (0x18084fba666a33d37592fa2633fd49a74dd93a88)",
+      "expect": "0xAA9527bf3183A96fe6e55831c96dE5cd988d3484"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-implementation",
+      "at": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "method": "getAssetInfo",
+      "args": [
+        8
+      ],
+      "field": "priceFeed",
+      "note": "USDC asset 8 (0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee)",
+      "expectKey": "compound-feed-4f12633d"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-implementation",
+      "at": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "method": "getAssetInfo",
+      "args": [
+        9
+      ],
+      "field": "priceFeed",
+      "note": "USDC asset 9 (0x15700b564ca08d9439c58ca5053166e8317aa138)",
+      "expectKey": "compound-feed-7badab71"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-implementation",
+      "at": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "method": "getAssetInfo",
+      "args": [
+        10
+      ],
+      "field": "priceFeed",
+      "note": "USDC asset 10 (0x5c5b196abe0d54485975d1ec29617d42d9198326)",
+      "expectKey": "compound-feed-7badab71"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-implementation",
+      "at": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "method": "getAssetInfo",
+      "args": [
+        11
+      ],
+      "field": "priceFeed",
+      "note": "USDC asset 11 (0xa1290d69c65a6fe4df752f95823fae25cb99e5a7)",
+      "expectKey": "compound-feed-d6a48f6f"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usds-implementation",
+      "at": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "method": "getAssetInfo",
+      "args": [
+        4
+      ],
+      "field": "priceFeed",
+      "note": "USDS asset 4 (0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0)",
+      "expectKey": "compound-feed-a2699232"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usds-implementation",
+      "at": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "method": "getAssetInfo",
+      "args": [
+        5
+      ],
+      "field": "priceFeed",
+      "note": "USDS asset 5 (0xa3931d71877c0e7a3148cb7eb4463524fec27fbd)",
+      "expectKey": "compound-feed-31b844db"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usds-implementation",
+      "at": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "method": "getAssetInfo",
+      "args": [
+        6
+      ],
+      "field": "priceFeed",
+      "note": "USDS asset 6 (0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee)",
+      "expectKey": "compound-feed-4f12633d"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usds-implementation",
+      "at": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "method": "getAssetInfo",
+      "args": [
+        7
+      ],
+      "field": "priceFeed",
+      "note": "USDS asset 7 (0x56072c95faa701256059aa122697b133aded9279)",
+      "expectKey": "compound-feed-ef819fe6"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usds-implementation",
+      "at": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "method": "getAssetInfo",
+      "args": [
+        8
+      ],
+      "field": "priceFeed",
+      "note": "USDS asset 8 (0x15700b564ca08d9439c58ca5053166e8317aa138)",
+      "expectKey": "compound-feed-7badab71"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usds-implementation",
+      "at": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "method": "getAssetInfo",
+      "args": [
+        9
+      ],
+      "field": "priceFeed",
+      "note": "USDS asset 9 (0x5c5b196abe0d54485975d1ec29617d42d9198326)",
+      "expectKey": "compound-feed-7badab71"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "getAssetInfo",
+      "args": [
+        2
+      ],
+      "field": "priceFeed",
+      "note": "USDT asset 2 (0x2260fac5e5542a773aa44fbcfedf7c193bc2c599)",
+      "expectKey": "compound-feed-c8e4c3f5"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "getAssetInfo",
+      "args": [
+        5
+      ],
+      "field": "priceFeed",
+      "note": "USDT asset 5 (0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0)",
+      "expectKey": "compound-feed-a2699232"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "getAssetInfo",
+      "args": [
+        6
+      ],
+      "field": "priceFeed",
+      "note": "USDT asset 6 (0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf)",
+      "expect": "0x2D09142Eae60Fd8BD454a276E95AeBdFFD05722d"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "getAssetInfo",
+      "args": [
+        7
+      ],
+      "field": "priceFeed",
+      "note": "USDT asset 7 (0x18084fba666a33d37592fa2633fd49a74dd93a88)",
+      "expectKey": "compound-feed-7b03a016"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "getAssetInfo",
+      "args": [
+        8
+      ],
+      "field": "priceFeed",
+      "note": "USDT asset 8 (0x57f5e098cad7a3d1eed53991d4d66c45c9af7812)",
+      "expectKey": "compound-feed-7badab71"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "getAssetInfo",
+      "args": [
+        9
+      ],
+      "field": "priceFeed",
+      "note": "USDT asset 9 (0xa663b02cf0a4b149d2ad41910cb81e23e1c41c32)",
+      "expectKey": "compound-feed-8c74b281"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "getAssetInfo",
+      "args": [
+        10
+      ],
+      "field": "priceFeed",
+      "note": "USDT asset 10 (0xd5f7838f5c461feff7fe49ea5ebaf7728bb0adfa)",
+      "expectKey": "compound-feed-60f20583"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "getAssetInfo",
+      "args": [
+        11
+      ],
+      "field": "priceFeed",
+      "note": "USDT asset 11 (0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee)",
+      "expectKey": "compound-feed-4f12633d"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "getAssetInfo",
+      "args": [
+        12
+      ],
+      "field": "priceFeed",
+      "note": "USDT asset 12 (0x5c5b196abe0d54485975d1ec29617d42d9198326)",
+      "expectKey": "compound-feed-7badab71"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "getAssetInfo",
+      "args": [
+        13
+      ],
+      "field": "priceFeed",
+      "note": "USDT asset 13 (0x15700b564ca08d9439c58ca5053166e8317aa138)",
+      "expectKey": "compound-feed-7badab71"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wbtc-implementation",
+      "at": "0xe85dc543813b8c2cfeaac371517b925a166a9293",
+      "method": "getAssetInfo",
+      "args": [
+        1
+      ],
+      "field": "priceFeed",
+      "note": "WBTC asset 1 (0xf469fbd2abcd6b9de8e169d128226c0fc90a012e)",
+      "expectKey": "compound-feed-7badab71"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wbtc-implementation",
+      "at": "0xe85dc543813b8c2cfeaac371517b925a166a9293",
+      "method": "getAssetInfo",
+      "args": [
+        2
+      ],
+      "field": "priceFeed",
+      "note": "WBTC asset 2 (0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48)",
+      "expectKey": "compound-feed-40fcee8c"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wbtc-implementation",
+      "at": "0xe85dc543813b8c2cfeaac371517b925a166a9293",
+      "method": "getAssetInfo",
+      "args": [
+        3
+      ],
+      "field": "priceFeed",
+      "note": "WBTC asset 3 (0xdac17f958d2ee523a2206206994597c13d831ec7)",
+      "expectKey": "compound-feed-8a5c2e36"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        0
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 0 (0xbe9895146f7af43049ca1c1ae358b0541ea49704)",
+      "expectKey": "compound-feed-23a982b7"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        1
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 1 (0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0)",
+      "expectKey": "compound-feed-91359ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        2
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 2 (0xae78736cd615f374d3085123a210448e74fc6393)",
+      "expectKey": "compound-feed-584a6bb8"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        3
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 3 (0xa1290d69c65a6fe4df752f95823fae25cb99e5a7)",
+      "expectKey": "compound-feed-5abcfc8a"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        4
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 4 (0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee)",
+      "expectKey": "compound-feed-5641af9a"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        5
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 5 (0xf1c9acdc66974dfb6decb12aa385b9cd01190e38)",
+      "expectKey": "compound-feed-df08cd1b"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        6
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 6 (0x2260fac5e5542a773aa44fbcfedf7c193bc2c599)",
+      "expectKey": "compound-feed-d98be00b"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        7
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 7 (0xbf5495efe5db9ce00f80364c8b423567e58d2110)",
+      "expectKey": "compound-feed-f5600f17"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        8
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 8 (0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf)",
+      "expectKey": "compound-feed-57a71a9c"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        9
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 9 (0xfae103dc9cf190ed75350761e95403b7b8afa6c0)",
+      "expectKey": "compound-feed-0ca9231a"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        10
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 10 (0x18084fba666a33d37592fa2633fd49a74dd93a88)",
+      "expectKey": "compound-feed-1933f7e5"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        11
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 11 (0xa35b1b31ce002fbf2058d22f30f95d405200a15b)",
+      "expectKey": "compound-feed-9f4001c7"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        12
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 12 (0xd11c452fc99cf405034ee446803b6f6c1f6d5ed8)",
+      "expectKey": "compound-feed-7783a5c7"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        13
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 13 (0xd9a442856c234a39a81a089c06451ebaa4306a72)",
+      "expectKey": "compound-feed-5546198b"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        14
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 14 (0xdcee70654261af21c44c093c300ed3bb97b78192)",
+      "expectKey": "compound-feed-835b9284"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        15
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 15 (0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48)",
+      "expectKey": "compound-feed-fd528296"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "getAssetInfo",
+      "args": [
+        16
+      ],
+      "field": "priceFeed",
+      "note": "WETH asset 16 (0xdac17f958d2ee523a2206206994597c13d831ec7)",
+      "expectKey": "compound-feed-b6e04307"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "baseTokenPriceFeed",
+      "expectKey": "compound-feed-d72ac1bc",
+      "note": "WETH base token price feed"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "getAssetInfo",
+      "args": [
+        0
+      ],
+      "field": "priceFeed",
+      "note": "wstETH asset 0 (0xa1290d69c65a6fe4df752f95823fae25cb99e5a7)",
+      "expectKey": "compound-feed-0af91e13"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "getAssetInfo",
+      "args": [
+        1
+      ],
+      "field": "priceFeed",
+      "note": "wstETH asset 1 (0xbf5495efe5db9ce00f80364c8b423567e58d2110)",
+      "expectKey": "compound-feed-00c03abc"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "getAssetInfo",
+      "args": [
+        2
+      ],
+      "field": "priceFeed",
+      "note": "wstETH asset 2 (0xd11c452fc99cf405034ee446803b6f6c1f6d5ed8)",
+      "expectKey": "compound-feed-87641f6b"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "getAssetInfo",
+      "args": [
+        3
+      ],
+      "field": "priceFeed",
+      "note": "wstETH asset 3 (0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48)",
+      "expectKey": "compound-feed-04eab657"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "getAssetInfo",
+      "args": [
+        4
+      ],
+      "field": "priceFeed",
+      "note": "wstETH asset 4 (0xdac17f958d2ee523a2206206994597c13d831ec7)",
+      "expectKey": "compound-feed-0746928e"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "getAssetInfo",
+      "args": [
+        5
+      ],
+      "field": "priceFeed",
+      "note": "wstETH asset 5 (0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2)",
+      "expectKey": "compound-feed-e51a17c2"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "getAssetInfo",
+      "args": [
+        6
+      ],
+      "field": "priceFeed",
+      "note": "wstETH asset 6 (0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee)",
+      "expectKey": "compound-feed-f1cee2a8"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "baseTokenPriceFeed",
+      "expectKey": "compound-feed-72e9b6f9",
+      "note": "wstETH base token price feed"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-implementation",
+      "at": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+      "method": "governor",
+      "expectKey": "compound-timelock",
+      "note": "USDC Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usds-implementation",
+      "at": "0x5d409e56d886231adaf00c8775665ad0f9897b56",
+      "method": "governor",
+      "expectKey": "compound-timelock",
+      "note": "USDS Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-usdt-implementation",
+      "at": "0x3afdc9bca9213a35503b077a6072f3d0d5ab0840",
+      "method": "governor",
+      "expectKey": "compound-timelock",
+      "note": "USDT Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wbtc-implementation",
+      "at": "0xe85dc543813b8c2cfeaac371517b925a166a9293",
+      "method": "governor",
+      "expectKey": "compound-timelock",
+      "note": "WBTC Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-weth-implementation",
+      "at": "0xa17581a9e3356d9a858b789d68b4d866e593ae94",
+      "method": "governor",
+      "expectKey": "compound-timelock",
+      "note": "WETH Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-wsteth-implementation",
+      "at": "0x3d0bb1ccab520a66e607822fc55bc921738fafe3",
+      "method": "governor",
+      "expectKey": "compound-timelock",
+      "note": "wstETH Comet proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-timelock",
+      "method": "admin",
+      "expectKey": "compound-governor"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-governor-proxy-admin",
+      "method": "owner",
+      "expectKey": "compound-timelock"
+    },
+    {
+      "kind": "call",
+      "contract": "compound-governor",
+      "abiKey": "compound-governor-implementation",
+      "method": "token",
+      "expectKey": "compound-comp"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Chainlink and other third-party price feeds of the six markets (EACAggregatorProxy and the aggregators behind them)",
+      "reason": "Not Compound code; each market reads them through getPrice. Only Compound-deployed adapters (comet contracts/pricefeeds and contracts/capo) are included."
+    },
+    {
+      "item": "Base and collateral tokens of the six markets",
+      "reason": "Other projects' tokens (COMP is included as the governance and reward token)."
+    },
+    {
+      "item": "Pause guardian Safe 0xbbf3f1421d886e9b2c5d716b5192ac998af2012c",
+      "reason": "A Safe account (Safe code, not Compound code)."
+    },
+    {
+      "item": "L1 bridge and messenger contracts named in deployments/mainnet/usdc/roots.json (fxRoot, Arbitrum inbox and gateway, CCTP, OP Stack, Scroll, Linea, Ronin and CCIP contracts)",
+      "reason": "Other projects' bridge contracts that governance proposals call to reach Compound III on other chains."
+    },
+    {
+      "item": "Compound v2 Comptroller (comptrollerV2 in deployments/mainnet/usdc/roots.json)",
+      "reason": "Compound v2, another protocol version."
+    },
+    {
+      "item": "Earlier Comet implementations and CometExt extension delegates",
+      "reason": "Replaced by governance; no market proxy routes to them at the pinned block."
+    }
+  ],
+  "limitations": [
+    "Compound III on Ethereum has six Comet markets (USDC, USDS, USDT, WBTC, WETH, wstETH), each a TransparentUpgradeableProxy with its own CometWithExtendedAssetList implementation, CometExtAssetList extension delegate and AssetList. The six proxies have one runtime (the compound-market-proxy class, sample USDS, plus the separately kept compound entry for USDC). Implementations, extensions and asset lists embed market immutables, so no two share a runtime and each is its own entry.",
+    "Configurator.deploy creates a new market implementation (and asset list) on every governance configuration change, so the implementation addresses are those at the pinned block.",
+    "An extension delegate serves the selectors its market implementation does not define: the implementation fallback DELEGATECALLs them, in the market proxy storage.",
+    "Price feed adapters are the Compound-deployed feeds the six markets read at the pinned block (getAssetInfo(i).priceFeed and baseTokenPriceFeed). Adapters that wrap other feeds are read with STATICCALL; the feeds they wrap are not included.",
+    "Fourteen adapters have no Sourcify match. Their source comes from Blockscout (fully verified there) and was recompiled with the checksum-pinned official solc: each compiled runtime equals the onchain runtime byte for byte, metadata included, outside the immutable ranges.",
+    "The three CometFactory contracts are earlier factories (SetFactory events of the Configurator); CometFactoryWithExtendedAssetList is the factory of every market at the pinned block (two deployments with one runtime).",
+    "Timelock and COMP are Sourcify partial matches (metadata differs; the runtime matches).",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "supersedes": [
+    {
+      "buildId": "2b92b4381209f1f0a76a1e8d0615947308f3e9c5041437c47447f30324dc7027",
+      "dataUrl": "/evidence/catalog/compound-2b92b4381209f1f0.json",
+      "reason": "USDC-market-only build (3 contracts, 92 functions); superseded by the full Compound III Ethereum build of 2026-11-21, kept for history"
+    }
+  ]
+}

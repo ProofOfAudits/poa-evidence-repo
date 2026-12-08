@@ -1,0 +1,124 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-04-liquityv1-tob-2021-03",
+ "origin": {
+  "url": "https://github.com/trailofbits/publications/blob/master/reviews/LiquityProtocolandStabilityPoolFinalReport.pdf",
+  "publisher": "Trail of Bits (trailofbits/publications, linked from the Liquity V1 docs Technical Resources page)",
+  "fetchedAt": "2026-12-04T00:00:00Z",
+  "contentSha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://docs.liquity.org/liquity-v1/documentation/resources"
+ },
+ "report": {
+  "title": "Liquity Protocol and Stability Pool Final Report (Security Assessment, March 25, 2021)",
+  "firmName": "Trail of Bits",
+  "publishedAt": "2021-03-25",
+  "reportUri": "https://github.com/trailofbits/publications/blob/master/reviews/LiquityProtocolandStabilityPoolFinalReport.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/liquity/dev",
+  "reviewedCommit": "2f0595542247fad4c30a2e2372024db21ef3ec33",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "liquityv1-tob-2021-03-1fc5656d1c",
+   "kind": "included_contract",
+   "target": "contracts/LPRewards/Unipool.sol:Unipool",
+   "statement": "The report names Unipool.sol.",
+   "sourceLocation": {
+    "documentSha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+    "locator": "page:12;section:Findings",
+    "page": 12,
+    "quote": "Target: Unipool.sol",
+    "quoteSha256": "926badc7d745cfa76709a04894e3367cba3f89f8ab25404a73fde47e66e35592"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · an earlier version was reviewed at liquity/dev@2f0595542247 (packages/contracts/contracts/LPRewards/Unipool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (20 changed lines) and no later review covers the change. The report has no file list: it reviewed liquity/dev at 8cec3fd and the StabilityPool at 2f05955 (Project Dashboard, Version) and names deployed files in the Target field of its findings (Unipool.sol, PriceFeed.sol, StabilityPool.sol), the location label the audit search reads as a naming."
+  },
+  {
+   "claimId": "liquityv1-tob-2021-03-2a730fb174",
+   "kind": "included_contract",
+   "target": "contracts/PriceFeed.sol:PriceFeed",
+   "statement": "The report names PriceFeed.sol.",
+   "sourceLocation": {
+    "documentSha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+    "locator": "page:13;section:Findings",
+    "page": 13,
+    "quote": "Target: PriceFeed.sol",
+    "quoteSha256": "44b287879d603d157a6d2aa6cccad5d3d8c4aeb21c5e1a55acefc114485ee96e"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · an earlier version was reviewed at liquity/dev@2f0595542247 (packages/contracts/contracts/PriceFeed.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (2 changed lines) and no later review covers the change. The report has no file list: it reviewed liquity/dev at 8cec3fd and the StabilityPool at 2f05955 (Project Dashboard, Version) and names deployed files in the Target field of its findings (Unipool.sol, PriceFeed.sol, StabilityPool.sol), the location label the audit search reads as a naming."
+  },
+  {
+   "claimId": "liquityv1-tob-2021-03-bd51405454",
+   "kind": "included_contract",
+   "target": "contracts/StabilityPool.sol:StabilityPool",
+   "statement": "The report names StabilityPool.sol.",
+   "sourceLocation": {
+    "documentSha256": "0166c050d1bdba8fb9f5973b94bf4c1eb917a6f83f03b4c70b49c498e01b5487",
+    "locator": "page:15;section:Findings",
+    "page": 15,
+    "quote": "Target: StabilityPool.sol",
+    "quoteSha256": "3ff8cee8e207f78028abac93ade0550297c0d69352f3b306763fafbc14543393"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · an earlier version was reviewed at liquity/dev@2f0595542247 (packages/contracts/contracts/StabilityPool.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (24 changed lines) and no later review covers the change. The report has no file list: it reviewed liquity/dev at 8cec3fd and the StabilityPool at 2f05955 (Project Dashboard, Version) and names deployed files in the Target field of its findings (Unipool.sol, PriceFeed.sol, StabilityPool.sol), the location label the audit search reads as a naming."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from Trail of Bits (trailofbits/publications, linked from the Liquity V1 docs Technical Resources page); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-04 (pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

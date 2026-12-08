@@ -1,0 +1,103 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-22-compound-openzeppelin-erc4626-price-feed",
+ "origin": {
+  "url": "https://www.comp.xyz/raw/5932",
+  "publisher": "comp.xyz (Compound community forum)",
+  "fetchedAt": "2026-11-22T23:30:00Z",
+  "contentSha256": "450b5be889060cc82e5d0f57f71226c74ae939af1e452bb72f4cfc3fd0f46bd7",
+  "etag": null,
+  "contentType": "text/plain; charset=utf-8",
+  "discoveredVia": "comp.xyz: OpenZeppelin security partner reviews (topic 5932)"
+ },
+ "report": {
+  "title": "ERC-4626 Price Feed Audit",
+  "firmName": "OpenZeppelin",
+  "publishedAt": null,
+  "reportUri": "https://www.comp.xyz/raw/5932"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/compound-finance/comet",
+  "reviewedCommit": "53bc4b93b47d567e4bee02680b6735f3d1a5dd2e",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "compound-openzeppelin-erc4626-price-feed-scope-pricefeedwith4626support",
+   "kind": "included_contract",
+   "target": "contracts/pricefeeds/PriceFeedWith4626Support.sol:PriceFeedWith4626Support",
+   "statement": "The report's scope covers PriceFeedWith4626Support.sol (scope-list).",
+   "sourceLocation": {
+    "documentSha256": "450b5be889060cc82e5d0f57f71226c74ae939af1e452bb72f4cfc3fd0f46bd7",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "└── PriceFeedWith4626Support.sol",
+    "quoteSha256": "78436d3f27dc69ae18abca910c6b0603f4aaeb44a94d9b3de8c197094b1489ed"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The post lists PriceFeedWith4626Support.sol in scope (compound-finance/comet at 53bc4b9). The deployed file is the code at c3044ee4, a fix commit the post links."
+  },
+  {
+   "claimId": "compound-openzeppelin-erc4626-price-feed-scope-ierc4626",
+   "kind": "included_contract",
+   "target": "contracts/IERC4626.sol:IERC4626",
+   "statement": "The report's scope covers IERC4626.sol (scope-list).",
+   "sourceLocation": {
+    "documentSha256": "450b5be889060cc82e5d0f57f71226c74ae939af1e452bb72f4cfc3fd0f46bd7",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "├── IERC4626.sol",
+    "quoteSha256": "dfd0fffca245c1d103e62912555f20fa41db27a32b70a0b3bc343b8ff5fcf846"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The post lists IERC4626.sol in scope (compound-finance/comet at 53bc4b9). The deployed file is the code at c3044ee4, a fix commit the post links."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Posted by OpenZeppelin's account on the Compound community forum, not on the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced from the reviewed commit.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build of the reviewed commit.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "The report states no exclusions for these files.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-22 (raw forum post (Markdown) as served by comp.xyz/raw/<topic>, whitespace collapsed; the whole post is page 1)"
+ },
+ "publicationState": "candidate"
+}

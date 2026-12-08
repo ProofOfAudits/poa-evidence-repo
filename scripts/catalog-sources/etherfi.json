@@ -1,0 +1,833 @@
+{
+ "id": "etherfi",
+ "name": "ether.fi",
+ "version": "ether.fi Stake core · Ethereum · LiquidityPool, eETH, weETH, staking, withdrawals, oracle, membership, restaker",
+ "deploymentSource": "https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts",
+ "evidenceMode": "full",
+ "pinnedExtension": "pinned-state-etherfi-2026-11-28.json",
+ "reportSummary": "reports/etherfi-certora-2026-06.summary.json",
+ "reportBindingPath": "(?!)",
+ "contracts": [
+  {
+   "key": "etherfi-eeth-implementation",
+   "address": "0xd1901dd36cbf4a81386d0162df2707f7ddb60527",
+   "role": "implementation",
+   "storage": "etherfi-eeth",
+   "compilationTarget": "src/core/EETH.sol:EETH",
+   "deploymentNote": "Implementation of the eETH proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-eeth",
+   "address": "0x35fA164735182de50811E8e2E824cFb9B6118ac2",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-eeth-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"eETH\" under Tokens on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064a116812eb52863b622bada5eedd0f9f2f65a6c4c9f31066779b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-weeth-implementation",
+   "address": "0xa6ca0607190d03cf16fe6f2865cf40c3d160ccf3",
+   "role": "implementation",
+   "storage": "etherfi-weeth",
+   "compilationTarget": "src/core/WeETH.sol:WeETH",
+   "deploymentNote": "Implementation of the weETH proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-weeth",
+   "address": "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-weeth-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"weETH\" under Tokens on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-liquidity-pool-implementation",
+   "address": "0x17a16747d03006c9754548ac0d0aff48783a4a45",
+   "role": "implementation",
+   "storage": "etherfi-liquidity-pool",
+   "compilationTarget": "src/core/LiquidityPool.sol:LiquidityPool",
+   "deploymentNote": "Implementation of the LiquidityPool proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-liquidity-pool",
+   "address": "0x308861A430be4cce5502d0A12724771Fc6DaF216",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-liquidity-pool-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"LiquidityPool\" under Core Protocol on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-staking-manager-implementation",
+   "address": "0x6515b41bdcf83be5543b88591bc0bc34d844c9c2",
+   "role": "implementation",
+   "storage": "etherfi-staking-manager",
+   "compilationTarget": "src/staking/StakingManager.sol:StakingManager",
+   "deploymentNote": "Implementation of the StakingManager proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-staking-manager",
+   "address": "0x25e821b7197B146F7713C3b89B6A4D83516B912d",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-staking-manager-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"StakingManager\" under Staking & Validators on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-nodes-manager-implementation",
+   "address": "0x020016fa077515451975712595eb3e984907ad3b",
+   "role": "implementation",
+   "storage": "etherfi-nodes-manager",
+   "compilationTarget": "src/staking/EtherFiNodesManager.sol:EtherFiNodesManager",
+   "deploymentNote": "Implementation of the EtherFiNodesManager proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-nodes-manager",
+   "address": "0x8B71140AD2e5d1E7018d2a7f8a288BD3CD38916F",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-nodes-manager-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"EtherFiNodesManager\" under Staking & Validators on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-node-operator-manager-implementation",
+   "address": "0x2474d68d6e9f7be77c9a343ce21dbe16f0743bd3",
+   "role": "implementation",
+   "storage": "etherfi-node-operator-manager",
+   "compilationTarget": "src/staking/NodeOperatorManager.sol:NodeOperatorManager",
+   "deploymentNote": "Implementation of the NodeOperatorManager proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-node-operator-manager",
+   "address": "0xd5edf7730ABAd812247F6F54D7bd31a52554e35E",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-node-operator-manager-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"NodeOperatorManager\" under Staking & Validators on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-auction-manager-implementation",
+   "address": "0x3311c72a04d2779f4425c036dbc40d14fec0162b",
+   "role": "implementation",
+   "storage": "etherfi-auction-manager",
+   "compilationTarget": "src/staking/AuctionManager.sol:AuctionManager",
+   "deploymentNote": "Implementation of the AuctionManager proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-auction-manager",
+   "address": "0x00C452aFFee3a17d9Cecc1Bcd2B8d5C7635C4CB9",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-auction-manager-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"AuctionManager\" under Staking & Validators on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-restaker-implementation",
+   "address": "0x51357a700b309637f109a897a6479a563d5afb8e",
+   "role": "implementation",
+   "storage": "etherfi-restaker",
+   "compilationTarget": "src/restaking/EtherFiRestaker.sol:EtherFiRestaker",
+   "deploymentNote": "Implementation of the EtherFiRestaker proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-restaker",
+   "address": "0x1B7a4C3797236A1C37f8741c0Be35c2c72736fFf",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-restaker-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"EtherFiRestaker\" under Restaking (EigenLayer, winding down) on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-liquifier-implementation",
+   "address": "0x263a74e56eb07c2a2a84fd510615a17b66e10e70",
+   "role": "implementation",
+   "storage": "etherfi-liquifier",
+   "compilationTarget": "src/deposits/Liquifier.sol:Liquifier",
+   "deploymentNote": "Implementation of the Liquifier proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-liquifier",
+   "address": "0x9FFDF407cDe9a93c47611799DA23924Af3EF764F",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-liquifier-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"Liquifier\" under Deposits on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-withdraw-request-nft-implementation",
+   "address": "0x41617d01362770ebaac10311ab899fbc8a4e4a7e",
+   "role": "implementation",
+   "storage": "etherfi-withdraw-request-nft",
+   "compilationTarget": "src/withdrawals/WithdrawRequestNFT.sol:WithdrawRequestNFT",
+   "deploymentNote": "Implementation of the WithdrawRequestNFT proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-withdraw-request-nft",
+   "address": "0x7d5706f6ef3F89B3951E23e557CDFBC3239D4E2c",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-withdraw-request-nft-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"WithdrawRequestNFT\" under Withdrawals & Redemptions on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-redemption-manager-implementation",
+   "address": "0x5d53b303d62a7861f88650045b8d5deb59dfb3dc",
+   "role": "implementation",
+   "storage": "etherfi-redemption-manager",
+   "compilationTarget": "src/withdrawals/EtherFiRedemptionManager.sol:EtherFiRedemptionManager",
+   "deploymentNote": "Implementation of the EtherFiRedemptionManager proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-redemption-manager",
+   "address": "0xDadEf1fFBFeaAB4f68A9fD181395F68b4e4E7Ae0",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-redemption-manager-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"EtherFiRedemptionManager\" under Withdrawals & Redemptions on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-oracle-implementation",
+   "address": "0x0565c8ea133ff27ba9d471330a52068a268a2b9e",
+   "role": "implementation",
+   "storage": "etherfi-oracle",
+   "compilationTarget": "src/oracle/EtherFiOracle.sol:EtherFiOracle",
+   "deploymentNote": "Implementation of the EtherFiOracle proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-oracle",
+   "address": "0x57AaF0004C716388B21795431CD7D5f9D3Bb6a41",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-oracle-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"EtherFiOracle\" under Oracle on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-admin-implementation",
+   "address": "0x841fa691aa6e30e97c817608f90111701a3d0ac8",
+   "role": "implementation",
+   "storage": "etherfi-admin",
+   "compilationTarget": "src/oracle/EtherFiAdmin.sol:EtherFiAdmin",
+   "deploymentNote": "Implementation of the EtherFiAdmin proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-admin",
+   "address": "0x0EF8fa4760Db8f5Cd4d993f3e3416f30f942D705",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-admin-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"EtherFiAdmin\" under Oracle on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-role-registry-implementation",
+   "address": "0x3b44a093b9736af765f98f3245998f63bc757970",
+   "role": "implementation",
+   "storage": "etherfi-role-registry",
+   "compilationTarget": "src/governance/RoleRegistry.sol:RoleRegistry",
+   "deploymentNote": "Implementation of the RoleRegistry proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-role-registry",
+   "address": "0x62247D29B4B9BECf4BB73E0c722cf6445cfC7cE9",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-role-registry-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"RoleRegistry\" under Governance & Access Control on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-membership-manager-implementation",
+   "address": "0xa9dbe5c7c8172ef83a30c143892e0010420e6307",
+   "role": "implementation",
+   "storage": "etherfi-membership-manager",
+   "compilationTarget": "src/archive/membership/MembershipManager.sol:MembershipManager",
+   "deploymentNote": "Implementation of the MembershipManager proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-membership-manager",
+   "address": "0x3d320286E014C3e1ce99Af6d6B00f0C1D63E3000",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-membership-manager-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"MembershipManager\" under Membership on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-membership-nft-implementation",
+   "address": "0xd43d99df3d42675ce126a7cff8f7dff037620851",
+   "role": "implementation",
+   "storage": "etherfi-membership-nft",
+   "compilationTarget": "src/archive/membership/MembershipNFT.sol:MembershipNFT",
+   "deploymentNote": "Implementation of the MembershipNFT proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the ether.fi docs Deployed Contracts page, which lists the proxy."
+  },
+  {
+   "key": "etherfi-membership-nft",
+   "address": "0xb49e4420eA6e35F98060Cd133842DbeA9c27e479",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyOf": "etherfi-membership-nft-implementation",
+   "proxyKind": "eip1967",
+   "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+   "deploymentNote": "Listed as \"MembershipNFT\" under Membership on the ether.fi docs Deployed Contracts page (https://etherfi.gitbook.io/etherfi/developers/contracts-and-integrations/deployed-contracts, Markdown copy read 2026-11-28, sha256 14290064…b8f9ea). UUPSProxy (ERC1967Proxy); the page states all core contracts use the UUPS proxy pattern."
+  },
+  {
+   "key": "etherfi-node-beacon",
+   "address": "0x3c55986Cfee455E2533F4D29006634EcF9B7c03F",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol:UpgradeableBeacon",
+   "deploymentNote": "Listed as \"EtherFiNode (beacon)\" under Staking & Validators on the ether.fi docs Deployed Contracts page (read 2026-11-28, sha256 14290064…b8f9ea). StakingManager.getEtherFiNodeBeacon() names it at the pinned block.",
+   "routingNote": "UpgradeableBeacon: implementation() names etherfi-node-implementation at the pinned block; every etherfi-node instance (BeaconProxy) reads it on each call."
+  },
+  {
+   "key": "etherfi-node-implementation",
+   "address": "0x73df4a005332525fb0a0b2cf067352a9b706f233",
+   "role": "implementation",
+   "storage": "Per-node BeaconProxy storage; the sample instance is one EtherFiNode",
+   "compilationTarget": "src/staking/EtherFiNode.sol:EtherFiNode",
+   "deploymentNote": "Implementation of the EtherFiNode beacon: UpgradeableBeacon.implementation() of etherfi-node-beacon names it at the pinned block (two providers). Not listed on the docs page."
+  },
+  {
+   "key": "etherfi-node",
+   "address": "0xc2c12f1d59d5cafa89043d5ca3a1778d2c37ec44",
+   "role": "proxy class",
+   "storage": "Per-node BeaconProxy storage; the sample instance is one EtherFiNode",
+   "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/beacon/BeaconProxy.sol:BeaconProxy",
+   "proxyOf": "etherfi-node-implementation",
+   "proxyKind": "eip1967-beacon",
+   "beacon": "etherfi-node-beacon",
+   "sampleNote": "Sample: the EtherFiNode named by StakingManager's EtherFiNodeDeployed event at block 24,327,417, an instance Sourcify has verified; every EtherFiNode is a BeaconProxy of etherfi-node-beacon with the same runtime code.",
+   "instances": {
+    "factory": "etherfi-staking-manager",
+    "event": "EtherFiNodeDeployed(address)",
+    "indexedProxy": true,
+    "createdFor": false,
+    "fromBlock": 23591216
+   }
+  },
+  {
+   "key": "etherfi-upgrade-timelock",
+   "address": "0x9f26d4C958fD811A1F59B01B86Be7dFFc9d20761",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "src/EtherFiTimelock.sol:EtherFiTimelock",
+   "deploymentNote": "Listed as \"Upgrade Timelock\" under Governance & Access Control on the ether.fi docs Deployed Contracts page (read 2026-11-28, sha256 14290064…b8f9ea). OpenZeppelin TimelockController (EtherFiTimelock)."
+  },
+  {
+   "key": "etherfi-operating-timelock",
+   "address": "0xcD425f44758a08BaAB3C4908f3e3dE5776e45d7a",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "src/EtherFiTimelock.sol:EtherFiTimelock",
+   "deploymentNote": "Listed as \"Operating Timelock\" under Governance & Access Control on the ether.fi docs Deployed Contracts page (read 2026-11-28, sha256 14290064…b8f9ea). OpenZeppelin TimelockController (EtherFiTimelock)."
+  }
+ ],
+ "extraReads": [
+  {
+   "kind": "call",
+   "contract": "etherfi-eeth",
+   "abiKey": "etherfi-eeth-implementation",
+   "method": "liquidityPool",
+   "expectKey": "etherfi-liquidity-pool"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-eeth",
+   "abiKey": "etherfi-eeth-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-weeth",
+   "abiKey": "etherfi-weeth-implementation",
+   "method": "eETH",
+   "expectKey": "etherfi-eeth"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-weeth",
+   "abiKey": "etherfi-weeth-implementation",
+   "method": "liquidityPool",
+   "expectKey": "etherfi-liquidity-pool"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-weeth",
+   "abiKey": "etherfi-weeth-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquidity-pool",
+   "abiKey": "etherfi-liquidity-pool-implementation",
+   "method": "eETH",
+   "expectKey": "etherfi-eeth"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquidity-pool",
+   "abiKey": "etherfi-liquidity-pool-implementation",
+   "method": "etherFiAdminContract",
+   "expectKey": "etherfi-admin"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquidity-pool",
+   "abiKey": "etherfi-liquidity-pool-implementation",
+   "method": "etherFiRedemptionManager",
+   "expectKey": "etherfi-redemption-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquidity-pool",
+   "abiKey": "etherfi-liquidity-pool-implementation",
+   "method": "liquifier",
+   "expectKey": "etherfi-liquifier"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquidity-pool",
+   "abiKey": "etherfi-liquidity-pool-implementation",
+   "method": "membershipManager",
+   "expectKey": "etherfi-membership-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquidity-pool",
+   "abiKey": "etherfi-liquidity-pool-implementation",
+   "method": "nodesManager",
+   "expectKey": "etherfi-nodes-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquidity-pool",
+   "abiKey": "etherfi-liquidity-pool-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquidity-pool",
+   "abiKey": "etherfi-liquidity-pool-implementation",
+   "method": "stakingManager",
+   "expectKey": "etherfi-staking-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquidity-pool",
+   "abiKey": "etherfi-liquidity-pool-implementation",
+   "method": "withdrawRequestNFT",
+   "expectKey": "etherfi-withdraw-request-nft"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-staking-manager",
+   "abiKey": "etherfi-staking-manager-implementation",
+   "method": "auctionManager",
+   "expectKey": "etherfi-auction-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-staking-manager",
+   "abiKey": "etherfi-staking-manager-implementation",
+   "method": "etherFiNodeBeacon",
+   "expectKey": "etherfi-node-beacon"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-staking-manager",
+   "abiKey": "etherfi-staking-manager-implementation",
+   "method": "etherFiNodesManager",
+   "expectKey": "etherfi-nodes-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-staking-manager",
+   "abiKey": "etherfi-staking-manager-implementation",
+   "method": "getEtherFiNodeBeacon",
+   "expectKey": "etherfi-node-beacon"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-staking-manager",
+   "abiKey": "etherfi-staking-manager-implementation",
+   "method": "implementation",
+   "expectKey": "etherfi-node-implementation"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-staking-manager",
+   "abiKey": "etherfi-staking-manager-implementation",
+   "method": "liquidityPool",
+   "expectKey": "etherfi-liquidity-pool"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-staking-manager",
+   "abiKey": "etherfi-staking-manager-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-nodes-manager",
+   "abiKey": "etherfi-nodes-manager-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-nodes-manager",
+   "abiKey": "etherfi-nodes-manager-implementation",
+   "method": "stakingManager",
+   "expectKey": "etherfi-staking-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-node-operator-manager",
+   "abiKey": "etherfi-node-operator-manager-implementation",
+   "method": "auctionManagerContractAddress",
+   "expectKey": "etherfi-auction-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-node-operator-manager",
+   "abiKey": "etherfi-node-operator-manager-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-auction-manager",
+   "abiKey": "etherfi-auction-manager-implementation",
+   "method": "nodeOperatorManager",
+   "expectKey": "etherfi-node-operator-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-auction-manager",
+   "abiKey": "etherfi-auction-manager-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-auction-manager",
+   "abiKey": "etherfi-auction-manager-implementation",
+   "method": "stakingManagerContractAddress",
+   "expectKey": "etherfi-staking-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-restaker",
+   "abiKey": "etherfi-restaker-implementation",
+   "method": "etherFiRedemptionManager",
+   "expectKey": "etherfi-redemption-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-restaker",
+   "abiKey": "etherfi-restaker-implementation",
+   "method": "liquidityPool",
+   "expectKey": "etherfi-liquidity-pool"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-restaker",
+   "abiKey": "etherfi-restaker-implementation",
+   "method": "liquifier",
+   "expectKey": "etherfi-liquifier"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-restaker",
+   "abiKey": "etherfi-restaker-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquifier",
+   "abiKey": "etherfi-liquifier-implementation",
+   "method": "etherfiRestaker",
+   "expectKey": "etherfi-restaker"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquifier",
+   "abiKey": "etherfi-liquifier-implementation",
+   "method": "liquidityPool",
+   "expectKey": "etherfi-liquidity-pool"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-liquifier",
+   "abiKey": "etherfi-liquifier-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-withdraw-request-nft",
+   "abiKey": "etherfi-withdraw-request-nft-implementation",
+   "method": "etherFiAdmin",
+   "expectKey": "etherfi-admin"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-withdraw-request-nft",
+   "abiKey": "etherfi-withdraw-request-nft-implementation",
+   "method": "liquidityPool",
+   "expectKey": "etherfi-liquidity-pool"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-withdraw-request-nft",
+   "abiKey": "etherfi-withdraw-request-nft-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-redemption-manager",
+   "abiKey": "etherfi-redemption-manager-implementation",
+   "method": "eEth",
+   "expectKey": "etherfi-eeth"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-redemption-manager",
+   "abiKey": "etherfi-redemption-manager-implementation",
+   "method": "etherFiRestaker",
+   "expectKey": "etherfi-restaker"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-redemption-manager",
+   "abiKey": "etherfi-redemption-manager-implementation",
+   "method": "liquidityPool",
+   "expectKey": "etherfi-liquidity-pool"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-redemption-manager",
+   "abiKey": "etherfi-redemption-manager-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-redemption-manager",
+   "abiKey": "etherfi-redemption-manager-implementation",
+   "method": "weEth",
+   "expectKey": "etherfi-weeth"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-oracle",
+   "abiKey": "etherfi-oracle-implementation",
+   "method": "etherFiAdmin",
+   "expectKey": "etherfi-admin"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-oracle",
+   "abiKey": "etherfi-oracle-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-admin",
+   "abiKey": "etherfi-admin-implementation",
+   "method": "auctionManager",
+   "expectKey": "etherfi-auction-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-admin",
+   "abiKey": "etherfi-admin-implementation",
+   "method": "etherFiNodesManager",
+   "expectKey": "etherfi-nodes-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-admin",
+   "abiKey": "etherfi-admin-implementation",
+   "method": "etherFiOracle",
+   "expectKey": "etherfi-oracle"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-admin",
+   "abiKey": "etherfi-admin-implementation",
+   "method": "liquidityPool",
+   "expectKey": "etherfi-liquidity-pool"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-admin",
+   "abiKey": "etherfi-admin-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-admin",
+   "abiKey": "etherfi-admin-implementation",
+   "method": "stakingManager",
+   "expectKey": "etherfi-staking-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-admin",
+   "abiKey": "etherfi-admin-implementation",
+   "method": "withdrawRequestNft",
+   "expectKey": "etherfi-withdraw-request-nft"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-role-registry",
+   "abiKey": "etherfi-role-registry-implementation",
+   "method": "owner",
+   "expectKey": "etherfi-upgrade-timelock"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-membership-manager",
+   "abiKey": "etherfi-membership-manager-implementation",
+   "method": "eETH",
+   "expectKey": "etherfi-eeth"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-membership-manager",
+   "abiKey": "etherfi-membership-manager-implementation",
+   "method": "liquidityPool",
+   "expectKey": "etherfi-liquidity-pool"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-membership-manager",
+   "abiKey": "etherfi-membership-manager-implementation",
+   "method": "membershipNFT",
+   "expectKey": "etherfi-membership-nft"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-membership-manager",
+   "abiKey": "etherfi-membership-manager-implementation",
+   "method": "owner",
+   "expectKey": "etherfi-upgrade-timelock"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-membership-manager",
+   "abiKey": "etherfi-membership-manager-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-membership-nft",
+   "abiKey": "etherfi-membership-nft-implementation",
+   "method": "liquidityPool",
+   "expectKey": "etherfi-liquidity-pool"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-membership-nft",
+   "abiKey": "etherfi-membership-nft-implementation",
+   "method": "membershipManager",
+   "expectKey": "etherfi-membership-manager"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-membership-nft",
+   "abiKey": "etherfi-membership-nft-implementation",
+   "method": "owner",
+   "expectKey": "etherfi-upgrade-timelock"
+  },
+  {
+   "kind": "call",
+   "contract": "etherfi-membership-nft",
+   "abiKey": "etherfi-membership-nft-implementation",
+   "method": "roleRegistry",
+   "expectKey": "etherfi-role-registry"
+  }
+ ],
+ "notIncluded": [
+  {
+   "item": "Treasury (0x0c83EAe1FE72c390A02E426572854931EefF93BA) and AddressProvider (0x8487c5F8550E3C3e7734Fe7DCF77DB2B72E4A848), listed under Core Protocol",
+   "reason": "Outside the decided version boundary (plan Decision 4): the Treasury holds protocol funds and the AddressProvider is a lookup registry; neither is on the eETH / weETH staking path."
+  },
+  {
+   "item": "EtherFiAvsOperatorsManager (0x2093Bbb221f1d8C7c932c32ee28Be6dEe4a37A6a) and RestakingRewardsRouter (0x89E45081437c959A827d2027135bC201Ab33a2C8)",
+   "reason": "AVS operator and restaking-rewards contracts of the legacy EigenLayer position, outside the decided version boundary."
+  },
+  {
+   "item": "DepositAdapter, PriorityWithdrawalQueue, EtherFiRateLimiter, WeETHWithdrawAdapter (listed under Deposits and Withdrawals & Redemptions)",
+   "reason": "Periphery outside the decided version boundary (plan Decision 4 lists the core contracts only)."
+  },
+  {
+   "item": "EtherFiRewardsRouter, CumulativeMerkleRewardsDistributor, KING Distributor (listed under Rewards)",
+   "reason": "Rewards distribution, outside the decided version boundary."
+  },
+  {
+   "item": "Blacklister, RevokeAdmin, EtherFiOperationParameters, EtherFiViewer (listed under Governance & Access Control)",
+   "reason": "Operational helpers and a viewer, outside the decided version boundary; the two timelocks and the RoleRegistry are included."
+  },
+  {
+   "item": "Legacy BNFT, TNFT and Early Adopter Pool",
+   "reason": "Listed by the page as historical, no longer central."
+  },
+  {
+   "item": "ETHFI and sETHFI, ETHFI staking and the claim contracts",
+   "reason": "The governance token and its staking / distribution contracts, not ether.fi Stake."
+  },
+  {
+   "item": "ether.fi Liquid (Veda BoringVaults), ether.fi Cash (Optimism) and beHYPE (HyperEVM)",
+   "reason": "Other ether.fi products, other codebases and chains."
+  },
+  {
+   "item": "weETH and ETHFI on other chains, the mainnet OFT adapter and bridges",
+   "reason": "Ethereum-mainnet ether.fi Stake only; the cross-chain code is etherfi-protocol/weETH-cross-chain."
+  }
+ ],
+ "limitations": [
+  "The version boundary is the ether.fi Stake core on Ethereum mainnet as the ether.fi docs Deployed Contracts page lists it (Markdown copy read 2026-11-28, sha256 14290064a116812eb52863b622bada5eedd0f9f2f65a6c4c9f31066779b8f9ea): eETH, weETH, LiquidityPool, StakingManager, EtherFiNodesManager, the EtherFiNode beacon class, NodeOperatorManager, AuctionManager, EtherFiRestaker, Liquifier, WithdrawRequestNFT, EtherFiRedemptionManager, EtherFiOracle, EtherFiAdmin, RoleRegistry, MembershipManager, MembershipNFT and the Upgrade and Operating timelocks.",
+  "Every core contract is a UUPSProxy (ERC1967Proxy); each implementation entry is the code its EIP-1967 slot names at the pinned block.",
+  "EtherFiNode instances are BeaconProxy contracts of one beacon; the class is counted from StakingManager's EtherFiNodeDeployed events, which the current StakingManager emits for new nodes and for nodes it links from earlier versions (from block 23,591,216). Nodes no event names are not counted.",
+  {
+   "computed": "not-included"
+  }
+ ]
+}

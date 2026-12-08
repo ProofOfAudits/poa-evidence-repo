@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "supp-2026-11-13-aave-abdk-v3-5",
+  "origin": {
+    "url": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2025-07-17_ABDK_Aave-v3.5.pdf",
+    "publisher": "aave-dao",
+    "fetchedAt": "2026-11-13T07:54:51Z",
+    "contentSha256": "5b10473c86195d3b11f0c67a004d5fb7d7aff59d4f9f5c1920f19e390ee9f63e",
+    "etag": "\"a3657676d7414fb902f6f8b6f38d5ad3928a49d54acd2ebdad7231b1c4c07ed1\"",
+    "contentType": "application/octet-stream",
+    "discoveredVia": "github:aave-dao/aave-v3-origin"
+  },
+  "report": {
+    "title": "Aave v3.5 code audit",
+    "firmName": "ABDK Consulting",
+    "publishedAt": "2025-07-18",
+    "reportUri": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2025-07-17_ABDK_Aave-v3.5.pdf"
+  },
+  "reviewedCode": {
+    "repositoryUrl": "https://github.com/aave-dao/aave-v3-origin",
+    "reviewedCommit": null,
+    "recheckCommit": null,
+    "chainId": null,
+    "deploymentAddress": null
+  },
+  "claims": [
+    {
+      "claimId": "aave-abdk-v3-5-method",
+      "kind": "methodology_limit",
+      "target": "methodology:not-formal",
+      "statement": "The report states its methodology is not a strict formal procedure.",
+      "sourceLocation": {
+        "documentSha256": "5b10473c86195d3b11f0c67a004d5fb7d7aff59d4f9f5c1920f19e390ee9f63e",
+        "locator": "page:6;section:Methodology",
+        "page": 6,
+        "quote": "The methodology is not a strict formal procedure",
+        "quoteSha256": "7750fbd82d9e04d6518dc8557ef5ba3cb530305d650a2f39e3e7372338e44129"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": null
+    },
+    {
+      "claimId": "aave-abdk-v3-5-scope-poolinstance",
+      "kind": "included_contract",
+      "target": "instances/PoolInstance.sol:PoolInstance",
+      "statement": "The report lists PoolInstance.sol under instances/ in its project scope.",
+      "sourceLocation": {
+        "documentSha256": "5b10473c86195d3b11f0c67a004d5fb7d7aff59d4f9f5c1920f19e390ee9f63e",
+        "locator": "page:5;section:Project scope",
+        "page": 5,
+        "quote": "instances/ ATokenInstance.sol PoolInstance.sol",
+        "quoteSha256": "dda957d7c48cbfbed3e401a4253b3a960d1739c3b76591cf619bd5b925704c63"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": null
+    },
+    {
+      "claimId": "aave-abdk-v3-5-scope-pool",
+      "kind": "included_contract",
+      "target": "protocol/pool/Pool.sol:Pool",
+      "statement": "The report lists Pool.sol under protocol/pool/ in its project scope.",
+      "sourceLocation": {
+        "documentSha256": "5b10473c86195d3b11f0c67a004d5fb7d7aff59d4f9f5c1920f19e390ee9f63e",
+        "locator": "page:5;section:Project scope",
+        "page": 5,
+        "quote": "protocol/pool/ Pool.sol",
+        "quoteSha256": "746303f714f580d674a5ac09c643bd335a42a3bf58f4236be18a0c4656b67300"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": null
+    },
+    {
+      "claimId": "aave-abdk-v3-5-scope-ipool",
+      "kind": "included_contract",
+      "target": "interfaces/IPool.sol:IPool",
+      "statement": "The report lists IPool.sol under interfaces/ in its project scope.",
+      "sourceLocation": {
+        "documentSha256": "5b10473c86195d3b11f0c67a004d5fb7d7aff59d4f9f5c1920f19e390ee9f63e",
+        "locator": "page:5;section:Project scope",
+        "page": 5,
+        "quote": "IPool.sol",
+        "quoteSha256": "c3279be2dfbb0cc34c3fad5a8d039109491ea9a38aec0b0914c62515d5c33aa2"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": null
+    }
+  ],
+  "codeLinkage": {
+    "status": "unlinked",
+    "sourceBundleSha256": null,
+    "compiler": null,
+    "matchQuality": null,
+    "transformations": [],
+    "verifier": null
+  },
+  "blockers": [
+    {
+      "code": "publisher_unverified",
+      "gate": "G0",
+      "detail": "Fetched from the aave-dao/aave-v3-origin repository audits folder, not from ABDK's own site.",
+      "claimId": null
+    },
+    {
+      "code": "reviewed_commit_unresolved",
+      "gate": "G2",
+      "detail": "The report's text names no commit (only 'Original Code' and 'Code with Fixes').",
+      "claimId": null
+    },
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "No deterministic build with a pinned compiler has been reproduced.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+      "claimId": null
+    }
+  ],
+  "extraction": {
+    "method": "ai",
+    "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-13"
+  },
+  "publicationState": "candidate"
+}

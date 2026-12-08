@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-03-obol-nethermind-2025-09",
+ "origin": {
+  "url": "https://github.com/ObolNetwork/obol-splits/blob/1d4f659996b55cf2baa72c24c8c860bd5a63e100/audit/2025%20-%20Obol%20Splits%20V2%20Audit%20-%20Nethermind.pdf",
+  "publisher": "Obol (ObolNetwork/obol-splits audit folder)",
+  "fetchedAt": "2026-12-03T00:00:00Z",
+  "contentSha256": "48a5ba3f97c1384f5fb58b8f9848342a7c6012240d9a3bb3342041154f2110d7",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://github.com/ObolNetwork/obol-splits/tree/1d4f659996b55cf2baa72c24c8c860bd5a63e100/audit"
+ },
+ "report": {
+  "title": "Obol Security Review NM-0446 (Obol Validator Manager)",
+  "firmName": "Nethermind",
+  "publishedAt": "2025-09-05",
+  "reportUri": "https://github.com/ObolNetwork/obol-splits/blob/1d4f659996b55cf2baa72c24c8c860bd5a63e100/audit/2025%20-%20Obol%20Splits%20V2%20Audit%20-%20Nethermind.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/ObolNetwork/obol-splits",
+  "reviewedCommit": "5e2674955162c871e2b5a6e5d72a5c5ada8f3350",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "obol-nethermind-2025-09-91cf673e93",
+   "kind": "included_contract",
+   "target": "ObolValidatorManager.sol:ObolValidatorManager",
+   "statement": "The report's scope list names src/ovm/ObolValidatorManager.sol.",
+   "sourceLocation": {
+    "documentSha256": "48a5ba3f97c1384f5fb58b8f9848342a7c6012240d9a3bb3342041154f2110d7",
+    "locator": "page:4;section:Audited Files",
+    "page": 4,
+    "quote": "src/ovm/ObolValidatorManager.sol",
+    "quoteSha256": "633299175db8e1aa3364057867fdae961912360d843cab5e56574dd59bb12ad1"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed source is a flattened single file (ObolValidatorManager.sol): the ObolValidatorManager contract body is compared with src/ovm/ObolValidatorManager.sol; the inlined IDepositContract body has the same code as src/interfaces/IDepositContract.sol at the same commit, which the list also names; the other contracts inlined in the file (ERC20, Ownable, OwnableRoles, ReentrancyGuard, SafeTransferLib) are not credited by this binding. An earlier version was reviewed at ObolNetwork/obol-splits@5e2674955162 (src/ovm/ObolValidatorManager.sol; 2344 changed lines); a later credited review saw the deployed code, so the change is covered: Nethermind (Obol Security Review NM-0724 (Obol Validator Manager, PR #184))."
+  },
+  {
+   "claimId": "obol-nethermind-2025-09-bbca659bdf",
+   "kind": "included_contract",
+   "target": "ObolValidatorManagerFactory.sol:ObolValidatorManagerFactory",
+   "statement": "The report's scope list names src/ovm/ObolValidatorManagerFactory.sol.",
+   "sourceLocation": {
+    "documentSha256": "48a5ba3f97c1384f5fb58b8f9848342a7c6012240d9a3bb3342041154f2110d7",
+    "locator": "page:4;section:Audited Files",
+    "page": 4,
+    "quote": "src/ovm/ObolValidatorManagerFactory.sol",
+    "quoteSha256": "f268a278d6a85913d8aa786a87757a0a547ab08837a593e422f5db03a1813ebb"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed source is a flattened single file (ObolValidatorManagerFactory.sol): the ObolValidatorManagerFactory contract body is compared with src/ovm/ObolValidatorManagerFactory.sol; the other contracts inlined in the file (ObolValidatorManager, Ownable) are not credited by this binding. An earlier version was reviewed at ObolNetwork/obol-splits@5e2674955162 (src/ovm/ObolValidatorManagerFactory.sol; 2262 changed lines); a later credited review saw the deployed code, so the change is covered: Nethermind (Obol Security Review NM-0724 (Obol Validator Manager, PR #184))."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the audit folder of ObolNetwork/obol-splits, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-03 (pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

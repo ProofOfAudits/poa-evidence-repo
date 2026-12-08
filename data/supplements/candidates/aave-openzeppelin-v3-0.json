@@ -1,0 +1,127 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "aave-reports-2026-11-16-aave-openzeppelin-v3-0",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2021-11-01_OpenZeppelin_AaveV3.pdf",
+  "publisher": "aave-dao",
+  "fetchedAt": "2026-11-16T14:09:22Z",
+  "contentSha256": "7669e4e27cfa6ef25217e19a1f765d898edeb16d33b8ba00bc72ead0fe98395a",
+  "etag": "\"6ad809a232cda45938838bae60c4bca83862bbe3e5b4d872dbfe6796effe7851\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": null
+ },
+ "report": {
+  "title": "Aave V3 audit",
+  "firmName": "OpenZeppelin",
+  "publishedAt": "2021-11-01",
+  "reportUri": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2021-11-01_OpenZeppelin_AaveV3.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/aave/aave-v3-core",
+  "reviewedCommit": "14f6148e21b477d78347db6a1603039c9559e275",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "aave-openzeppelin-v3-0-scope-directories",
+   "kind": "included_contract",
+   "target": "aave-v3-core@14f6148: protocol/ and interfaces/ directories",
+   "statement": "The report scopes all files in the protocol and interfaces directories of aave-v3-core at commit 14f6148, excluding files not used by any contract in the protocol directory.",
+   "sourceLocation": {
+    "documentSha256": "7669e4e27cfa6ef25217e19a1f765d898edeb16d33b8ba00bc72ead0fe98395a",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The scope includes all files in the protocol and interfaces directory, excluding those that are not being used in any contract within the protocol directory.",
+    "quoteSha256": "36969ffaa6ed5f9c21b5cc987c1d295b343322f6b505b0fc09dabde31290b103"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Directory scope, not a file list: the path rule binds files only, so nothing is bound from it."
+  },
+  {
+   "claimId": "aave-openzeppelin-v3-0-excl-oracles",
+   "kind": "excluded_contract",
+   "target": "price oracles",
+   "statement": "The report treats the price oracles as out of scope.",
+   "sourceLocation": {
+    "documentSha256": "7669e4e27cfa6ef25217e19a1f765d898edeb16d33b8ba00bc72ead0fe98395a",
+    "locator": "page:4;section:Oracles",
+    "page": 4,
+    "quote": "We assume all price oracles work as intended since they are out of scope for this audit.",
+    "quoteSha256": "2a1c8519957a8ae59c4ad86d4e457b34a6435a655c0f4659289446c38b762a9b"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-openzeppelin-v3-0-excl-bridge",
+   "kind": "excluded_contract",
+   "target": "bridge contract",
+   "statement": "The report states the bridge contract is out of the scope of the audit.",
+   "sourceLocation": {
+    "documentSha256": "7669e4e27cfa6ef25217e19a1f765d898edeb16d33b8ba00bc72ead0fe98395a",
+    "locator": "page:16;section:[N12] Unclear bridge functionality",
+    "page": 16,
+    "quote": "Since the bridge contract is out of the scope of this audit",
+    "quoteSha256": "aa89f7d50c9bb4fc40e81c4099ba15316d390f448adf42c08b8309c91fcaf3e6"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Stated inside finding N12, not in the Scope section; recorded as a claim only."
+  },
+  {
+   "claimId": "aave-openzeppelin-v3-0-reviewed-revision",
+   "kind": "reviewed_revision",
+   "target": "14f6148e21b477d78347db6a1603039c9559e275",
+   "statement": "The report states 14f6148e21 is the reviewed code of aave/aave-v3-core.",
+   "sourceLocation": {
+    "documentSha256": "7669e4e27cfa6ef25217e19a1f765d898edeb16d33b8ba00bc72ead0fe98395a",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "We audited commit 14f6148e21b477d78347db6a1603039c9559e275 of the aave-v3-core repository.",
+    "quoteSha256": "906bbd7ea45e0b93ad055876c9316b6f97c534126bc9dd85c9b237df25a2744e"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Full SHA resolved with gh api repos/<repo>/commits/<sha> (check_specs.py)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the aave-dao/aave-v3-origin repository audits folder, not from OpenZeppelin's own site.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro/poa-evidence-collector 2026-11-16 (Aave report specs, docs/evidence/supplements-2026-11-16)"
+ },
+ "publicationState": "candidate"
+}

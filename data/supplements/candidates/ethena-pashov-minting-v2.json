@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-22-ethena-pashov-minting-v2",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/pashov/audits/5550be96af284b3cf67b9d7dbbdbeb95c2502fe8/team/pdf/Ethena-security-review-May.pdf",
+  "publisher": "pashov",
+  "fetchedAt": "2026-11-22T00:00:00Z",
+  "contentSha256": "dabcc0cdd06019989ba231188853f5963fc4e0916574c9e5cfeb3564671f7dac",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "github:pashov/audits"
+ },
+ "report": {
+  "title": "Ethena Security Review (EthenaMinting V2)",
+  "firmName": "Pashov Audit Group",
+  "publishedAt": "2024-05-23",
+  "reportUri": "https://raw.githubusercontent.com/pashov/audits/5550be96af284b3cf67b9d7dbbdbeb95c2502fe8/team/pdf/Ethena-security-review-May.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": null,
+  "reviewedCommit": "9cd4ad7b46acc35f6b3340c808200279fbe75de0",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "ethena-pashov-minting-v2-f03ae7bdb7",
+   "kind": "included_contract",
+   "target": "contracts/EthenaMinting.sol:EthenaMinting",
+   "statement": "The report names the EthenaMinting contract (contract-named).",
+   "sourceLocation": {
+    "documentSha256": "dabcc0cdd06019989ba231188853f5963fc4e0916574c9e5cfeb3564671f7dac",
+    "locator": "page:5;section:Scope",
+    "page": 5,
+    "quote": "in scope of the audit: EthenaMinting SingleAdminAccessControl",
+    "quoteSha256": "4d47e658960f49a2599dd0aef922e587f213832b7635048e1c1891589793722d"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · the reviewed commit is not public (b60b7193636d499ce7f89c4f5afe3b99cf31a2b6 in ethena-labs/ethena-mint-contract-audit; 9cd4ad7b46acc35f6b3340c808200279fbe75de0 in ethena-labs/ethena-mint-contract-audit), so the deployed code could not be compared with it."
+  },
+  {
+   "claimId": "ethena-pashov-minting-v2-aa3c100212",
+   "kind": "included_contract",
+   "target": "contracts/SingleAdminAccessControl.sol:SingleAdminAccessControl",
+   "statement": "The report names the SingleAdminAccessControl contract (contract-named).",
+   "sourceLocation": {
+    "documentSha256": "dabcc0cdd06019989ba231188853f5963fc4e0916574c9e5cfeb3564671f7dac",
+    "locator": "page:5;section:Scope",
+    "page": 5,
+    "quote": "in scope of the audit: EthenaMinting SingleAdminAccessControl",
+    "quoteSha256": "4d47e658960f49a2599dd0aef922e587f213832b7635048e1c1891589793722d"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · the reviewed commit is not public (b60b7193636d499ce7f89c4f5afe3b99cf31a2b6 in ethena-labs/ethena-mint-contract-audit; 9cd4ad7b46acc35f6b3340c808200279fbe75de0 in ethena-labs/ethena-mint-contract-audit), so the deployed code could not be compared with it."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the Ethena docs audits page or a public repository, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report states (strict_match.py); commits in private repositories cannot be read.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-22 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

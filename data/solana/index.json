@@ -1,0 +1,681 @@
+{
+  "schemaVersion": "poa-solana-index-v1",
+  "cluster": "mainnet-beta",
+  "generatedAt": "2026-11-22T23:04:15.308Z",
+  "observedSlot": 472718301,
+  "protocols": [
+    {
+      "slug": "drift",
+      "name": "Drift Protocol v2",
+      "category": "perpetuals and spot exchange",
+      "summary": "Drift Protocol v2 is a Solana exchange program for perpetual futures, spot margin, lending and borrowing. Users deposit collateral and place orders that keepers fill. The source repository is now archived under velocity-exchange/protocol-v2.",
+      "depth": "catalog",
+      "programs": [
+        {
+          "programId": "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+          "label": "Drift Protocol v2",
+          "role": "core exchange program",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "8jj7zJgdr5bDndc7evM74FMGwzLPmd4u4QxNzFi1BMai",
+          "executableHash": "8299a9b8554010b96b9e09ee6cf1c884870d626d623a617cf56424017215e81f",
+          "deploymentSlot": 429731225,
+          "buildState": "reproduced_mismatch",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 181,
+            "decoded": 181,
+            "inReportNamedFiles": 181,
+            "reviewScopeEstablished": 0,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 181
+          }
+        }
+      ],
+      "auditCount": 2,
+      "auditsWithReviewedCommit": 2,
+      "transactionCount": 4,
+      "openQuestionCount": 7
+    },
+    {
+      "slug": "jito-stake-pool",
+      "name": "Jito liquid staking (JitoSOL)",
+      "category": "liquid staking",
+      "summary": "JitoSOL is a stake pool run on the shared SPL Stake Pool program. Users deposit SOL or stake accounts into the Jito pool and receive JitoSOL, and withdraw SOL or stake by burning it. The program is native Rust that Jito did not write; Jito controls the pool account and its manager and staker roles.",
+      "depth": "catalog",
+      "programs": [
+        {
+          "programId": "SPoo1Ku8WFXoNDMHPsrGSTSG1Y47rzgn41SLUNakuHy",
+          "label": "SPL Stake Pool program",
+          "role": "shared SPL Stake Pool executable used by JitoSOL",
+          "firstParty": false,
+          "framework": "native",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "dPpFfahSWhm5M2RB3nVaHsXfnh9ooz5bWtR3WeUguDH",
+          "executableHash": "d18a2cdc0e0a52f55cb363cf517a4e72e9fca4fd6950c12897ee13c2385c52ac",
+          "deploymentSlot": 469669929,
+          "buildState": "reproduced_match",
+          "providerVerified": false,
+          "programVerdict": "CHANGED",
+          "coverage": {
+            "totalDiscovered": 27,
+            "decoded": 27,
+            "inReportNamedFiles": 27,
+            "reviewScopeEstablished": 27,
+            "matchingReviewedLiveCode": 0,
+            "changed": 27,
+            "unknown": 0,
+            "partial": 0
+          }
+        }
+      ],
+      "auditCount": 11,
+      "auditsWithReviewedCommit": 10,
+      "transactionCount": 2,
+      "openQuestionCount": 8
+    },
+    {
+      "slug": "jupiter-lend",
+      "name": "Jupiter Lend",
+      "category": "Lending",
+      "summary": "Jupiter Lend, built with Fluid, runs as several Anchor programs on Solana. Earn and Borrow (vaults) handle user deposits and loans and call a shared Liquidity program that holds the tokens; Oracle, Flashloan, a reward rate model and a DEX sit beside them. This page links instructions to handlers in the public Fluid source, to the reports Jupiter publishes, and to observed transactions.",
+      "depth": "catalog",
+      "programs": [
+        {
+          "programId": "jup3YeL8QhtSx1e253b2FDvsMNC87fDrgQZivbrndc9",
+          "label": "Jupiter Lend Earn (lending)",
+          "role": "Earn program: users deposit tokens and receive fTokens; it calls the Liquidity program to move the funds",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "4MsgBB5VPoTrUSp5XnfbViV386C1UnsTdifLBw33ZMSJ",
+          "executableHash": "ffb64b851fb00e49b0386f971a6a640fdcc1f2734dcf3b3c2324d7e6044a1299",
+          "deploymentSlot": 453954884,
+          "buildState": "reproduced_mismatch",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 17,
+            "decoded": 17,
+            "inReportNamedFiles": 16,
+            "reviewScopeEstablished": 16,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 17
+          }
+        },
+        {
+          "programId": "jupeiUmn818Jg1ekPURTpr4mFo29p46vygyykFJ3wZC",
+          "label": "Jupiter Lend Liquidity",
+          "role": "shared liquidity layer that holds the tokens; Earn, Vaults, Flashloan and DEX call its pre_operate and operate instructions",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "4MsgBB5VPoTrUSp5XnfbViV386C1UnsTdifLBw33ZMSJ",
+          "executableHash": "43e399e7d8e5763842f9159b52b8a4321c62b26b9f3e5d50846b9a7841c4ad18",
+          "deploymentSlot": 453953579,
+          "buildState": "reproduced_mismatch",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 26,
+            "decoded": 26,
+            "inReportNamedFiles": 24,
+            "reviewScopeEstablished": 24,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 26
+          }
+        },
+        {
+          "programId": "jupr81YtYssSyPt8jbnGuiWon5f6x9TcDEFxYe3Bdzi",
+          "label": "Jupiter Lend Borrow (vaults)",
+          "role": "Borrow program: collateral positions and borrowing through operate, plus liquidation; it calls Oracle and Liquidity",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "4MsgBB5VPoTrUSp5XnfbViV386C1UnsTdifLBw33ZMSJ",
+          "executableHash": "9470945b79ddb0283629e518c3c1239815ad953acf3b776dcdca306582287bcb",
+          "deploymentSlot": 449989995,
+          "buildState": "not_run",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 34,
+            "decoded": 34,
+            "inReportNamedFiles": 27,
+            "reviewScopeEstablished": 27,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 34
+          }
+        },
+        {
+          "programId": "jupnw4B6Eqs7ft6rxpzYLJZYSnrpRgPcr589n5Kv4oc",
+          "label": "Jupiter Lend Oracle",
+          "role": "price program that Vaults calls to read exchange rates from configured oracle sources",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "4MsgBB5VPoTrUSp5XnfbViV386C1UnsTdifLBw33ZMSJ",
+          "executableHash": "4b793bdb205b21cc0f83b0353f9d2fecfb973bdf0096d37a717a20c12acdecbc",
+          "deploymentSlot": 466022647,
+          "buildState": "not_run",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 15,
+            "decoded": 15,
+            "inReportNamedFiles": 8,
+            "reviewScopeEstablished": 8,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 15
+          }
+        },
+        {
+          "programId": "jup7TthsMgcR9Y3L277b8Eo9uboVSmu1utkuXHNUKar",
+          "label": "Jupiter Lend Lending Reward Rate Model",
+          "role": "reward schedule program for Earn; it calls the Earn program update_rate",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "4MsgBB5VPoTrUSp5XnfbViV386C1UnsTdifLBw33ZMSJ",
+          "executableHash": "f01b0207b12d4f4239cc6900c3f0cfdadb6bf8e73a325074e447fa5571eb2872",
+          "deploymentSlot": 453954509,
+          "buildState": "not_run",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 9,
+            "decoded": 9,
+            "inReportNamedFiles": 9,
+            "reviewScopeEstablished": 9,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 9
+          }
+        },
+        {
+          "programId": "jupgfSgfuAXv4B6R2Uxu85Z1qdzgju79s6MfZekN6XS",
+          "label": "Jupiter Lend Flashloan",
+          "role": "flash loans drawn from the Liquidity program and repaid in the same transaction",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "4MsgBB5VPoTrUSp5XnfbViV386C1UnsTdifLBw33ZMSJ",
+          "executableHash": "5c616a1425fd48e6cc42294431a90ce998f2af5dfa993ec569a086f83cfea124",
+          "deploymentSlot": 430476301,
+          "buildState": "not_run",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 7,
+            "decoded": 7,
+            "inReportNamedFiles": 7,
+            "reviewScopeEstablished": 7,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 7
+          }
+        },
+        {
+          "programId": "jupZ4m2GqUCJ5iueMfzQf8khFfH31d4XAQt3RzCT9Vd",
+          "label": "Jupiter Lend DEX (dex)",
+          "role": "Jupiter Lend AMM program listed in the jupiter-lend IDLs; it draws liquidity from the Liquidity program. This is not the Jupiter Swap aggregator",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "unknown",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "4MsgBB5VPoTrUSp5XnfbViV386C1UnsTdifLBw33ZMSJ",
+          "executableHash": "f8ab32018e0b50fb05b7790baf1694f87f4a1b86b3cf78efdcee22192ed8ea9e",
+          "deploymentSlot": 449990119,
+          "buildState": "not_run",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 41,
+            "decoded": 41,
+            "inReportNamedFiles": 0,
+            "reviewScopeEstablished": 0,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 41
+          }
+        }
+      ],
+      "auditCount": 15,
+      "auditsWithReviewedCommit": 14,
+      "transactionCount": 3,
+      "openQuestionCount": 15
+    },
+    {
+      "slug": "kamino-klend",
+      "name": "Kamino Lending (KLend)",
+      "category": "Lending",
+      "summary": "Kamino Lending is an Anchor program on Solana. Users deposit tokens into reserves, post the resulting collateral in an obligation, and borrow other tokens against it. This page links each instruction to its source handler, to the audit reports Kamino publishes, and to the commit a third-party verifier reports for the live program.",
+      "depth": "deep",
+      "programs": [
+        {
+          "programId": "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD",
+          "label": "Kamino Lending (KLend)",
+          "role": "core lending program",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "GzFgdRJXmawPhGeBsyRCDLx4jAKPsvbUqoqitzppkzkW",
+          "executableHash": "1a71bd2229fecb87daef1a4d7fda373bf17253af0c0bc2f19093aff881700702",
+          "deploymentSlot": 461744249,
+          "buildState": "reproduced_match",
+          "providerVerified": true,
+          "programVerdict": "CHANGED",
+          "coverage": {
+            "totalDiscovered": 66,
+            "decoded": 66,
+            "inReportNamedFiles": 66,
+            "reviewScopeEstablished": 66,
+            "matchingReviewedLiveCode": 0,
+            "changed": 66,
+            "unknown": 0,
+            "partial": 0
+          }
+        }
+      ],
+      "auditCount": 21,
+      "auditsWithReviewedCommit": 17,
+      "transactionCount": 4,
+      "openQuestionCount": 12
+    },
+    {
+      "slug": "marginfi",
+      "name": "marginfi (Project 0 mrgnLend v2)",
+      "category": "lending",
+      "summary": "marginfi v2 (mrgnLend) is a Solana lending and borrowing program run by Project 0. Users deposit assets into banks, borrow against them, repay and withdraw. One upgradeable Anchor program holds all banks and accounts.",
+      "depth": "catalog",
+      "programs": [
+        {
+          "programId": "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA",
+          "label": "marginfi v2 (mrgnLend)",
+          "role": "core lending program",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "J3oBkTkDXU3TcAggJEa3YeBZE5om5yNAdTtLVNXFD47",
+          "executableHash": "9a497328283c266534ae14136692f06c2367777d1389be8e0f056dce0ef908a9",
+          "deploymentSlot": 465361726,
+          "buildState": "reproduced_match",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 124,
+            "decoded": 124,
+            "inReportNamedFiles": 120,
+            "reviewScopeEstablished": 120,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 124
+          }
+        }
+      ],
+      "auditCount": 15,
+      "auditsWithReviewedCommit": 15,
+      "transactionCount": 5,
+      "openQuestionCount": 8
+    },
+    {
+      "slug": "marinade",
+      "name": "Marinade liquid staking (mSOL)",
+      "category": "liquid staking",
+      "summary": "Marinade is an Anchor program that takes SOL or stake account deposits, stakes them across validators and mints mSOL. Users exit through a built-in SOL/mSOL pool (liquid_unstake) or a delayed unstake ticket (order_unstake, then claim).",
+      "depth": "catalog",
+      "programs": [
+        {
+          "programId": "MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD",
+          "label": "Marinade liquid staking program",
+          "role": "core liquid staking program (deposit, unstake, liquidity pool, stake management)",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "551FBXSXdhcRDDkdcb3ThDRg84Mwe5Zs6YjJ1EEoyzBp",
+          "executableHash": "db89efca1670f85397f978e9a02f6c2806a9adaa17ebb5783e7e99eddcb26be3",
+          "deploymentSlot": 433290841,
+          "buildState": "reproduced_match",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 29,
+            "decoded": 29,
+            "inReportNamedFiles": 29,
+            "reviewScopeEstablished": 29,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 29
+          }
+        }
+      ],
+      "auditCount": 7,
+      "auditsWithReviewedCommit": 7,
+      "transactionCount": 4,
+      "openQuestionCount": 5
+    },
+    {
+      "slug": "meteora-dlmm",
+      "name": "Meteora DLMM",
+      "category": "concentrated liquidity DEX",
+      "summary": "Meteora DLMM (program lb_clmm) is a liquidity-book market maker: liquidity sits in discrete price bins, and swaps move through bins. The program source is not published; the public IDL and SDK are the integration surface.",
+      "depth": "catalog",
+      "programs": [
+        {
+          "programId": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+          "label": "Meteora DLMM (lb_clmm)",
+          "role": "core DLMM program (pools, positions, liquidity, swaps, limit orders)",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "closed",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "JADaUV8kvDpDbJr55wxXJHVaBS3VCj8thZZHjfeuCVLd",
+          "executableHash": "cc25380fd0736b57d051f28cada432b35b01d9e24dc1d3e1b5d81773279eb772",
+          "deploymentSlot": 423977638,
+          "buildState": "not_run",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 76,
+            "decoded": 76,
+            "inReportNamedFiles": 0,
+            "reviewScopeEstablished": 0,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 76
+          }
+        }
+      ],
+      "auditCount": 15,
+      "auditsWithReviewedCommit": 15,
+      "transactionCount": 6,
+      "openQuestionCount": 7
+    },
+    {
+      "slug": "openbook-v2",
+      "name": "OpenBook v2",
+      "category": "order book exchange",
+      "summary": "OpenBook v2 is a central limit order book program on Solana, based on Mango v4 and the earlier OpenBook program (a fork of Serum). One upgradeable Anchor program holds all markets.",
+      "depth": "catalog",
+      "programs": [
+        {
+          "programId": "opnb2LAfJYbRMAHHvqjCwQxanZn7ReEHp1k81EohpZb",
+          "label": "OpenBook v2",
+          "role": "order book program",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "CZoAmQErbMwhSNA5WtbWLcwGE1mhXEv4hTvyvvHXGkrr",
+          "executableHash": "44a1bb9b185c77288955fbe1193a38eaaa7624564deec9459f828064704e44fa",
+          "deploymentSlot": 250859864,
+          "buildState": "reproduced_match",
+          "providerVerified": false,
+          "programVerdict": "CHANGED",
+          "coverage": {
+            "totalDiscovered": 29,
+            "decoded": 29,
+            "inReportNamedFiles": 29,
+            "reviewScopeEstablished": 29,
+            "matchingReviewedLiveCode": 0,
+            "changed": 29,
+            "unknown": 0,
+            "partial": 0
+          }
+        }
+      ],
+      "auditCount": 1,
+      "auditsWithReviewedCommit": 1,
+      "transactionCount": 3,
+      "openQuestionCount": 5
+    },
+    {
+      "slug": "orca-whirlpools",
+      "name": "Orca Whirlpools",
+      "category": "Concentrated liquidity DEX",
+      "summary": "Orca Whirlpools is a concentrated liquidity AMM program on Solana. The source is public in orca-so/whirlpools, which holds eleven audit reports from Kudelski Security, Neodyme, OtterSec and Sec3. The program is upgradeable, and the OtterSec verify API reported it as not verified on 2026-11-19.",
+      "depth": "deep",
+      "programs": [
+        {
+          "programId": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+          "label": "Whirlpool program",
+          "role": "core concentrated liquidity AMM program (Anchor, with six liquidity instructions dispatched to Pinocchio handlers by a custom entrypoint)",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "GwH3Hiv5mACLX3ufTw1pFsrhSPon5tdw252DBs4Rx4PV",
+          "executableHash": "75d0cbf14e39949d50656d581b2e0065ac9543588da96a1dc4c1091a939c605c",
+          "deploymentSlot": 457152296,
+          "buildState": "reproduced_mismatch",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 66,
+            "decoded": 66,
+            "inReportNamedFiles": 22,
+            "reviewScopeEstablished": 22,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 66
+          }
+        }
+      ],
+      "auditCount": 11,
+      "auditsWithReviewedCommit": 10,
+      "transactionCount": 8,
+      "openQuestionCount": 13
+    },
+    {
+      "slug": "phoenix-v1",
+      "name": "Phoenix",
+      "category": "order book exchange",
+      "summary": "Phoenix (renamed Phoenix Legacy in its repository) is an on-chain limit order book on Solana that settles trades without a crank. One upgradeable native program by Ellipsis Labs holds every market.",
+      "depth": "catalog",
+      "programs": [
+        {
+          "programId": "PhoeNiXZ8ByJGLkxNfZRnkUfjvmuYqLR89jjFHGqdXY",
+          "label": "Phoenix v1",
+          "role": "order book program",
+          "firstParty": true,
+          "framework": "native",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "8mv7G3fJq5a5ej7E14vgcSGeQKH79emjU9fVfuhyitEq",
+          "executableHash": "6877a5b732b3494b828a324ec846d526d962223959534dbaf4209e0da3b2d6a9",
+          "deploymentSlot": 231433470,
+          "buildState": "reproduced_match",
+          "providerVerified": true,
+          "programVerdict": "CHANGED",
+          "coverage": {
+            "totalDiscovered": 28,
+            "decoded": 28,
+            "inReportNamedFiles": 0,
+            "reviewScopeEstablished": 0,
+            "matchingReviewedLiveCode": 0,
+            "changed": 28,
+            "unknown": 0,
+            "partial": 0
+          }
+        }
+      ],
+      "auditCount": 2,
+      "auditsWithReviewedCommit": 2,
+      "transactionCount": 4,
+      "openQuestionCount": 9
+    },
+    {
+      "slug": "raydium-clmm",
+      "name": "Raydium CLMM",
+      "category": "concentrated liquidity AMM",
+      "summary": "Raydium CLMM is a concentrated liquidity market maker on Solana. Liquidity providers open positions in a price range, represented by an NFT, and traders swap against pools. One upgradeable Anchor program holds all pools and positions.",
+      "depth": "catalog",
+      "programs": [
+        {
+          "programId": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+          "label": "Raydium CLMM (AMM v3)",
+          "role": "concentrated liquidity AMM program",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK",
+          "executableHash": "4b96e92b8705b24efe621d75ba4aebb208d708e91ab2aaa66e21d3d7965cb16b",
+          "deploymentSlot": 459932378,
+          "buildState": "reproduced_match",
+          "providerVerified": false,
+          "programVerdict": "PARTIAL",
+          "coverage": {
+            "totalDiscovered": 34,
+            "decoded": 34,
+            "inReportNamedFiles": 0,
+            "reviewScopeEstablished": 0,
+            "matchingReviewedLiveCode": 0,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 34
+          }
+        }
+      ],
+      "auditCount": 2,
+      "auditsWithReviewedCommit": 2,
+      "transactionCount": 4,
+      "openQuestionCount": 8
+    },
+    {
+      "slug": "raydium-cpmm",
+      "name": "Raydium CPMM",
+      "category": "constant product AMM",
+      "summary": "Raydium CPMM (CP-Swap) is a constant product AMM on Solana that supports Token-2022 mints and needs no OpenBook market. One upgradeable Anchor program holds all pools.",
+      "depth": "catalog",
+      "programs": [
+        {
+          "programId": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+          "label": "Raydium CPMM",
+          "role": "constant product AMM program",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": false,
+          "upgradeAuthority": "FytDrVzDybM1TwFQPGb8qaxZR7dBCzNeqT3vtQsceZQK",
+          "executableHash": "7e691824f591590ed44f5716ffc5e1040914e3aaa9ee4effdc47f50951a4f83e",
+          "deploymentSlot": 463522946,
+          "buildState": "reproduced_match",
+          "providerVerified": false,
+          "programVerdict": "CHANGED",
+          "coverage": {
+            "totalDiscovered": 14,
+            "decoded": 14,
+            "inReportNamedFiles": 0,
+            "reviewScopeEstablished": 0,
+            "matchingReviewedLiveCode": 0,
+            "changed": 14,
+            "unknown": 0,
+            "partial": 0
+          }
+        }
+      ],
+      "auditCount": 2,
+      "auditsWithReviewedCommit": 2,
+      "transactionCount": 2,
+      "openQuestionCount": 15
+    },
+    {
+      "slug": "squads-v4",
+      "name": "Squads Protocol V4",
+      "category": "Multisig",
+      "summary": "Squads v4 is an on-chain multisig program on Solana. Members of a multisig create transactions and proposals, vote on them, and execute them from vault accounts once the threshold is met. The mainnet program has no upgrade authority, so its code can no longer change. Four firms published reports on it; two of the reports print the same program hash that the live program has today.",
+      "depth": "deep",
+      "programs": [
+        {
+          "programId": "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf",
+          "label": "Squads Protocol v4",
+          "role": "multisig and smart account program",
+          "firstParty": true,
+          "framework": "anchor",
+          "sourceAvailability": "public",
+          "loader": "bpf-loader-upgradeable",
+          "immutable": true,
+          "upgradeAuthority": null,
+          "executableHash": "d48660833989ecea3145ff726164fe640bd90696f03ce00dfd0cda258cbf2fac",
+          "deploymentSlot": 302582236,
+          "buildState": "reproduced_match",
+          "providerVerified": false,
+          "programVerdict": "MATCHED",
+          "coverage": {
+            "totalDiscovered": 36,
+            "decoded": 36,
+            "inReportNamedFiles": 36,
+            "reviewScopeEstablished": 36,
+            "matchingReviewedLiveCode": 36,
+            "changed": 0,
+            "unknown": 0,
+            "partial": 0
+          }
+        }
+      ],
+      "auditCount": 10,
+      "auditsWithReviewedCommit": 9,
+      "transactionCount": 7,
+      "openQuestionCount": 11
+    }
+  ],
+  "totals": {
+    "totalDiscovered": 859,
+    "decoded": 859,
+    "inReportNamedFiles": 601,
+    "reviewScopeEstablished": 420,
+    "matchingReviewedLiveCode": 36,
+    "changed": 164,
+    "unknown": 0,
+    "partial": 659
+  }
+}

@@ -1,0 +1,484 @@
+{
+ "schemaVersion": "poa-external-calls-v1",
+ "block": 26392435,
+ "rpc": "https://ethereum.drpc.org",
+ "generatedAt": "2026-11-13T18:51:52.354Z",
+ "protocols": {
+  "aave": {
+   "IPoolAddressesProvider": {
+    "kind": "resolved",
+    "via": "Pool.ADDRESSES_PROVIDER()",
+    "address": "0x2f39d218133afab8f2b819b1066c7e434ad94e9e",
+    "implementation": null,
+    "proxyName": null,
+    "name": "PoolAddressesProvider",
+    "sourcePath": "@aave/core-v3/contracts/protocol/configuration/PoolAddressesProvider.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IACLManager": {
+    "kind": "resolved",
+    "via": "ADDRESSES_PROVIDER.getACLManager()",
+    "address": "0xc2aacf6553d20d1e9d78e365aaba8032af9c85b0",
+    "implementation": null,
+    "proxyName": null,
+    "name": "ACLManager",
+    "sourcePath": "@aave/core-v3/contracts/protocol/configuration/ACLManager.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IPriceOracleGetter": {
+    "kind": "resolved",
+    "via": "ADDRESSES_PROVIDER.getPriceOracle()",
+    "address": "0x54586be62e3c3580375ae3723c145253060ca0c2",
+    "implementation": null,
+    "proxyName": null,
+    "name": "AaveOracle",
+    "sourcePath": "@aave/core-v3/contracts/misc/AaveOracle.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IReserveInterestRateStrategy": {
+    "kind": "resolved",
+    "via": "Pool.RESERVE_INTEREST_RATE_STRATEGY()",
+    "address": "0x9ec6f08190dea04a54f8afc53db96134e5e3fdfb",
+    "implementation": null,
+    "proxyName": null,
+    "name": "DefaultReserveInterestRateStrategyV2",
+    "sourcePath": "lib/aave-helpers/lib/aave-address-book/lib/aave-v3-origin/src/contracts/misc/DefaultReserveInterestRateStrategyV2.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IAToken": {
+    "kind": "resolved",
+    "via": "Pool.getReserveAToken(USDC); every Aave aToken proxy runs the same implementation",
+    "address": "0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+    "implementation": "0xadc45df3cf1584624c97338bef33363bf5b97ada",
+    "proxyName": "InitializableImmutableAdminUpgradeabilityProxy",
+    "name": "ATokenInstance",
+    "sourcePath": "lib/aave-v3-origin/src/contracts/instances/ATokenInstance.sol",
+    "sourcifyMatch": "match"
+   },
+   "IScaledBalanceToken": {
+    "kind": "resolved",
+    "via": "Pool.getReserveAToken(USDC) (aTokens and debt tokens share this interface)",
+    "address": "0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+    "implementation": "0xadc45df3cf1584624c97338bef33363bf5b97ada",
+    "proxyName": "InitializableImmutableAdminUpgradeabilityProxy",
+    "name": "ATokenInstance",
+    "sourcePath": "lib/aave-v3-origin/src/contracts/instances/ATokenInstance.sol",
+    "sourcifyMatch": "match"
+   },
+   "IVariableDebtToken": {
+    "kind": "resolved",
+    "via": "Pool.getReserveVariableDebtToken(USDC); every Aave debt token proxy runs the same implementation",
+    "address": "0x72e95b8931767c79ba4eee721354d6e99a61d004",
+    "implementation": "0xb27c52c7f84819e3157993489741cb60786ae330",
+    "proxyName": "InitializableImmutableAdminUpgradeabilityProxy",
+    "name": "VariableDebtTokenInstance",
+    "sourcePath": "lib/aave-v3-origin/src/contracts/instances/VariableDebtTokenInstance.sol",
+    "sourcifyMatch": "match"
+   },
+   "IPool": {
+    "kind": "self"
+   },
+   "Proxy": {
+    "kind": "self"
+   },
+   "VersionedInitializable": {
+    "kind": "self"
+   },
+   "IERC20": {
+    "kind": "chosen",
+    "chosen": "token",
+    "reason": "The asset you supply, borrow or repay. Its own audit is the token issuer's, not Aave's."
+   },
+   "IERC20WithPermit": {
+    "kind": "chosen",
+    "chosen": "token",
+    "reason": "The asset you supply with a permit signature."
+   },
+   "IFlashLoanReceiver": {
+    "kind": "chosen",
+    "chosen": "caller",
+    "reason": "Your own contract, which receives the flash loan."
+   },
+   "IFlashLoanSimpleReceiver": {
+    "kind": "chosen",
+    "chosen": "caller",
+    "reason": "Your own contract, which receives the flash loan."
+   }
+  },
+  "uniswap": {
+   "ProtocolFees": {
+    "kind": "self"
+   },
+   "IERC20Minimal": {
+    "kind": "chosen",
+    "chosen": "token",
+    "reason": "The tokens of the pool you trade in."
+   },
+   "IUnlockCallback": {
+    "kind": "chosen",
+    "chosen": "caller",
+    "reason": "Your own contract (or the router you call), which PoolManager calls back."
+   }
+  },
+  "compound": {
+   "IAssetList": {
+    "kind": "resolved",
+    "via": "Comet.assetList()",
+    "address": "0x9971966f42d7d6da7d1841091f02a5b1a620e1f2",
+    "implementation": null,
+    "proxyName": null,
+    "name": "AssetList",
+    "sourcePath": "contracts/AssetList.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IPriceFeed": {
+    "kind": "resolved",
+    "via": "Comet.baseTokenPriceFeed() (each collateral asset has its own feed, set by governance)",
+    "address": "0x8fffffd4afb6115b954bd326cbe7b4ba576818f6",
+    "implementation": null,
+    "proxyName": null,
+    "name": "EACAggregatorProxy",
+    "sourcePath": "EACAggregatorProxy.sol",
+    "sourcifyMatch": "match"
+   },
+   "Proxy": {
+    "kind": "self"
+   },
+   "IERC20NonStandard": {
+    "kind": "resolved",
+    "via": "Comet.baseToken() (collateral transfers go to the collateral you choose)",
+    "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+    "implementation": null,
+    "proxyName": null,
+    "name": "FiatTokenProxy",
+    "sourcePath": "FiatTokenProxy.sol",
+    "sourcifyMatch": "match"
+   }
+  },
+  "morpho": {
+   "IIrm": {
+    "kind": "chosen",
+    "chosen": "market",
+    "reason": "The interest rate model of the market you use, fixed when the market was created."
+   },
+   "IOracle": {
+    "kind": "chosen",
+    "chosen": "market",
+    "reason": "The price oracle of the market you use, fixed when the market was created."
+   },
+   "IMorphoFlashLoanCallback": {
+    "kind": "chosen",
+    "chosen": "caller",
+    "reason": "Your own contract."
+   },
+   "IMorphoLiquidateCallback": {
+    "kind": "chosen",
+    "chosen": "caller",
+    "reason": "Your own contract."
+   },
+   "IMorphoRepayCallback": {
+    "kind": "chosen",
+    "chosen": "caller",
+    "reason": "Your own contract."
+   },
+   "IMorphoSupplyCallback": {
+    "kind": "chosen",
+    "chosen": "caller",
+    "reason": "Your own contract."
+   },
+   "IMorphoSupplyCollateralCallback": {
+    "kind": "chosen",
+    "chosen": "caller",
+    "reason": "Your own contract."
+   }
+  },
+  "lido": {
+   "ILidoLocator": {
+    "kind": "resolved",
+    "via": "Lido.getLidoLocator()",
+    "address": "0xc1d0b3de6792bf6b4b37eccdcc24e45978cfd2eb",
+    "implementation": "0x60e09f1791f1168d0450e4f100616b4a3f95119c",
+    "proxyName": "OssifiableProxy",
+    "name": "LidoLocator",
+    "sourcePath": "contracts/0.8.9/LidoLocator.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IStakingRouter": {
+    "kind": "resolved",
+    "via": "LidoLocator.stakingRouter()",
+    "address": "0xfddf38947afb03c621c71b06c9c70bce73f12999",
+    "implementation": "0xdd76927045435c7605cf6f5f978cfb8cabdb5f80",
+    "proxyName": "OssifiableProxy",
+    "name": "StakingRouter",
+    "sourcePath": "contracts/0.8.25/sr/StakingRouter.sol",
+    "sourcifyMatch": "match"
+   },
+   "IWithdrawalQueue": {
+    "kind": "resolved",
+    "via": "LidoLocator.withdrawalQueue()",
+    "address": "0x889edc2edab5f40e902b864ad4d7ade8e412f9b1",
+    "implementation": "0xe42c659dc09109566720ea8b2de186c2be7d94d9",
+    "proxyName": "OssifiableProxy",
+    "name": "WithdrawalQueueERC721",
+    "sourcePath": "contracts/0.8.9/WithdrawalQueueERC721.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IWithdrawalVault": {
+    "kind": "resolved",
+    "via": "LidoLocator.withdrawalVault()",
+    "address": "0xb9d7934878b5fb9610b3fe8a5e441e8fad7e293f",
+    "implementation": "0xfb4521bd151bfb45db6045d2d07e58e0f597e340",
+    "proxyName": "WithdrawalsManagerProxy",
+    "name": "WithdrawalVault",
+    "sourcePath": "contracts/0.8.9/WithdrawalVault.sol",
+    "sourcifyMatch": "match"
+   },
+   "ILidoExecutionLayerRewardsVault": {
+    "kind": "resolved",
+    "via": "LidoLocator.elRewardsVault()",
+    "address": "0x388c818ca8b9251b393131c08a736a67ccb19297",
+    "implementation": null,
+    "proxyName": null,
+    "name": "LidoExecutionLayerRewardsVault",
+    "sourcePath": "contracts/0.8.9/LidoExecutionLayerRewardsVault.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IAccountingOracle": {
+    "kind": "resolved",
+    "via": "LidoLocator.accountingOracle()",
+    "address": "0x852ded011285fe67063a08005c71a85690503cee",
+    "implementation": "0xe4f03d1107d1905b6f2a28fcb6af221e0ce19136",
+    "proxyName": "OssifiableProxy",
+    "name": "AccountingOracle",
+    "sourcePath": "contracts/0.8.9/oracle/AccountingOracle.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IKernel": {
+    "kind": "resolved",
+    "via": "Lido.kernel()",
+    "address": "0xb8ffc3cd6e7cf5a098a1c92f48009765b24088dc",
+    "implementation": "0x2b33cf282f867a7ff693a66e11b0fcc5552e4425",
+    "proxyName": "KernelProxy",
+    "name": "Kernel",
+    "sourcePath": "project:/contracts/kernel/Kernel.sol",
+    "sourcifyMatch": "match"
+   },
+   "IEVMScriptRegistry": {
+    "kind": "resolved",
+    "via": "Lido.getEVMScriptRegistry()",
+    "address": "0x853cc0d5917f49b57b8e9f89e491f5e18919093a",
+    "implementation": "0xbf1ce0bc4edaad8e576b3b55e19c4c15cf6999eb",
+    "proxyName": "AppProxyPinned",
+    "name": "EVMScriptRegistry",
+    "sourcePath": "EVMScriptRegistry.sol",
+    "sourcifyMatch": "match"
+   },
+   "IEIP712StETH": {
+    "kind": "resolved",
+    "via": "Lido.getEIP712StETH()",
+    "address": "0x8f73e4c2a6d852bb4ab2a45e6a9cf5715b3228b7",
+    "implementation": null,
+    "proxyName": null,
+    "name": "EIP712StETH",
+    "sourcePath": "contracts/0.8.9/EIP712StETH.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IVaultRecoverable": {
+    "kind": "chosen",
+    "chosen": "unreachable",
+    "reason": "Lido overrides transferToVault to revert with NOT_SUPPORTED, and its recovery vault is not set, so this call never runs."
+   },
+   "StETH": {
+    "kind": "self"
+   },
+   "ERCProxy": {
+    "kind": "self"
+   }
+  },
+  "safe": {
+   "Guard": {
+    "kind": "chosen",
+    "chosen": "config",
+    "reason": "The guard contract the Safe's owners set, if any. Most Safes set none."
+   },
+   "IERC165": {
+    "kind": "chosen",
+    "chosen": "config",
+    "reason": "The guard contract the Safe's owners set, checked for its interface."
+   },
+   "ISignatureValidator": {
+    "kind": "chosen",
+    "chosen": "caller",
+    "reason": "A contract that is one of the Safe's owners and signs for it."
+   }
+  },
+  "pendle": {
+   "IWETH": {
+    "kind": "resolved",
+    "via": "WETH9, the canonical wrapped ether contract",
+    "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+    "implementation": null,
+    "proxyName": null,
+    "name": "WETH9",
+    "sourcePath": "WETH9.sol",
+    "sourcifyMatch": "match"
+   },
+   "Proxy": {
+    "kind": "self"
+   },
+   "IERC20": {
+    "kind": "chosen",
+    "chosen": "token",
+    "reason": "The tokens you swap or add."
+   },
+   "IPMarket": {
+    "kind": "chosen",
+    "chosen": "market",
+    "reason": "The Pendle market you pass."
+   },
+   "IPYieldToken": {
+    "kind": "chosen",
+    "chosen": "market",
+    "reason": "The yield token of the market you pass."
+   },
+   "IStandardizedYield": {
+    "kind": "chosen",
+    "chosen": "market",
+    "reason": "The SY token of the market you pass."
+   },
+   "IPLimitRouter": {
+    "kind": "chosen",
+    "chosen": "argument",
+    "reason": "The limit-order router given in your order data."
+   },
+   "IPSwapAggregator": {
+    "kind": "chosen",
+    "chosen": "argument",
+    "reason": "The swap aggregator given in your swap data."
+   },
+   "IPReflector": {
+    "kind": "chosen",
+    "chosen": "argument",
+    "reason": "The reflector contract given in your call data."
+   }
+  },
+  "sky": {
+   "VatLike": {
+    "kind": "resolved",
+    "via": "sUSDS.vat()",
+    "address": "0x35d1b3f3d7966a1dfe207aa4514c12a259a0492b",
+    "implementation": null,
+    "proxyName": null,
+    "name": "Vat",
+    "sourcePath": "Vat.sol",
+    "sourcifyMatch": "match"
+   },
+   "UsdsJoinLike": {
+    "kind": "resolved",
+    "via": "sUSDS.usdsJoin()",
+    "address": "0x3c0f895007ca717aa01c8693e59df1e8c3777feb",
+    "implementation": null,
+    "proxyName": null,
+    "name": "UsdsJoin",
+    "sourcePath": "src/UsdsJoin.sol",
+    "sourcifyMatch": "match"
+   },
+   "UsdsLike": {
+    "kind": "resolved",
+    "via": "sUSDS.usds()",
+    "address": "0xdc035d45d973e3ec169d2276ddab16f1e407384f",
+    "implementation": "0x1923dfee706a8e78157416c29cbccfde7cdf4102",
+    "proxyName": "ERC1967Proxy",
+    "name": "Usds",
+    "sourcePath": "src/Usds.sol",
+    "sourcifyMatch": "match"
+   },
+   "IERC1822Proxiable": {
+    "kind": "self"
+   },
+   "UUPSUpgradeable": {
+    "kind": "self"
+   },
+   "Proxy": {
+    "kind": "self"
+   }
+  },
+  "euler": {
+   "IEVC": {
+    "kind": "resolved",
+    "via": "the Ethereum Vault Connector every EVK vault is bound to",
+    "address": "0x0c9a3dd6b8f28529d72d7f9ce918d493519ee383",
+    "implementation": null,
+    "proxyName": null,
+    "name": "EthereumVaultConnector",
+    "sourcePath": "lib/ethereum-vault-connector/src/EthereumVaultConnector.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IBalanceTracker": {
+    "kind": "resolved",
+    "via": "eUSDC-2.balanceTrackerAddress()",
+    "address": "0x0d52d06ceb8dcdeeb40cfd9f17489b350dd7f8a3",
+    "implementation": null,
+    "proxyName": null,
+    "name": "TrackingRewardStreams",
+    "sourcePath": "lib/reward-streams/src/TrackingRewardStreams.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IPriceOracle": {
+    "kind": "resolved",
+    "via": "eUSDC-2.oracle() (set per vault by its governor)",
+    "address": "0x83b3b76873d36a28440cf53371df404c42497136",
+    "implementation": null,
+    "proxyName": null,
+    "name": "EulerRouter",
+    "sourcePath": "lib/euler-price-oracle/src/EulerRouter.sol",
+    "sourcifyMatch": "match"
+   },
+   "IERC20": {
+    "kind": "chosen",
+    "chosen": "token",
+    "reason": "The vault's asset (USDC for eUSDC-2)."
+   }
+  },
+  "eigenlayer": {
+   "IDelegationManager": {
+    "kind": "resolved",
+    "via": "StrategyManager.delegation()",
+    "address": "0x39053d51b77dc0d36036fc1fcc8cb819df8ef37a",
+    "implementation": "0x6a8bed4062c895130e2d09ba442d3ecead5df6c2",
+    "proxyName": "TransparentUpgradeableProxy",
+    "name": "DelegationManager",
+    "sourcePath": "src/contracts/core/DelegationManager.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IAllocationManagerView": {
+    "kind": "resolved",
+    "via": "StrategyManager.allocationManager()",
+    "address": "0x948a420b8cc1d6bfd0b6087c2e7c344a2cd0bc39",
+    "implementation": "0xda2a68d318a571dd550f2ecbcb09bf50497e97c4",
+    "proxyName": "TransparentUpgradeableProxy",
+    "name": "AllocationManager",
+    "sourcePath": "src/contracts/core/AllocationManager.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "IPauserRegistry": {
+    "kind": "resolved",
+    "via": "StrategyManager.pauserRegistry()",
+    "address": "0xb8765ed72235d279c3fb53936e4606db0ef12806",
+    "implementation": null,
+    "proxyName": null,
+    "name": "PauserRegistry",
+    "sourcePath": "src/contracts/permissions/PauserRegistry.sol",
+    "sourcifyMatch": "exact_match"
+   },
+   "Proxy": {
+    "kind": "self"
+   },
+   "IStrategy": {
+    "kind": "chosen",
+    "chosen": "argument",
+    "reason": "The strategy you deposit into (for example the stETH strategy)."
+   }
+  }
+ }
+}

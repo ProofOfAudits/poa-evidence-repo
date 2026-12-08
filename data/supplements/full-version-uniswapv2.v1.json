@@ -1,0 +1,275 @@
+{
+ "schemaVersion": "poa-scope-supplement-v1",
+ "generatedAt": "2026-12-03T00:00:00Z",
+ "reports": [
+  {
+   "firm": "dapp.org",
+   "title": "Uniswap V2 Audit Report",
+   "dateLabel": "6 May 2020 · last updated (review 8 Jan to 30 Apr 2020)",
+   "url": "https://dapp.org.uk/reports/uniswapv2.html",
+   "sha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+   "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+   "reviewedVersion": "Uniswap/v2-core: every commit the report writes (1 resolve); the whole repository is the scope (no file list). The periphery was reviewed during ongoing development at no stated commit.",
+   "id": "fv-uniswapv2-dapporg-2020-05",
+   "protocolId": "uniswapv2",
+   "candidatePath": "/evidence/supplements/candidates/uniswapv2-dapporg-2020-05.json",
+   "gates": {
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "textExtractor": "HTML tag-stripped and unescaped as one page via part2lib.Docs (quotes checked whitespace-collapsed)"
+  }
+ ],
+ "bindings": [
+  {
+   "protocolId": "uniswapv2",
+   "sourcePath": "UniswapV2Factory.sol",
+   "file": "v2-core repository/",
+   "reportId": "fv-uniswapv2-dapporg-2020-05",
+   "citation": {
+    "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The audit team carried out a general code review and security analysis of the smart contracts of uniswap-v2-core",
+    "quoteSha256": "cb75689419fd1444423ef0d231eea34d23892bb8df41cd1910c0288ab9d152ab"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "dapp.org's report has no file list: its scope is the uniswap-v2-core repository (now Uniswap/v2-core) at the commit it states (\"This work was carried out against the following git repositories: uniswap-v2-core at commit 8160750\", the Summary); the UniswapV2Factory contract is contracts/UniswapV2Factory.sol of that repository. The deployed source is a flattened single file (UniswapV2Factory.sol): the UniswapV2Factory contract body is compared with contracts/UniswapV2Factory.sol; the inlined IUniswapV2Pair body has the same code as contracts/interfaces/IUniswapV2Pair.sol at the same commit. The UniswapV2Factory contract body differs from the reviewed file's only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+    "repo": "Uniswap/v2-core",
+    "repoPath": "contracts/UniswapV2Factory.sol",
+    "deployedSha256": "592cab52d41e200bbd01c398982ef52cb70bda9e3caa199e029b660ec01b63f5",
+    "reviewedSha256": "e0cef3e874a68cbcc5986451b1fec180ba5ff5699f27a256b7c10fafefe36b99",
+    "changedLines": 449,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "uniswapv2",
+   "sourcePath": "UniswapV2Pair.sol",
+   "file": "v2-core repository/",
+   "reportId": "fv-uniswapv2-dapporg-2020-05",
+   "citation": {
+    "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The audit team carried out a general code review and security analysis of the smart contracts of uniswap-v2-core",
+    "quoteSha256": "cb75689419fd1444423ef0d231eea34d23892bb8df41cd1910c0288ab9d152ab"
+   },
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "note": "dapp.org's report has no file list: its scope is the uniswap-v2-core repository (now Uniswap/v2-core) at the commit it states (\"This work was carried out against the following git repositories: uniswap-v2-core at commit 8160750\", the Summary); the UniswapV2Pair contract is contracts/UniswapV2Pair.sol of that repository. The deployed source is a flattened single file (UniswapV2Pair.sol): the UniswapV2Pair contract body is compared with contracts/UniswapV2Pair.sol; the inlined IERC20, IUniswapV2Callee, IUniswapV2Factory, Math, SafeMath, UQ112x112, UniswapV2ERC20 bodies have the same code as contracts/interfaces/IERC20.sol, contracts/interfaces/IUniswapV2Callee.sol, contracts/interfaces/IUniswapV2Factory.sol, contracts/libraries/Math.sol, contracts/libraries/SafeMath.sol, contracts/libraries/UQ112x112.sol, contracts/UniswapV2ERC20.sol at the same commit. The UniswapV2Pair contract body differs from the reviewed file's only in comments, whitespace, pragma or licence.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+    "repo": "Uniswap/v2-core",
+    "repoPath": "contracts/UniswapV2Pair.sol",
+    "deployedSha256": "df7d44b9887cf8aac44146e23d892c2612ad54ea70483b0de2ef1f427b1871bd",
+    "reviewedSha256": "43a5421b31415868367b62bfa161ca10bcee03778873faad905f5a3e2cce9cbd",
+    "changedLines": 309,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  }
+ ],
+ "creditRulings": [
+  {
+   "protocolId": "uniswapv2",
+   "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+   "sourcePath": "UniswapV2Factory.sol",
+   "contracts": [
+    "IUniswapV2Pair"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+    "repo": "Uniswap/v2-core",
+    "repoPath": "contracts/interfaces/IUniswapV2Pair.sol",
+    "deployedSha256": "592cab52d41e200bbd01c398982ef52cb70bda9e3caa199e029b660ec01b63f5",
+    "reviewedSha256": "29c75e69ce173ff8b498584700fef76bc81498c1d98120e2877a1439f0c31b5a",
+    "changedLines": 444,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The inlined IUniswapV2Pair contract body of the flattened UniswapV2Factory.sol is compared with contracts/interfaces/IUniswapV2Pair.sol of Uniswap/v2-core at 816075049f81, the commit the report states: the same code (differs only in comments, whitespace, pragma or licence)."
+  },
+  {
+   "protocolId": "uniswapv2",
+   "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+   "sourcePath": "UniswapV2Pair.sol",
+   "contracts": [
+    "IERC20"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+    "repo": "Uniswap/v2-core",
+    "repoPath": "contracts/interfaces/IERC20.sol",
+    "deployedSha256": "df7d44b9887cf8aac44146e23d892c2612ad54ea70483b0de2ef1f427b1871bd",
+    "reviewedSha256": "2b63f199f838028184efefbcfd6cf2b9192624c3dae5dc1116ecbb15c36a67e8",
+    "changedLines": 479,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The inlined IERC20 contract body of the flattened UniswapV2Pair.sol is compared with contracts/interfaces/IERC20.sol of Uniswap/v2-core at 816075049f81, the commit the report states: the same code (differs only in comments, whitespace, pragma or licence)."
+  },
+  {
+   "protocolId": "uniswapv2",
+   "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+   "sourcePath": "UniswapV2Pair.sol",
+   "contracts": [
+    "IUniswapV2Callee"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+    "repo": "Uniswap/v2-core",
+    "repoPath": "contracts/interfaces/IUniswapV2Callee.sol",
+    "deployedSha256": "df7d44b9887cf8aac44146e23d892c2612ad54ea70483b0de2ef1f427b1871bd",
+    "reviewedSha256": "ecfa434d468bb1888124d8c34b0b8483f4ea1e5cd63f0874c8b28aa4305c1dbc",
+    "changedLines": 491,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The inlined IUniswapV2Callee contract body of the flattened UniswapV2Pair.sol is compared with contracts/interfaces/IUniswapV2Callee.sol of Uniswap/v2-core at 816075049f81, the commit the report states: the same code (differs only in comments, whitespace, pragma or licence)."
+  },
+  {
+   "protocolId": "uniswapv2",
+   "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+   "sourcePath": "UniswapV2Pair.sol",
+   "contracts": [
+    "IUniswapV2Factory"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+    "repo": "Uniswap/v2-core",
+    "repoPath": "contracts/interfaces/IUniswapV2Factory.sol",
+    "deployedSha256": "df7d44b9887cf8aac44146e23d892c2612ad54ea70483b0de2ef1f427b1871bd",
+    "reviewedSha256": "51d056199e3f5e41cb1a9f11ce581aa3e190cc982db5771ffeef8d8d1f962a0d",
+    "changedLines": 479,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The inlined IUniswapV2Factory contract body of the flattened UniswapV2Pair.sol is compared with contracts/interfaces/IUniswapV2Factory.sol of Uniswap/v2-core at 816075049f81, the commit the report states: the same code (differs only in comments, whitespace, pragma or licence)."
+  },
+  {
+   "protocolId": "uniswapv2",
+   "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+   "sourcePath": "UniswapV2Pair.sol",
+   "contracts": [
+    "Math"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+    "repo": "Uniswap/v2-core",
+    "repoPath": "contracts/libraries/Math.sol",
+    "deployedSha256": "df7d44b9887cf8aac44146e23d892c2612ad54ea70483b0de2ef1f427b1871bd",
+    "reviewedSha256": "e4a9d451964a0689be2b244322a353de143ca4248d8736d91aca4ffadca4325f",
+    "changedLines": 473,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The inlined Math contract body of the flattened UniswapV2Pair.sol is compared with contracts/libraries/Math.sol of Uniswap/v2-core at 816075049f81, the commit the report states: the same code (differs only in comments, whitespace, pragma or licence)."
+  },
+  {
+   "protocolId": "uniswapv2",
+   "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+   "sourcePath": "UniswapV2Pair.sol",
+   "contracts": [
+    "SafeMath"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+    "repo": "Uniswap/v2-core",
+    "repoPath": "contracts/libraries/SafeMath.sol",
+    "deployedSha256": "df7d44b9887cf8aac44146e23d892c2612ad54ea70483b0de2ef1f427b1871bd",
+    "reviewedSha256": "4b1c95ff75de7342e0fadff58064820a4eb7c2fcb422a75b4994980ce8e216ae",
+    "changedLines": 479,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The inlined SafeMath contract body of the flattened UniswapV2Pair.sol is compared with contracts/libraries/SafeMath.sol of Uniswap/v2-core at 816075049f81, the commit the report states: the same code (differs only in comments, whitespace, pragma or licence)."
+  },
+  {
+   "protocolId": "uniswapv2",
+   "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+   "sourcePath": "UniswapV2Pair.sol",
+   "contracts": [
+    "UQ112x112"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+    "repo": "Uniswap/v2-core",
+    "repoPath": "contracts/libraries/UQ112x112.sol",
+    "deployedSha256": "df7d44b9887cf8aac44146e23d892c2612ad54ea70483b0de2ef1f427b1871bd",
+    "reviewedSha256": "6633b57b0723b1d72e08cc3e8b29f0af838294e59863b6cdcce95a141ed02cdb",
+    "changedLines": 476,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The inlined UQ112x112 contract body of the flattened UniswapV2Pair.sol is compared with contracts/libraries/UQ112x112.sol of Uniswap/v2-core at 816075049f81, the commit the report states: the same code (differs only in comments, whitespace, pragma or licence)."
+  },
+  {
+   "protocolId": "uniswapv2",
+   "documentSha256": "a74b4732355afa49fe15d695939f0e2400b3e8873b86aa79d4efb90d761b4960",
+   "sourcePath": "UniswapV2Pair.sol",
+   "contracts": [
+    "UniswapV2ERC20"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "816075049f811f1b061bca81d5d040b96f4c07eb",
+    "repo": "Uniswap/v2-core",
+    "repoPath": "contracts/UniswapV2ERC20.sol",
+    "deployedSha256": "df7d44b9887cf8aac44146e23d892c2612ad54ea70483b0de2ef1f427b1871bd",
+    "reviewedSha256": "b8ce88929ce2c93b8fce385f8d57701b1a64c600a95317ea5f3561d36297be32",
+    "changedLines": 406,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The inlined UniswapV2ERC20 contract body of the flattened UniswapV2Pair.sol is compared with contracts/UniswapV2ERC20.sol of Uniswap/v2-core at 816075049f81, the commit the report states: the same code (differs only in comments, whitespace, pragma or licence)."
+  }
+ ]
+}

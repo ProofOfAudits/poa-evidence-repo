@@ -1,0 +1,139 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-eigenlayer-certora-incentive-council",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/Layr-Labs/eigenlayer-contracts/39eb6dc88b1c753670bf1d419e1a3f31708c6cb1/audits/Certora%20-%20Eigenlayer%20Incentive%20Council-%20Jan%202026.pdf",
+  "publisher": "Layr-Labs",
+  "fetchedAt": "2026-11-21T00:00:00Z",
+  "contentSha256": "3b47e95584aca5981f47e2f1eed819e6e6f22c834d306b9211cf4f9473323fe9",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "github:Layr-Labs/eigenlayer-contracts audits/ at 39eb6dc8 (blob 5e287a2b; the copy at 29b57bf is corrupt)"
+ },
+ "report": {
+  "title": "Eigenlayer Incentive Council security assessment",
+  "firmName": "Certora",
+  "publishedAt": null,
+  "reportUri": "https://raw.githubusercontent.com/Layr-Labs/eigenlayer-contracts/39eb6dc88b1c753670bf1d419e1a3f31708c6cb1/audits/Certora%20-%20Eigenlayer%20Incentive%20Council-%20Jan%202026.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/Layr-Labs/eigenlayer-contracts",
+  "reviewedCommit": "bf90f45d2242166d79dc271e4c08b3c289510878",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "eigenlayer-certora-incentive-council-scope-emissionscontroller",
+   "kind": "included_contract",
+   "target": "src/contracts/core/EmissionsController.sol:EmissionsController",
+   "statement": "The report's scope covers EmissionsController.sol.",
+   "sourceLocation": {
+    "documentSha256": "3b47e95584aca5981f47e2f1eed819e6e6f22c834d306b9211cf4f9473323fe9",
+    "locator": "page:3;section:Project Scope",
+    "page": 3,
+    "quote": "src/contracts/core/EmissionsController.sol",
+    "quoteSha256": "3f23908607441c9886cdb1a49c06ec1bd2476af59d0f9a6238197306f58fa506"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "eigenlayer-certora-incentive-council-scope-rewardscoordinator",
+   "kind": "included_contract",
+   "target": "src/contracts/core/RewardsCoordinator.sol:RewardsCoordinator",
+   "statement": "The report's scope covers RewardsCoordinator.sol.",
+   "sourceLocation": {
+    "documentSha256": "3b47e95584aca5981f47e2f1eed819e6e6f22c834d306b9211cf4f9473323fe9",
+    "locator": "page:3;section:Project Scope",
+    "page": 3,
+    "quote": "src/contracts/core/RewardsCoordinator.sol",
+    "quoteSha256": "833651254f860f4b130eeea1ab4455ed94e4bc70117a7448f817689675b5e8f6"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed file differs from bf90f45 by 1 line, 1 statement once comments, whitespace and pragma are removed. PR #1731 (2026-02-23, merged into release-dev in 9d03c6e5 and 34741bca) added require(split <= ONE_HUNDRED_IN_BIPS, SplitExceedsMax()) after the final commit; no report reviews it."
+  },
+  {
+   "claimId": "eigenlayer-certora-incentive-council-scope-emissionscontrollerstorage",
+   "kind": "included_contract",
+   "target": "src/contracts/core/storage/EmissionsControllerStorage.sol:EmissionsControllerStorage",
+   "statement": "The report's scope covers EmissionsControllerStorage.sol.",
+   "sourceLocation": {
+    "documentSha256": "3b47e95584aca5981f47e2f1eed819e6e6f22c834d306b9211cf4f9473323fe9",
+    "locator": "page:3;section:Project Scope",
+    "page": 3,
+    "quote": "src/contracts/core/storage/EmissionsControllerStorage.sol",
+    "quoteSha256": "2d19b1f7b4ba5e05cd1d249c8e1a66c7a538b82a2db4842b34454bb4c17c5866"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "eigenlayer-certora-incentive-council-scope-rewardscoordinatorstorage",
+   "kind": "included_contract",
+   "target": "src/contracts/core/storage/RewardsCoordinatorStorage.sol:RewardsCoordinatorStorage",
+   "statement": "The report's scope covers RewardsCoordinatorStorage.sol.",
+   "sourceLocation": {
+    "documentSha256": "3b47e95584aca5981f47e2f1eed819e6e6f22c834d306b9211cf4f9473323fe9",
+    "locator": "page:3;section:Project Scope",
+    "page": 3,
+    "quote": "src/contracts/core/storage/RewardsCoordinatorStorage.sol",
+    "quoteSha256": "dc1819ff66412c7e677323b1963160d428b8f6bce253982a985d541326fb402a"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the eigenlayer-contracts audits folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "release-dev/incentive-council, start commit 4287d2f, final commit bf90f45 (PRs 1681, 1691, 1703 and 1705).",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "The report gives a file list or pull-request scope and states no exclusions.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-21 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

@@ -1,0 +1,151 @@
+{
+  "id": "obol",
+  "name": "Obol Splits",
+  "version": "Obol Validator Manager v1.0.0 and Obol Splits (OWR, Lido split) · Ethereum",
+  "deploymentSource": "https://github.com/ObolNetwork/obol-splits/blob/1d4f659996b55cf2baa72c24c8c860bd5a63e100/README.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-obol-2026-12-03.json",
+  "deploymentDoc": {
+    "repo": "ObolNetwork/obol-splits",
+    "commit": "1d4f659996b55cf2baa72c24c8c860bd5a63e100",
+    "file": "README.md",
+    "url": "https://github.com/ObolNetwork/obol-splits/blob/1d4f659996b55cf2baa72c24c8c860bd5a63e100/README.md"
+  },
+  "reportSummary": "reports/obol-nethermind-2025-12.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "obol-ovm-factory",
+      "address": "0x2c26B5A373294CaccBd3DE817D9B7C6aea7De584",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "ObolValidatorManagerFactory.sol:ObolValidatorManagerFactory",
+      "deploymentDoc": {
+        "line": 83,
+        "label": "ObolValidatorManagerFactory"
+      },
+      "deploymentNote": "Listed as ObolValidatorManagerFactory in the Mainnet list of the obol-splits README at 1d4f6599 (sha256 ba29f78c…779c98). Not upgradeable; Sourcify holds it as one flattened file (tag ovm-v1.0.0, SPDX Proprietary header). createObolValidatorManager deploys each ObolValidatorManager with new (no proxy)."
+    },
+    {
+      "key": "obol-ovm",
+      "address": "0xd0350fe918bf5e5590cac71564fdbb24f7a25b06",
+      "role": "instance class",
+      "storage": "Per-instance storage; the sample instance is not a selected instance",
+      "compilationTarget": "ObolValidatorManager.sol:ObolValidatorManager",
+      "instances": {
+        "enumeration": "ovm-instances"
+      },
+      "sampleNote": "Sample instance: the ObolValidatorManager created by ObolValidatorManagerFactory in block 25,095,095 (CreateObolValidatorManager event), Sourcify match (one flattened file). Every instance is a deployment of the factory's embedded ObolValidatorManager creation code; instances differ only in constructor immutables (system contract addresses, principal threshold) and storage (owner, recipients).",
+      "deploymentNote": "Created by the ObolValidatorManagerFactory of the README Mainnet list (CreateObolValidatorManager event, read on two providers); not listed by address."
+    },
+    {
+      "key": "obol-owr-factory",
+      "address": "0x119acd7844cbdd5fc09b1c6a4408f490c8f7f522",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/owr/OptimisticWithdrawalRecipientFactory.sol:OptimisticWithdrawalRecipientFactory",
+      "deploymentDoc": {
+        "line": 85,
+        "label": "OptimisticWithdrawalRecipientFactory"
+      },
+      "deploymentNote": "Listed as OptimisticWithdrawalRecipientFactory in the Mainnet list of the obol-splits README at 1d4f6599 (sha256 ba29f78c…779c98). Not upgradeable; its owrImpl() names the OptimisticWithdrawalRecipient template at the pinned block (two providers)."
+    },
+    {
+      "key": "obol-owr",
+      "address": "0xe11eabf19a49c389d3e8735c35f8f34f28bdcb22",
+      "role": "direct contract",
+      "storage": "Per-recipient clone (solady LibClone with immutable arguments) not selected",
+      "compilationTarget": "src/owr/OptimisticWithdrawalRecipient.sol:OptimisticWithdrawalRecipient",
+      "deploymentDoc": {
+        "line": 87,
+        "label": "OptimisticWithdrawalRecipient"
+      },
+      "routingNote": "Clone template: each OptimisticWithdrawalRecipientFactory.createOWRecipient clone (solady LibClone, immutable arguments appended) DELEGATECALLs this contract, so its code runs in the clone's storage; the factory's owrImpl() names it at the pinned block (two providers).",
+      "deploymentNote": "Listed as OptimisticWithdrawalRecipient in the Mainnet list of the obol-splits README at 1d4f6599 (sha256 ba29f78c…779c98). The template every OptimisticWithdrawalRecipientFactory.createOWRecipient clone delegates to (owrImpl(), two providers); deployed by the factory's constructor in the same transaction."
+    },
+    {
+      "key": "obol-lido-split-factory",
+      "address": "0xA9d94139A310150Ca1163b5E23f3E1dbb7D9E2A6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/lido/ObolLidoSplitFactory.sol:ObolLidoSplitFactory",
+      "deploymentDoc": {
+        "line": 89,
+        "label": "ObolLidoSplitFactory"
+      },
+      "deploymentNote": "Listed as ObolLidoSplitFactory in the Mainnet list of the obol-splits README at 1d4f6599 (sha256 ba29f78c…779c98). Not upgradeable; its lidoSplitImpl() names the ObolLidoSplit template at the pinned block (two providers)."
+    },
+    {
+      "key": "obol-lido-split",
+      "address": "0x2fB59065F049e0D0E3180C6312FA0FeB5Bbf0FE3",
+      "role": "direct contract",
+      "storage": "Per-split clone (solady LibClone with immutable arguments) not selected",
+      "compilationTarget": "src/lido/ObolLidoSplit.sol:ObolLidoSplit",
+      "deploymentDoc": {
+        "line": 91,
+        "label": "ObolLidoSplit"
+      },
+      "routingNote": "Clone template: each ObolLidoSplitFactory.createSplit clone (solady LibClone, immutable arguments appended) DELEGATECALLs this contract, so its code runs in the clone's storage; the factory's lidoSplitImpl() names it at the pinned block (two providers).",
+      "deploymentNote": "Listed as ObolLidoSplit in the Mainnet list of the obol-splits README at 1d4f6599 (sha256 ba29f78c…779c98). The template every ObolLidoSplitFactory.createSplit clone delegates to (lidoSplitImpl(), two providers); deployed by the factory's constructor in the same transaction."
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "ovm-instances",
+      "note": "Every ObolValidatorManager the ObolValidatorManagerFactory created: the 2 CreateObolValidatorManager events of 0x2c26b5a373294caccbd3de817d9b7c6aea7de584 (blocks 23,919,948 to 26,392,435).",
+      "list": {
+        "static": [
+          "0xcb3053cf4f590be6af1aafb33799abffed496b6e",
+          "0xd0350fe918bf5e5590cac71564fdbb24f7a25b06"
+        ],
+        "source": "eth_getLogs of the ObolValidatorManagerFactory (topic 0x5f69e7dc…, created address in topic 1) on https://rpc.mevblocker.io and https://gateway.tenderly.co/public/mainnet, 10,000-block windows from its deployment block 23919948 to block 26392435 (read 2026-12-03; both list the same 2 events; Blockscout's logs API lists the same two). Each member is then read on two providers at the pinned block."
+      },
+      "compare": "outside-immutables"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "obol-owr-factory",
+      "method": "owrImpl",
+      "expectKey": "obol-owr",
+      "note": "OptimisticWithdrawalRecipientFactory.owrImpl() names the OptimisticWithdrawalRecipient template"
+    },
+    {
+      "kind": "call",
+      "contract": "obol-lido-split-factory",
+      "method": "lidoSplitImpl",
+      "expectKey": "obol-lido-split",
+      "note": "ObolLidoSplitFactory.lidoSplitImpl() names the ObolLidoSplit template"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "OptimisticWithdrawalRecipient and ObolLidoSplit clones",
+      "reason": "Per-user minimal clones of the two listed templates (the template's code runs for each); not enumerated."
+    },
+    {
+      "item": "OptimisticTokenWithdrawalRecipient, ImmutableSplitController, the waterfall and Etherfi/Lido v2 contracts of the repository",
+      "reason": "Not on the README Mainnet list."
+    },
+    {
+      "item": "0xSplits SplitMain and split wallets",
+      "reason": "0xSplits contracts that Obol splits pay into; not Obol deployments."
+    },
+    {
+      "item": "Charon, the distributed validator client, and the Obol API",
+      "reason": "Off-chain software."
+    },
+    {
+      "item": "Hoodi and Sepolia deployments",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the README Mainnet list of ObolNetwork/obol-splits: ObolValidatorManagerFactory and its ObolValidatorManager instances (v1.0.0), OptimisticWithdrawalRecipientFactory and its template, ObolLidoSplitFactory and its template.",
+    "ObolValidatorManagerFactory and the sample ObolValidatorManager are verified as flattened single files; each is compared by the body of the contract it is named after.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

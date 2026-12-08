@@ -1,0 +1,149 @@
+{
+  "id": "ethena",
+  "name": "Ethena",
+  "version": "USDe stack · Ethereum · USDe, EthenaMinting V1 and V2, sUSDe, ENA, sENA",
+  "deploymentSource": "https://docs.ethena.fi/technical-design/key-addresses",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-ethena-2026-11-22.json",
+  "reportSummary": "reports/ethena-pashov-2023-10-22.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "ethena",
+      "address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/USDe.sol:USDe",
+      "deploymentNote": "Listed as \"USDe Token Contract\" under Core Contracts on the Ethena docs Key Addresses page (https://docs.ethena.fi/technical-design/key-addresses, Markdown copy read 2026-11-22, sha256 c56a7822a09ae28367a92169bfb093e3c64031c452214d4aa7da3089a3c6dc33). sUSDe.asset(), both EthenaMinting usde() getters and the StakingRewardsDistributor USDE_TOKEN() name it at the pinned block."
+    },
+    {
+      "key": "ethena-minting-v2",
+      "address": "0xe3490297a08d6fC8Da46Edb7B6142E4F461b62D3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/EthenaMinting.sol:EthenaMinting",
+      "deploymentNote": "Listed as \"Mint and Redeem Contract V2\" under Core Contracts on the Ethena docs Key Addresses page (read 2026-11-22, sha256 c56a7822…6dc33). USDe.minter() and StakingRewardsDistributor.mintContract() name it at the pinned block."
+    },
+    {
+      "key": "ethena-minting-v1",
+      "address": "0x2cc440b721d2cafd6d64908d6d8c4acc57f8afc3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/EthenaMinting.sol:EthenaMinting",
+      "deploymentNote": "Listed as \"Mint and Redeem Contract V1\" under Core Contracts on the Ethena docs Key Addresses page (read 2026-11-22, sha256 c56a7822…6dc33). At the pinned block USDe.minter() names V2, so V1 can no longer mint USDe; its redeem and admin functions remain callable."
+    },
+    {
+      "key": "ethena-susde",
+      "address": "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/StakedUSDeV2.sol:StakedUSDeV2",
+      "deploymentNote": "Listed as \"Staking Contract\" and \"sUSDe Token Contract\" (the same address) under Core Contracts on the Ethena docs Key Addresses page (read 2026-11-22, sha256 c56a7822…6dc33). StakingRewardsDistributor.STAKING_VAULT() names it at the pinned block."
+    },
+    {
+      "key": "ethena-usde-silo",
+      "address": "0x7fc7c91d556b400afa565013e3f32055a0713425",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/USDeSilo.sol:USDeSilo",
+      "deploymentNote": "Not listed on the Key Addresses page: created by the sUSDe constructor, and sUSDe.silo() names it at the pinned block (two providers). Holds USDe during the sUSDe unstake cooldown."
+    },
+    {
+      "key": "ethena-staking-rewards-distributor",
+      "address": "0xf2fa332bd83149c66b09b45670bce64746c6b439",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/StakingRewardsDistributor.sol:StakingRewardsDistributor",
+      "deploymentNote": "Listed as \"USDe to sUSDe Staking Rewards Distributor Contract\" under Core Contracts on the Ethena docs Key Addresses page (read 2026-11-22, sha256 c56a7822…6dc33)."
+    },
+    {
+      "key": "ethena-ena",
+      "address": "0x57e114B691Db790C35207b2e685D4A43181e6061",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ENA.sol:ENA",
+      "deploymentNote": "Listed as \"ENA Token Contract\" under Core Contracts on the Ethena docs Key Addresses page (read 2026-11-22, sha256 c56a7822…6dc33). sENA.asset() names it at the pinned block."
+    },
+    {
+      "key": "ethena-sena-implementation",
+      "address": "0x7fD57b46aE1a7b14f6940508381877Ee03e1018B",
+      "role": "implementation",
+      "storage": "ethena-sena",
+      "compilationTarget": "contracts/StakedENA.sol:StakedENA",
+      "deploymentNote": "Implementation of the sENA proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Key Addresses page."
+    },
+    {
+      "key": "ethena-sena",
+      "address": "0x8bE3460A480c80728a8C4D7a5D5303c85ba7B3b9",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "ethena-sena-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed twice as \"sENA Token Contract\" under Core Contracts on the Ethena docs Key Addresses page (read 2026-11-22, sha256 c56a7822…6dc33). OpenZeppelin TransparentUpgradeableProxy."
+    },
+    {
+      "key": "ethena-ena-silo",
+      "address": "0x4655b6a10c83d6beff1dc7116436cfd8b4f8d48a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ENASilo.sol:EnaSilo",
+      "deploymentNote": "Not listed on the Key Addresses page: sENA.silo() names it at the pinned block (two providers). Holds ENA during the sENA unstake cooldown."
+    },
+    {
+      "key": "ethena-lp-staking",
+      "address": "0x8707f238936c12c309bfc2b9959c35828acfc512",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/EthenaLPStaking.sol:EthenaLPStaking",
+      "deploymentNote": "Listed in the \"Ethena LP Staking\" column of the Key Addresses page's chain table (read 2026-11-22, sha256 c56a7822…6dc33). The page places the link in the Mantle row, but it points to etherscan.io, and the contract is on Ethereum mainnet (Sourcify chain 1, exact match). Owner at the pinned block: the Dev multisig listed on the same page."
+    }
+  ],
+  "extraReads": [
+    { "kind": "call", "contract": "ethena", "method": "minter", "expectKey": "ethena-minting-v2" },
+    { "kind": "call", "contract": "ethena-minting-v2", "method": "usde", "expectKey": "ethena" },
+    { "kind": "call", "contract": "ethena-minting-v1", "method": "usde", "expectKey": "ethena" },
+    { "kind": "call", "contract": "ethena-susde", "method": "asset", "expectKey": "ethena" },
+    { "kind": "call", "contract": "ethena-susde", "method": "silo", "expectKey": "ethena-usde-silo" },
+    { "kind": "call", "contract": "ethena-staking-rewards-distributor", "method": "STAKING_VAULT", "expectKey": "ethena-susde" },
+    { "kind": "call", "contract": "ethena-staking-rewards-distributor", "method": "USDE_TOKEN", "expectKey": "ethena" },
+    { "kind": "call", "contract": "ethena-staking-rewards-distributor", "method": "mintContract", "expectKey": "ethena-minting-v2" },
+    { "kind": "call", "contract": "ethena-sena", "abiKey": "ethena-sena-implementation", "method": "asset", "expectKey": "ethena-ena" },
+    { "kind": "call", "contract": "ethena-sena", "abiKey": "ethena-sena-implementation", "method": "silo", "expectKey": "ethena-ena-silo" }
+  ],
+  "notIncluded": [
+    {
+      "item": "rsENA (0xc65433845ecd16688eda196497fa9130d6c47bd8, listed on the Key Addresses page)",
+      "reason": "A Mellow restaking vault (TransparentUpgradeableProxy over MellowVaultCompat 0x09bBa67C316e59840699124a8DC0bBDa6A2A9d59): Mellow's code, not the USDe stack, and no report in Ethena's audit archive reviews it."
+    },
+    {
+      "item": "USDtb PSM (0x73E35C5c35A274E34AdE6EB13cC7f62aEE323728, listed on the Key Addresses page) and the USDtb token and minting contracts",
+      "reason": "The USDtb product line (Quantstamp, Cyfrin and Pashov USDtb reports), outside the USDe-stack boundary."
+    },
+    {
+      "item": "The sENA ProxyAdmin (0xe8dc0fab349ea169283c48ccfd09d797e6db7c94, sENA owner()/admin)",
+      "reason": "Upgrade administration of the sENA proxy, not listed on the Key Addresses page."
+    },
+    {
+      "item": "Multisig wallets (Dev, sUSDe Payout Fund, Reserve Fund, USDe PSM Custodian)",
+      "reason": "Safe accounts and custody addresses, not contracts with Ethena code."
+    },
+    {
+      "item": "Curve and Uniswap v3 USDe liquidity pools",
+      "reason": "Third-party pool code listed for liquidity only."
+    },
+    {
+      "item": "USDe, sUSDe and ENA on other chains (OFT deployments, Solana, TON, Aptos, ZKSync, Zircuit, Tempo)",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the Ethereum-mainnet USDe stack the Ethena docs Key Addresses page lists (USDe, EthenaMinting V1 and V2, sUSDe and its silo, the staking rewards distributor, ENA, sENA with its implementation and silo, and the Ethena LP staking contract), read on 2026-11-22.",
+    "EthenaMinting V1 and V2, and the StakingRewardsDistributor build, compile different files under the same source paths (contracts/EthenaMinting.sol, contracts/interfaces/IEthenaMinting.sol and others). Each scope binding names the catalog contracts whose deployed file it was compared with.",
+    "Most reports in Ethena's audit archive reviewed private repositories (ethena-labs/ethena, ethena-labs/SmartContracts, ethena-labs/ethena-mint-contract-audit). Their reviewed commits cannot be read, so the deployed code could not be compared with them and their credit is marked as such.",
+    "sENA is an OpenZeppelin TransparentUpgradeableProxy; the implementation entry is the code at the pinned block.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

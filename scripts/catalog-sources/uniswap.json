@@ -1,0 +1,587 @@
+{
+  "id": "uniswap",
+  "name": "Uniswap",
+  "version": "V4 · mainnet deployment",
+  "deploymentSource": "https://github.com/Uniswap/docs/blob/2faea6d012b202651a23121d9f18c8cdb10353da/content/protocols/v4/deployments.mdx",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-uniswap-2026-11-21.json",
+  "legacyReportRoots": [
+    "v4-core/src/"
+  ],
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "Uniswap/contracts",
+    "commit": "3b872969fff4f5d807db916564f79843d722af36",
+    "file": "deployments/json/1.json",
+    "sha256": "fa48725e36a4817a926ad0e485e4937628720e3cf5984eb1765e8624904b50a7",
+    "url": "https://github.com/Uniswap/contracts/blob/3b872969fff4f5d807db916564f79843d722af36/deployments/json/1.json"
+  },
+  "contracts": [
+    {
+      "key": "uniswap",
+      "address": "0x000000000004444c5dc75cb358380d2e3de08a90",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/PoolManager/address"
+      },
+      "compilationTarget": "lib/v4-core/src/PoolManager.sol:PoolManager"
+    },
+    {
+      "key": "uniswap-position-manager",
+      "address": "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/PositionManager/address"
+      },
+      "compilationTarget": "src/PositionManager.sol:PositionManager"
+    },
+    {
+      "key": "uniswap-position-descriptor",
+      "address": "0xd1428ba554f4c8450b763a0b2040a4935c63f06c",
+      "role": "proxy surface",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/PositionDescriptor/address"
+      },
+      "compilationTarget": "lib/v4-core/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "uniswap-position-descriptor-implementation",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "address",
+          "expectKey": "uniswap-position-descriptor-proxy-admin",
+          "note": "EIP-1967 admin slot: the ProxyAdmin of this TransparentUpgradeableProxy"
+        }
+      ]
+    },
+    {
+      "key": "uniswap-position-descriptor-implementation",
+      "address": "0xb5b6d1ba9d3c85d3e94331341c1c880b22e3f144",
+      "role": "implementation",
+      "storage": "uniswap-position-descriptor",
+      "deployments": {
+        "pointer": "/latest/PositionDescriptor/implementation"
+      },
+      "compilationTarget": "src/pkgs/v4-periphery/src/PositionDescriptor.sol:PositionDescriptor"
+    },
+    {
+      "key": "uniswap-position-descriptor-proxy-admin",
+      "address": "0xbd123d5b1e148266154f5722c1d059d70059cf93",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/v4-core/lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "Created by the PositionDescriptor TransparentUpgradeableProxy constructor (OpenZeppelin 5.x deploys its own ProxyAdmin) in deployment tx 0xf1670f6207b57912bacf5dd33045fa2ae7f3754f4933c11e5d8f892bf27d8977; Uniswap/contracts deployments/json/1.json lists proxyAdmin null. The proxy's EIP-1967 admin slot names it at the pinned block."
+    },
+    {
+      "key": "uniswap-state-view",
+      "address": "0x7ffe42c4a5deea5b0fec41c94c136cf115597227",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/StateView/address"
+      },
+      "compilationTarget": "src/lens/StateView.sol:StateView"
+    },
+    {
+      "key": "uniswap-v4-quoter",
+      "address": "0x99bd42B2B22e531f283b7F8a86dFf631EB16A9D1",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/V4Quoter/address"
+      },
+      "compilationTarget": "src/lens/V4Quoter.sol:V4Quoter"
+    },
+    {
+      "key": "uniswap-quoter-launch",
+      "address": "0x52f0e24d1c21c8a0cb1e5a5dd6198556bd9e1203",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/lens/Quoter.sol:Quoter",
+      "deploymentNote": "The v4 Quoter of the January 2025 launch, listed on the archived v4 deployments page (https://github.com/Uniswap/docs/blob/2faea6d012b202651a23121d9f18c8cdb10353da/archive/docs/contracts/v4/deployments.mdx); superseded by V4Quoter 0x99bd42B2 and no longer in Uniswap/contracts deployments/json/1.json."
+    },
+    {
+      "key": "uniswap-mixed-route-quoter-v2",
+      "address": "0xD0372023c4938B9984eFe75247461a4ABB36974B",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/MixedRouteQuoterV2/address"
+      },
+      "compilationTarget": "src/pkgs/mixed-quoter/src/MixedRouteQuoterV2.sol:MixedRouteQuoterV2",
+      "deploymentNote": "Quotes mixed v2/v3/v4 routes through v4-periphery BaseV4Quoter. Listed in Uniswap/contracts deployments/json/1.json; the developers.uniswap.org feed tags it protocol v3 and the v4 deployments page does not list it."
+    },
+    {
+      "key": "uniswap-reserves-lens",
+      "address": "0x0000001b173C3bbF3984D417d8614E3eed34865B",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/ReservesLens/address"
+      },
+      "compilationTarget": "src/pkgs/v4-periphery/src/lens/ReservesLens.sol:ReservesLens"
+    },
+    {
+      "key": "uniswap-universal-router-2-0",
+      "address": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/pkgs/universal-router/contracts/UniversalRouter.sol:UniversalRouter",
+      "deploymentNote": "Universal Router 2.0, the v4 launch router, listed on the v4 deployments page (https://github.com/Uniswap/docs/blob/2faea6d012b202651a23121d9f18c8cdb10353da/content/protocols/v4/deployments.mdx); no longer in Uniswap/contracts deployments/json/1.json."
+    },
+    {
+      "key": "uniswap-universal-router-2-1-1",
+      "address": "0x4c82d1fbfe28c977cbb58d8c7ff8fcf9f70a2cca",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/UniversalRouter#v2.1.1/address"
+      },
+      "compilationTarget": "contracts/UniversalRouter.sol:UniversalRouter"
+    },
+    {
+      "key": "uniswap-universal-router-2-1-2",
+      "address": "0x23617e59A5925b2A4Bf75d73ff6711cD0b29De85",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/UniversalRouter#v2.1.2/address"
+      },
+      "compilationTarget": "contracts/UniversalRouter.sol:UniversalRouter"
+    },
+    {
+      "key": "uniswap-universal-router-2-2",
+      "address": "0xab863E752Bf67D8DCDD929EaAe9Be9dc83Fb3BbB",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/UniversalRouter#v2.2/address"
+      },
+      "compilationTarget": "contracts/UniversalRouter.sol:UniversalRouter"
+    },
+    {
+      "key": "uniswap-permit2",
+      "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/Permit2/address"
+      },
+      "compilationTarget": "src/Permit2.sol:Permit2"
+    },
+    {
+      "key": "uniswap-weth-hook",
+      "address": "0x57991106cb7Aa27E2771Beda0D6522F68524A888",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/WETHHook/address"
+      },
+      "compilationTarget": "src/pkgs/v4-periphery/src/hooks/WETHHook.sol:WETHHook"
+    },
+    {
+      "key": "uniswap-wsteth-hook",
+      "address": "0xcddE8f9c3414A00f804E5C565Eed9949AD17e888",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/WstETHHook/address"
+      },
+      "compilationTarget": "src/pkgs/v4-periphery/src/hooks/WstETHHook.sol:WstETHHook"
+    },
+    {
+      "key": "uniswap-wsteth-routing-hook",
+      "address": "0x3aC6E14A142251eB3Fe739399e0A8DA81ED06888",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/WstETHRoutingHook/address"
+      },
+      "compilationTarget": "src/pkgs/v4-periphery/src/hooks/WstETHRoutingHook.sol:WstETHRoutingHook"
+    },
+    {
+      "key": "uniswap-v4-fee-adapter",
+      "address": "0x89A5D5bF00a27D55c02951E49078a5C5771051dB",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeAdapters/V4FeeAdapter.sol:V4FeeAdapter",
+      "deploymentNote": "PoolManager.protocolFeeController() at the pinned block. Listed in https://developers.uniswap.org/deployments.json (fetched 2026-11-21, generatedAt 2026-11-09, source Uniswap/contracts 3b872969) (protocol protocol-fees, source Uniswap/protocol-fees); not in Uniswap/contracts deployments/json/1.json."
+    },
+    {
+      "key": "uniswap-v4-fee-policy",
+      "address": "0x1cd822b70a0591420F65E94b9B3A0D0b0fB3a314",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeAdapters/V4FeePolicy.sol:V4FeePolicy",
+      "deploymentNote": "V4FeeAdapter.policy() at the pinned block. Listed in https://developers.uniswap.org/deployments.json (fetched 2026-11-21, generatedAt 2026-11-09, source Uniswap/contracts 3b872969) (protocol protocol-fees); not in Uniswap/contracts deployments/json/1.json."
+    },
+    {
+      "key": "uniswap-fee-collector",
+      "address": "0x000000fee13a103A10D593b9AE06b3e05F2E7E1c",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/FeeCollector/address"
+      },
+      "compilationTarget": "src/FeeCollector.sol:FeeCollector"
+    },
+    {
+      "key": "uniswap-fee-on-transfer-detector",
+      "address": "0xbc708B192552e19A088b4C4B8772aEeA83bCf760",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/FeeOnTransferDetector/address"
+      },
+      "compilationTarget": "src/FeeOnTransferDetector.sol:FeeOnTransferDetector"
+    },
+    {
+      "key": "uniswap-erc7914-detector",
+      "address": "0xc470458fc6A7E43471b31e6a2eB2612215A7102e",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/ERC7914Detector/address"
+      },
+      "compilationTarget": "src/pkgs/util-contracts/src/ERC7914Detector.sol:ERC7914Detector"
+    },
+    {
+      "key": "uniswap-swap-proxy",
+      "address": "0x0000000085E102724e78eCd2F45DC9cA239Affad",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/SwapProxy/address"
+      },
+      "compilationTarget": "contracts/SwapProxy.sol:SwapProxy"
+    },
+    {
+      "key": "uniswap-permissions-adapter-factory",
+      "address": "0x7DA911490Ca4663E572eA9C8154f3CdEbCE16452",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/PermissionsAdapterFactory/address"
+      },
+      "compilationTarget": "src/hooks/permissionedPools/PermissionsAdapterFactory.sol:PermissionsAdapterFactory"
+    },
+    {
+      "key": "uniswap-permissioned-position-manager",
+      "address": "0xD7BE746B6b29f6185A01013E944313E1704C971F",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/PermissionedPositionManager/address"
+      },
+      "compilationTarget": "src/hooks/permissionedPools/PermissionedPositionManager.sol:PermissionedPositionManager"
+    },
+    {
+      "key": "uniswap-permissioned-hooks",
+      "address": "0x499a724Ab630549f14C995EC41a8E04fA3fd28c0",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/latest/PermissionedHooks/address"
+      },
+      "compilationTarget": "src/permissioned-pools/PermissionedHooks.sol:PermissionedHooks"
+    },
+    {
+      "key": "uniswap-stable-pair-hook",
+      "address": "0x0000113dCf4ADd69999Fad8F20F2b63F979bfcC0",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Listed in https://developers.uniswap.org/deployments.json (fetched 2026-11-21, generatedAt 2026-11-09, source Uniswap/contracts 3b872969) (protocol stable-pair, StablePairHook); not in Uniswap/contracts deployments/json/1.json.",
+      "proxyOf": "uniswap-stable-pair-hook-implementation",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "uniswap-stable-pair-hook-implementation",
+      "address": "0x5f216d21b1C81346938EDDc1Df7e0111A0F64000",
+      "role": "implementation",
+      "storage": "uniswap-stable-pair-hook",
+      "compilationTarget": "src/stable/StablePairHook.sol:StablePairHook",
+      "deploymentNote": "Listed in https://developers.uniswap.org/deployments.json (fetched 2026-11-21, generatedAt 2026-11-09, source Uniswap/contracts 3b872969) as StablePairHook (implementation); the proxy's EIP-1967 slot names it at the pinned block."
+    },
+    {
+      "key": "uniswap-volatile-pair-hook",
+      "address": "0x000022Ec4eBD6b12294396E852E4C3876b253Cc0",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Listed in https://developers.uniswap.org/deployments.json (fetched 2026-11-21, generatedAt 2026-11-09, source Uniswap/contracts 3b872969) (protocol volatile-pair, VolatilePairHook); not in Uniswap/contracts deployments/json/1.json.",
+      "proxyOf": "uniswap-volatile-pair-hook-implementation",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "uniswap-volatile-pair-hook-implementation",
+      "address": "0x1DDbf7215be4F8A7623B9B1B0255C6e1E3F6c000",
+      "role": "implementation",
+      "storage": "uniswap-volatile-pair-hook",
+      "compilationTarget": "src/volatile/VolatilePairHook.sol:VolatilePairHook",
+      "deploymentNote": "Listed in https://developers.uniswap.org/deployments.json (fetched 2026-11-21, generatedAt 2026-11-09, source Uniswap/contracts 3b872969) as VolatilePairHook (implementation); the proxy's EIP-1967 slot names it at the pinned block."
+    },
+    {
+      "key": "uniswap-timelock",
+      "address": "0x1a9c8182c09f50c8318d769245bea52c32be35bc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Timelock.sol:Timelock",
+      "deploymentNote": "Uniswap governance Timelock (deployed for UNI governance in 2020, before v4). PoolManager.owner() names it at the pinned block."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "uniswap",
+      "method": "owner",
+      "expectKey": "uniswap-timelock"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap",
+      "method": "protocolFeeController",
+      "expectKey": "uniswap-v4-fee-adapter"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-v4-fee-adapter",
+      "method": "policy",
+      "expectKey": "uniswap-v4-fee-policy"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-v4-fee-adapter",
+      "method": "POOL_MANAGER",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-v4-fee-policy",
+      "method": "POOL_MANAGER",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-position-manager",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-position-manager",
+      "method": "permit2",
+      "expectKey": "uniswap-permit2"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-position-manager",
+      "method": "tokenDescriptor",
+      "expectKey": "uniswap-position-descriptor"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-position-descriptor",
+      "method": "poolManager",
+      "abiKey": "uniswap-position-descriptor-implementation",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-state-view",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-v4-quoter",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-quoter-launch",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-mixed-route-quoter-v2",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-universal-router-2-0",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-universal-router-2-0",
+      "method": "V4_POSITION_MANAGER",
+      "expectKey": "uniswap-position-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-universal-router-2-1-1",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-universal-router-2-1-1",
+      "method": "V4_POSITION_MANAGER",
+      "expectKey": "uniswap-position-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-universal-router-2-1-2",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-universal-router-2-1-2",
+      "method": "V4_POSITION_MANAGER",
+      "expectKey": "uniswap-position-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-universal-router-2-2",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-universal-router-2-2",
+      "method": "V4_POSITION_MANAGER",
+      "expectKey": "uniswap-position-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-universal-router-2-2",
+      "method": "PERMISSIONS_ADAPTER_FACTORY",
+      "expectKey": "uniswap-permissions-adapter-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-weth-hook",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-wsteth-hook",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-wsteth-routing-hook",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-permissioned-hooks",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-permissioned-position-manager",
+      "method": "poolManager",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-permissioned-hooks",
+      "method": "PERMISSIONS_ADAPTER_FACTORY",
+      "expectKey": "uniswap-permissions-adapter-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-permissioned-position-manager",
+      "method": "PERMISSIONS_ADAPTER_FACTORY",
+      "expectKey": "uniswap-permissions-adapter-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-permissions-adapter-factory",
+      "method": "POOL_MANAGER",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-stable-pair-hook",
+      "method": "poolManager",
+      "abiKey": "uniswap-stable-pair-hook-implementation",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-volatile-pair-hook",
+      "method": "poolManager",
+      "abiKey": "uniswap-volatile-pair-hook-implementation",
+      "expectKey": "uniswap"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-fee-collector",
+      "method": "permit2",
+      "expectKey": "uniswap-permit2"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-position-descriptor-proxy-admin",
+      "method": "owner"
+    },
+    {
+      "kind": "call",
+      "contract": "uniswap-timelock",
+      "method": "admin"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Pools",
+      "reason": "Pools are state inside the PoolManager singleton (no per-pool contracts)."
+    },
+    {
+      "item": "Third-party hook contracts (PoolKey.hooks)",
+      "reason": "Chosen per pool by the pool creator; not deployed by Uniswap. Hooks.sol calls them through IHooks."
+    },
+    {
+      "item": "Superseded deployments in Uniswap/contracts deployments/json/1.json history: UniversalRouter v2.2 0x0542093271a31f6fc1dadb232bd59eeb27de780f and 0xcb640a86855f1a828c27241ba364348de28abe66, PermissionedHooks 0x69603ab16110eb0bb5f5e9c8019749ee41a128c0 and 0x378e20c54e0e5db2c134a779ae0c65f0f14fa880, PermissionedPositionManager 0x63bd7e5d4ecfaa74d82ae1de98f476c935a81973 and 0x89628c9b4ce81951a9bc1f36f0688fad6a6ee248, PermissionsAdapterFactory 0x38f9ab57fbe2704ebb727cb20e33201af0e5f961",
+      "reason": "Replaced by the latest entries of the same file at the pinned commit."
+    },
+    {
+      "item": "Uniswap v2/v3 contracts, UniswapX reactors and the v3 Quoter listed in the same deployments file",
+      "reason": "Other protocol versions, not Uniswap V4."
+    },
+    {
+      "item": "Per-token wrappers, LP tokens and the permissioned-pool adapters that PermissionsAdapterFactory creates",
+      "reason": "Created per asset or per pool; the factory is included."
+    }
+  ],
+  "limitations": [
+    "The PoolManager is a singleton: every pool is state inside it, keyed by PoolId. Hook contracts are chosen per pool; only the hooks Uniswap Labs deployed (WETHHook, WstETHHook, WstETHRoutingHook, StablePairHook, VolatilePairHook, PermissionedHooks) are included.",
+    "PositionDescriptor, StablePairHook and VolatilePairHook are proxies: the proxy entry is the proxy's own code, the implementation entry runs in the proxy's storage.",
+    "The version contains the V4 launch set (PoolManager, PositionManager, PositionDescriptor, StateView, the launch Quoter and Universal Router 2.0, with Permit2 from 2022) and the contracts Uniswap Labs deployed for V4 later (V4Quoter, MixedRouteQuoterV2, ReservesLens, Universal Router 2.1.1/2.1.2/2.2, the WETH and wstETH hooks, the protocol fee adapter and policy, the permissioned-pool contracts, the stable/volatile pair hooks, SwapProxy, FeeCollector and the detectors). The governance Timelock that owns the PoolManager predates V4.",
+    "Upgrade authority and role holders are not recorded beyond the reads listed in the pinned-state extension (PoolManager owner and fee controller, the PositionDescriptor admin slot).",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "supersedes": [
+    {
+      "buildId": "9982d566cb80eced162d31e513642c781ca233b478bd6f9e37850ddff683c0b3",
+      "dataUrl": "/evidence/catalog/uniswap-9982d566cb80eced.json",
+      "reason": "PoolManager-only build (1 contract, 33 functions); superseded by the full Uniswap V4 build of 2026-11-21, kept for history"
+    }
+  ]
+}

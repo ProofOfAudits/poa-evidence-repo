@@ -1,0 +1,1011 @@
+{
+  "id": "mellow",
+  "name": "Mellow Core",
+  "version": "Flexible vaults · Ethereum · core factories, implementations and strETH sample",
+  "deploymentSource": "https://github.com/mellow-finance/flexible-vaults/blob/eae6025608db1ee220c0a1d70bcc36d095205520/scripts/ethereum/Constants.sol",
+  "deploymentDoc": {
+    "repo": "mellow-finance/flexible-vaults",
+    "commit": "eae6025608db1ee220c0a1d70bcc36d095205520",
+    "file": "scripts/ethereum/Constants.sol"
+  },
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-mellow-2026-12-06.json",
+  "storeRuntime": "hash",
+  "reportSummary": "reports/mellow-nethermind-nm0587.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "mellow-streth",
+      "address": "0x277C6A642564A91ff78b008022D65683cEE5CCC5",
+      "role": "proxy class",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 121
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as STRETH.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-vault-implementation",
+      "sampleNote": "strETH is the configured flexible-vault sample. Implementation routing is recorded at the pinned block.",
+      "instances": {
+        "factory": "mellow-vault-factory",
+        "event": "Created(address,uint256,address,bytes)",
+        "indexedProxy": true,
+        "fromBlock": 23320077,
+        "requireSample": true
+      }
+    },
+    {
+      "key": "mellow-streth-deposit-queue-eth",
+      "address": "0xE707321B887b9da133AC5fCc5eDB78Ab177a152D",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 122
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as STRETH_DEPOSIT_QUEUE_ETH.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-deposit-queue-implementation"
+    },
+    {
+      "key": "mellow-streth-share-manager",
+      "address": "0xcd3c0F51798D1daA92Fb192E57844Ae6cEE8a6c7",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 126
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as STRETH_SHARE_MANAGER.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-tokenized-share-manager-implementation"
+    },
+    {
+      "key": "mellow-factory-implementation",
+      "address": "0x0000000397b71C8f3182Fd40D247330D218fdC72",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/factories/Factory.sol:Factory",
+      "deploymentDoc": {
+        "line": 197
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as factoryImplementation.",
+      "addressRead": {
+        "contract": "mellow-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      }
+    },
+    {
+      "key": "mellow-factory",
+      "address": "0x0000000f9686896836C39cf721141922Ce42639f",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 198
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as factory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-consensus-factory",
+      "address": "0xaEEB06CBd91A18b51a2D30b61477eAeE3a9633C3",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 199
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as consensusFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-deposit-queue-factory",
+      "address": "0xBB92A7B9695750e1234BaB18F83b73686dd09854",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 200
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as depositQueueFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-redeem-queue-factory",
+      "address": "0xfe76b5fd238553D65Ce6dd0A572C0fda629F8421",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 201
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as redeemQueueFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-fee-manager-factory",
+      "address": "0xF7223356819Ea48f25880b6c2ab3e907CC336D45",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 202
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as feeManagerFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-oracle-factory",
+      "address": "0x0CdFf250C7a071fdc72340D820C5C8e29507Aaad",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 203
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as oracleFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-risk-manager-factory",
+      "address": "0xa51E4FA916b939Fa451520D2B7600c740d86E5A0",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 204
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as riskManagerFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-share-manager-factory",
+      "address": "0x952f39AA62E94db3Ad0d1C7D1E43C1a8519E45D8",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 205
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as shareManagerFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-subvault-factory",
+      "address": "0x75FE0d73d3C64cdC1C6449D9F977Be6857c4d011",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 206
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as subvaultFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-vault-factory",
+      "address": "0x4E38F679e46B3216f0bd4B314E9C429AFfB1dEE3",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 207
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as vaultFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-verifier-factory",
+      "address": "0x04B30b1e98950e6A13550d84e991bE0d734C2c61",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 208
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as verifierFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-erc20-verifier-factory",
+      "address": "0x2e234F4E1b7934d5F4bEAE3fF2FDC109f5C42F1d",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 209
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as erc20VerifierFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-symbiotic-verifier-factory",
+      "address": "0x41C443F10a92D597e6c9E271140BC94c10f5159F",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 210
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as symbioticVerifierFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-eigen-layer-verifier-factory",
+      "address": "0x77A83AcBf7A6df20f1D681b4810437d74AE790F8",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 211
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as eigenLayerVerifierFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-swap-module-factory",
+      "address": "0xE3575055a24d8642DFA3a51ec766Ef2db2671659",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 212
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as swapModuleFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-account-factory",
+      "address": "0xCa027f59521E808EFdaF6f338D4269833451118A",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 213
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as accountFactory.",
+      "proxyKind": "eip1967",
+      "proxyOf": "mellow-factory-implementation"
+    },
+    {
+      "key": "mellow-consensus-implementation",
+      "address": "0x0000000167598d2C78E2313fD5328E16bD9A0b13",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/permissions/Consensus.sol:Consensus",
+      "deploymentDoc": {
+        "line": 214
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as consensusImplementation.",
+      "addressRead": {
+        "contract": "mellow-consensus-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-deposit-queue-implementation",
+      "address": "0x00000006dA9f179BFE250Dd1c51cD2d3581930c8",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/queues/DepositQueue.sol:DepositQueue",
+      "deploymentDoc": {
+        "line": 215
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as depositQueueImplementation.",
+      "addressRead": {
+        "contract": "mellow-deposit-queue-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      }
+    },
+    {
+      "key": "mellow-sync-deposit-queue-implementation",
+      "address": "0x000000000b98f77a017b5d3468400c5C597a3Bde",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/queues/SyncDepositQueue.sol:SyncDepositQueue",
+      "deploymentDoc": {
+        "line": 216
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as syncDepositQueueImplementation.",
+      "addressRead": {
+        "contract": "mellow-deposit-queue-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          3
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-signature-deposit-queue-implementation",
+      "address": "0x00000003887dfBCEbD1e4097Ad89B690de7eFbf9",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/queues/SignatureDepositQueue.sol:SignatureDepositQueue",
+      "deploymentDoc": {
+        "line": 217
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as signatureDepositQueueImplementation.",
+      "addressRead": {
+        "contract": "mellow-deposit-queue-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          1
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-redeem-queue-implementation",
+      "address": "0x000000000c139266BA06170Ed1DeacA6d11903c1",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/queues/RedeemQueue.sol:RedeemQueue",
+      "deploymentDoc": {
+        "line": 218
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as redeemQueueImplementation.",
+      "addressRead": {
+        "contract": "mellow-redeem-queue-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          2
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-signature-redeem-queue-implementation",
+      "address": "0x0000000b2082667589A16c4cF18e9f923781c471",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/queues/SignatureRedeemQueue.sol:SignatureRedeemQueue",
+      "deploymentDoc": {
+        "line": 219
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as signatureRedeemQueueImplementation.",
+      "addressRead": {
+        "contract": "mellow-redeem-queue-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          1
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-sync-redeem-queue-implementation",
+      "address": "0x0000000038801C7281284f8F68B80B679F64a074",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/queues/SyncRedeemQueue.sol:SyncRedeemQueue",
+      "deploymentDoc": {
+        "line": 220
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as syncRedeemQueueImplementation.",
+      "addressRead": {
+        "contract": "mellow-redeem-queue-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          3
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-fee-manager-implementation",
+      "address": "0x0000000dE74e5D51651326E0A3e1ACA94bEAF6E1",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/managers/FeeManager.sol:FeeManager",
+      "deploymentDoc": {
+        "line": 221
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as feeManagerImplementation.",
+      "addressRead": {
+        "contract": "mellow-fee-manager-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-oracle-implementation",
+      "address": "0x0000000F0d3D1c31b72368366A4049C05E291D58",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/oracles/Oracle.sol:Oracle",
+      "deploymentDoc": {
+        "line": 222
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as oracleImplementation.",
+      "addressRead": {
+        "contract": "mellow-oracle-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-risk-manager-implementation",
+      "address": "0x0000000714cf2851baC1AE2f41871862e9D216fD",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/managers/RiskManager.sol:RiskManager",
+      "deploymentDoc": {
+        "line": 223
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as riskManagerImplementation.",
+      "addressRead": {
+        "contract": "mellow-risk-manager-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-tokenized-share-manager-implementation",
+      "address": "0x0000000E8eb7173fA1a3ba60eCA325bcB6aaf378",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/managers/TokenizedShareManager.sol:TokenizedShareManager",
+      "deploymentDoc": {
+        "line": 224
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as tokenizedShareManagerImplementation.",
+      "addressRead": {
+        "contract": "mellow-share-manager-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      }
+    },
+    {
+      "key": "mellow-burnable-tokenized-share-manager-implementation",
+      "address": "0x000000000c79D2B5cD58AE545afc83030233D7B6",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/managers/BurnableTokenizedShareManager.sol:BurnableTokenizedShareManager",
+      "deploymentDoc": {
+        "line": 226
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as burnableTokenizedShareManagerImplementation.",
+      "addressRead": {
+        "contract": "mellow-share-manager-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          2
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-basic-share-manager-implementation",
+      "address": "0x00000005564AAE40D88e2F08dA71CBe156767977",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/managers/BasicShareManager.sol:BasicShareManager",
+      "deploymentDoc": {
+        "line": 228
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as basicShareManagerImplementation.",
+      "addressRead": {
+        "contract": "mellow-share-manager-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          1
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-subvault-implementation",
+      "address": "0x0000000E535B4E063f8372933A55470e67910a66",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/vaults/Subvault.sol:Subvault",
+      "deploymentDoc": {
+        "line": 229
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as subvaultImplementation.",
+      "addressRead": {
+        "contract": "mellow-subvault-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-verifier-implementation",
+      "address": "0x000000047Fc878662006E78D5174FB4285637966",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/permissions/Verifier.sol:Verifier",
+      "deploymentDoc": {
+        "line": 230
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as verifierImplementation.",
+      "addressRead": {
+        "contract": "mellow-verifier-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-vault-implementation",
+      "address": "0x0000000615B2771511dAa693aC07BE5622869E01",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/vaults/Vault.sol:Vault",
+      "deploymentDoc": {
+        "line": 231
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as vaultImplementation.",
+      "addressRead": {
+        "contract": "mellow-vault-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      }
+    },
+    {
+      "key": "mellow-bitmask-verifier",
+      "address": "0x0000000263Fb29C3D6B0C5837883519eF05ea20A",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/permissions/BitmaskVerifier.sol:BitmaskVerifier",
+      "deploymentDoc": {
+        "line": 232
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as bitmaskVerifier."
+    },
+    {
+      "key": "mellow-eigen-layer-verifier-implementation",
+      "address": "0x00000003F82051A8B2F020B79e94C3DC94E89B81",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/permissions/protocols/EigenLayerVerifier.sol:EigenLayerVerifier",
+      "deploymentDoc": {
+        "line": 233
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as eigenLayerVerifierImplementation.",
+      "addressRead": {
+        "contract": "mellow-eigen-layer-verifier-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-erc20-verifier-implementation",
+      "address": "0x00000009207D366cBB8549837F8Ae4bf800Af2D6",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/permissions/protocols/ERC20Verifier.sol:ERC20Verifier",
+      "deploymentDoc": {
+        "line": 234
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as erc20VerifierImplementation.",
+      "addressRead": {
+        "contract": "mellow-erc20-verifier-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-symbiotic-verifier-implementation",
+      "address": "0x00000000cBC6f5d4348496FfA22Cf014b9DA394B",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/permissions/protocols/SymbioticVerifier.sol:SymbioticVerifier",
+      "deploymentDoc": {
+        "line": 235
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as symbioticVerifierImplementation.",
+      "addressRead": {
+        "contract": "mellow-symbiotic-verifier-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-vault-configurator",
+      "address": "0x000000028be48f9E62E13403480B60C4822C5aa5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/vaults/VaultConfigurator.sol:VaultConfigurator",
+      "deploymentDoc": {
+        "line": 236
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as vaultConfigurator."
+    },
+    {
+      "key": "mellow-basic-redeem-hook",
+      "address": "0x0000000637f1b1ccDA4Af2dB6CDDf5e5Ec45fd93",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/hooks/BasicRedeemHook.sol:BasicRedeemHook",
+      "deploymentDoc": {
+        "line": 237
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as basicRedeemHook."
+    },
+    {
+      "key": "mellow-redirecting-deposit-hook",
+      "address": "0x00000004d3B17e5391eb571dDb8fDF95646ca827",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/hooks/RedirectingDepositHook.sol:RedirectingDepositHook",
+      "deploymentDoc": {
+        "line": 238
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as redirectingDepositHook."
+    },
+    {
+      "key": "mellow-lido-deposit-hook",
+      "address": "0x000000065d1A7bD71f52886910aaBE6555b7317c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/hooks/LidoDepositHook.sol:LidoDepositHook",
+      "deploymentDoc": {
+        "line": 239
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as lidoDepositHook."
+    },
+    {
+      "key": "mellow-oracle-helper",
+      "address": "0x000000005F543c38d5ea6D0bF10A50974Eb55E35",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/oracles/OracleHelper.sol:OracleHelper",
+      "deploymentDoc": {
+        "line": 240
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as oracleHelper."
+    },
+    {
+      "key": "mellow-swap-module-implementation",
+      "address": "0x00000000d681E85e5783588f87A9573Cb97Eda01",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/utils/SwapModule.sol:SwapModule",
+      "deploymentDoc": {
+        "line": 241
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as swapModuleImplementation.",
+      "addressRead": {
+        "contract": "mellow-swap-module-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-mellow-account-v1-implementation",
+      "address": "0x00000000028E2Bc6FABc9e8B9c7d5D411982Ff8e",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/accounts/MellowAccountV1.sol:MellowAccountV1",
+      "deploymentDoc": {
+        "line": 242
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as mellowAccountV1Implementation.",
+      "addressRead": {
+        "contract": "mellow-account-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "sourceRegistry": "blockscout",
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-deploy-vault-factory",
+      "address": "0xdE0000006a45bfD6a310C51c42bBE256847bB6d5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/DeployVaultFactory.sol:DeployVaultFactory",
+      "deploymentDoc": {
+        "line": 247
+      },
+      "deploymentNote": "The pinned flexible-vaults Ethereum address registry names this address as deployVaultFactory."
+    },
+    {
+      "key": "mellow-sync-deposit-queue-historical",
+      "address": "0x000000002E2aeaC5Fe65AaB6fE2E6AE0e44F1A3A",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/queues/SyncDepositQueue.sol:SyncDepositQueue",
+      "addressRead": {
+        "contract": "mellow-deposit-queue-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          2
+        ]
+      },
+      "deploymentNote": "The pinned depositQueueFactory registry lists this historical implementation at version 2.",
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    },
+    {
+      "key": "mellow-redeem-queue-historical",
+      "address": "0x0000000285805eac535DADdb9648F1E10DfdC411",
+      "role": "direct contract",
+      "storage": "Per-proxy storage when used as a factory implementation",
+      "compilationTarget": "src/queues/RedeemQueue.sol:RedeemQueue",
+      "addressRead": {
+        "contract": "mellow-redeem-queue-factory",
+        "abiKey": "mellow-factory-implementation",
+        "method": "implementationAt",
+        "args": [
+          0
+        ]
+      },
+      "deploymentNote": "The pinned redeemQueueFactory registry lists this historical implementation at version 0.",
+      "routingNote": "Registered factory implementation. The pinned factory getter identifies this address and version."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "mellow-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-consensus-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-deposit-queue-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "4"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-redeem-queue-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "4"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-fee-manager-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-oracle-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-risk-manager-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-share-manager-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "3"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-subvault-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-vault-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-verifier-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-erc20-verifier-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-symbiotic-verifier-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-eigen-layer-verifier-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-swap-module-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-account-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "implementations",
+      "expect": "1"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-deposit-queue-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "isBlacklisted",
+      "args": [
+        2
+      ],
+      "expect": "true"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-redeem-queue-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "isBlacklisted",
+      "args": [
+        0
+      ],
+      "expect": "true"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-vault-factory",
+      "abiKey": "mellow-factory-implementation",
+      "method": "entities",
+      "expect": "91"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-streth",
+      "abiKey": "mellow-vault-implementation",
+      "method": "defaultDepositHook",
+      "expectKey": "mellow-redirecting-deposit-hook"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-streth",
+      "abiKey": "mellow-vault-implementation",
+      "method": "defaultRedeemHook",
+      "expect": "0x0000000000000000000000000000000000000000"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-streth",
+      "abiKey": "mellow-vault-implementation",
+      "method": "getHook",
+      "args": [
+        "0xE707321B887b9da133AC5fCc5eDB78Ab177a152D"
+      ],
+      "expectKey": "mellow-redirecting-deposit-hook"
+    },
+    {
+      "kind": "call",
+      "contract": "mellow-lido-deposit-hook",
+      "abiKey": "mellow-lido-deposit-hook",
+      "method": "nextHook",
+      "expectKey": "mellow-redirecting-deposit-hook"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Other vault deployments and vault-specific hooks",
+      "reason": "The catalog covers the shared factory deployments and their registered implementations, with strETH as the representative vault, deposit queue, and share manager."
+    },
+    {
+      "item": "Legacy Mellow LRT vaults and external allocation venues",
+      "reason": "These deployments use distinct code outside the flexible-vaults registry boundary."
+    },
+    {
+      "item": "PermissionedOracle and per-vault Library scripts",
+      "reason": "These are outside the shared core address set in the pinned Ethereum constants."
+    }
+  ],
+  "limitations": [
+    "strETH represents the vault class. The factory count records deployments through the pinned block. Runtime and routing evidence apply to the configured sample.",
+    "MellowAccountV1 uses fully verified Blockscout source. Its recompiled runtime matches the pinned bytecode."
+  ]
+}

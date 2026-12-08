@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-30-maple-threesigma-2024-08-syrup",
+ "origin": {
+  "url": "https://github.com/maple-labs/maple-core-v2/blob/c9f564b3acad592e89c6ce6408257b653fc9fb2b/audits/2024-august/Three-Sigma-Maple-Finance-Aug-2024-Syrup.pdf",
+  "publisher": "Maple Finance (maple-labs/maple-core-v2 audits folder)",
+  "fetchedAt": "2026-11-30T00:00:00Z",
+  "contentSha256": "7907f02bacfa0c3268e7f10f401470a43c7e085d02f79037cfe1299f8207fc33",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://github.com/maple-labs/maple-core-v2/tree/c9f564b3acad592e89c6ce6408257b653fc9fb2b/audits"
+ },
+ "report": {
+  "title": "Syrup audit (SyrupRouter and SyrupRateProvider)",
+  "firmName": "Three Sigma",
+  "publishedAt": "2024-05-22",
+  "reportUri": "https://github.com/maple-labs/maple-core-v2/blob/c9f564b3acad592e89c6ce6408257b653fc9fb2b/audits/2024-august/Three-Sigma-Maple-Finance-Aug-2024-Syrup.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/maple-labs/maple-core-v2",
+  "reviewedCommit": "4aab1887155f04b5beac9a0439d662833605288c",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "maple-threesigma-2024-08-syrup-f89f855a7d",
+   "kind": "included_contract",
+   "target": "SyrupRouter.sol:SyrupRouter",
+   "statement": "The report's scope list names SyrupRouter.sol.",
+   "sourceLocation": {
+    "documentSha256": "7907f02bacfa0c3268e7f10f401470a43c7e085d02f79037cfe1299f8207fc33",
+    "locator": "page:9;section:Scope",
+    "page": 9,
+    "quote": "SyrupRouter.sol",
+    "quoteSha256": "f89f855a7d8496130bb31b6156ba7be44fc509cdf723a00f9fad260ecbcfe020"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed source is a flattened single file (SyrupRouter.sol): the SyrupRouter contract body is compared with SyrupRouter.sol; the other contracts inlined in the file (ERC20Helper, IERC20Like_0, IPoolLike, IPoolPermissionManagerLike) are not credited by this binding. in scope · the reviewed commit is not public (a commit the report states is in no public repository), so the deployed code could not be compared with it."
+  },
+  {
+   "claimId": "maple-threesigma-2024-08-syrup-62a4adf13b",
+   "kind": "included_contract",
+   "target": "modules/syrup-router/contracts/SyrupRouter.sol:SyrupRouter",
+   "statement": "The report's scope list names SyrupRouter.sol.",
+   "sourceLocation": {
+    "documentSha256": "7907f02bacfa0c3268e7f10f401470a43c7e085d02f79037cfe1299f8207fc33",
+    "locator": "page:9;section:Scope",
+    "page": 9,
+    "quote": "SyrupRouter.sol",
+    "quoteSha256": "f89f855a7d8496130bb31b6156ba7be44fc509cdf723a00f9fad260ecbcfe020"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the audits/ folder of maple-labs/maple-core-v2, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report states in the repository its list names; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-30 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

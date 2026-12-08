@@ -1,0 +1,2127 @@
+{
+  "id": "lido",
+  "name": "Lido",
+  "versionTemplate": "stETH core \u00b7 revision {value}",
+  "versionRead": {
+    "method": "getContractVersion",
+    "abiKey": "lido-implementation",
+    "to": "lido",
+    "pattern": "^\\d+$"
+  },
+  "deploymentSource": "https://github.com/lidofinance/docs/blob/69250e35511deb5c552ffe35654f2189e757890a/docs/deployed-contracts/index.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-lido-2026-11-21.json",
+  "librariesLinkedByAny": true,
+  "deploymentDoc": {
+    "repo": "lidofinance/docs",
+    "commit": "69250e35511deb5c552ffe35654f2189e757890a",
+    "file": "docs/deployed-contracts/index.md",
+    "url": "https://github.com/lidofinance/docs/blob/69250e35511deb5c552ffe35654f2189e757890a/docs/deployed-contracts/index.md"
+  },
+  "vyperCompilers": {
+    "0.3.6+commit.4a2124d0": {
+      "url": "https://github.com/vyperlang/vyper/releases/download/v0.3.6/vyper.0.3.6%2Bcommit.4a2124d0.linux",
+      "sha256": "c7086c7995d52a53bbc8c7dfdb45390f714c07332bf6bb321b488983f4a6cc67"
+    }
+  },
+  "contracts": [
+    {
+      "key": "lido-implementation",
+      "address": "0x028271e30a695c0527a0c50ca30603fed004cdb0",
+      "role": "implementation",
+      "storage": "lido",
+      "compilationTarget": "contracts/0.4.24/Lido.sol:Lido",
+      "deploymentDoc": {
+        "line": 23
+      }
+    },
+    {
+      "key": "lido",
+      "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "lido-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 22
+      }
+    },
+    {
+      "key": "lido-locator",
+      "address": "0xc1d0b3de6792bf6b4b37eccdcc24e45978cfd2eb",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "lido-locator-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 20
+      }
+    },
+    {
+      "key": "lido-locator-implementation",
+      "address": "0x60e09f1791f1168d0450e4f100616b4a3f95119c",
+      "role": "implementation",
+      "storage": "lido-locator",
+      "compilationTarget": "contracts/0.8.9/LidoLocator.sol:LidoLocator",
+      "deploymentDoc": {
+        "line": 21
+      }
+    },
+    {
+      "key": "accounting",
+      "address": "0x23ed611be0e1a820978875c0122f92260804cddf",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "accounting-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 24
+      }
+    },
+    {
+      "key": "accounting-implementation",
+      "address": "0x3aa937ac2ab89cdd363edc6b5a4d4a42df5bc043",
+      "role": "implementation",
+      "storage": "accounting",
+      "compilationTarget": "contracts/0.8.9/Accounting.sol:Accounting",
+      "deploymentDoc": {
+        "line": 25
+      }
+    },
+    {
+      "key": "wsteth-token",
+      "address": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "WstETH.sol:WstETH",
+      "deploymentDoc": {
+        "line": 26
+      }
+    },
+    {
+      "key": "wsteth-referral-staker",
+      "address": "0xa88f0329c2c4ce51ba3fc619bbf44efe7120dd0d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "si-contracts/0.8.25/w/WstethStaker.sol:WstETHReferralStaker",
+      "deploymentDoc": {
+        "line": 27
+      }
+    },
+    {
+      "key": "eip712-steth",
+      "address": "0x8f73e4c2a6d852bb4ab2a45e6a9cf5715b3228b7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.9/EIP712StETH.sol:EIP712StETH",
+      "deploymentDoc": {
+        "line": 28
+      }
+    },
+    {
+      "key": "staking-router",
+      "address": "0xfddf38947afb03c621c71b06c9c70bce73f12999",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "staking-router-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 29
+      }
+    },
+    {
+      "key": "staking-router-implementation",
+      "address": "0xdd76927045435c7605cf6f5f978cfb8cabdb5f80",
+      "role": "implementation",
+      "storage": "staking-router",
+      "compilationTarget": "contracts/0.8.25/sr/StakingRouter.sol:StakingRouter",
+      "deploymentDoc": {
+        "line": 30
+      }
+    },
+    {
+      "key": "sr-lib",
+      "address": "0xc0be9942fd8f54ab126a5f0ba649a90049ccad14",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "contracts/0.8.25/sr/SRLib.sol:SRLib",
+      "deploymentDoc": {
+        "line": 31
+      }
+    },
+    {
+      "key": "beacon-chain-depositor",
+      "address": "0xf98ac162eab766bdb9507c3584c00c535b8f6216",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "contracts/0.8.25/lib/BeaconChainDepositor.sol:BeaconChainDepositor",
+      "deploymentDoc": {
+        "line": 32
+      }
+    },
+    {
+      "key": "deposit-security-module",
+      "address": "0x39bb5d491e98a44d1bfe8047a737a81e296a63e0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.9/DepositSecurityModule.sol:DepositSecurityModule",
+      "deploymentDoc": {
+        "line": 33
+      }
+    },
+    {
+      "key": "execution-layer-rewards-vault",
+      "address": "0x388c818ca8b9251b393131c08a736a67ccb19297",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.9/LidoExecutionLayerRewardsVault.sol:LidoExecutionLayerRewardsVault",
+      "deploymentDoc": {
+        "line": 34
+      }
+    },
+    {
+      "key": "withdrawal-queue-erc721",
+      "address": "0x889edc2edab5f40e902b864ad4d7ade8e412f9b1",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "withdrawal-queue-erc721-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 35
+      }
+    },
+    {
+      "key": "withdrawal-vault",
+      "address": "0xb9d7934878b5fb9610b3fe8a5e441e8fad7e293f",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "withdrawal-vault-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "WithdrawalsManagerProxy.sol:WithdrawalsManagerProxy",
+      "deploymentDoc": {
+        "line": 36
+      }
+    },
+    {
+      "key": "withdrawal-vault-implementation",
+      "address": "0xfb4521bd151bfb45db6045d2d07e58e0f597e340",
+      "role": "implementation",
+      "storage": "withdrawal-vault",
+      "compilationTarget": "contracts/0.8.9/WithdrawalVault.sol:WithdrawalVault",
+      "deploymentDoc": {
+        "line": 37
+      }
+    },
+    {
+      "key": "burner",
+      "address": "0xe76c52750019b80b43e36df30bf4060eb73f573a",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "burner-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 38
+      }
+    },
+    {
+      "key": "burner-implementation",
+      "address": "0xee1e3b4f047122650086985f794f0db5f10ae49d",
+      "role": "implementation",
+      "storage": "burner",
+      "compilationTarget": "contracts/0.8.9/Burner.sol:Burner",
+      "deploymentDoc": {
+        "line": 39
+      }
+    },
+    {
+      "key": "mev-boost-relay-allowed-list",
+      "address": "0xf95f069f9ad107938f6ba802a3da87892298610e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Vyper_contract.vy:Vyper_contract",
+      "deploymentDoc": {
+        "line": 40
+      },
+      "routingNote": "Vyper 0.3.6 contract, indexed from the pinned vyper release binary's AST."
+    },
+    {
+      "key": "min-first-allocation-strategy",
+      "address": "0x98f1da239a199574a4f7f371fd8fc0a872022c73",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "contracts/common/lib/MinFirstAllocationStrategy.sol:MinFirstAllocationStrategy",
+      "deploymentDoc": {
+        "line": 41
+      }
+    },
+    {
+      "key": "triggerable-withdrawals-gateway",
+      "address": "0xdc00116a0d3e064427da2600449cfd2566b3037b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.9/TriggerableWithdrawalsGateway.sol:TriggerableWithdrawalsGateway",
+      "deploymentDoc": {
+        "line": 42
+      }
+    },
+    {
+      "key": "top-up-gateway",
+      "address": "0x3fc2c71579d80790aaa3fc7be8b66ac39dc57374",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "top-up-gateway-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 43
+      }
+    },
+    {
+      "key": "top-up-gateway-implementation",
+      "address": "0xb08dbc68c521cd7a4318dc4c807a42beb20f1106",
+      "role": "implementation",
+      "storage": "top-up-gateway",
+      "compilationTarget": "contracts/0.8.25/TopUpGateway.sol:TopUpGateway",
+      "deploymentDoc": {
+        "line": 44
+      }
+    },
+    {
+      "key": "validator-exit-delay-verifier",
+      "address": "0xbdb567672c867db533119c2dcd4fb9d8b44ec82f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.25/ValidatorExitDelayVerifier.sol:ValidatorExitDelayVerifier",
+      "deploymentDoc": {
+        "line": 45
+      }
+    },
+    {
+      "key": "vault-hub",
+      "address": "0x1d201be093d847f6446530efb0e8fb426d176709",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "vault-hub-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 46
+      }
+    },
+    {
+      "key": "vault-hub-implementation",
+      "address": "0x6330fe7756fbe8649adfb9a541d61c5edb8b4d70",
+      "role": "implementation",
+      "storage": "vault-hub",
+      "compilationTarget": "contracts/0.8.25/vaults/VaultHub.sol:VaultHub",
+      "deploymentDoc": {
+        "line": 47
+      }
+    },
+    {
+      "key": "predeposit-guarantee",
+      "address": "0xf4bf42c6d6a0e38825785048124dbad6c9eaaac3",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "predeposit-guarantee-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 48
+      }
+    },
+    {
+      "key": "predeposit-guarantee-implementation",
+      "address": "0xe78717192c45736df0e4be55c0219ee7f9addd0d",
+      "role": "implementation",
+      "storage": "predeposit-guarantee",
+      "compilationTarget": "contracts/0.8.25/vaults/predeposit_guarantee/PredepositGuarantee.sol:PredepositGuarantee",
+      "deploymentDoc": {
+        "line": 49
+      }
+    },
+    {
+      "key": "operator-grid",
+      "address": "0xc69685e89cefc327b43b7234ac646451b27c544d",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "operator-grid-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 50
+      }
+    },
+    {
+      "key": "operator-grid-implementation",
+      "address": "0xa612e30d71d7d54aeaf4e5a21023f3f270932c2c",
+      "role": "implementation",
+      "storage": "operator-grid",
+      "compilationTarget": "contracts/0.8.25/vaults/OperatorGrid.sol:OperatorGrid",
+      "deploymentDoc": {
+        "line": 51
+      }
+    },
+    {
+      "key": "staking-vault-factory",
+      "address": "0x02ca7772ff14a9f6c1a08af385aa96bb1b34175a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.25/vaults/VaultFactory.sol:VaultFactory",
+      "deploymentDoc": {
+        "line": 55
+      }
+    },
+    {
+      "key": "staking-vault-beacon",
+      "address": "0x5fbe8cef9ccc56ad245736d3c5baf82ad54ca789",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/beacon/UpgradeableBeacon.sol:UpgradeableBeacon",
+      "deploymentDoc": {
+        "line": 56
+      },
+      "routingNote": "UpgradeableBeacon of the stVault class: every PinnedBeaconProxy vault reads its implementation from this beacon (implementation() is read at the pinned block)."
+    },
+    {
+      "key": "staking-vault-implementation",
+      "address": "0x06a56487494aa080dec7bf69128eda9225784553",
+      "role": "implementation",
+      "storage": "Per-vault PinnedBeaconProxy storage; the sample instance is not a selected vault",
+      "compilationTarget": "contracts/0.8.25/vaults/StakingVault.sol:StakingVault",
+      "deploymentDoc": {
+        "line": 57
+      }
+    },
+    {
+      "key": "staking-vault-proxy",
+      "address": "0x62e0d92cf7b8752b5292b9bcbbace4cfa1633428",
+      "role": "proxy class",
+      "storage": "Per-vault PinnedBeaconProxy storage; the sample instance is not a selected vault",
+      "compilationTarget": "contracts/0.8.25/vaults/PinnedBeaconProxy.sol:PinnedBeaconProxy",
+      "proxyOf": "staking-vault-implementation",
+      "proxyKind": "eip1967-beacon",
+      "beacon": "staking-vault-beacon",
+      "sampleNote": "Sample stVault: the third VaultCreated event of the Staking Vault Factory 0x02ca7772... (the first two vaults are not Sourcify-verified). Every vault the factory creates is a PinnedBeaconProxy with the same runtime code.",
+      "instances": {
+        "factory": "staking-vault-factory",
+        "event": "VaultCreated(address)",
+        "indexedProxy": true,
+        "fromBlock": 23933048
+      }
+    },
+    {
+      "key": "dashboard-implementation",
+      "address": "0x294825c2764c7d412dc32d87e2242c4f1d989af3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.25/vaults/dashboard/Dashboard.sol:Dashboard",
+      "deploymentDoc": {
+        "line": 58
+      }
+    },
+    {
+      "key": "validator-consolidation-requests",
+      "address": "0xac4aae7123248684c405a4b0038c1560ec7fe018",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.25/vaults/ValidatorConsolidationRequests.sol:ValidatorConsolidationRequests",
+      "deploymentDoc": {
+        "line": 59
+      }
+    },
+    {
+      "key": "defi-wrapper-factory",
+      "address": "0x3f221b8e5bc098cc6c23611beeacaecfd77e1587",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Factory.sol:Factory",
+      "deploymentDoc": {
+        "line": 63
+      }
+    },
+    {
+      "key": "defi-wrapper-earn-strategy-factory",
+      "address": "0x8fac09fd82f031d390b94622e2e4babf16fd2236",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/factories/MellowStrategyFactory.sol:MellowStrategyFactory",
+      "deploymentDoc": {
+        "line": 64
+      }
+    },
+    {
+      "key": "consolidation-migrator",
+      "address": "0x9dc70b5a4f4f5e4af9058c983d560564f031f1d7",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "consolidation-migrator-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 68
+      }
+    },
+    {
+      "key": "consolidation-migrator-implementation",
+      "address": "0x6fb4c152f092373dd71f0c07c83c1e77406599ab",
+      "role": "implementation",
+      "storage": "consolidation-migrator",
+      "compilationTarget": "contracts/0.8.25/consolidation/ConsolidationMigrator.sol:ConsolidationMigrator",
+      "deploymentDoc": {
+        "line": 69
+      }
+    },
+    {
+      "key": "consolidation-bus",
+      "address": "0xd907ce33b4be423823d1cffe80bd147e8b8554c8",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "consolidation-bus-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 70
+      }
+    },
+    {
+      "key": "consolidation-bus-implementation",
+      "address": "0xffde8acab9d7037f29198ad03ad6d05bac8b0a2e",
+      "role": "implementation",
+      "storage": "consolidation-bus",
+      "compilationTarget": "contracts/0.8.25/consolidation/ConsolidationBus.sol:ConsolidationBus",
+      "deploymentDoc": {
+        "line": 71
+      }
+    },
+    {
+      "key": "consolidation-gateway",
+      "address": "0x17be979344f2c2cc806229a532d92f8742c10462",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.25/consolidation/ConsolidationGateway.sol:ConsolidationGateway",
+      "deploymentDoc": {
+        "line": 72
+      }
+    },
+    {
+      "key": "accounting-oracle",
+      "address": "0x852ded011285fe67063a08005c71a85690503cee",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "accounting-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 77
+      }
+    },
+    {
+      "key": "accounting-oracle-implementation",
+      "address": "0xe4f03d1107d1905b6f2a28fcb6af221e0ce19136",
+      "role": "implementation",
+      "storage": "accounting-oracle",
+      "compilationTarget": "contracts/0.8.9/oracle/AccountingOracle.sol:AccountingOracle",
+      "deploymentDoc": {
+        "line": 78
+      }
+    },
+    {
+      "key": "accounting-oracle-hash-consensus",
+      "address": "0xd624b08c83baecf0807dd2c6880c3154a5f0b288",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.9/oracle/HashConsensus.sol:HashConsensus",
+      "deploymentDoc": {
+        "line": 79
+      }
+    },
+    {
+      "key": "validators-exit-bus-oracle",
+      "address": "0x0de4ea0184c2ad0baca7183356aea5b8d5bf5c6e",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "validators-exit-bus-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 81
+      }
+    },
+    {
+      "key": "validators-exit-bus-oracle-implementation",
+      "address": "0x2c3386b39db89eef0f362a3be0c05a6811e809e3",
+      "role": "implementation",
+      "storage": "validators-exit-bus-oracle",
+      "compilationTarget": "contracts/0.8.9/oracle/ValidatorsExitBusOracle.sol:ValidatorsExitBusOracle",
+      "deploymentDoc": {
+        "line": 82
+      }
+    },
+    {
+      "key": "validators-exit-bus-hash-consensus",
+      "address": "0x7fadb6358950c5faa66cb5eb8ee5147de3df355a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.9/oracle/HashConsensus.sol:HashConsensus",
+      "deploymentDoc": {
+        "line": 83
+      }
+    },
+    {
+      "key": "oracle-report-sanity-checker",
+      "address": "0x147f8d3cf3004faf9bf94e88b54b6c06de507be9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.9/sanity_checks/OracleReportSanityChecker.sol:OracleReportSanityChecker",
+      "deploymentDoc": {
+        "line": 84
+      }
+    },
+    {
+      "key": "oracle-daemon-config",
+      "address": "0xbf05a929c3d7885a6aead833a992da6e5ac23b09",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.9/OracleDaemonConfig.sol:OracleDaemonConfig",
+      "deploymentDoc": {
+        "line": 85
+      }
+    },
+    {
+      "key": "lazy-oracle",
+      "address": "0x5db427080200c235f2ae8cd17a7be87921f7ad6c",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "lazy-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/0.8.9/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 86
+      }
+    },
+    {
+      "key": "lazy-oracle-implementation",
+      "address": "0x96c9a897d116ef660086d3aa67b3af653324ab37",
+      "role": "implementation",
+      "storage": "lazy-oracle",
+      "compilationTarget": "contracts/0.8.25/vaults/LazyOracle.sol:LazyOracle",
+      "deploymentDoc": {
+        "line": 87
+      }
+    },
+    {
+      "key": "edf-delegation-factory",
+      "address": "0xd990770eb2b4b6062eddb06892ff179c693b46e6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/DelegationFactory.sol:DelegationFactory",
+      "deploymentDoc": {
+        "line": 91
+      }
+    },
+    {
+      "key": "dao-kernel",
+      "address": "0xb8ffc3cd6e7cf5a098a1c92f48009765b24088dc",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-kernel-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "project:/contracts/kernel/KernelProxy.sol:KernelProxy",
+      "deploymentDoc": {
+        "line": 95
+      }
+    },
+    {
+      "key": "dao-ldo-token",
+      "address": "0x5a98fcbea516cf06857215779fd812ca3bef1b32",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "MiniMeToken.sol:MiniMeToken",
+      "deploymentDoc": {
+        "line": 96
+      }
+    },
+    {
+      "key": "dao-aragon-voting",
+      "address": "0x2e59a20f205bb85a89c53f1936454680651e618e",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-aragon-voting-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 97
+      }
+    },
+    {
+      "key": "dao-aragon-token-manager",
+      "address": "0xf73a1260d222f447210581ddf212d915c09a3249",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-aragon-token-manager-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "project:/contracts/apps/AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 98
+      }
+    },
+    {
+      "key": "dao-aragon-finance",
+      "address": "0xb9e5cbb9ca5b0d659238807e84d0176930753d86",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-aragon-finance-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 99
+      }
+    },
+    {
+      "key": "dao-aragon-agent",
+      "address": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-aragon-agent-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 100
+      }
+    },
+    {
+      "key": "dao-aragon-acl",
+      "address": "0x9895f0f17cc1d1891b6f18ee0b483b6f221b37bb",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-aragon-acl-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 101
+      }
+    },
+    {
+      "key": "dao-evmscriptregistry",
+      "address": "0x853cc0d5917f49b57b8e9f89e491f5e18919093a",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-evmscriptregistry-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "AppProxyPinned.sol:AppProxyPinned",
+      "deploymentDoc": {
+        "line": 102
+      }
+    },
+    {
+      "key": "dao-aragon-pm",
+      "address": "0x0cb113890b04b49455dfe06554e2d784598a29c9",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-aragon-pm-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 103
+      }
+    },
+    {
+      "key": "dao-voting-repo",
+      "address": "0x4ee3118e3858e8d7164a634825bfe0f73d99c792",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-voting-repo-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "@aragon/os/contracts/apps/AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 104
+      }
+    },
+    {
+      "key": "dao-lido-app-repo",
+      "address": "0xf5dc67e54fc96f993cd06073f71ca732c1e654b1",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-voting-repo-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "@aragon/os/contracts/apps/AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 105
+      }
+    },
+    {
+      "key": "dao-node-operators-registry-repo",
+      "address": "0x0d97e876ad14db2b183cfeeb8aa1a5c788eb1831",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-voting-repo-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "@aragon/os/contracts/apps/AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 106
+      }
+    },
+    {
+      "key": "dao-simple-dvt-repo",
+      "address": "0x2325b0a607808de42d918db07f925ffccfbb2968",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "dao-voting-repo-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "@aragon/os/contracts/apps/AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 107
+      }
+    },
+    {
+      "key": "dao-reserve-fund",
+      "address": "0x8b3f33234abd88493c0cd28de33d583b70bede35",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "InsuranceFund.sol:InsuranceFund",
+      "deploymentDoc": {
+        "line": 108
+      }
+    },
+    {
+      "key": "dg-emergency-protected-timelock",
+      "address": "0xce0425301c85c5ea2a0873a2dee44d78e02d2316",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/EmergencyProtectedTimelock.sol:EmergencyProtectedTimelock",
+      "deploymentDoc": {
+        "line": 112
+      }
+    },
+    {
+      "key": "dg-admin-executor",
+      "address": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/Executor.sol:Executor",
+      "deploymentDoc": {
+        "line": 115
+      }
+    },
+    {
+      "key": "dg-dual-governance",
+      "address": "0xc1db28b3301331277e307fdcff8de28242a4486e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/DualGovernance.sol:DualGovernance",
+      "deploymentDoc": {
+        "line": 116
+      }
+    },
+    {
+      "key": "dg-dual-governance-config-provider",
+      "address": "0xa1692af6fdfdd1030e4e9c4bc429986fa64cb5ef",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ImmutableDualGovernanceConfigProvider.sol:ImmutableDualGovernanceConfigProvider",
+      "deploymentDoc": {
+        "line": 117
+      }
+    },
+    {
+      "key": "dg-emergency-governance",
+      "address": "0x553337946f2fab8911774b20025fa776b76a7cce",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/TimelockedGovernance.sol:TimelockedGovernance",
+      "deploymentDoc": {
+        "line": 118
+      }
+    },
+    {
+      "key": "dg-veto-signaling-escrow-implementation",
+      "address": "0xd6a67636c05beb5b4a5c90d408b03a63c4e39426",
+      "role": "direct contract",
+      "storage": "Veto Signaling Escrow instance 0x165813a31446a98c84e20dda8c101bb3c8228e1c (EIP-1167 clone, DELEGATECALL)",
+      "compilationTarget": "contracts/Escrow.sol:Escrow",
+      "deploymentDoc": {
+        "line": 120
+      },
+      "routingNote": "Master copy of the Veto Signaling Escrow: the instance 0x165813a3... is an EIP-1167 minimal proxy whose runtime embeds this address; DualGovernance creates a new clone for each rage quit."
+    },
+    {
+      "key": "dg-reseal-manager",
+      "address": "0x7914b5a1539b97bd0bbd155757f25fd79a522d24",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ResealManager.sol:ResealManager",
+      "deploymentDoc": {
+        "line": 121
+      }
+    },
+    {
+      "key": "dg-tiebreaker-core-committee",
+      "address": "0xf65614d73952be91ce0ae7dd9cff25ba15bee2f5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/committees/TiebreakerCoreCommittee.sol:TiebreakerCoreCommittee",
+      "deploymentDoc": {
+        "line": 123
+      }
+    },
+    {
+      "key": "dg-builders-sub-committee",
+      "address": "0x3d3ba54d54bbff40f2dfa2a8e27bd4de3dab2951",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/committees/TiebreakerSubCommittee.sol:TiebreakerSubCommittee",
+      "deploymentDoc": {
+        "line": 125
+      }
+    },
+    {
+      "key": "dg-node-operators-sub-committee",
+      "address": "0xdbfa0b8a15a503f25224fca5f84a3853230a715c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/committees/TiebreakerSubCommittee.sol:TiebreakerSubCommittee",
+      "deploymentDoc": {
+        "line": 126
+      }
+    },
+    {
+      "key": "dg-ethereum-ecosystem-sub-committee",
+      "address": "0xbf048f2111497b6df5e062811f5fc422804d4bae",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/committees/TiebreakerSubCommittee.sol:TiebreakerSubCommittee",
+      "deploymentDoc": {
+        "line": 127
+      }
+    },
+    {
+      "key": "dg-time-constraints",
+      "address": "0x2a30f5ac03187674553024296bed35aa49749dda",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "scripts/launch/TimeConstraints.sol:TimeConstraints",
+      "deploymentDoc": {
+        "line": 128
+      }
+    },
+    {
+      "key": "circuit-breaker",
+      "address": "0x6019cb557978296ba3c08a7b73225c0975dfb2f7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/CircuitBreaker.sol:CircuitBreaker",
+      "deploymentDoc": {
+        "line": 132
+      }
+    },
+    {
+      "key": "token-rate-notifier",
+      "address": "0xbe05d12fd10919f1881125006523452f6aff791b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/0.8.9/TokenRateNotifier.sol:TokenRateNotifier",
+      "deploymentDoc": {
+        "line": 174
+      }
+    },
+    {
+      "key": "nor-node-operators-registry",
+      "address": "0x55032650b14df07b85bf18a3a3ec8e0af2e028d5",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nor-node-operators-registry-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 180
+      }
+    },
+    {
+      "key": "nor-node-operators-registry-implementation",
+      "address": "0x6828b023e737f96b168acd0b5c6351971a4f81ae",
+      "role": "implementation",
+      "storage": "nor-node-operators-registry",
+      "compilationTarget": "contracts/0.4.24/nos/NodeOperatorsRegistry.sol:NodeOperatorsRegistry",
+      "deploymentDoc": {
+        "line": 181
+      },
+      "routingNote": "Implementation shared by 2 proxies: nor-node-operators-registry, sdvt-node-operators-registry. Storage is per proxy; the first is named as storage."
+    },
+    {
+      "key": "sdvt-node-operators-registry",
+      "address": "0xae7b191a31f627b4eb1d4dac64eab9976995b433",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nor-node-operators-registry-implementation",
+      "proxyKind": "aragon-app",
+      "compilationTarget": "AppProxyUpgradeable.sol:AppProxyUpgradeable",
+      "deploymentDoc": {
+        "line": 185
+      }
+    },
+    {
+      "key": "csm-permissionlessgate",
+      "address": "0xb8cd8f059ad7a5db8cafde34aab007317f7156c8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/PermissionlessGate.sol:PermissionlessGate",
+      "deploymentDoc": {
+        "line": 191
+      }
+    },
+    {
+      "key": "csm-vettedgate-identified-community-stakers-gate",
+      "address": "0xb314d4a76c457c93150d308787939063f4cc67e0",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm-vettedgate-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 192
+      }
+    },
+    {
+      "key": "csm-vettedgate-identified-dvt-cluster-gate",
+      "address": "0xa12760721a72a7199ab38059da6690b9cd4ed7b8",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm-vettedgate-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 193
+      }
+    },
+    {
+      "key": "csm-vettedgate-implementation",
+      "address": "0x66adb8b3f58d3dfdf6badb595e41f19e947e5c14",
+      "role": "implementation",
+      "storage": "csm-vettedgate-identified-community-stakers-gate",
+      "compilationTarget": "src/VettedGate.sol:VettedGate",
+      "deploymentDoc": {
+        "line": 194
+      },
+      "routingNote": "Implementation shared by 2 proxies: csm-vettedgate-identified-community-stakers-gate, csm-vettedgate-identified-dvt-cluster-gate. Storage is per proxy; the first is named as storage."
+    },
+    {
+      "key": "csm-csmodule",
+      "address": "0xda7de2ecddfccc6c3af10108db212acbbf9ea83f",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm-csmodule-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 195
+      }
+    },
+    {
+      "key": "csm-csmodule-implementation",
+      "address": "0x63992a86f009fcc796a8369feefb68880aef4e3a",
+      "role": "implementation",
+      "storage": "csm-csmodule",
+      "compilationTarget": "src/CSModule.sol:CSModule",
+      "deploymentDoc": {
+        "line": 196
+      }
+    },
+    {
+      "key": "csm-accounting",
+      "address": "0x4d72bff1beac69925f8bd12526a39baab069e5da",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm-accounting-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 197
+      }
+    },
+    {
+      "key": "csm-accounting-implementation",
+      "address": "0xe768572cc5ae5c698345c59288d871a949ea8bd3",
+      "role": "implementation",
+      "storage": "csm-accounting",
+      "compilationTarget": "src/Accounting.sol:Accounting",
+      "deploymentDoc": {
+        "line": 198
+      }
+    },
+    {
+      "key": "csm-parametersregistry",
+      "address": "0x9d28ad303c90df524ba960d7a2dac56dcc31e428",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm-parametersregistry-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 199
+      }
+    },
+    {
+      "key": "csm-parametersregistry-implementation",
+      "address": "0x107d287f178cd54792614d7d63c47d8242240bed",
+      "role": "implementation",
+      "storage": "csm-parametersregistry",
+      "compilationTarget": "src/ParametersRegistry.sol:ParametersRegistry",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 200
+      }
+    },
+    {
+      "key": "csm-feedistributor",
+      "address": "0xd99cc66fec647e68294c6477b40fc7e0f6f618d0",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm-feedistributor-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 201
+      }
+    },
+    {
+      "key": "csm-feedistributor-implementation",
+      "address": "0x936da7cdb7eed1084d294e23ea1d7ad72dccfe0e",
+      "role": "implementation",
+      "storage": "csm-feedistributor",
+      "compilationTarget": "src/FeeDistributor.sol:FeeDistributor",
+      "deploymentDoc": {
+        "line": 202
+      }
+    },
+    {
+      "key": "csm-verifier",
+      "address": "0xfce7ab839e55de77730716d05b3553e45ab3a5ba",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Verifier.sol:Verifier",
+      "deploymentDoc": {
+        "line": 203
+      }
+    },
+    {
+      "key": "csm-feeoracle",
+      "address": "0x4d4074628678bd302921c20573eea1ed38ddf7fb",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm-feeoracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 205
+      }
+    },
+    {
+      "key": "csm-feeoracle-implementation",
+      "address": "0xece6e0cde61078f76b66ef0c338a6875e5d01f79",
+      "role": "implementation",
+      "storage": "csm-feeoracle",
+      "compilationTarget": "src/FeeOracle.sol:FeeOracle",
+      "deploymentDoc": {
+        "line": 206
+      }
+    },
+    {
+      "key": "csm-hashconsensus",
+      "address": "0x71093eff8d8599b5fa340d665ad60fa7c80688e4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/lib/base-oracle/HashConsensus.sol:HashConsensus",
+      "deploymentDoc": {
+        "line": 207
+      }
+    },
+    {
+      "key": "csm-validatorstrikes",
+      "address": "0xaa328816027f2d32b9f56d190bc9fa4a5c07637f",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm-validatorstrikes-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 208
+      }
+    },
+    {
+      "key": "csm-validatorstrikes-implementation",
+      "address": "0xd25e7c3923d2e68c325980b0e15ed20d62b2691f",
+      "role": "implementation",
+      "storage": "csm-validatorstrikes",
+      "compilationTarget": "src/ValidatorStrikes.sol:ValidatorStrikes",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 209
+      }
+    },
+    {
+      "key": "csm-ejector",
+      "address": "0x610b517d380f287c239c93f8ef6ffbd567aa4ba5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Ejector.sol:Ejector",
+      "deploymentDoc": {
+        "line": 210
+      }
+    },
+    {
+      "key": "csm-exitpenalties",
+      "address": "0x06cd61045f958a209a0f8d746e103ecc625f4193",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm-exitpenalties-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 211
+      }
+    },
+    {
+      "key": "csm-exitpenalties-implementation",
+      "address": "0xa5b9e96e951089e629ab0834aeaf242a81394ea0",
+      "role": "implementation",
+      "storage": "csm-exitpenalties",
+      "compilationTarget": "src/ExitPenalties.sol:ExitPenalties",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 212
+      }
+    },
+    {
+      "key": "csm-vettedgatefactory",
+      "address": "0xc0f110af6ea9119037a71c84d14506a22ae43dde",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/MerkleGateFactory.sol:MerkleGateFactory",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 214
+      }
+    },
+    {
+      "key": "csm-assetrecovererlib",
+      "address": "0x37ada408ae3c3992953688e2ccb9ee7a3dfda902",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/AssetRecovererLib.sol:AssetRecovererLib",
+      "deploymentDoc": {
+        "line": 216
+      }
+    },
+    {
+      "key": "csm-bondcurveslib",
+      "address": "0xc4511d09639e5e174506083443da230d39196323",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/BondCurvesLib.sol:BondCurvesLib",
+      "deploymentDoc": {
+        "line": 217
+      }
+    },
+    {
+      "key": "csm-depositqueueops",
+      "address": "0xb430aa6c70a352c2aac9813ae049a210db11ab41",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/DepositQueueOps.sol:DepositQueueOps",
+      "deploymentDoc": {
+        "line": 218
+      }
+    },
+    {
+      "key": "csm-generalpenalty",
+      "address": "0xf05545ed71c60bbba6e73b6b70b15d4f5f22c0f4",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/GeneralPenaltyLib.sol:GeneralPenalty",
+      "deploymentDoc": {
+        "line": 219
+      }
+    },
+    {
+      "key": "csm-noaddresses",
+      "address": "0x9d9c8799189c797f6e2da74f71adf84492ada7d3",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/NOAddresses.sol:NOAddresses",
+      "deploymentDoc": {
+        "line": 220
+      }
+    },
+    {
+      "key": "csm-nodeoperatorops",
+      "address": "0xdd42ee5d54a1822021782f3f455bb99fbc19499a",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/NodeOperatorOps.sol:NodeOperatorOps",
+      "deploymentDoc": {
+        "line": 221
+      }
+    },
+    {
+      "key": "csm-staketracker",
+      "address": "0xbb6e4db18182d45038f91b9f1195291c206fd8d2",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/StakeTracker.sol:StakeTracker",
+      "deploymentDoc": {
+        "line": 222
+      }
+    },
+    {
+      "key": "csm-topupqueueops",
+      "address": "0xda104f5f2a18405fc7ccd6e0a7feb5b824843606",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/TopUpQueueOps.sol:TopUpQueueOps",
+      "deploymentDoc": {
+        "line": 223
+      }
+    },
+    {
+      "key": "csm-withdrawnvalidatorlib",
+      "address": "0x3bf9674f062af9ba94fdae9fcdf2d0001fff0a3a",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/WithdrawnValidatorLib.sol:WithdrawnValidatorLib",
+      "deploymentDoc": {
+        "line": 224
+      }
+    },
+    {
+      "key": "csm-dvt-cluster-curve-setup",
+      "address": "0x711985e069f4d702e0457c0dacade3d3894ce4e3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/utils/OneShotCurveSetup.sol:OneShotCurveSetup",
+      "deploymentDoc": {
+        "line": 228
+      }
+    },
+    {
+      "key": "csm02-permissionlessgate",
+      "address": "0x78e36353fe904c3685585d9f3204d4aacb3ad506",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/PermissionlessGate.sol:PermissionlessGate",
+      "deploymentDoc": {
+        "line": 233
+      }
+    },
+    {
+      "key": "csm02-csmodule",
+      "address": "0x792cd25e4ae3578375031fb55e048e163a804f7b",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm02-csmodule-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 234
+      }
+    },
+    {
+      "key": "csm02-csmodule-implementation",
+      "address": "0xf66826cefdd4f163f1e8bfb6c0b6808744264d46",
+      "role": "implementation",
+      "storage": "csm02-csmodule",
+      "compilationTarget": "src/CSModule.sol:CSModule",
+      "deploymentDoc": {
+        "line": 235
+      }
+    },
+    {
+      "key": "csm02-accounting",
+      "address": "0x3696ddd942a9e156f5d4728505d1b9a32dcef900",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm02-accounting-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 236
+      }
+    },
+    {
+      "key": "csm02-accounting-implementation",
+      "address": "0x1e262530c7d142b2d1c113c11778294cc662874c",
+      "role": "implementation",
+      "storage": "csm02-accounting",
+      "compilationTarget": "src/Accounting.sol:Accounting",
+      "deploymentDoc": {
+        "line": 237
+      }
+    },
+    {
+      "key": "csm02-parametersregistry",
+      "address": "0x5352b3d8274933c72dc774dcccd12b7301edbfd7",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm02-parametersregistry-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 238
+      }
+    },
+    {
+      "key": "csm02-parametersregistry-implementation",
+      "address": "0x122e385434eb5dd0a2a1edf7b3b13e369c730e6e",
+      "role": "implementation",
+      "storage": "csm02-parametersregistry",
+      "compilationTarget": "src/ParametersRegistry.sol:ParametersRegistry",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 239
+      }
+    },
+    {
+      "key": "csm02-feedistributor",
+      "address": "0x122cdedd0da630b555050976052c262ea25f8335",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm02-feedistributor-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 240
+      }
+    },
+    {
+      "key": "csm02-feedistributor-implementation",
+      "address": "0x4e939b8c69e53900b2330a8c68e29953118ca1c7",
+      "role": "implementation",
+      "storage": "csm02-feedistributor",
+      "compilationTarget": "src/FeeDistributor.sol:FeeDistributor",
+      "deploymentDoc": {
+        "line": 241
+      }
+    },
+    {
+      "key": "csm02-verifier",
+      "address": "0x69b4c32a43565e768794d41b4a265f86de61b861",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Verifier.sol:Verifier",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 242
+      }
+    },
+    {
+      "key": "csm02-feeoracle",
+      "address": "0x0fb5ec09cc975d8e1af43063e51882798814f311",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm02-feeoracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 244
+      }
+    },
+    {
+      "key": "csm02-feeoracle-implementation",
+      "address": "0x607cbd562f83736bb258fc50b6d0ceb323471ff9",
+      "role": "implementation",
+      "storage": "csm02-feeoracle",
+      "compilationTarget": "src/FeeOracle.sol:FeeOracle",
+      "deploymentDoc": {
+        "line": 245
+      }
+    },
+    {
+      "key": "csm02-hashconsensus",
+      "address": "0xd5a965faab2d02d3cc2286a9da42d09f0f2ae210",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/lib/base-oracle/HashConsensus.sol:HashConsensus",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 246
+      }
+    },
+    {
+      "key": "csm02-validatorstrikes",
+      "address": "0x89bd84481f7679732eaddf7d99d02abd8309df65",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm02-validatorstrikes-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 247
+      }
+    },
+    {
+      "key": "csm02-validatorstrikes-implementation",
+      "address": "0x855ead6778b1162bdb728e4613af852cb2eb73c4",
+      "role": "implementation",
+      "storage": "csm02-validatorstrikes",
+      "compilationTarget": "src/ValidatorStrikes.sol:ValidatorStrikes",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 248
+      }
+    },
+    {
+      "key": "csm02-ejector",
+      "address": "0x2ee500885870b020e84e86a09a5d26d1eeec3e5e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Ejector.sol:Ejector",
+      "deploymentDoc": {
+        "line": 249
+      }
+    },
+    {
+      "key": "csm02-exitpenalties",
+      "address": "0xa96021eff64e8fe927424c77902c56c4f17d10a5",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "csm02-exitpenalties-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 250
+      }
+    },
+    {
+      "key": "csm02-exitpenalties-implementation",
+      "address": "0x5131f7f71c69b25ae320457d5543ae0a26e4a7c2",
+      "role": "implementation",
+      "storage": "csm02-exitpenalties",
+      "compilationTarget": "src/ExitPenalties.sol:ExitPenalties",
+      "deploymentDoc": {
+        "line": 251
+      }
+    },
+    {
+      "key": "cmv2-curatedgate-professional-operator-gate",
+      "address": "0x6093efa6b5e2ff3be54d1c895c9dea932805c49f",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-curatedgate-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 266
+      }
+    },
+    {
+      "key": "cmv2-curatedgate-professional-trusted-operator-gate",
+      "address": "0x8c002c6ee10cf8adb78d1f9eb2e134fdaf8a7c1a",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-curatedgate-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 267
+      }
+    },
+    {
+      "key": "cmv2-curatedgate-public-good-operator-gate",
+      "address": "0x207798e6fd1aa7ee8a63782a64c959cd6727b78c",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-curatedgate-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 268
+      }
+    },
+    {
+      "key": "cmv2-curatedgate-decentralization-operator-gate",
+      "address": "0xef273ca4a21ba7b414ae3c9f9b443038cb133f72",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-curatedgate-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 269
+      }
+    },
+    {
+      "key": "cmv2-curatedgate-extra-effort-operator-gate",
+      "address": "0x3bbbb175f7f07954de00052b20e1c5572223f24d",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-curatedgate-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 270
+      }
+    },
+    {
+      "key": "cmv2-curatedgate-intra-operator-dvt-cluster-gate",
+      "address": "0x86a8d4e0db5938d21d98047544668fccb1a9adc8",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-curatedgate-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 271
+      }
+    },
+    {
+      "key": "cmv2-curatedgate-intra-operator-dvt-cluster-plus-gate",
+      "address": "0x773933f9db8964a17d62fb808f2ec7a2de4247cc",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-curatedgate-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 272
+      }
+    },
+    {
+      "key": "cmv2-curatedgate-implementation",
+      "address": "0x3cb948fd454ad6b20de67633f25dcbdbeaa0e849",
+      "role": "implementation",
+      "storage": "cmv2-curatedgate-professional-operator-gate",
+      "compilationTarget": "src/CuratedGate.sol:CuratedGate",
+      "deploymentDoc": {
+        "line": 273
+      },
+      "routingNote": "Implementation shared by 7 proxies: cmv2-curatedgate-professional-operator-gate, cmv2-curatedgate-professional-trusted-operator-gate, cmv2-curatedgate-public-good-operator-gate, cmv2-curatedgate-decentralization-operator-gate, cmv2-curatedgate-extra-effort-operator-gate, cmv2-curatedgate-intra-operator-dvt-cluster-gate, cmv2-curatedgate-intra-operator-dvt-cluster-plus-gate. Storage is per proxy; the first is named as storage."
+    },
+    {
+      "key": "cmv2-curatedmodule",
+      "address": "0xda5f930ce326eb5205085d66c72a4e79d60cb8c1",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-curatedmodule-implementation-active",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 274
+      }
+    },
+    {
+      "key": "cmv2-curatedmodule-implementation-active",
+      "address": "0x959fc67fe53c8a6c7a1aed73430aa07a36ed9337",
+      "role": "implementation",
+      "storage": "cmv2-curatedmodule",
+      "compilationTarget": "src/CuratedModule.sol:CuratedModule",
+      "deploymentDoc": {
+        "line": 275
+      }
+    },
+    {
+      "key": "cmv2-curatedmodule-implementation-proposed",
+      "address": "0x02befd784c6c382a021774472563671ae23980c0",
+      "role": "direct contract",
+      "deploymentState": "proposed",
+      "storage": "self",
+      "compilationTarget": "src/CuratedModule.sol:CuratedModule",
+      "deploymentDoc": {
+        "line": 276
+      },
+      "routingNote": "Proposed CuratedModule implementation (docs: \"[proposed]\"); at the pinned block the CuratedModule proxy still names 0x959fc67f...."
+    },
+    {
+      "key": "cmv2-metaregistry",
+      "address": "0xa64b339eebd3dc3de848298b6a140955932901d8",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-metaregistry-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 277
+      }
+    },
+    {
+      "key": "cmv2-metaregistry-implementation",
+      "address": "0x6d852907463496622bb5fe5bc55cc30c4682e10e",
+      "role": "implementation",
+      "storage": "cmv2-metaregistry",
+      "compilationTarget": "src/MetaRegistry.sol:MetaRegistry",
+      "sourceRegistry": "blockscout",
+      "deploymentDoc": {
+        "line": 278
+      }
+    },
+    {
+      "key": "cmv2-accounting",
+      "address": "0x2f91e3a8c5d6593bf4f8403fcfeccd62df59f6f6",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-accounting-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 279
+      }
+    },
+    {
+      "key": "cmv2-accounting-implementation",
+      "address": "0xb41f5d2721906b3be4fc7ae08261266c801076c2",
+      "role": "implementation",
+      "storage": "cmv2-accounting",
+      "compilationTarget": "src/Accounting.sol:Accounting",
+      "deploymentDoc": {
+        "line": 280
+      }
+    },
+    {
+      "key": "cmv2-parametersregistry",
+      "address": "0xffc1c5d59ceac6f6c27e701f04a70cb50474607c",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-parametersregistry-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 281
+      }
+    },
+    {
+      "key": "cmv2-parametersregistry-implementation",
+      "address": "0xff419bbbc5f44d46547079922a88d691886d192a",
+      "role": "implementation",
+      "storage": "cmv2-parametersregistry",
+      "compilationTarget": "src/ParametersRegistry.sol:ParametersRegistry",
+      "deploymentDoc": {
+        "line": 282
+      }
+    },
+    {
+      "key": "cmv2-feedistributor",
+      "address": "0x367d23c756599c20dcc8d6943f4976e8f88d60d7",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-feedistributor-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 283
+      }
+    },
+    {
+      "key": "cmv2-feedistributor-implementation",
+      "address": "0x7c8fee1dcc95df60fc9b5be7603c28eb3af16753",
+      "role": "implementation",
+      "storage": "cmv2-feedistributor",
+      "compilationTarget": "src/FeeDistributor.sol:FeeDistributor",
+      "deploymentDoc": {
+        "line": 284
+      }
+    },
+    {
+      "key": "cmv2-verifier",
+      "address": "0xc392f457960f1b13ebaf1aa6c065479dd507e1e3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Verifier.sol:Verifier",
+      "deploymentDoc": {
+        "line": 285
+      }
+    },
+    {
+      "key": "cmv2-feeoracle",
+      "address": "0x8eefcdbd984c30e472bcbf545783d051cb5114e5",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-feeoracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 287
+      }
+    },
+    {
+      "key": "cmv2-feeoracle-implementation",
+      "address": "0x16804084408b6caad10046f49ad421cba56c0b5e",
+      "role": "implementation",
+      "storage": "cmv2-feeoracle",
+      "compilationTarget": "src/FeeOracle.sol:FeeOracle",
+      "deploymentDoc": {
+        "line": 288
+      }
+    },
+    {
+      "key": "cmv2-hashconsensus",
+      "address": "0x902d64c93f6595339aa46105627a085591051afb",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/lib/base-oracle/HashConsensus.sol:HashConsensus",
+      "deploymentDoc": {
+        "line": 289
+      }
+    },
+    {
+      "key": "cmv2-validatorstrikes",
+      "address": "0xf4618370a1fbf46905b16c10817c8cfad924d6db",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-validatorstrikes-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 290
+      }
+    },
+    {
+      "key": "cmv2-validatorstrikes-implementation",
+      "address": "0x239ee6ab18fb06370ad53ce05097b32208fb0a30",
+      "role": "implementation",
+      "storage": "cmv2-validatorstrikes",
+      "compilationTarget": "src/ValidatorStrikes.sol:ValidatorStrikes",
+      "deploymentDoc": {
+        "line": 291
+      }
+    },
+    {
+      "key": "cmv2-ejector",
+      "address": "0xe181a377a2d2bde9a83f1474bc3db7a412de091e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Ejector.sol:Ejector",
+      "deploymentDoc": {
+        "line": 292
+      }
+    },
+    {
+      "key": "cmv2-exitpenalties",
+      "address": "0x004afb7daa7dea20ebaab75c9f4892c879facce0",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cmv2-exitpenalties-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/lib/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 293
+      }
+    },
+    {
+      "key": "cmv2-exitpenalties-implementation",
+      "address": "0x3766abba4635ee0fc3e6a7eb3ef169fe930df9c2",
+      "role": "implementation",
+      "storage": "cmv2-exitpenalties",
+      "compilationTarget": "src/ExitPenalties.sol:ExitPenalties",
+      "deploymentDoc": {
+        "line": 294
+      }
+    },
+    {
+      "key": "cmv2-curatedgatefactory",
+      "address": "0xdde99d63b352a665d04339d4792e6852ce89d1b7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/MerkleGateFactory.sol:MerkleGateFactory",
+      "deploymentDoc": {
+        "line": 296
+      }
+    },
+    {
+      "key": "cmv2-curateddepositallocator-active",
+      "address": "0xa4fcd4dda0e4a847142e3592c97c77d8b9b3cf5f",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/allocator/CuratedDepositAllocator.sol:CuratedDepositAllocator",
+      "deploymentDoc": {
+        "line": 305
+      }
+    },
+    {
+      "key": "cmv2-curateddepositallocator-proposed",
+      "address": "0x691e8ba3dbf3e2e33a8c5641b15d4d24f3837f37",
+      "role": "linked library",
+      "deploymentState": "proposed",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/allocator/CuratedDepositAllocator.sol:CuratedDepositAllocator",
+      "deploymentDoc": {
+        "line": 306
+      },
+      "routingNote": "Proposed CuratedDepositAllocator (docs: \"[proposed]\"), linked by the proposed CuratedModule implementation 0x02befd78...."
+    },
+    {
+      "key": "withdrawal-queue-erc721-implementation",
+      "address": "0xe42c659dc09109566720ea8b2de186c2be7d94d9",
+      "role": "implementation",
+      "storage": "withdrawal-queue-erc721",
+      "compilationTarget": "contracts/0.8.9/WithdrawalQueueERC721.sol:WithdrawalQueueERC721",
+      "deploymentNote": "Not listed on the docs page: the implementation that the listed proxy 0x889edc2edab5f40e902b864ad4d7ade8e412f9b1 names at block 26392435."
+    },
+    {
+      "key": "dao-kernel-implementation",
+      "address": "0x2b33cf282f867a7ff693a66e11b0fcc5552e4425",
+      "role": "implementation",
+      "storage": "dao-kernel",
+      "compilationTarget": "project:/contracts/kernel/Kernel.sol:Kernel",
+      "deploymentNote": "Not listed on the docs page: the implementation that the listed proxy 0xb8ffc3cd6e7cf5a098a1c92f48009765b24088dc names at block 26392435."
+    },
+    {
+      "key": "dao-aragon-voting-implementation",
+      "address": "0xf165148978fa3ce74d76043f833463c340cfb704",
+      "role": "implementation",
+      "storage": "dao-aragon-voting",
+      "compilationTarget": "contracts/Voting.sol:Voting",
+      "deploymentNote": "Not listed on the docs page: the implementation that the listed proxy 0x2e59a20f205bb85a89c53f1936454680651e618e names at block 26392435."
+    },
+    {
+      "key": "dao-aragon-token-manager-implementation",
+      "address": "0xde3a93028f2283cc28756b3674bd657eafb992f4",
+      "role": "implementation",
+      "storage": "dao-aragon-token-manager",
+      "compilationTarget": "TokenManager.sol:TokenManager",
+      "deploymentNote": "Not listed on the docs page: the implementation that the listed proxy 0xf73a1260d222f447210581ddf212d915c09a3249 names at block 26392435."
+    },
+    {
+      "key": "dao-aragon-finance-implementation",
+      "address": "0x836835289a2e81b66ae5d95b7c8dbc0480dcf9da",
+      "role": "implementation",
+      "storage": "dao-aragon-finance",
+      "compilationTarget": "Finance.sol:Finance",
+      "deploymentNote": "Not listed on the docs page: the implementation that the listed proxy 0xb9e5cbb9ca5b0d659238807e84d0176930753d86 names at block 26392435."
+    },
+    {
+      "key": "dao-aragon-agent-implementation",
+      "address": "0x3a93c17fc82cc33420d1809dda9fb715cc89dd37",
+      "role": "implementation",
+      "storage": "dao-aragon-agent",
+      "compilationTarget": "Agent.sol:Agent",
+      "deploymentNote": "Not listed on the docs page: the implementation that the listed proxy 0x3e40d73eb977dc6a537af587d48316fee66e9c8c names at block 26392435."
+    },
+    {
+      "key": "dao-aragon-acl-implementation",
+      "address": "0x9f3b9198911054b122fdb865f8a5ac516201c339",
+      "role": "implementation",
+      "storage": "dao-aragon-acl",
+      "compilationTarget": "ACL.sol:ACL",
+      "deploymentNote": "Not listed on the docs page: the implementation that the listed proxy 0x9895f0f17cc1d1891b6f18ee0b483b6f221b37bb names at block 26392435."
+    },
+    {
+      "key": "dao-evmscriptregistry-implementation",
+      "address": "0xbf1ce0bc4edaad8e576b3b55e19c4c15cf6999eb",
+      "role": "implementation",
+      "storage": "dao-evmscriptregistry",
+      "compilationTarget": "EVMScriptRegistry.sol:EVMScriptRegistry",
+      "deploymentNote": "Not listed on the docs page: the implementation that the listed proxy 0x853cc0d5917f49b57b8e9f89e491f5e18919093a names at block 26392435."
+    },
+    {
+      "key": "dao-aragon-pm-implementation",
+      "address": "0x83a67f510ccbeb4430753950942f3c7b51ff4656",
+      "role": "implementation",
+      "storage": "dao-aragon-pm",
+      "compilationTarget": "@aragon/os/contracts/apm/APMRegistry.sol:APMRegistry",
+      "deploymentNote": "Not listed on the docs page: the implementation that the listed proxy 0x0cb113890b04b49455dfe06554e2d784598a29c9 names at block 26392435."
+    },
+    {
+      "key": "dao-voting-repo-implementation",
+      "address": "0xa8a358e9bbb9ff60d4b89cbe5b2fe88f98b51b9d",
+      "role": "implementation",
+      "storage": "dao-voting-repo",
+      "compilationTarget": "@aragon/os/contracts/apm/Repo.sol:Repo",
+      "deploymentNote": "Not listed on the docs page: the implementation that the listed proxy 0x4ee3118e3858e8d7164a634825bfe0f73d99c792 names at block 26392435.",
+      "routingNote": "Implementation shared by 4 proxies: dao-voting-repo, dao-lido-app-repo, dao-node-operators-registry-repo, dao-simple-dvt-repo. Storage is per proxy; the first is named as storage."
+    },
+    {
+      "key": "arbitrum-l1-token-gateway",
+      "address": "0x0f25c1dc2a9922304f2eac71dca9b07e310e8e5a",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "arbitrum-l1-token-gateway-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 601
+      }
+    },
+    {
+      "key": "arbitrum-l1-token-gateway-implementation",
+      "address": "0xc4e3ff0b5b106f88fc64c43031be8b076ee9f21c",
+      "role": "implementation",
+      "storage": "arbitrum-l1-token-gateway",
+      "compilationTarget": "contracts/arbitrum/L1ERC20TokenGateway.sol:L1ERC20TokenGateway",
+      "deploymentDoc": {
+        "line": 602
+      }
+    },
+    {
+      "key": "optimism-token-rate-pusher",
+      "address": "0xd54c1c6413caac3477ac14b2a80d5398e3c32ffe",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/optimism/OpStackTokenRatePusher.sol:OpStackTokenRatePusher",
+      "deploymentDoc": {
+        "line": 617
+      }
+    },
+    {
+      "key": "optimism-l1-tokens-bridge",
+      "address": "0x76943c0d61395d8f2edf9060e1533529cae05de6",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "optimism-l1-tokens-bridge-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 618
+      }
+    },
+    {
+      "key": "optimism-l1-tokens-bridge-implementation",
+      "address": "0x168cfea1ad879d7032b3936ef3b0e90790b6b6d4",
+      "role": "implementation",
+      "storage": "optimism-l1-tokens-bridge",
+      "compilationTarget": "contracts/optimism/L1LidoTokensBridge.sol:L1LidoTokensBridge",
+      "deploymentDoc": {
+        "line": 619
+      }
+    },
+    {
+      "key": "base-l1-token-bridge",
+      "address": "0x9de443adc5a411e83f1878ef24c3f52c61571e72",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "base-l1-token-bridge-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 637
+      }
+    },
+    {
+      "key": "base-l1-token-bridge-implementation",
+      "address": "0x313819736457910ac1dd21a712a37f3d7595645a",
+      "role": "implementation",
+      "storage": "base-l1-token-bridge",
+      "compilationTarget": "contracts/optimism/L1ERC20TokenBridge.sol:L1ERC20TokenBridge",
+      "deploymentDoc": {
+        "line": 638
+      }
+    },
+    {
+      "key": "unichain-token-rate-pusher",
+      "address": "0x3f9600439ad97fc6f55c2ac7c118f8fd0595eb74",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/optimism/OpStackTokenRatePusher.sol:OpStackTokenRatePusher",
+      "deploymentDoc": {
+        "line": 717
+      }
+    },
+    {
+      "key": "unichain-l1-tokens-bridge",
+      "address": "0x755610f5be536ad7afbaa7c10f3e938ea3aa1877",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "unichain-l1-tokens-bridge-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "deploymentDoc": {
+        "line": 718
+      }
+    },
+    {
+      "key": "unichain-l1-tokens-bridge-implementation",
+      "address": "0x6078232c54d956c901620fa4590e0f7e37c2b82f",
+      "role": "implementation",
+      "storage": "unichain-l1-tokens-bridge",
+      "compilationTarget": "contracts/optimism/L1LidoTokensBridge.sol:L1LidoTokensBridge",
+      "deploymentDoc": {
+        "line": 719
+      }
+    },
+    {
+      "key": "nor-min-first-allocation-strategy",
+      "address": "0x7e70de6d1877b3711b2beda7ba00013c7142d993",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "contracts/common/lib/MinFirstAllocationStrategy.sol:MinFirstAllocationStrategy",
+      "deploymentNote": "Linked by the NodeOperatorsRegistry implementation 0x6828b023... (Sourcify compilerSettings.libraries, contracts/common/lib/MinFirstAllocationStrategy.sol); not listed on the docs page."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "staking-vault-beacon",
+      "method": "implementation",
+      "expectKey": "staking-vault-implementation"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "0x8b7854488fde088d686ea672b6ba1a5242515f45",
+      "reason": "Emergency activation committee: a Safe multisig (SafeProxy 1.3.0), not Lido code; Safe is its own explorer protocol."
+    },
+    {
+      "item": "0xc7792b3f2b399bb0edf53fecdceceb97fbeb18af",
+      "reason": "Emergency execution committee: a Safe multisig (SafeProxy 1.3.0), not Lido code."
+    },
+    {
+      "item": "0xffe21561251c49adccfad065c94fb4931df49081",
+      "reason": "Reseal committee: a Safe multisig (SafeProxy 1.3.0), not Lido code."
+    },
+    {
+      "item": "0x165813a31446a98c84e20dda8c101bb3c8228e1c",
+      "reason": "Veto Signaling Escrow instance: an EIP-1167 minimal proxy (45-byte runtime 0x363d3d37...) created by DualGovernance; no verified source exists for it on Sourcify or Blockscout. Its code is the Escrow implementation 0xd6a67636..., which is included."
+    },
+    {
+      "item": "Individual stVaults (PinnedBeaconProxy instances) and their Dashboard clones",
+      "reason": "Per-vault. The PinnedBeaconProxy class is one entry (staking-vault-proxy) with the VaultCreated count; Dashboard instances are EIP-1167 clones of the included Dashboard implementation."
+    },
+    {
+      "item": "Linea L1 TokenBridge 0x051f1d88... and its ProxyAdmin (docs: Lido Multichain, Linea, Ethereum part)",
+      "reason": "Linea's canonical bridge (Consensys code shared by every bridged token), not a Lido deployment."
+    },
+    {
+      "item": "BSC Ethereum part: a.DI CrossChainController, CCIP/HyperLane/LayerZero/Wormhole adapters, Wormhole NTT Manager, transceivers and structs libraries",
+      "reason": "Third-party bridge code (BGD a.DI, Wormhole NTT) deployed for wstETH on BSC; outside the user-requested Lido L1 bridge scope (lido-l2 bridges). Left for a follow-up."
+    },
+    {
+      "item": "Easy Track and its factories, Stonks, NEST, CCIP Direct Staking, price feeds, liquidity pools, reward programs, legacy contracts, L2-side contracts",
+      "reason": "Outside the requested scope (core, staking modules, oracles, withdrawals, stVaults, wstETH, Aragon DAO and Dual Governance, L1 bridge side), as in the verification inventory (explorer-verify/out/lido.json inventorySummary.excluded)."
+    },
+    {
+      "item": "GateSeals",
+      "reason": "No GateSeal is on the docs deployed-contracts page, and at block 26,392,435 the 2025 GateSeals hold no pause role on WithdrawalQueue or the Triggerable Withdrawals Gateway (CircuitBreaker does)."
+    }
+  ],
+  "limitations": [
+    "The deployment set is the Ethereum mainnet part of the Lido docs deployed-contracts page at lidofinance/docs 69250e35 (2026-11-10): core, stVaults, consolidation, oracles, EDF, Aragon DAO, Dual Governance, CircuitBreaker, TokenRateNotifier, the staking modules (Curated v1, Simple DVT, CSM, CSM 0x02, Curated v2) and the Lido-owned L1 bridges (Arbitrum, Optimism, Base, Unichain). Implementations the page does not list are read from their proxies at the pinned block.",
+    "16 contracts in the CSM 0x02 and Curated v2 stacks have no Sourcify verification; their source, settings and ABI come from Blockscout verified source (sourceVerification.registry blockscout). The runtime at the pinned block is read from two providers and equals the Blockscout deployed bytecode.",
+    "The MEV Boost Relay Allowed List is Vyper 0.3.6. Vyper has no official checksum list; the release binary is pinned by sha256 in scripts/catalog-sources/lido.json.",
+    "The staking-vault-proxy entry is the PinnedBeaconProxy class: its source and runtime come from one sample vault. The instance count is VaultCreated events of the Staking Vault Factory read from one provider; a vault that pinned its implementation (PinnedBeaconProxy ossification) no longer follows the beacon.",
+    "aragonOS proxies (Lido, Kernel, the DAO apps, the Repos, the NodeOperatorsRegistry modules) keep their implementation in aragonOS storage, not the EIP-1967 slot; implementation() is read from two providers.",
+    {
+      "computed": "library-source-check"
+    },
+    {
+      "computed": "not-included"
+    }
+  ],
+  "supersedes": [
+    {
+      "buildId": "75a076233415bd45347e5e53876f113b8e7ecba87dc890ca501841da5a28e8fb",
+      "dataUrl": "/evidence/catalog/lido-75a076233415bd45.json",
+      "reason": "stETH-only build (2 contracts, 93 functions); superseded by the full Lido V4 mainnet build of 2026-11-21, kept for history"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-05-nexusmutual-iosiro-safe-tracker-2024-01",
+ "origin": {
+  "url": "https://iosiro.com/audits/nexus-mutual-safe-tracker-smart-contract-audit",
+  "publisher": "iosiro (iosiro.com/audits, linked from the Nexus Mutual docs Audits and Security page)",
+  "fetchedAt": "2026-12-05T00:00:00Z",
+  "contentSha256": "192a6ecce27df341066153e6a43dd7cd59a0845e7ff7df9b0c71f7539a97adfb",
+  "etag": null,
+  "contentType": "text/html",
+  "discoveredVia": "https://docs.nexusmutual.io/resources/audits-and-security"
+ },
+ "report": {
+  "title": "Nexus Mutual Safe Tracker Smart Contract Audit",
+  "firmName": "iosiro",
+  "publishedAt": "2024-01-24",
+  "reportUri": "https://iosiro.com/audits/nexus-mutual-safe-tracker-smart-contract-audit"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/NexusMutual/smart-contracts",
+  "reviewedCommit": "47580f2731b968e3804cb7e2a3b754d06162e1a3",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "nexusmutual-iosiro-safe-tracker-2024-01-632ff13395",
+   "kind": "included_contract",
+   "target": "contracts/abstract/MasterAwareV2.sol:MasterAwareV2",
+   "statement": "The report names MasterAwareV2.sol.",
+   "sourceLocation": {
+    "documentSha256": "192a6ecce27df341066153e6a43dd7cd59a0845e7ff7df9b0c71f7539a97adfb",
+    "locator": "page:1;section:Finding location",
+    "page": 1,
+    "quote": "https://github.com/NexusMutual/smart-contracts/blob/47580f2731b968e3804cb7e2a3b754d06162e1a3/contracts/abstract/MasterAwareV2.sol",
+    "quoteSha256": "3c92e0a18f02aace2d34eddcdcd7a5f2f3227ccab3ee364b48b29626959ea3ee"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed file differs from the reviewed file only in import statements, comments, whitespace, pragma or licence."
+  },
+  {
+   "claimId": "nexusmutual-iosiro-safe-tracker-2024-01-cef36a19e8",
+   "kind": "included_contract",
+   "target": "contracts/modules/capital/SafeTracker.sol:SafeTracker",
+   "statement": "The report names SafeTracker.sol.",
+   "sourceLocation": {
+    "documentSha256": "192a6ecce27df341066153e6a43dd7cd59a0845e7ff7df9b0c71f7539a97adfb",
+    "locator": "page:1;section:Scope (Files)",
+    "page": 1,
+    "quote": "<code>PriceFeedOracle.sol</code>, <code>SafeTracker.sol</code>, <code>SwapOperator.sol</code>",
+    "quoteSha256": "51064ef58851336229b901320cf2e348dc1a10330d9970f087d7d72e35d544bf"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "An earlier version was reviewed at nexusmutual/smart-contracts@47580f2731b9 (contracts/modules/capital/SafeTracker.sol; 127 changed lines); a later credited review saw the deployed code, so the change is covered: iosiro (Nexus Mutual Protocol Upgrade Smart Contract Audit)."
+  },
+  {
+   "claimId": "nexusmutual-iosiro-safe-tracker-2024-01-eca555b76e",
+   "kind": "included_contract",
+   "target": "contracts/modules/capital/SwapOperator.sol:SwapOperator",
+   "statement": "The report names SwapOperator.sol.",
+   "sourceLocation": {
+    "documentSha256": "192a6ecce27df341066153e6a43dd7cd59a0845e7ff7df9b0c71f7539a97adfb",
+    "locator": "page:1;section:Scope (Files)",
+    "page": 1,
+    "quote": "<code>PriceFeedOracle.sol</code>, <code>SafeTracker.sol</code>, <code>SwapOperator.sol</code>",
+    "quoteSha256": "51064ef58851336229b901320cf2e348dc1a10330d9970f087d7d72e35d544bf"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · an earlier version was reviewed at nexusmutual/smart-contracts@47580f2731b9 (contracts/modules/capital/SwapOperator.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (903 changed lines) and no later review covers the change."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from iosiro (iosiro.com/audits, linked from the Nexus Mutual docs Audits and Security page); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes as reviewed; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-05 (part2lib HTML and Markdown text)"
+ },
+ "publicationState": "candidate"
+}

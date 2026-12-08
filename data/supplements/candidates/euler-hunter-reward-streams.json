@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-euler-hunter-reward-streams",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/euler-xyz/reward-streams/b1b55bf824b48f1ea844a1d4b5942231b111f0b2/audits/Euler%20Hunter%20Security%20report.pdf",
+  "publisher": "euler-xyz",
+  "fetchedAt": "2026-11-21T00:00:00Z",
+  "contentSha256": "03956b8b64f385f3452dc87864b875898ab63912734d84a11fe36bc948459142",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "github:euler-xyz/reward-streams audits/"
+ },
+ "report": {
+  "title": "Euler Reward Streams Security Audit",
+  "firmName": "Hunter Security",
+  "publishedAt": null,
+  "reportUri": "https://raw.githubusercontent.com/euler-xyz/reward-streams/b1b55bf824b48f1ea844a1d4b5942231b111f0b2/audits/Euler%20Hunter%20Security%20report.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": null,
+  "reviewedCommit": "95783173eff4668bb177eeefd9e8a9dc1a44669c",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "fv-euler-hunter-reward-streams-9d13e712a9",
+   "kind": "included_contract",
+   "target": "lib/reward-streams/src/BaseRewardStreams.sol:BaseRewardStreams",
+   "statement": "The report names src/BaseRewardStreams.sol (scope-list).",
+   "sourceLocation": {
+    "documentSha256": "03956b8b64f385f3452dc87864b875898ab63912734d84a11fe36bc948459142",
+    "locator": "page:4;section:Overview: Scope",
+    "page": 4,
+    "quote": "src/BaseRewardStreams.sol",
+    "quoteSha256": "eac8e79b86698859de4d33c004ce99372cfba6c8c27ca9d8eac4fc7377ce4c04"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "fv-euler-hunter-reward-streams-4d2dfe2c07",
+   "kind": "included_contract",
+   "target": "lib/reward-streams/src/interfaces/IRewardStreams.sol:IRewardStreams",
+   "statement": "The report names src/interfaces/IRewardStreams.sol (scope-list).",
+   "sourceLocation": {
+    "documentSha256": "03956b8b64f385f3452dc87864b875898ab63912734d84a11fe36bc948459142",
+    "locator": "page:4;section:Overview: Scope",
+    "page": 4,
+    "quote": "src/interfaces/IRewardStreams.sol",
+    "quoteSha256": "8ab8fde09d42670caadda8cdb15e934e354d18d0f8ba2f798eb8fcee2dc67c71"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "codeMatch compares 967c73de10, the commit the report states that is closest to the deployed file (12 normalized statements differ); 95783173 is the latest reviewed commit holding it."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the project's GitHub audits folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Reviewed commits are taken from the report text (or the repository's audit tag) and resolved in the repository; each binding compares the deployed file with the file at that commit.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-21 (pypdf)"
+ },
+ "publicationState": "candidate"
+}

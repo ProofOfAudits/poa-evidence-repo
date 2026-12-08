@@ -1,0 +1,1310 @@
+{
+  "id": "infinifi",
+  "name": "infiniFi",
+  "version": "infiniFi protocol (iUSD, siUSD, liUSD) · Ethereum · contracts live at the pinned block",
+  "deploymentSource": "https://github.com/InfiniFi-Labs/infinifi-protocol/blob/1473eb221324dcf77977d9a19a5c168ffdd508f5/deployment/configuration/addresses.1.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-infinifi-2026-12-06.json",
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "InfiniFi-Labs/infinifi-protocol",
+    "commit": "1473eb221324dcf77977d9a19a5c168ffdd508f5",
+    "file": "deployment/configuration/addresses.1.json",
+    "sha256": "35fdb843eb3c0ae83c9ad7171d00bc746793714113c6961b0158c6eeb8f1e64c",
+    "url": "https://github.com/InfiniFi-Labs/infinifi-protocol/blob/1473eb221324dcf77977d9a19a5c168ffdd508f5/deployment/configuration/addresses.1.json"
+  },
+  "reportSummary": "reports/infinifi-cantina-pr224-2025-11.summary.json",
+  "reportBindingPath": "(?!)",
+  "libraryInternalSelfCalls": true,
+  "contracts": [
+    {
+      "key": "infinifi-core",
+      "address": "0xF6d48735EcCf12bDC1DF2674b1ce3fcb3bD25490",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/core/InfiniFiCore.sol:InfiniFiCore",
+      "deployments": {
+        "pointer": "/68/addr"
+      },
+      "deploymentNote": "Listed as CORE in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 68; sha256 35fdb843…f1e64c) and as \"Core\" on the infiniFi docs Contract Addresses page (https://docs.infinifi.xyz/dev-docs/contracts.md, Markdown copy read 2026-12-06, sha256 578e8772…7bafa4). InfiniFiCore, the access-control registry every infiniFi contract reads (core()). Not upgradeable."
+    },
+    {
+      "key": "infinifi-timelock",
+      "address": "0x4B174afbeD7b98BA01F50E36109EEE5e6d327c32",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/governance/Timelock.sol:Timelock",
+      "deployments": {
+        "pointer": "/69/addr"
+      },
+      "deploymentNote": "Listed as TIMELOCK_SHORT in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 69; sha256 35fdb843…f1e64c) and as \"Timelock (Short)\" on the infiniFi docs Contract Addresses page (https://docs.infinifi.xyz/dev-docs/contracts.md, Markdown copy read 2026-12-06, sha256 578e8772…7bafa4). It holds the Core role PROTOCOL_PARAMETERS (and FARM_MANAGER, MANUAL_REBALANCER, ORACLE_MANAGER) at the pinned block (InfiniFiCore.getRoleMembers, two providers). This entry is the short timelock; the long timelock is the same source.",
+      "sameSource": [
+        {
+          "address": "0x3D18480CC32B6AB3B833dCabD80E76CfD41c48a9",
+          "note": "TIMELOCK_LONG (addresses.1.json entry 70); holds GOVERNOR, PAUSE, PROTOCOL_PARAMETERS and MINOR_ROLES_MANAGER at the pinned block"
+        }
+      ],
+      "routingNote": "infiniFi Timelock (OpenZeppelin TimelockController subclass). The same verified source, compiler and settings are deployed at 2 addresses (short and long delay); this entry is the short timelock."
+    },
+    {
+      "key": "infinifi-farm-registry",
+      "address": "0xF5f2718708f471e43968271956CC01aaA8c46119",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/FarmRegistry.sol:FarmRegistry",
+      "deployments": {
+        "pointer": "/72/addr"
+      },
+      "deploymentNote": "Listed as FARM_REGISTRY in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 72; sha256 35fdb843…f1e64c) and as \"Farm Registry\" on the infiniFi docs Contract Addresses page (https://docs.infinifi.xyz/dev-docs/contracts.md, Markdown copy read 2026-12-06, sha256 578e8772…7bafa4). Accounting.farmRegistry() names it at the pinned block."
+    },
+    {
+      "key": "infinifi-manual-rebalancer",
+      "address": "0x5fEaad299BF772505e79250Ec58E28fdfdc52777",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/movement/ManualRebalancer.sol:ManualRebalancer",
+      "deployments": {
+        "pointer": "/74/addr"
+      },
+      "deploymentNote": "Listed as MANUAL_REBALANCER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 74; sha256 35fdb843…f1e64c). It holds the Core role FARM_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers). (The docs page lists the earlier ManualRebalancer 0x160300d5…, which holds no Core role at the pinned block.)"
+    },
+    {
+      "key": "infinifi-receipt-token",
+      "address": "0x48f9e38f3070AD8945DFEae3FA70987722E3D89c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/tokens/ReceiptToken.sol:ReceiptToken",
+      "deployments": {
+        "pointer": "/75/addr"
+      },
+      "deploymentNote": "Listed as RECEIPT_TOKEN in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 75; sha256 35fdb843…f1e64c) and as \"iUSD (Receipt Token)\" on the infiniFi docs Contract Addresses page (https://docs.infinifi.xyz/dev-docs/contracts.md, Markdown copy read 2026-12-06, sha256 578e8772…7bafa4). iUSD, the receipt token; MintController.receiptToken() names it at the pinned block."
+    },
+    {
+      "key": "infinifi-staked-token",
+      "address": "0xDBDC1Ef57537E34680B898E1FEBD3D68c7389bCB",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/tokens/StakedToken.sol:StakedToken",
+      "deployments": {
+        "pointer": "/76/addr"
+      },
+      "deploymentNote": "Listed as STAKED_TOKEN in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 76; sha256 35fdb843…f1e64c) and as \"siUSD (Staked Token)\" on the infiniFi docs Contract Addresses page (https://docs.infinifi.xyz/dev-docs/contracts.md, Markdown copy read 2026-12-06, sha256 578e8772…7bafa4). siUSD (ERC-4626 over iUSD); It holds the Core role RECEIPT_TOKEN_BURNER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-epoch-lib",
+      "address": "0x4e7b4a37cB9d88e555DaEa7503dC942954FF742E",
+      "role": "linked library",
+      "storage": "infinifi-staked-token (DELEGATECALL from the linking contracts)",
+      "compilationTarget": "src/libraries/EpochLib.sol:EpochLib",
+      "linkedByKey": "infinifi-staked-token",
+      "deploymentNote": "Library linked into the infiniFi builds (Sourcify compilerSettings.libraries src/libraries/EpochLib.sol:EpochLib, linked at compile time); StakedToken, LockingController, UnwindingModule, AllocationVoting and the other contracts that call its public functions epoch, nextEpoch and epochToTimestamp DELEGATECALL it. Not listed in addresses.1.json."
+    },
+    {
+      "key": "infinifi-unwinding-module",
+      "address": "0x7092A43aE5407666C78dBEA657a1891f42b3dFcc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/locking/UnwindingModule.sol:UnwindingModule",
+      "deployments": {
+        "pointer": "/98/addr"
+      },
+      "deploymentNote": "Listed as UNWINDING_MODULE in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 98; sha256 35fdb843…f1e64c). LockingController.unwindingModule() names it at the pinned block; It holds the Core role RECEIPT_TOKEN_BURNER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-locking-controller",
+      "address": "0x1d95cC100D6Cd9C7BbDbD7Cb328d99b3D6037fF7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/locking/LockingController.sol:LockingController",
+      "deployments": {
+        "pointer": "/99/addr"
+      },
+      "deploymentNote": "Listed as LOCKING_CONTROLLER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 99; sha256 35fdb843…f1e64c). It holds the Core role RECEIPT_TOKEN_BURNER and LOCKED_TOKEN_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-accounting",
+      "address": "0x7A5C5dbA4fbD0e1e1A2eCDBe752fAe55f6E842B3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/Accounting.sol:Accounting",
+      "deployments": {
+        "pointer": "/100/addr"
+      },
+      "deploymentNote": "Listed as ACCOUNTING in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 100; sha256 35fdb843…f1e64c). MintController.accounting() names it; It holds the Core role ORACLE_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-yield-sharing",
+      "address": "0x90E91f5bfD9a0a4d925BF30b512add8cD2bbAE3b",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "infinifi-yield-sharing-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/104/addr"
+      },
+      "deploymentNote": "Listed as YIELD_SHARING_PROXY in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 104; sha256 35fdb843…f1e64c). OpenZeppelin TransparentUpgradeableProxy; StakedToken.yieldSharing() names it and It holds the Core role RECEIPT_TOKEN_MINTER, RECEIPT_TOKEN_BURNER, ORACLE_MANAGER and FINANCE_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-yield-sharing-implementation",
+      "address": "0x0D5DBF208A9A7540018D204A9A0Ad08A091407E5",
+      "role": "implementation",
+      "storage": "infinifi-yield-sharing",
+      "compilationTarget": "src/finance/YieldSharingV3.sol:YieldSharingV3",
+      "deployments": {
+        "pointer": "/103/addr"
+      },
+      "deploymentNote": "Listed as YIELD_SHARING_V3 in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 103; sha256 35fdb843…f1e64c). YieldSharingV3, the implementation the yield sharing proxy's EIP-1967 slot names at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-yield-vesting-escrow",
+      "address": "0xb5f09d45057576714381c7773c59ba04949437ee",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/YieldSharingV2.sol:YieldVestingEscrow",
+      "deploymentNote": "YieldVestingEscrow (declared in src/finance/YieldSharingV2.sol): the yield sharing proxy's escrow() names it at the pinned block and its owner() is the yield sharing proxy (two providers). Not listed in addresses.1.json."
+    },
+    {
+      "key": "infinifi-allocation-voting",
+      "address": "0x49FA678BB8B2F5F8089493a6f93e1bb8500FF853",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/governance/AllocationVoting.sol:AllocationVoting",
+      "deployments": {
+        "pointer": "/119/addr"
+      },
+      "deploymentNote": "Listed as ALLOCATION_VOTING in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 119; sha256 35fdb843…f1e64c). It holds the Core role TRANSFER_RESTRICTOR at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-mint-controller",
+      "address": "0x49877d937B9a00d50557bdC3D87287b5c3a4C256",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/funding/MintController.sol:MintController",
+      "deployments": {
+        "pointer": "/120/addr"
+      },
+      "deploymentNote": "Listed as MINT_CONTROLLER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 120; sha256 35fdb843…f1e64c). It holds the Core role RECEIPT_TOKEN_MINTER at the pinned block (InfiniFiCore.getRoleMembers, two providers). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-redeem-controller",
+      "address": "0xCb1747E89a43DEdcF4A2b831a0D94859EFeC7601",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/funding/RedeemController.sol:RedeemController",
+      "deployments": {
+        "pointer": "/121/addr"
+      },
+      "deploymentNote": "Listed as REDEEM_CONTROLLER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 121; sha256 35fdb843…f1e64c). It holds the Core role RECEIPT_TOKEN_BURNER at the pinned block (InfiniFiCore.getRoleMembers, two providers). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-after-mint-hook",
+      "address": "0xa5E274E6c2AbBd30E3A94e1A2dF7e6F5944797a8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/movement/AfterMintHook.sol:AfterMintHook",
+      "deployments": {
+        "pointer": "/124/addr"
+      },
+      "deploymentNote": "Listed as AFTER_MINT_HOOK in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 124; sha256 35fdb843…f1e64c). MintController.afterMintHook() names it; It holds the Core role FARM_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-before-redeem-hook",
+      "address": "0x4b2bFe49829dE3632449928507452EE667f61395",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/movement/BeforeRedeemHook.sol:BeforeRedeemHook",
+      "deployments": {
+        "pointer": "/125/addr"
+      },
+      "deploymentNote": "Listed as BEFORE_REDEEM_HOOK in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 125; sha256 35fdb843…f1e64c). RedeemController.beforeRedeemHook() names it; It holds the Core role FARM_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-gateway",
+      "address": "0x3f04b65Ddbd87f9CE0A2e7Eb24d80e7fb87625b5",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "infinifi-gateway-implementation",
+      "proxyKind": "eip1967",
+      "deployments": {
+        "pointer": "/128/addr"
+      },
+      "deploymentNote": "Listed as GATEWAY_PROXY in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 128; sha256 35fdb843…f1e64c) and as \"Gateway V1\" on the infiniFi docs Contract Addresses page (https://docs.infinifi.xyz/dev-docs/contracts.md, Markdown copy read 2026-12-06, sha256 578e8772…7bafa4). OpenZeppelin TransparentUpgradeableProxy, the user entry point; It holds the Core role ENTRY_POINT and BRIDGE_INITIATOR at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-gateway-implementation",
+      "address": "0x750136aC021a7149F0EE38141d0bA920Cca1fC5D",
+      "role": "implementation",
+      "storage": "infinifi-gateway",
+      "compilationTarget": "src/gateway/InfiniFiGatewayV4.sol:InfiniFiGatewayV4",
+      "deployments": {
+        "pointer": "/138/addr"
+      },
+      "deploymentNote": "Listed as GATEWAY_IMPLEMENTATION_V4 in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 138; sha256 35fdb843…f1e64c). InfiniFiGatewayV4, the implementation the gateway proxy's EIP-1967 slot names at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-unstake-and-redeem-helper",
+      "address": "0x4f0122D43aB4893d5977FB0358B73CC178339dFE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/periphery/UnstakeAndRedeemHelper.sol:UnstakeAndRedeemHelper",
+      "deployments": {
+        "pointer": "/130/addr"
+      },
+      "deploymentNote": "Listed as UNSTAKE_AND_REDEEM_HELPER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 130; sha256 35fdb843…f1e64c). User helper: its gateway(), iUSD() and siUSD() name the gateway proxy, iUSD and siUSD at the pinned block."
+    },
+    {
+      "key": "infinifi-emergency-withdrawal",
+      "address": "0xa406aFC7967C63C5c454AD1f0e0dB9a761fe26e9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/movement/EmergencyWithdrawal.sol:EmergencyWithdrawal",
+      "deployments": {
+        "pointer": "/131/addr"
+      },
+      "deploymentNote": "Listed as EMERGENCY_WITHDRAWAL in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 131; sha256 35fdb843…f1e64c). It holds the Core role PAUSE, UNPAUSE and FARM_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-fluid-rewards-claimer",
+      "address": "0xD0ec80032C0da717BD78B9569321D9069365241E",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/governance/FluidRewardsClaimer.sol:FluidRewardsClaimer",
+      "deployments": {
+        "pointer": "/133/addr"
+      },
+      "deploymentNote": "Listed as FLUID_REWARDS_CLAIMER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 133; sha256 35fdb843…f1e64c). It holds the Core role GOVERNOR at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-matured-farm-cleaner",
+      "address": "0x607b5aB25b2ed5575D296a1caFc3A17161D4fa56",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/governance/MaturedFarmCleaner.sol:MaturedFarmCleaner",
+      "deployments": {
+        "pointer": "/167/addr"
+      },
+      "deploymentNote": "Listed as MATURED_FARM_CLEANER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 167; sha256 35fdb843…f1e64c). It holds the Core role PAUSE and PROTOCOL_PARAMETERS at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-oracle-factory",
+      "address": "0xA2b300C5D0e9250F646B20ec924efaD36d19Ed91",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/oracles/OracleFactory.sol:OracleFactory",
+      "deployments": {
+        "pointer": "/191/addr"
+      },
+      "deploymentNote": "Listed as ORACLE_FACTORY in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 191; sha256 35fdb843…f1e64c). It holds the Core role ORACLE_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-migration-controller",
+      "address": "0x5F5403656E4Db95aCcF1064A714B1bcE351839F8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/funding/MigrationController.sol:MigrationController",
+      "deployments": {
+        "pointer": "/216/addr"
+      },
+      "deploymentNote": "Listed as MIGRATION_CONTROLLER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 216; sha256 35fdb843…f1e64c). It holds the Core role ENTRY_POINT and RECEIPT_TOKEN_MINTER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-pl-smoother",
+      "address": "0xC324569141697045B9EdE54B5d4623a691ed57A4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/PLSmoother.sol:PLSmoother",
+      "deployments": {
+        "pointer": "/228/addr"
+      },
+      "deploymentNote": "Listed as PL_SMOOTHER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 228; sha256 35fdb843…f1e64c). It holds the Core role RECEIPT_TOKEN_MINTER and RECEIPT_TOKEN_BURNER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-pl-smoother-helper",
+      "address": "0x215C7fA0E620FCE99Ed4891BCcb7523388b010b8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/PLSmootherHelper.sol:PLSmootherHelper",
+      "deployments": {
+        "pointer": "/229/addr"
+      },
+      "deploymentNote": "Listed as PL_SMOOTHER_HELPER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 229; sha256 35fdb843…f1e64c). It holds the Core role RECEIPT_TOKEN_BURNER and FINANCE_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-rwa-rate-manager",
+      "address": "0x11F6FAb3f4D8635880C3e80cbae8AEF8136D4189",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/RWAEscrowRateManager.sol:RWAEscrowRateManager",
+      "deployments": {
+        "pointer": "/232/addr"
+      },
+      "deploymentNote": "Listed as RWA_RATE_MANAGER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 232; sha256 35fdb843…f1e64c). The keeper() of every RWA escrow of the listed farms at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-assets-checker",
+      "address": "0x16A139dA0405Eb9777aDe4F5F0cc2416E5CD8619",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/periphery/AssetsChecker.sol:AssetsChecker",
+      "deployments": {
+        "pointer": "/192/addr"
+      },
+      "deploymentNote": "Listed as ASSETS_CHECKER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 192; sha256 35fdb843…f1e64c). Keeper helper; its accounting() names Accounting at the pinned block."
+    },
+    {
+      "key": "infinifi-escrow-operations-helper",
+      "address": "0xE62255B9d370e81EC4f96a3b1E4036087eB4871b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/periphery/EscrowOperationsHelper.sol:EscrowOperationsHelper",
+      "deployments": {
+        "pointer": "/193/addr"
+      },
+      "deploymentNote": "Listed as HELPER_ESCROW_OPERATIONS in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 193; sha256 35fdb843…f1e64c). Keeper helper for the RWA escrows (addEscrowAssets, seedEscrowFromFarm and the like)."
+    },
+    {
+      "key": "infinifi-st-vault",
+      "address": "0x0B9B41DE1486bD4131b3D8eEA8d6E54e10Ba6189",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/periphery/STVault.sol:STVault",
+      "deployments": {
+        "pointer": "/211/addr"
+      },
+      "deploymentNote": "Listed as VAULT_7540_ST in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 211; sha256 35fdb843…f1e64c). ERC-7540 vault over siUSD: its gateway() and share() name the gateway proxy and siUSD at the pinned block."
+    },
+    {
+      "key": "infinifi-lpt-vault",
+      "address": "0xa6cc2B925e5cb587a46e9e30b528e0F8bc4ffcCC",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/periphery/LPTVault.sol:LPTVault",
+      "deployments": {
+        "pointer": "/212/addr"
+      },
+      "deploymentNote": "Listed as VAULT_7540_LPT in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 212; sha256 35fdb843…f1e64c). ERC-7540 vault over liUSD-1w: its gateway() and share() name the gateway proxy and liUSD-1w at the pinned block."
+    },
+    {
+      "key": "infinifi-siusdc-vault",
+      "address": "0xBD7C594305c60111470CB83d5871B09F112fD268",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/periphery/SIUSDC.sol:SIUSDC",
+      "deployments": {
+        "pointer": "/213/addr"
+      },
+      "deploymentNote": "Listed as VAULT_4626_SIUSDC in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 213; sha256 35fdb843…f1e64c). ERC-4626 vault (USDC in, siUSD held): its gateway(), iUSD() and siUSD() name the gateway proxy, iUSD and siUSD at the pinned block."
+    },
+    {
+      "key": "infinifi-locked-position-token",
+      "address": "0x12b004719fb632f1E7c010c6F5D6009Fb4258442",
+      "role": "instance class",
+      "storage": "Per-token storage; the sample is liUSD-1w",
+      "compilationTarget": "src/tokens/LockedPositionToken.sol:LockedPositionToken",
+      "instances": {
+        "enumeration": "liusd-tokens"
+      },
+      "deployments": {
+        "pointer": "/85/addr"
+      },
+      "sampleNote": "Sample: liUSD-1w, LockingController.shareToken(1) at the pinned block (Sourcify match). The 13 liUSD tokens are deployments of one LockedPositionToken source that differ only in constructor immutables.",
+      "deploymentNote": "Listed as LOCKED_POSITION_TOKEN_1 in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 85; sha256 35fdb843…f1e64c) and as \"liUSD-1w\" on the infiniFi docs Contract Addresses page (https://docs.infinifi.xyz/dev-docs/contracts.md, Markdown copy read 2026-12-06, sha256 578e8772…7bafa4). The class lists the 13 liUSD tokens of LockingController.shareToken(e) for every e of getEnabledBuckets() at the pinned block (two providers); each member's runtime equals the sample's outside its immutable ranges. Eight members are Sourcify matches; liUSD-5w, -7w, -9w, -10w and -11w are only partially verified on Blockscout and enter through the runtime equality."
+    },
+    {
+      "key": "infinifi-governance-token",
+      "address": "0xf40C07D7cd45F291B93cA674Db66a15C8a98957E",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/tokens/GovernanceToken.sol:GovernanceToken",
+      "deployments": {
+        "pointer": "/77/addr"
+      },
+      "deploymentNote": "Listed as GOVERNANCE_TOKEN in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 77; sha256 35fdb843…f1e64c). INFI, the governance token: the governance LockingController's receiptToken() names it at the pinned block.",
+      "sameSource": [
+        {
+          "address": "0x519b5e0e0976F7B7e89C6309Ac6e41d1eFda911C",
+          "note": "LOCKED_GOVERNANCE_TOKEN_4 (addresses.1.json entry 78); the governance LockingController's shareToken(4) at the pinned block"
+        },
+        {
+          "address": "0x4a0837DcB2d54814C9c2cAe54Ca604d186249513",
+          "note": "LOCKED_GOVERNANCE_TOKEN_8 (addresses.1.json entry 79); the governance LockingController's shareToken(8) at the pinned block"
+        },
+        {
+          "address": "0xb79A796cf79F05145C6Ed27eEA966A4043B9ad86",
+          "note": "LOCKED_GOVERNANCE_TOKEN_13 (addresses.1.json entry 80); the governance LockingController's shareToken(13) at the pinned block"
+        },
+        {
+          "address": "0xba957Ec0A01D1Eb211852E3766e18a2879B98F4D",
+          "note": "LOCKED_GOVERNANCE_TOKEN_26 (addresses.1.json entry 81); the governance LockingController's shareToken(26) at the pinned block"
+        }
+      ],
+      "routingNote": "GovernanceToken: the same verified source, compiler and settings are deployed at 5 addresses (INFI and the four locked INFI tokens of the governance LockingController); this entry is INFI."
+    },
+    {
+      "key": "infinifi-governance-locking-controller",
+      "address": "0x68Afd386D2A882D3aFCBfC1586AE722568052FF6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/locking/LockingController.sol:LockingController",
+      "deployments": {
+        "pointer": "/83/addr"
+      },
+      "deploymentNote": "Listed as GOVERNANCE_LOCKING_CONTROLLER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 83; sha256 35fdb843…f1e64c). It holds the Core role LOCKED_TOKEN_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-governance-unwinding-module",
+      "address": "0xc6738B9F6454bd6ffcD1E5ddb77FFA6E3F9f6a1f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/locking/UnwindingModule.sol:UnwindingModule",
+      "deployments": {
+        "pointer": "/82/addr"
+      },
+      "deploymentNote": "Listed as GOVERNANCE_UNWINDING_MODULE in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 82; sha256 35fdb843…f1e64c). The governance LockingController's unwindingModule() names it at the pinned block."
+    },
+    {
+      "key": "infinifi-farm-liquidation",
+      "address": "0xda40ce7DdDBE7D54A106D32575b2CCF41dDb1A11",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/LiquidationFarm.sol:LiquidationFarm",
+      "deployments": {
+        "pointer": "/231/addr"
+      },
+      "deploymentNote": "Listed as FARM_LIQUIDATION_V2 in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 231; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers). It holds the Core role MANUAL_REBALANCER and FINANCE_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-farm-cap-liquid",
+      "address": "0xAc21B22B5aEb11bc32De4ecF59E4538fCa48b694",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/CapFarm.sol:CapFarm",
+      "deployments": {
+        "pointer": "/239/addr"
+      },
+      "deploymentNote": "Listed as FARM_CAP_LIQUID_V2 in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 239; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-farm-swap",
+      "address": "0x90787c1b99F47EFfEE0db0aB9D4e33CdC3e6bFa7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/SwapFarmV2.sol:SwapFarmV2",
+      "deployments": {
+        "pointer": "/123/addr"
+      },
+      "deploymentNote": "Listed as FARM_SWAP_V2B in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 123; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-farm-silver-senior",
+      "address": "0x79e1B8e45932A7C802eA3dAb3844e5DEa68d971f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/RWAEscrowRouterFarm.sol:RWAEscrowRouterFarm",
+      "deployments": {
+        "pointer": "/249/addr"
+      },
+      "deploymentNote": "Listed as FARM_SILVER_SENIOR in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 249; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-farm-jetstream",
+      "address": "0xf29E7a84de6B5efF82eb31A82FfE9CBB97C16639",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/RWAEscrowRouterFarm.sol:RWAEscrowRouterFarm",
+      "deployments": {
+        "pointer": "/271/addr"
+      },
+      "deploymentNote": "Listed as FARM_JETSTREAM in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 271; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0x92954E6BE8776e390eE365641F2a340BB449c368",
+          "note": "FARM_FASANARA_MFONE (addresses.1.json entry 260); FarmRegistry.getFarms() lists it at the pinned block"
+        }
+      ],
+      "routingNote": "RWAEscrowRouterFarm: the same verified source, compiler and settings are deployed at 2 addresses (Jetstream and Fasanara mF-ONE farms); this entry is the Jetstream farm."
+    },
+    {
+      "key": "infinifi-farm-silver",
+      "address": "0x277FdF6Dc5c53C5c2828188Da84B9593A50884C1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/RWAEscrowFarm.sol:RWAEscrowFarm",
+      "deployments": {
+        "pointer": "/242/addr"
+      },
+      "deploymentNote": "Listed as FARM_SILVER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 242; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-farm-falconx",
+      "address": "0xe919C66475f2F30d285c768853E6B5b23ef181Cf",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/RWAEscrowFarm.sol:RWAEscrowFarm",
+      "deployments": {
+        "pointer": "/226/addr"
+      },
+      "deploymentNote": "Listed as FARM_FALCONX in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 226; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-farm-fasanara-genesisfund",
+      "address": "0x9E5efC5F387D8661C1AFB2469B7EeF6972451852",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/RWAEscrowFarm.sol:RWAEscrowFarm",
+      "deployments": {
+        "pointer": "/220/addr"
+      },
+      "deploymentNote": "Listed as FARM_FASANARA_GENESISFUND in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 220; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-farm-fasanara-mglobal",
+      "address": "0x2fa5E6C5549BEdF98A935Cac3BB4337459c74897",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/RWAEscrowFarm.sol:RWAEscrowFarm",
+      "deployments": {
+        "pointer": "/224/addr"
+      },
+      "deploymentNote": "Listed as FARM_FASANARA_MGLOBAL in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 224; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-farm-aavev3",
+      "address": "0xbFd5FC8DecA3C6128bfCE0FE46c25616811c3580",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/AaveV3Farm.sol:AaveV3Farm",
+      "deployments": {
+        "pointer": "/144/addr"
+      },
+      "deploymentNote": "Listed as FARM_AAVEV3 in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 144; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-farm-prime-broker",
+      "address": "0xfD1Ea12d29B90630b265DBbc6Af88266d1a83dE4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/PrimeBrokerFarm.sol:PrimeBrokerFarm",
+      "deployments": {
+        "pointer": "/233/addr"
+      },
+      "deploymentNote": "Listed as FARM_PRIME_BROKER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 233; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers). It holds the Core role MANUAL_REBALANCER and FINANCE_MANAGER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-farm-spark-susdc",
+      "address": "0xd880D7C5CaFdbE2AEc281250995abF612235e563",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/SparkSUSDCFarm.sol:SparkSUSDCFarm",
+      "deployments": {
+        "pointer": "/179/addr"
+      },
+      "deploymentNote": "Listed as FARM_SPARK_SUSDC_V2 in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 179; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-farm-outland",
+      "address": "0xA7c1DAEAA5D97e1319B4Ff6Cdf658F5C4582A27E",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/integrations/outland/OutlandFarm.sol:OutlandFarm",
+      "deployments": {
+        "pointer": "/259/addr"
+      },
+      "deploymentNote": "Listed as FARM_OUTLAND_MONAD in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 259; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0xbD6c2d1C4809a5D8847FbA3a3cf7d6BDf6b6C3bA",
+          "note": "FARM_OUTLAND_BASE_V2 (addresses.1.json entry 256); FarmRegistry.getFarms() lists it at the pinned block"
+        }
+      ],
+      "routingNote": "OutlandFarm: the same verified source, compiler and settings are deployed at 2 addresses (Monad and Base outland farms); this entry is the Monad farm."
+    },
+    {
+      "key": "infinifi-farm-fxsave",
+      "address": "0x78A31bD6cAca12BdF83F8A608076006C1F58F363",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/FxSaveFarm.sol:FxSaveFarm",
+      "deployments": {
+        "pointer": "/172/addr"
+      },
+      "deploymentNote": "Listed as FARM_FXSAVE in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 172; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-farm-pendle-reusd",
+      "address": "0xe9E44C0A68C49aDe51CdA5e027909C5996B5c71a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/farms/PendleV2FarmV3.sol:PendleV2FarmV3",
+      "deployments": {
+        "pointer": "/265/addr"
+      },
+      "deploymentNote": "Listed as FARM_PENDLEV3_REUSD_10DEC26 in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 265; sha256 35fdb843…f1e64c). FarmRegistry.getFarms() lists it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-escrow-silver",
+      "address": "0x1532f095F8daa79d22a2475FD50c7109add394bB",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/RWAEscrow.sol:RWAEscrow",
+      "deployments": {
+        "pointer": "/244/addr"
+      },
+      "deploymentNote": "Listed as FARM_SILVER_ESCROW in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 244; sha256 35fdb843…f1e64c). The Silver farm's escrow() names it at the pinned block."
+    },
+    {
+      "key": "infinifi-escrow-falconx",
+      "address": "0x1B3A2680713Aa1CdAE1403F7D2B1D5E936d9927C",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/integrations/RWAEscrow.sol:RWAEscrow",
+      "deployments": {
+        "pointer": "/227/addr"
+      },
+      "deploymentNote": "Listed as FARM_FALCONX_ESCROW in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 227; sha256 35fdb843…f1e64c). The FalconX farm's escrow() names it at the pinned block.",
+      "sameSource": [
+        {
+          "address": "0x868C82b7BAa3675F9Da1404510DB60c1f6A7741A",
+          "note": "FARM_FASANARA_GENESISFUND_ESCROW (addresses.1.json entry 221); the Fasanara Genesis Fund farm's escrow() names it at the pinned block"
+        }
+      ],
+      "routingNote": "RWAEscrow: the same verified source, compiler and settings are deployed at 2 addresses (FalconX and Fasanara Genesis Fund escrows); this entry is the FalconX escrow."
+    },
+    {
+      "key": "infinifi-escrow-router-mglobal",
+      "address": "0x7912Eaff92B2f5Bc64Cdd21C76d79FFC12eA855E",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/RWAEscrowRouter.sol:RWAEscrowRouter",
+      "deployments": {
+        "pointer": "/225/addr"
+      },
+      "deploymentNote": "Listed as FARM_FASANARA_MGLOBAL_ESCROW in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 225; sha256 35fdb843…f1e64c). The Fasanara mGLOBAL farm's escrow() names it at the pinned block."
+    },
+    {
+      "key": "infinifi-escrow-router-silver-senior",
+      "address": "0x6439eb9DADC7977BC1ADC027B10Fb1749AF869A5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/RWAEscrowRouter.sol:RWAEscrowRouter",
+      "deployments": {
+        "pointer": "/250/addr"
+      },
+      "deploymentNote": "Listed as FARM_SILVER_SENIOR_ESCROW in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 250; sha256 35fdb843…f1e64c). The Silver senior farm's escrow() names it at the pinned block."
+    },
+    {
+      "key": "infinifi-escrow-router-jetstream",
+      "address": "0x4a17ed3Fb3D8768B2A05Db6F1d1CFAE108c6Be44",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/finance/RWAEscrowRouter.sol:RWAEscrowRouter",
+      "deployments": {
+        "pointer": "/272/addr"
+      },
+      "deploymentNote": "Listed as FARM_JETSTREAM_ESCROW in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 272; sha256 35fdb843…f1e64c). The Jetstream farm's escrow() names it at the pinned block.",
+      "sameSource": [
+        {
+          "address": "0x88026cd3A7f9Ea4232db0Bc77dAEeeDe3e79C927",
+          "note": "FARM_FASANARA_MFONE_ESCROW (addresses.1.json entry 261); the Fasanara mF-ONE farm's escrow() names it at the pinned block"
+        }
+      ],
+      "routingNote": "RWAEscrowRouter: the same verified source, compiler and settings are deployed at 2 addresses (Jetstream and Fasanara mF-ONE escrows); this entry is the Jetstream escrow."
+    },
+    {
+      "key": "infinifi-outland-vault",
+      "address": "0x77776F422B7EB0A95ccD35fBd088A5957D4408eA",
+      "role": "instance class",
+      "storage": "Per-vault storage; the sample is the Monad vault",
+      "compilationTarget": "src/integrations/outland/OutlandVault.sol:OutlandVault",
+      "instances": {
+        "enumeration": "outland-vaults"
+      },
+      "deployments": {
+        "pointer": "/262/addr"
+      },
+      "sampleNote": "Sample: the Monad OutlandVault, FARM_OUTLAND_MONAD.vault() at the pinned block (Sourcify match). The Base vault is a deployment of the same source that differs in constructor immutables.",
+      "deploymentNote": "Listed as OUTLAND_VAULT_MONAD in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 262; sha256 35fdb843…f1e64c). It holds the Core role RECEIPT_TOKEN_MINTER and RECEIPT_TOKEN_BURNER at the pinned block (InfiniFiCore.getRoleMembers, two providers). The class lists the vault() of both outland farms of FarmRegistry.getFarms() (two providers): the Monad vault and the Base vault OUTLAND_VAULT_BASE 0x4197F2AD…1e45, which is only partially verified on Blockscout and enters through its runtime, equal to the sample's outside the immutable ranges."
+    },
+    {
+      "key": "infinifi-outland-connector-ccip",
+      "address": "0x65805D838a3504d283B92a623081E4b8c5583502",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/outland/connectors/ConnectorCCIP.sol:ConnectorCCIP",
+      "deployments": {
+        "pointer": "/137/addr"
+      },
+      "deploymentNote": "Listed as OUTLAND_CONNECTOR_CCIP in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 137; sha256 35fdb843…f1e64c). Outland CCIP connector; its core() names InfiniFiCore at the pinned block."
+    },
+    {
+      "key": "infinifi-outland-connector-cctp",
+      "address": "0x3373784A7a52A07F9339aA8F60403420cC602c52",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/outland/connectors/ConnectorCCTP_Chainlink.sol:ConnectorCCTP_Chainlink",
+      "deployments": {
+        "pointer": "/264/addr"
+      },
+      "deploymentNote": "Listed as OUTLAND_CONNECTOR_CCTP_CHAINLINK_MONAD in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 264; sha256 35fdb843…f1e64c). Outland CCTP connector (Monad); its core() names InfiniFiCore at the pinned block."
+    },
+    {
+      "key": "infinifi-outland-rate-forwarder-helper",
+      "address": "0x2C5d2eF06B943262e51d9cEe696a914bf88B0498",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/outland/RateForwarderHelper.sol:RateForwarderHelper",
+      "deployments": {
+        "pointer": "/143/addr"
+      },
+      "deploymentNote": "Listed as OUTLAND_RATE_FORWARDER_HELPER in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 143; sha256 35fdb843…f1e64c). It holds the Core role OUTLAND_KEYVALUE_SENDER at the pinned block (InfiniFiCore.getRoleMembers, two providers)."
+    },
+    {
+      "key": "infinifi-chainlink-oracle-iusd",
+      "address": "0xF81Aa28A4F68124683AfadA81e8EBBf6e2867067",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/external/ChainlinkRTOracle.sol:ChainlinkRTOracle",
+      "deployments": {
+        "pointer": "/154/addr"
+      },
+      "deploymentNote": "Listed as CHAINLINK_FORMATTED_ORACLE_IUSD in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 154; sha256 35fdb843…f1e64c). The outland rate forwarder helper's iusdOracle() names it at the pinned block."
+    },
+    {
+      "key": "infinifi-chainlink-oracle-siusd",
+      "address": "0x43ddb6634416bc232566d82Ce7F21bD127cd6bC2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/integrations/external/ChainlinkSTOracleV2.sol:ChainlinkSTOracleV2",
+      "deployments": {
+        "pointer": "/163/addr"
+      },
+      "deploymentNote": "Listed as CHAINLINK_FORMATTED_ORACLE_SIUSD_V2 in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 163; sha256 35fdb843…f1e64c). The outland rate forwarder helper's siusdOracle() names it at the pinned block."
+    },
+    {
+      "key": "infinifi-oracle-usdc",
+      "address": "0x64b32f8198a4c89B1F10de7470Ff281513e2e8f5",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/finance/oracles/FixedPriceOracle.sol:FixedPriceOracle",
+      "deployments": {
+        "pointer": "/107/addr"
+      },
+      "deploymentNote": "Listed as ORACLE_USDC in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 107; sha256 35fdb843…f1e64c). Accounting.oracle(USDC) names it at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0x51Fc27C676C25C388735a51b760d64fE0acFf758",
+          "note": "ORACLE_USDE (addresses.1.json entry 108); Accounting.oracle(USDe) names it at the pinned block"
+        }
+      ],
+      "routingNote": "FixedPriceOracle: the same verified source, compiler and settings are deployed at 2 addresses (USDC and USDe oracles); this entry is the USDC oracle."
+    },
+    {
+      "key": "infinifi-oracle-fxusd",
+      "address": "0xA532845947a980Cb59cC7B3beD86cB5693BD4bC1",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/finance/oracles/FixedPriceOracle.sol:FixedPriceOracle",
+      "deployments": {
+        "pointer": "/170/addr"
+      },
+      "deploymentNote": "Listed as ORACLE_FXUSD in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 170; sha256 35fdb843…f1e64c). Accounting.oracle(fxUSD) names it at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0xd16Bf32f67420dC60732c3cfC43103243fc3F3bF",
+          "note": "ORACLE_GHO (addresses.1.json entry 168); Accounting.oracle(GHO) names it at the pinned block"
+        }
+      ],
+      "routingNote": "FixedPriceOracle: the same verified source, compiler and settings are deployed at 2 addresses (fxUSD and GHO oracles); this entry is the fxUSD oracle."
+    },
+    {
+      "key": "infinifi-oracle-outland-vault",
+      "address": "0xAc5A7Cb1Be65EC91ea4B0DCc59690C1395366c3c",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/finance/oracles/FixedPriceOracle.sol:FixedPriceOracle",
+      "deployments": {
+        "pointer": "/258/addr"
+      },
+      "deploymentNote": "Listed as ORACLE_OUTLAND_VAULT_BASE in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 258; sha256 35fdb843…f1e64c). Accounting.oracle(the Base OutlandVault) names it at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0x168DF792845BA1bd80d485399de63a4110b03242",
+          "note": "ORACLE_OUTLAND_VAULT_MONAD (addresses.1.json entry 263); Accounting.oracle(the Monad OutlandVault) names it at the pinned block"
+        }
+      ],
+      "routingNote": "FixedPriceOracle: the same verified source, compiler and settings are deployed at 2 addresses (the Base and Monad outland vault oracles); this entry is the Base vault oracle."
+    },
+    {
+      "key": "infinifi-oracle-susde",
+      "address": "0xefE74995689f850123f67C73d61C64B03a7Dce17",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/oracles/EthenaOracle.sol:EthenaOracle",
+      "deployments": {
+        "pointer": "/109/addr"
+      },
+      "deploymentNote": "Listed as ORACLE_SUSDE in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 109; sha256 35fdb843…f1e64c). Accounting.oracle(sUSDe) names it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-oracle-reusd",
+      "address": "0xC86Fb9B40E4C3eae6fe17D3AecDf12B721a89F02",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/oracles/ChainlinkOracle.sol:ChainlinkOracle",
+      "deployments": {
+        "pointer": "/117/addr"
+      },
+      "deploymentNote": "Listed as ORACLE_REUSD in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 117; sha256 35fdb843…f1e64c). Accounting.oracle(reUSD) names it at the pinned block (two providers)."
+    },
+    {
+      "key": "infinifi-oracle-midas-mglobal",
+      "address": "0xEE10773A12Ee1C6819A1e1e3D047226c88A415A3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/oracles/ChainlinkOracle.sol:ChainlinkOracle",
+      "deployments": {
+        "pointer": "/252/addr"
+      },
+      "deploymentNote": "Listed as ORACLE_MIDAS_MGLOBAL_V3 in InfiniFi-Labs/infinifi-protocol deployment/configuration/addresses.1.json at 1473eb22 (entry 252; sha256 35fdb843…f1e64c). Accounting.oracle(the Midas mGLOBAL token 0x74338069…98a8) names it at the pinned block (two providers)."
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "liusd-tokens",
+      "note": "LockingController.shareToken(e) for every e of LockingController.getEnabledBuckets() (1 to 13) at the pinned block.",
+      "list": {
+        "static": [
+          "0x12b004719fb632f1e7c010c6f5d6009fb4258442",
+          "0xf1839becaf586814d022f16cdb3504ff8d8ff361",
+          "0xed2a360ffdc1ed4f8df0bd776a1ffbbe06444a0a",
+          "0x66bcf6151d5558afb47c38b20663589843156078",
+          "0xf0c4a78febf4062aed39a02be8a4c72e9857d7d1",
+          "0xb06cc4548febff3d66a680f9c516381c79bc9707",
+          "0x3a744a6b57984eb62aeb36eb6501d268372cf8bb",
+          "0xf68b95b7e851170c0e5123a3249dd1ca46215085",
+          "0xbb5ca732fafed8870f9c0e8406ad707939c912e1",
+          "0xd15fbf48c6dddadc9ef0693b060d80af51cc26d5",
+          "0xed030a37ec6eb308a416dc64dd4b649a2bbe4fcd",
+          "0x3d360ab96b942c1251ab061178f731efebc2d644",
+          "0xbd3f9814eb946e617f1d774a6762cdbec0bf087a"
+        ],
+        "source": "LockingController.getEnabledBuckets() is [1, 2, ..., 13] at block 26392435 and shareToken(e) names LOCKED_POSITION_TOKEN_e of addresses.1.json for each e (two providers; the 13 shareToken reads are extraReads of this config)."
+      },
+      "compare": "outside-immutables"
+    },
+    {
+      "id": "outland-vaults",
+      "note": "vault() of the two OutlandFarm farms that FarmRegistry.getFarms() lists at the pinned block.",
+      "list": {
+        "static": [
+          "0xa7c1daeaa5d97e1319b4ff6cdf658f5c4582a27e",
+          "0xbd6c2d1c4809a5d8847fba3a3cf7d6bdf6b6c3ba"
+        ],
+        "source": "FarmRegistry.getFarms() at block 26392435 (two providers) lists FARM_OUTLAND_MONAD and FARM_OUTLAND_BASE_V2, the two OutlandFarm deployments (addresses.1.json)."
+      },
+      "maps": [
+        {
+          "on": "item",
+          "abiKey": "infinifi-farm-outland",
+          "method": "vault"
+        }
+      ],
+      "compare": "outside-immutables"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "infinifi-accounting",
+      "method": "farmRegistry",
+      "expectKey": "infinifi-farm-registry",
+      "note": "Accounting.farmRegistry() names the FarmRegistry"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-mint-controller",
+      "method": "receiptToken",
+      "expectKey": "infinifi-receipt-token",
+      "note": "MintController.receiptToken() names iUSD"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-mint-controller",
+      "method": "accounting",
+      "expectKey": "infinifi-accounting",
+      "note": "MintController.accounting() names Accounting"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-mint-controller",
+      "method": "afterMintHook",
+      "expectKey": "infinifi-after-mint-hook",
+      "note": "MintController.afterMintHook() names the AfterMintHook"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-redeem-controller",
+      "method": "beforeRedeemHook",
+      "expectKey": "infinifi-before-redeem-hook",
+      "note": "RedeemController.beforeRedeemHook() names the BeforeRedeemHook"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-staked-token",
+      "method": "yieldSharing",
+      "expectKey": "infinifi-yield-sharing",
+      "note": "StakedToken.yieldSharing() names the yield sharing proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-staked-token",
+      "method": "asset",
+      "expectKey": "infinifi-receipt-token",
+      "note": "StakedToken.asset() names iUSD"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "unwindingModule",
+      "expectKey": "infinifi-unwinding-module",
+      "note": "LockingController.unwindingModule() names the UnwindingModule"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-yield-sharing",
+      "method": "escrow",
+      "expectKey": "infinifi-yield-vesting-escrow",
+      "note": "YieldSharingV3.escrow() names the YieldVestingEscrow",
+      "abiKey": "infinifi-yield-sharing-implementation"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-yield-sharing",
+      "method": "lockingModule",
+      "expectKey": "infinifi-locking-controller",
+      "note": "YieldSharingV3.lockingModule() names the LockingController",
+      "abiKey": "infinifi-yield-sharing-implementation"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-yield-vesting-escrow",
+      "method": "owner",
+      "expectKey": "infinifi-yield-sharing",
+      "note": "YieldVestingEscrow.owner() is the yield sharing proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-allocation-voting",
+      "method": "lockingController",
+      "expectKey": "infinifi-locking-controller",
+      "note": "AllocationVoting.lockingController() names the LockingController"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-governance-locking-controller",
+      "method": "receiptToken",
+      "expectKey": "infinifi-governance-token",
+      "note": "governance LockingController.receiptToken() names INFI"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-governance-locking-controller",
+      "method": "unwindingModule",
+      "expectKey": "infinifi-governance-unwinding-module",
+      "note": "governance LockingController.unwindingModule() names its UnwindingModule"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-farm-silver",
+      "method": "escrow",
+      "expectKey": "infinifi-escrow-silver",
+      "note": "FARM_SILVER.escrow() names its escrow"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-farm-falconx",
+      "method": "escrow",
+      "expectKey": "infinifi-escrow-falconx",
+      "note": "FARM_FALCONX.escrow() names its escrow"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-farm-fasanara-mglobal",
+      "method": "escrow",
+      "expectKey": "infinifi-escrow-router-mglobal",
+      "note": "FARM_FASANARA_MGLOBAL.escrow() names its escrow"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-farm-silver-senior",
+      "method": "escrow",
+      "expectKey": "infinifi-escrow-router-silver-senior",
+      "note": "FARM_SILVER_SENIOR.escrow() names its escrow"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-farm-jetstream",
+      "method": "escrow",
+      "expectKey": "infinifi-escrow-router-jetstream",
+      "note": "FARM_JETSTREAM.escrow() names its escrow"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-escrow-silver",
+      "method": "keeper",
+      "expectKey": "infinifi-rwa-rate-manager",
+      "note": "the Silver escrow's keeper() is the RWAEscrowRateManager"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-outland-rate-forwarder-helper",
+      "method": "iusdOracle",
+      "expectKey": "infinifi-chainlink-oracle-iusd",
+      "note": "RateForwarderHelper.iusdOracle() names the iUSD Chainlink-format oracle"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-outland-rate-forwarder-helper",
+      "method": "siusdOracle",
+      "expectKey": "infinifi-chainlink-oracle-siusd",
+      "note": "RateForwarderHelper.siusdOracle() names the siUSD Chainlink-format oracle"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-accounting",
+      "method": "oracle",
+      "expectKey": "infinifi-oracle-usdc",
+      "note": "Accounting.oracle(USDC) names the USDC oracle",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      ]
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-accounting",
+      "method": "oracle",
+      "expectKey": "infinifi-oracle-fxusd",
+      "note": "Accounting.oracle(fxUSD) names the fxUSD oracle",
+      "args": [
+        "0x085780639CC2cACd35E474e71f4d000e2405d8f6"
+      ]
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-accounting",
+      "method": "oracle",
+      "expectKey": "infinifi-oracle-susde",
+      "note": "Accounting.oracle(sUSDe) names the sUSDe oracle",
+      "args": [
+        "0x9D39A5DE30e57443BfF2A8307A4256c8797A3497"
+      ]
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-accounting",
+      "method": "oracle",
+      "expectKey": "infinifi-oracle-reusd",
+      "note": "Accounting.oracle(reUSD) names the reUSD oracle",
+      "args": [
+        "0x5086bf358635B81D8C47C66d1C8b9E567Db70c72"
+      ]
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-accounting",
+      "method": "oracle",
+      "expectKey": "infinifi-oracle-midas-mglobal",
+      "note": "Accounting.oracle(Midas mGLOBAL) names the Midas mGLOBAL oracle",
+      "args": [
+        "0x7433806912eae67919e66aea853d46fa0aef98a8"
+      ]
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-accounting",
+      "method": "oracle",
+      "expectKey": "infinifi-oracle-outland-vault",
+      "note": "Accounting.oracle(the Base OutlandVault) names the the Base OutlandVault oracle",
+      "args": [
+        "0x4197F2ADFCe9fDeB36B02e96737Ddf646C841e45"
+      ]
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        1
+      ],
+      "expect": "0x12b004719fb632f1E7c010c6F5D6009Fb4258442",
+      "note": "LockingController.shareToken(1) names liUSD-1w (LOCKED_POSITION_TOKEN_1), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        2
+      ],
+      "expect": "0xf1839BeCaF586814D022F16cDb3504ff8D8Ff361",
+      "note": "LockingController.shareToken(2) names liUSD-2w (LOCKED_POSITION_TOKEN_2), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        3
+      ],
+      "expect": "0xed2a360FfDC1eD4F8df0bd776a1FfbbE06444a0A",
+      "note": "LockingController.shareToken(3) names liUSD-3w (LOCKED_POSITION_TOKEN_3), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        4
+      ],
+      "expect": "0x66bCF6151D5558AfB47c38B20663589843156078",
+      "note": "LockingController.shareToken(4) names liUSD-4w (LOCKED_POSITION_TOKEN_4), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        5
+      ],
+      "expect": "0xf0c4A78fEbf4062aeD39A02BE8a4C72E9857d7d1",
+      "note": "LockingController.shareToken(5) names liUSD-5w (LOCKED_POSITION_TOKEN_5), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        6
+      ],
+      "expect": "0xb06Cc4548FebfF3D66a680F9c516381c79bC9707",
+      "note": "LockingController.shareToken(6) names liUSD-6w (LOCKED_POSITION_TOKEN_6), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        7
+      ],
+      "expect": "0x3A744A6b57984eb62AeB36eB6501d268372cF8bb",
+      "note": "LockingController.shareToken(7) names liUSD-7w (LOCKED_POSITION_TOKEN_7), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        8
+      ],
+      "expect": "0xf68b95b7e851170c0e5123a3249dD1Ca46215085",
+      "note": "LockingController.shareToken(8) names liUSD-8w (LOCKED_POSITION_TOKEN_8), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        9
+      ],
+      "expect": "0xBB5cA732fAfEd8870F9C0e8406Ad707939c912E1",
+      "note": "LockingController.shareToken(9) names liUSD-9w (LOCKED_POSITION_TOKEN_9), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        10
+      ],
+      "expect": "0xd15fbf48c6dDdADC9Ef0693B060d80aF51cC26d5",
+      "note": "LockingController.shareToken(10) names liUSD-10w (LOCKED_POSITION_TOKEN_10), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        11
+      ],
+      "expect": "0xed030a37Ec6EB308A416Dc64dD4b649A2BBE4FCd",
+      "note": "LockingController.shareToken(11) names liUSD-11w (LOCKED_POSITION_TOKEN_11), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        12
+      ],
+      "expect": "0x3D360aB96B942c1251Ab061178F731eFEbc2d644",
+      "note": "LockingController.shareToken(12) names liUSD-12w (LOCKED_POSITION_TOKEN_12), a member of the liusd-tokens enumeration"
+    },
+    {
+      "kind": "call",
+      "contract": "infinifi-locking-controller",
+      "method": "shareToken",
+      "args": [
+        13
+      ],
+      "expect": "0xbd3f9814eB946E617f1d774A6762cDbec0bf087A",
+      "note": "LockingController.shareToken(13) names liUSD-13w (LOCKED_POSITION_TOKEN_13), a member of the liusd-tokens enumeration"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Outland PortalHub (TransparentUpgradeableProxy 0x13025F34…ED61, implementation PortalHub 0xe6611097…686b, ProxyAdmin 0x866A8e35…9d0E)",
+      "reason": "The PortalHub proxy and its ProxyAdmin have no Sourcify match and only a partial Blockscout verification (criterion 3). The implementation is excluded with its proxy: nothing calls it except through the proxy."
+    },
+    {
+      "item": "Oracles of Accounting.oracle(asset) that are only partially verified: RLUSD 0x267d4e81…53a1c8, cUSD 0xb2DbFECE…D46790 (FixedPriceOracle), srUSDe 0x6492435A…4d95d, syrupUSDC 0x36Cc5939…5B2A, stcUSD 0xcb15A0Ed…D4A7 (ERC4626Oracle)",
+      "reason": "No Sourcify match and only a partial Blockscout verification (criterion 3); their runtimes equal no verified deployment outside immutables."
+    },
+    {
+      "item": "Farms that FarmRegistry.getFarms() does not list at the pinned block (the retired and deprecated farms of addresses.1.json: Morpho, Euler, Fluid, Spark sUSDC v1, CoW sUSDe, Ethena, Level, Reservoir, Pendle PT farms of earlier maturities, Maple, Cap v1, Gauntlet Alpha, Auto, Midas, Fasanara mGLOBAL deprecated, Jetstream deprecated, Outland Base v1 and the others) and their escrows",
+      "reason": "Not part of the protocol at the pinned block: removed from or never added to the FarmRegistry."
+    },
+    {
+      "item": "Contracts of addresses.1.json that hold no Core role at the pinned block and that no included contract names: earlier implementations and versions (InfiniFiGatewayV1 to V3, YieldSharing, YieldSharingV2, ManualRebalancer 0x160300d5…, MANUAL_REBALANCER_DEPRECATED), JCurveSmoother (its yieldSharing() names the retired YieldSharingV2), MinorRolesManager, PeriodicSwapper, the priority mint and redeem hooks, PositionRescuer, the unused oracles (FixedPriceOracle, ERC4626Oracle, LevelOracle, ResolvOracle, EthenaOracle and ChainlinkOracle deployments that Accounting does not name), the LPT Chainlink-format oracles, LPTCurveOracleV1, the Outland Base v1 vault and oracle, and the deprecated keepers",
+      "reason": "Not live at the pinned block."
+    },
+    {
+      "item": "TimelockController 0xee529A21…CcfC (TIMELOCK_FOUNDATION), the ProxyAdmins of the gateway and yield sharing proxies, and the team, foundation and pauser multisigs",
+      "reason": "Governance and administration accounts; OpenZeppelin and Safe code, no infiniFi logic (the Core roles are held by the two infiniFi timelocks)."
+    },
+    {
+      "item": "INFIBRIDGE_TOKEN_POOL 0x8cdCa8BE…64d4 (Chainlink LockReleaseTokenPool)",
+      "reason": "Chainlink CCIP code, a bridge pool; not infiniFi code."
+    },
+    {
+      "item": "External contracts listed in addresses.1.json: ERC-20 tokens, the Pendle, Kyber, CoW, Chainlink CCIP and LayerZero contracts, Morpho, Aave and other venues",
+      "reason": "Other protocols."
+    },
+    {
+      "item": "The BNB Chain, Plasma, Tempo, Base, Arbitrum and Monad deployments (OFT tokens, outposts, vaults)",
+      "reason": "Ethereum mainnet only."
+    },
+    {
+      "item": "infiniFi Prime (addresses.1.prime-f.json: a second Core, FarmRegistry and their contracts)",
+      "reason": "A separate deployment with its own Core; not the iUSD protocol of the docs page."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the infiniFi contracts of addresses.1.json (InfiniFi-Labs/infinifi-protocol at 1473eb22) that are live at the pinned block 26,392,435: the holders of a Core role, the farms FarmRegistry.getFarms() lists, the contracts their getters name, the proxies' implementations and the user and keeper helpers; see notIncluded for the rest.",
+    "Every held audit report states commits of the private InfiniFi-Labs/infinifi-contracts repository (GitHub answers 404; none of the stated commits is in the public infinifi-protocol mirror), so no deployed file is compared with a reviewed file.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

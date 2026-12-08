@@ -1,0 +1,111 @@
+{
+  "id": "cow",
+  "name": "CoW Protocol",
+  "version": "Settlement core (GPv2) · Ethereum",
+  "deploymentSource": "https://docs.cow.fi/cow-protocol/reference/contracts/core",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-cow-2026-11-30.json",
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "cowprotocol/contracts",
+    "commit": "53cc6b74d455d09d73dd8ae57e06d2a557d8000b",
+    "file": "networks.json",
+    "sha256": "d55c25fdcea24cfbc0f15fa7f0dc94b6d6e467b187eed436e844cadc8bf8e6d3",
+    "url": "https://github.com/cowprotocol/contracts/blob/53cc6b74d455d09d73dd8ae57e06d2a557d8000b/networks.json"
+  },
+  "reportSummary": "reports/cow-hacken-2021-12.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "cow-settlement",
+      "address": "0x9008D19f58AAbD9eD0D60971565AA8510560ab41",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/GPv2Settlement.sol:GPv2Settlement",
+      "deployments": {
+        "pointer": "/GPv2Settlement/1/address"
+      },
+      "deploymentNote": "Listed at /GPv2Settlement/1/address in cowprotocol/contracts networks.json at 53cc6b74 (sha256 d55c25fd…f8e6d3), Ethereum chain 1. Also listed as GPv2Settlement (Upgradeable: No) on the CoW Protocol docs Core Contracts page (https://docs.cow.fi/cow-protocol/reference/contracts/core, HTML copy read 2026-11-30, sha256 a0b570c3…0dccea). Not a proxy: the contract is deployed once at a deterministic (CREATE2) address."
+    },
+    {
+      "key": "cow-vault-relayer",
+      "address": "0xC92E8bdf79f0507f65a392b0ab4667716BFE0110",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/GPv2VaultRelayer.sol:GPv2VaultRelayer",
+      "deployments": {
+        "pointer": "/GPv2VaultRelayer/1/address"
+      },
+      "deploymentNote": "Listed at /GPv2VaultRelayer/1/address in cowprotocol/contracts networks.json at 53cc6b74 (sha256 d55c25fd…f8e6d3), Ethereum chain 1. Also listed as GPv2VaultRelayer (Upgradeable: No) on the CoW Protocol docs Core Contracts page (https://docs.cow.fi/cow-protocol/reference/contracts/core, HTML copy read 2026-11-30, sha256 a0b570c3…0dccea). GPv2Settlement.vaultRelayer() names it at the pinned block (two providers)."
+    },
+    {
+      "key": "cow-allowlist-implementation",
+      "address": "0x9E7Ae8Bdba9AA346739792d219a808884996Db67",
+      "role": "implementation",
+      "storage": "cow-allowlist",
+      "compilationTarget": "src/contracts/GPv2AllowListAuthentication.sol:GPv2AllowListAuthentication",
+      "deployments": {
+        "pointer": "/GPv2AllowListAuthentication_Implementation/1/address"
+      },
+      "deploymentNote": "Listed at /GPv2AllowListAuthentication_Implementation/1/address in cowprotocol/contracts networks.json at 53cc6b74 (sha256 d55c25fd…f8e6d3), Ethereum chain 1. Implementation of the allow-list proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the CoW docs Core Contracts page, which lists the proxy."
+    },
+    {
+      "key": "cow-allowlist",
+      "address": "0x2c4c28DDBdAc9C5E7055b4C863b72eA0149D8aFE",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "cow-allowlist-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "EIP173Proxy.sol:EIP173Proxy",
+      "deployments": {
+        "pointer": "/GPv2AllowListAuthentication_Proxy/1/address"
+      },
+      "deploymentNote": "Listed at /GPv2AllowListAuthentication_Proxy/1/address (also /GPv2AllowListAuthentication/1/address) in cowprotocol/contracts networks.json at 53cc6b74 (sha256 d55c25fd…f8e6d3), Ethereum chain 1. Also listed as GPv2AllowListAuthentication (Upgradeable: Yes) on the CoW Protocol docs Core Contracts page (https://docs.cow.fi/cow-protocol/reference/contracts/core, HTML copy read 2026-11-30, sha256 a0b570c3…0dccea). EIP173Proxy (hardhat-deploy), the solver allow-list the settlement contract's authenticator() names."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "cow-settlement",
+      "method": "vaultRelayer",
+      "expectKey": "cow-vault-relayer",
+      "note": "GPv2Settlement.vaultRelayer() names the vault relayer"
+    },
+    {
+      "kind": "call",
+      "contract": "cow-settlement",
+      "method": "authenticator",
+      "expectKey": "cow-allowlist",
+      "note": "GPv2Settlement.authenticator() names the allow-list proxy"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "ETH Flow, ComposableCoW and TWAP handlers, HooksTrampoline",
+      "reason": "Periphery and order-type extensions; plan Decision 4 names the settlement core only."
+    },
+    {
+      "item": "CoW AMM and the Balancer Vault",
+      "reason": "Other codebases; the Balancer Vault is in the balancer entry."
+    },
+    {
+      "item": "COW and vCOW tokens, governance, solver bonding and fee contracts",
+      "reason": "Tokens and governance, outside the version boundary."
+    },
+    {
+      "item": "Off-chain driver, solvers and orderbook",
+      "reason": "Off-chain services."
+    },
+    {
+      "item": "The same contracts on the other chains networks.json lists",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the CoW Protocol settlement core on Ethereum as the CoW docs Core Contracts page lists it (HTML copy read 2026-11-30, sha256 a0b570c315fcfd649ffb01aebaf763d563750ebba19375d0b7f26d5f350dccea) plus the allow-list implementation that networks.json lists.",
+    "GPv2Settlement and GPv2VaultRelayer are not upgradeable; the allow-list is an upgradeable EIP173Proxy (EIP-1967 slot).",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

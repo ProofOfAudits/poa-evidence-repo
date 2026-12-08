@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-euler-yaudit-evk-periphery-guardians",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/euler-xyz/evk-periphery/115779f5ec8a894be1124daf04c8516c01bc5a7c/audits/yAudit%20EVK%20Periphery%20Guardians.pdf",
+  "publisher": "euler-xyz",
+  "fetchedAt": "2026-11-21T00:00:00Z",
+  "contentSha256": "69db3ed12e66b6802cc64d3d232e898cdebd6b50d5f566076d1d18b4b9fe0be2",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "github:euler-xyz/evk-periphery audits/"
+ },
+ "report": {
+  "title": "EVK Periphery Guardians review",
+  "firmName": "yAudit",
+  "publishedAt": null,
+  "reportUri": "https://raw.githubusercontent.com/euler-xyz/evk-periphery/115779f5ec8a894be1124daf04c8516c01bc5a7c/audits/yAudit%20EVK%20Periphery%20Guardians.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": null,
+  "reviewedCommit": "31710fe9415d97a011b469f0dbeb31bca3f3294a",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "fv-euler-yaudit-evk-periphery-guardians-4ceceb8d24",
+   "kind": "included_contract",
+   "target": "src/Governor/FactoryGovernor.sol:FactoryGovernor",
+   "statement": "The report names FactoryGovernor.sol (scope-list).",
+   "sourceLocation": {
+    "documentSha256": "69db3ed12e66b6802cc64d3d232e898cdebd6b50d5f566076d1d18b4b9fe0be2",
+    "locator": "page:3;section:Scope",
+    "page": 3,
+    "quote": "FactoryGovernor.sol",
+    "quoteSha256": "ca574f870a402481ef90dad8f6eee130891954adc776c05cf80cb43de7f3d588"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "codeMatch compares 996802901f, the commit the report states that is closest to the deployed file (22 normalized statements differ); 31710fe9 is the latest reviewed commit holding it."
+  },
+  {
+   "claimId": "fv-euler-yaudit-evk-periphery-guardians-5f308fcc6f",
+   "kind": "included_contract",
+   "target": "src/Governor/ReadOnlyProxy.sol:ReadOnlyProxy",
+   "statement": "The report names ReadOnlyProxy.sol (scope-list).",
+   "sourceLocation": {
+    "documentSha256": "69db3ed12e66b6802cc64d3d232e898cdebd6b50d5f566076d1d18b4b9fe0be2",
+    "locator": "page:3;section:Scope",
+    "page": 3,
+    "quote": "ReadOnlyProxy.sol",
+    "quoteSha256": "348ad696cb533d31c00c78a097cc0a9674f26dd0185153a17a71fb05aebd0e78"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the project's GitHub audits folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Reviewed commits are taken from the report text (or the repository's audit tag) and resolved in the repository; each binding compares the deployed file with the file at that commit.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-21 (pypdf)"
+ },
+ "publicationState": "candidate"
+}

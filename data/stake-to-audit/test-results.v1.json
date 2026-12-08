@@ -1,0 +1,111 @@
+{
+  "schema": "poa-sta-test-results-v1",
+  "notice": "Recorded on a local Anvil chain. Valueless test tokens. Fictional auditors. Contracts unaudited.",
+  "repoCommit": "09e057981901c0506507b67463959a09a2efc9d9",
+  "sources": [
+    {
+      "path": "stake-to-audit/reports/forge-test.json",
+      "sha256": "e5d5006a4f6557611441858c24a4ae80fe3ee853e8780f2491552e04eb27daf8",
+      "bytes": 7193666
+    },
+    {
+      "path": "stake-to-audit/reports/junit.xml",
+      "sha256": "5aa0079c96d6c1f8c123ede139eaa9c4a1ee1fd0f67f46503b83f7b98f168dda",
+      "bytes": 55022
+    },
+    {
+      "path": "run-evidence/slither.txt",
+      "sha256": "5ac45c7496981189ec34521f61164516726484ac81c9194a257289761e476aab",
+      "bytes": 20168
+    },
+    {
+      "path": "stake-to-audit/docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "e0eafb1fe2475bfc83a2eb9456e6f55fa0ec1f845ec96549e3bf9baaea26d7e9",
+      "bytes": 22806
+    }
+  ],
+  "forge": {
+    "suites": 12,
+    "passed": 258,
+    "failed": 0,
+    "skipped": 0,
+    "fuzzTests": 9,
+    "invariantCampaigns": 1,
+    "invariantRuns": 256,
+    "invariantCalls": 16384,
+    "invariantReverts": 0
+  },
+  "junit": {
+    "tests": 267,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "timestamp": "2026-11-15T06:43:41.276+00:00",
+    "invariants": [
+      {
+        "name": "invariant_INV01_OwedNeverExceedsAssets",
+        "id": "INV-01",
+        "passed": true
+      },
+      {
+        "name": "invariant_INV02_PaidRemainingReservedEqualsDeposited",
+        "id": "INV-02",
+        "passed": true
+      },
+      {
+        "name": "invariant_INV03_NoDoublePay",
+        "id": "INV-03",
+        "passed": true
+      },
+      {
+        "name": "invariant_INV04_NoAuditorAboveLimit",
+        "id": "INV-04",
+        "passed": true
+      },
+      {
+        "name": "invariant_INV05_NoCrossCampaignSpend",
+        "id": "INV-05",
+        "passed": true
+      },
+      {
+        "name": "invariant_INV06_NoUnauthorisedSettle",
+        "id": "INV-06",
+        "passed": true
+      },
+      {
+        "name": "invariant_INV07_SettledNeverReturnsToPending",
+        "id": "INV-07",
+        "passed": true
+      },
+      {
+        "name": "invariant_INV09_NoSignatureUsedTwice",
+        "id": "INV-09",
+        "passed": true
+      },
+      {
+        "name": "invariant_INV10_AggregateCap",
+        "id": "INV-10",
+        "passed": true
+      },
+      {
+        "name": "invariant_INV11_PerClaimBound",
+        "id": "INV-11",
+        "passed": true
+      }
+    ]
+  },
+  "slither": {
+    "version": "0.11.6",
+    "command": "slither . --filter-paths 'lib|test|script'",
+    "contractsAnalyzed": 52,
+    "detectors": 102,
+    "results": 72,
+    "triage": {
+      "high": 0,
+      "medium": 22,
+      "low": 44,
+      "informational": 6
+    },
+    "triageSource": "stake-to-audit/docs/IMPLEMENTATION_STATUS.md §5"
+  }
+}

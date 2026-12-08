@@ -1,0 +1,154 @@
+{
+ "schemaVersion": "poa-scope-supplement-v1",
+ "generatedAt": "2026-11-21T05:53:27Z",
+ "reports": [
+  {
+   "id": "lib5-aave-oz-v5-0",
+   "protocolId": "aave",
+   "firm": "OpenZeppelin",
+   "title": "Contracts 5.0 Release Audit",
+   "dateLabel": "3 October 2023 · report date",
+   "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/efaa6f78ab1dde05416246e801c0baaf4f900d49/audits/2023-10-v5.0.pdf",
+   "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+   "reviewedCommit": null,
+   "candidatePath": "/evidence/supplements/candidates/ext-oz-v5-0.json",
+   "gates": {
+    "G0": "passed",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "reviewedVersion": "OpenZeppelin Contracts 5.0 (phase 3 at b027c35)"
+  },
+  {
+   "firm": "Trail of Bits",
+   "title": "Aave V3 Security Assessment",
+   "dateLabel": "29 November 2021 · report date (fix log 21 January 2022)",
+   "url": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2022-01-07_TrailOfBits_AaveV3.pdf",
+   "sha256": "5e1e02bfa0497a09156b5e14105583c4f32d46c40427844103c7c5156829b32e",
+   "reviewedCommit": "14f6148e21b477d78347db6a1603039c9559e275",
+   "candidatePath": "/evidence/supplements/candidates/aave-trailofbits-v3-0-scope-2026-11-16.json",
+   "gates": {
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "passed",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "passed",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "reviewedVersion": "Aave V3.0 (commit 14f6148 of the Aave V3 repository, 25 October–24 November 2021; fix review 21 January 2022)",
+   "id": "lib5-aave-tob-v3-0",
+   "protocolId": "aave"
+  },
+  {
+   "firm": "MixBytes",
+   "title": "Aave V3.1.0 Security Audit Report",
+   "dateLabel": "2 May 2024 · report date",
+   "url": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2024-05-02_MixBytes_AaveV3.1.pdf",
+   "sha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+   "reviewedCommit": "ec60c001358ee6ddf316f79461d21f0a1c3ed7a5",
+   "candidatePath": "/evidence/supplements/candidates/aave-mixbytes-v3-1.json",
+   "gates": {
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "passed",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "passed",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "reviewedVersion": "Aave v3.1.0 (commit ec60c001358ee6ddf316f79461d21f0a1c3ed7a5, 9 April 2024; re-audit at 1af1fc9cc8d4d0b1a7a68a4275c71ab496c3ac34)",
+   "id": "lib5-aave-mixbytes-v3-1",
+   "protocolId": "aave"
+  }
+ ],
+ "bindings": [
+  {
+   "protocolId": "aave",
+   "sourcePath": "lib/aave-v3-origin/lib/solidity-utils/lib/openzeppelin-contracts-upgradeable/contracts/access/AccessControlUpgradeable.sol",
+   "pathBasis": "exact-path",
+   "file": "AccessControl.sol",
+   "reportId": "lib5-aave-oz-v5-0",
+   "basis": "library-same-version",
+   "citation": {
+    "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+    "locator": "page:7;section:Scope Phase 3",
+    "page": 7,
+    "quote": "AccessControl.sol",
+    "quoteSha256": "091f0ba449ccfafb8d8391f66b1a93deeda198aa2b17b3d26d29cd6a312a62ed"
+   },
+   "note": "OpenZeppelin Contracts Upgradeable 5.0.0 AccessControlUpgradeable.sol, the upgradeable build of access/AccessControl.sol; the deployed file is identical to the release file at tags v5.0.0, v5.0.1, v5.0.2, v5.1.0, v5.2.0. OpenZeppelin's 5.0 release audit lists access/AccessControl.sol in its Phase 3 scope (commit b027c35), and the file changed in later 5.0 commits before the release, so this is a same-release inference, not a match to the audited commit."
+  },
+  {
+   "protocolId": "aave",
+   "sourcePath": "@aave/core-v3/contracts/misc/AaveOracle.sol",
+   "pathBasis": "exact-path",
+   "file": "AaveOracle",
+   "reportId": "lib5-aave-tob-v3-0",
+   "basis": "contract-named",
+   "citation": {
+    "documentSha256": "5e1e02bfa0497a09156b5e14105583c4f32d46c40427844103c7c5156829b32e",
+    "locator": "page:11;section:Engagement Goals: Coverage",
+    "page": 11,
+    "quote": "AaveOracle. The AaveOracle contract uses Chainlink to get asset prices.",
+    "quoteSha256": "83cadb0eff8f5b7151dcc12618773a0bc43cfb02815995281738fabc516f4d96"
+   },
+   "note": "Trail of Bits' Coverage section names the AaveOracle contract (page 11). It names contracts and folders, not .sol files, so this is a contract-name match; the deployed AaveOracle has not been compared with the reviewed commit 14f6148."
+  },
+  {
+   "protocolId": "aave",
+   "sourcePath": "@aave/core-v3/contracts/dependencies/openzeppelin/upgradeability/InitializableUpgradeabilityProxy.sol",
+   "pathBasis": "exact-path",
+   "file": "dependencies/openzeppelin/upgradeability/",
+   "reportId": "lib5-aave-tob-v3-0",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "5e1e02bfa0497a09156b5e14105583c4f32d46c40427844103c7c5156829b32e",
+    "locator": "page:11;section:Engagement Goals: Coverage",
+    "page": 11,
+    "quote": "protocol/libraries/aave-upgradeability/, dependencies/openzeppelin/upgradeability/. These folders consist of base contracts that allow contracts to be upgraded.",
+    "quoteSha256": "c149c19e1200a6eed1f3b8cd62d90ac590385d0e3a6efd8819e3a65ed7d580af"
+   },
+   "note": "Trail of Bits' Coverage section names the folder dependencies/openzeppelin/upgradeability/ (page 11). At the reviewed commit 14f6148 that folder holds InitializableUpgradeabilityProxy.sol; the deployed file has the same code, only the license line and the compiler pragma differ."
+  },
+  {
+   "protocolId": "aave",
+   "sourcePath": "lib/aave-v3-origin-private/src/contracts/dependencies/openzeppelin/upgradeability/InitializableUpgradeabilityProxy.sol",
+   "pathBasis": "exact-path",
+   "file": "dependencies/openzeppelin/upgradeability/",
+   "reportId": "lib5-aave-tob-v3-0",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "5e1e02bfa0497a09156b5e14105583c4f32d46c40427844103c7c5156829b32e",
+    "locator": "page:11;section:Engagement Goals: Coverage",
+    "page": 11,
+    "quote": "protocol/libraries/aave-upgradeability/, dependencies/openzeppelin/upgradeability/. These folders consist of base contracts that allow contracts to be upgraded.",
+    "quoteSha256": "c149c19e1200a6eed1f3b8cd62d90ac590385d0e3a6efd8819e3a65ed7d580af"
+   },
+   "note": "Trail of Bits' Coverage section names the folder dependencies/openzeppelin/upgradeability/ (page 11). At the reviewed commit 14f6148 that folder holds InitializableUpgradeabilityProxy.sol; the deployed file has the same code, only the license line and the compiler pragma differ."
+  },
+  {
+   "protocolId": "aave",
+   "sourcePath": "lib/aave-v3-origin-private/src/contracts/instances/PoolConfiguratorInstance.sol",
+   "pathBasis": "file-name-only",
+   "file": "PoolConfiguratorInstance.sol",
+   "reportId": "lib5-aave-mixbytes-v3-1",
+   "basis": "scope-list",
+   "citation": {
+    "documentSha256": "8777ac741591d17d62271564104665007f3b6853ef5e03f8efe128afe45b1852",
+    "locator": "page:10;section:Scope",
+    "page": 10,
+    "quote": "src/core/instances/PoolConﬁguratorInstance.sol",
+    "quoteSha256": "34673066b2f3d68bb93e75bf6c1a3a7815644e456131f073588ee124660e54dd"
+   },
+   "note": "MixBytes reviewed PoolConfiguratorInstance.sol in Aave v3.1.0 (commit ec60c00). The deployed instance is a later revision, so the file name matches but the code has not been compared."
+  }
+ ]
+}

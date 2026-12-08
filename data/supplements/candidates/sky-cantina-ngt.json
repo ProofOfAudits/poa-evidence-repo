@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-sky-cantina-ngt",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/sky-ecosystem/sky/db6687a5e8dca8de1f3e86887d6ab5b66921b9af/audit/20231124-cantina-report-review-makerdao-ngt.pdf",
+  "publisher": "sky-ecosystem/sky",
+  "fetchedAt": "2026-11-21T22:00:00Z",
+  "contentSha256": "673b29feccdc4ffbbdf580fb55e3e39405abe619d0ef2d4de04d70d86a7f1300",
+  "etag": "\"14484e5de7a90711e5c2032e0d811217bacd245231c891cdde3c1a31046fcd94\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": "github:sky-ecosystem/sky audit folder"
+ },
+ "report": {
+  "title": "MakerDAO: NGT Security Review",
+  "firmName": "Cantina",
+  "publishedAt": "2023-11-24",
+  "reportUri": "https://raw.githubusercontent.com/sky-ecosystem/sky/db6687a5e8dca8de1f3e86887d6ab5b66921b9af/audit/20231124-cantina-report-review-makerdao-ngt.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/sky-ecosystem/sky",
+  "reviewedCommit": "2d675f802ac00ed2fb436d5311da415fdb774b50",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "sky-cantina-ngt-scope-sky",
+   "kind": "included_contract",
+   "target": "src/Sky.sol:Sky",
+   "statement": "The report's 3.1.1 names Ngt.sol. The deployed file was renamed after the review.",
+   "sourceLocation": {
+    "documentSha256": "673b29feccdc4ffbbdf580fb55e3e39405abe619d0ef2d4de04d70d86a7f1300",
+    "locator": "page:5;section:3.1.1",
+    "page": 5,
+    "quote": "Context: Ngt.sol#L145, Ngt.sol#L154",
+    "quoteSha256": "cf7a9125a33c38b4a76ad403697e90b028fe0f707eece8e2bd2d6d4ba643c326"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The report's findings target Ngt.sol (3.1.1 cites Ngt.sol#L145 and #L154); Cantina reviewed ngt at 3830c77d and the fixes at 2d675f80. Ngt.sol was renamed Sky.sol; after the renames Ngt→Sky (identifiers only; strings left as written), the deployed file has the same code as the reviewed file; 28 normalized statements differ in string literals only (the token name, the symbol, revert messages)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the protocol's GitHub audit folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Report text names the reviewed commits; no deterministic build of them has been linked to the deployment.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "The report states no scope exclusions.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-21 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

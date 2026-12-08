@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-sky-cantina-nst-2024-07",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/sky-ecosystem/usds/d65551dbc11cfe1afcc4718ab790663b99d766af/audit/20240703-cantina-report-review-makerdao-nst.pdf",
+  "publisher": "sky-ecosystem/usds",
+  "fetchedAt": "2026-11-21T22:00:00Z",
+  "contentSha256": "5db015419a2779f04fbca6f15f0edd8acf2ab21ba8feff7433754fa75d95e41c",
+  "etag": "\"f4e1139239017dea2037336238b64fc1c492532b9f724912823b6ffbc6c51791\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": "github:sky-ecosystem/usds audit folder"
+ },
+ "report": {
+  "title": "MakerDAO: NST Security Review (July 2024)",
+  "firmName": "Cantina",
+  "publishedAt": "2024-07-03",
+  "reportUri": "https://raw.githubusercontent.com/sky-ecosystem/usds/d65551dbc11cfe1afcc4718ab790663b99d766af/audit/20240703-cantina-report-review-makerdao-nst.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/sky-ecosystem/usds",
+  "reviewedCommit": "b7a5dece9c24fb431352470eb2f04b3ee598ebd8",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "sky-cantina-nst-2024-07-scope-usds",
+   "kind": "included_contract",
+   "target": "src/Usds.sol:Usds",
+   "statement": "The report's 3.2.1 names Nst.sol. The deployed file was renamed after the review.",
+   "sourceLocation": {
+    "documentSha256": "5db015419a2779f04fbca6f15f0edd8acf2ab21ba8feff7433754fa75d95e41c",
+    "locator": "page:5;section:3.2.1",
+    "page": 5,
+    "quote": "Context: Nst.sol#L66-L69",
+    "quoteSha256": "c08daa19732f28db52e5db53af3c7ced15d156d93605bf204951f1190946f3e0"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Finding 3.2.1 (Missing parent initializer call in Nst) targets Nst.sol; Cantina reviewed nst at 45c9e126 and the fixes at b7a5dece. Nst.sol was renamed Usds.sol; after the renames Nst→Usds (identifiers only; strings left as written), the deployed file has the same code as the reviewed file; 28 normalized statements differ in string literals only (the token name, the symbol, revert messages)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the protocol's GitHub audit folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Report text names the reviewed commits; no deterministic build of them has been linked to the deployment.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "The report states no scope exclusions.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-21 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

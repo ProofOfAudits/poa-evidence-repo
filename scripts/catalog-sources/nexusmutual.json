@@ -1,0 +1,638 @@
+{
+  "id": "nexusmutual",
+  "name": "Nexus Mutual",
+  "version": "V3 · Ethereum · the contracts of the smart-contracts address list, their implementations and the staking pools",
+  "deploymentSource": "https://github.com/NexusMutual/smart-contracts/blob/18798167974a765794bca623a1ed60fe0fb87276/deployments/src/addresses.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-nexusmutual-2026-12-05.json",
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "NexusMutual/smart-contracts",
+    "commit": "18798167974a765794bca623a1ed60fe0fb87276",
+    "file": "deployments/src/addresses.json",
+    "sha256": "627a3de425aa8ef8c77c3a0731cac261ec97f63dbda10f34296daec78c03dfa2",
+    "url": "https://github.com/NexusMutual/smart-contracts/blob/18798167974a765794bca623a1ed60fe0fb87276/deployments/src/addresses.json"
+  },
+  "reportSummary": "reports/nexusmutual-iosiro-2025-09.summary.json",
+  "reportBindingPath": "(?!)",
+  "instanceEnumerations": [
+    {
+      "id": "staking-pools",
+      "note": "Every staking pool the StakingPoolFactory created: the 32 StakingPoolCreated events of 0xcafeafb97BF8831D95C0FC659b8eB3946B101CB3 (pool ids 1 to 32, blocks 16,789,930 to 26,392,435); StakingPoolFactory.stakingPoolCount() is 32 at the pinned block (two providers).",
+      "list": {
+        "static": [
+          "0x4ab04d7333293ab5e752fd4d2de0c0e88c2ca0f8",
+          "0xf3745f76c137738b0371a820a098fc678672660a",
+          "0x462340b61e2ae2c13f01f66b727d1bfdc907e53e",
+          "0xed9915e07af860c3263801e223c9eab512eb7c09",
+          "0xcf4a288ba45f53971d7acf481c28ffb4e049cf9f",
+          "0xb57a99beedf92bbd4306233e3bc1e2616465f4fd",
+          "0x5053f672f1ca522ecad0975e29b3192ef5ada845",
+          "0x34d250e9fa70748c8af41470323b4ea396f76c16",
+          "0x11547912aa7da2792e67698ad3d5386828d92cfd",
+          "0x8b65f957f96cc81dc455f2b06ed137a4bca35555",
+          "0x0638fd10bb23a04efb41f1596aac28fb4d6ca910",
+          "0xb315340dabcf9b52cf0c592b37fde899cec7ad21",
+          "0xa52d015c9aaaf81a78bb76087867e6564e9fb886",
+          "0x4e48e13086668754b57f0b28acce9578f74a2339",
+          "0x0efe933c8a36e63fc94d098e7d4b1352408f3979",
+          "0xa12b4c1a1d5fe83ed843d150d90cc6444d7d1f85",
+          "0x10fc91cc80c480fa857b62070424d65fb9f97b64",
+          "0x65fe7c7dd7ffd0ebcc5dbd06dec3d799ea89e751",
+          "0xddbbaa04a82bdc497fb9792cd41f50d1d389ae1c",
+          "0xa49f22437969f95c937254566cce0d22edd3f028",
+          "0xbbd326fbb7017404d1ceb7b6a94d176a9d9bc56b",
+          "0x5a44002a5ce1c2501759387895a3b4818c3f50b3",
+          "0x778cc2e7d6f9c342b75ebfa1afef505e4477f378",
+          "0x376e98c2ecadde98898cc9a3ddddf79eba7a8efa",
+          "0x93bd6aa97d84e09a113207cd09cd5970f4e96ac1",
+          "0xfd4f81533d8d642bbce67688142eea9aef93b33c",
+          "0x37ac6b1d2c8873a1a772cd15a42208864d343ebd",
+          "0x79cfb42365efbf0240ae47db5bd74877f920cc0b",
+          "0x6db6aa30ff73a752ad20b90d5591d49bfff5c7ff",
+          "0x756cbe447341005db7389e53dce615cf47dbbdfc",
+          "0x92cff9c617f2707a46841416c0f48b5d95f7b5d9",
+          "0x911c79e89943ca32026598c0d8684fab83ea2429"
+        ],
+        "source": "eth_getLogs of the StakingPoolFactory (topic 0x4a13c6e3…, pool id in topic 1, pool address in topic 2) from its deployment block 16789930 to block 26392435, read 2026-12-05 from Blockscout's logs API and checked on two providers (see the config extraReads stakingPoolCount). Each member is then read on two providers at the pinned block."
+      },
+      "compare": "exact"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "nexusmutual-cover",
+      "abiKey": "nexusmutual-cover-implementation",
+      "method": "stakingPoolImplementation",
+      "expectKey": "nexusmutual-staking-pool-implementation",
+      "note": "Cover.stakingPoolImplementation() names the StakingPool implementation"
+    },
+    {
+      "kind": "call",
+      "contract": "nexusmutual-staking-pool-factory",
+      "method": "beacon",
+      "expectKey": "nexusmutual-cover",
+      "note": "StakingPoolFactory.beacon() names the Cover proxy (the beacon of every staking pool)"
+    },
+    {
+      "kind": "call",
+      "contract": "nexusmutual-staking-pool-factory",
+      "method": "stakingPoolCount",
+      "expect": "32",
+      "note": "StakingPoolFactory.stakingPoolCount() is 32"
+    },
+    {
+      "kind": "call",
+      "contract": "nexusmutual-staking-pool",
+      "method": "beacon",
+      "expectKey": "nexusmutual-cover",
+      "note": "The sample staking pool's beacon() is the Cover proxy"
+    }
+  ],
+  "contracts": [
+    {
+      "key": "nexusmutual-nxmaster",
+      "address": "0x01BFd82675DBCc7762C84019cA518e701C0cD07e",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-nxmaster-implementation",
+      "proxyKind": "owned-upgradeability",
+      "compilationTarget": "OwnedUpgradeabilityProxy.sol:OwnedUpgradeabilityProxy",
+      "deployments": {
+        "pointer": "/NXMaster"
+      },
+      "slotReads": [
+        {
+          "slot": "0x7fb5080a7084f4c60aade0a78fc13ba4ba6555b60e554360d005f0d684cea186",
+          "expectKey": "nexusmutual-nxmaster-implementation",
+          "note": "OwnedUpgradeabilityProxy implementation slot keccak256(\"org.govblocks.proxy.implementation\"): names the implementation"
+        }
+      ],
+      "deploymentNote": "Listed as \"NXMaster\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual OwnedUpgradeabilityProxy (solc 0.5.7): it keeps the implementation in its own slot keccak256(\"org.govblocks.proxy.implementation\"), not the EIP-1967 slot; implementation() and that slot name the NXMaster implementation at the pinned block (two providers), and its EIP-1967 implementation and beacon slots are zero."
+    },
+    {
+      "key": "nexusmutual-nxmaster-implementation",
+      "address": "0xcafea22375708092fd1Ae65CDf93C9c2BA58A438",
+      "role": "implementation",
+      "storage": "nexusmutual-nxmaster",
+      "compilationTarget": "contracts/modules/governance/NXMaster.sol:NXMaster",
+      "deploymentNote": "Implementation of the NXMaster proxy 0x01BFd82675DBCc7762C84019cA518e701C0cD07e: its implementation() and OwnedUpgradeabilityProxy implementation slot name this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-governance",
+      "address": "0x4A5C681dDC32acC6ccA51ac17e9d461e6be87900",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-governance-implementation",
+      "proxyKind": "owned-upgradeability",
+      "compilationTarget": "OwnedUpgradeabilityProxy.sol:OwnedUpgradeabilityProxy",
+      "deployments": {
+        "pointer": "/Governance"
+      },
+      "slotReads": [
+        {
+          "slot": "0x7fb5080a7084f4c60aade0a78fc13ba4ba6555b60e554360d005f0d684cea186",
+          "expectKey": "nexusmutual-governance-implementation",
+          "note": "OwnedUpgradeabilityProxy implementation slot keccak256(\"org.govblocks.proxy.implementation\"): names the implementation"
+        }
+      ],
+      "deploymentNote": "Listed as \"Governance\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual OwnedUpgradeabilityProxy (solc 0.5.7): it keeps the implementation in its own slot keccak256(\"org.govblocks.proxy.implementation\"), not the EIP-1967 slot; implementation() and that slot name the Governance implementation at the pinned block (two providers), and its EIP-1967 implementation and beacon slots are zero."
+    },
+    {
+      "key": "nexusmutual-governance-implementation",
+      "address": "0xcafeaf47dAc3aCBa0Aa0974DcA9195209DA6ef20",
+      "role": "implementation",
+      "storage": "nexusmutual-governance",
+      "compilationTarget": "contracts/modules/governance/TemporaryGovernance.sol:TemporaryGovernance",
+      "deploymentNote": "Implementation of the Governance proxy 0x4A5C681dDC32acC6ccA51ac17e9d461e6be87900: its implementation() and OwnedUpgradeabilityProxy implementation slot name this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-token-controller",
+      "address": "0x5407381b6c251cFd498ccD4A1d877739CB7960B8",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-token-controller-implementation",
+      "proxyKind": "owned-upgradeability",
+      "compilationTarget": "OwnedUpgradeabilityProxy.sol:OwnedUpgradeabilityProxy",
+      "deployments": {
+        "pointer": "/TokenController"
+      },
+      "slotReads": [
+        {
+          "slot": "0x7fb5080a7084f4c60aade0a78fc13ba4ba6555b60e554360d005f0d684cea186",
+          "expectKey": "nexusmutual-token-controller-implementation",
+          "note": "OwnedUpgradeabilityProxy implementation slot keccak256(\"org.govblocks.proxy.implementation\"): names the implementation"
+        }
+      ],
+      "deploymentNote": "Listed as \"TokenController\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual OwnedUpgradeabilityProxy (solc 0.5.7): it keeps the implementation in its own slot keccak256(\"org.govblocks.proxy.implementation\"), not the EIP-1967 slot; implementation() and that slot name the TokenController implementation at the pinned block (two providers), and its EIP-1967 implementation and beacon slots are zero."
+    },
+    {
+      "key": "nexusmutual-token-controller-implementation",
+      "address": "0xcafea535C1613d3f3339d2cC85F758095D754f80",
+      "role": "implementation",
+      "storage": "nexusmutual-token-controller",
+      "compilationTarget": "contracts/modules/token/TokenController.sol:TokenController",
+      "deploymentNote": "Implementation of the TokenController proxy 0x5407381b6c251cFd498ccD4A1d877739CB7960B8: its implementation() and OwnedUpgradeabilityProxy implementation slot name this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-cover",
+      "address": "0xcafeac0fF5dA0A2777d915531bfA6B29d282Ee62",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-cover-implementation",
+      "proxyKind": "owned-upgradeability",
+      "compilationTarget": "contracts/modules/governance/external/OwnedUpgradeabilityProxy.sol:OwnedUpgradeabilityProxy",
+      "deployments": {
+        "pointer": "/Cover"
+      },
+      "slotReads": [
+        {
+          "slot": "0x7fb5080a7084f4c60aade0a78fc13ba4ba6555b60e554360d005f0d684cea186",
+          "expectKey": "nexusmutual-cover-implementation",
+          "note": "OwnedUpgradeabilityProxy implementation slot keccak256(\"org.govblocks.proxy.implementation\"): names the implementation"
+        }
+      ],
+      "deploymentNote": "Listed as \"Cover\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual OwnedUpgradeabilityProxy (solc 0.8.18): it keeps the implementation in its own slot keccak256(\"org.govblocks.proxy.implementation\"), not the EIP-1967 slot; implementation() and that slot name the Cover implementation at the pinned block (two providers), and its EIP-1967 implementation and beacon slots are zero."
+    },
+    {
+      "key": "nexusmutual-cover-implementation",
+      "address": "0xcafeafF1a21418f530Feb00C6BAeF07523979C05",
+      "role": "implementation",
+      "storage": "nexusmutual-cover",
+      "compilationTarget": "contracts/modules/cover/Cover.sol:Cover",
+      "deploymentNote": "Implementation of the Cover proxy 0xcafeac0fF5dA0A2777d915531bfA6B29d282Ee62: its implementation() and OwnedUpgradeabilityProxy implementation slot name this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-cover-products",
+      "address": "0xcafead81a2c2508e7344155eB0DA67a3a487AA8d",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-cover-products-implementation",
+      "proxyKind": "owned-upgradeability",
+      "compilationTarget": "contracts/modules/governance/external/OwnedUpgradeabilityProxy.sol:OwnedUpgradeabilityProxy",
+      "deployments": {
+        "pointer": "/CoverProducts"
+      },
+      "slotReads": [
+        {
+          "slot": "0x7fb5080a7084f4c60aade0a78fc13ba4ba6555b60e554360d005f0d684cea186",
+          "expectKey": "nexusmutual-cover-products-implementation",
+          "note": "OwnedUpgradeabilityProxy implementation slot keccak256(\"org.govblocks.proxy.implementation\"): names the implementation"
+        }
+      ],
+      "deploymentNote": "Listed as \"CoverProducts\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual OwnedUpgradeabilityProxy (solc 0.8.18): it keeps the implementation in its own slot keccak256(\"org.govblocks.proxy.implementation\"), not the EIP-1967 slot; implementation() and that slot name the CoverProducts implementation at the pinned block (two providers), and its EIP-1967 implementation and beacon slots are zero."
+    },
+    {
+      "key": "nexusmutual-cover-products-implementation",
+      "address": "0xcafea4A986A8d88dc63095034cE36bC8387A8534",
+      "role": "implementation",
+      "storage": "nexusmutual-cover-products",
+      "compilationTarget": "contracts/modules/cover/CoverProducts.sol:CoverProducts",
+      "deploymentNote": "Implementation of the CoverProducts proxy 0xcafead81a2c2508e7344155eB0DA67a3a487AA8d: its implementation() and OwnedUpgradeabilityProxy implementation slot name this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-limit-orders",
+      "address": "0xcafea53852E9f719c424Ec2fe1e7aDd27304210F",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-limit-orders-implementation",
+      "proxyKind": "owned-upgradeability",
+      "compilationTarget": "contracts/modules/governance/external/OwnedUpgradeabilityProxy.sol:OwnedUpgradeabilityProxy",
+      "deployments": {
+        "pointer": "/LimitOrders"
+      },
+      "slotReads": [
+        {
+          "slot": "0x7fb5080a7084f4c60aade0a78fc13ba4ba6555b60e554360d005f0d684cea186",
+          "expectKey": "nexusmutual-limit-orders-implementation",
+          "note": "OwnedUpgradeabilityProxy implementation slot keccak256(\"org.govblocks.proxy.implementation\"): names the implementation"
+        }
+      ],
+      "deploymentNote": "Listed as \"LimitOrders\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual OwnedUpgradeabilityProxy (solc 0.8.18): it keeps the implementation in its own slot keccak256(\"org.govblocks.proxy.implementation\"), not the EIP-1967 slot; implementation() and that slot name the LimitOrders implementation at the pinned block (two providers), and its EIP-1967 implementation and beacon slots are zero."
+    },
+    {
+      "key": "nexusmutual-limit-orders-implementation",
+      "address": "0xcafea69b744f907C22Ad7F17AA5a94546f6B5d13",
+      "role": "implementation",
+      "storage": "nexusmutual-limit-orders",
+      "compilationTarget": "contracts/modules/cover/LimitOrders.sol:LimitOrders",
+      "deploymentNote": "Implementation of the LimitOrders proxy 0xcafea53852E9f719c424Ec2fe1e7aDd27304210F: its implementation() and OwnedUpgradeabilityProxy implementation slot name this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-ramm",
+      "address": "0xcafea54f03E1Cc036653444e581A10a43B2487CD",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-ramm-implementation",
+      "proxyKind": "owned-upgradeability",
+      "compilationTarget": "contracts/modules/governance/external/OwnedUpgradeabilityProxy.sol:OwnedUpgradeabilityProxy",
+      "deployments": {
+        "pointer": "/Ramm"
+      },
+      "slotReads": [
+        {
+          "slot": "0x7fb5080a7084f4c60aade0a78fc13ba4ba6555b60e554360d005f0d684cea186",
+          "expectKey": "nexusmutual-ramm-implementation",
+          "note": "OwnedUpgradeabilityProxy implementation slot keccak256(\"org.govblocks.proxy.implementation\"): names the implementation"
+        }
+      ],
+      "deploymentNote": "Listed as \"Ramm\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual OwnedUpgradeabilityProxy (solc 0.8.18): it keeps the implementation in its own slot keccak256(\"org.govblocks.proxy.implementation\"), not the EIP-1967 slot; implementation() and that slot name the Ramm implementation at the pinned block (two providers), and its EIP-1967 implementation and beacon slots are zero."
+    },
+    {
+      "key": "nexusmutual-ramm-implementation",
+      "address": "0xcafea5fB679d6c57e47faaBB9d385E38B59eC9f5",
+      "role": "implementation",
+      "storage": "nexusmutual-ramm",
+      "compilationTarget": "contracts/modules/capital/Ramm.sol:Ramm",
+      "deploymentNote": "Implementation of the Ramm proxy 0xcafea54f03E1Cc036653444e581A10a43B2487CD: its implementation() and OwnedUpgradeabilityProxy implementation slot name this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-safe-tracker",
+      "address": "0xcafeaB8B01C74c2239eA9b2B0F6aB2dD409c6c13",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-safe-tracker-implementation",
+      "proxyKind": "owned-upgradeability",
+      "compilationTarget": "contracts/modules/governance/external/OwnedUpgradeabilityProxy.sol:OwnedUpgradeabilityProxy",
+      "deployments": {
+        "pointer": "/SafeTracker"
+      },
+      "slotReads": [
+        {
+          "slot": "0x7fb5080a7084f4c60aade0a78fc13ba4ba6555b60e554360d005f0d684cea186",
+          "expectKey": "nexusmutual-safe-tracker-implementation",
+          "note": "OwnedUpgradeabilityProxy implementation slot keccak256(\"org.govblocks.proxy.implementation\"): names the implementation"
+        }
+      ],
+      "deploymentNote": "Listed as \"SafeTracker\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual OwnedUpgradeabilityProxy (solc 0.8.18): it keeps the implementation in its own slot keccak256(\"org.govblocks.proxy.implementation\"), not the EIP-1967 slot; implementation() and that slot name the SafeTracker implementation at the pinned block (two providers), and its EIP-1967 implementation and beacon slots are zero."
+    },
+    {
+      "key": "nexusmutual-safe-tracker-implementation",
+      "address": "0xcafea05ab88D2549d4aAf3739F8493fCBB279989",
+      "role": "implementation",
+      "storage": "nexusmutual-safe-tracker",
+      "compilationTarget": "contracts/modules/capital/SafeTracker.sol:SafeTracker",
+      "deploymentNote": "Implementation of the SafeTracker proxy 0xcafeaB8B01C74c2239eA9b2B0F6aB2dD409c6c13: its implementation() and OwnedUpgradeabilityProxy implementation slot name this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-staking-products",
+      "address": "0xcafea573fBd815B5f59e8049E71E554bde3477E4",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-staking-products-implementation",
+      "proxyKind": "owned-upgradeability",
+      "compilationTarget": "contracts/modules/governance/external/OwnedUpgradeabilityProxy.sol:OwnedUpgradeabilityProxy",
+      "deployments": {
+        "pointer": "/StakingProducts"
+      },
+      "slotReads": [
+        {
+          "slot": "0x7fb5080a7084f4c60aade0a78fc13ba4ba6555b60e554360d005f0d684cea186",
+          "expectKey": "nexusmutual-staking-products-implementation",
+          "note": "OwnedUpgradeabilityProxy implementation slot keccak256(\"org.govblocks.proxy.implementation\"): names the implementation"
+        }
+      ],
+      "deploymentNote": "Listed as \"StakingProducts\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual OwnedUpgradeabilityProxy (solc 0.8.18): it keeps the implementation in its own slot keccak256(\"org.govblocks.proxy.implementation\"), not the EIP-1967 slot; implementation() and that slot name the StakingProducts implementation at the pinned block (two providers), and its EIP-1967 implementation and beacon slots are zero."
+    },
+    {
+      "key": "nexusmutual-staking-products-implementation",
+      "address": "0xcafeae132d8350775624f12185Dfac12ed6Bb819",
+      "role": "implementation",
+      "storage": "nexusmutual-staking-products",
+      "compilationTarget": "contracts/modules/staking/StakingProducts.sol:StakingProducts",
+      "deploymentNote": "Implementation of the StakingProducts proxy 0xcafea573fBd815B5f59e8049E71E554bde3477E4: its implementation() and OwnedUpgradeabilityProxy implementation slot name this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-assessments",
+      "address": "0xcafea55aE10FB1bf21F7aF7a285488C42B59a24A",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-assessments-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/modules/governance/UpgradeableProxy.sol:UpgradeableProxy",
+      "deployments": {
+        "pointer": "/Assessments"
+      },
+      "deploymentNote": "Listed as \"Assessments\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual UpgradeableProxy (solc 0.8.28, contracts/modules/governance/UpgradeableProxy.sol): it keeps the implementation in the EIP-1967 implementation slot and its owner in the EIP-1967 admin slot; the implementation slot names the Assessments implementation at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-assessments-implementation",
+      "address": "0xcafeaa54703C9829B697086785f1E2945be6Be20",
+      "role": "implementation",
+      "storage": "nexusmutual-assessments",
+      "compilationTarget": "contracts/modules/assessment/Assessments.sol:Assessments",
+      "deploymentNote": "Implementation of the Assessments proxy 0xcafea55aE10FB1bf21F7aF7a285488C42B59a24A: its EIP-1967 implementation slot names this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-claims",
+      "address": "0xcafeac11196a5CC352938aEEd545b32d5b9646fa",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-claims-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/modules/governance/UpgradeableProxy.sol:UpgradeableProxy",
+      "deployments": {
+        "pointer": "/Claims"
+      },
+      "deploymentNote": "Listed as \"Claims\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual UpgradeableProxy (solc 0.8.28, contracts/modules/governance/UpgradeableProxy.sol): it keeps the implementation in the EIP-1967 implementation slot and its owner in the EIP-1967 admin slot; the implementation slot names the Claims implementation at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-claims-implementation",
+      "address": "0xcafea6f4d69BD1ef5936a4b9F23F7A0301f4C401",
+      "role": "implementation",
+      "storage": "nexusmutual-claims",
+      "compilationTarget": "contracts/modules/assessment/Claims.sol:Claims",
+      "deploymentNote": "Implementation of the Claims proxy 0xcafeac11196a5CC352938aEEd545b32d5b9646fa: its EIP-1967 implementation slot names this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-governor",
+      "address": "0xcafea6063d4Ec6b045d9676e58897C1f0882Ca32",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-governor-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/modules/governance/UpgradeableProxy.sol:UpgradeableProxy",
+      "deployments": {
+        "pointer": "/Governor"
+      },
+      "deploymentNote": "Listed as \"Governor\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual UpgradeableProxy (solc 0.8.28, contracts/modules/governance/UpgradeableProxy.sol): it keeps the implementation in the EIP-1967 implementation slot and its owner in the EIP-1967 admin slot; the implementation slot names the Governor implementation at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-governor-implementation",
+      "address": "0xcafea466bF6dEFe480cdd54056C020c63b7DA830",
+      "role": "implementation",
+      "storage": "nexusmutual-governor",
+      "compilationTarget": "contracts/modules/governance/Governor.sol:Governor",
+      "deploymentNote": "Implementation of the Governor proxy 0xcafea6063d4Ec6b045d9676e58897C1f0882Ca32: its EIP-1967 implementation slot names this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-pool",
+      "address": "0xcafea91714e55756C125B509274eDE9Bc91697CB",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-pool-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/modules/governance/UpgradeableProxy.sol:UpgradeableProxy",
+      "deployments": {
+        "pointer": "/Pool"
+      },
+      "deploymentNote": "Listed as \"Pool\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual UpgradeableProxy (solc 0.8.28, contracts/modules/governance/UpgradeableProxy.sol): it keeps the implementation in the EIP-1967 implementation slot and its owner in the EIP-1967 admin slot; the implementation slot names the Pool implementation at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-pool-implementation",
+      "address": "0xcafea77B6f25338e8C7d13defdA7Fb71773a7343",
+      "role": "implementation",
+      "storage": "nexusmutual-pool",
+      "compilationTarget": "contracts/modules/capital/Pool.sol:Pool",
+      "deploymentNote": "Implementation of the Pool proxy 0xcafea91714e55756C125B509274eDE9Bc91697CB: its EIP-1967 implementation slot names this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-registry",
+      "address": "0xcafea2c575550512582090AA06d0a069E7236b9e",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-registry-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/modules/governance/UpgradeableProxy.sol:UpgradeableProxy",
+      "deployments": {
+        "pointer": "/Registry"
+      },
+      "deploymentNote": "Listed as \"Registry\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual UpgradeableProxy (solc 0.8.28, contracts/modules/governance/UpgradeableProxy.sol): it keeps the implementation in the EIP-1967 implementation slot and its owner in the EIP-1967 admin slot; the implementation slot names the Registry implementation at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-registry-implementation",
+      "address": "0xcafeaC64cBE73e6e8973b52cDAE8982DE6Fb500E",
+      "role": "implementation",
+      "storage": "nexusmutual-registry",
+      "compilationTarget": "contracts/modules/governance/Registry.sol:Registry",
+      "deploymentNote": "Implementation of the Registry proxy 0xcafea2c575550512582090AA06d0a069E7236b9e: its EIP-1967 implementation slot names this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-swap-operator",
+      "address": "0xcafea501b78175F178b899625F06BC618ef06EB8",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "nexusmutual-swap-operator-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/modules/governance/UpgradeableProxy.sol:UpgradeableProxy",
+      "deployments": {
+        "pointer": "/SwapOperator"
+      },
+      "deploymentNote": "Listed as \"SwapOperator\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Nexus Mutual UpgradeableProxy (solc 0.8.28, contracts/modules/governance/UpgradeableProxy.sol): it keeps the implementation in the EIP-1967 implementation slot and its owner in the EIP-1967 admin slot; the implementation slot names the SwapOperator implementation at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-swap-operator-implementation",
+      "address": "0xcafea1Eb0aB6731044E4842c12317036b58D26bE",
+      "role": "implementation",
+      "storage": "nexusmutual-swap-operator",
+      "compilationTarget": "contracts/modules/capital/SwapOperator.sol:SwapOperator",
+      "deploymentNote": "Implementation of the SwapOperator proxy 0xcafea501b78175F178b899625F06BC618ef06EB8: its EIP-1967 implementation slot names this contract at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-cover-broker",
+      "address": "0xCB2B736652D2dBf7d72e4dB880Cf6B7d99507814",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/external/cover/CoverBroker.sol:CoverBroker",
+      "deployments": {
+        "pointer": "/CoverBroker"
+      },
+      "deploymentNote": "Listed as \"CoverBroker\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Not a proxy: its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-cover-nft",
+      "address": "0xcafeaCa76be547F14D0220482667B42D8E7Bc3eb",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/modules/cover/CoverNFT.sol:CoverNFT",
+      "deployments": {
+        "pointer": "/CoverNFT"
+      },
+      "deploymentNote": "Listed as \"CoverNFT\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Not a proxy: its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-cover-viewer",
+      "address": "0xcafea53a6c1774030F4B1C06B4A5743d5AFFF8b9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/modules/cover/CoverViewer.sol:CoverViewer",
+      "deployments": {
+        "pointer": "/CoverViewer"
+      },
+      "deploymentNote": "Listed as \"CoverViewer\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Not a proxy: its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-staking-nft",
+      "address": "0xcafea508a477D94c502c253A58239fb8F948e97f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/modules/staking/StakingNFT.sol:StakingNFT",
+      "deployments": {
+        "pointer": "/StakingNFT"
+      },
+      "deploymentNote": "Listed as \"StakingNFT\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Not a proxy: its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-staking-pool-factory",
+      "address": "0xcafeafb97BF8831D95C0FC659b8eB3946B101CB3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/modules/staking/StakingPoolFactory.sol:StakingPoolFactory",
+      "deployments": {
+        "pointer": "/StakingPoolFactory"
+      },
+      "deploymentNote": "Listed as \"StakingPoolFactory\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Not a proxy: its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers). It creates every staking pool (a MinimalBeaconProxy, CREATE2 with the pool id as salt); its beacon() names the Cover proxy at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-staking-viewer",
+      "address": "0xcafea5c7d25a192ba70ECA0E2dB62F835c1cF81F",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/modules/staking/StakingViewer.sol:StakingViewer",
+      "deployments": {
+        "pointer": "/StakingViewer"
+      },
+      "deploymentNote": "Listed as \"StakingViewer\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Not a proxy: its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-vote-power",
+      "address": "0xcafeac90410f069C24a876c208Eb2b3E53424EA5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/modules/governance/VotePower.sol:VotePower",
+      "deployments": {
+        "pointer": "/VotePower"
+      },
+      "deploymentNote": "Listed as \"VotePower\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Not a proxy: its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "nexusmutual-nxm-token",
+      "address": "0xd7c49CEE7E9188cCa6AD8FF264C1DA2e69D4Cf3B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": ".sol:NXMToken",
+      "deployments": {
+        "pointer": "/NXMToken"
+      },
+      "deploymentNote": "Listed as \"NXMToken\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Not a proxy: its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers). The NXM token (solc 0.5.7); Sourcify holds it as one flattened file named \".sol\"."
+    },
+    {
+      "key": "nexusmutual-legacy-claims-data",
+      "address": "0xdc2D359F59F6a26162972c3Bd0cFBfd8C9Ef43af",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "ClaimsData.sol:ClaimsData",
+      "deployments": {
+        "pointer": "/LegacyClaimsData"
+      },
+      "deploymentNote": "Listed as \"LegacyClaimsData\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Not a proxy: its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers). A V1 contract (solc 0.5.7) the address list keeps under its Legacy name."
+    },
+    {
+      "key": "nexusmutual-legacy-quotation-data",
+      "address": "0x1776651F58a17a50098d31ba3C3cD259C1903f7A",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "QuotationData.sol:QuotationData",
+      "deployments": {
+        "pointer": "/LegacyQuotationData"
+      },
+      "deploymentNote": "Listed as \"LegacyQuotationData\" in NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (the deployments package address list, sha256 627a3de4…03dfa2). Not a proxy: its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers). A V1 contract (solc 0.5.7) the address list keeps under its Legacy name."
+    },
+    {
+      "key": "nexusmutual-staking-pool-implementation",
+      "address": "0xcafeade1872f14adc0a03Ec7b0088b61D76ec729",
+      "role": "direct contract",
+      "storage": "Per-pool storage of each staking pool (MinimalBeaconProxy) not selected",
+      "compilationTarget": "contracts/modules/staking/StakingPool.sol:StakingPool",
+      "routingNote": "Staking pool implementation: each staking pool (a MinimalBeaconProxy whose immutable beacon is the Cover proxy) asks Cover.stakingPoolImplementation() on every call and DELEGATECALLs this contract, so its code runs in the pool's storage; stakingPoolImplementation() names it at the pinned block (two providers).",
+      "deploymentNote": "The StakingPool implementation that Cover.stakingPoolImplementation() names at the pinned block (two providers). Not listed by address in deployments/src/addresses.json."
+    },
+    {
+      "key": "nexusmutual-staking-pool",
+      "address": "0x4AB04d7333293ab5E752fD4D2dE0c0E88c2cA0F8",
+      "role": "instance class",
+      "storage": "Per-pool storage; the sample pool is not a selected instance",
+      "compilationTarget": "contracts/modules/staking/MinimalBeaconProxy.sol:MinimalBeaconProxy",
+      "instances": {
+        "enumeration": "staking-pools"
+      },
+      "sampleNote": "Sample instance: staking pool 1, created by StakingPoolFactory in block 16,792,392 (StakingPoolCreated event), Sourcify exact_match. Every pool is a MinimalBeaconProxy (CREATE2 with the pool id as salt) whose immutable beacon is the Cover proxy; each call asks Cover.stakingPoolImplementation() and DELEGATECALLs the StakingPool implementation.",
+      "deploymentNote": "Created by the StakingPoolFactory of the address list (StakingPoolCreated event, read on two providers); not listed by address."
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "DAI, USDC, cbBTC, wETH and the six Chainlink feeds of the address list (Chainlink-DAI-ETH, Chainlink-ENZYME-VAULT, Chainlink-ETH-USD, Chainlink-RETH-ETH, Chainlink-STETH-ETH, Chainlink-CBBTC-USD)",
+      "reason": "Third-party tokens and price feeds the address list names because the Pool holds or prices them; not Nexus Mutual code."
+    },
+    {
+      "item": "wNXM 0x0d438F3b5175Bebc262bF23753C1E53d03432bDE",
+      "reason": "The wrapped NXM token (wNXM.sol, solc 0.5.17) is a community wrapper deployed outside the Nexus Mutual contracts; the address list names it as an external token."
+    },
+    {
+      "item": "The proxy owners and the Nexus Mutual multisigs",
+      "reason": "Safe wallets and governance accounts, not contracts of the address list."
+    },
+    {
+      "item": "PriceFeedOracle, MCR, AssessmentViewer, NexusViewer, CoverNFTDescriptor and the other repository contracts that the address list does not name",
+      "reason": "Not in deployments/src/addresses.json at the pinned commit (the version boundary)."
+    },
+    {
+      "item": "The RWI vault (NexusMutual/rwi-vault)",
+      "reason": "A separate repository and product, not in the address list."
+    },
+    {
+      "item": "Base, Arbitrum and other chains",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is NexusMutual/smart-contracts deployments/src/addresses.json at 18798167 (release-candidate): 25 Nexus Mutual contracts (15 of them proxies), the implementations their proxies name at the pinned block, the StakingPool implementation and the staking pool class.",
+    "Nine proxies are OwnedUpgradeabilityProxy contracts, which keep the implementation in their own slot (read with implementation() and that slot); six are UpgradeableProxy contracts, which use the EIP-1967 slots.",
+    "The staking pools are MinimalBeaconProxy contracts whose beacon is the Cover proxy; the StakingPool implementation is a direct entry with a routing note, so a staking pool call shows the implementation's function status.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

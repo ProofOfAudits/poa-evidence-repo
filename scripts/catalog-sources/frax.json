@@ -1,0 +1,424 @@
+{
+  "id": "frax",
+  "name": "Frax",
+  "version": "Frax Ether (frxETH, sfrxETH, the V1 frxETHMinter and the frxETH V2 contracts) and Frax USD (frxUSD, sfrxUSD) · Ethereum",
+  "deploymentSource": "https://docs.frax.com/protocol/assets/frxeth/addresses",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-frax-2026-11-28.json",
+  "addressBook": {
+    "repo": "FraxFinance/frxETH-v2-public",
+    "commit": "83dfe93b4a32b9ca0ab93d6e7c059fcd977320d4",
+    "file": "src/Constants.sol",
+    "url": "https://github.com/FraxFinance/frxETH-v2-public/blob/83dfe93b4a32b9ca0ab93d6e7c059fcd977320d4/src/Constants.sol"
+  },
+  "deploymentDoc": {
+    "repo": "FraxFinance/docs",
+    "commit": "577d0e5faed87998e4d642b644e57a845ac76b98",
+    "file": "pages/protocol/assets/frxeth/addresses.mdx",
+    "url": "https://github.com/FraxFinance/docs/blob/577d0e5faed87998e4d642b644e57a845ac76b98/pages/protocol/assets/frxeth/addresses.mdx"
+  },
+  "reportSummary": "reports/frax-zellic-2026-10.summary.json",
+  "reportBindingPath": "(?!)",
+  "limitations": [
+    "The version boundary is Frax Ether and Frax USD on Ethereum mainnet as the Frax docs list them: frxETH, sfrxETH and the eight frxETH V2 contracts of the page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; FraxFinance/docs pages/protocol/assets/frxeth/addresses.mdx at 577d0e5f (sha256 39e29266f1e31c42e6cf6988c4dac700bad62c8de707e900184652cb512a677a)), frxUSD and sfrxUSD of the page Frax USD Addresses (https://docs.frax.com/protocol/assets/frxusd/addresses), and the frxETH V1 frxETHMinter, which still mints frxETH at the pinned block. Every address is checked against a pinned file (the docs repository, the frxETH-v2-public Constants.sol or the frax-solidity constants.ts) and read on two providers.",
+    "frxETH, sfrxETH, the frxETHMinter and the frxETH V2 contracts are immutable (no proxy). frxUSD and sfrxUSD are OpenZeppelin TransparentUpgradeableProxy contracts; each implementation entry is the code its EIP-1967 slot names at the pinned block.",
+    "The frxETH V2 ValidatorPool contracts (one per validator operator, created by LendingPool.deployValidatorPool with CREATE2) are not entries: LendingPool calls them as external contracts.",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "frxETH V2 ValidatorPool instances (created by LendingPool.deployValidatorPool, event VPoolDeployed)",
+      "reason": "Operator-owned instances that the Frax docs do not list; LendingPool has no isValidatorPool(address) getter the instance-class check needs. Calls from LendingPool to them are external calls."
+    },
+    {
+      "item": "The frxETH V1 FraxEtherRedemptionQueue (0x82bA8da44Cd5261762e629dd5c605b17715727bd)",
+      "reason": "Superseded by FraxEtherRedemptionQueueV2; the current Frax docs page lists only the V2 queue."
+    },
+    {
+      "item": "The Frax Ether Comptroller and the other multisigs and timelocks",
+      "reason": "Safe multisigs and timelocks that own the contracts, outside the decided version boundary."
+    },
+    {
+      "item": "frxETH, sfrxETH, frxUSD and sfrxUSD on other chains (Fraxtal native tokens, LayerZero OFTs and bridged tokens)",
+      "reason": "Not Ethereum mainnet contracts (Fraxtal, L2s) or bridges and OFT adapters (Fraxferry, Frax0 Mesh), outside the decided version boundary."
+    },
+    {
+      "item": "FXB bonds, the FXB factory and auctions, the FXB AMO and the frxUSD custodians and redeemers",
+      "reason": "Other Frax products listed with Frax USD; outside the decided version boundary (frxUSD and sfrxUSD tokens)."
+    },
+    {
+      "item": "FRAX v1 and FXS, the AMO system of FRAX v1, veFXS, Fraxlend, Fraxswap, Fraxtal, Fraxferry and bridges",
+      "reason": "Excluded by the decided version boundary (plan Decision 4); veFXS is Vyper."
+    },
+    {
+      "item": "The frxUSD and sfrxUSD ProxyAdmin contracts",
+      "reason": "OpenZeppelin ProxyAdmin contracts that only upgrade the proxies, outside the decided version boundary."
+    }
+  ],
+  "contracts": [
+    {
+      "key": "frax-frxeth",
+      "address": "0x5E8422345238F34275888049021821E8E08CAa1f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/frxETH.sol:frxETH",
+      "addressBookName": "FRX_ETH_ERC20_ADDRESS",
+      "deploymentNote": "Listed as frxETH (Ethereum, Native) on the Frax docs page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; the page reads mainnet.frxEthAddresses.Token.Ethereum, FraxFinance/docs misc/constants/mainnet.ts at 577d0e5f (sha256 979beb8644b4cf2becccb0b14fddcd94c139409b3dd51017532ee7035bf73f28), line 93) and as FRX_ETH_ERC20_ADDRESS in FraxFinance/frxETH-v2-public src/Constants.sol at 83dfe93b (sha256 203ec158e52991a73cf1542b3e597330b44573b3a8aa14e236b790c192cab6d3), the repository the docs page frxETH Code & V2 Addresses links."
+    },
+    {
+      "key": "frax-sfrxeth",
+      "address": "0xac3E018457B222d93114458476f3E3416Abbe38F",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/sfrxETH.sol:sfrxETH",
+      "addressBookName": "SFRX_ETH_ERC20_ADDRESS",
+      "deploymentNote": "Listed as sfrxETH (Ethereum, Native) on the Frax docs page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; mainnet.sfrxEthAddresses.Token.Ethereum, FraxFinance/docs misc/constants/mainnet.ts at 577d0e5f (sha256 979beb8644b4cf2becccb0b14fddcd94c139409b3dd51017532ee7035bf73f28), line 98) and as SFRX_ETH_ERC20_ADDRESS in FraxFinance/frxETH-v2-public src/Constants.sol at 83dfe93b (sha256 203ec158e52991a73cf1542b3e597330b44573b3a8aa14e236b790c192cab6d3). sfrxETH.asset() names frax-frxeth at the pinned block (two providers)."
+    },
+    {
+      "key": "frax-frxeth-minter",
+      "address": "0xbAFA44EFE7901E04E39Dad13167D089C559c1138",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/frxETHMinter.sol:frxETHMinter",
+      "deploymentNote": "The frxETH V1 minter: listed as frxeth_minter in FraxFinance/frax-solidity src/types/constants.ts at 2702e7e1 (sha256 e160c0365607cd0704ba92ff63d10c62d43ee0b2df97da44e88606f81a8e35d0), line 2374, the address list the Frax docs page All Contract Addresses (https://docs.frax.finance/smart-contracts/all-contract-addresses) points to. frxETH.minters_array(0) names it and frxETH.minters(it) is true at the pinned block (two providers), so it still mints frxETH next to the V2 FraxEtherMinter."
+    },
+    {
+      "key": "frax-ether-minter",
+      "address": "0x7Bc6bad540453360F744666D625fec0ee1320cA3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/frax-ether-minter/FraxEtherMinter.sol:FraxEtherMinter",
+      "addressBookName": "FRAX_ETHER_MINTER",
+      "deploymentDoc": {
+        "line": 33,
+        "label": "FraxEtherMinter (V2)"
+      },
+      "deploymentNote": "Listed as \"FraxEtherMinter (V2)\" under Operations Contracts (Ethereum) on the Frax docs page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; FraxFinance/docs pages/protocol/assets/frxeth/addresses.mdx at 577d0e5f (sha256 39e29266f1e31c42e6cf6988c4dac700bad62c8de707e900184652cb512a677a), line 33) and as FRAX_ETHER_MINTER in library MainnetFEV2Live of FraxFinance/frxETH-v2-public src/Constants.sol at 83dfe93b (sha256 203ec158e52991a73cf1542b3e597330b44573b3a8aa14e236b790c192cab6d3)."
+    },
+    {
+      "key": "frax-redemption-queue-v2",
+      "address": "0xfDC69e6BE352BD5644C438302DE4E311AAD5565b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/frxeth-redemption-queue-v2/FraxEtherRedemptionQueueV2.sol:FraxEtherRedemptionQueueV2",
+      "addressBookName": "REDEMPTION_QUEUE",
+      "deploymentDoc": {
+        "line": 34,
+        "label": "FraxEtherRedemptionQueueV2"
+      },
+      "deploymentNote": "Listed as \"FraxEtherRedemptionQueueV2\" under Operations Contracts (Ethereum) on the Frax docs page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; FraxFinance/docs pages/protocol/assets/frxeth/addresses.mdx at 577d0e5f (sha256 39e29266f1e31c42e6cf6988c4dac700bad62c8de707e900184652cb512a677a), line 34) and as REDEMPTION_QUEUE in library MainnetFEV2Live of FraxFinance/frxETH-v2-public src/Constants.sol at 83dfe93b (sha256 203ec158e52991a73cf1542b3e597330b44573b3a8aa14e236b790c192cab6d3)."
+    },
+    {
+      "key": "frax-lending-pool",
+      "address": "0x24A1d1671a3Bd1C3cABb9B10724a4127d84e1Da0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/lending-pool/LendingPool.sol:LendingPool",
+      "addressBookName": "LENDING_POOL",
+      "deploymentDoc": {
+        "line": 35,
+        "label": "LendingPool"
+      },
+      "deploymentNote": "Listed as \"LendingPool\" under Operations Contracts (Ethereum) on the Frax docs page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; FraxFinance/docs pages/protocol/assets/frxeth/addresses.mdx at 577d0e5f (sha256 39e29266f1e31c42e6cf6988c4dac700bad62c8de707e900184652cb512a677a), line 35) and as LENDING_POOL in library MainnetFEV2Live of FraxFinance/frxETH-v2-public src/Constants.sol at 83dfe93b (sha256 203ec158e52991a73cf1542b3e597330b44573b3a8aa14e236b790c192cab6d3)."
+    },
+    {
+      "key": "frax-ether-router",
+      "address": "0x5acAf61d339dd123e60ba450Ea38fbC49445007C",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/ether-router/EtherRouter.sol:EtherRouter",
+      "addressBookName": "ETHER_ROUTER",
+      "deploymentDoc": {
+        "line": 32,
+        "label": "EtherRouter"
+      },
+      "deploymentNote": "Listed as \"EtherRouter\" under Operations Contracts (Ethereum) on the Frax docs page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; FraxFinance/docs pages/protocol/assets/frxeth/addresses.mdx at 577d0e5f (sha256 39e29266f1e31c42e6cf6988c4dac700bad62c8de707e900184652cb512a677a), line 32) and as ETHER_ROUTER in library MainnetFEV2Live of FraxFinance/frxETH-v2-public src/Constants.sol at 83dfe93b (sha256 203ec158e52991a73cf1542b3e597330b44573b3a8aa14e236b790c192cab6d3)."
+    },
+    {
+      "key": "frax-beacon-oracle",
+      "address": "0xA2901F3EE8f4E9F5baC5379BC0CD1F8341280AB5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/BeaconOracle.sol:BeaconOracle",
+      "addressBookName": "BEACON_ORACLE",
+      "deploymentDoc": {
+        "line": 29,
+        "label": "BeaconOracle"
+      },
+      "deploymentNote": "Listed as \"BeaconOracle\" under Operations Contracts (Ethereum) on the Frax docs page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; FraxFinance/docs pages/protocol/assets/frxeth/addresses.mdx at 577d0e5f (sha256 39e29266f1e31c42e6cf6988c4dac700bad62c8de707e900184652cb512a677a), line 29) and as BEACON_ORACLE in library MainnetFEV2Live of FraxFinance/frxETH-v2-public src/Constants.sol at 83dfe93b (sha256 203ec158e52991a73cf1542b3e597330b44573b3a8aa14e236b790c192cab6d3)."
+    },
+    {
+      "key": "frax-variable-interest-rate",
+      "address": "0x2fA48925696EbBF1F4Fc08228dA06021f1806544",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/lending-pool/VariableInterestRate.sol:VariableInterestRate",
+      "addressBookName": "VARIABLE_INTEREST_RATE",
+      "deploymentDoc": {
+        "line": 36,
+        "label": "VariableInterestRate"
+      },
+      "deploymentNote": "Listed as \"VariableInterestRate\" under Operations Contracts (Ethereum) on the Frax docs page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; FraxFinance/docs pages/protocol/assets/frxeth/addresses.mdx at 577d0e5f (sha256 39e29266f1e31c42e6cf6988c4dac700bad62c8de707e900184652cb512a677a), line 36) and as VARIABLE_INTEREST_RATE in library MainnetFEV2Live of FraxFinance/frxETH-v2-public src/Constants.sol at 83dfe93b (sha256 203ec158e52991a73cf1542b3e597330b44573b3a8aa14e236b790c192cab6d3)."
+    },
+    {
+      "key": "frax-curve-lsd-amo",
+      "address": "0xEcb9bBb97BD3C23e8f176075EDB3c68B9a1869Ae",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/curve-amo/CurveLsdAmo.sol:CurveLsdAmo",
+      "addressBookName": "CURVE_LSD_AMO",
+      "deploymentDoc": {
+        "line": 30,
+        "label": "CurveLsdAmo"
+      },
+      "deploymentNote": "Listed as \"CurveLsdAmo\" under Operations Contracts (Ethereum) on the Frax docs page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; FraxFinance/docs pages/protocol/assets/frxeth/addresses.mdx at 577d0e5f (sha256 39e29266f1e31c42e6cf6988c4dac700bad62c8de707e900184652cb512a677a), line 30) and as CURVE_LSD_AMO in library MainnetFEV2Live of FraxFinance/frxETH-v2-public src/Constants.sol at 83dfe93b (sha256 203ec158e52991a73cf1542b3e597330b44573b3a8aa14e236b790c192cab6d3)."
+    },
+    {
+      "key": "frax-curve-lsd-amo-helper",
+      "address": "0x823F92b5fF0062EDc20F0545ec88f2f3c273cCbd",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/curve-amo/CurveLsdAmoHelper.sol:CurveLsdAmoHelper",
+      "addressBookName": "CURVE_LSD_AMO_HELPER",
+      "deploymentDoc": {
+        "line": 31,
+        "label": "CurveLsdAmoHelper"
+      },
+      "deploymentNote": "Listed as \"CurveLsdAmoHelper\" under Operations Contracts (Ethereum) on the Frax docs page Frax Ether Addresses (https://docs.frax.com/protocol/assets/frxeth/addresses; FraxFinance/docs pages/protocol/assets/frxeth/addresses.mdx at 577d0e5f (sha256 39e29266f1e31c42e6cf6988c4dac700bad62c8de707e900184652cb512a677a), line 31) and as CURVE_LSD_AMO_HELPER in library MainnetFEV2Live of FraxFinance/frxETH-v2-public src/Constants.sol at 83dfe93b (sha256 203ec158e52991a73cf1542b3e597330b44573b3a8aa14e236b790c192cab6d3)."
+    },
+    {
+      "key": "frax-frxusd-implementation",
+      "address": "0x5c19D7C2838769ED3c5a1E506600940e62fF901F",
+      "role": "implementation",
+      "storage": "frax-frxusd",
+      "compilationTarget": "src/contracts/ethereum/frxUSD/FrxUSD.sol:FrxUSD",
+      "deploymentNote": "Implementation of the frxUSD proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Frax docs page, which lists the proxy."
+    },
+    {
+      "key": "frax-frxusd",
+      "address": "0xCAcd6fd266aF91b8AeD52aCCc382b4e165586E29",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "frax-frxusd-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as frxUSD (Ethereum, Native) on the Frax docs page Frax USD Addresses (https://docs.frax.com/protocol/assets/frxusd/addresses; the page reads mainnet.frxUsdAddresses.Token.Ethereum, FraxFinance/docs misc/constants/mainnet.ts at 577d0e5f (sha256 979beb8644b4cf2becccb0b14fddcd94c139409b3dd51017532ee7035bf73f28), line 83). OpenZeppelin TransparentUpgradeableProxy."
+    },
+    {
+      "key": "frax-sfrxusd-implementation",
+      "address": "0xAad4A1D92053a62cE7a787641d8b4E5883e96700",
+      "role": "implementation",
+      "storage": "frax-sfrxusd",
+      "compilationTarget": "src/contracts/ethereum/sfrxUSD/SfrxUSD.sol:SfrxUSD",
+      "deploymentNote": "Implementation of the sfrxUSD proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed on the Frax docs page, which lists the proxy."
+    },
+    {
+      "key": "frax-sfrxusd",
+      "address": "0xcf62F905562626CfcDD2261162a51fd02Fc9c5b6",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "frax-sfrxusd-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "Listed as sfrxUSD (Ethereum, Native) on the Frax docs page Frax USD Addresses (https://docs.frax.com/protocol/assets/frxusd/addresses; mainnet.sfrxUsdAddresses.Token.Ethereum, FraxFinance/docs misc/constants/mainnet.ts at 577d0e5f (sha256 979beb8644b4cf2becccb0b14fddcd94c139409b3dd51017532ee7035bf73f28), line 88). OpenZeppelin TransparentUpgradeableProxy."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "frax-frxeth",
+      "method": "minters_array",
+      "args": [
+        0
+      ],
+      "expectKey": "frax-frxeth-minter",
+      "note": "The V1 frxETHMinter is frxETH's first minter."
+    },
+    {
+      "kind": "call",
+      "contract": "frax-frxeth",
+      "method": "minters_array",
+      "args": [
+        2
+      ],
+      "expectKey": "frax-ether-minter",
+      "note": "The V2 FraxEtherMinter is frxETH's third minter (the second slot was removed)."
+    },
+    {
+      "kind": "call",
+      "contract": "frax-frxeth",
+      "method": "minters",
+      "args": [
+        "0xbAFA44EFE7901E04E39Dad13167D089C559c1138"
+      ],
+      "expect": "true",
+      "note": "The V1 frxETHMinter still mints frxETH."
+    },
+    {
+      "kind": "call",
+      "contract": "frax-frxeth",
+      "method": "minters",
+      "args": [
+        "0x7Bc6bad540453360F744666D625fec0ee1320cA3"
+      ],
+      "expect": "true"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-sfrxeth",
+      "method": "asset",
+      "expectKey": "frax-frxeth"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-frxeth-minter",
+      "method": "frxETHToken",
+      "expectKey": "frax-frxeth"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-frxeth-minter",
+      "method": "sfrxETHToken",
+      "expectKey": "frax-sfrxeth"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-ether-minter",
+      "method": "etherRouter",
+      "expectKey": "frax-ether-router"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-ether-minter",
+      "method": "frxEthToken",
+      "expectKey": "frax-frxeth"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-ether-minter",
+      "method": "sfrxEthToken",
+      "expectKey": "frax-sfrxeth"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-redemption-queue-v2",
+      "method": "FRX_ETH",
+      "expectKey": "frax-frxeth"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-redemption-queue-v2",
+      "method": "SFRX_ETH",
+      "expectKey": "frax-sfrxeth"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-redemption-queue-v2",
+      "method": "etherRouter",
+      "expectKey": "frax-ether-router"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-lending-pool",
+      "method": "beaconOracle",
+      "expectKey": "frax-beacon-oracle"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-lending-pool",
+      "method": "etherRouter",
+      "expectKey": "frax-ether-router"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-lending-pool",
+      "method": "frxETH",
+      "expectKey": "frax-frxeth"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-lending-pool",
+      "method": "rateCalculator",
+      "expectKey": "frax-variable-interest-rate"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-lending-pool",
+      "method": "redemptionQueue",
+      "expectKey": "frax-redemption-queue-v2"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-ether-router",
+      "method": "frxETH",
+      "expectKey": "frax-frxeth"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-ether-router",
+      "method": "lendingPool",
+      "expectKey": "frax-lending-pool"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-ether-router",
+      "method": "redemptionQueue",
+      "expectKey": "frax-redemption-queue-v2"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-ether-router",
+      "method": "depositToAmoAddr",
+      "expectKey": "frax-curve-lsd-amo"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-ether-router",
+      "method": "primaryWithdrawFromAmoAddr",
+      "expectKey": "frax-curve-lsd-amo"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-ether-router",
+      "method": "amosArray",
+      "args": [
+        0
+      ],
+      "expectKey": "frax-curve-lsd-amo",
+      "note": "The EtherRouter's only AMO (amosArray(1) reverts)."
+    },
+    {
+      "kind": "call",
+      "contract": "frax-beacon-oracle",
+      "method": "lendingPool",
+      "expectKey": "frax-lending-pool"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-curve-lsd-amo",
+      "method": "amoHelper",
+      "expectKey": "frax-curve-lsd-amo-helper"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-curve-lsd-amo",
+      "method": "etherRouter",
+      "expectKey": "frax-ether-router"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-curve-lsd-amo",
+      "method": "frxEthMinterAddress",
+      "expectKey": "frax-ether-minter"
+    },
+    {
+      "kind": "call",
+      "contract": "frax-sfrxusd",
+      "abiKey": "frax-sfrxusd-implementation",
+      "method": "asset",
+      "expectKey": "frax-frxusd"
+    }
+  ]
+}

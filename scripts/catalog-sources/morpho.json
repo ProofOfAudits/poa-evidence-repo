@@ -1,0 +1,706 @@
+{
+  "id": "morpho",
+  "name": "Morpho",
+  "version": "Blue v1.0 + periphery · Ethereum",
+  "deploymentSource": "https://docs.morpho.org/get-started/resources/addresses/",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-morpho-2026-11-21.json",
+  "catalogReportContracts": [
+    "morpho"
+  ],
+  "contracts": [
+    {
+      "key": "morpho",
+      "address": "0xbbbbbbbbbb9cc5e90e3b3af64bdaf62c37eeffcb",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Morpho.sol:Morpho",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Blue\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/morpho-blue v1.0.0."
+    },
+    {
+      "key": "morpho-adaptive-curve-irm",
+      "address": "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/AdaptiveCurveIrm.sol:AdaptiveCurveIrm",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Blue\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/morpho-blue-irm v1.0.0."
+    },
+    {
+      "key": "morpho-chainlink-oracle-v2-factory",
+      "address": "0x3A7bB36Ee3f3eE32A60e9f2b33c1e5f2E83ad766",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/morpho-chainlink/MorphoChainlinkOracleV2Factory.sol:MorphoChainlinkOracleV2Factory",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Blue\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). The docs link morpho-blue-oracles v1.0.0; the deployed source matches v2.0.0."
+    },
+    {
+      "key": "morpho-chainlink-oracle-v2",
+      "address": "0x6686788b4315a4f93d822c1bf73910556fce2d5a",
+      "role": "instance class",
+      "storage": "Per-instance storage; the sample instance is not a selected instance",
+      "compilationTarget": "src/morpho-chainlink/MorphoChainlinkOracleV2.sol:MorphoChainlinkOracleV2",
+      "deploymentNote": "Per-market oracle instances created by the MorphoChainlinkOracleV2Factory listed in the docs \"Morpho Blue\" section.",
+      "sampleNote": "Sample instance: an oracle created by the MorphoChainlinkOracleV2Factory (CreateMorphoChainlinkOracleV2 event, block 19391356), Sourcify exact_match. Every instance is a CREATE2 deployment of the factory's embedded MorphoChainlinkOracleV2 creation code; instances differ only in constructor immutables (feeds, vaults, scale factor).",
+      "instances": {
+        "factory": "morpho-chainlink-oracle-v2-factory",
+        "event": "CreateMorphoChainlinkOracleV2(address,address)",
+        "addressDataWord": 1,
+        "fromBlock": 19375066
+      },
+      "factoryCheck": "isMorphoChainlinkOracleV2"
+    },
+    {
+      "key": "morpho-pre-liquidation-factory",
+      "address": "0x6FF33615e792E35ed1026ea7cACCf42D9BF83476",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/PreLiquidationFactory.sol:PreLiquidationFactory",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Blue\" section of the Morpho docs addresses page as archived on 2025-09-06 (http://web.archive.org/web/20250906031635/https://docs.morpho.org/get-started/resources/addresses/); the current page no longer lists it. Also in the morpho-org/sdks address book (https://github.com/morpho-org/sdks/blob/1158fcfe951cea1fe059078ca7778f143d8655d5/packages/morpho-ts/src/addresses.ts)."
+    },
+    {
+      "key": "morpho-pre-liquidation",
+      "address": "0x9654b98a72753c543dc9a6e004690ce611b66913",
+      "role": "instance class",
+      "storage": "Per-instance storage; the sample instance is not a selected instance",
+      "compilationTarget": "src/PreLiquidation.sol:PreLiquidation",
+      "deploymentNote": "PreLiquidation instances created by the PreLiquidationFactory.",
+      "sampleNote": "Sample instance: a PreLiquidation created by the PreLiquidationFactory (CreatePreLiquidation event, block 26129273), Sourcify exact_match. Every instance is a CREATE2 deployment of the factory's embedded PreLiquidation creation code; instances differ only in constructor immutables (market id and pre-liquidation parameters).",
+      "instances": {
+        "factory": "morpho-pre-liquidation-factory",
+        "event": "CreatePreLiquidation(address,bytes32,(uint256,uint256,uint256,uint256,uint256,address))",
+        "addressTopic": 1,
+        "fromBlock": 21414664
+      },
+      "factoryCheck": "isPreLiquidation"
+    },
+    {
+      "key": "morpho-public-allocator",
+      "address": "0xfd32fA2ca22c76dD6E550706Ad913FC6CE91c75D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/PublicAllocator.sol:PublicAllocator",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Vault V1\" section of the Morpho docs addresses page as archived on 2025-09-06 (http://web.archive.org/web/20250906031635/https://docs.morpho.org/get-started/resources/addresses/); the current page no longer lists it."
+    },
+    {
+      "key": "morpho-metamorpho-v1-1-factory",
+      "address": "0x1897A8997241C1cD4bD0698647e4EB7213535c24",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/MetaMorphoV1_1Factory.sol:MetaMorphoV1_1Factory",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Vault V1\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/metamorpho-v1.1 (docs link metamorpho@100244d src/v1.1)."
+    },
+    {
+      "key": "morpho-metamorpho-v1-1",
+      "address": "0xbeef7959ae71d4e45e1863dae0b94c35244af816",
+      "role": "instance class",
+      "storage": "Per-instance storage; the sample instance is not a selected instance",
+      "compilationTarget": "src/MetaMorphoV1_1.sol:MetaMorphoV1_1",
+      "deploymentNote": "MetaMorpho v1.1 vaults created by the MetaMorphoV1_1Factory listed in the docs \"Morpho Vault V1\" section.",
+      "sampleNote": "Sample instance: a MetaMorpho v1.1 vault created by the MetaMorphoV1_1Factory (CreateMetaMorpho event, block 21450663), Sourcify exact_match. Every vault is a CREATE2 deployment of the factory's embedded MetaMorphoV1_1 creation code; vaults differ only in constructor immutables (asset, decimals offset, name for EIP-712).",
+      "instances": {
+        "factory": "morpho-metamorpho-v1-1-factory",
+        "event": "CreateMetaMorpho(address,address,address,uint256,address,string,string,bytes32)",
+        "addressTopic": 1,
+        "fromBlock": 21439510
+      },
+      "factoryCheck": "isMetaMorpho"
+    },
+    {
+      "key": "morpho-metamorpho-factory",
+      "address": "0xA9c3D3a366466Fa809d1Ae982Fb2c46E5fC41101",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/MetaMorphoFactory.sol:MetaMorphoFactory",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Vault V1\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Listed as MetaMorpho Factory [OLD]; source morpho-org/metamorpho@c5e758d (v1.0)."
+    },
+    {
+      "key": "morpho-metamorpho",
+      "address": "0x38989bba00bdf8181f4082995b3deae96163ac5d",
+      "role": "instance class",
+      "storage": "Per-instance storage; the sample instance is not a selected instance",
+      "compilationTarget": "src/MetaMorpho.sol:MetaMorpho",
+      "deploymentNote": "MetaMorpho v1.0 vaults created by the MetaMorphoFactory [OLD] listed in the docs \"Morpho Vault V1\" section.",
+      "sampleNote": "Sample instance: a MetaMorpho v1.0 vault created by the MetaMorphoFactory (CreateMetaMorpho event, block 18927491), Sourcify exact_match. Every vault is a CREATE2 deployment of the factory's embedded MetaMorpho creation code; vaults differ only in constructor immutables.",
+      "instances": {
+        "factory": "morpho-metamorpho-factory",
+        "event": "CreateMetaMorpho(address,address,address,uint256,address,string,string,bytes32)",
+        "addressTopic": 1,
+        "fromBlock": 18925584
+      },
+      "factoryCheck": "isMetaMorpho"
+    },
+    {
+      "key": "morpho-vault-v2-factory",
+      "address": "0xA1D94F746dEfa1928926b84fB2596c06926C0405",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/vault-v2/src/VaultV2Factory.sol:VaultV2Factory",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Vault V2\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21)."
+    },
+    {
+      "key": "morpho-vault-v2",
+      "address": "0x04422053addbc9bb2759b248b574e3fca76bc145",
+      "role": "instance class",
+      "storage": "Per-instance storage; the sample instance is not a selected instance",
+      "compilationTarget": "../lib/vault-v2/src/VaultV2.sol:VaultV2",
+      "deploymentNote": "Vault V2 vaults created by the VaultV2Factory listed in the docs \"Morpho Vault V2\" section.",
+      "sampleNote": "Sample instance: a Vault V2 created by the VaultV2Factory (CreateVaultV2 event, block 23497927), Sourcify match (partial). Every vault is a CREATE2 deployment of the factory's embedded VaultV2 creation code; vaults differ only in constructor immutables (asset, owner-independent constants).",
+      "instances": {
+        "factory": "morpho-vault-v2-factory",
+        "event": "CreateVaultV2(address,address,bytes32,address)",
+        "addressTopic": 3,
+        "fromBlock": 23375073
+      },
+      "factoryCheck": "isVaultV2"
+    },
+    {
+      "key": "morpho-vault-v1-adapter-factory",
+      "address": "0xD1B8E2dee25c2b89DCD2f98448a7ce87d6F63394",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/MorphoVaultV1AdapterFactory.sol:MorphoVaultV1AdapterFactory",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Vault V2\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21)."
+    },
+    {
+      "key": "morpho-vault-v1-adapter",
+      "address": "0x59ad722c3016d5c3c91e07e4674868f5d41c1525",
+      "role": "instance class",
+      "storage": "Per-instance storage; the sample instance is not a selected instance",
+      "compilationTarget": "src/adapters/MorphoVaultV1Adapter.sol:MorphoVaultV1Adapter",
+      "deploymentNote": "MorphoVaultV1Adapter instances created by the MorphoVaultV1AdapterFactory listed in the docs \"Morpho Vault V2\" section.",
+      "sampleNote": "Sample instance: a MorphoVaultV1Adapter created by the MorphoVaultV1AdapterFactory (CreateMorphoVaultV1Adapter event, block 23641861), Sourcify match (partial). Every adapter is a CREATE2 deployment of the factory's embedded creation code; adapters differ only in constructor immutables (parent vault, MetaMorpho vault).",
+      "instances": {
+        "factory": "morpho-vault-v1-adapter-factory",
+        "event": "CreateMorphoVaultV1Adapter(address,address,address)",
+        "addressTopic": 3,
+        "fromBlock": 23375073
+      },
+      "factoryCheck": "isMorphoVaultV1Adapter"
+    },
+    {
+      "key": "morpho-market-v1-adapter-factory",
+      "address": "0xb049465969ac6355127cDf9E88deE63d25204d5D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/MorphoMarketV1AdapterFactory.sol:MorphoMarketV1AdapterFactory",
+      "deploymentNote": "Not on the current docs page; listed in the morpho-org/sdks address book (https://github.com/morpho-org/sdks/blob/1158fcfe951cea1fe059078ca7778f143d8655d5/packages/morpho-ts/src/addresses.ts) as the Ethereum morphoMarketV1AdapterFactory (the first Vault V2 market adapter factory, replaced by MorphoMarketV1AdapterV2Factory)."
+    },
+    {
+      "key": "morpho-market-v1-adapter-v2-factory",
+      "address": "0x32BB1c0D48D8b1B3363e86eeB9A0300BAd61ccc1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/vault-v2/src/adapters/MorphoMarketV1AdapterV2Factory.sol:MorphoMarketV1AdapterV2Factory",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Vault V2\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21)."
+    },
+    {
+      "key": "morpho-market-v1-adapter-v2",
+      "address": "0x5cc51d463c9dc9ae7749f03e0e8a60e69f0842c1",
+      "role": "instance class",
+      "storage": "Per-instance storage; the sample instance is not a selected instance",
+      "compilationTarget": "lib/vault-v2/src/adapters/MorphoMarketV1AdapterV2.sol:MorphoMarketV1AdapterV2",
+      "deploymentNote": "MorphoMarketV1AdapterV2 instances created by the MorphoMarketV1AdapterV2Factory listed in the docs \"Morpho Vault V2\" section.",
+      "sampleNote": "Sample instance: a MorphoMarketV1AdapterV2 created by the MorphoMarketV1AdapterV2Factory (CreateMorphoMarketV1AdapterV2 event, block 24370698), Sourcify match (partial). Every adapter is a CREATE2 deployment of the factory's embedded creation code; adapters differ only in constructor immutables (parent vault, asset).",
+      "instances": {
+        "factory": "morpho-market-v1-adapter-v2-factory",
+        "event": "CreateMorphoMarketV1AdapterV2(address,address)",
+        "addressTopic": 2,
+        "fromBlock": 23981459
+      },
+      "factoryCheck": "isMorphoMarketV1AdapterV2"
+    },
+    {
+      "key": "morpho-registry",
+      "address": "0x3696c5eAe4a7Ffd04Ea163564571E9CD8Ed9364e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/vault-v2-adapter-registries/src/RegistryList.sol:RegistryList",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Vault V2\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Listed as MorphoRegistry."
+    },
+    {
+      "key": "morpho-blue-public-allocator",
+      "address": "0x00b8e1509398ED692C3F326CbAf1694F9A881e27",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/vault-v2/src/periphery/blue-public-allocator/BluePublicAllocator.sol:BluePublicAllocator",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Morpho Vault V2\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Listed as Blue Public Allocator."
+    },
+    {
+      "key": "morpho-vault-bundles-v1",
+      "address": "0x02912516d49dE997db75B9D7858faAE59209650B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/bundles/src/vault/VaultBundlesV1.sol:VaultBundlesV1",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundles\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21)."
+    },
+    {
+      "key": "morpho-vault-exit-bundles-v1",
+      "address": "0xaf85aF286637A033BE7d59ED8cC566afa3309B02",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/bundles/src/vault-exit/VaultExitBundlesV1.sol:VaultExitBundlesV1",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundles\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21)."
+    },
+    {
+      "key": "morpho-blue-bundles-v1",
+      "address": "0x38B0C12AB81976e9417D4ebfe2A34DB6DF22e6AD",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/bundles/src/blue/BlueBundlesV1.sol:BlueBundlesV1",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundles\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21)."
+    },
+    {
+      "key": "morpho-bundler3",
+      "address": "0x6566194141eefa99Af43Bb5Aa71460Ca2Dc90245",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Bundler3.sol:Bundler3",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd."
+    },
+    {
+      "key": "morpho-general-adapter1",
+      "address": "0x4A6c312ec70E8747a587EE860a0353cd42Be0aE0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/EthereumGeneralAdapter1.sol:EthereumGeneralAdapter1",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd.",
+      "routingNote": "Bundler3 calls this adapter during a multicall; the adapter checks that its caller is Bundler3 (onlyBundler3) for the bundle actions."
+    },
+    {
+      "key": "morpho-erc20-wrapper-adapter",
+      "address": "0xf83D17dFE160597b19e4FdD8ea61A23e9a87F962",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/ERC20WrapperAdapter.sol:ERC20WrapperAdapter",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd.",
+      "routingNote": "Bundler3 calls this adapter during a multicall; the adapter checks that its caller is Bundler3 (onlyBundler3) for the bundle actions."
+    },
+    {
+      "key": "morpho-paraswap-adapter",
+      "address": "0x03b5259Bd204BfD4A616E5B79b0B786d90c6C38f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/ParaswapAdapter.sol:ParaswapAdapter",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd.",
+      "routingNote": "Bundler3 calls this adapter during a multicall; the adapter checks that its caller is Bundler3 (onlyBundler3) for the bundle actions."
+    },
+    {
+      "key": "morpho-aave-v3-migration-adapter-core",
+      "address": "0xb09e40EbE31b738fbf20289270a397118707D475",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/migration/AaveV3MigrationAdapter.sol:AaveV3MigrationAdapter",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd. Listed as AaveV3MigrationAdapter “Core” (one deployment per Aave V3 market).",
+      "routingNote": "Bundler3 calls this adapter during a multicall; the adapter checks that its caller is Bundler3 (onlyBundler3) for the bundle actions."
+    },
+    {
+      "key": "morpho-aave-v3-migration-adapter-prime",
+      "address": "0x2CC8d502a65824B4cF9A58DB03490bA024BDB806",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/migration/AaveV3MigrationAdapter.sol:AaveV3MigrationAdapter",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd. Listed as AaveV3MigrationAdapter “Prime” (one deployment per Aave V3 market).",
+      "routingNote": "Bundler3 calls this adapter during a multicall; the adapter checks that its caller is Bundler3 (onlyBundler3) for the bundle actions."
+    },
+    {
+      "key": "morpho-aave-v3-migration-adapter-etherfi",
+      "address": "0x4011dc6581fA05F9B0c7A12AdCd676e2b1a59ca3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/migration/AaveV3MigrationAdapter.sol:AaveV3MigrationAdapter",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd. Listed as AaveV3MigrationAdapter “EtherFi” (one deployment per Aave V3 market).",
+      "routingNote": "Bundler3 calls this adapter during a multicall; the adapter checks that its caller is Bundler3 (onlyBundler3) for the bundle actions."
+    },
+    {
+      "key": "morpho-compound-v3-migration-adapter",
+      "address": "0xdBa5bdE29eA030Bfa6A608592dFcA1D02CB26773",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/migration/CompoundV3MigrationAdapter.sol:CompoundV3MigrationAdapter",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd.",
+      "routingNote": "Bundler3 calls this adapter during a multicall; the adapter checks that its caller is Bundler3 (onlyBundler3) for the bundle actions."
+    },
+    {
+      "key": "morpho-aave-v3-optimizer-migration-adapter",
+      "address": "0x9e2ea2d5785598a163D569D795f286F5C55ad972",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/migration/AaveV3OptimizerMigrationAdapter.sol:AaveV3OptimizerMigrationAdapter",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd.",
+      "routingNote": "Bundler3 calls this adapter during a multicall; the adapter checks that its caller is Bundler3 (onlyBundler3) for the bundle actions."
+    },
+    {
+      "key": "morpho-aave-v2-migration-adapter",
+      "address": "0x40288815C399709dFC0875A384B637fFe387961B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/migration/AaveV2MigrationAdapter.sol:AaveV2MigrationAdapter",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd.",
+      "routingNote": "Bundler3 calls this adapter during a multicall; the adapter checks that its caller is Bundler3 (onlyBundler3) for the bundle actions."
+    },
+    {
+      "key": "morpho-compound-v2-migration-adapter",
+      "address": "0x9B89c07f480Df1945279031b5fC6fF241b8f1101",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/adapters/migration/CompoundV2MigrationAdapter.sol:CompoundV2MigrationAdapter",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers (deprecated)\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/bundler3@82e44dd.",
+      "routingNote": "Bundler3 calls this adapter during a multicall; the adapter checks that its caller is Bundler3 (onlyBundler3) for the bundle actions."
+    },
+    {
+      "key": "morpho-ethereum-bundler-v2",
+      "address": "0x4095F064B8d3c3548A3bebfd0Bbfd04750E30077",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/ethereum/EthereumBundlerV2.sol:EthereumBundlerV2",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers\" section of the Morpho docs addresses page as archived on 2025-09-06 (http://web.archive.org/web/20250906031635/https://docs.morpho.org/get-started/resources/addresses/); the current page no longer lists it. Legacy morpho-blue-bundlers deployment (EthereumBundler/migration bundlers v1, EthereumBundlerV2)."
+    },
+    {
+      "key": "morpho-ethereum-bundler",
+      "address": "0xa7995f71aa11525db02fc2473c37dee5dbf55107",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/ethereum/EthereumBundler.sol:EthereumBundler",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers\" section of the Morpho docs addresses page as archived on 2025-09-06 (http://web.archive.org/web/20250906031635/https://docs.morpho.org/get-started/resources/addresses/); the current page no longer lists it. Legacy morpho-blue-bundlers deployment (EthereumBundler/migration bundlers v1, EthereumBundlerV2)."
+    },
+    {
+      "key": "morpho-aave-v2-migration-bundler",
+      "address": "0xb3dcc75db379925edfd3007511a8ce0cb4aa8e76",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/migration/AaveV2MigrationBundler.sol:AaveV2MigrationBundler",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers\" section of the Morpho docs addresses page as archived on 2025-09-06 (http://web.archive.org/web/20250906031635/https://docs.morpho.org/get-started/resources/addresses/); the current page no longer lists it. Legacy morpho-blue-bundlers deployment (EthereumBundler/migration bundlers v1, EthereumBundlerV2)."
+    },
+    {
+      "key": "morpho-aave-v3-migration-bundler",
+      "address": "0x98ccb155e86bb478d514a827d16f58c6912f9bdc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/migration/AaveV3MigrationBundler.sol:AaveV3MigrationBundler",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers\" section of the Morpho docs addresses page as archived on 2025-09-06 (http://web.archive.org/web/20250906031635/https://docs.morpho.org/get-started/resources/addresses/); the current page no longer lists it. Legacy morpho-blue-bundlers deployment (EthereumBundler/migration bundlers v1, EthereumBundlerV2)."
+    },
+    {
+      "key": "morpho-aave-v3-optimizer-migration-bundler",
+      "address": "0x16f38d2e764e7bebf625a8e995b34968226d2f9c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/migration/AaveV3OptimizerMigrationBundler.sol:AaveV3OptimizerMigrationBundler",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers\" section of the Morpho docs addresses page as archived on 2025-09-06 (http://web.archive.org/web/20250906031635/https://docs.morpho.org/get-started/resources/addresses/); the current page no longer lists it. Legacy morpho-blue-bundlers deployment (EthereumBundler/migration bundlers v1, EthereumBundlerV2)."
+    },
+    {
+      "key": "morpho-compound-v2-migration-bundler",
+      "address": "0x26bf52a84360ad3d01d7cdc28fc2ddc04d8c8647",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/migration/CompoundV2MigrationBundler.sol:CompoundV2MigrationBundler",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers\" section of the Morpho docs addresses page as archived on 2025-09-06 (http://web.archive.org/web/20250906031635/https://docs.morpho.org/get-started/resources/addresses/); the current page no longer lists it. Legacy morpho-blue-bundlers deployment (EthereumBundler/migration bundlers v1, EthereumBundlerV2)."
+    },
+    {
+      "key": "morpho-compound-v3-migration-bundler",
+      "address": "0x3a0e2e9fb9c95fbc843daf166276c90b6c479558",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/migration/CompoundV3MigrationBundler.sol:CompoundV3MigrationBundler",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Bundlers\" section of the Morpho docs addresses page as archived on 2025-09-06 (http://web.archive.org/web/20250906031635/https://docs.morpho.org/get-started/resources/addresses/); the current page no longer lists it. Legacy morpho-blue-bundlers deployment (EthereumBundler/migration bundlers v1, EthereumBundlerV2)."
+    },
+    {
+      "key": "morpho-urd-factory",
+      "address": "0x9baA51245CDD28D8D74Afe8B3959b616E9ee7c8D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/UrdFactory.sol:UrdFactory",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Rewards\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Source: morpho-org/universal-rewards-distributor v1.0.0."
+    },
+    {
+      "key": "morpho-urd",
+      "address": "0x330eefa8a787552DC5cAd3C3cA644844B1E61Ddb",
+      "role": "instance class",
+      "storage": "Per-instance storage; the sample instance is not a selected instance",
+      "compilationTarget": "src/UniversalRewardsDistributor.sol:UniversalRewardsDistributor",
+      "deploymentNote": "Listed in the Ethereum tab of the \"Rewards\" section of the Morpho docs addresses page (https://docs.morpho.org/get-started/resources/addresses/, read 2026-11-21). Listed as Universal Rewards Distributor (used with the Market Rewards Program Registry); it is one URD instance of the UrdFactory.",
+      "sampleNote": "Sample instance: the docs-listed URD used with the Market Rewards Program registry, created by the UrdFactory (UrdCreated event, block 19405449), Sourcify match (partial). Every URD is a CREATE2 deployment of the factory's embedded creation code.",
+      "instances": {
+        "factory": "morpho-urd-factory",
+        "event": "UrdCreated(address,address,address,uint256,bytes32,bytes32,bytes32)",
+        "addressTopic": 1,
+        "fromBlock": 18885106
+      },
+      "factoryCheck": "isUrd"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "morpho",
+      "method": "isIrmEnabled",
+      "args": [
+        "0x870aC11D48B15DB9a138Cf899d20F13F79Ba00BC"
+      ],
+      "expect": "true"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-adaptive-curve-irm",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-pre-liquidation-factory",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-pre-liquidation",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-public-allocator",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-metamorpho-v1-1-factory",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-metamorpho-v1-1",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-metamorpho-factory",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-metamorpho",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-market-v1-adapter-v2-factory",
+      "method": "morpho",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-market-v1-adapter-v2-factory",
+      "method": "adaptiveCurveIrm",
+      "expectKey": "morpho-adaptive-curve-irm"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-market-v1-adapter-v2",
+      "method": "factory",
+      "expectKey": "morpho-market-v1-adapter-v2-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-vault-v1-adapter",
+      "method": "factory",
+      "expectKey": "morpho-vault-v1-adapter-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-blue-public-allocator",
+      "method": "vaultV2Factory",
+      "expectKey": "morpho-vault-v2-factory"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-blue-bundles-v1",
+      "method": "BLUE",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-blue-bundles-v1",
+      "method": "PUBLIC_ALLOCATOR",
+      "expectKey": "morpho-blue-public-allocator"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-vault-exit-bundles-v1",
+      "method": "BLUE",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-general-adapter1",
+      "method": "BUNDLER3",
+      "expectKey": "morpho-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-erc20-wrapper-adapter",
+      "method": "BUNDLER3",
+      "expectKey": "morpho-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-paraswap-adapter",
+      "method": "BUNDLER3",
+      "expectKey": "morpho-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-aave-v3-migration-adapter-core",
+      "method": "BUNDLER3",
+      "expectKey": "morpho-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-aave-v3-migration-adapter-prime",
+      "method": "BUNDLER3",
+      "expectKey": "morpho-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-aave-v3-migration-adapter-etherfi",
+      "method": "BUNDLER3",
+      "expectKey": "morpho-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-compound-v3-migration-adapter",
+      "method": "BUNDLER3",
+      "expectKey": "morpho-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-aave-v3-optimizer-migration-adapter",
+      "method": "BUNDLER3",
+      "expectKey": "morpho-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-aave-v2-migration-adapter",
+      "method": "BUNDLER3",
+      "expectKey": "morpho-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-compound-v2-migration-adapter",
+      "method": "BUNDLER3",
+      "expectKey": "morpho-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-general-adapter1",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-paraswap-adapter",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-ethereum-bundler-v2",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-ethereum-bundler",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-aave-v2-migration-bundler",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-aave-v3-migration-bundler",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-aave-v3-optimizer-migration-bundler",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-compound-v2-migration-bundler",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    },
+    {
+      "kind": "call",
+      "contract": "morpho-compound-v3-migration-bundler",
+      "method": "MORPHO",
+      "expectKey": "morpho"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Morpho Blue markets",
+      "reason": "Markets are storage inside Morpho (one id per market), not separate code; Morpho's functions cover every market."
+    },
+    {
+      "item": "Individual vaults, oracles, PreLiquidation contracts, Vault V2 adapters and URDs other than the class samples",
+      "reason": "Per-instance deployments. Each class is one entry (a Sourcify-verified sample instance) with the instance count from the factory's creation events."
+    },
+    {
+      "item": "MorphoMarketV1Adapter instances (the first Vault V2 market adapter, factory 0xb049465969ac6355127cDf9E88deE63d25204d5D)",
+      "reason": "None of the 5 instances the factory created up to the pinned block has Sourcify-verified source, so the class has no verified sample. The factory itself is included."
+    },
+    {
+      "item": "Oracles not created by MorphoChainlinkOracleV2Factory (ChainlinkOracle v1 and other oracles chosen by market creators)",
+      "reason": "Chosen per market; not deployed by the listed factory."
+    },
+    {
+      "item": "Morpho Midnight (Midnight, ratifiers, authorizer, Mempool, BlueBuyCallback factory, BlueFallbackRolling) and MidnightBundlesV1/V2",
+      "reason": "A separate Morpho product listed in its own docs section, not the Morpho Blue deployment."
+    },
+    {
+      "item": "MORPHO token, MorphoOFTAdapter, MORPHO wrapper and legacy MORPHO token",
+      "reason": "Governance token contracts listed in the docs \"MORPHO Token\" section, not part of the Morpho Blue lending deployment."
+    },
+    {
+      "item": "Morpho owner (Morpho DAO multisig 0xcBa28b38103307Ec8dA98377ffF9816C164f9AFa)",
+      "reason": "A Safe v1.3.0 account, not Morpho code."
+    },
+    {
+      "item": "Deployments on chains other than Ethereum",
+      "reason": "Ethereum mainnet addresses only."
+    }
+  ],
+  "limitations": [
+    "Morpho, AdaptiveCurveIrm, the factories, PublicAllocator, the registries, the bundles and the bundlers are immutable contracts (no proxy; the EIP-1967 implementation and beacon slots are zero at the pinned block).",
+    "Each instance class (MorphoChainlinkOracleV2, PreLiquidation, MetaMorpho v1.0 and v1.1, Vault V2, MorphoVaultV1Adapter, MorphoMarketV1AdapterV2, UniversalRewardsDistributor) is one entry: its source and runtime come from one Sourcify-verified sample instance. Every instance is a CREATE2 deployment of the factory's embedded creation code, so instances share source and differ only in constructor immutables. The factory's isX getter confirms the sample at the pinned block on two providers; the instance count comes from the factory's creation events read from one provider (the free drpc plan limits eth_getLogs to 100 blocks).",
+    "The Bundler3 adapters and the three AaveV3MigrationAdapter deployments (Core, Prime, EtherFi markets) are separate deployments of the same source with different constructor arguments; each is its own entry.",
+    "Morpho Blue v1.0.0 was reviewed at earlier commits (OpenZeppelin bdcf70a, Cantina managed review 11e69bb, Cantina competition about v1.0.0-beta); no published report covers the changes made between the competition and v1.0.0.",
+    {
+      "computed": "instance-source-check"
+    },
+    "The Vault V2 and MorphoVaultV1Adapter samples are Sourcify partial matches (bytecode equal without metadata). Their verified source differs from the factory's copy only in comments, lint annotations and, for VaultV2, one import line split in two; the functions come from the sample's source.",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "supersedes": [
+    {
+      "buildId": "dd32254e757c9d9f30f4c3224278e5357eb11691147bf3c6a4947b30283cc23e",
+      "dataUrl": "/evidence/catalog/morpho-dd32254e757c9d9f.json",
+      "reason": "Morpho Blue core build (1 contract, 28 functions); superseded by the full Morpho Ethereum build of 2026-11-21, kept for history"
+    }
+  ]
+}

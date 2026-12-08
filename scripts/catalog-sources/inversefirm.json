@@ -1,0 +1,1960 @@
+{
+  "id": "inversefirm",
+  "name": "Inverse Finance FiRM",
+  "version": "FiRM: core, 19 active markets, their escrows and feeds · Ethereum",
+  "deploymentSource": "https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-inversefirm-2026-12-06.json",
+  "reportSummary": "reports/inversefirm-nomoi-2023-05.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "inversefirm-dbr",
+      "address": "0xAD038Eb671c44b853887A7E32528FaB35dC5D710",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "DolaBorrowingRights.sol:DolaBorrowingRights",
+      "deploymentNote": "Listed as \"DBR\" (Core Protocol Tokens) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-borrow-controller",
+      "address": "0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/BorrowController.sol:BorrowController",
+      "deploymentNote": "Listed as \"BorrowController v4\" (FiRM Core Infrastructure) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-oracle",
+      "address": "0xaBe146CF570FD27ddD985895ce9B138a7110cce8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Oracle.sol:Oracle",
+      "deploymentNote": "Listed as \"Oracle\" (FiRM Core Infrastructure) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-fed",
+      "address": "0x2b34548b865ad66A2B046cb82e59eE43F75B90fd",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Fed.sol:Fed",
+      "deploymentNote": "Listed as \"FiRM Fed\" (FiRM Core Infrastructure) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-dbr-distributor",
+      "address": "0xdcd2D918511Ba39F2872EB731BB88681AE184244",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/DbrDistributor.sol:DbrDistributor",
+      "deploymentNote": "Listed as \"DBR Distributor\" (FiRM Core Infrastructure) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-market-weth",
+      "address": "0x63Df5e23Db45a2066508318f172bA45B9CD37035",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Market.sol:Market",
+      "deploymentNote": "Listed as \"WETH Market\" (Major Collateral Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-market-wsteth",
+      "address": "0x3FD3daBB9F9480621C8A111603D3Ba70F17550BC",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "Market.sol:Market",
+      "deploymentNote": "Listed as \"wstETH Market\" (Major Collateral Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0x48BA574Edf0bc4E2E40B529863aaA6a67c264E7C",
+          "note": "Listed as \"wBTC Market\" (Major Collateral Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers)"
+        }
+      ],
+      "routingNote": "FiRM market: the same verified source, compiler and settings are deployed at 2 addresses (wstETH Market, wBTC Market) with different constructor arguments (collateral, escrow implementation, oracle, borrow controller and parameters); this entry is the wstETH Market deployment."
+    },
+    {
+      "key": "inversefirm-market-cbbtc",
+      "address": "0x2A256306D8ba899E33B01e495982656884Ac77FF",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Market.sol:Market",
+      "deploymentNote": "Listed as \"cbBTC Market\" (Major Collateral Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-market-susde",
+      "address": "0x79eF6d28C41e47A588E2F2ffB4140Eb6d952AEc4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Market.sol:Market",
+      "deploymentNote": "Listed as \"sUSDe Market\" (Stablecoin & Yield Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-market-crv",
+      "address": "0x63fAd99705a255fE2D500e498dbb3A9aE5AA1Ee8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Market.sol:Market",
+      "deploymentNote": "Listed as \"CRV Market\" (Governance & DeFi Tokens, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-market-cvxcrv",
+      "address": "0x3474ad0e3a9775c9F68B415A7a9880B0CAB9397a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Market.sol:Market",
+      "deploymentNote": "Listed as \"cvxCRV Market\" (Governance & DeFi Tokens, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-market-yvycrv",
+      "address": "0x27b6c301Fd441f3345d61B7a4245E1F823c3F9c4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Market.sol:Market",
+      "deploymentNote": "Listed as \"st-yCRV Market\" (Governance & DeFi Tokens, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-market-inv",
+      "address": "0xb516247596Ca36bf32876199FBdCaD6B3322330B",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/Market.sol:Market",
+      "deploymentNote": "Listed as \"INV Market\" (Governance & DeFi Tokens, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0xdc2265cBD15beD67b5F2c0B82e23FcE4a07ddF6b",
+          "note": "Listed as \"Staked CVX Market\" (Governance & DeFi Tokens, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers)"
+        }
+      ],
+      "routingNote": "FiRM market: the same verified source, compiler and settings are deployed at 2 addresses (INV Market, Staked CVX Market) with different constructor arguments (collateral, escrow implementation, oracle, borrow controller and parameters); this entry is the INV Market deployment."
+    },
+    {
+      "key": "inversefirm-market-dola-susde",
+      "address": "0xb427fC22561f3963B04202F9bb5BCEbd76c14A99",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/Market.sol:Market",
+      "deploymentNote": "Listed as \"Convex DOLA-sUSDe Market\" (Stablecoin & Yield Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0x4E264618dC015219CD83dbc53B31251D73c2db1a",
+          "note": "Listed as \"Yearn DOLA-sUSDe Market\" (Stablecoin & Yield Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers)"
+        },
+        {
+          "address": "0xD68d3a44d46dd50BFeBa8Cca544717B76e7C4b29",
+          "note": "Listed as \"Convex DOLA-sUSDS Market\" (Stablecoin & Yield Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers)"
+        },
+        {
+          "address": "0x4A33baFA8a31E4ec9649f65646022cAD1957808b",
+          "note": "Listed as \"Yearn DOLA-sUSDS Market\" (Stablecoin & Yield Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers)"
+        }
+      ],
+      "routingNote": "FiRM market: the same verified source, compiler and settings are deployed at 4 addresses (Convex DOLA-sUSDe Market, Yearn DOLA-sUSDe Market, Convex DOLA-sUSDS Market, Yearn DOLA-sUSDS Market) with different constructor arguments (collateral, escrow implementation, oracle, borrow controller and parameters); this entry is the Convex DOLA-sUSDe Market deployment."
+    },
+    {
+      "key": "inversefirm-market-savedola",
+      "address": "0xC45E9c231ab5D9Bd3F1131E7901B100D8D236C4d",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/Market.sol:Market",
+      "deploymentNote": "Listed as \"Stake DAO sDOLA-scrvUSD Market\" (Stablecoin & Yield Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0xf9287c29Cb888F4834B7D2757a833D509e7f9D9A",
+          "note": "Listed as \"Stake DAO reUSD-sDOLA Market\" (Stablecoin & Yield Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers)"
+        },
+        {
+          "address": "0x3542b39DCedC01f82c6e7af0EEC424726d019EaA",
+          "note": "Listed as \"sinvUSD Market\" (Stablecoin & Yield Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers)"
+        },
+        {
+          "address": "0xa95605313EB4544f784e699dE93e9232DbFcf02d",
+          "note": "Listed as \"ysyBOLD Market\" (Stablecoin & Yield Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers)"
+        }
+      ],
+      "routingNote": "FiRM market: the same verified source, compiler and settings are deployed at 4 addresses (Stake DAO sDOLA-scrvUSD Market, Stake DAO reUSD-sDOLA Market, sinvUSD Market, ysyBOLD Market) with different constructor arguments (collateral, escrow implementation, oracle, borrow controller and parameters); this entry is the Stake DAO sDOLA-scrvUSD Market deployment."
+    },
+    {
+      "key": "inversefirm-market-yv-reusd-sdola",
+      "address": "0x1fD4985cdd57bDb1eD646B10B7952fCD58946916",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/Market.sol:Market",
+      "sourceRegistry": "blockscout",
+      "deploymentNote": "Listed as \"Yearn reUSD-sDOLA Market\" (Stablecoin & Yield Markets, Active FiRM Markets) on the Inverse Finance docs Smart Contracts page (https://docs.inverse.finance/inverse-finance/inverse-finance/technical/smart-contracts, Markdown copy read 2026-12-06, sha256 13ca4101349fbdf7fcba8e52713fb68bae7847e43eb0110884ca73c23b3c3c63); DBR.markets() is true for it at the pinned block (two providers). Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers). Sourcify has no match for this address; its source is Blockscout's full verification (accepted fallback, criterion 3)."
+    },
+    {
+      "key": "inversefirm-escrow-simple-erc20",
+      "address": "0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f",
+      "role": "direct contract",
+      "storage": "Per-user escrow (an EIP-1167 clone of this implementation) not selected",
+      "compilationTarget": "SimpleERC20Escrow.sol:SimpleERC20Escrow",
+      "deploymentNote": "The escrow implementation of the WETH Market, wstETH Market, wBTC Market, cbBTC Market, sUSDe Market, Yearn DOLA-sUSDe Market, Yearn DOLA-sUSDS Market, Yearn reUSD-sDOLA Market, sinvUSD Market, ysyBOLD Market, CRV Market, st-yCRV Market: Market.escrowImplementation() names it at the pinned block (two providers). Not on the docs page, which lists the markets. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "routingNote": "Escrow implementation: the market creates one escrow per borrower as an EIP-1167 minimal proxy of escrowImplementation (Market.createEscrow) and calls initialize on it; the clone DELEGATECALLs every call to this contract, so its code runs in the clone's storage. The clones are not enumerated in this build."
+    },
+    {
+      "key": "inversefirm-escrow-convex-v2",
+      "address": "0x141E4A7eFe8addb63D4a51B30A9a8656CE0678f5",
+      "role": "deployment class",
+      "storage": "Per-user escrow (an EIP-1167 clone of this implementation) not selected",
+      "compilationTarget": "src/escrows/ConvexEscrowV2.sol:ConvexEscrowV2",
+      "deploymentNote": "The escrow implementation of the Convex DOLA-sUSDe Market: Market.escrowImplementation() names it at the pinned block (two providers). Not on the docs page, which lists the markets. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "routingNote": "Escrow implementation: the market creates one escrow per borrower as an EIP-1167 minimal proxy of escrowImplementation (Market.createEscrow) and calls initialize on it; the clone DELEGATECALLs every call to this contract, so its code runs in the clone's storage. The clones are not enumerated in this build. The same verified source, compiler and settings are deployed at 2 addresses (one per market, constructor arguments differ); this entry is the first.",
+      "sameSource": [
+        {
+          "address": "0x44e2A62695D525Caada1378405e4d565d8741df0",
+          "note": "The escrow implementation of the Convex DOLA-sUSDS Market: Market.escrowImplementation() names it at the pinned block (two providers). Not on the docs page, which lists the markets."
+        }
+      ]
+    },
+    {
+      "key": "inversefirm-escrow-stakedao",
+      "address": "0x88df2a32C1130Ae8371Bf6B5d5C644a485FC650B",
+      "role": "deployment class",
+      "storage": "Per-user escrow (an EIP-1167 clone of this implementation) not selected",
+      "compilationTarget": "src/escrows/StakeDaoEscrow.sol:StakeDaoEscrow",
+      "deploymentNote": "The escrow implementation of the Stake DAO sDOLA-scrvUSD Market: Market.escrowImplementation() names it at the pinned block (two providers). Not on the docs page, which lists the markets. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "routingNote": "Escrow implementation: the market creates one escrow per borrower as an EIP-1167 minimal proxy of escrowImplementation (Market.createEscrow) and calls initialize on it; the clone DELEGATECALLs every call to this contract, so its code runs in the clone's storage. The clones are not enumerated in this build. The same verified source, compiler and settings are deployed at 2 addresses (one per market, constructor arguments differ); this entry is the first.",
+      "sameSource": [
+        {
+          "address": "0x683a904DA9CD1B3A2326B7bC110a44eCceD8362a",
+          "note": "The escrow implementation of the Stake DAO reUSD-sDOLA Market: Market.escrowImplementation() names it at the pinned block (two providers). Not on the docs page, which lists the markets."
+        }
+      ]
+    },
+    {
+      "key": "inversefirm-escrow-inv",
+      "address": "0x502a7759809bD673cd39A0055beed44b40EAac98",
+      "role": "direct contract",
+      "storage": "Per-user escrow (an EIP-1167 clone of this implementation) not selected",
+      "compilationTarget": "src/escrows/INVEscrow.sol:INVEscrow",
+      "deploymentNote": "The escrow implementation of the INV Market: Market.escrowImplementation() names it at the pinned block (two providers). Not on the docs page, which lists the markets. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "routingNote": "Escrow implementation: the market creates one escrow per borrower as an EIP-1167 minimal proxy of escrowImplementation (Market.createEscrow) and calls initialize on it; the clone DELEGATECALLs every call to this contract, so its code runs in the clone's storage. The clones are not enumerated in this build."
+    },
+    {
+      "key": "inversefirm-escrow-convex-curve",
+      "address": "0x2F32a5E5E000d1a7257090DF260fC08F0Bab2125",
+      "role": "direct contract",
+      "storage": "Per-user escrow (an EIP-1167 clone of this implementation) not selected",
+      "compilationTarget": "src/escrows/ConvexCurveEscrow.sol:ConvexCurveEscrow",
+      "deploymentNote": "The escrow implementation of the cvxCRV Market: Market.escrowImplementation() names it at the pinned block (two providers). Not on the docs page, which lists the markets. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "routingNote": "Escrow implementation: the market creates one escrow per borrower as an EIP-1167 minimal proxy of escrowImplementation (Market.createEscrow) and calls initialize on it; the clone DELEGATECALLs every call to this contract, so its code runs in the clone's storage. The clones are not enumerated in this build."
+    },
+    {
+      "key": "inversefirm-escrow-convex",
+      "address": "0xf2a2b6c1F47c75FFacDbF60B35F2Ed2d35f0a9C1",
+      "role": "direct contract",
+      "storage": "Per-user escrow (an EIP-1167 clone of this implementation) not selected",
+      "compilationTarget": "src/escrows/ConvexEscrow.sol:ConvexEscrow",
+      "deploymentNote": "The escrow implementation of the Staked CVX Market: Market.escrowImplementation() names it at the pinned block (two providers). Not on the docs page, which lists the markets. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "routingNote": "Escrow implementation: the market creates one escrow per borrower as an EIP-1167 minimal proxy of escrowImplementation (Market.createEscrow) and calls initialize on it; the clone DELEGATECALLs every call to this contract, so its code runs in the clone's storage. The clones are not enumerated in this build."
+    },
+    {
+      "key": "inversefirm-feed-wsteth",
+      "address": "0x894B896cDc772656Cbb1eE28e6Bd4a704caA7b61",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "WstETHPriceFeed.sol:WstETHPriceFeed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(wstETH collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-chainlink-base",
+      "address": "0x22390B88C53D1631f673b8Dcd91860267137b2c8",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ChainlinkBasePriceFeed.sol:ChainlinkBasePriceFeed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(WETH collateral) names it; pairedTokenToUsd() of the DynamicFeeCurveFeed 0x4C871E951228c2f7224416C921e742a86Ef8EECB names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0xAe6B44ebdd005669B410524eC076424A7308e9e1",
+          "note": "Oracle price feed of FiRM: bridgeAssetToUsd() of the ChainlinkBridgeAssetFeed 0xd66b3f73BD85dfb52d01E5EF56dB29B75730B3DC names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        },
+        {
+          "address": "0x435419607191F1C1c6809E01bb5C38311957c6a8",
+          "note": "Oracle price feed of FiRM: collateralToBridgeAsset() of the ChainlinkBridgeAssetFeed 0xd66b3f73BD85dfb52d01E5EF56dB29B75730B3DC names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        },
+        {
+          "address": "0x070287A072cf7Ead994F5b91d75FBdf92A5eAFB7",
+          "note": "Oracle price feed of FiRM: coin1Feed() of the CurveLPPessimisticFeed 0xdB0AAF9E1291A43fd7eeBD2967dca27e2BAba140 names it; assetToUsd() of the ChainlinkCurveFeed 0x6255981e2a1EBeA600aFC506185590eD383517be names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        },
+        {
+          "address": "0x237C421F396216d0869F5177c11E40e7F043b6d2",
+          "note": "Oracle price feed of FiRM: coin1Feed() of the CurveLPPessimisticFeed 0x3A2ac12F864D2c889b83e609e3B0Df3aA8B3639f names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        },
+        {
+          "address": "0xD723a0910e261de49A90779d38A94aFaAA028F15",
+          "note": "Oracle price feed of FiRM: sUSDeFeed() of the USDeBeforeMaturityFeed 0x6277cB27232F35C75D3d908b26F3670e7d167400 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        }
+      ],
+      "routingNote": "Price feed: the same verified source, compiler and settings are deployed at 6 addresses with different constructor arguments (the feeds and pools it reads); this entry is the first."
+    },
+    {
+      "key": "inversefirm-feed-chainlink-base-r10k",
+      "address": "0x925E67e8cA0dd45F59e4945e99745F265410b873",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ChainlinkBasePriceFeed.sol:ChainlinkBasePriceFeed",
+      "deploymentNote": "Oracle price feed of FiRM: feed() of the FeedSwitchV2 0x3326a10A83B77fAae29aedBB8AAEB18E5872624D names it; initialFeed() of the FeedSwitchV2 0x3326a10A83B77fAae29aedBB8AAEB18E5872624D names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0x1022ea0a280D3A935988a5D481B047800BbFBfd9",
+          "note": "Oracle price feed of FiRM: ASSET_TO_USD() of the ChainlinkCurveWindDownFeed 0xeFB013bA5eC3A07f2056254E7545E89C78107cDd names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        }
+      ],
+      "routingNote": "Price feed: the same verified source, compiler and settings are deployed at 2 addresses with different constructor arguments (the feeds and pools it reads); this entry is the first."
+    },
+    {
+      "key": "inversefirm-feed-chainlink-base-518f",
+      "address": "0x518f4Dd603A150fE7b6E89e8E18213aE2e909599",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ChainlinkBasePriceFeed.sol:ChainlinkBasePriceFeed",
+      "deploymentNote": "Oracle price feed of FiRM: assetToUsd() of the ChainlinkCurveFeed 0x9d2ed98AC6e72Fc826407F9DE01c8725657B93A2 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-chainlink-base-ea1c",
+      "address": "0xEA1c1b6858286cE2d94a618e69542dD1dD1E69DE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ChainlinkBasePriceFeed.sol:ChainlinkBasePriceFeed",
+      "deploymentNote": "Oracle price feed of FiRM: ASSET_TO_USD() of the ChainlinkCurveWindDownFeed 0xF2687C32c03c1B4a52015a029C58f99DC851eFC0 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-chainlink-bridge-asset",
+      "address": "0xd66b3f73BD85dfb52d01E5EF56dB29B75730B3DC",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ChainlinkBridgeAssetFeed.sol:ChainlinkBridgeAssetFeed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(wBTC collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-chainlink-curve-9d2e",
+      "address": "0x9d2ed98AC6e72Fc826407F9DE01c8725657B93A2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ChainlinkCurveFeed.sol:ChainlinkCurveFeed",
+      "deploymentNote": "Oracle price feed of FiRM: assetToUsdFallback() of the ChainlinkBasePriceFeed 0x1022ea0a280D3A935988a5D481B047800BbFBfd9 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-chainlink-curve-9c2b",
+      "address": "0x9c2b9Db527B59224a3C069650622EFbe329E1f20",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ChainlinkCurveFeed.sol:ChainlinkCurveFeed",
+      "deploymentNote": "Oracle price feed of FiRM: feed() of the ClampedPriceFeed 0x86Fd37D25932A0124BFb83dbEF155F77735d7206 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-chainlink-curve-6255",
+      "address": "0x6255981e2a1EBeA600aFC506185590eD383517be",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ChainlinkCurveFeed.sol:ChainlinkCurveFeed",
+      "deploymentNote": "Oracle price feed of FiRM: assetToUsd() of the ChainlinkCurveFeed 0x9c2b9Db527B59224a3C069650622EFbe329E1f20 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-chainlink-curve-wind-down",
+      "address": "0xF2687C32c03c1B4a52015a029C58f99DC851eFC0",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ChainlinkCurveWindDownFeed.sol:ChainlinkCurveWindDownFeed",
+      "deploymentNote": "Oracle price feed of FiRM: coin1Feed() of the CurveLPPessimisticFeed 0xcfe284F74e323f8038a74EE62ed7a144A782F2F4 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0xeFB013bA5eC3A07f2056254E7545E89C78107cDd",
+          "note": "Oracle price feed of FiRM: feed() of the ClampedPriceFeed 0xC313ACA6a79057B4290CD0f17C24aD2942f2E043 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        }
+      ],
+      "routingNote": "Price feed: the same verified source, compiler and settings are deployed at 2 addresses with different constructor arguments (the feeds and pools it reads); this entry is the first."
+    },
+    {
+      "key": "inversefirm-feed-clamped",
+      "address": "0x86Fd37D25932A0124BFb83dbEF155F77735d7206",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ClampedPriceFeed.sol:ClampedPriceFeed",
+      "deploymentNote": "Oracle price feed of FiRM: feed() of the ERC4626Feed 0x52920ea458Fe7316FDc4656c044cF275076B9bA5 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0xC313ACA6a79057B4290CD0f17C24aD2942f2E043",
+          "note": "Oracle price feed of FiRM: feed() of the ERC4626Feed 0xF847b7cfAdD07b9e4a5E4A5E5Fa6aF7f8eA9fE9a names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        }
+      ],
+      "routingNote": "Price feed: the same verified source, compiler and settings are deployed at 2 addresses with different constructor arguments (the feeds and pools it reads); this entry is the first."
+    },
+    {
+      "key": "inversefirm-feed-convex-curve",
+      "address": "0x0266445Ea652F8467cbaA344Fcf531FF8f3d6462",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ConvexCurvePriceFeed.sol:ConvexCurvePriceFeed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(cvxCRV collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-curve-lp-pessimistic",
+      "address": "0xdB0AAF9E1291A43fd7eeBD2967dca27e2BAba140",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/feeds/CurveLPPessimisticFeed.sol:CurveLPPessimisticFeed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(Convex DOLA-sUSDS collateral) names it; coinFeed() of the CurveLPYearnV2Feed 0xc182eb519D7E6d9a6200e93a761edF6A8bB65E6F names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0x3A2ac12F864D2c889b83e609e3B0Df3aA8B3639f",
+          "note": "Oracle price feed of FiRM: Oracle.feeds(Stake DAO sDOLA-scrvUSD collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        }
+      ],
+      "routingNote": "Price feed: the same verified source, compiler and settings are deployed at 2 addresses with different constructor arguments (the feeds and pools it reads); this entry is the first."
+    },
+    {
+      "key": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "address": "0xe741c804Ca2e26a0aa5511a6018119CD6991Aaa5",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/feeds/CurveLPPessimisticFeed.sol:CurveLPPessimisticFeed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(Convex DOLA-sUSDe collateral) names it; coinFeed() of the CurveLPYearnV2Feed 0x2dc3CEB337A7b62831F4f27688AaCFbB9b4c0AfA names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0xcfe284F74e323f8038a74EE62ed7a144A782F2F4",
+          "note": "Oracle price feed of FiRM: Oracle.feeds(Stake DAO reUSD-sDOLA collateral) names it; coinFeed() of the CurveLPYearnV2Feed 0x5Ba83ae12dfF394F76A793A2F6C3Fc58bd316580 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        }
+      ],
+      "routingNote": "Price feed: the same verified source, compiler and settings are deployed at 2 addresses with different constructor arguments (the feeds and pools it reads); this entry is the first."
+    },
+    {
+      "key": "inversefirm-feed-curve-lp-yearn-v2-2dc3",
+      "address": "0x2dc3CEB337A7b62831F4f27688AaCFbB9b4c0AfA",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/CurveLPYearnV2Feed.sol:CurveLPYearnV2Feed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(Yearn DOLA-sUSDe collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-curve-lp-yearn-v2",
+      "address": "0xc182eb519D7E6d9a6200e93a761edF6A8bB65E6F",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/feeds/CurveLPYearnV2Feed.sol:CurveLPYearnV2Feed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(Yearn DOLA-sUSDS collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0x5Ba83ae12dfF394F76A793A2F6C3Fc58bd316580",
+          "note": "Oracle price feed of FiRM: Oracle.feeds(Yearn reUSD-sDOLA collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        }
+      ],
+      "routingNote": "Price feed: the same verified source, compiler and settings are deployed at 2 addresses with different constructor arguments (the feeds and pools it reads); this entry is the first."
+    },
+    {
+      "key": "inversefirm-feed-dola-fixed",
+      "address": "0x5CB542EB054f81b8Fa1760c077f44AA80271c75D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/DolaFixedPriceFeed.sol:DolaFixedPriceFeed",
+      "deploymentNote": "Oracle price feed of FiRM: coin2Feed() of the CurveLPPessimisticFeed 0xe741c804Ca2e26a0aa5511a6018119CD6991Aaa5 names it; coin2Feed() of the CurveLPPessimisticFeed 0xdB0AAF9E1291A43fd7eeBD2967dca27e2BAba140 names it; coin2Feed() of the CurveLPPessimisticFeed 0x3A2ac12F864D2c889b83e609e3B0Df3aA8B3639f names it; coin2Feed() of the CurveLPPessimisticFeed 0xcfe284F74e323f8038a74EE62ed7a144A782F2F4 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-dynamic-fee-curve",
+      "address": "0x4C871E951228c2f7224416C921e742a86Ef8EECB",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/DynamicFeeCurveFeed.sol:DynamicFeeCurveFeed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(INV collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-erc4626",
+      "address": "0x52920ea458Fe7316FDc4656c044cF275076B9bA5",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/feeds/ERC4626Feed.sol:ERC4626Feed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(sinvUSD collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0x8aB5C471046E91fCa8C3dCDA5FF97d84F9308662",
+          "note": "Oracle price feed of FiRM: Oracle.feeds(ysyBOLD collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        },
+        {
+          "address": "0xF847b7cfAdD07b9e4a5E4A5E5Fa6aF7f8eA9fE9a",
+          "note": "Oracle price feed of FiRM: feed() of the ERC4626Feed 0x8aB5C471046E91fCa8C3dCDA5FF97d84F9308662 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle."
+        }
+      ],
+      "routingNote": "Price feed: the same verified source, compiler and settings are deployed at 3 addresses with different constructor arguments (the feeds and pools it reads); this entry is the first."
+    },
+    {
+      "key": "inversefirm-feed-usde-before-maturity",
+      "address": "0x6277cB27232F35C75D3d908b26F3670e7d167400",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/USDeBeforeMaturityFeed.sol:USDeBeforeMaturityFeed",
+      "deploymentNote": "Oracle price feed of FiRM: fallbackFeed() of the FeedSwitchV2 0x3326a10A83B77fAae29aedBB8AAEB18E5872624D names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-stycrv",
+      "address": "0xfc63C9c8Ba44AE89C01265453Ed4F427C80cBd4E",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/feeds/styCRVPriceFeed.sol:StyCRVPriceFeed",
+      "deploymentNote": "Oracle price feed of FiRM: Oracle.feeds(st-yCRV collateral) names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    },
+    {
+      "key": "inversefirm-feed-switch-v2",
+      "address": "0x3326a10A83B77fAae29aedBB8AAEB18E5872624D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/util/FeedSwitchV2.sol:FeedSwitchV2",
+      "deploymentNote": "Oracle price feed of FiRM: coin1Feed() of the CurveLPPessimisticFeed 0xe741c804Ca2e26a0aa5511a6018119CD6991Aaa5 names it at the pinned block (two providers). Not on the docs page, which lists the markets and the Oracle. Immutable (no proxy): its EIP-1967 implementation and beacon slots are zero at the pinned block (two providers)."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x63Df5e23Db45a2066508318f172bA45B9CD37035"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(WETH Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x3FD3daBB9F9480621C8A111603D3Ba70F17550BC"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(wstETH Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x48BA574Edf0bc4E2E40B529863aaA6a67c264E7C"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(wBTC Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x2A256306D8ba899E33B01e495982656884Ac77FF"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(cbBTC Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x79eF6d28C41e47A588E2F2ffB4140Eb6d952AEc4"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(sUSDe Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0xb427fC22561f3963B04202F9bb5BCEbd76c14A99"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(Convex DOLA-sUSDe Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x4E264618dC015219CD83dbc53B31251D73c2db1a"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(Yearn DOLA-sUSDe Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0xD68d3a44d46dd50BFeBa8Cca544717B76e7C4b29"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(Convex DOLA-sUSDS Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x4A33baFA8a31E4ec9649f65646022cAD1957808b"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(Yearn DOLA-sUSDS Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0xC45E9c231ab5D9Bd3F1131E7901B100D8D236C4d"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(Stake DAO sDOLA-scrvUSD Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0xf9287c29Cb888F4834B7D2757a833D509e7f9D9A"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(Stake DAO reUSD-sDOLA Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x1fD4985cdd57bDb1eD646B10B7952fCD58946916"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(Yearn reUSD-sDOLA Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x3542b39DCedC01f82c6e7af0EEC424726d019EaA"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(sinvUSD Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0xa95605313EB4544f784e699dE93e9232DbFcf02d"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(ysyBOLD Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0xb516247596Ca36bf32876199FBdCaD6B3322330B"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(INV Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x63fAd99705a255fE2D500e498dbb3A9aE5AA1Ee8"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(CRV Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x3474ad0e3a9775c9F68B415A7a9880B0CAB9397a"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(cvxCRV Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0xdc2265cBD15beD67b5F2c0B82e23FcE4a07ddF6b"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(Staked CVX Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr",
+      "method": "markets",
+      "args": [
+        "0x27b6c301Fd441f3345d61B7a4245E1F823c3F9c4"
+      ],
+      "expect": "true",
+      "note": "DBR.markets(st-yCRV Market) is true: the market can mint DBR debt"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-weth",
+      "abiKey": "inversefirm-market-weth",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "WETH Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-weth",
+      "abiKey": "inversefirm-market-weth",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "WETH Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-weth",
+      "abiKey": "inversefirm-market-weth",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "WETH Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-weth",
+      "abiKey": "inversefirm-market-weth",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "WETH Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-weth",
+      "abiKey": "inversefirm-market-weth",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "WETH Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-wsteth",
+      "abiKey": "inversefirm-market-wsteth",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "wstETH Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-wsteth",
+      "abiKey": "inversefirm-market-wsteth",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "wstETH Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-wsteth",
+      "abiKey": "inversefirm-market-wsteth",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "wstETH Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-wsteth",
+      "abiKey": "inversefirm-market-wsteth",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "wstETH Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-wsteth",
+      "abiKey": "inversefirm-market-wsteth",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "wstETH Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-wsteth",
+      "abiKey": "inversefirm-market-wsteth",
+      "at": "0x48BA574Edf0bc4E2E40B529863aaA6a67c264E7C",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "wBTC Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-wsteth",
+      "abiKey": "inversefirm-market-wsteth",
+      "at": "0x48BA574Edf0bc4E2E40B529863aaA6a67c264E7C",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "wBTC Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-wsteth",
+      "abiKey": "inversefirm-market-wsteth",
+      "at": "0x48BA574Edf0bc4E2E40B529863aaA6a67c264E7C",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "wBTC Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-wsteth",
+      "abiKey": "inversefirm-market-wsteth",
+      "at": "0x48BA574Edf0bc4E2E40B529863aaA6a67c264E7C",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "wBTC Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-wsteth",
+      "abiKey": "inversefirm-market-wsteth",
+      "at": "0x48BA574Edf0bc4E2E40B529863aaA6a67c264E7C",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "wBTC Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-cbbtc",
+      "abiKey": "inversefirm-market-cbbtc",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "cbBTC Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-cbbtc",
+      "abiKey": "inversefirm-market-cbbtc",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "cbBTC Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-cbbtc",
+      "abiKey": "inversefirm-market-cbbtc",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "cbBTC Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-cbbtc",
+      "abiKey": "inversefirm-market-cbbtc",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "cbBTC Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-cbbtc",
+      "abiKey": "inversefirm-market-cbbtc",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "cbBTC Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-susde",
+      "abiKey": "inversefirm-market-susde",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "sUSDe Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-susde",
+      "abiKey": "inversefirm-market-susde",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "sUSDe Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-susde",
+      "abiKey": "inversefirm-market-susde",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "sUSDe Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-susde",
+      "abiKey": "inversefirm-market-susde",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "sUSDe Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-susde",
+      "abiKey": "inversefirm-market-susde",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "sUSDe Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-convex-v2",
+      "note": "Convex DOLA-sUSDe Market.escrowImplementation() names escrow-convex-v2 0x141E4A7eFe8addb63D4a51B30A9a8656CE0678f5"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "Convex DOLA-sUSDe Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "Convex DOLA-sUSDe Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "Convex DOLA-sUSDe Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "Convex DOLA-sUSDe Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0x4E264618dC015219CD83dbc53B31251D73c2db1a",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "Yearn DOLA-sUSDe Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0x4E264618dC015219CD83dbc53B31251D73c2db1a",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "Yearn DOLA-sUSDe Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0x4E264618dC015219CD83dbc53B31251D73c2db1a",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "Yearn DOLA-sUSDe Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0x4E264618dC015219CD83dbc53B31251D73c2db1a",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "Yearn DOLA-sUSDe Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0x4E264618dC015219CD83dbc53B31251D73c2db1a",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "Yearn DOLA-sUSDe Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0xD68d3a44d46dd50BFeBa8Cca544717B76e7C4b29",
+      "method": "escrowImplementation",
+      "expect": "0x44e2A62695D525Caada1378405e4d565d8741df0",
+      "note": "Convex DOLA-sUSDS Market.escrowImplementation() names escrow-convex-v2 0x44e2A62695D525Caada1378405e4d565d8741df0"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0xD68d3a44d46dd50BFeBa8Cca544717B76e7C4b29",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "Convex DOLA-sUSDS Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0xD68d3a44d46dd50BFeBa8Cca544717B76e7C4b29",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "Convex DOLA-sUSDS Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0xD68d3a44d46dd50BFeBa8Cca544717B76e7C4b29",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "Convex DOLA-sUSDS Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0xD68d3a44d46dd50BFeBa8Cca544717B76e7C4b29",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "Convex DOLA-sUSDS Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0x4A33baFA8a31E4ec9649f65646022cAD1957808b",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "Yearn DOLA-sUSDS Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0x4A33baFA8a31E4ec9649f65646022cAD1957808b",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "Yearn DOLA-sUSDS Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0x4A33baFA8a31E4ec9649f65646022cAD1957808b",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "Yearn DOLA-sUSDS Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0x4A33baFA8a31E4ec9649f65646022cAD1957808b",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "Yearn DOLA-sUSDS Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-dola-susde",
+      "abiKey": "inversefirm-market-dola-susde",
+      "at": "0x4A33baFA8a31E4ec9649f65646022cAD1957808b",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "Yearn DOLA-sUSDS Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-stakedao",
+      "note": "Stake DAO sDOLA-scrvUSD Market.escrowImplementation() names escrow-stakedao 0x88df2a32C1130Ae8371Bf6B5d5C644a485FC650B"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "Stake DAO sDOLA-scrvUSD Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "Stake DAO sDOLA-scrvUSD Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "Stake DAO sDOLA-scrvUSD Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "Stake DAO sDOLA-scrvUSD Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0xf9287c29Cb888F4834B7D2757a833D509e7f9D9A",
+      "method": "escrowImplementation",
+      "expect": "0x683a904DA9CD1B3A2326B7bC110a44eCceD8362a",
+      "note": "Stake DAO reUSD-sDOLA Market.escrowImplementation() names escrow-stakedao 0x683a904DA9CD1B3A2326B7bC110a44eCceD8362a"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0xf9287c29Cb888F4834B7D2757a833D509e7f9D9A",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "Stake DAO reUSD-sDOLA Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0xf9287c29Cb888F4834B7D2757a833D509e7f9D9A",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "Stake DAO reUSD-sDOLA Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0xf9287c29Cb888F4834B7D2757a833D509e7f9D9A",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "Stake DAO reUSD-sDOLA Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0xf9287c29Cb888F4834B7D2757a833D509e7f9D9A",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "Stake DAO reUSD-sDOLA Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-yv-reusd-sdola",
+      "abiKey": "inversefirm-market-yv-reusd-sdola",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "Yearn reUSD-sDOLA Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-yv-reusd-sdola",
+      "abiKey": "inversefirm-market-yv-reusd-sdola",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "Yearn reUSD-sDOLA Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-yv-reusd-sdola",
+      "abiKey": "inversefirm-market-yv-reusd-sdola",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "Yearn reUSD-sDOLA Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-yv-reusd-sdola",
+      "abiKey": "inversefirm-market-yv-reusd-sdola",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "Yearn reUSD-sDOLA Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-yv-reusd-sdola",
+      "abiKey": "inversefirm-market-yv-reusd-sdola",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "Yearn reUSD-sDOLA Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0x3542b39DCedC01f82c6e7af0EEC424726d019EaA",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "sinvUSD Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0x3542b39DCedC01f82c6e7af0EEC424726d019EaA",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "sinvUSD Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0x3542b39DCedC01f82c6e7af0EEC424726d019EaA",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "sinvUSD Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0x3542b39DCedC01f82c6e7af0EEC424726d019EaA",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "sinvUSD Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0x3542b39DCedC01f82c6e7af0EEC424726d019EaA",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "sinvUSD Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0xa95605313EB4544f784e699dE93e9232DbFcf02d",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "ysyBOLD Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0xa95605313EB4544f784e699dE93e9232DbFcf02d",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "ysyBOLD Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0xa95605313EB4544f784e699dE93e9232DbFcf02d",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "ysyBOLD Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0xa95605313EB4544f784e699dE93e9232DbFcf02d",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "ysyBOLD Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-savedola",
+      "abiKey": "inversefirm-market-savedola",
+      "at": "0xa95605313EB4544f784e699dE93e9232DbFcf02d",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "ysyBOLD Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-inv",
+      "abiKey": "inversefirm-market-inv",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-inv",
+      "note": "INV Market.escrowImplementation() names escrow-inv 0x502a7759809bD673cd39A0055beed44b40EAac98"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-inv",
+      "abiKey": "inversefirm-market-inv",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "INV Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-inv",
+      "abiKey": "inversefirm-market-inv",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "INV Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-inv",
+      "abiKey": "inversefirm-market-inv",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "INV Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-inv",
+      "abiKey": "inversefirm-market-inv",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "INV Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-crv",
+      "abiKey": "inversefirm-market-crv",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "CRV Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-crv",
+      "abiKey": "inversefirm-market-crv",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "CRV Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-crv",
+      "abiKey": "inversefirm-market-crv",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "CRV Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-crv",
+      "abiKey": "inversefirm-market-crv",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "CRV Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-crv",
+      "abiKey": "inversefirm-market-crv",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "CRV Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-cvxcrv",
+      "abiKey": "inversefirm-market-cvxcrv",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-convex-curve",
+      "note": "cvxCRV Market.escrowImplementation() names escrow-convex-curve 0x2F32a5E5E000d1a7257090DF260fC08F0Bab2125"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-cvxcrv",
+      "abiKey": "inversefirm-market-cvxcrv",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "cvxCRV Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-cvxcrv",
+      "abiKey": "inversefirm-market-cvxcrv",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "cvxCRV Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-cvxcrv",
+      "abiKey": "inversefirm-market-cvxcrv",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "cvxCRV Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-cvxcrv",
+      "abiKey": "inversefirm-market-cvxcrv",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "cvxCRV Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-inv",
+      "abiKey": "inversefirm-market-inv",
+      "at": "0xdc2265cBD15beD67b5F2c0B82e23FcE4a07ddF6b",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-convex",
+      "note": "Staked CVX Market.escrowImplementation() names escrow-convex 0xf2a2b6c1F47c75FFacDbF60B35F2Ed2d35f0a9C1"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-inv",
+      "abiKey": "inversefirm-market-inv",
+      "at": "0xdc2265cBD15beD67b5F2c0B82e23FcE4a07ddF6b",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "Staked CVX Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-inv",
+      "abiKey": "inversefirm-market-inv",
+      "at": "0xdc2265cBD15beD67b5F2c0B82e23FcE4a07ddF6b",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "Staked CVX Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-inv",
+      "abiKey": "inversefirm-market-inv",
+      "at": "0xdc2265cBD15beD67b5F2c0B82e23FcE4a07ddF6b",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "Staked CVX Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-inv",
+      "abiKey": "inversefirm-market-inv",
+      "at": "0xdc2265cBD15beD67b5F2c0B82e23FcE4a07ddF6b",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "Staked CVX Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-yvycrv",
+      "abiKey": "inversefirm-market-yvycrv",
+      "method": "escrowImplementation",
+      "expectKey": "inversefirm-escrow-simple-erc20",
+      "note": "st-yCRV Market.escrowImplementation() names escrow-simple-erc20 0xc06053FcAd0A0Df7cC32289A135bBEA9030C010f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-yvycrv",
+      "abiKey": "inversefirm-market-yvycrv",
+      "method": "oracle",
+      "expectKey": "inversefirm-oracle",
+      "note": "st-yCRV Market.oracle() names oracle 0xaBe146CF570FD27ddD985895ce9B138a7110cce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-yvycrv",
+      "abiKey": "inversefirm-market-yvycrv",
+      "method": "borrowController",
+      "expectKey": "inversefirm-borrow-controller",
+      "note": "st-yCRV Market.borrowController() names borrow-controller 0x01ECA33e20a4c379Bd8A5361f896A7dd2bAE4ce8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-yvycrv",
+      "abiKey": "inversefirm-market-yvycrv",
+      "method": "lender",
+      "expectKey": "inversefirm-fed",
+      "note": "st-yCRV Market.lender() names fed 0x2b34548b865ad66A2B046cb82e59eE43F75B90fd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-market-yvycrv",
+      "abiKey": "inversefirm-market-yvycrv",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "st-yCRV Market.dbr() names dbr 0xAD038Eb671c44b853887A7E32528FaB35dC5D710"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      ],
+      "expectKey": "inversefirm-feed-chainlink-base",
+      "note": "Oracle.feeds(WETH collateral 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2) names 0x22390B88C53D1631f673b8Dcd91860267137b2c8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+      ],
+      "expectKey": "inversefirm-feed-wsteth",
+      "note": "Oracle.feeds(wstETH collateral 0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0) names 0x894B896cDc772656Cbb1eE28e6Bd4a704caA7b61"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      ],
+      "expectKey": "inversefirm-feed-chainlink-bridge-asset",
+      "note": "Oracle.feeds(wBTC collateral 0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599) names 0xd66b3f73BD85dfb52d01E5EF56dB29B75730B3DC"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x744793B5110f6ca9cC7CDfe1CE16677c3Eb192ef"
+      ],
+      "expectKey": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "note": "Oracle.feeds(Convex DOLA-sUSDe collateral 0x744793B5110f6ca9cC7CDfe1CE16677c3Eb192ef) names 0xe741c804Ca2e26a0aa5511a6018119CD6991Aaa5"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x1Fc80CfCF5B345b904A0fB36d4222196Ed9eB8a5"
+      ],
+      "expectKey": "inversefirm-feed-curve-lp-yearn-v2-2dc3",
+      "note": "Oracle.feeds(Yearn DOLA-sUSDe collateral 0x1Fc80CfCF5B345b904A0fB36d4222196Ed9eB8a5) names 0x2dc3CEB337A7b62831F4f27688AaCFbB9b4c0AfA"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x8b83c4aA949254895507D09365229BC3a8c7f710"
+      ],
+      "expectKey": "inversefirm-feed-curve-lp-pessimistic",
+      "note": "Oracle.feeds(Convex DOLA-sUSDS collateral 0x8b83c4aA949254895507D09365229BC3a8c7f710) names 0xdB0AAF9E1291A43fd7eeBD2967dca27e2BAba140"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x342D24F2a3233F7Ac8A7347fA239187BFd186066"
+      ],
+      "expectKey": "inversefirm-feed-curve-lp-yearn-v2",
+      "note": "Oracle.feeds(Yearn DOLA-sUSDS collateral 0x342D24F2a3233F7Ac8A7347fA239187BFd186066) names 0xc182eb519D7E6d9a6200e93a761edF6A8bB65E6F"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x76A962BA6770068bCF454D34dDE17175611e6637"
+      ],
+      "expect": "0x3A2ac12F864D2c889b83e609e3B0Df3aA8B3639f",
+      "note": "Oracle.feeds(Stake DAO sDOLA-scrvUSD collateral 0x76A962BA6770068bCF454D34dDE17175611e6637) names 0x3A2ac12F864D2c889b83e609e3B0Df3aA8B3639f"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x48d670D189B4b48757992D36897bCa6E3f889040"
+      ],
+      "expect": "0xcfe284F74e323f8038a74EE62ed7a144A782F2F4",
+      "note": "Oracle.feeds(Stake DAO reUSD-sDOLA collateral 0x48d670D189B4b48757992D36897bCa6E3f889040) names 0xcfe284F74e323f8038a74EE62ed7a144A782F2F4"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x7c439Df9ADE8831180EA4D546c1E910D4Ba71a86"
+      ],
+      "expect": "0x5Ba83ae12dfF394F76A793A2F6C3Fc58bd316580",
+      "note": "Oracle.feeds(Yearn reUSD-sDOLA collateral 0x7c439Df9ADE8831180EA4D546c1E910D4Ba71a86) names 0x5Ba83ae12dfF394F76A793A2F6C3Fc58bd316580"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x3FF361197036Ae1d24B939146D8a449A80F8427d"
+      ],
+      "expectKey": "inversefirm-feed-erc4626",
+      "note": "Oracle.feeds(sinvUSD collateral 0x3FF361197036Ae1d24B939146D8a449A80F8427d) names 0x52920ea458Fe7316FDc4656c044cF275076B9bA5"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x23346B04a7f55b8760E5860AA5A77383D63491cD"
+      ],
+      "expect": "0x8aB5C471046E91fCa8C3dCDA5FF97d84F9308662",
+      "note": "Oracle.feeds(ysyBOLD collateral 0x23346B04a7f55b8760E5860AA5A77383D63491cD) names 0x8aB5C471046E91fCa8C3dCDA5FF97d84F9308662"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x41D5D79431A913C4aE7d69a668ecdfE5fF9DFB68"
+      ],
+      "expectKey": "inversefirm-feed-dynamic-fee-curve",
+      "note": "Oracle.feeds(INV collateral 0x41D5D79431A913C4aE7d69a668ecdfE5fF9DFB68) names 0x4C871E951228c2f7224416C921e742a86Ef8EECB"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x62B9c7356A2Dc64a1969e19C23e4f579F9810Aa7"
+      ],
+      "expectKey": "inversefirm-feed-convex-curve",
+      "note": "Oracle.feeds(cvxCRV collateral 0x62B9c7356A2Dc64a1969e19C23e4f579F9810Aa7) names 0x0266445Ea652F8467cbaA344Fcf531FF8f3d6462"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-oracle",
+      "method": "feeds",
+      "args": [
+        "0x27B5739e22ad9033bcBf192059122d163b60349D"
+      ],
+      "expectKey": "inversefirm-feed-stycrv",
+      "note": "Oracle.feeds(st-yCRV collateral 0x27B5739e22ad9033bcBf192059122d163b60349D) names 0xfc63C9c8Ba44AE89C01265453Ed4F427C80cBd4E"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-dynamic-fee-curve",
+      "abiKey": "inversefirm-feed-dynamic-fee-curve",
+      "method": "pairedTokenToUsd",
+      "expectKey": "inversefirm-feed-chainlink-base",
+      "note": "DynamicFeeCurveFeed 0x4C871E951228c2f7224416C921e742a86Ef8EECB.pairedTokenToUsd() names 0x22390B88C53D1631f673b8Dcd91860267137b2c8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-yearn-v2-2dc3",
+      "abiKey": "inversefirm-feed-curve-lp-yearn-v2-2dc3",
+      "method": "coinFeed",
+      "expectKey": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "note": "CurveLPYearnV2Feed 0x2dc3CEB337A7b62831F4f27688AaCFbB9b4c0AfA.coinFeed() names 0xe741c804Ca2e26a0aa5511a6018119CD6991Aaa5"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-yearn-v2",
+      "abiKey": "inversefirm-feed-curve-lp-yearn-v2",
+      "method": "coinFeed",
+      "expectKey": "inversefirm-feed-curve-lp-pessimistic",
+      "note": "CurveLPYearnV2Feed 0xc182eb519D7E6d9a6200e93a761edF6A8bB65E6F.coinFeed() names 0xdB0AAF9E1291A43fd7eeBD2967dca27e2BAba140"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-yearn-v2",
+      "abiKey": "inversefirm-feed-curve-lp-yearn-v2",
+      "at": "0x5Ba83ae12dfF394F76A793A2F6C3Fc58bd316580",
+      "method": "coinFeed",
+      "expect": "0xcfe284F74e323f8038a74EE62ed7a144A782F2F4",
+      "note": "CurveLPYearnV2Feed 0x5Ba83ae12dfF394F76A793A2F6C3Fc58bd316580.coinFeed() names 0xcfe284F74e323f8038a74EE62ed7a144A782F2F4"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-chainlink-bridge-asset",
+      "abiKey": "inversefirm-feed-chainlink-bridge-asset",
+      "method": "bridgeAssetToUsd",
+      "expect": "0xAe6B44ebdd005669B410524eC076424A7308e9e1",
+      "note": "ChainlinkBridgeAssetFeed 0xd66b3f73BD85dfb52d01E5EF56dB29B75730B3DC.bridgeAssetToUsd() names 0xAe6B44ebdd005669B410524eC076424A7308e9e1"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-chainlink-bridge-asset",
+      "abiKey": "inversefirm-feed-chainlink-bridge-asset",
+      "method": "collateralToBridgeAsset",
+      "expect": "0x435419607191F1C1c6809E01bb5C38311957c6a8",
+      "note": "ChainlinkBridgeAssetFeed 0xd66b3f73BD85dfb52d01E5EF56dB29B75730B3DC.collateralToBridgeAsset() names 0x435419607191F1C1c6809E01bb5C38311957c6a8"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "abiKey": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "method": "coin1Feed",
+      "expectKey": "inversefirm-feed-switch-v2",
+      "note": "CurveLPPessimisticFeed 0xe741c804Ca2e26a0aa5511a6018119CD6991Aaa5.coin1Feed() names 0x3326a10A83B77fAae29aedBB8AAEB18E5872624D"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "abiKey": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "method": "coin2Feed",
+      "expectKey": "inversefirm-feed-dola-fixed",
+      "note": "CurveLPPessimisticFeed 0xe741c804Ca2e26a0aa5511a6018119CD6991Aaa5.coin2Feed() names 0x5CB542EB054f81b8Fa1760c077f44AA80271c75D"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-pessimistic",
+      "abiKey": "inversefirm-feed-curve-lp-pessimistic",
+      "method": "coin2Feed",
+      "expectKey": "inversefirm-feed-dola-fixed",
+      "note": "CurveLPPessimisticFeed 0xdB0AAF9E1291A43fd7eeBD2967dca27e2BAba140.coin2Feed() names 0x5CB542EB054f81b8Fa1760c077f44AA80271c75D"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-pessimistic",
+      "abiKey": "inversefirm-feed-curve-lp-pessimistic",
+      "at": "0x3A2ac12F864D2c889b83e609e3B0Df3aA8B3639f",
+      "method": "coin2Feed",
+      "expectKey": "inversefirm-feed-dola-fixed",
+      "note": "CurveLPPessimisticFeed 0x3A2ac12F864D2c889b83e609e3B0Df3aA8B3639f.coin2Feed() names 0x5CB542EB054f81b8Fa1760c077f44AA80271c75D"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "abiKey": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "at": "0xcfe284F74e323f8038a74EE62ed7a144A782F2F4",
+      "method": "coin2Feed",
+      "expectKey": "inversefirm-feed-dola-fixed",
+      "note": "CurveLPPessimisticFeed 0xcfe284F74e323f8038a74EE62ed7a144A782F2F4.coin2Feed() names 0x5CB542EB054f81b8Fa1760c077f44AA80271c75D"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-pessimistic",
+      "abiKey": "inversefirm-feed-curve-lp-pessimistic",
+      "method": "coin1Feed",
+      "expect": "0x070287A072cf7Ead994F5b91d75FBdf92A5eAFB7",
+      "note": "CurveLPPessimisticFeed 0xdB0AAF9E1291A43fd7eeBD2967dca27e2BAba140.coin1Feed() names 0x070287A072cf7Ead994F5b91d75FBdf92A5eAFB7"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-chainlink-curve-6255",
+      "abiKey": "inversefirm-feed-chainlink-curve-6255",
+      "method": "assetToUsd",
+      "expect": "0x070287A072cf7Ead994F5b91d75FBdf92A5eAFB7",
+      "note": "ChainlinkCurveFeed 0x6255981e2a1EBeA600aFC506185590eD383517be.assetToUsd() names 0x070287A072cf7Ead994F5b91d75FBdf92A5eAFB7"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-pessimistic",
+      "abiKey": "inversefirm-feed-curve-lp-pessimistic",
+      "at": "0x3A2ac12F864D2c889b83e609e3B0Df3aA8B3639f",
+      "method": "coin1Feed",
+      "expect": "0x237C421F396216d0869F5177c11E40e7F043b6d2",
+      "note": "CurveLPPessimisticFeed 0x3A2ac12F864D2c889b83e609e3B0Df3aA8B3639f.coin1Feed() names 0x237C421F396216d0869F5177c11E40e7F043b6d2"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "abiKey": "inversefirm-feed-curve-lp-pessimistic-r10k",
+      "at": "0xcfe284F74e323f8038a74EE62ed7a144A782F2F4",
+      "method": "coin1Feed",
+      "expectKey": "inversefirm-feed-chainlink-curve-wind-down",
+      "note": "CurveLPPessimisticFeed 0xcfe284F74e323f8038a74EE62ed7a144A782F2F4.coin1Feed() names 0xF2687C32c03c1B4a52015a029C58f99DC851eFC0"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-erc4626",
+      "abiKey": "inversefirm-feed-erc4626",
+      "method": "feed",
+      "expectKey": "inversefirm-feed-clamped",
+      "note": "ERC4626Feed 0x52920ea458Fe7316FDc4656c044cF275076B9bA5.feed() names 0x86Fd37D25932A0124BFb83dbEF155F77735d7206"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-erc4626",
+      "abiKey": "inversefirm-feed-erc4626",
+      "at": "0x8aB5C471046E91fCa8C3dCDA5FF97d84F9308662",
+      "method": "feed",
+      "expect": "0xF847b7cfAdD07b9e4a5E4A5E5Fa6aF7f8eA9fE9a",
+      "note": "ERC4626Feed 0x8aB5C471046E91fCa8C3dCDA5FF97d84F9308662.feed() names 0xF847b7cfAdD07b9e4a5E4A5E5Fa6aF7f8eA9fE9a"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-switch-v2",
+      "abiKey": "inversefirm-feed-switch-v2",
+      "method": "fallbackFeed",
+      "expectKey": "inversefirm-feed-usde-before-maturity",
+      "note": "FeedSwitchV2 0x3326a10A83B77fAae29aedBB8AAEB18E5872624D.fallbackFeed() names 0x6277cB27232F35C75D3d908b26F3670e7d167400"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-switch-v2",
+      "abiKey": "inversefirm-feed-switch-v2",
+      "method": "feed",
+      "expectKey": "inversefirm-feed-chainlink-base-r10k",
+      "note": "FeedSwitchV2 0x3326a10A83B77fAae29aedBB8AAEB18E5872624D.feed() names 0x925E67e8cA0dd45F59e4945e99745F265410b873"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-switch-v2",
+      "abiKey": "inversefirm-feed-switch-v2",
+      "method": "initialFeed",
+      "expectKey": "inversefirm-feed-chainlink-base-r10k",
+      "note": "FeedSwitchV2 0x3326a10A83B77fAae29aedBB8AAEB18E5872624D.initialFeed() names 0x925E67e8cA0dd45F59e4945e99745F265410b873"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-chainlink-curve-wind-down",
+      "abiKey": "inversefirm-feed-chainlink-curve-wind-down",
+      "method": "ASSET_TO_USD",
+      "expectKey": "inversefirm-feed-chainlink-base-ea1c",
+      "note": "ChainlinkCurveWindDownFeed 0xF2687C32c03c1B4a52015a029C58f99DC851eFC0.ASSET_TO_USD() names 0xEA1c1b6858286cE2d94a618e69542dD1dD1E69DE"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-clamped",
+      "abiKey": "inversefirm-feed-clamped",
+      "method": "feed",
+      "expectKey": "inversefirm-feed-chainlink-curve-9c2b",
+      "note": "ClampedPriceFeed 0x86Fd37D25932A0124BFb83dbEF155F77735d7206.feed() names 0x9c2b9Db527B59224a3C069650622EFbe329E1f20"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-erc4626",
+      "abiKey": "inversefirm-feed-erc4626",
+      "at": "0xF847b7cfAdD07b9e4a5E4A5E5Fa6aF7f8eA9fE9a",
+      "method": "feed",
+      "expect": "0xC313ACA6a79057B4290CD0f17C24aD2942f2E043",
+      "note": "ERC4626Feed 0xF847b7cfAdD07b9e4a5E4A5E5Fa6aF7f8eA9fE9a.feed() names 0xC313ACA6a79057B4290CD0f17C24aD2942f2E043"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-usde-before-maturity",
+      "abiKey": "inversefirm-feed-usde-before-maturity",
+      "method": "sUSDeFeed",
+      "expect": "0xD723a0910e261de49A90779d38A94aFaAA028F15",
+      "note": "USDeBeforeMaturityFeed 0x6277cB27232F35C75D3d908b26F3670e7d167400.sUSDeFeed() names 0xD723a0910e261de49A90779d38A94aFaAA028F15"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-chainlink-curve-9c2b",
+      "abiKey": "inversefirm-feed-chainlink-curve-9c2b",
+      "method": "assetToUsd",
+      "expectKey": "inversefirm-feed-chainlink-curve-6255",
+      "note": "ChainlinkCurveFeed 0x9c2b9Db527B59224a3C069650622EFbe329E1f20.assetToUsd() names 0x6255981e2a1EBeA600aFC506185590eD383517be"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-clamped",
+      "abiKey": "inversefirm-feed-clamped",
+      "at": "0xC313ACA6a79057B4290CD0f17C24aD2942f2E043",
+      "method": "feed",
+      "expect": "0xeFB013bA5eC3A07f2056254E7545E89C78107cDd",
+      "note": "ClampedPriceFeed 0xC313ACA6a79057B4290CD0f17C24aD2942f2E043.feed() names 0xeFB013bA5eC3A07f2056254E7545E89C78107cDd"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-chainlink-curve-wind-down",
+      "abiKey": "inversefirm-feed-chainlink-curve-wind-down",
+      "at": "0xeFB013bA5eC3A07f2056254E7545E89C78107cDd",
+      "method": "ASSET_TO_USD",
+      "expect": "0x1022ea0a280D3A935988a5D481B047800BbFBfd9",
+      "note": "ChainlinkCurveWindDownFeed 0xeFB013bA5eC3A07f2056254E7545E89C78107cDd.ASSET_TO_USD() names 0x1022ea0a280D3A935988a5D481B047800BbFBfd9"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-chainlink-base-r10k",
+      "abiKey": "inversefirm-feed-chainlink-base-r10k",
+      "at": "0x1022ea0a280D3A935988a5D481B047800BbFBfd9",
+      "method": "assetToUsdFallback",
+      "expectKey": "inversefirm-feed-chainlink-curve-9d2e",
+      "note": "ChainlinkBasePriceFeed 0x1022ea0a280D3A935988a5D481B047800BbFBfd9.assetToUsdFallback() names 0x9d2ed98AC6e72Fc826407F9DE01c8725657B93A2"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-feed-chainlink-curve-9d2e",
+      "abiKey": "inversefirm-feed-chainlink-curve-9d2e",
+      "method": "assetToUsd",
+      "expectKey": "inversefirm-feed-chainlink-base-518f",
+      "note": "ChainlinkCurveFeed 0x9d2ed98AC6e72Fc826407F9DE01c8725657B93A2.assetToUsd() names 0x518f4Dd603A150fE7b6E89e8E18213aE2e909599"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-escrow-inv",
+      "abiKey": "inversefirm-escrow-inv",
+      "method": "distributor",
+      "expectKey": "inversefirm-dbr-distributor",
+      "note": "INVEscrow.distributor() names the DBR Distributor"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-fed",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "Fed.dbr() names DBR"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-dbr-distributor",
+      "method": "dbr",
+      "expectKey": "inversefirm-dbr",
+      "note": "DbrDistributor.dbr() names DBR"
+    },
+    {
+      "kind": "call",
+      "contract": "inversefirm-borrow-controller",
+      "method": "DBR",
+      "expectKey": "inversefirm-dbr",
+      "note": "BorrowController.DBR() names DBR"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "DOLA 0x865377367054516e17014CcdED1e7d814EDC9ce4 (Inverse's stablecoin, contracts/ERC20.sol, solc 0.5.16, 2021)",
+      "reason": "A separate Inverse product: the stablecoin that many Feds mint and burn (the docs page lists it under Core Protocol Tokens, not FiRM). FiRM's markets and Fed call it externally, it is not in the InverseFinance/FiRM repository, and no FiRM report reviews it."
+    },
+    {
+      "item": "INV, sDOLA, sINV and jrDOLA tokens; Governor Mills, the Treasury Timelock 0x926dF14a…9D5B and the Governance Guardian",
+      "reason": "Other Inverse products and governance (docs page Core Protocol Tokens and Governance tables); FiRM calls them externally (INV is the INV market's collateral)."
+    },
+    {
+      "item": "The nine sunset markets of the docs page: Convex DOLA-scrvUSD 0x2fed508aac87c0e6f0b647fe83164a7aa6eb2fc9, Yearn DOLA-scrvUSD 0x5bb8f6aacff2971b42f9fe6945d24726a2541cf2, Convex sDOLA-scrvUSD 0x63D27fC9d463Ed727676367D3F818999962737E8, Yearn sDOLA-scrvUSD 0xb8bc1E9c0a2d445bc39d2A745F47619E954dD565, PT-sUSDE-27NOV2025 0x223f21a27f290972cba4e25c8e351ef2937fbe68, PT-USDe-27NOV2025 0xf706289d0324a5e86c33ce54689a6f34cfd4b11f, Convex DOLA-wstUSR 0xe4D47Ef77AC2C3FA4019Cd169Ac1Dd9E27cb12E4, Yearn DOLA-wstUSR 0x28684485369f7478f42aAA62660123AB5D573537, Convex crvUSD-DOLA 0x6a522f3bd3fda15e74180953f203cf55aa6c631e",
+      "reason": "Sunset by mill 395 (docs page, Sunset / Deprecated FiRM Markets): borrows paused and the Fed ceiling set to zero; the version boundary is the 19 active markets."
+    },
+    {
+      "item": "Per-borrower escrows: EIP-1167 clones of the eight escrow implementations, created by each market's createEscrow",
+      "reason": "Instances: each clone holds only the minimal-proxy forwarder and DELEGATECALLs the escrow implementation in this catalog; they are not enumerated."
+    },
+    {
+      "item": "Chainlink EACAggregatorProxy feeds: the Oracle feeds of the cbBTC, sUSDe, CRV and Staked CVX markets (0x26657012…cA4A, 0xFF3BC18c…D099, 0xCd627aA1…F33f, 0xd962fC30…f5D) and the aggregators the Inverse feeds read; the RedStone fallback feeds 0x67f6838e…6dC4 and 0xab7f623f…28fc (TransparentUpgradeableProxy)",
+      "reason": "Deployed and operated by Chainlink and RedStone, not Inverse; the Oracle and the Inverse feeds call them externally."
+    },
+    {
+      "item": "Collateral tokens and the external contracts the escrows, markets and feeds call: Curve pools and gauges (Vyper), Yearn vaults, Convex Booster and reward pools, Stake DAO vaults and accountants, xINV, sUSDe, wstETH, the sinvUSD vault and Monolith lender",
+      "reason": "Other projects' contracts (or other Inverse products: xINV is Frontier's, sinvUSD is a Monolith vault), called externally."
+    },
+    {
+      "item": "FiRM helper and periphery contracts (ALE, DBR helper, DBR auctions, DOLA feeds other than the FiRM Fed)",
+      "reason": "Not on the docs page's FiRM lists; they call the markets externally."
+    },
+    {
+      "item": "Feeds that became active after the pinned block (for example Oracle.feeds(sinvUSD) names 0xf9c683d3…43DA on the docs date but 0x52920ea4…bA5 at block 26,392,435)",
+      "reason": "The catalog follows the Oracle at the pinned block; a later feed was not deployed or not set at the pin."
+    },
+    {
+      "item": "sDOLA and sINV deployments on other chains",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is FiRM as listed on the Inverse Finance docs Smart Contracts page (read 2026-12-06): DBR, BorrowController v4, Oracle, FiRM Fed, DBR Distributor and the 19 active markets; the escrow implementations and price feeds are the ones those markets and the Oracle name at the pinned block (Market.escrowImplementation(), Oracle.feeds(collateral) and each feed's feed getters, two providers), not listed on the page.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

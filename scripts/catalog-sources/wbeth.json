@@ -1,0 +1,98 @@
+{
+  "id": "wbeth",
+  "name": "Binance wBETH",
+  "version": "Wrapped Beacon ETH \u00b7 Ethereum",
+  "deploymentSource": "https://www.binance.com/en/support/faq/c2edfefdad214259b984730a0cb760ec",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-wbeth-2026-12-06.json",
+  "storeRuntime": "hash",
+  "reportSummary": "reports/wbeth-peckshield-v2.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "wbeth-token-zeppelin",
+      "address": "0x9e021c9607bd3adb7424d3b25a2d35763ff180bb",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/wrapped-tokens/staking/upgrade/WrapTokenV3ETH.sol:WrapTokenV3ETH"
+    },
+    {
+      "key": "wbeth-token",
+      "address": "0xa2e3356610840701bdf5611a53974510ae27e2e1",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "FiatTokenProxy.sol:FiatTokenProxy",
+      "deploymentNote": "The official Binance FAQ links to this Ethereum wBETH token address.",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "wbeth-token-zeppelin",
+      "slotReads": [
+        {
+          "slot": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+          "expectKey": "wbeth-token-zeppelin"
+        }
+      ]
+    },
+    {
+      "key": "wbeth-unwrap-zeppelin",
+      "address": "0x542059d658624df6452b22b10302a15a6ab59f10",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "UnwrapTokenV1ETH.sol:UnwrapTokenV1ETH"
+    },
+    {
+      "key": "wbeth-unwrap",
+      "address": "0x79973d557cd9dd87eb61e250cc2572c990e20196",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "UnwrapTokenProxy.sol:UnwrapTokenProxy",
+      "deploymentNote": "The pinned wBETH _UNWRAP_ETH_ADDRESS() getter identifies this address.",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "wbeth-unwrap-zeppelin",
+      "slotReads": [
+        {
+          "slot": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+          "expectKey": "wbeth-unwrap-zeppelin"
+        }
+      ]
+    },
+    {
+      "key": "wbeth-oracle",
+      "address": "0x81720695e43a39c52557ce6386feb3faac215f06",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/wrapped-tokens/staking/ExchangeRateUpdater.sol:ExchangeRateUpdater",
+      "deploymentNote": "The pinned wBETH oracle() getter identifies this address."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "wbeth-token",
+      "abiKey": "wbeth-token-zeppelin",
+      "method": "_UNWRAP_ETH_ADDRESS()",
+      "expectKey": "wbeth-unwrap"
+    },
+    {
+      "kind": "call",
+      "contract": "wbeth-token",
+      "abiKey": "wbeth-token-zeppelin",
+      "method": "oracle()",
+      "expectKey": "wbeth-oracle"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Other networks",
+      "reason": "The catalog covers the addresses reachable from the Ethereum wBETH token."
+    },
+    {
+      "item": "Historical implementations",
+      "reason": "The catalog records the implementation addresses read at the pinned block."
+    }
+  ],
+  "limitations": [
+    {
+      "computed": "not-included"
+    }
+  ]
+}

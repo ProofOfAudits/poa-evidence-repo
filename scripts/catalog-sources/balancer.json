@@ -1,0 +1,539 @@
+{
+  "id": "balancer",
+  "name": "Balancer",
+  "version": "V2 · Ethereum · Vault, authorizer, fees, relayer and WeightedPool v4 (balancer-deployments v2/tasks)",
+  "deploymentSource": "https://github.com/balancer/balancer-deployments/tree/b55dc2b8a46bce8f27aed5a3b03f719f662f860a/v2/tasks",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-balancer-2026-11-22.json",
+  "deploymentRegistry": {
+    "format": "json-key",
+    "repo": "balancer/balancer-deployments",
+    "commit": "b55dc2b8a46bce8f27aed5a3b03f719f662f860a",
+    "folder": "v2/tasks",
+    "url": "https://github.com/balancer/balancer-deployments/tree/b55dc2b8a46bce8f27aed5a3b03f719f662f860a/v2/tasks"
+  },
+  "reportSummary": "reports/balancer-trail-of-bits-2021-04.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "balancer-vault",
+      "address": "0xba12222222228d8ba445958a75a0704d566bf2c8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vault/Vault.sol:Vault",
+      "deployments": {
+        "file": "20210418-vault/output/mainnet.json",
+        "key": "Vault"
+      }
+    },
+    {
+      "key": "balancer-helpers",
+      "address": "0x5addcca35b7a0d07c74063c48700c8590e87864e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/lib/helpers/BalancerHelpers.sol:BalancerHelpers",
+      "deployments": {
+        "file": "20210418-vault/output/mainnet.json",
+        "key": "BalancerHelpers"
+      }
+    },
+    {
+      "key": "balancer-protocol-fees-collector",
+      "address": "0xce88686553686da562ce7cea497ce749da109f9f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vault/ProtocolFeesCollector.sol:ProtocolFeesCollector",
+      "deployments": {
+        "file": "20210418-vault/output/mainnet.json",
+        "key": "ProtocolFeesCollector"
+      },
+      "deploymentNote": "Created by the Vault constructor (Fees.sol: new ProtocolFeesCollector(this)); Vault.getProtocolFeesCollector() names it at the pinned block."
+    },
+    {
+      "key": "balancer-authorizer",
+      "address": "0xa331d84ec860bf466b4cdccfb4ac09a1b43f3ae6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vault/Authorizer.sol:Authorizer",
+      "deployments": {
+        "file": "20210418-authorizer/output/mainnet.json",
+        "key": "Authorizer"
+      },
+      "deploymentNote": "The original Authorizer. At the pinned block the Vault's authorizer is AuthorizerWithAdaptorValidation, which forwards every permission check that is not an AuthorizerAdaptorEntrypoint call to this contract (getActualAuthorizer())."
+    },
+    {
+      "key": "balancer-authorizer-adaptor",
+      "address": "0x8f42adbba1b16eaae3bb5754915e0d06059add75",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/admin/AuthorizerAdaptor.sol:AuthorizerAdaptor",
+      "deployments": {
+        "file": "20220325-authorizer-adaptor/output/mainnet.json",
+        "key": "AuthorizerAdaptor"
+      }
+    },
+    {
+      "key": "balancer-authorizer-adaptor-entrypoint",
+      "address": "0xf5decdb1f3d1ee384908fbe16d2f0348ae43a9ea",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/admin/AuthorizerAdaptorEntrypoint.sol:AuthorizerAdaptorEntrypoint",
+      "deployments": {
+        "file": "20221124-authorizer-adaptor-entrypoint/output/mainnet.json",
+        "key": "AuthorizerAdaptorEntrypoint"
+      }
+    },
+    {
+      "key": "balancer-authorizer-with-adaptor-validation",
+      "address": "0x6048a8c631fb7e77eca533cf9c29784e482391e7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/authorizer/AuthorizerWithAdaptorValidation.sol:AuthorizerWithAdaptorValidation",
+      "deployments": {
+        "file": "20230414-authorizer-wrapper/output/mainnet.json",
+        "key": "AuthorizerWithAdaptorValidation"
+      },
+      "deploymentNote": "Vault.getAuthorizer() names it at the pinned block."
+    },
+    {
+      "key": "balancer-protocol-fee-percentages-provider",
+      "address": "0x97207b095e4d5c9a6e4cfbfcd2c3358e03b90c4a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ProtocolFeePercentagesProvider.sol:ProtocolFeePercentagesProvider",
+      "deployments": {
+        "file": "20220725-protocol-fee-percentages-provider/output/mainnet.json",
+        "key": "ProtocolFeePercentagesProvider"
+      }
+    },
+    {
+      "key": "balancer-protocol-fees-withdrawer",
+      "address": "0x5ef4c5352882b10893b70dbcaa0c000965bd23c5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ProtocolFeesWithdrawer.sol:ProtocolFeesWithdrawer",
+      "deployments": {
+        "file": "20220517-protocol-fee-withdrawer/output/mainnet.json",
+        "key": "ProtocolFeesWithdrawer"
+      }
+    },
+    {
+      "key": "balancer-queries",
+      "address": "0xe39b5e3b6d74016b2f6a9673d7d7493b6df549d5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/BalancerQueries.sol:BalancerQueries",
+      "deployments": {
+        "file": "20220721-balancer-queries/output/mainnet.json",
+        "key": "BalancerQueries"
+      }
+    },
+    {
+      "key": "balancer-pool-data-queries",
+      "address": "0x6d3197d069f8f9f1fe7e23665bc64cb77ed8b089",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/BalancerPoolDataQueries.sol:BalancerPoolDataQueries",
+      "deployments": {
+        "file": "20230613-balancer-pool-data-queries/output/mainnet.json",
+        "key": "BalancerPoolDataQueries"
+      }
+    },
+    {
+      "key": "balancer-relayer",
+      "address": "0x35cea9e57a393ac66aaa7e25c391d52c74b5648f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/relayer/BalancerRelayer.sol:BalancerRelayer",
+      "deployments": {
+        "file": "20231031-batch-relayer-v6/output/mainnet.json",
+        "key": "BalancerRelayer"
+      }
+    },
+    {
+      "key": "balancer-batch-relayer-library",
+      "address": "0xea66501df1a00261e3bb79d1e90444fc6a186b62",
+      "role": "direct contract",
+      "storage": "BalancerRelayer's storage (the code runs by DELEGATECALL in the relayer)",
+      "compilationTarget": "contracts/BatchRelayerLibrary.sol:BatchRelayerLibrary",
+      "deployments": {
+        "file": "20231031-batch-relayer-v6/output/mainnet.json",
+        "key": "BatchRelayerLibrary"
+      },
+      "routingNote": "Not called directly: BalancerRelayer.multicall DELEGATECALLs each call to this library (BalancerRelayer.getLibrary() names it at the pinned block)."
+    },
+    {
+      "key": "balancer-batch-relayer-query-library",
+      "address": "0x481ca759babb6ff011e11890e183be00de3714e7",
+      "role": "direct contract",
+      "storage": "BalancerRelayer's storage (the code runs by DELEGATECALL in the relayer)",
+      "compilationTarget": "contracts/BatchRelayerQueryLibrary.sol:BatchRelayerQueryLibrary",
+      "deployments": {
+        "file": "20231031-batch-relayer-v6/output/mainnet.json",
+        "key": "BatchRelayerQueryLibrary"
+      },
+      "routingNote": "Not called directly: BalancerRelayer.vaultActionsQueryMulticall DELEGATECALLs each call to this query library (BalancerRelayer.getQueryLibrary() names it at the pinned block)."
+    },
+    {
+      "key": "balancer-double-entrypoint-fix-relayer",
+      "address": "0xca96c4f198d343e251b1a01f3eba061ef3da73c1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/relayer/special/DoubleEntrypointFixRelayer.sol:DoubleEntrypointFixRelayer",
+      "deployments": {
+        "file": "20220513-double-entrypoint-fix-relayer/output/mainnet.json",
+        "key": "DoubleEntrypointFixRelayer"
+      }
+    },
+    {
+      "key": "balancer-pool-recovery-helper",
+      "address": "0x1b300c86980a5195bcf49bd419a068d98dc133db",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/PoolRecoveryHelper.sol:PoolRecoveryHelper",
+      "deployments": {
+        "file": "20221123-pool-recovery-helper/output/mainnet.json",
+        "key": "PoolRecoveryHelper"
+      }
+    },
+    {
+      "key": "balancer-pool-swap-fee-helper",
+      "address": "0x8a8b9f35765899b3a0291700141470d79ea2ea88",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/PoolSwapFeeHelper.sol:PoolSwapFeeHelper",
+      "deployments": {
+        "file": "20250919-pool-swap-fee-helper/output/mainnet.json",
+        "key": "PoolSwapFeeHelper"
+      }
+    },
+    {
+      "key": "balancer-protocol-id-registry",
+      "address": "0xc3ccace87f6d3a81724075adcb5ddd85a8a1bb68",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ProtocolIdRegistry.sol:ProtocolIdRegistry",
+      "deployments": {
+        "file": "20230223-protocol-id-registry/output/mainnet.json",
+        "key": "ProtocolIdRegistry"
+      }
+    },
+    {
+      "key": "balancer-wsteth-rate-provider",
+      "address": "0x72d07d7dca67b8a406ad1ec34ce969c90bfee768",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/WstETHRateProvider.sol:WstETHRateProvider",
+      "deployments": {
+        "file": "20210812-wsteth-rate-provider/output/mainnet.json",
+        "key": "WstETHRateProvider"
+      },
+      "deploymentNote": "Source: balancer/metastable-rate-providers (not the v2 monorepo); balancer-deployments lists the mainnet deployment."
+    },
+    {
+      "key": "balancer-chainlink-rate-provider-factory",
+      "address": "0x1311fbc9f60359639174c1e7cc2032dbdb5cc4d1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/ChainlinkRateProviderFactory.sol:ChainlinkRateProviderFactory",
+      "deployments": {
+        "file": "20230717-chainlink-rate-provider-factory/output/mainnet.json",
+        "key": "ChainlinkRateProviderFactory"
+      },
+      "deploymentNote": "Solidity 0.8.11 build whose source is not in the v2 monorepo; balancer-deployments lists the mainnet deployment and its build-info."
+    },
+    {
+      "key": "balancer-weighted-pool-factory",
+      "address": "0x897888115ada5773e02aa29f775430bfb5f34c51",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/WeightedPoolFactory.sol:WeightedPoolFactory",
+      "deployments": {
+        "file": "20230320-weighted-pool-v4/output/mainnet.json",
+        "key": "WeightedPoolFactory"
+      }
+    },
+    {
+      "key": "balancer-weighted-pool",
+      "address": "0x8055b8c947de30130bc1ec750c8f345a50006b23",
+      "role": "instance class",
+      "storage": "Per-pool storage; the sample instance is not a selected pool",
+      "compilationTarget": "contracts/WeightedPool.sol:WeightedPool",
+      "deployments": {
+        "file": "20230320-weighted-pool-v4/output/mainnet.json",
+        "key": "MockWeightedPool"
+      },
+      "deploymentNote": "MockWeightedPool in the task output: the pool the deployment task created with WeightedPoolFactory v4 (block 16878326) to verify the pool source. Sample of the WeightedPool v4 class.",
+      "sampleNote": "Every pool WeightedPoolFactory v4 creates runs the same WeightedPool creation code (BaseSplitCodeFactory); pools differ only in constructor immutables (tokens, weights, scaling factors, rate providers, pause window).",
+      "instances": {
+        "factory": "balancer-weighted-pool-factory",
+        "event": "PoolCreated(address)",
+        "addressTopic": 1,
+        "fromBlock": 16878323
+      },
+      "factoryCheck": "isPoolFromFactory"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "balancer-vault",
+      "method": "getAuthorizer",
+      "expectKey": "balancer-authorizer-with-adaptor-validation"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-vault",
+      "method": "getProtocolFeesCollector",
+      "expectKey": "balancer-protocol-fees-collector"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-helpers",
+      "method": "vault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-protocol-fees-collector",
+      "method": "getAuthorizer",
+      "expectKey": "balancer-authorizer-with-adaptor-validation"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-protocol-fees-collector",
+      "method": "vault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-authorizer-adaptor",
+      "method": "getAuthorizer",
+      "expectKey": "balancer-authorizer-with-adaptor-validation"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-authorizer-adaptor",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-authorizer-adaptor-entrypoint",
+      "method": "getAuthorizer",
+      "expectKey": "balancer-authorizer-with-adaptor-validation"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-authorizer-adaptor-entrypoint",
+      "method": "getAuthorizerAdaptor",
+      "expectKey": "balancer-authorizer-adaptor"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-authorizer-adaptor-entrypoint",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-authorizer-with-adaptor-validation",
+      "method": "getActualAuthorizer",
+      "expectKey": "balancer-authorizer"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-authorizer-with-adaptor-validation",
+      "method": "getAuthorizerAdaptor",
+      "expectKey": "balancer-authorizer-adaptor"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-authorizer-with-adaptor-validation",
+      "method": "getAuthorizerAdaptorEntrypoint",
+      "expectKey": "balancer-authorizer-adaptor-entrypoint"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-protocol-fee-percentages-provider",
+      "method": "getAuthorizer",
+      "expectKey": "balancer-authorizer-with-adaptor-validation"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-protocol-fee-percentages-provider",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-protocol-fees-withdrawer",
+      "method": "getAuthorizer",
+      "expectKey": "balancer-authorizer-with-adaptor-validation"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-protocol-fees-withdrawer",
+      "method": "getProtocolFeesCollector",
+      "expectKey": "balancer-protocol-fees-collector"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-protocol-fees-withdrawer",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-queries",
+      "method": "vault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-pool-data-queries",
+      "method": "vault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-relayer",
+      "method": "getLibrary",
+      "expectKey": "balancer-batch-relayer-library"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-relayer",
+      "method": "getQueryLibrary",
+      "expectKey": "balancer-batch-relayer-query-library"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-relayer",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-batch-relayer-library",
+      "method": "getEntrypoint",
+      "expectKey": "balancer-relayer"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-batch-relayer-library",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-batch-relayer-query-library",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-double-entrypoint-fix-relayer",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-pool-recovery-helper",
+      "method": "getAuthorizer",
+      "expectKey": "balancer-authorizer-with-adaptor-validation"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-pool-recovery-helper",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-pool-swap-fee-helper",
+      "method": "getAuthorizer",
+      "expectKey": "balancer-authorizer-with-adaptor-validation"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-pool-swap-fee-helper",
+      "method": "vault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-protocol-id-registry",
+      "method": "getAuthorizer",
+      "expectKey": "balancer-authorizer-with-adaptor-validation"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-protocol-id-registry",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-weighted-pool-factory",
+      "method": "getAuthorizer",
+      "expectKey": "balancer-authorizer-with-adaptor-validation"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-weighted-pool-factory",
+      "method": "getProtocolFeePercentagesProvider",
+      "expectKey": "balancer-protocol-fee-percentages-provider"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-weighted-pool-factory",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "balancer-weighted-pool",
+      "method": "getVault",
+      "expectKey": "balancer-vault"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Liquidity-mining tasks: VotingEscrow (veBAL), GaugeController, BalancerMinter, BalancerTokenAdmin, BALTokenHolderFactory, VotingEscrowDelegation and its proxy, PreseededVotingEscrowDelegation, VeBoostV2, SmartWalletChecker, DistributionScheduler, FeeDistributor, GaugeAdder, GaugeWorkingBalanceHelper, StakelessGaugeCheckpointer, MerkleOrchard, VotingEscrowRemapper, OmniVotingEscrowAdaptor and OmniVotingEscrow",
+      "reason": "Tokenomics and gauge governance rather than the Vault, its pools and their administration; several are Vyper builds. Outside this version boundary."
+    },
+    {
+      "item": "Gauge factories and their gauges: LiquidityGaugeFactory (mainnet gauge v2), SingleRecipientGaugeFactory, and the Arbitrum, Optimism, Polygon, Gnosis, Polygon zkEVM, Avalanche, Base and Fraxtal root-gauge factories with their gauge templates",
+      "reason": "Liquidity-mining contracts (per-pool gauges and cross-chain root gauges), outside this version boundary."
+    },
+    {
+      "item": "TestBalancerToken (20220325-test-balancer-token) and the BAL and WETH entries of 00000000-tokens",
+      "reason": "Tokens and a test token, not Balancer V2 protocol contracts of this boundary."
+    },
+    {
+      "item": "Pools of v2/deprecated factories (WeightedPoolFactory v1-v3, StablePool, MetaStablePool, ComposableStablePool v1-v6, LiquidityBootstrappingPool, ManagedPool, Linear pool factories, Gyro and other third-party factories) and pools created before WeightedPoolFactory v4",
+      "reason": "Only the active WeightedPoolFactory v4 and its pools are in this boundary; the other factories are deprecated in balancer-deployments or are not Balancer-maintained."
+    },
+    {
+      "item": "ChainlinkRateProvider instances created by ChainlinkRateProviderFactory",
+      "reason": "Per-feed rate providers; the factory is included."
+    },
+    {
+      "item": "Tasks without a mainnet output: 20250925-timelock-authorizer, 20251020-vault-v2.1 and the L2-only tasks (child-chain gauges, pseudo minter, LayerZero children, L2 veBoost, checkpointer)",
+      "reason": "Not deployed on Ethereum mainnet at the pinned balancer-deployments commit."
+    },
+    {
+      "item": "Balancer V3 (Vault 0xbA1333333333a1BA1108E8412f11850A5C319bA9 and its routers, hooks and pool factories)",
+      "reason": "A separate protocol version with its own deployment folder (v3/tasks); not part of this V2 boundary."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the active (not deprecated) balancer-deployments v2/tasks with an Ethereum mainnet output that hold the Vault and its helpers, the authorizer set, the fee contracts, the queries, Batch Relayer v6, the pool helpers, the rate-provider tasks and WeightedPoolFactory v4 with its pools. Each address is the task's output/mainnet.json value at the pinned commit; Vault.getAuthorizer(), Vault.getProtocolFeesCollector(), BalancerRelayer.getLibrary() and the other configured getters are read on two providers at the pinned block.",
+    "Contracts from several Balancer V2 releases are live at once (the April 2021 Vault build under contracts/vault/..., later packages under @balancer-labs/v2-*/contracts/... and each package's own contracts/...), so files under the same path differ between catalog contracts. Each scope binding names the catalog contracts whose deployed file it was compared with.",
+    "Pools of other factories (Composable Stable, older Weighted, Linear, Managed, Gyro and third-party factories) are not included; the November 2025 Balancer V2 exploit concerned Composable Stable Pools, which are outside this boundary.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

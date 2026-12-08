@@ -1,0 +1,88 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "aave-reports-2026-11-16-aave-stermi-v3-5",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2025-07-17_StErMi_Aave-v3.5.pdf",
+  "publisher": "aave-dao",
+  "fetchedAt": "2026-11-16T14:09:41Z",
+  "contentSha256": "acf34fe046185abd6d9d09516bf947f5d13a1630526861e58798757827130b8d",
+  "etag": "\"8c7f639cdc5528980da251e812a57c6fc3f54eca1e23a9edbe0fd567f50b3c3d\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": null
+ },
+ "report": {
+  "title": "Aave v3.5 Report",
+  "firmName": "StErMi",
+  "publishedAt": null,
+  "reportUri": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2025-07-17_StErMi_Aave-v3.5.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/aave-dao/aave-v3-origin",
+  "reviewedCommit": "f76f00773016f35dc1a134f090afc5923c6bcbe1",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "aave-stermi-v3-5-reviewed-revision",
+   "kind": "reviewed_revision",
+   "target": "f76f00773016f35dc1a134f090afc5923c6bcbe1",
+   "statement": "The report states f76f007730 is the reviewed code of aave-dao/aave-v3-origin.",
+   "sourceLocation": {
+    "documentSha256": "acf34fe046185abd6d9d09516bf947f5d13a1630526861e58798757827130b8d",
+    "locator": "page:2;section:Summary & Scope",
+    "page": 2,
+    "quote": "3. Review of snapshot f76f00773016f35dc1a134f090afc5923c6bcbe1 (Dated Jul 17, 2025)",
+    "quoteSha256": "ba9ded494372d1432fb5041e58e467a500f835022edad067c9dac8714e0ab3c5"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Full SHA resolved with gh api repos/<repo>/commits/<sha> (check_specs.py)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the aave-dao/aave-v3-origin repository audits folder (commit 8305565a), not from StErMi's own site.",
+   "claimId": null
+  },
+  {
+   "code": "citation_missing",
+   "gate": "G1",
+   "detail": "Same engagement as 2025-07-17_StErMi_Aave-v3.5.md (sha256 a2d1d221de6e84609f5dfc59a8501521c45c164984a10f880f7aac3ae434bbf8): one report, no separate spec. The text gives no report date (only snapshot dates). Summary & Scope lists three review snapshots, no file list, so nothing is bound; the latest snapshot f76f0077 is the reviewedCommit and the two earlier snapshots are cited. Finding references (not scope): LiquidationLogic.sol, ReserveLogic.sol, PoolConfigurator.sol, ValidationLogic.sol, BorrowLogic.sol, FlashLoanLogic.sol, PoolLogic.sol, ScaledBalanceTokenBase.sol, Pool.sol, GenericLogic.sol, AToken.sol, IncentivizedERC20.sol, VariableDebtToken.sol, SupplyLogic.sol, MathUtils.sol, plus test-code imports.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro/poa-evidence-collector 2026-11-16 (Aave report specs, docs/evidence/supplements-2026-11-16)"
+ },
+ "publicationState": "candidate"
+}

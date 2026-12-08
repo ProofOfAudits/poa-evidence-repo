@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "supp-2026-11-13-lido-certora-v3",
+  "origin": {
+    "url": "https://raw.githubusercontent.com/lidofinance/audits/1c0798ac10d341cc7580e2c2bc21b57f7ad559d4/Certora%20Lido%20V3%20Audit%20Report%20-%2012-2025.pdf",
+    "publisher": "Certora",
+    "fetchedAt": "2026-11-13T04:42:05Z",
+    "contentSha256": "9ca94dbf293655c42dc107f4a5cfc882a3cc334be05fadac17bf39a409856b2a",
+    "etag": "\"da1fbda32eabb7d980e15ec84c82ece323a0de6f6b9f436e3b7e730f4f2b1c1f\"",
+    "contentType": "application/octet-stream",
+    "discoveredVia": null
+  },
+  "report": {
+    "title": "Lido V3 audit",
+    "firmName": "Certora",
+    "publishedAt": null,
+    "reportUri": "https://raw.githubusercontent.com/lidofinance/audits/1c0798ac10d341cc7580e2c2bc21b57f7ad559d4/Certora%20Lido%20V3%20Audit%20Report%20-%2012-2025.pdf"
+  },
+  "reviewedCode": {
+    "repositoryUrl": "https://github.com/lidofinance/core",
+    "reviewedCommit": "33f2f59156697aae93cdea2d0984de7be347e3af",
+    "recheckCommit": null,
+    "chainId": null,
+    "deploymentAddress": null
+  },
+  "claims": [
+    {
+      "claimId": "lido-certora-v3-revision",
+      "kind": "reviewed_revision",
+      "target": "33f2f59156697aae93cdea2d0984de7be347e3af",
+      "statement": "The report names commit 33f2f591 as the reviewed code.",
+      "sourceLocation": {
+        "documentSha256": "9ca94dbf293655c42dc107f4a5cfc882a3cc334be05fadac17bf39a409856b2a",
+        "locator": "page:6;section:Project Overview",
+        "page": 6,
+        "quote": "Last audited commit : 33f2f59156697aae93cdea2d0984de7be347e3af.",
+        "quoteSha256": "1b8328ddff2141eece82dc51db203ffe1e5e978f4390ce1d8206cdaa2e6c730a"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "Resolved with resolve-commit (immutable)."
+    },
+    {
+      "claimId": "lido-certora-v3-scope-areas",
+      "kind": "methodology_limit",
+      "target": "scope:stVaults",
+      "statement": "The report's scope is the stVaults implementation and its integration with Lido Core, reviewed per pull request; it has no file table.",
+      "sourceLocation": {
+        "documentSha256": "9ca94dbf293655c42dc107f4a5cfc882a3cc334be05fadac17bf39a409856b2a",
+        "locator": "page:11;section:Key Focus Areas",
+        "page": 11,
+        "quote": "The audit's scope encompasses the stVaults smart contract implementation and integration with the Lido Core protocol.",
+        "quoteSha256": "49d22acd80ee3eddf1a9da5142bc0b5e2322c48c0680a6a294895cc4529a18c0"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "The report lists repositories and pull-request commits, not files. Files below come from findings' Files fields."
+    },
+    {
+      "claimId": "lido-certora-v3-files-lido",
+      "kind": "included_contract",
+      "target": "Lido.sol:Lido",
+      "statement": "Finding M-01 lists Lido.sol, VaultHub.sol and WithdrawalQueue.sol under Files.",
+      "sourceLocation": {
+        "documentSha256": "9ca94dbf293655c42dc107f4a5cfc882a3cc334be05fadac17bf39a409856b2a",
+        "locator": "page:54;section:M-01",
+        "page": 54,
+        "quote": "Files: Lido.sol, VaultHub.sol, WithdrawalQueue.sol",
+        "quoteSha256": "dbf86de0cd95200c1e819dc9dade79f65f6eea0eb8ee82caedb20498e629c088"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "File named by a finding; the review covered pull-request changes, so unchanged code may not have been reviewed."
+    },
+    {
+      "claimId": "lido-certora-v3-files-steth",
+      "kind": "included_contract",
+      "target": "StETH.sol:StETH",
+      "statement": "Finding M-04 lists StETH.sol and Lido.sol under Files.",
+      "sourceLocation": {
+        "documentSha256": "9ca94dbf293655c42dc107f4a5cfc882a3cc334be05fadac17bf39a409856b2a",
+        "locator": "page:58;section:M-04",
+        "page": 58,
+        "quote": "Files: StETH.sol, Lido.sol",
+        "quoteSha256": "2f605e214dd3700334a617b499d7c5e4c0549703fffa0645cbfb320af91165ff"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "File named by a finding; the review covered pull-request changes, so unchanged code may not have been reviewed."
+    }
+  ],
+  "codeLinkage": {
+    "status": "unlinked",
+    "sourceBundleSha256": null,
+    "compiler": null,
+    "matchQuality": null,
+    "transformations": [],
+    "verifier": null
+  },
+  "blockers": [
+    {
+      "code": "publisher_unverified",
+      "gate": "G0",
+      "detail": "Fetched from the lidofinance/audits repository, not from Certora's own site.",
+      "claimId": null
+    },
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "No deterministic build with a pinned compiler has been reproduced.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+      "claimId": null
+    }
+  ],
+  "extraction": {
+    "method": "ai",
+    "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-13"
+  },
+  "publicationState": "candidate"
+}

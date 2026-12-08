@@ -1,0 +1,97 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "aave-reports-2026-11-16-aave-peckshield-v3-0",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2022-01-14_PeckShield_AaveV3.pdf",
+  "publisher": "aave-dao",
+  "fetchedAt": "2026-11-16T14:09:23Z",
+  "contentSha256": "85d8a962952f1cc9b49a2f0a02e717e4fd9ffecf075ab5f8b3dd248f3eee8dc7",
+  "etag": "\"36a55bb77ed60eb132002e0c13a6f193a0884e7632836449263b876bf9d8c082\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": null
+ },
+ "report": {
+  "title": "Smart Contract Audit Report for Aave V3",
+  "firmName": "PeckShield",
+  "publishedAt": "2022-01-10",
+  "reportUri": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2022-01-14_PeckShield_AaveV3.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/aave/aave-v3-core",
+  "reviewedCommit": "14f6148e21b477d78347db6a1603039c9559e275",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "aave-peckshield-v3-0-reviewed-repo",
+   "kind": "reviewed_revision",
+   "target": "aave/aave-v3-core@14f6148",
+   "statement": "The report gives the Git repository of the reviewed files and the commit used in the audit.",
+   "sourceLocation": {
+    "documentSha256": "85d8a962952f1cc9b49a2f0a02e717e4fd9ffecf075ab5f8b3dd248f3eee8dc7",
+    "locator": "page:4;section:1.1 About Aave V3",
+    "page": 4,
+    "quote": "In the following, we show the Git repository of reviewed files and the commit hash value used in",
+    "quoteSha256": "10f2f771f74f91bb1a5d6699444fb10202c843475cd46f456932d22ce1b1ccc4"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The sentence continues on p. 5 with the repository URL and commit 14f6148."
+  },
+  {
+   "claimId": "aave-peckshield-v3-0-reviewed-revision",
+   "kind": "reviewed_revision",
+   "target": "14f6148e21b477d78347db6a1603039c9559e275",
+   "statement": "The report states 14f6148e21 is the reviewed code of aave/aave-v3-core.",
+   "sourceLocation": {
+    "documentSha256": "85d8a962952f1cc9b49a2f0a02e717e4fd9ffecf075ab5f8b3dd248f3eee8dc7",
+    "locator": "page:5;section:1.1 About Aave V3",
+    "page": 5,
+    "quote": "this audit. • https://github.com/aave/aave-v3-core.git (14f6148)",
+    "quoteSha256": "bac7cf09239fe304db0bcfbd94ca5fb05b4578dc7315b57af82f766f2870bf6b"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Full SHA resolved with gh api repos/<repo>/commits/<sha> (check_specs.py)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the aave-dao/aave-v3-origin repository audits folder, not from PeckShield's own site.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro/poa-evidence-collector 2026-11-16 (Aave report specs, docs/evidence/supplements-2026-11-16)"
+ },
+ "publicationState": "candidate"
+}

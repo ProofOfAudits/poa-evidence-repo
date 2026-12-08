@@ -1,0 +1,109 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-05-origin-sigmaprime-2026-02",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/OriginProtocol/security/10cdfb66a49464087f10791471c7d9c51886a113/audits/Sigma%20Prime%20-%20Origin%20OUSD%20Upgrade%20Security%20Assessment%20Report%20v2%20-%20February%202026.pdf",
+  "publisher": "OriginProtocol/security (the audits/ folder at 10cdfb66)",
+  "fetchedAt": "2026-12-05T00:00:00Z",
+  "contentSha256": "d17a539bc6af6e729668f86414ca8bbc2919d0a888eafc09b5a47bda8909d345",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://github.com/OriginProtocol/security/tree/10cdfb66a49464087f10791471c7d9c51886a113/audits"
+ },
+ "report": {
+  "title": "Origin Protocol OUSD Upgrade Review Security Assessment Report (Sigma Prime, Version 2.0, February 2026)",
+  "firmName": "Sigma Prime",
+  "publishedAt": "2026-02",
+  "reportUri": "https://raw.githubusercontent.com/OriginProtocol/security/10cdfb66a49464087f10791471c7d9c51886a113/audits/Sigma%20Prime%20-%20Origin%20OUSD%20Upgrade%20Security%20Assessment%20Report%20v2%20-%20February%202026.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/OriginProtocol/origin-dollar",
+  "reviewedCommit": "b616bf4b5721cfa07f63041d76d4e42cfb8c5220",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "origin-sigmaprime-2026-02-5d6f676596",
+   "kind": "included_contract",
+   "target": "contracts/vault/VaultAdmin.sol:VaultAdmin",
+   "statement": "The report names VaultAdmin.sol.",
+   "sourceLocation": {
+    "documentSha256": "d17a539bc6af6e729668f86414ca8bbc2919d0a888eafc09b5a47bda8909d345",
+    "locator": "page:10;section:Detailed Findings",
+    "page": 10,
+    "quote": "Asset contracts/contracts/vault/VaultAdmin.sol",
+    "quoteSha256": "13c8b029559c378bf1d8b30114022f6a3e610e9c23713717d0b22f7138046867"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Withdrawn: an earlier version was reviewed at OriginProtocol/origin-dollar@b616bf4b5721 (contracts/contracts/vault/VaultAdmin.sol; 63 changed lines), but Narya (Origin Protocol OETH Security Testing and Assessment (Narya, May 8, 2023; initial report)) also names this file and it states the reviewed commit 2a8975e91e13 of Aperture-Finance/core-contracts, 2a8975e91e13 of OriginProtocol/origin-dollar, which cannot be fetched; the change is not proven at every reviewed commit, so the file reads Audit found, code not confirmed. The report has no file list (its scope is the files modified in two pull requests) and names deployed files in the Asset field of its findings, the location label the audit search reads as a naming."
+  },
+  {
+   "claimId": "origin-sigmaprime-2026-02-eda9710fc6",
+   "kind": "included_contract",
+   "target": "contracts/vault/VaultCore.sol:VaultCore",
+   "statement": "The report names VaultCore.sol.",
+   "sourceLocation": {
+    "documentSha256": "d17a539bc6af6e729668f86414ca8bbc2919d0a888eafc09b5a47bda8909d345",
+    "locator": "page:17;section:Detailed Findings",
+    "page": 17,
+    "quote": "Asset contracts/contracts/vault/VaultCore.sol",
+    "quoteSha256": "145d7ecf986e5fe0e2a55382824665fc4c41ea893372e6bf57f88af747d184f5"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · an earlier version was reviewed at OriginProtocol/origin-dollar@b616bf4b5721 (contracts/contracts/vault/VaultCore.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (75 changed lines) and no later review covers the change. The report has no file list (its scope is the files modified in two pull requests) and names deployed files in the Asset field of its findings, the location label the audit search reads as a naming."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from OriginProtocol/security (the audits/ folder at 10cdfb66); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-05 (pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

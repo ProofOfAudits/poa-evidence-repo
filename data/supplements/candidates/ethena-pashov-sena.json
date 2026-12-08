@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-22-ethena-pashov-sena",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/pashov/audits/5550be96af284b3cf67b9d7dbbdbeb95c2502fe8/team/pdf/Ethena-security-review-August.pdf",
+  "publisher": "pashov",
+  "fetchedAt": "2026-11-22T00:00:00Z",
+  "contentSha256": "eb443538ea6147aa9575164dfabeef4e09369f1c6411fd1cba1906e59456c263",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "github:pashov/audits"
+ },
+ "report": {
+  "title": "Ethena Security Review (StakedENA)",
+  "firmName": "Pashov Audit Group",
+  "publishedAt": "2024-09-02",
+  "reportUri": "https://raw.githubusercontent.com/pashov/audits/5550be96af284b3cf67b9d7dbbdbeb95c2502fe8/team/pdf/Ethena-security-review-August.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": null,
+  "reviewedCommit": "a8cd4217edb234a30f13cf983458b997bd0fae24",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "ethena-pashov-sena-08de1a6fbb",
+   "kind": "included_contract",
+   "target": "contracts/StakedENA.sol:StakedENA",
+   "statement": "The report names the StakedENA contract (contract-named).",
+   "sourceLocation": {
+    "documentSha256": "eb443538ea6147aa9575164dfabeef4e09369f1c6411fd1cba1906e59456c263",
+    "locator": "page:5;section:Scope",
+    "page": 5,
+    "quote": "in scope of the audit: StakedENA DeployStakedENA",
+    "quoteSha256": "75d7f39d66c76249524dee842b64a6aaa3f44b9e2f3820eee3f916dcc670255c"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · the reviewed commit is not public (a4afb516085b2870ff66f77c0cb7c77c0d0cf75f in ethena-labs/ethena; a8cd4217edb234a30f13cf983458b997bd0fae24 in ethena-labs/ethena), so the deployed code could not be compared with it."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the Ethena docs audits page or a public repository, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report states (strict_match.py); commits in private repositories cannot be read.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-22 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

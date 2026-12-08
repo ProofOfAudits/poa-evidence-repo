@@ -1,0 +1,542 @@
+{
+  "id": "meth",
+  "name": "mETH Protocol",
+  "version": "mETH Protocol (Mantle LSP) with the 2025 LiquidityBuffer · Ethereum",
+  "deploymentSource": "https://github.com/mantle-lsp/contracts/blob/bbc4e8bf7d3e3b4ca0c5be07aba409ac66611c76/README.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-meth-2026-12-03.json",
+  "deploymentDoc": {
+    "repo": "mantle-lsp/contracts",
+    "commit": "bbc4e8bf7d3e3b4ca0c5be07aba409ac66611c76",
+    "file": "README.md",
+    "url": "https://github.com/mantle-lsp/contracts/blob/bbc4e8bf7d3e3b4ca0c5be07aba409ac66611c76/README.md"
+  },
+  "reportSummary": "reports/meth-mixbytes-2023-11.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "meth-staking",
+      "address": "0xe3cBd06D7dadB3F4e6557bAb7EdD924CD1489E8f",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "meth-staking-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 15,
+        "label": "Staking"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+          "note": "EIP-1967 admin slot: the TimelockController 0xc26016f1…aCE2 (the proxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as Staking in the L1 \"Contract addresses\" table of the mantle-lsp/contracts README at bbc4e8bf (line 15; sha256 7f40fe90…c96b45). OpenZeppelin TransparentUpgradeableProxy (lib/openzeppelin-contracts): its EIP-1967 implementation slot names the Staking implementation at the pinned block (two providers), and its EIP-1967 admin slot names the TimelockController 0xc26016f1…aCE2 (Sourcify match, the proxy admin)."
+    },
+    {
+      "key": "meth-staking-implementation",
+      "address": "0x01a360392c74b5b8bf4973f438ff3983507a06a2",
+      "role": "implementation",
+      "storage": "meth-staking",
+      "compilationTarget": "src/Staking.sol:Staking",
+      "deploymentNote": "Implementation of the Staking proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed by address in the README, which lists the proxies only."
+    },
+    {
+      "key": "meth-meth",
+      "address": "0xd5F7838F5C461fefF7FE49ea5ebaF7728bB0ADfa",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "meth-meth-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 16,
+        "label": "METH"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+          "note": "EIP-1967 admin slot: the TimelockController 0xc26016f1…aCE2 (the proxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as METH in the L1 \"Contract addresses\" table of the mantle-lsp/contracts README at bbc4e8bf (line 16; sha256 7f40fe90…c96b45). OpenZeppelin TransparentUpgradeableProxy (lib/openzeppelin-contracts): its EIP-1967 implementation slot names the METH implementation at the pinned block (two providers), and its EIP-1967 admin slot names the TimelockController 0xc26016f1…aCE2 (Sourcify match, the proxy admin)."
+    },
+    {
+      "key": "meth-meth-implementation",
+      "address": "0x052f52748109bae13d6319a463d64b6a2a613e52",
+      "role": "implementation",
+      "storage": "meth-meth",
+      "compilationTarget": "src/METH.sol:METH",
+      "deploymentNote": "Implementation of the METH proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed by address in the README, which lists the proxies only."
+    },
+    {
+      "key": "meth-oracle",
+      "address": "0x8735049F496727f824Cc0f2B174d826f5c408192",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "meth-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 17,
+        "label": "Oracle"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+          "note": "EIP-1967 admin slot: the TimelockController 0xc26016f1…aCE2 (the proxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as Oracle in the L1 \"Contract addresses\" table of the mantle-lsp/contracts README at bbc4e8bf (line 17; sha256 7f40fe90…c96b45). OpenZeppelin TransparentUpgradeableProxy (lib/openzeppelin-contracts): its EIP-1967 implementation slot names the Oracle implementation at the pinned block (two providers), and its EIP-1967 admin slot names the TimelockController 0xc26016f1…aCE2 (Sourcify match, the proxy admin)."
+    },
+    {
+      "key": "meth-oracle-implementation",
+      "address": "0x7a6c874db238d7fdc84516cd940e97032271af69",
+      "role": "implementation",
+      "storage": "meth-oracle",
+      "compilationTarget": "src/Oracle.sol:Oracle",
+      "deploymentNote": "Implementation of the Oracle proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed by address in the README, which lists the proxies only."
+    },
+    {
+      "key": "meth-oracle-quorum-manager",
+      "address": "0x92e56d2146D54d5AEcB25CA36c89D027a6ea0D90",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "meth-oracle-quorum-manager-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 18,
+        "label": "OracleQuorumManager"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+          "note": "EIP-1967 admin slot: the TimelockController 0xc26016f1…aCE2 (the proxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as OracleQuorumManager in the L1 \"Contract addresses\" table of the mantle-lsp/contracts README at bbc4e8bf (line 18; sha256 7f40fe90…c96b45). OpenZeppelin TransparentUpgradeableProxy (lib/openzeppelin-contracts): its EIP-1967 implementation slot names the OracleQuorumManager implementation at the pinned block (two providers), and its EIP-1967 admin slot names the TimelockController 0xc26016f1…aCE2 (Sourcify match, the proxy admin)."
+    },
+    {
+      "key": "meth-oracle-quorum-manager-implementation",
+      "address": "0x54c23e0d89da943165c969d1abdb65f0d64174b4",
+      "role": "implementation",
+      "storage": "meth-oracle-quorum-manager",
+      "compilationTarget": "src/OracleQuorumManager.sol:OracleQuorumManager",
+      "deploymentNote": "Implementation of the OracleQuorumManager proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed by address in the README, which lists the proxies only."
+    },
+    {
+      "key": "meth-unstake-requests-manager",
+      "address": "0x38fDF7b489316e03eD8754ad339cb5c4483FDcf9",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "meth-unstake-requests-manager-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 19,
+        "label": "UnstakeRequestsManager"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+          "note": "EIP-1967 admin slot: the TimelockController 0xc26016f1…aCE2 (the proxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as UnstakeRequestsManager in the L1 \"Contract addresses\" table of the mantle-lsp/contracts README at bbc4e8bf (line 19; sha256 7f40fe90…c96b45). OpenZeppelin TransparentUpgradeableProxy (lib/openzeppelin-contracts): its EIP-1967 implementation slot names the UnstakeRequestsManager implementation at the pinned block (two providers), and its EIP-1967 admin slot names the TimelockController 0xc26016f1…aCE2 (Sourcify match, the proxy admin)."
+    },
+    {
+      "key": "meth-unstake-requests-manager-implementation",
+      "address": "0x5a7b3cde8ac8d780af4797bf1517464ac54ca033",
+      "role": "implementation",
+      "storage": "meth-unstake-requests-manager",
+      "compilationTarget": "src/UnstakeRequestsManager.sol:UnstakeRequestsManager",
+      "deploymentNote": "Implementation of the UnstakeRequestsManager proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed by address in the README, which lists the proxies only."
+    },
+    {
+      "key": "meth-pauser",
+      "address": "0x29Ab878aEd032e2e2c86FF4A9a9B05e3276cf1f8",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "meth-pauser-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 20,
+        "label": "Pauser"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+          "note": "EIP-1967 admin slot: the TimelockController 0xc26016f1…aCE2 (the proxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as Pauser in the L1 \"Contract addresses\" table of the mantle-lsp/contracts README at bbc4e8bf (line 20; sha256 7f40fe90…c96b45). OpenZeppelin TransparentUpgradeableProxy (lib/openzeppelin-contracts): its EIP-1967 implementation slot names the Pauser implementation at the pinned block (two providers), and its EIP-1967 admin slot names the TimelockController 0xc26016f1…aCE2 (Sourcify match, the proxy admin)."
+    },
+    {
+      "key": "meth-pauser-implementation",
+      "address": "0x52b5e5c0e18a3566332f05246e78b9043e41bdd1",
+      "role": "implementation",
+      "storage": "meth-pauser",
+      "compilationTarget": "src/Pauser.sol:Pauser",
+      "deploymentNote": "Implementation of the Pauser proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed by address in the README, which lists the proxies only."
+    },
+    {
+      "key": "meth-returns-aggregator",
+      "address": "0x1766be66fBb0a1883d41B4cfB0a533c5249D3b82",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "meth-returns-aggregator-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 21,
+        "label": "ReturnsAggregator"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+          "note": "EIP-1967 admin slot: the TimelockController 0xc26016f1…aCE2 (the proxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as ReturnsAggregator in the L1 \"Contract addresses\" table of the mantle-lsp/contracts README at bbc4e8bf (line 21; sha256 7f40fe90…c96b45). OpenZeppelin TransparentUpgradeableProxy (lib/openzeppelin-contracts): its EIP-1967 implementation slot names the ReturnsAggregator implementation at the pinned block (two providers), and its EIP-1967 admin slot names the TimelockController 0xc26016f1…aCE2 (Sourcify match, the proxy admin)."
+    },
+    {
+      "key": "meth-returns-aggregator-implementation",
+      "address": "0xf2bc410fad9fc3140c4cded7c6e5bd56ac292c93",
+      "role": "implementation",
+      "storage": "meth-returns-aggregator",
+      "compilationTarget": "src/ReturnsAggregator.sol:ReturnsAggregator",
+      "deploymentNote": "Implementation of the ReturnsAggregator proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed by address in the README, which lists the proxies only."
+    },
+    {
+      "key": "meth-consensus-layer-receiver",
+      "address": "0xD4e11C28E04c0c2bf370b7a9989498B7eA02493f",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "meth-consensus-layer-receiver-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 22,
+        "label": "ConsensusLayerReturnsReceiver"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+          "note": "EIP-1967 admin slot: the TimelockController 0xc26016f1…aCE2 (the proxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as ConsensusLayerReturnsReceiver in the L1 \"Contract addresses\" table of the mantle-lsp/contracts README at bbc4e8bf (line 22; sha256 7f40fe90…c96b45). OpenZeppelin TransparentUpgradeableProxy (lib/openzeppelin-contracts): its EIP-1967 implementation slot names the ReturnsReceiver implementation at the pinned block (two providers), and its EIP-1967 admin slot names the TimelockController 0xc26016f1…aCE2 (Sourcify match, the proxy admin)."
+    },
+    {
+      "key": "meth-consensus-layer-receiver-implementation",
+      "address": "0x2d6a67a5fa23b2c4fd0243142694a6f046f1791d",
+      "role": "implementation",
+      "storage": "meth-consensus-layer-receiver",
+      "compilationTarget": "src/ReturnsReceiver.sol:ReturnsReceiver",
+      "deploymentNote": "Implementation of the ConsensusLayerReturnsReceiver proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed by address in the README, which lists the proxies only."
+    },
+    {
+      "key": "meth-execution-layer-receiver",
+      "address": "0xD6E4aA932147A3FE5311dA1b67D9e73da06F9cEf",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "meth-execution-layer-receiver-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentDoc": {
+        "line": 23,
+        "label": "ExecutionLayerReturnsReceiver"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+          "note": "EIP-1967 admin slot: the TimelockController 0xc26016f1…aCE2 (the proxy admin)"
+        }
+      ],
+      "deploymentNote": "Listed as ExecutionLayerReturnsReceiver in the L1 \"Contract addresses\" table of the mantle-lsp/contracts README at bbc4e8bf (line 23; sha256 7f40fe90…c96b45). OpenZeppelin TransparentUpgradeableProxy (lib/openzeppelin-contracts): its EIP-1967 implementation slot names the ReturnsReceiver implementation at the pinned block (two providers), and its EIP-1967 admin slot names the TimelockController 0xc26016f1…aCE2 (Sourcify match, the proxy admin)."
+    },
+    {
+      "key": "meth-execution-layer-receiver-implementation",
+      "address": "0x1980b341cb31cb436ffe0620a01a4cb6d4d09a27",
+      "role": "implementation",
+      "storage": "meth-execution-layer-receiver",
+      "compilationTarget": "src/ReturnsReceiver.sol:ReturnsReceiver",
+      "deploymentNote": "Implementation of the ExecutionLayerReturnsReceiver proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed by address in the README, which lists the proxies only."
+    },
+    {
+      "key": "meth-liquidity-buffer",
+      "address": "0x006fad88c35d973a87e451cf8d000c7e83dad409",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "meth-liquidity-buffer-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "script/helpers/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xc26016f1166bE7b6c5611AAB104122E0f6c2aCE2",
+          "note": "EIP-1967 admin slot: the TimelockController 0xc26016f1…aCE2 (the proxy admin)"
+        }
+      ],
+      "deploymentNote": "Not in the README table (it lists the 2023 contracts). Staking.liquidityBuffer() names this proxy at the pinned block (two providers); Staking.allocateETH sends ETH to it and Staking.totalControlled() counts its balance. The mantle-lsp/contracts TransparentUpgradeableProxy of script/helpers (OpenZeppelin 5 ERC1967Proxy, Sourcify exact_match); its EIP-1967 implementation slot names the LiquidityBuffer implementation and its admin slot the TimelockController 0xc26016f1…aCE2 at the pinned block (two providers). The MixBytes mETH x Aave report (November 2025, page 5) lists this proxy under Mainnet Deployments."
+    },
+    {
+      "key": "meth-liquidity-buffer-implementation",
+      "address": "0x2C084ddf1418B54De73ecd9Cedbae8136E393a3f",
+      "role": "implementation",
+      "storage": "meth-liquidity-buffer",
+      "compilationTarget": "src/liquidityBuffer/LiquidityBuffer.sol:LiquidityBuffer",
+      "deploymentNote": "Implementation of the LiquidityBuffer proxy: its EIP-1967 implementation slot names this address at the pinned block (two providers). Not listed in the README; it is not the 0x38F319…d858aFdC implementation the MixBytes mETH x Aave report (page 5) names as deployed from 6210e907."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "meth-staking",
+      "abiKey": "meth-staking-implementation",
+      "method": "liquidityBuffer",
+      "expectKey": "meth-liquidity-buffer",
+      "note": "Staking.liquidityBuffer() names the liquidity-buffer proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-staking",
+      "abiKey": "meth-staking-implementation",
+      "method": "unstakeRequestsManager",
+      "expectKey": "meth-unstake-requests-manager",
+      "note": "Staking.unstakeRequestsManager() names the unstake-requests-manager proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-staking",
+      "abiKey": "meth-staking-implementation",
+      "method": "oracle",
+      "expectKey": "meth-oracle",
+      "note": "Staking.oracle() names the oracle proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-staking",
+      "abiKey": "meth-staking-implementation",
+      "method": "returnsAggregator",
+      "expectKey": "meth-returns-aggregator",
+      "note": "Staking.returnsAggregator() names the returns-aggregator proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-staking",
+      "abiKey": "meth-staking-implementation",
+      "method": "mETH",
+      "expectKey": "meth-meth",
+      "note": "Staking.mETH() names the meth proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-staking",
+      "abiKey": "meth-staking-implementation",
+      "method": "pauser",
+      "expectKey": "meth-pauser",
+      "note": "Staking.pauser() names the pauser proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-staking",
+      "abiKey": "meth-staking-implementation",
+      "method": "withdrawalWallet",
+      "expectKey": "meth-consensus-layer-receiver",
+      "note": "Staking.withdrawalWallet() names the consensus-layer-receiver proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-meth",
+      "abiKey": "meth-meth-implementation",
+      "method": "stakingContract",
+      "expectKey": "meth-staking",
+      "note": "METH.stakingContract() names the staking proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-meth",
+      "abiKey": "meth-meth-implementation",
+      "method": "unstakeRequestsManagerContract",
+      "expectKey": "meth-unstake-requests-manager",
+      "note": "METH.unstakeRequestsManagerContract() names the unstake-requests-manager proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-oracle",
+      "abiKey": "meth-oracle-implementation",
+      "method": "aggregator",
+      "expectKey": "meth-returns-aggregator",
+      "note": "Oracle.aggregator() names the returns-aggregator proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-oracle",
+      "abiKey": "meth-oracle-implementation",
+      "method": "oracleUpdater",
+      "expectKey": "meth-oracle-quorum-manager",
+      "note": "Oracle.oracleUpdater() names the oracle-quorum-manager proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-oracle",
+      "abiKey": "meth-oracle-implementation",
+      "method": "pauser",
+      "expectKey": "meth-pauser",
+      "note": "Oracle.pauser() names the pauser proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-oracle",
+      "abiKey": "meth-oracle-implementation",
+      "method": "staking",
+      "expectKey": "meth-staking",
+      "note": "Oracle.staking() names the staking proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-oracle-quorum-manager",
+      "abiKey": "meth-oracle-quorum-manager-implementation",
+      "method": "oracle",
+      "expectKey": "meth-oracle",
+      "note": "OracleQuorumManager.oracle() names the oracle proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-unstake-requests-manager",
+      "abiKey": "meth-unstake-requests-manager-implementation",
+      "method": "mETH",
+      "expectKey": "meth-meth",
+      "note": "UnstakeRequestsManager.mETH() names the meth proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-unstake-requests-manager",
+      "abiKey": "meth-unstake-requests-manager-implementation",
+      "method": "oracle",
+      "expectKey": "meth-oracle",
+      "note": "UnstakeRequestsManager.oracle() names the oracle proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-unstake-requests-manager",
+      "abiKey": "meth-unstake-requests-manager-implementation",
+      "method": "stakingContract",
+      "expectKey": "meth-staking",
+      "note": "UnstakeRequestsManager.stakingContract() names the staking proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-pauser",
+      "abiKey": "meth-pauser-implementation",
+      "method": "oracle",
+      "expectKey": "meth-oracle",
+      "note": "Pauser.oracle() names the oracle proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-returns-aggregator",
+      "abiKey": "meth-returns-aggregator-implementation",
+      "method": "consensusLayerReceiver",
+      "expectKey": "meth-consensus-layer-receiver",
+      "note": "ReturnsAggregator.consensusLayerReceiver() names the consensus-layer-receiver proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-returns-aggregator",
+      "abiKey": "meth-returns-aggregator-implementation",
+      "method": "executionLayerReceiver",
+      "expectKey": "meth-execution-layer-receiver",
+      "note": "ReturnsAggregator.executionLayerReceiver() names the execution-layer-receiver proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-returns-aggregator",
+      "abiKey": "meth-returns-aggregator-implementation",
+      "method": "oracle",
+      "expectKey": "meth-oracle",
+      "note": "ReturnsAggregator.oracle() names the oracle proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-returns-aggregator",
+      "abiKey": "meth-returns-aggregator-implementation",
+      "method": "pauser",
+      "expectKey": "meth-pauser",
+      "note": "ReturnsAggregator.pauser() names the pauser proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-returns-aggregator",
+      "abiKey": "meth-returns-aggregator-implementation",
+      "method": "staking",
+      "expectKey": "meth-staking",
+      "note": "ReturnsAggregator.staking() names the staking proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-liquidity-buffer",
+      "abiKey": "meth-liquidity-buffer-implementation",
+      "method": "pauser",
+      "expectKey": "meth-pauser",
+      "note": "LiquidityBuffer.pauser() names the pauser proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "meth-liquidity-buffer",
+      "abiKey": "meth-liquidity-buffer-implementation",
+      "method": "stakingContract",
+      "expectKey": "meth-staking",
+      "note": "LiquidityBuffer.stakingContract() names the staking proxy"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "LiquidityBuffer position managers: PositionManager 0xb4842071…adbc11BC (active, default manager id 1) and 0xcf2d3388…ec7a (inactive), with their proxies",
+      "reason": "The Aave position managers that the LiquidityBuffer allocates to (positionManagerConfigs at the pinned block); outside the version boundary of this round (the nine README contracts and the LiquidityBuffer Staking names)."
+    },
+    {
+      "item": "TimelockController 0xc26016f1…aCE2 (the proxy admin of every proxy)",
+      "reason": "OpenZeppelin governance contract that holds the proxy admin role; not mETH protocol code."
+    },
+    {
+      "item": "cmETH, BoringVault, the restaking position managers and the COOK token (mETH Protocol updates 2.01)",
+      "reason": "Separate products (Veda BoringVault code, the cmETH receipt token and COOK); not in the README L1 table."
+    },
+    {
+      "item": "METHL2 0xcDA86A27…0bb0 on Mantle L2",
+      "reason": "Ethereum mainnet only."
+    },
+    {
+      "item": "The off-chain oracle services (TwoFiftySixLabs/services, Go)",
+      "reason": "Off-chain software."
+    },
+    {
+      "item": "Earlier implementations (for example the 2023 Staking 0xdecaCC56…1D39 and METH 0xc9173Bf8…EeFab, the LiquidityBuffer 0x38F319…d858aFdC)",
+      "reason": "No proxy names them at the pinned block."
+    },
+    {
+      "item": "Goerli, Sepolia, Holesky and Hoodi deployments",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is the L1 \"Contract addresses\" table of the mantle-lsp/contracts README at bbc4e8bf (Staking, METH, Oracle, OracleQuorumManager, UnstakeRequestsManager, Pauser, ReturnsAggregator and the two ReturnsReceivers): each OpenZeppelin TransparentUpgradeableProxy and the implementation its EIP-1967 slot names at the pinned block, plus the LiquidityBuffer that Staking.liquidityBuffer() names (proxy and implementation).",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

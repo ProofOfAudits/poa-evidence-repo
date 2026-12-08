@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-12-04-cooler-guardian-migrator-2026-02",
+ "origin": {
+  "url": "https://storage.googleapis.com/olympusdao-landing-page-reports/audits/2026-02_Migrator.pdf",
+  "publisher": "Olympus (olympusdao-landing-page-reports, linked from the Olympus docs Audits page)",
+  "fetchedAt": "2026-12-04T00:00:00Z",
+  "contentSha256": "baf2b9b3f35974c0e0b73388175f0133f31f408a1201f6e4e88f224127fde6bc",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://docs.olympusdao.finance/main/security/audits"
+ },
+ "report": {
+  "title": "OHM v1 migration and TokenMigrator defunding review (February 11, 2026)",
+  "firmName": "Guardian",
+  "publishedAt": "2026-02-11",
+  "reportUri": "https://storage.googleapis.com/olympusdao-landing-page-reports/audits/2026-02_Migrator.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/OlympusDAO/olympus-v3",
+  "reviewedCommit": "bfd7446bcb936fbf34c368d9664f09f5a33cf65a",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "cooler-guardian-migrator-2026-02-e95f79b6da",
+   "kind": "included_contract",
+   "target": "src/modules/TRSRY/OlympusTreasury.sol:OlympusTreasury",
+   "statement": "The report's scope names OlympusTreasury.sol.",
+   "sourceLocation": {
+    "documentSha256": "baf2b9b3f35974c0e0b73388175f0133f31f408a1201f6e4e88f224127fde6bc",
+    "locator": "page:19;section:Findings",
+    "page": 19,
+    "quote": "OlympusTreasury.sol: 114",
+    "quoteSha256": "5abbb399e70e8bfe64d76e615d1f822cfacfd13e549c40a8531181f2425fb362"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed file differs from the reviewed file only in comments, whitespace, pragma or licence. The review has no file list (scope: olympus-v3 pull request #196); it names OlympusTreasury.sol in the Location column of finding I-07 (page 19), the location label the audit search reads as a naming. The main review commit is bfd7446b (reviewed); the remediation review commit 3627a72b and e255afe, a change made during the review (page 15: \"updated during this PR review\"), are fix commits and give no credit."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from Olympus (olympusdao-landing-page-reports, linked from the Olympus docs Audits page); no publisher signature.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-04 (pypdf 7.2.0)"
+ },
+ "publicationState": "candidate"
+}

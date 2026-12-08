@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-sky-cantina-sky-updates",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/sky-ecosystem/sky/db6687a5e8dca8de1f3e86887d6ab5b66921b9af/audit/20250430-cantina-report-sky-sky-updates.pdf",
+  "publisher": "sky-ecosystem/sky",
+  "fetchedAt": "2026-11-21T22:00:00Z",
+  "contentSha256": "6615daefb621eb93a770b9a9b254bd76ad0e70dc95ce4d74f64a231e71adf8b6",
+  "etag": "\"6d27fff95beba19e0f56c55374d60023bfff62d0d7b2041dde8af997b6fc0a42\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": "github:sky-ecosystem/sky audit folder"
+ },
+ "report": {
+  "title": "Sky: Sky Updates Security Review",
+  "firmName": "Cantina",
+  "publishedAt": "2025-04-30",
+  "reportUri": "https://raw.githubusercontent.com/sky-ecosystem/sky/db6687a5e8dca8de1f3e86887d6ab5b66921b9af/audit/20250430-cantina-report-sky-sky-updates.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/sky-ecosystem/sky",
+  "reviewedCommit": null,
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "sky-cantina-sky-updates-scope-sky",
+   "kind": "included_contract",
+   "target": "src/Sky.sol:Sky",
+   "statement": "The report's Security Review Summary names src/.",
+   "sourceLocation": {
+    "documentSha256": "6615daefb621eb93a770b9a9b254bd76ad0e70dc95ce4d74f64a231e71adf8b6",
+    "locator": "page:4;section:Security Review Summary",
+    "page": 4,
+    "quote": "On Apr 17th the Cantina team conducted a review of sky’s src and deploy directory contents on commit hash 893bccd6.",
+    "quoteSha256": "3ae15d07e94e81553fe60e1f8055d0f32d6cbacd5ae159a84845e9d7f7c034cb"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The review covers the src directory of the Sky repository at 893bccd6; the deployed file is identical to src/Sky.sol at that commit."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the protocol's GitHub audit folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Report text names the reviewed commits; no deterministic build of them has been linked to the deployment.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "The report states no scope exclusions.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-21 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

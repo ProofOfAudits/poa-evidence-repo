@@ -1,0 +1,180 @@
+{
+  "id": "falcon",
+  "name": "Falcon Finance",
+  "version": "USDf and FF · Ethereum",
+  "deploymentSource": "https://docs.falcon.finance/resources/smart-contracts/",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-falcon-2026-12-06.json",
+  "storeRuntime": "hash",
+  "reportSummary": "reports/falcon-zellic-evm.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "falcon-usdf",
+      "address": "0xFa2B947eEc368f42195f24F36d2aF29f7c24CeC2",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "The Falcon Finance Ethereum registry lists this address as USDf.",
+      "proxyKind": "eip1967",
+      "proxyOf": "falcon-usdf-implementation"
+    },
+    {
+      "key": "falcon-usdf-implementation",
+      "address": "0x3adf34c09dac24e4baefb1b1df4c2992edc2b789",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/USDf.sol:USDf",
+      "deploymentNote": "The EIP-1967 slot of USDf identifies this implementation at the catalog block."
+    },
+    {
+      "key": "falcon-susdf",
+      "address": "0xc8CF6D7991f15525488b2A83Df53468D682Ba4B0",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "The Falcon Finance Ethereum registry lists this address as sUSDf.",
+      "proxyKind": "eip1967",
+      "proxyOf": "falcon-susdf-implementation"
+    },
+    {
+      "key": "falcon-susdf-implementation",
+      "address": "0x0d132bee412e6619a4863aeedad97541bfda3f34",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/StakedUSDf.sol:StakedUSDf",
+      "deploymentNote": "The EIP-1967 slot of sUSDf identifies this implementation at the catalog block."
+    },
+    {
+      "key": "falcon-position",
+      "address": "0x8407e9864F42374Cb9DACfDEDe0e6962d634edCB",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "The Falcon Finance Ethereum registry lists this address as Falcon Position NFT.",
+      "proxyKind": "eip1967",
+      "proxyOf": "falcon-position-implementation"
+    },
+    {
+      "key": "falcon-position-implementation",
+      "address": "0x76f9fd81c5d199011b503e33843e4cb592ddd18a",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/FalconPosition.sol:FalconPosition",
+      "deploymentNote": "The EIP-1967 slot of Falcon Position NFT identifies this implementation at the catalog block."
+    },
+    {
+      "key": "falcon-distributor",
+      "address": "0x8AF2EFa47efB2095b80D82577c597186Ea2FFFea",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/StakingRewardsDistributor.sol:StakingRewardsDistributor",
+      "deploymentNote": "The Falcon Finance Ethereum registry lists this address as sUSDf Staking Rewards Distributor."
+    },
+    {
+      "key": "falcon-ff",
+      "address": "0xFA1C09fC8B491B6A4d3Ff53A10CAd29381b3F949",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/FF.sol:FF",
+      "deploymentNote": "The Falcon Finance Ethereum registry lists this address as FF."
+    },
+    {
+      "key": "falcon-sff",
+      "address": "0x1a0c3ffcbd101c6f2f6650ded9964c4a568c4d72",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "The Falcon Finance Ethereum registry lists this address as sFF.",
+      "proxyKind": "eip1967",
+      "proxyOf": "falcon-sff-implementation"
+    },
+    {
+      "key": "falcon-sff-implementation",
+      "address": "0x80216d0218d4cee3cbc65068ab29c0e973cd896c",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/StakedFF.sol:StakedFF",
+      "deploymentNote": "The EIP-1967 slot of sFF identifies this implementation at the catalog block."
+    },
+    {
+      "key": "falcon-sff-prime",
+      "address": "0x41FF52DC7b12B18a65558962849187a2CC6ee6C0",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "The Falcon Finance Ethereum registry lists this address as sFF-Prime.",
+      "proxyKind": "eip1967",
+      "proxyOf": "falcon-sff-prime-implementation"
+    },
+    {
+      "key": "falcon-sff-prime-implementation",
+      "address": "0x4bf80e78916e14b2c2154b5d7a754869a0646fa6",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/FalconPosition.sol:FalconPosition",
+      "deploymentNote": "The EIP-1967 slot of sFF-Prime identifies this implementation at the catalog block."
+    },
+    {
+      "key": "falcon-staking-vault",
+      "address": "0x1E7fFB2cc2B0D9672b3E615dD5669C06F8673CAe",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/StakingRewards.sol:StakingRewards",
+      "deploymentNote": "The Falcon Finance Ethereum registry lists this address as FF Staking Vault."
+    },
+    {
+      "key": "falcon-silo",
+      "address": "0xEb1A55f406c1Dc08f017CE8F424b178a5B0667e7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/USDfSilo.sol:USDfSilo",
+      "deploymentNote": "Verified as the address returned by sUSDf.silo() at the catalog block."
+    },
+    {
+      "key": "falcon-minter",
+      "address": "0x3A4F41dac6000a59B79669B9356B5eB71bF4Cc59",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/PreCollateralizedMinter.sol:PreCollateralizedMinter",
+      "deploymentNote": "A USDf MINTER_ROLE grant identifies this address, and USDf.hasRole confirms the role at the catalog block."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "falcon-susdf",
+      "abiKey": "falcon-susdf-implementation",
+      "method": "silo",
+      "expectKey": "falcon-silo"
+    },
+    {
+      "kind": "call",
+      "contract": "falcon-usdf",
+      "abiKey": "falcon-usdf-implementation",
+      "method": "hasRole",
+      "args": [
+        "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+        "0x3A4F41dac6000a59B79669B9356B5eB71bF4Cc59"
+      ],
+      "expect": "true"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "USDf and sUSDf price-feed addresses",
+      "reason": "The registry identifies them as Chainlink feeds. This catalog covers Falcon protocol code."
+    },
+    {
+      "item": "Perryverse contracts and other networks",
+      "reason": "The catalog covers first-party Ethereum USDf and FF deployments. The registry lists Perryverse and other networks separately from those products."
+    },
+    {
+      "item": "ClassicMinterV1 and FalconBundler",
+      "reason": "The audit file list names those contracts. The registry does not identify a supported live address for either, and the selected USDf minting route resolves to PreCollateralizedMinter."
+    }
+  ],
+  "limitations": [
+    "Falcon lists USDf and FF deployments in the Ethereum registry. The catalog also includes two contracts linked by pinned USDf and sUSDf reads."
+  ]
+}

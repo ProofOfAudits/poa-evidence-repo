@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "exa-reports-2026-12-02-exa-compound-openzeppelin-2023-05",
+ "origin": {
+  "url": "https://gist.githubusercontent.com/kacperrams/7242067e60392e4c96f9a01ba81a7026/raw",
+  "publisher": "An OpenZeppelin auditor's GitHub gist, linked from OpenZeppelin's quarterly update on comp.xyz.",
+  "fetchedAt": "2026-12-02T00:00:00Z",
+  "contentSha256": "0308b99d9554a55bd608371c987b62dafa3183cec1c3cd6729320abe47b59807",
+  "etag": null,
+  "contentType": "text/markdown",
+  "discoveredVia": "Exa search 2026-12-01 (.kiro/skills/poa-gap-finder, independent review APPROVED); re-downloaded by URL with its sha256 on 2026-12-02"
+ },
+ "report": {
+  "title": "Comet Custom WBTC Price Feed Audit",
+  "firmName": "OpenZeppelin",
+  "publishedAt": "2023-05-30",
+  "reportUri": "https://gist.githubusercontent.com/kacperrams/7242067e60392e4c96f9a01ba81a7026/raw"
+ },
+ "reviewedCode": {
+  "repositoryUrl": null,
+  "reviewedCommit": "d9c2f85f0c8e58f2ebdd679bea9bce822424e408",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "exa-compound-openzeppelin-2023-05-e09a6ad616",
+   "kind": "included_contract",
+   "target": "contracts/pricefeeds/WBTCPriceFeed.sol:WBTCPriceFeed",
+   "statement": "The report's scope names WBTCPriceFeed.sol.",
+   "sourceLocation": {
+    "documentSha256": "0308b99d9554a55bd608371c987b62dafa3183cec1c3cd6729320abe47b59807",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "contracts/pricefeeds/WBTCPriceFeed.sol",
+    "quoteSha256": "e09a6ad616de37c0e7a6c6d69a6e54a8e456680d2b3d76a5d923c54ba1d034d8"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · an earlier version was reviewed at compound-finance/comet@d9c2f85f0c8e (contracts/pricefeeds/WBTCPriceFeed.sol); the deployed code differs from it beyond comments, whitespace, pragma, licence and imports (8 changed lines) and no later review covers the change."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Found by an Exa search and fetched from the URL above; the publisher is not authenticated.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report states as reviewed; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro build_exa_reports.py 2026-12-02 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

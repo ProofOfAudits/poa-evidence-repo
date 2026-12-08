@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POA reviewer attributions v1",
+  "description": "Named individuals credited in a document for an engagement. These are report authors, not POA platform auditors; never linked to auditors.id. Uses only the keywords implemented by .agents/skills/poa-evidence-collector/scripts/validate_candidate.py (load_schema + schema_errors). Rules the subset cannot express (non-empty arrays, cross-file references, conditional fields) are listed in contract.md section 9 and checked by acceptance checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "generator",
+    "attributions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "poa-auditor-reviewers-v1"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generator": {
+      "$ref": "#/$defs/generator"
+    },
+    "attributions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/attribution"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Lowercase hex SHA-256."
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$",
+      "description": "Full immutable Git commit (resolve-commit immutable:true)."
+    },
+    "firmId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "description": "Canonical firm ID from firms.v1.json (contract.md section 3)."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+      "description": "YYYY, YYYY-MM or YYYY-MM-DD, as precise as the source states."
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "locator",
+        "page",
+        "quote",
+        "quoteSha256",
+        "candidatePath",
+        "claimId"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locator returned by collect.py cite: page:N[;section:S] or uri:https://...#Lx[-Ly]."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoteSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file holding the same claim, when one exists."
+        },
+        "claimId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional label of what this citation supports (for example type, period, date, reviewers, scope, H-01). Added at integration for the collection track's metadata citations."
+        }
+      },
+      "description": "Exact span from a stored document, produced by collect.py cite. Same fields as a candidate claim's sourceLocation."
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "version",
+        "evidenceStore"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceStore": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Always POA_EVIDENCE_STORE; never a secret."
+        }
+      }
+    },
+    "citationOrNull": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "locator",
+        "page",
+        "quote",
+        "quoteSha256",
+        "candidatePath",
+        "claimId"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locator returned by collect.py cite: page:N[;section:S] or uri:https://...#Lx[-Ly]."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoteSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file holding the same claim, when one exists."
+        },
+        "claimId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional label of what this citation supports (for example type, period, date, reviewers, scope, H-01). Added at integration for the collection track's metadata citations."
+        }
+      },
+      "description": "Exact span from a stored document, produced by collect.py cite. Same fields as a candidate claim's sourceLocation."
+    },
+    "attribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attributionId",
+        "engagementId",
+        "reviewer",
+        "role",
+        "firmIdAtTime",
+        "citation",
+        "roleAsStated"
+      ],
+      "properties": {
+        "attributionId": {
+          "$ref": "#/$defs/id"
+        },
+        "engagementId": {
+          "$ref": "#/$defs/id"
+        },
+        "reviewer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reviewerId",
+            "displayName",
+            "handles"
+          ],
+          "properties": {
+            "reviewerId": {
+              "$ref": "#/$defs/id"
+            },
+            "displayName": {
+              "type": "string",
+              "minLength": 1
+            },
+            "handles": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "role": {
+          "enum": [
+            "lead_auditor",
+            "auditor",
+            "fv_engineer",
+            "reviewer",
+            "contest_warden",
+            "contest_judge",
+            "unknown"
+          ]
+        },
+        "firmIdAtTime": {
+          "$ref": "#/$defs/firmId"
+        },
+        "citation": {
+          "$ref": "#/$defs/citation"
+        },
+        "roleAsStated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Role text exactly as the report gives it."
+        }
+      }
+    }
+  }
+}

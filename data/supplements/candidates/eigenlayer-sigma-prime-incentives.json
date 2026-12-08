@@ -1,0 +1,124 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-21-eigenlayer-sigma-prime-incentives",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/Layr-Labs/eigenlayer-contracts/29b57bf1010366d840b55213634efe72f66b6358/audits/Token%20%2B%20Programmatic%20Incentives%20-%20Sigma%20Prime%20-%20Sep%202024.pdf",
+  "publisher": "Layr-Labs",
+  "fetchedAt": "2026-11-21T00:00:00Z",
+  "contentSha256": "fee9c3857d8d3436796d942a08619f92fb4fa0fd09a48b5158600fd2460b7b75",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "github:Layr-Labs/eigenlayer-contracts audits/ at 29b57bf"
+ },
+ "report": {
+  "title": "EigenLayer EIGEN Rewards (token and programmatic incentives) security assessment",
+  "firmName": "Sigma Prime",
+  "publishedAt": null,
+  "reportUri": "https://raw.githubusercontent.com/Layr-Labs/eigenlayer-contracts/29b57bf1010366d840b55213634efe72f66b6358/audits/Token%20%2B%20Programmatic%20Incentives%20-%20Sigma%20Prime%20-%20Sep%202024.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/Layr-Labs/eigenlayer-contracts",
+  "reviewedCommit": null,
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "eigenlayer-sigma-prime-incentives-scope-backingeigen",
+   "kind": "included_contract",
+   "target": "src/contracts/token/BackingEigen.sol:BackingEigen",
+   "statement": "The report's scope covers BackingEigen.sol.",
+   "sourceLocation": {
+    "documentSha256": "fee9c3857d8d3436796d942a08619f92fb4fa0fd09a48b5158600fd2460b7b75",
+    "locator": "page:4;section:Scope",
+    "page": 4,
+    "quote": "eigenlayer-contracts@c5d6a9d – token/BackingEigen.sol – token/Eigen.sol",
+    "quoteSha256": "c8717898aa6d037e3ec6fef4f7142825da3c7a3746331fd4d888989877980a50"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed file differs from c5d6a9d by 4 lines, 4 statements once comments, whitespace and pragma are removed. A revert string changed and the one-time mint became a constant amount instead of EIGEN.totalSupply() after the review."
+  },
+  {
+   "claimId": "eigenlayer-sigma-prime-incentives-scope-tokenhopper",
+   "kind": "included_contract",
+   "target": "src/TokenHopper.sol:TokenHopper",
+   "statement": "The report's scope covers TokenHopper.sol.",
+   "sourceLocation": {
+    "documentSha256": "fee9c3857d8d3436796d942a08619f92fb4fa0fd09a48b5158600fd2460b7b75",
+    "locator": "page:15;section:EGN7-06",
+    "page": 15,
+    "quote": "Related Asset(s): TokenHopper.sol, RewardAllStakersActionGenerator.sol",
+    "quoteSha256": "f0a444b92e171d12e8abc0557729704ab60b0cc7587bb32ef1f28197bed2cd6a"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "The deployed file differs from 2a226d6 by 11 lines, 9 statements once comments, whitespace and pragma are removed. The deployed file is closest to EigenHopper d2da189 and 973e2c2, which the report does not name."
+  },
+  {
+   "claimId": "eigenlayer-sigma-prime-incentives-scope-ihopperactiongenerator",
+   "kind": "included_contract",
+   "target": "src/interfaces/IHopperActionGenerator.sol:IHopperActionGenerator",
+   "statement": "The report's scope covers IHopperActionGenerator.sol.",
+   "sourceLocation": {
+    "documentSha256": "fee9c3857d8d3436796d942a08619f92fb4fa0fd09a48b5158600fd2460b7b75",
+    "locator": "page:4;section:Scope",
+    "page": 4,
+    "quote": "EigenHopper@2a226d6 – src/*",
+    "quoteSha256": "79c53c9429b9aef0143ede6f09f18dd567544be45cb6669c4cb353e847931fdd"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the eigenlayer-contracts audits folder, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "eigenlayer-contracts decf99c (rewards) and c5d6a9d (token/BackingEigen.sol, token/Eigen.sol); EigenHopper 2a226d6 (src/*).",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "The report gives a file list or pull-request scope and states no exclusions.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro-claude/poa-evidence-collector 2026-11-21 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

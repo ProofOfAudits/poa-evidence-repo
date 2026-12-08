@@ -1,0 +1,1408 @@
+{
+  "id": "aave",
+  "name": "Aave",
+  "versionTemplate": "V3 · Pool revision {value}",
+  "versionRead": {
+    "method": "POOL_REVISION",
+    "abiKey": "aave-implementation",
+    "to": "aave",
+    "expect": "12"
+  },
+  "deploymentSource": "https://github.com/bgd-labs/aave-address-book/blob/6521e75801e53a710805b2cf4062bb961670f039/src/AaveV3Ethereum.sol",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-aave-2026-11-21.json",
+  "addressBook": {
+    "repo": "bgd-labs/aave-address-book",
+    "commit": "6521e75801e53a710805b2cf4062bb961670f039",
+    "file": "src/AaveV3Ethereum.sol",
+    "url": "https://github.com/bgd-labs/aave-address-book/blob/6521e75801e53a710805b2cf4062bb961670f039/src/AaveV3Ethereum.sol"
+  },
+  "contracts": [
+    {
+      "key": "aave-implementation",
+      "address": "0x4295Fe69b3e978Eb511e4558B4407AD871612fCb",
+      "addressBookName": "POOL_IMPL",
+      "role": "implementation",
+      "storage": "aave"
+    },
+    {
+      "key": "aave",
+      "address": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+      "addressBookName": "POOL",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aave-implementation",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "aave-configurator",
+      "address": "0x64b761D848206f447Fe2dd461b0c635Ec39EbB27",
+      "addressBookName": "POOL_CONFIGURATOR",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aave-configurator-implementation",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "aave-configurator-implementation",
+      "address": "0xFF42Ce30054dcE7dc7C1282a9a497aa58eaBCe99",
+      "addressBookName": "POOL_CONFIGURATOR_IMPL",
+      "role": "implementation",
+      "storage": "aave-configurator"
+    },
+    {
+      "key": "aave-lib-flashloan",
+      "address": "0xC27a4d7AC0623B129919786d88714eF16132BEaE",
+      "addressBookName": "FLASHLOAN_LOGIC",
+      "role": "linked library",
+      "storage": "aave"
+    },
+    {
+      "key": "aave-lib-borrow",
+      "address": "0x52Da0ce88202D1542543598D1e1e27F0d344726A",
+      "addressBookName": "BORROW_LOGIC",
+      "role": "linked library",
+      "storage": "aave"
+    },
+    {
+      "key": "aave-lib-liquidation",
+      "address": "0x96D5686812e33Ab509ECCDb38C89d15607B2a413",
+      "addressBookName": "LIQUIDATION_LOGIC",
+      "role": "linked library",
+      "storage": "aave"
+    },
+    {
+      "key": "aave-lib-pool",
+      "address": "0xD70593841C57cbaA04957cc3EAcE95708e48853b",
+      "addressBookName": "POOL_LOGIC",
+      "role": "linked library",
+      "storage": "aave"
+    },
+    {
+      "key": "aave-lib-supply",
+      "address": "0x584C7d8c4cb05304FE5Ac7fbc97f20A10Fb07564",
+      "addressBookName": "SUPPLY_LOGIC",
+      "role": "linked library",
+      "storage": "aave"
+    },
+    {
+      "key": "aave-atoken-implementation",
+      "address": "0xadC45Df3cf1584624C97338BEF33363BF5b97AdA",
+      "addressBookName": "DEFAULT_A_TOKEN_IMPL",
+      "role": "implementation template",
+      "storage": "Per-reserve aToken proxy not selected"
+    },
+    {
+      "key": "aave-vdebt-implementation",
+      "address": "0xb27C52c7f84819e3157993489741cB60786aE330",
+      "addressBookName": "DEFAULT_VARIABLE_DEBT_TOKEN_IMPL",
+      "role": "implementation template",
+      "storage": "Per-reserve variable debt token proxy not selected"
+    },
+    {
+      "key": "aave-addresses-provider",
+      "address": "0x2f39d218133AFaB8F2B819B1066c7E434Ad94E9e",
+      "addressBookName": "POOL_ADDRESSES_PROVIDER",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "aave-acl-manager",
+      "address": "0xc2aaCf6553D20d1e9d78E365AAba8032af9c85b0",
+      "addressBookName": "ACL_MANAGER",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "aave-oracle",
+      "address": "0x54586bE62E3c3580375aE3723C145253060Ca0C2",
+      "addressBookName": "ORACLE",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "aave-data-provider",
+      "address": "0x0a16f2FCC0D44FaE41cc54e079281D84A363bECD",
+      "addressBookName": "AAVE_PROTOCOL_DATA_PROVIDER",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "aave-rewards",
+      "address": "0x8164Cc65827dcFe994AB23944CBC90e0aa80bFcb",
+      "addressBookName": "DEFAULT_INCENTIVES_CONTROLLER",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aave-rewards-implementation",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "aave-rewards-implementation",
+      "address": "0xE7B67F44eA304DD7f6d215b13686637ff64CD2B2",
+      "addressBookName": null,
+      "role": "implementation",
+      "storage": "aave-rewards"
+    },
+    {
+      "key": "aave-collector",
+      "address": "0x464C71f6c2F760DdA6093dCB91C24c39e5d6e18c",
+      "addressBookName": "COLLECTOR",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aave-collector-implementation",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "aave-collector-implementation",
+      "address": "0x83b7Ce402A0E756E901C4A9d1cAfa27cA9572afC",
+      "addressBookName": null,
+      "role": "implementation",
+      "storage": "aave-collector"
+    },
+    {
+      "key": "aave-addresses-provider-registry",
+      "address": "0xbaA999AC55EAce41CcAE355c77809e68Bb345170",
+      "addressBookName": "POOL_ADDRESSES_PROVIDER_REGISTRY",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@aave/core-v3/contracts/protocol/configuration/PoolAddressesProviderRegistry.sol:PoolAddressesProviderRegistry"
+    },
+    {
+      "key": "aave-emission-manager",
+      "address": "0x223d844fc4B006D67c0cDbd39371A9F73f69d974",
+      "addressBookName": "EMISSION_MANAGER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@aave/periphery-v3/contracts/rewards/EmissionManager.sol:EmissionManager"
+    },
+    {
+      "key": "aave-interest-rate-strategy",
+      "address": "0x9ec6F08190DeA04A54f8Afc53Db96134e5E3FdFB",
+      "addressBookName": "WETH_INTEREST_RATE_STRATEGY",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookNames": [
+        "wstETH_INTEREST_RATE_STRATEGY",
+        "WBTC_INTEREST_RATE_STRATEGY",
+        "USDC_INTEREST_RATE_STRATEGY",
+        "DAI_INTEREST_RATE_STRATEGY",
+        "LINK_INTEREST_RATE_STRATEGY",
+        "AAVE_INTEREST_RATE_STRATEGY",
+        "cbETH_INTEREST_RATE_STRATEGY",
+        "USDT_INTEREST_RATE_STRATEGY",
+        "rETH_INTEREST_RATE_STRATEGY",
+        "LUSD_INTEREST_RATE_STRATEGY",
+        "CRV_INTEREST_RATE_STRATEGY",
+        "MKR_INTEREST_RATE_STRATEGY",
+        "SNX_INTEREST_RATE_STRATEGY",
+        "BAL_INTEREST_RATE_STRATEGY",
+        "UNI_INTEREST_RATE_STRATEGY",
+        "LDO_INTEREST_RATE_STRATEGY",
+        "ENS_INTEREST_RATE_STRATEGY",
+        "ONE_INCH_INTEREST_RATE_STRATEGY",
+        "FRAX_INTEREST_RATE_STRATEGY",
+        "GHO_INTEREST_RATE_STRATEGY",
+        "RPL_INTEREST_RATE_STRATEGY",
+        "sDAI_INTEREST_RATE_STRATEGY",
+        "STG_INTEREST_RATE_STRATEGY",
+        "KNC_INTEREST_RATE_STRATEGY",
+        "FXS_INTEREST_RATE_STRATEGY",
+        "crvUSD_INTEREST_RATE_STRATEGY",
+        "PYUSD_INTEREST_RATE_STRATEGY",
+        "weETH_INTEREST_RATE_STRATEGY",
+        "osETH_INTEREST_RATE_STRATEGY",
+        "USDe_INTEREST_RATE_STRATEGY",
+        "ETHx_INTEREST_RATE_STRATEGY",
+        "sUSDe_INTEREST_RATE_STRATEGY",
+        "tBTC_INTEREST_RATE_STRATEGY",
+        "cbBTC_INTEREST_RATE_STRATEGY",
+        "USDS_INTEREST_RATE_STRATEGY",
+        "rsETH_INTEREST_RATE_STRATEGY",
+        "LBTC_INTEREST_RATE_STRATEGY",
+        "eBTC_INTEREST_RATE_STRATEGY",
+        "RLUSD_INTEREST_RATE_STRATEGY",
+        "PT_eUSDE_29MAY2025_INTEREST_RATE_STRATEGY",
+        "PT_sUSDE_31JUL2025_INTEREST_RATE_STRATEGY",
+        "USDtb_INTEREST_RATE_STRATEGY",
+        "PT_USDe_31JUL2025_INTEREST_RATE_STRATEGY",
+        "PT_eUSDE_14AUG2025_INTEREST_RATE_STRATEGY",
+        "eUSDe_INTEREST_RATE_STRATEGY",
+        "FBTC_INTEREST_RATE_STRATEGY",
+        "EURC_INTEREST_RATE_STRATEGY",
+        "PT_sUSDE_25SEP2025_INTEREST_RATE_STRATEGY",
+        "PT_USDe_25SEP2025_INTEREST_RATE_STRATEGY",
+        "tETH_INTEREST_RATE_STRATEGY",
+        "ezETH_INTEREST_RATE_STRATEGY",
+        "XAUt_INTEREST_RATE_STRATEGY",
+        "PT_sUSDE_27NOV2025_INTEREST_RATE_STRATEGY",
+        "PT_USDe_27NOV2025_INTEREST_RATE_STRATEGY",
+        "PT_USDe_5FEB2026_INTEREST_RATE_STRATEGY",
+        "PT_sUSDE_5FEB2026_INTEREST_RATE_STRATEGY",
+        "mUSD_INTEREST_RATE_STRATEGY",
+        "syrupUSDT_INTEREST_RATE_STRATEGY",
+        "USDG_INTEREST_RATE_STRATEGY",
+        "PT_USDe_7MAY2026_INTEREST_RATE_STRATEGY",
+        "PT_sUSDE_7MAY2026_INTEREST_RATE_STRATEGY",
+        "PT_srUSDe_2APR2026_INTEREST_RATE_STRATEGY",
+        "BTCb_INTEREST_RATE_STRATEGY",
+        "PT_srUSDe_25JUN2026_INTEREST_RATE_STRATEGY",
+        "PT_USDG_28MAY2026_INTEREST_RATE_STRATEGY",
+        "PT_srUSDe_22OCT2026_INTEREST_RATE_STRATEGY",
+        "cirBTC_INTEREST_RATE_STRATEGY"
+      ],
+      "routingNote": "One DefaultReserveInterestRateStrategyV2 shared by every reserve: all 68 *_INTEREST_RATE_STRATEGY constants name this address, and the Pool reads it from RESERVE_INTEREST_RATE_STRATEGY(). Per-reserve rate parameters are kept in this contract, keyed by reserve.",
+      "compilationTarget": "lib/aave-helpers/lib/aave-address-book/lib/aave-v3-origin/src/contracts/misc/DefaultReserveInterestRateStrategyV2.sol:DefaultReserveInterestRateStrategyV2"
+    },
+    {
+      "key": "aave-atoken-aave-implementation",
+      "address": "0x38769a7DA85429aC9d61167FdFECCaAE8AA11766",
+      "role": "implementation template",
+      "storage": "Per-reserve aToken proxy (aAAVE) not selected",
+      "compilationTarget": "lib/aave-v3-origin/src/contracts/instances/ATokenWithDelegationInstance.sol:ATokenWithDelegationInstance"
+    },
+    {
+      "key": "aave-vdebt-gho-implementation",
+      "address": "0xC4BeA6FF17879E27F266909397E5e0Ad3d301946",
+      "role": "implementation template",
+      "storage": "Per-reserve variable debt token proxy (vGHO) not selected",
+      "compilationTarget": "lib/aave-v3-origin/src/contracts/instances/VariableDebtTokenMainnetInstanceGHO.sol:VariableDebtTokenMainnetInstanceGHO"
+    },
+    {
+      "key": "aave-delegation-aware-atoken",
+      "address": "0x21714092D90c7265F52fdfDae068EC11a23C6248",
+      "addressBookName": "DELEGATION_AWARE_A_TOKEN_IMPL_REV_1",
+      "role": "direct contract",
+      "storage": "aToken implementation template (revision 1); no reserve proxy uses it at the pinned block",
+      "routingNote": "Legacy aToken implementation template listed in the address book. At the pinned block no reserve aToken proxy names it in its EIP-1967 slot (see the reserve-token proxy classes).",
+      "compilationTarget": "lib/aave-address-book/lib/aave-v3-core/contracts/protocol/tokenization/DelegationAwareAToken.sol:DelegationAwareAToken"
+    },
+    {
+      "key": "aave-reserve-token-proxy-1",
+      "address": "0x98C23E9d8f34FEFb1B7BD6a91B7FF122F4e16F5c",
+      "addressBookName": "USDC_A_TOKEN",
+      "role": "proxy class",
+      "storage": "Per-reserve token storage; the sample instance is not a selected reserve",
+      "proxyOf": "aave-atoken-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "aave-atoken-implementation",
+        "aave-atoken-aave-implementation",
+        "aave-vdebt-implementation",
+        "aave-vdebt-gho-implementation"
+      ],
+      "sampleNote": "Runtime variant 1 of the reserve-token proxy (InitializableImmutableAdminUpgradeabilityProxy, 0.8.10 (aave-v3-core) build). Sample: the USDC_A_TOKEN proxy. aTokens and variable debt tokens of a reserve use the same proxy code; the PoolConfigurator deployed each one when the reserve was listed.",
+      "instances": {
+        "enumeration": "reserve-tokens"
+      },
+      "compilationTarget": "@aave/core-v3/contracts/protocol/libraries/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aave-reserve-token-proxy-2",
+      "address": "0x10Ac93971cdb1F5c778144084242374473c350Da",
+      "addressBookName": "tBTC_A_TOKEN",
+      "role": "proxy class",
+      "storage": "Per-reserve token storage; the sample instance is not a selected reserve",
+      "proxyOf": "aave-atoken-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "aave-atoken-implementation",
+        "aave-atoken-aave-implementation",
+        "aave-vdebt-implementation",
+        "aave-vdebt-gho-implementation"
+      ],
+      "sampleNote": "Runtime variant 2 of the reserve-token proxy (InitializableImmutableAdminUpgradeabilityProxy, 0.8.19 build). Sample: the tBTC_A_TOKEN proxy. aTokens and variable debt tokens of a reserve use the same proxy code; the PoolConfigurator deployed each one when the reserve was listed.",
+      "instances": {
+        "enumeration": "reserve-tokens"
+      },
+      "compilationTarget": "src/core/contracts/protocol/libraries/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aave-reserve-token-proxy-3",
+      "address": "0x2D62109243b87C4bA3EE7bA1D91B0dD0A074d7b1",
+      "addressBookName": "rsETH_A_TOKEN",
+      "role": "proxy class",
+      "storage": "Per-reserve token storage; the sample instance is not a selected reserve",
+      "proxyOf": "aave-atoken-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "aave-atoken-implementation",
+        "aave-atoken-aave-implementation",
+        "aave-vdebt-implementation",
+        "aave-vdebt-gho-implementation"
+      ],
+      "sampleNote": "Runtime variant 3 of the reserve-token proxy (InitializableImmutableAdminUpgradeabilityProxy, 0.8.20 build). Sample: the rsETH_A_TOKEN proxy. aTokens and variable debt tokens of a reserve use the same proxy code; the PoolConfigurator deployed each one when the reserve was listed.",
+      "instances": {
+        "enumeration": "reserve-tokens"
+      },
+      "compilationTarget": "src/contracts/misc/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aave-reserve-token-proxy-4",
+      "address": "0xFa82580c16A31D0c1bC632A36F82e83EfEF3Eec0",
+      "addressBookName": "RLUSD_A_TOKEN",
+      "role": "proxy class",
+      "storage": "Per-reserve token storage; the sample instance is not a selected reserve",
+      "proxyOf": "aave-atoken-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "aave-atoken-implementation",
+        "aave-atoken-aave-implementation",
+        "aave-vdebt-implementation",
+        "aave-vdebt-gho-implementation"
+      ],
+      "sampleNote": "Runtime variant 4 of the reserve-token proxy (InitializableImmutableAdminUpgradeabilityProxy, 0.8.20/0.8.22 build). Sample: the RLUSD_A_TOKEN proxy. aTokens and variable debt tokens of a reserve use the same proxy code; the PoolConfigurator deployed each one when the reserve was listed.",
+      "instances": {
+        "enumeration": "reserve-tokens"
+      },
+      "compilationTarget": "src/contracts/misc/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aave-reserve-token-proxy-5",
+      "address": "0x481a2acf3A72ffDc602A9541896Ca1DB87f86cf7",
+      "addressBookName": "tETH_A_TOKEN",
+      "role": "proxy class",
+      "storage": "Per-reserve token storage; the sample instance is not a selected reserve",
+      "proxyOf": "aave-atoken-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "aave-atoken-implementation",
+        "aave-atoken-aave-implementation",
+        "aave-vdebt-implementation",
+        "aave-vdebt-gho-implementation"
+      ],
+      "sampleNote": "Runtime variant 5 of the reserve-token proxy (InitializableImmutableAdminUpgradeabilityProxy, 0.8.27 build). Sample: the tETH_A_TOKEN proxy. aTokens and variable debt tokens of a reserve use the same proxy code; the PoolConfigurator deployed each one when the reserve was listed.",
+      "instances": {
+        "enumeration": "reserve-tokens"
+      },
+      "compilationTarget": "src/contracts/misc/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aave-reserve-token-proxy-6",
+      "address": "0x0914FC8025D04739AA9BF2FA6c454DB159E78e35",
+      "addressBookName": "cirBTC_A_TOKEN",
+      "role": "proxy class",
+      "storage": "Per-reserve token storage; the sample instance is not a selected reserve",
+      "proxyOf": "aave-atoken-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "aave-atoken-implementation",
+        "aave-atoken-aave-implementation",
+        "aave-vdebt-implementation",
+        "aave-vdebt-gho-implementation"
+      ],
+      "sampleNote": "Runtime variant 6 of the reserve-token proxy (InitializableImmutableAdminUpgradeabilityProxy, 0.8.27 build (second variant)). Sample: the cirBTC_A_TOKEN proxy. aTokens and variable debt tokens of a reserve use the same proxy code; the PoolConfigurator deployed each one when the reserve was listed.",
+      "instances": {
+        "enumeration": "reserve-tokens"
+      },
+      "compilationTarget": "src/contracts/misc/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aave-weth-gateway",
+      "address": "0xd01607c3C5eCABa394D8be377a08590149325722",
+      "addressBookName": "WETH_GATEWAY",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-origin/src/contracts/helpers/WrappedTokenGatewayV3.sol:WrappedTokenGatewayV3"
+    },
+    {
+      "key": "aave-wallet-balance-provider",
+      "address": "0xC7be5307ba715ce89b152f3Df0658295b3dbA8E2",
+      "addressBookName": "WALLET_BALANCE_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@aave/periphery-v3/contracts/misc/WalletBalanceProvider.sol:WalletBalanceProvider"
+    },
+    {
+      "key": "aave-ui-pool-data-provider",
+      "address": "0x2dAd8162A989cd99D673dE4425Bb2298Db1E1aA2",
+      "addressBookName": "UI_POOL_DATA_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/helpers/UiPoolDataProviderV3.sol:UiPoolDataProviderV3"
+    },
+    {
+      "key": "aave-ui-incentive-data-provider",
+      "address": "0xe3dFf4052F0bF6134ACb73bEaE8fe2317d71F047",
+      "addressBookName": "UI_INCENTIVE_DATA_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/helpers/UiIncentiveDataProviderV3.sol:UiIncentiveDataProviderV3"
+    },
+    {
+      "key": "aave-config-engine",
+      "address": "0xEaFAeFa93c6aaBd5ab7E76F4c37Aebe9da1e8318",
+      "addressBookName": "CONFIG_ENGINE",
+      "role": "direct contract",
+      "storage": "Governance payload storage (DELEGATECALL)",
+      "compilationTarget": "lib/aave-v3-origin-private/src/contracts/extensions/v3-config-engine/AaveV3ConfigEngine.sol:AaveV3ConfigEngine",
+      "routingNote": "Called by DELEGATECALL from governance payloads (AaveV3Payload): its functions run in the payload executor's context."
+    },
+    {
+      "key": "aave-paraswap-debt-swap-adapter",
+      "address": "0xd7852E139a7097E119623de0751AE53a61efb442",
+      "addressBookName": "DEBT_SWAP_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/ParaSwapDebtSwapAdapterV3GHO.sol:ParaSwapDebtSwapAdapterV3GHO"
+    },
+    {
+      "key": "aave-paraswap-liquidity-swap-adapter",
+      "address": "0xADC0A53095A0af87F3aa29FE0715B5c28016364e",
+      "addressBookName": "SWAP_COLLATERAL_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@aave/periphery-v3/contracts/adapters/paraswap/ParaSwapLiquiditySwapAdapter.sol:ParaSwapLiquiditySwapAdapter"
+    },
+    {
+      "key": "aave-paraswap-repay-adapter",
+      "address": "0x35bb522b102326ea3F1141661dF4626C87000e3E",
+      "addressBookName": "REPAY_WITH_COLLATERAL_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/periphery/contracts/adapters/paraswap/ParaSwapRepayAdapter.sol:ParaSwapRepayAdapter"
+    },
+    {
+      "key": "aave-paraswap-withdraw-swap-adapter",
+      "address": "0x78F8Bd884C3D738B74B420540659c82f392820e0",
+      "addressBookName": "WITHDRAW_SWAP_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@aave/periphery-v3/contracts/adapters/paraswap/ParaSwapWithdrawSwapAdapter.sol:ParaSwapWithdrawSwapAdapter"
+    },
+    {
+      "key": "aave-savings-dai-token-wrapper",
+      "address": "0xE28E2c8d240dd5eBd0adcab86fbD79df7a052034",
+      "addressBookName": "SAVINGS_DAI_TOKEN_WRAPPER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SavingsDaiTokenWrapper.sol:SavingsDaiTokenWrapper"
+    },
+    {
+      "key": "aave-stata-factory",
+      "address": "0xCb0b5cA20b6C5C02A9A3B2cE433650768eD2974F",
+      "addressBookName": "STATA_FACTORY",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aave-stata-factory-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/contracts/transparent-proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy"
+    },
+    {
+      "key": "aave-stata-factory-implementation",
+      "address": "0xCA0c72800781Ef209719a84E6933bF27e36AD55E",
+      "role": "implementation",
+      "storage": "aave-stata-factory",
+      "compilationTarget": "src/contracts/extensions/stata-token/StataTokenFactory.sol:StataTokenFactory"
+    },
+    {
+      "key": "aave-stata-token-implementation",
+      "address": "0x487c2C53c0866F0A73ae317bD1A28F63ADcD9aD1",
+      "role": "implementation template",
+      "storage": "Per-reserve StataTokenV2 proxy not selected",
+      "compilationTarget": "src/contracts/extensions/stata-token/StataTokenV2.sol:StataTokenV2"
+    },
+    {
+      "key": "aave-stata-token-proxy",
+      "address": "0xD4fa2D31b7968E448877f69A96DE69f5de8cD23E",
+      "addressBookName": "USDC_STATA_TOKEN",
+      "role": "proxy class",
+      "storage": "Per-reserve StataTokenV2 storage; the sample instance is not a selected reserve",
+      "proxyOf": "aave-stata-token-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "aave-stata-token-implementation"
+      ],
+      "sampleNote": "Sample: the USDC StataTokenV2 proxy (TransparentUpgradeableProxy created by the StataTokenFactory).",
+      "instances": {
+        "enumeration": "stata-tokens"
+      },
+      "compilationTarget": "src/contracts/transparent-proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy"
+    },
+    {
+      "key": "aave-legacy-static-a-token-factory",
+      "address": "0x411D79b8cC43384FDE66CaBf9b6a17180c842511",
+      "addressBookName": "LEGACY_STATIC_A_TOKEN_FACTORY",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aave-legacy-static-a-token-factory-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "src/contracts/transparent-proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy"
+    },
+    {
+      "key": "aave-legacy-static-a-token-factory-implementation",
+      "address": "0x7a68e572eFE159753813eB86A8c84157d684bda2",
+      "role": "implementation",
+      "storage": "aave-legacy-static-a-token-factory",
+      "compilationTarget": "src/StaticATokenFactory.sol:StaticATokenFactory"
+    },
+    {
+      "key": "aave-legacy-static-a-token-implementation",
+      "address": "0xF487B5787f79e2284BA755F094F1F8fEB17B5E79",
+      "role": "implementation template",
+      "storage": "Per-reserve legacy static aToken proxy not selected",
+      "compilationTarget": "src/StaticATokenLM.sol:StaticATokenLM"
+    },
+    {
+      "key": "aave-legacy-static-a-token-proxy",
+      "address": "0x73edDFa87C71ADdC275c2b9890f5c3a8480bC9E6",
+      "addressBookName": "USDC_STATIC_A_TOKEN",
+      "role": "proxy class",
+      "storage": "Per-reserve StaticATokenLM storage; the sample instance is not a selected reserve",
+      "proxyOf": "aave-legacy-static-a-token-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "aave-legacy-static-a-token-implementation"
+      ],
+      "sampleNote": "Sample: the USDC legacy static aToken proxy (TransparentUpgradeableProxy created by the StaticATokenFactory).",
+      "instances": {
+        "enumeration": "static-a-tokens"
+      },
+      "compilationTarget": "src/contracts/transparent-proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy"
+    },
+    {
+      "key": "aave-cow-adapter-factory",
+      "address": "0xD2CC30cB0e77B80a34b879ccB6da67799e4ecD83",
+      "addressBookName": "COW_ADAPTER_FACTORY",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aave-cow-adapter-factory-implementation",
+      "proxyKind": "eip1967",
+      "sourceRegistry": "blockscout",
+      "compilationTarget": "lib/solidity-utils/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy"
+    },
+    {
+      "key": "aave-cow-adapter-factory-implementation",
+      "address": "0xDe33AFe502c8582C706d669a6808E6d24c15742d",
+      "role": "implementation",
+      "storage": "aave-cow-adapter-factory",
+      "compilationTarget": "src/factories/v3/AaveV3AdapterV3Factory.sol:AaveV3AdapterV3Factory"
+    },
+    {
+      "key": "aave-cow-collateral-swap-adapter",
+      "address": "0xa1138627412212e53C208e220696f14b0185a82c",
+      "addressBookName": "COW_COLLATERAL_SWAP_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Adapter implementation: the CoW adapter factory deploys per-order clones of it (OpenZeppelin Clones). The clones are not enumerated; this entry is the implementation code.",
+      "compilationTarget": "src/adapters/v3/CollateralSwapAaveV3Adapter.sol:CollateralSwapAaveV3Adapter"
+    },
+    {
+      "key": "aave-cow-debt-swap-adapter",
+      "address": "0xC898f87b572018ED25F501FFD620894a32dCa1AC",
+      "addressBookName": "COW_DEBT_SWAP_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Adapter implementation: the CoW adapter factory deploys per-order clones of it (OpenZeppelin Clones). The clones are not enumerated; this entry is the implementation code.",
+      "compilationTarget": "src/adapters/v3/DebtSwapAaveV3Adapter.sol:DebtSwapAaveV3Adapter"
+    },
+    {
+      "key": "aave-cow-repay-with-collateral-adapter",
+      "address": "0x4AE46995af9ED4f4EdFC6FF1523b114EE4D7053a",
+      "addressBookName": "COW_REPAY_WITH_COLLATERAL_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Adapter implementation: the CoW adapter factory deploys per-order clones of it (OpenZeppelin Clones). The clones are not enumerated; this entry is the implementation code.",
+      "compilationTarget": "src/adapters/v3/RepayWithCollateralAaveV3Adapter.sol:RepayWithCollateralAaveV3Adapter"
+    },
+    {
+      "key": "aave-cow-leverage-adapter",
+      "address": "0xaEE8B0666BF8a584e9D67bFaa65007E74c70b26a",
+      "addressBookName": "COW_LEVERAGE_ADAPTER",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Adapter implementation: the CoW adapter factory deploys per-order clones of it (OpenZeppelin Clones). The clones are not enumerated; this entry is the implementation code.",
+      "compilationTarget": "src/adapters/v3/LeverageAaveV3Adapter.sol:LeverageAaveV3Adapter"
+    },
+    {
+      "key": "aave-dust-bin",
+      "address": "0x31a0Ba3C2242a095dBF58A7C53751eCBd27dBA9b",
+      "addressBookName": "DUST_BIN",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aave-dust-bin-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/solidity-utils/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy"
+    },
+    {
+      "key": "aave-dust-bin-implementation",
+      "address": "0x66296a4130609bDf32e699c2D821F745B8132f2F",
+      "role": "implementation",
+      "storage": "aave-dust-bin",
+      "compilationTarget": "src/deployments/contracts/procedures/AaveV3DefaultRateStrategyProcedure.sol:AaveV3DefaultRateStrategyProcedure"
+    },
+    {
+      "key": "aave-gho-token",
+      "address": "0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f",
+      "addressBookName": "GHO_UNDERLYING",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/gho-core/src/contracts/gho/GhoToken.sol:GhoToken"
+    },
+    {
+      "key": "aave-gho-direct-minter",
+      "address": "0x5513224daaEABCa31af5280727878d52097afA05",
+      "addressBookName": "GHO_DIRECT_MINTER",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aave-gho-direct-minter-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/solidity-utils/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy"
+    },
+    {
+      "key": "aave-gho-direct-minter-implementation",
+      "address": "0xE4C958dE49303c9be571E00582CF9454586dE76F",
+      "role": "implementation",
+      "storage": "aave-gho-direct-minter",
+      "compilationTarget": "lib/GhoDirectMinter/src/GhoDirectMinter.sol:GhoDirectMinter"
+    },
+    {
+      "key": "aave-aave-token",
+      "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+      "addressBookName": "AAVE_UNDERLYING",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "aave-aave-token-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "contracts/open-zeppelin/InitializableAdminUpgradeabilityProxy.sol:InitializableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "aave-aave-token-implementation",
+      "address": "0x5D4Aa78B08Bc7C530e21bf7447988b1Be7991322",
+      "role": "implementation",
+      "storage": "aave-aave-token",
+      "compilationTarget": "src/AaveTokenV3.sol:AaveTokenV3"
+    },
+    {
+      "key": "aave-acl-admin-executor",
+      "address": "0x5300A1a15135EA4dc7aD5a167152C01EFc9b192A",
+      "addressBookName": "ACL_ADMIN",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/payloads/Executor.sol:Executor"
+    },
+    {
+      "key": "aave-risk-steward",
+      "address": "0x13a9CC64344b02bACC5AD9Cf38B5711F1B9ec3d4",
+      "addressBookName": "RISK_STEWARD",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/RiskSteward.sol:RiskSteward"
+    },
+    {
+      "key": "aave-clinic-steward",
+      "address": "0xf00E2de0E78DFf055A92AD4719a179CE275b6Ef7",
+      "addressBookName": "CLINIC_STEWARD",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/maintenance/ClinicSteward.sol:ClinicSteward"
+    },
+    {
+      "key": "aave-svr-steward",
+      "address": "0x8b493f416F5F7933cC146b1899c069F2361cad60",
+      "addressBookName": "SVR_STEWARD",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/risk/SvrOracleSteward.sol:SvrOracleSteward"
+    },
+    {
+      "key": "aave-pool-exposure-steward",
+      "address": "0x22aC12a6937BBBC0a301AF9154d08EaD95673122",
+      "addressBookName": "POOL_EXPOSURE_STEWARD",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/PoolExposureSteward.sol:PoolExposureSteward"
+    },
+    {
+      "key": "aave-edge-risk-oracle",
+      "address": "0x7ABB46C690C52E919687D19ebF89C81A6136C1F2",
+      "addressBookName": "EDGE_RISK_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/RiskOracle.sol:RiskOracle"
+    },
+    {
+      "key": "aave-edge-risk-steward-emode",
+      "address": "0xf721bE7AA57a987F3e4D05DAc6fcb5aBF9F7cE9A",
+      "addressBookName": "EDGE_RISK_STEWARD_PENDLE_EMODE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/EdgeRiskStewardEMode.sol:EdgeRiskStewardEMode"
+    },
+    {
+      "key": "aave-edge-risk-steward-discount-rate",
+      "address": "0x9F76954f5b55B4908d178f31C07F9537AC8328E7",
+      "addressBookName": "EDGE_RISK_STEWARD_DISCOUNT_RATE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/EdgeRiskStewardDiscountRate.sol:EdgeRiskStewardDiscountRate"
+    },
+    {
+      "key": "aave-edge-risk-steward-rates",
+      "address": "0x80CFd14236409107c220d1D0a3dE845b48fdcDfc",
+      "addressBookName": "EDGE_RISK_STEWARD_RATES",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/EdgeRiskStewardRates.sol:EdgeRiskStewardRates"
+    },
+    {
+      "key": "aave-edge-injector-emode",
+      "address": "0x83ab600cE8a61b43e1757b89C0589928f765c1C4",
+      "addressBookName": "EDGE_INJECTOR_PENDLE_EMODE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/AaveStewardInjectorEMode.sol:AaveStewardInjectorEMode"
+    },
+    {
+      "key": "aave-edge-injector-discount-rate",
+      "address": "0x15885A83936EB943e98EeFFb91e9A49040d93993",
+      "addressBookName": "EDGE_INJECTOR_DISCOUNT_RATE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/AaveStewardInjectorDiscountRate.sol:AaveStewardInjectorDiscountRate"
+    },
+    {
+      "key": "aave-edge-injector-rates",
+      "address": "0x74dc6321A338420238CBD77abA5fEa8679393A66",
+      "addressBookName": "EDGE_INJECTOR_RATES",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/contracts/AaveStewardInjectorRates.sol:AaveStewardInjectorRates"
+    },
+    {
+      "key": "aave-collector-swap-steward",
+      "address": "0xb7D402138Cb01BfE97d95181C849379d6AD14d19",
+      "addressBookName": "COLLECTOR_SWAP_STEWARD",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/finance/MainnetSwapSteward.sol:MainnetSwapSteward"
+    },
+    {
+      "key": "aave-feed-wbtc",
+      "address": "0xDaa4B74C6bAc4e25188e64ebc68DB5050b690cAc",
+      "addressBookName": "WBTC_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "lib/cl-synchronicity-price-adapter/src/contracts/CLSynchronicityPriceAdapterPegToBase.sol:CLSynchronicityPriceAdapterPegToBase"
+    },
+    {
+      "key": "aave-feed-ldo",
+      "address": "0xb01e6C9af83879B8e06a092f0DD94309c0D497E4",
+      "addressBookName": "LDO_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/CLSynchronicityPriceAdapterPegToBase.sol:CLSynchronicityPriceAdapterPegToBase"
+    },
+    {
+      "key": "aave-feed-gho",
+      "address": "0xD110cac5d8682A3b045D5524a9903E031d70FCCd",
+      "addressBookName": "GHO_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "lib/gho-core/src/contracts/facilitators/aave/oracle/GhoOracle.sol:GhoOracle"
+    },
+    {
+      "key": "aave-feed-pendle-a",
+      "address": "0x5292AB3292D076271f853Ed8e05e61cc02F0A2C6",
+      "addressBookName": "PT_eUSDE_29MAY2025_ORACLE",
+      "role": "deployment class",
+      "storage": "self",
+      "sameSource": [
+        {
+          "address": "0x759B9B72700A129CD7AD8e53F9c99cb48Fd57105",
+          "addressBookNames": [
+            "PT_sUSDE_31JUL2025_ORACLE"
+          ]
+        },
+        {
+          "address": "0x6b99e86B48Fee533B7Bee602e7959f024051Eca0",
+          "addressBookNames": [
+            "PT_USDe_31JUL2025_ORACLE"
+          ]
+        },
+        {
+          "address": "0x03f9bA9A897241985c1f12bCe97fAC1B0bd4a7A7",
+          "addressBookNames": [
+            "PT_eUSDE_14AUG2025_ORACLE"
+          ]
+        },
+        {
+          "address": "0x7585693910f39df4959912B27D09EAEef06C1a93",
+          "addressBookNames": [
+            "PT_sUSDE_25SEP2025_ORACLE"
+          ]
+        }
+      ],
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset). The same verified source, compiler and settings are deployed at 5 addresses with different constructor arguments; this entry is the PT_eUSDE_29MAY2025_ORACLE deployment.",
+      "compilationTarget": "src/contracts/PendlePriceCapAdapter.sol:PendlePriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-pendle-b",
+      "address": "0x8B17C02d22EE7D6B8D6829ceB710A458de41E84a",
+      "addressBookName": "PT_USDe_25SEP2025_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/PendlePriceCapAdapter.sol:PendlePriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-pendle-c",
+      "address": "0x6A196A7B498C4EFBFEfB55364106EC80CceF0C3F",
+      "addressBookName": "PT_USDe_27NOV2025_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/PendlePriceCapAdapter.sol:PendlePriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-pendle-d",
+      "address": "0xB539C6C0fc36ff1572B13ACec343B854937db576",
+      "addressBookName": "PT_srUSDe_2APR2026_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/PendlePriceCapAdapter.sol:PendlePriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-pendle-e",
+      "address": "0xc35D319FA5FEc2BBE0eB4d0a826465b60f821F81",
+      "addressBookName": "PT_USDe_5FEB2026_ORACLE",
+      "role": "deployment class",
+      "storage": "self",
+      "sameSource": [
+        {
+          "address": "0x4e89f87F24C13819bBDDb56f99b38746C91677D8",
+          "addressBookNames": [
+            "PT_sUSDE_5FEB2026_ORACLE"
+          ]
+        }
+      ],
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset). The same verified source, compiler and settings are deployed at 2 addresses with different constructor arguments; this entry is the PT_USDe_5FEB2026_ORACLE deployment.",
+      "compilationTarget": "src/contracts/PendlePriceCapAdapter.sol:PendlePriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-pendle-f",
+      "address": "0x8B8B73598a2c4b1de6d3b075618434CfC4826632",
+      "addressBookName": "PT_sUSDE_27NOV2025_ORACLE",
+      "role": "deployment class",
+      "storage": "self",
+      "sameSource": [
+        {
+          "address": "0x0a72df02CE3E4185b6CEDf561f0AE651E9BeE235",
+          "addressBookNames": [
+            "PT_USDe_7MAY2026_ORACLE"
+          ]
+        },
+        {
+          "address": "0xa0dc0249c32fa79e8B9b17c735908a60b1141B40",
+          "addressBookNames": [
+            "PT_sUSDE_7MAY2026_ORACLE"
+          ]
+        },
+        {
+          "address": "0x9f336eB940730596548C342A8BF1fC530B10cc96",
+          "addressBookNames": [
+            "PT_srUSDe_25JUN2026_ORACLE"
+          ]
+        },
+        {
+          "address": "0xBD1bc41479D0b58167584980fE57fDA913d4fB73",
+          "addressBookNames": [
+            "PT_srUSDe_22OCT2026_ORACLE"
+          ]
+        }
+      ],
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset). The same verified source, compiler and settings are deployed at 5 addresses with different constructor arguments; this entry is the PT_sUSDE_27NOV2025_ORACLE deployment.",
+      "compilationTarget": "src/contracts/PendlePriceCapAdapter.sol:PendlePriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-stable-a",
+      "address": "0x3f73F03aa83B2A48ed27E964eD0fDb590332095B",
+      "addressBookName": "USDC_ORACLE",
+      "role": "deployment class",
+      "storage": "self",
+      "sameSource": [
+        {
+          "address": "0xf0eaC18E908B34770FDEe46d069c846bDa866759",
+          "addressBookNames": [
+            "RLUSD_ORACLE"
+          ]
+        }
+      ],
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset). The same verified source, compiler and settings are deployed at 2 addresses with different constructor arguments; this entry is the USDC_ORACLE deployment.",
+      "compilationTarget": "src/contracts/PriceCapAdapterStable.sol:PriceCapAdapterStable"
+    },
+    {
+      "key": "aave-feed-stable-b",
+      "address": "0x5c66322CA59bB61e867B28195576DbD8dA4b08dE",
+      "addressBookName": "DAI_ORACLE",
+      "role": "deployment class",
+      "storage": "self",
+      "sameSource": [
+        {
+          "address": "0x260326c220E469358846b187eE53328303Efe19C",
+          "addressBookNames": [
+            "USDT_ORACLE"
+          ]
+        },
+        {
+          "address": "0x9Dc30dc58c72f5B669aEa01d02A2e4da194eE893",
+          "addressBookNames": [
+            "crvUSD_ORACLE"
+          ]
+        },
+        {
+          "address": "0x36964C0579D02E0a5AaAb89E24Cf8d7CDF3549EE",
+          "addressBookNames": [
+            "PYUSD_ORACLE"
+          ]
+        }
+      ],
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset). The same verified source, compiler and settings are deployed at 4 addresses with different constructor arguments; this entry is the DAI_ORACLE deployment.",
+      "compilationTarget": "src/contracts/PriceCapAdapterStable.sol:PriceCapAdapterStable"
+    },
+    {
+      "key": "aave-feed-usds",
+      "address": "0x94C7FD62fd0506e71d8142E9D36687fC72A86B02",
+      "addressBookName": "USDS_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/PriceCapAdapterStable.sol:PriceCapAdapterStable"
+    },
+    {
+      "key": "aave-feed-usde",
+      "address": "0xC26D4a1c46d884cfF6dE9800B6aE7A8Cf48B4Ff8",
+      "addressBookName": "USDe_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/PriceCapAdapterStable.sol:PriceCapAdapterStable"
+    },
+    {
+      "key": "aave-feed-usdg",
+      "address": "0x83D20dEEdcd4aC1313496c8CBcAad0fa298c0CE4",
+      "addressBookName": "USDG_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "addressBookNames": [
+        "PT_USDG_28MAY2026_ORACLE"
+      ],
+      "compilationTarget": "src/contracts/PriceCapAdapterStable.sol:PriceCapAdapterStable"
+    },
+    {
+      "key": "aave-feed-cbeth",
+      "address": "0x889399C34461b25d70d43931e6cE9E40280E617B",
+      "addressBookName": "cbETH_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/CbETHPriceCapAdapter.sol:CbETHPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-ebtc",
+      "address": "0x03bB418e89B75407585f8198178f253DA3216218",
+      "addressBookName": "eBTC_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/EBTCPriceCapAdapter.sol:EBTCPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-eusde",
+      "address": "0xc7Ad695ac0ae38Ae308640897E51468977A862a2",
+      "addressBookName": "eUSDe_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/EUSDePriceCapAdapter.sol:EUSDePriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-ethx",
+      "address": "0xd7b163B671f8cE9379DF8Ff7F75fA72Ccec1841c",
+      "addressBookName": "ETHx_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/EthXPriceCapAdapter.sol:EthXPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-ezeth",
+      "address": "0xF3d49021fF3bbBFDfC1992A4b09E5D1d141D044C",
+      "addressBookName": "ezETH_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/EzETHPriceCapAdapter.sol:EzETHPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-lbtc",
+      "address": "0xf8c04B50499872A5B5137219DEc0F791f7f620D0",
+      "addressBookName": "LBTC_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/LBTCPriceCapAdapter.sol:LBTCPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-oseth",
+      "address": "0x2b86D519eF34f8Adfc9349CDeA17c09Aa9dB60E2",
+      "addressBookName": "osETH_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/OsETHPriceCapAdapter.sol:OsETHPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-reth",
+      "address": "0x6929706c42d637DF5Ebf7F0BcfF2aF47F84Ea69D",
+      "addressBookName": "rETH_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/RETHPriceCapAdapter.sol:RETHPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-rseth",
+      "address": "0x7292C95A5f6A501a9c4B34f6393e221F2A0139c3",
+      "addressBookName": "rsETH_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/RsETHPriceCapAdapter.sol:RsETHPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-syrupusdt",
+      "address": "0x982aC260B5a4e5bCAb6A437e79168390cFbDe70D",
+      "addressBookName": "syrupUSDT_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/SyrupUSDTPriceCapAdapter.sol:SyrupUSDTPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-teth",
+      "address": "0x85968026294b8f8Fb86d6bF3Cda079f9376aD05A",
+      "addressBookName": "tETH_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/TETHPriceCapAdapter.sol:TETHPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-weeth",
+      "address": "0x87625393534d5C102cADB66D37201dF24cc26d4C",
+      "addressBookName": "weETH_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/WeETHPriceCapAdapter.sol:WeETHPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-wsteth",
+      "address": "0xe1D97bF61901B075E9626c8A2340a7De385861Ef",
+      "addressBookName": "wstETH_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/WstETHPriceCapAdapter.sol:WstETHPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-susde",
+      "address": "0x42bc86f2f08419280a99d8fbEa4672e7c30a86ec",
+      "addressBookName": "sUSDe_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/lst-adapters/SUSDePriceCapAdapter.sol:SUSDePriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-sdai",
+      "address": "0xf83B85205241c3BCCA0a09D32FaE65c16e0CF236",
+      "addressBookName": "sDAI_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "sourceRegistry": "blockscout",
+      "compilationTarget": "src/contracts/lst-adapters/sDAIMainnetPriceCapAdapter.sol:sDAIMainnetPriceCapAdapter"
+    },
+    {
+      "key": "aave-feed-mkr",
+      "address": "0x44Bb2a64bAf94210B583338D3D97b1e8288Bd478",
+      "addressBookName": "MKR_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/misc-adapters/DiscountedMKRSKYAdapter.sol:DiscountedMKRSKYAdapter"
+    },
+    {
+      "key": "aave-feed-eurc",
+      "address": "0xa6aB031A4d189B24628EC9Eb155F0a0f1A0E55a3",
+      "addressBookName": "EURC_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/misc-adapters/EURPriceCapAdapterStable.sol:EURPriceCapAdapterStable"
+    },
+    {
+      "key": "aave-feed-fixed-a",
+      "address": "0x8adb5187695F773513dEC4b569d21db0341931dA",
+      "addressBookName": "mUSD_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/misc-adapters/FixedPriceAdapter.sol:FixedPriceAdapter"
+    },
+    {
+      "key": "aave-feed-fixed-b",
+      "address": "0xc6E7e1ff334313CeBDe98b7a8A487119CFb6e654",
+      "addressBookName": "LUSD_ORACLE",
+      "role": "deployment class",
+      "storage": "self",
+      "sameSource": [
+        {
+          "address": "0xfFa88E79E6be7AB1048F44112f56C8F1Cfc33F66",
+          "addressBookNames": [
+            "BAL_ORACLE"
+          ]
+        },
+        {
+          "address": "0xE7A4a6fCB1E7d5052e64E70aEd37b0fD2548bAE7",
+          "addressBookNames": [
+            "FRAX_ORACLE"
+          ]
+        },
+        {
+          "address": "0x3455c45D29f022Ba9367c2c2Ad95432A5d1E9Ed0",
+          "addressBookNames": [
+            "RPL_ORACLE"
+          ]
+        },
+        {
+          "address": "0x30efE459B6A08a8E92b41e0563bdB15a29DA377e",
+          "addressBookNames": [
+            "STG_ORACLE"
+          ]
+        },
+        {
+          "address": "0xfbBa1Fd5dFce36860e46738dc9b83bb0A99551e2",
+          "addressBookNames": [
+            "KNC_ORACLE"
+          ]
+        },
+        {
+          "address": "0x4124b23341FcEa31CF098FE9d801D59BB9F4B3F7",
+          "addressBookNames": [
+            "FXS_ORACLE"
+          ]
+        }
+      ],
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset). The same verified source, compiler and settings are deployed at 7 addresses with different constructor arguments; this entry is the LUSD_ORACLE deployment.",
+      "compilationTarget": "src/contracts/misc-adapters/FixedPriceAdapter.sol:FixedPriceAdapter"
+    },
+    {
+      "key": "aave-feed-usdtb",
+      "address": "0x88025072A7dB6Db5e54E46d43850bb44CA93D6C0",
+      "addressBookName": "USDtb_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/contracts/misc-adapters/OneUSDFixedAdapter.sol:OneUSDFixedAdapter"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "aave-address",
+      "contract": "aave-addresses-provider",
+      "getter": "getPool",
+      "expectKey": "aave"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "aave-addresses-provider",
+      "getter": "getPoolConfigurator",
+      "expectKey": "aave-configurator"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "aave-addresses-provider",
+      "getter": "getPriceOracle",
+      "expectKey": "aave-oracle"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "aave-addresses-provider",
+      "getter": "getACLManager",
+      "expectKey": "aave-acl-manager"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "aave-addresses-provider",
+      "getter": "getPoolDataProvider",
+      "expectKey": "aave-data-provider"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "USDC_A_TOKEN",
+      "proxy": "0x98c23e9d8f34fefb1b7bd6a91b7ff122f4e16f5c",
+      "expectKey": "aave-atoken-implementation"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "USDC_V_TOKEN",
+      "proxy": "0x72e95b8931767c79ba4eee721354d6e99a61d004",
+      "expectKey": "aave-vdebt-implementation"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "AAVE_A_TOKEN",
+      "proxy": "0xa700b4eb416be35b2911fd5dee80678ff64ff6c9",
+      "expectKey": "aave-atoken-aave-implementation"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "GHO_V_TOKEN",
+      "proxy": "0x786dbff3f1292ae8f92ea68cf93c30b34b1ed04b",
+      "expectKey": "aave-vdebt-gho-implementation"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "USDC_STATA_TOKEN",
+      "proxy": "0xd4fa2d31b7968e448877f69a96de69f5de8cd23e",
+      "expectKey": "aave-stata-token-implementation"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "USDC_STATIC_A_TOKEN",
+      "proxy": "0x73eddfa87c71addc275c2b9890f5c3a8480bc9e6",
+      "expectKey": "aave-legacy-static-a-token-implementation"
+    },
+    {
+      "kind": "call",
+      "contract": "aave",
+      "abiKey": "aave-implementation",
+      "method": "RESERVE_INTEREST_RATE_STRATEGY",
+      "expectKey": "aave-interest-rate-strategy"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "aave-addresses-provider",
+      "getter": "getACLAdmin",
+      "expectKey": "aave-acl-admin-executor"
+    }
+  ],
+  "interfaceResolution": {
+    "storage": "aave",
+    "note": "Interface calls are resolved only in code whose storage is the first configured contract's storage (the Pool and its linked libraries)."
+  },
+  "interfacesNotResolved": [
+    {
+      "interface": "IScaledBalanceToken",
+      "reason": "aTokens and variable debt tokens both implement it, and Aave calls it on either (IScaledBalanceToken(reserve.variableDebtTokenAddress).scaledBalanceOf in _getUserDebtInBaseCurrency, IScaledBalanceToken(reserve.aTokenAddress).scaledBalanceOf in _getUserBalanceInBaseCurrency). external-calls.v1.json resolves it to the aToken only, so a call typed IScaledBalanceToken is left dynamic. Calls typed IAToken or IVariableDebtToken are resolved through those interfaces."
+    }
+  ],
+  "reportBindingPath": "(^|/)(aave-v3-origin(-private)?/)?src/contracts/",
+  "reportBindingPathNote": "The catalog report (MixBytes v3.7) reviewed aave-dao/aave-v3-origin; its file names (AToken.sol, Pool.sol, PoolConfigurator.sol, VariableDebtToken.sol) apply only to aave-v3-origin source paths, not to the same-named files of other code bases (for example aave-v3-core's AToken.sol in DelegationAwareAToken).",
+  "notIncluded": [
+    {
+      "item": "Individual reserve token proxies (68 aTokens and 68 variable debt tokens), StataTokenV2 tokens (13 *_STATA_TOKEN) and legacy static aTokens (28 *_STATIC_A_TOKEN)",
+      "reason": "Per-reserve instances. Each proxy code is one proxy-class entry (aave-reserve-token-proxy-1 to -6, aave-stata-token-proxy, aave-legacy-static-a-token-proxy) with its instances enumerated at the pinned block, and each implementation is one entry."
+    },
+    {
+      "item": "Chainlink price feeds: AAVE_ORACLE, BTCb_ORACLE, CRV_ORACLE, ENS_ORACLE, FBTC_ORACLE, LINK_ORACLE, ONE_INCH_ORACLE, SNX_ORACLE, UNI_ORACLE, WETH_ORACLE, XAUt_ORACLE, cbBTC_ORACLE, cirBTC_ORACLE, tBTC_ORACLE (EACAggregatorProxy contracts)",
+      "reason": "Deployed and operated by Chainlink, not Aave: outside the protocol. The Aave-deployed adapters (CAPO price-cap adapters, Pendle, fixed-price, GHO and other adapters) are included."
+    },
+    {
+      "item": "Underlying tokens (*_UNDERLYING) other than GHO and AAVE",
+      "reason": "Third-party token contracts listed as reserves (WETH, USDC, wstETH, Pendle PTs and others). GHO (aave-gho-token) and AAVE (aave-aave-token) are Aave-deployed and included."
+    },
+    {
+      "item": "RISK_COUNCIL (0x47c71dFEB55Ebaa431Ae3fbF99Ea50e0D3d30fA8)",
+      "reason": "A Safe 1.3.0 multisig account (GnosisSafeProxy to the Safe singleton 0xd9Db270c…709552): Safe code deployed by the Safe proxy factory, not Aave code."
+    },
+    {
+      "item": "Per-order CoW adapter clones",
+      "reason": "The CoW adapter factory deploys OpenZeppelin clones of the four adapter implementations per order and emits no creation event, so the clones are not enumerated. The factory and the four implementations are included."
+    },
+    {
+      "item": "Aave contracts outside src/AaveV3Ethereum.sol (for example Umbrella, registered as UMBRELLA in the PoolAddressesProvider)",
+      "reason": "Separate Aave projects with their own address books; not part of the Aave V3 Ethereum Core address book."
+    },
+    {
+      "item": "Address book constants that are not contracts (*_DECIMALS, eMode category ids)",
+      "reason": "Numbers, not addresses."
+    }
+  ],
+  "limitations": [
+    "Reserve tokens, StataTokenV2 tokens and legacy static aTokens are proxy classes: each class entry is one sample proxy (its code and its EIP-1967 slot read from two providers), and its instances are enumerated at the pinned block (Pool.getReservesList with getReserveAToken and getReserveVariableDebtToken, StataTokenFactory.getStataTokens, StaticATokenFactory.getStaticATokens) on two providers. A reserve token proxy belongs to the class whose sample has the same runtime; the six reserve-token classes are six builds of InitializableImmutableAdminUpgradeabilityProxy. The implementation entries are templates with no reserve storage.",
+    "Price adapters deployed at several addresses from the same verified sources, compiler and settings (aave-feed-pendle-a, -e, -f, aave-feed-stable-a, -b, aave-feed-fixed-b) are deployment classes: the entry is one sample deployment, and the other deployments are listed with their own two-provider runtime reads. Their constructor arguments (feeds, caps, discount rates) differ.",
+    "aave-cow-adapter-factory (the CoW adapter factory proxy) and aave-feed-sdai are not verified on Sourcify. Their sources come from Blockscout (eth-bytecode-db); the build recompiled each with the official solc and its runtime equals the onchain runtime apart from the metadata hash and immutables.",
+    {
+      "computed": "library-source-check"
+    },
+    "Upgrade authority and role holders are not recorded in this build.",
+    "Interface calls are resolved to a contract of this build only in code that runs in the Pool's storage (the Pool implementation and its linked libraries), only for interfaces that supplements/external-calls.v1.json resolves at the pinned block to a contract of this build, and through the receiver's declared interface. Every other interface call stays a dynamic call.",
+    {
+      "computed": "interfaces-not-resolved"
+    },
+    {
+      "computed": "not-included"
+    }
+  ],
+  "supersedes": [
+    {
+      "buildId": "2266df54571afa6785d1213dc3bafc513af9e7503a8fdad1a44ade8302d285b4",
+      "dataUrl": "/evidence/catalog/aave-2266df54571afa67.json",
+      "reason": "Pool-only build (2 contracts); superseded by the A+B build of 2026-11-16, kept for history"
+    },
+    {
+      "buildId": "25e88e0cced99d11be9d77b9445d8430b210ad297e8e69aae9381f6622d737bc",
+      "dataUrl": "/evidence/catalog/aave-25e88e0cced99d11.json",
+      "reason": "A+B build of 2026-11-16 (19 contracts, 331 functions); superseded by the full Aave V3 Ethereum Core build of 2026-11-21, kept for history"
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "reserve-tokens",
+      "list": {
+        "contract": "aave",
+        "abiKey": "aave-implementation",
+        "method": "getReservesList"
+      },
+      "maps": [
+        {
+          "contract": "aave",
+          "abiKey": "aave-implementation",
+          "method": "getReserveAToken"
+        },
+        {
+          "contract": "aave",
+          "abiKey": "aave-implementation",
+          "method": "getReserveVariableDebtToken"
+        }
+      ],
+      "note": "Pool.getReservesList() at the pinned block, then getReserveAToken and getReserveVariableDebtToken for every reserve; each token proxy is assigned to the proxy class with its runtime."
+    },
+    {
+      "id": "stata-tokens",
+      "list": {
+        "contract": "aave-stata-factory",
+        "abiKey": "aave-stata-factory-implementation",
+        "method": "getStataTokens"
+      },
+      "note": "StataTokenFactory.getStataTokens() at the pinned block."
+    },
+    {
+      "id": "static-a-tokens",
+      "list": {
+        "contract": "aave-legacy-static-a-token-factory",
+        "abiKey": "aave-legacy-static-a-token-factory-implementation",
+        "method": "getStaticATokens"
+      },
+      "note": "StaticATokenFactory.getStaticATokens() at the pinned block."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "poa-evidence",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "verify": "POA_EVIDENCE_DIR=data node --max-old-space-size=8192 scripts/verify-function-catalog.mjs",
+    "manifest": "POA_EVIDENCE_DIR=data POA_EVIDENCE_MANIFEST=release.json node scripts/evidence-sync.mjs --write-manifest",
+    "check": "POA_EVIDENCE_DIR=data POA_EVIDENCE_MANIFEST=release.json node scripts/evidence-sync.mjs --check",
+    "upload": "POA_EVIDENCE_DIR=data POA_EVIDENCE_MANIFEST=release.json node scripts/evidence-sync.mjs --check --upload"
+  },
+  "dependencies": { "ethers": "^6.16.0", "mongodb": "7.5.0" }
+}

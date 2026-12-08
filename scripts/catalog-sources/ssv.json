@@ -1,0 +1,257 @@
+{
+  "id": "ssv",
+  "name": "SSV Network",
+  "version": "v2.0.0 (ETH payments, SSV staking) · Ethereum",
+  "deploymentSource": "https://docs.ssv.network/developers/smart-contracts",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-ssv-2026-12-03.json",
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "ssvlabs/ssv-network",
+    "commit": "27c9d572ae974d5865f34821286e7eee099c492c",
+    "file": "deployments/mainnet/deploy-result.v2.0.0.json",
+    "sha256": "6e36c53e56325ffc6333755e415efdc1c55e99be33e78407e6e51648955eea56",
+    "url": "https://github.com/ssvlabs/ssv-network/blob/27c9d572ae974d5865f34821286e7eee099c492c/deployments/mainnet/deploy-result.v2.0.0.json"
+  },
+  "reportSummary": "reports/ssv-quantstamp-2026-04.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "ssv-network",
+      "address": "0xDD9BC35aE942eF0cFa76930954a156B3fF30a4E1",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "ssv-network-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "slotReads": [
+        {
+          "slot": "0x2cdb7a1c6ad37bb9b0925403a9829caec6f24337bf74435442ec8aa10bcd1b25",
+          "expectKey": "ssv-operators-module",
+          "note": "SSVStorage ssvContracts[SSVModules.SSV_OPERATORS] (mapping at keccak256(\"ssv.network.storage.main\") - 1 + 3, key 0) names the SSVOperators module"
+        },
+        {
+          "slot": "0x9d576197d12ecb32276a0e3ac1e9819a88be30ffacef2ca11d34efaca02bbeed",
+          "expectKey": "ssv-clusters-module",
+          "note": "SSVStorage ssvContracts[SSVModules.SSV_CLUSTERS] (mapping at keccak256(\"ssv.network.storage.main\") - 1 + 3, key 1) names the SSVClusters module"
+        },
+        {
+          "slot": "0x22d7db5ca5cd9f397c046990f780ecc0cee9b69ff4f64a0786fd367cb45a9a39",
+          "expectKey": "ssv-dao-module",
+          "note": "SSVStorage ssvContracts[SSVModules.SSV_DAO] (mapping at keccak256(\"ssv.network.storage.main\") - 1 + 3, key 2) names the SSVDAO module"
+        },
+        {
+          "slot": "0x4c491f594fde295748e6cbe50b70b22eac7ad67882df72950176ca2461652d60",
+          "expectKey": "ssv-views-module",
+          "note": "SSVStorage ssvContracts[SSVModules.SSV_VIEWS] (mapping at keccak256(\"ssv.network.storage.main\") - 1 + 3, key 3) names the SSVViews module"
+        },
+        {
+          "slot": "0xd6ef2100888bc9cc088775bc677f689e8e9e29ab42f4b1daf23655d4e4e41e97",
+          "expectKey": "ssv-operators-whitelist-module",
+          "note": "SSVStorage ssvContracts[SSVModules.SSV_OPERATORS_WHITELIST] (mapping at keccak256(\"ssv.network.storage.main\") - 1 + 3, key 4) names the SSVOperatorsWhitelist module"
+        },
+        {
+          "slot": "0xfdbbc53e0d7c453867016c8547daf38dc38b4f481dd389f533b448b679420052",
+          "expectKey": "ssv-staking-module",
+          "note": "SSVStorage ssvContracts[SSVModules.SSV_STAKING] (mapping at keccak256(\"ssv.network.storage.main\") - 1 + 3, key 5) names the SSVStaking module"
+        },
+        {
+          "slot": "0xec15a8be63e37d0e07946950100328bddf32703e59ec293936f1bf5db068102f",
+          "expectKey": "ssv-validators-module",
+          "note": "SSVStorage ssvContracts[SSVModules.SSV_VALIDATORS] (mapping at keccak256(\"ssv.network.storage.main\") - 1 + 3, key 6) names the SSVValidators module"
+        },
+        {
+          "slot": "0xd56c4f4aab8ca22f9fde432777379f436593c6027698a6995e2daea890bed10b",
+          "expectKey": "ssv-token",
+          "note": "SSVStorage token (keccak256(\"ssv.network.storage.main\") - 1 + 7) names the SSV token"
+        }
+      ],
+      "deploymentNote": "Listed as SSV Network (ssvnetwork.eth) on the SSV docs Smart Contracts page, Ethereum Mainnet table (https://docs.ssv.network/developers/smart-contracts, HTML copy read 2026-12-03, sha256 eb18d0fe…019f21). ERC1967Proxy (OpenZeppelin, UUPS): its EIP-1967 implementation slot names the SSVNetworkSSVStakingUpgrade implementation at the pinned block (two providers)."
+    },
+    {
+      "key": "ssv-network-implementation",
+      "address": "0xa72a8F31163d74D708664493d09167dfa13008E9",
+      "role": "implementation",
+      "storage": "ssv-network",
+      "compilationTarget": "project/contracts/upgrades/stage/hoodi/SSVNetworkSSVStakingUpgrade.sol:SSVNetworkSSVStakingUpgrade",
+      "deployments": {
+        "pointer": "/implementations/SSVNetworkSSVStakingUpgrade"
+      },
+      "deploymentNote": "Listed at /implementations/SSVNetworkSSVStakingUpgrade in deployments/mainnet/deploy-result.v2.0.0.json (the target of the deploy-result.json symlink) in ssvlabs/ssv-network at 27c9d572 (sha256 6e36c53e…5eea56), Ethereum chain 1 (v2.0.0, deployed at block 24,912,723). Implementation of the SSVNetwork proxy: its EIP-1967 slot names this address at the pinned block (two providers). SSVNetworkSSVStakingUpgrade extends SSVNetwork; the explicit functions of SSVNetwork DELEGATECALL the module that SSVStorage ssvContracts names, and the fallback DELEGATECALLs SSVViews."
+    },
+    {
+      "key": "ssv-network-views",
+      "address": "0xafE830B6Ee262ba11cce5F32fDCd760FFE6a66e4",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "ssv-network-views-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Listed as SSV Network Views (views.ssvnetwork.eth) on the SSV docs Smart Contracts page, Ethereum Mainnet table (https://docs.ssv.network/developers/smart-contracts, HTML copy read 2026-12-03, sha256 eb18d0fe…019f21). ERC1967Proxy (OpenZeppelin, UUPS); its ssvNetwork() names the SSVNetwork proxy at the pinned block (two providers)."
+    },
+    {
+      "key": "ssv-network-views-implementation",
+      "address": "0xAdEb99eb2307F874D72b1F814fCa106f6BFaA8E9",
+      "role": "implementation",
+      "storage": "ssv-network-views",
+      "compilationTarget": "project/contracts/SSVNetworkViews.sol:SSVNetworkViews",
+      "deployments": {
+        "pointer": "/implementations/SSVNetworkViews"
+      },
+      "deploymentNote": "Listed at /implementations/SSVNetworkViews in deployments/mainnet/deploy-result.v2.0.0.json (the target of the deploy-result.json symlink) in ssvlabs/ssv-network at 27c9d572 (sha256 6e36c53e…5eea56), Ethereum chain 1. Implementation of the SSVNetworkViews proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "ssv-operators-module",
+      "address": "0x38DaA3fC4B1E5c02742b67F241B27Dceb8BFFA45",
+      "role": "direct contract",
+      "storage": "ssv-network",
+      "compilationTarget": "project/contracts/modules/SSVOperators.sol:SSVOperators",
+      "deployments": {
+        "pointer": "/modules/SSVOperators"
+      },
+      "deploymentNote": "Listed at /modules/SSVOperators in deployments/mainnet/deploy-result.v2.0.0.json (the target of the deploy-result.json symlink) in ssvlabs/ssv-network at 27c9d572 (sha256 6e36c53e…5eea56), Ethereum chain 1. SSVStorage ssvContracts[SSVModules.SSV_OPERATORS] of the SSVNetwork proxy names it at the pinned block (two-provider slot read).",
+      "routingNote": "SSVNetwork module: the SSVNetwork proxy's implementation DELEGATECALLs the functions of this module (explicit SSVNetwork functions, each calling _delegate), so the code runs in the SSVNetwork proxy's storage. The module is not called at its own address."
+    },
+    {
+      "key": "ssv-clusters-module",
+      "address": "0x3611D36A7C052211D6f3B1a39326ad38A02832B4",
+      "role": "direct contract",
+      "storage": "ssv-network",
+      "compilationTarget": "project/contracts/modules/SSVClusters.sol:SSVClusters",
+      "deployments": {
+        "pointer": "/modules/SSVClusters"
+      },
+      "deploymentNote": "Listed at /modules/SSVClusters in deployments/mainnet/deploy-result.v2.0.0.json (the target of the deploy-result.json symlink) in ssvlabs/ssv-network at 27c9d572 (sha256 6e36c53e…5eea56), Ethereum chain 1. SSVStorage ssvContracts[SSVModules.SSV_CLUSTERS] of the SSVNetwork proxy names it at the pinned block (two-provider slot read). Replaced by the module hotfix of 2026-05-06 (deployments/mainnet/hotfix-multisig-batch.json, updateModule).",
+      "routingNote": "SSVNetwork module: the SSVNetwork proxy's implementation DELEGATECALLs the functions of this module (explicit SSVNetwork functions, each calling _delegate), so the code runs in the SSVNetwork proxy's storage. The module is not called at its own address."
+    },
+    {
+      "key": "ssv-dao-module",
+      "address": "0x94ef691dAa32cC2d31897aE8767e02988f1add4F",
+      "role": "direct contract",
+      "storage": "ssv-network",
+      "compilationTarget": "project/contracts/modules/SSVDAO.sol:SSVDAO",
+      "deployments": {
+        "pointer": "/modules/SSVDAO"
+      },
+      "deploymentNote": "Listed at /modules/SSVDAO in deployments/mainnet/deploy-result.v2.0.0.json (the target of the deploy-result.json symlink) in ssvlabs/ssv-network at 27c9d572 (sha256 6e36c53e…5eea56), Ethereum chain 1. SSVStorage ssvContracts[SSVModules.SSV_DAO] of the SSVNetwork proxy names it at the pinned block (two-provider slot read).",
+      "routingNote": "SSVNetwork module: the SSVNetwork proxy's implementation DELEGATECALLs the functions of this module (explicit SSVNetwork functions, each calling _delegate), so the code runs in the SSVNetwork proxy's storage. The module is not called at its own address."
+    },
+    {
+      "key": "ssv-views-module",
+      "address": "0xf73954Ad8C96647c2238e6B7A435557Def23c19F",
+      "role": "direct contract",
+      "storage": "ssv-network",
+      "compilationTarget": "project/contracts/modules/SSVViews.sol:SSVViews",
+      "deployments": {
+        "pointer": "/modules/SSVViews"
+      },
+      "deploymentNote": "Listed at /modules/SSVViews in deployments/mainnet/deploy-result.v2.0.0.json (the target of the deploy-result.json symlink) in ssvlabs/ssv-network at 27c9d572 (sha256 6e36c53e…5eea56), Ethereum chain 1. SSVStorage ssvContracts[SSVModules.SSV_VIEWS] of the SSVNetwork proxy names it at the pinned block (two-provider slot read).",
+      "routingNote": "SSVNetwork module: the SSVNetwork proxy's implementation DELEGATECALLs the functions of this module (its fallback, for every selector SSVNetwork does not define), so the code runs in the SSVNetwork proxy's storage. The module is not called at its own address."
+    },
+    {
+      "key": "ssv-operators-whitelist-module",
+      "address": "0xE8CEac3f59EF0214c957Fd72F003bc9671a7196B",
+      "role": "direct contract",
+      "storage": "ssv-network",
+      "compilationTarget": "project/contracts/modules/SSVOperatorsWhitelist.sol:SSVOperatorsWhitelist",
+      "deployments": {
+        "pointer": "/modules/SSVOperatorsWhitelist"
+      },
+      "deploymentNote": "Listed at /modules/SSVOperatorsWhitelist in deployments/mainnet/deploy-result.v2.0.0.json (the target of the deploy-result.json symlink) in ssvlabs/ssv-network at 27c9d572 (sha256 6e36c53e…5eea56), Ethereum chain 1. SSVStorage ssvContracts[SSVModules.SSV_OPERATORS_WHITELIST] of the SSVNetwork proxy names it at the pinned block (two-provider slot read).",
+      "routingNote": "SSVNetwork module: the SSVNetwork proxy's implementation DELEGATECALLs the functions of this module (explicit SSVNetwork functions, each calling _delegate), so the code runs in the SSVNetwork proxy's storage. The module is not called at its own address."
+    },
+    {
+      "key": "ssv-staking-module",
+      "address": "0x238C9C4f6026924c7B51400fa63452FAFF8e959A",
+      "role": "direct contract",
+      "storage": "ssv-network",
+      "compilationTarget": "project/contracts/modules/SSVStaking.sol:SSVStaking",
+      "deployments": {
+        "pointer": "/modules/SSVStaking"
+      },
+      "deploymentNote": "Listed at /modules/SSVStaking in deployments/mainnet/deploy-result.v2.0.0.json (the target of the deploy-result.json symlink) in ssvlabs/ssv-network at 27c9d572 (sha256 6e36c53e…5eea56), Ethereum chain 1. SSVStorage ssvContracts[SSVModules.SSV_STAKING] of the SSVNetwork proxy names it at the pinned block (two-provider slot read).",
+      "routingNote": "SSVNetwork module: the SSVNetwork proxy's implementation DELEGATECALLs the functions of this module (explicit SSVNetwork functions, each calling _delegate), so the code runs in the SSVNetwork proxy's storage. The module is not called at its own address."
+    },
+    {
+      "key": "ssv-validators-module",
+      "address": "0x9122Fded65Ed6b562243efDC9E55ff0bEF5E7499",
+      "role": "direct contract",
+      "storage": "ssv-network",
+      "compilationTarget": "project/contracts/modules/SSVValidators.sol:SSVValidators",
+      "deployments": {
+        "pointer": "/modules/SSVValidators"
+      },
+      "deploymentNote": "Listed at /modules/SSVValidators in deployments/mainnet/deploy-result.v2.0.0.json (the target of the deploy-result.json symlink) in ssvlabs/ssv-network at 27c9d572 (sha256 6e36c53e…5eea56), Ethereum chain 1. SSVStorage ssvContracts[SSVModules.SSV_VALIDATORS] of the SSVNetwork proxy names it at the pinned block (two-provider slot read). Replaced by the module hotfix of 2026-05-06 (deployments/mainnet/hotfix-multisig-batch.json, updateModule).",
+      "routingNote": "SSVNetwork module: the SSVNetwork proxy's implementation DELEGATECALLs the functions of this module (explicit SSVNetwork functions, each calling _delegate), so the code runs in the SSVNetwork proxy's storage. The module is not called at its own address."
+    },
+    {
+      "key": "ssv-token",
+      "address": "0x9D65fF81a3c488d585bBfb0Bfe3c7707c7917f54",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/token/SSVToken.sol:SSVToken",
+      "deploymentNote": "Listed as SSV Token (ssv.ssvnetwork.eth) on the SSV docs Smart Contracts page, Ethereum Mainnet table (https://docs.ssv.network/developers/smart-contracts, HTML copy read 2026-12-03, sha256 eb18d0fe…019f21). SSVStorage token of the SSVNetwork proxy names it at the pinned block (two-provider slot read). Not upgradeable."
+    },
+    {
+      "key": "cssv-token",
+      "address": "0xe018D31F120A637828F46aFD6c64EC099d960546",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "project/contracts/token/CSSVToken.sol:CSSVToken",
+      "deployments": {
+        "pointer": "/cssvToken/address"
+      },
+      "deploymentNote": "Listed as cSSV Token (cssv.ssvnetwork.eth) on the SSV docs Smart Contracts page, Ethereum Mainnet table (https://docs.ssv.network/developers/smart-contracts, HTML copy read 2026-12-03, sha256 eb18d0fe…019f21) and at /cssvToken/address in deployments/mainnet/deploy-result.v2.0.0.json (the target of the deploy-result.json symlink) in ssvlabs/ssv-network at 27c9d572 (sha256 6e36c53e…5eea56). Its ssvStaking() immutable names the SSVNetwork proxy at the pinned block (two providers). Not upgradeable."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "ssv-network-views",
+      "abiKey": "ssv-network-views-implementation",
+      "method": "ssvNetwork",
+      "expectKey": "ssv-network",
+      "note": "SSVNetworkViews.ssvNetwork() names the SSVNetwork proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "cssv-token",
+      "method": "ssvStaking",
+      "expectKey": "ssv-network",
+      "note": "CSSVToken.ssvStaking() names the SSVNetwork proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "ssv-network",
+      "abiKey": "ssv-network-implementation",
+      "method": "getVersion",
+      "expect": "v2.0.0",
+      "note": "SSVNetwork.getVersion() at the pinned block"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Rewards Distributors, SSV DAO Treasury and Foundation (Safe accounts), CDT to SSV Upgrader (deprecated)",
+      "reason": "Listed on the docs page but outside the network core: Merkle reward claims, multisig accounts and a deprecated migration contract."
+    },
+    {
+      "item": "BasicWhitelisting and operator whitelisting contracts",
+      "reason": "Deployed per operator by third parties; not part of the network deployment."
+    },
+    {
+      "item": "SSV node, oracles and DKG",
+      "reason": "Off-chain software."
+    },
+    {
+      "item": "Hoodi testnet deployments",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is SSV Network v2.0.0 on Ethereum as the SSV docs Smart Contracts page and deployments/mainnet/deploy-result.v2.0.0.json list it: the SSVNetwork and SSVNetworkViews proxies and implementations, the seven DELEGATECALL modules (read from SSVStorage on two providers) and the SSV and cSSV tokens.",
+    "SSVClusters and SSVValidators are the module hotfix of 2026-05-06, after the v2.0.0 audit.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

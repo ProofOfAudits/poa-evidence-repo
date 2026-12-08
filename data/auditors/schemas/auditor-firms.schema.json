@@ -1,0 +1,316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "POA auditor firms v1 (canonical firm ID table)",
+  "description": "One record per report author identity: audit firm, contest platform or named individual. Every firm string on any row must resolve through aliases. Uses only the keywords implemented by .agents/skills/poa-evidence-collector/scripts/validate_candidate.py (load_schema + schema_errors). Rules the subset cannot express (non-empty arrays, cross-file references, conditional fields) are listed in contract.md section 9 and checked by acceptance checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "generator",
+    "firms"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "poa-auditor-firms-v1"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generator": {
+      "$ref": "#/$defs/generator"
+    },
+    "firms": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/firm"
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Lowercase hex SHA-256."
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$",
+      "description": "Full immutable Git commit (resolve-commit immutable:true)."
+    },
+    "firmId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+      "description": "Canonical firm ID from firms.v1.json (contract.md section 3)."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._:-]{0,127}$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$",
+      "description": "YYYY, YYYY-MM or YYYY-MM-DD, as precise as the source states."
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "locator",
+        "page",
+        "quote",
+        "quoteSha256",
+        "candidatePath",
+        "claimId"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locator returned by collect.py cite: page:N[;section:S] or uri:https://...#Lx[-Ly]."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoteSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file holding the same claim, when one exists."
+        },
+        "claimId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional label of what this citation supports (for example type, period, date, reviewers, scope, H-01). Added at integration for the collection track's metadata citations."
+        }
+      },
+      "description": "Exact span from a stored document, produced by collect.py cite. Same fields as a candidate claim's sourceLocation."
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "version",
+        "evidenceStore"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceStore": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Always POA_EVIDENCE_STORE; never a secret."
+        }
+      }
+    },
+    "citationOrNull": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "documentSha256",
+        "locator",
+        "page",
+        "quote",
+        "quoteSha256",
+        "candidatePath",
+        "claimId"
+      ],
+      "properties": {
+        "documentSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Locator returned by collect.py cite: page:N[;section:S] or uri:https://...#Lx[-Ly]."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quoteSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidatePath": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Repo-relative poa-evidence-candidate-v1 file holding the same claim, when one exists."
+        },
+        "claimId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional label of what this citation supports (for example type, period, date, reviewers, scope, H-01). Added at integration for the collection track's metadata citations."
+        }
+      },
+      "description": "Exact span from a stored document, produced by collect.py cite. Same fields as a candidate claim's sourceLocation."
+    },
+    "firm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "firmId",
+        "displayName",
+        "kind",
+        "aliases",
+        "website",
+        "affiliations",
+        "identityCitation",
+        "platformFirmId",
+        "notes",
+        "appearsOnRowsVia"
+      ],
+      "properties": {
+        "firmId": {
+          "$ref": "#/$defs/firmId"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "audit_firm",
+            "audit_firm_and_contest_platform",
+            "contest_platform",
+            "individual",
+            "protocol_team"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Every spelling seen in reports or our data, matched after trim + casefold + whitespace collapse. Must include displayName. An alias belongs to exactly one firm."
+        },
+        "website": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "affiliations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "firmId",
+              "relation",
+              "since",
+              "citation"
+            ],
+            "properties": {
+              "firmId": {
+                "$ref": "#/$defs/firmId"
+              },
+              "relation": {
+                "enum": [
+                  "brand_of",
+                  "platform_of",
+                  "acquired_by",
+                  "member_of"
+                ]
+              },
+              "since": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+              },
+              "citation": {
+                "$ref": "#/$defs/citationOrNull"
+              }
+            }
+          },
+          "description": "Related but separate identities. Affiliated firms are never merged and never share metrics."
+        },
+        "identityCitation": {
+          "$ref": "#/$defs/citationOrNull",
+          "description": "Required when an alias is not an obvious spelling of displayName (for example Diligence = ConsenSys Diligence)."
+        },
+        "platformFirmId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+          "description": "Reserved: auditing_firms.id mapping is out of scope; keep null."
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "appearsOnRowsVia": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Repo-relative data files whose rows name this firm (measured by the collection build). Empty for firms that appear only in collected documents."
+        }
+      }
+    }
+  }
+}

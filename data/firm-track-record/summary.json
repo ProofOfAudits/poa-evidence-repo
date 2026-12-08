@@ -1,0 +1,1600 @@
+{
+  "collectedAt": "2026-11-16T17:31:08Z",
+  "definition": {
+    "attributionRule": "A match on DefiLlama's defillamaId alone is unconfirmed and is never counted as a failure or as a confirmed exploit. Protocol-name matches are not used.",
+    "buckets": {
+      "confirmedInScopeExploit": "An attribution record shows the affected contracts, the vulnerability, a hack date after the report, the deployed version, that the auditor's scope covered the affected code and that this code did not change after review, each with a source.",
+      "noKnownExploitRecorded": "DefiLlama's hacks dataset (https://api.llama.fi/hacks) records no hack for the protocol's defillamaId after or within the report's date period. Whether the firm's scope covered the deployed code is not checked, so this is not an in-scope claim.",
+      "unknown": "A hack is recorded for the protocol after or within the report's date period and no attribution record confirms that it hit code the firm reviewed."
+    },
+    "excludedReasons": {
+      "dateUnknown": "The report's file path carries no date in a format configured for that repository.",
+      "protocolNotIdentified": "No DefiLlama protocol lists the report URL in its audit_links."
+    },
+    "exclusionOrder": [
+      "protocolNotIdentified",
+      "dateUnknown"
+    ],
+    "limitations": [
+      "Whether an exploit hit the code the firm reviewed is not known from DefiLlama data; every incident link here is unconfirmed unless an attribution record says otherwise.",
+      "DefiLlama's hacks dataset is incomplete, so no known exploit recorded does not mean none happened.",
+      "Report dates come from the report's file name or directory in the firm's repository, not from the report text.",
+      "Only each firm's public GitHub portfolio repository at a pinned commit is read; reports published elsewhere are not counted, so every firm history here is incomplete.",
+      "Only reports whose URL DefiLlama lists in a protocol's audit_links can be eligible, so the outcome counts cover a small part of each firm's reports.",
+      "Sherlock's repository holds contest and collaborative audit reports, written by many independent researchers rather than one firm team."
+    ],
+    "measures": {
+      "observedPostAuditOutcomes": "Three separate counts over eligible reports: no known exploit recorded, confirmed in-scope exploit, unknown. Eligible: the report date is known from the report's file path and the protocol is identified exactly (the report URL is listed in that protocol's DefiLlama audit_links). Other reports are excluded and counted by reason.",
+      "publishedVolume": "Verified public reports found: distinct report files in the firm's public GitHub portfolio repository at a pinned commit, each downloaded, checked against the git blob in that commit and hashed with SHA-256. Copies of one report (PDF and Markdown of the same name, identical bytes at two paths) count once. Re-audits are reports whose file path labels them as a re-audit or fix review. Projects are distinct client directories, counted only for repositories organised one directory per client. Protocols identified are distinct DefiLlama protocols whose audit_links list the exact report URL. Engagements are counted only where the source groups reports by engagement (two reports of one engagement are one engagement); otherwise unknown. Each count is its own denominator; none is a lifetime total.",
+      "scopeToDeployment": "How much currently deployed code traces to a specific reviewed version. Not computed here; it comes from the Aave V3 contract and audit map.",
+      "verifiedRemediation": "Findings by severity on the report's own scale, with resolved, unresolved, disputed and unknown fix status kept separate, only where the report itself records fix status. Not extracted in this version: unknown for every firm."
+    },
+    "noScore": "This dataset has no success rate, no single score and no percentage. Each measure below is a separate count with its own denominator. A report with no recorded hack after it is not a successful audit; it only means no exploit of that protocol is recorded in these sources.",
+    "timing": {
+      "audit_before_hack_verified": "The latest possible report date is before the hack day.",
+      "hack_before_audit": "The hack day is before the earliest possible report date; not a post-audit incident.",
+      "unknown": "No report date, or the hack day falls inside the report's date period (for example the same month)."
+    }
+  },
+  "firms": [
+    {
+      "aliases": [
+        "Certora"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": 0,
+        "outcomes": {
+          "confirmedInScopeExploit": 0,
+          "eligible": 2,
+          "excluded": {
+            "dateUnknown": 0,
+            "protocolNotIdentified": 193
+          },
+          "noKnownExploitRecorded": 2,
+          "unknown": 0
+        },
+        "uncounted": 5,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": "The source does not group reports by engagement in a machine-checkable way.",
+          "projects": null,
+          "projectsReason": "The repository is not organised one directory per client.",
+          "protocolsIdentified": 2,
+          "reauditsLabelled": 2,
+          "reports": 195
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "Verified public reports found in Certora/SecurityReports at commit 646989b731edde67fd42904336c5242e8a61230d. Reports the firm published elsewhere are not counted."
+      },
+      "detailFile": "firms/certora.json",
+      "id": "certora",
+      "identity": "production",
+      "incidentLinks": [],
+      "name": "Certora",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [
+        {
+          "branch": "main",
+          "commit": "646989b731edde67fd42904336c5242e8a61230d",
+          "dateNote": "File names start MM_DD_YYYY. Checked 2026-11-16: in every such name the first number is 12 or less and in 95 names the second is above 12, so the order is month, day, year. A date whose year differs from its Reports/<year>/ directory is not used.",
+          "howCounted": "Every PDF under Reports/ (one file per published report, filed by year).",
+          "repo": "Certora/SecurityReports",
+          "repoUrlAtCommit": "https://github.com/Certora/SecurityReports/tree/646989b731edde67fd42904336c5242e8a61230d",
+          "treeUrl": "https://api.github.com/repos/Certora/SecurityReports/git/trees/646989b731edde67fd42904336c5242e8a61230d?recursive=1"
+        }
+      ],
+      "status": "counted",
+      "unknownReason": null
+    },
+    {
+      "aliases": [
+        "MixBytes"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": 0,
+        "outcomes": {
+          "confirmedInScopeExploit": 0,
+          "eligible": 0,
+          "excluded": {
+            "dateUnknown": 1,
+            "protocolNotIdentified": 253
+          },
+          "noKnownExploitRecorded": 0,
+          "unknown": 0
+        },
+        "uncounted": 1,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": "The source does not group reports by engagement in a machine-checkable way.",
+          "projects": 79,
+          "projectsReason": null,
+          "protocolsIdentified": 1,
+          "reauditsLabelled": 2,
+          "reports": 254
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "Verified public reports found in mixbytes/audits_public at commit d8f71b9c24bed3ea3d49201726e7a687ab563d9b. Reports the firm published elsewhere are not counted."
+      },
+      "detailFile": "firms/mixbytes.json",
+      "id": "mixbytes",
+      "identity": "production",
+      "incidentLinks": [],
+      "name": "MixBytes",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [
+        {
+          "branch": "master",
+          "commit": "d8f71b9c24bed3ea3d49201726e7a687ab563d9b",
+          "dateNote": "File and directory names carry no dates, so every report's date is unknown.",
+          "howCounted": "Every PDF in the repository. It keeps one directory per client and project, each with the report PDF and a README.md copy of the report in Markdown; the READMEs are not counted separately.",
+          "repo": "mixbytes/audits_public",
+          "repoUrlAtCommit": "https://github.com/mixbytes/audits_public/tree/d8f71b9c24bed3ea3d49201726e7a687ab563d9b",
+          "treeUrl": "https://api.github.com/repos/mixbytes/audits_public/git/trees/d8f71b9c24bed3ea3d49201726e7a687ab563d9b?recursive=1"
+        }
+      ],
+      "status": "counted",
+      "unknownReason": null
+    },
+    {
+      "aliases": [
+        "StErMi",
+        "Stermi",
+        "Emanuele Ricci"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": null,
+        "outcomes": {
+          "confirmedInScopeExploit": null,
+          "eligible": null,
+          "excluded": {
+            "dateUnknown": null,
+            "protocolNotIdentified": null
+          },
+          "noKnownExploitRecorded": null,
+          "unknown": null
+        },
+        "uncounted": null,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": null,
+          "projects": null,
+          "projectsReason": null,
+          "protocolsIdentified": null,
+          "reauditsLabelled": null,
+          "reports": null
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "No public GitHub repository of StErMi's audit reports was found (github.com/StErMi/portfolio returns 404, checked 2026-11-16), so no list of reports can be counted."
+      },
+      "detailFile": "firms/stermi.json",
+      "id": "stermi",
+      "identity": "new",
+      "incidentLinks": [],
+      "name": "StErMi",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [],
+      "status": "count_unknown",
+      "unknownReason": "No public GitHub repository of StErMi's audit reports was found (github.com/StErMi/portfolio returns 404, checked 2026-11-16), so no list of reports can be counted."
+    },
+    {
+      "aliases": [
+        "Sigma Prime",
+        "SigmaPrime",
+        "sigp"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": 0,
+        "outcomes": {
+          "confirmedInScopeExploit": 0,
+          "eligible": 0,
+          "excluded": {
+            "dateUnknown": 1,
+            "protocolNotIdentified": 153
+          },
+          "noKnownExploitRecorded": 0,
+          "unknown": 0
+        },
+        "uncounted": 1,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": "The source does not group reports by engagement in a machine-checkable way.",
+          "projects": 74,
+          "projectsReason": null,
+          "protocolsIdentified": 1,
+          "reauditsLabelled": 0,
+          "reports": 154
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "Verified public reports found in sigp/public-audits at commit 7d9046e092e1e93623164e39df8c552a16f2fe5d. Reports the firm published elsewhere are not counted."
+      },
+      "detailFile": "firms/sigma-prime.json",
+      "id": "sigma-prime",
+      "identity": "new",
+      "incidentLinks": [],
+      "name": "Sigma Prime",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [
+        {
+          "branch": "master",
+          "commit": "7d9046e092e1e93623164e39df8c552a16f2fe5d",
+          "dateNote": "File and directory names carry no dates, so every report's date is unknown.",
+          "howCounted": "Every PDF and Markdown report under reports/, one directory per client (reports/<client>/...). Markdown files there are reports published as Markdown (checked: the three README.md files are full audit reports). Supporting material under reference-material/ is not counted.",
+          "repo": "sigp/public-audits",
+          "repoUrlAtCommit": "https://github.com/sigp/public-audits/tree/7d9046e092e1e93623164e39df8c552a16f2fe5d",
+          "treeUrl": "https://api.github.com/repos/sigp/public-audits/git/trees/7d9046e092e1e93623164e39df8c552a16f2fe5d?recursive=1"
+        }
+      ],
+      "status": "counted",
+      "unknownReason": null
+    },
+    {
+      "aliases": [
+        "Pashov",
+        "Pashov Audit Group"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": 0,
+        "outcomes": {
+          "confirmedInScopeExploit": 0,
+          "eligible": 3,
+          "excluded": {
+            "dateUnknown": 3,
+            "protocolNotIdentified": 305
+          },
+          "noKnownExploitRecorded": 3,
+          "unknown": 0
+        },
+        "uncounted": 300,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": "The source does not group reports by engagement in a machine-checkable way.",
+          "projects": null,
+          "projectsReason": "The repository is not organised one directory per client.",
+          "protocolsIdentified": 6,
+          "reauditsLabelled": 0,
+          "reports": 311
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "Verified public reports found in pashov/audits at commit 5550be96af284b3cf67b9d7dbbdbeb95c2502fe8. Reports the firm published elsewhere are not counted."
+      },
+      "detailFile": "firms/pashov.json",
+      "id": "pashov",
+      "identity": "new",
+      "incidentLinks": [],
+      "name": "Pashov Audit Group",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [
+        {
+          "branch": "master",
+          "commit": "5550be96af284b3cf67b9d7dbbdbeb95c2502fe8",
+          "dateNote": "Newer names end _YYYY-MM-DD (ISO order). Older names carry no date or only a month name without a year, which is not used.",
+          "howCounted": "Every report under solo/ and team/. The repository keeps each report as md/<name>.md and pdf/<name>.pdf; the two copies count once (the PDF). Reports under agentic/ come from an AI agent run, not a human review, and are not counted.",
+          "repo": "pashov/audits",
+          "repoUrlAtCommit": "https://github.com/pashov/audits/tree/5550be96af284b3cf67b9d7dbbdbeb95c2502fe8",
+          "treeUrl": "https://api.github.com/repos/pashov/audits/git/trees/5550be96af284b3cf67b9d7dbbdbeb95c2502fe8?recursive=1"
+        }
+      ],
+      "status": "counted",
+      "unknownReason": null
+    },
+    {
+      "aliases": [
+        "Enigma Dark",
+        "Enigma",
+        "EnigmaDark"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": 0,
+        "outcomes": {
+          "confirmedInScopeExploit": 0,
+          "eligible": 1,
+          "excluded": {
+            "dateUnknown": 0,
+            "protocolNotIdentified": 27
+          },
+          "noKnownExploitRecorded": 1,
+          "unknown": 0
+        },
+        "uncounted": 0,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": "The source does not group reports by engagement in a machine-checkable way.",
+          "projects": null,
+          "projectsReason": "The repository is not organised one directory per client.",
+          "protocolsIdentified": 1,
+          "reauditsLabelled": 0,
+          "reports": 28
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "Verified public reports found in Enigma-Dark/security-review-reports at commit eb59956ca1dc24cce2cd422dc37df8c0e04fc905. Reports the firm published elsewhere are not counted."
+      },
+      "detailFile": "firms/enigma-dark.json",
+      "id": "enigma-dark",
+      "identity": "new",
+      "incidentLinks": [],
+      "name": "Enigma Dark",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [
+        {
+          "branch": "main",
+          "commit": "eb59956ca1dc24cce2cd422dc37df8c0e04fc905",
+          "dateNote": "Names start YYYY-MM-DD or YYYY-MM (ISO order).",
+          "howCounted": "Every PDF at the repository root: security reviews, invariant-testing engagements, an architecture review and a penetration test, as published by the firm.",
+          "repo": "Enigma-Dark/security-review-reports",
+          "repoUrlAtCommit": "https://github.com/Enigma-Dark/security-review-reports/tree/eb59956ca1dc24cce2cd422dc37df8c0e04fc905",
+          "treeUrl": "https://api.github.com/repos/Enigma-Dark/security-review-reports/git/trees/eb59956ca1dc24cce2cd422dc37df8c0e04fc905?recursive=1"
+        }
+      ],
+      "status": "counted",
+      "unknownReason": null
+    },
+    {
+      "aliases": [
+        "PeckShield",
+        "Peckshield"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": 14,
+        "outcomes": {
+          "confirmedInScopeExploit": 0,
+          "eligible": 0,
+          "excluded": {
+            "dateUnknown": 71,
+            "protocolNotIdentified": 418
+          },
+          "noKnownExploitRecorded": 0,
+          "unknown": 0
+        },
+        "uncounted": 4,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": "The source does not group reports by engagement in a machine-checkable way.",
+          "projects": null,
+          "projectsReason": "The repository is not organised one directory per client.",
+          "protocolsIdentified": 69,
+          "reauditsLabelled": 0,
+          "reports": 489
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "Verified public reports found in peckshield/publications at commit 37558e095a7c82c9f4f8db4a84af313ed5eba67c. Reports the firm published elsewhere are not counted."
+      },
+      "detailFile": "firms/peckshield.json",
+      "id": "peckshield",
+      "identity": "new",
+      "incidentLinks": [
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 1260000,
+            "chain": [
+              "BSC"
+            ],
+            "classification": "Protocol Logic",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1626220800,
+            "dateIso": "2021-07-14",
+            "defillamaId": "401",
+            "name": "ApeRocket",
+            "source": "",
+            "technique": "Reward Logic Flaw"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "401",
+            "name": "ApeRocket"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-ApeRocket-v1.0.pdf",
+          "reportSha256": "27d503790745a1ad35aaa2fd779b6af68432665b96f685cae268368b510d81ab",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-ApeRocket-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 2500000,
+            "chain": [
+              "BSC"
+            ],
+            "classification": "Access Control",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1686355200,
+            "dateIso": "2023-06-10",
+            "defillamaId": "745",
+            "name": "Atlantis Loans",
+            "source": "",
+            "technique": "Improper Access Control"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "745",
+            "name": "Atlantis Loans"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-Atlantis-v1.0.pdf",
+          "reportSha256": "6db9771403a0a31e6bd541f78e3745bd2cc301c5858cdf6613fcc51ed84b309a",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-Atlantis-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 1700000,
+            "chain": [
+              "Conflux"
+            ],
+            "classification": "Oracle Manipulation",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1706400000,
+            "dateIso": "2024-01-28",
+            "defillamaId": "2576",
+            "name": "Goledo",
+            "source": "",
+            "technique": "Spot Price Manipulation"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "2576",
+            "name": "Goledo"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-Goledo-v1.0.pdf",
+          "reportSha256": "dee764fa22b5f1d022346d63d08d9c2f0fc4d40d829ea50512d3c65ccc71449a",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-Goledo-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 28537,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Protocol Logic",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1587772800,
+            "dateIso": "2020-04-25",
+            "defillamaId": "128",
+            "name": "Hegic",
+            "source": "",
+            "technique": "Deposit Logic Flaw"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "128",
+            "name": "Hegic"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-Hegic-v1.0.pdf",
+          "reportSha256": "501884442a8c40efd1d98ffd80bd2aee7942ad590aa7e90820cf1b42c6ad4168",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-Hegic-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 3400000,
+            "chain": [
+              "zkSync Era"
+            ],
+            "classification": "Reentrancy",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1690243200,
+            "dateIso": "2023-07-25",
+            "defillamaId": "2746",
+            "name": "EraLend",
+            "source": "",
+            "technique": "Read-Only Reentrancy"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "2746",
+            "name": "EraLend"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-Nexon-v1.0.pdf",
+          "reportSha256": "84fbb0e325a5732fa4096b04213cc5cb15ccec4ac417ae3b6afb583f4317c58f",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-Nexon-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 26000,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Protocol Logic",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1726185600,
+            "dateIso": "2024-09-13",
+            "defillamaId": "4783",
+            "name": "OTSea",
+            "source": "",
+            "technique": "Reward Logic Flaw"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "4783",
+            "name": "OTSea"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-OTSea-v1.0.pdf",
+          "reportSha256": "a323f2b58acc46ce7297fe113af745b63359b93f0ecc53281f8a2ee2958113df",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-OTSea-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 236000,
+            "chain": [
+              "BSC"
+            ],
+            "classification": "Protocol Logic",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1711929600,
+            "dateIso": "2024-04-01",
+            "defillamaId": "1208",
+            "name": "OpenLeverage",
+            "source": "",
+            "technique": "Unknown"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "1208",
+            "name": "OpenLeverage"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-OpenLeverage-1.0.1.pdf",
+          "reportSha256": "a1688fad86295c238c3b92b6f558a693018ae1d1051e4d767ec2798f33058968",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-OpenLeverage-1.0.1.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 15000,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Access Control",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1606694400,
+            "dateIso": "2020-11-30",
+            "defillamaId": "119",
+            "name": "SushiSwap",
+            "source": "",
+            "technique": "Improper Access Control"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "119",
+            "name": "SushiSwap"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-SushiSwap-v1.0.pdf",
+          "reportSha256": "6a2c208b2a0136f841c209cb9510a54af3981c143cdbde59f3126f45c2f782c2",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-SushiSwap-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 103842,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Protocol Logic",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1611705600,
+            "dateIso": "2021-01-27",
+            "defillamaId": "119",
+            "name": "SushiSwap",
+            "source": "",
+            "technique": "Swap Logic Flaw"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "119",
+            "name": "SushiSwap"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-SushiSwap-v1.0.pdf",
+          "reportSha256": "6a2c208b2a0136f841c209cb9510a54af3981c143cdbde59f3126f45c2f782c2",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-SushiSwap-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 7900000,
+            "chain": [
+              "Ethereum",
+              "BSC",
+              "Fantom"
+            ],
+            "classification": "Key Compromise",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1625875200,
+            "dateIso": "2021-07-10",
+            "defillamaId": "591",
+            "name": "Multichain",
+            "source": "",
+            "technique": "Weak Key Generation"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "591",
+            "name": "Multichain"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-Travala-AnyswapV5ERC20-v1.0.pdf",
+          "reportSha256": "179e5ced3e3dc9f128fa8424645b5f6cd5f8e6db1c14849309d444eb25957eb1",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-Travala-AnyswapV5ERC20-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 1400000,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Input Validation",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1642464000,
+            "dateIso": "2022-01-18",
+            "defillamaId": "591",
+            "name": "Multichain",
+            "source": "",
+            "technique": "Missing Input Validation"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "591",
+            "name": "Multichain"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-Travala-AnyswapV5ERC20-v1.0.pdf",
+          "reportSha256": "179e5ced3e3dc9f128fa8424645b5f6cd5f8e6db1c14849309d444eb25957eb1",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-Travala-AnyswapV5ERC20-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 130000,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Input Validation",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1676419200,
+            "dateIso": "2023-02-15",
+            "defillamaId": "591",
+            "name": "Multichain",
+            "source": "",
+            "technique": "Signature Verification Flaw"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "591",
+            "name": "Multichain"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-Travala-AnyswapV5ERC20-v1.0.pdf",
+          "reportSha256": "179e5ced3e3dc9f128fa8424645b5f6cd5f8e6db1c14849309d444eb25957eb1",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-Travala-AnyswapV5ERC20-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 126000000,
+            "chain": [
+              "Moonriver",
+              "BSC",
+              "Fantom"
+            ],
+            "classification": "Key Compromise",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1688688000,
+            "dateIso": "2023-07-07",
+            "defillamaId": "591",
+            "name": "Multichain",
+            "source": "",
+            "technique": "Validator Key Compromised"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "591",
+            "name": "Multichain"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-Travala-AnyswapV5ERC20-v1.0.pdf",
+          "reportSha256": "179e5ced3e3dc9f128fa8424645b5f6cd5f8e6db1c14849309d444eb25957eb1",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-Travala-AnyswapV5ERC20-v1.0.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 3800000,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Protocol Logic",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1656201600,
+            "dateIso": "2022-06-26",
+            "defillamaId": "1982",
+            "name": "XCarnival",
+            "source": "",
+            "technique": "Deposit Logic Flaw"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "1982",
+            "name": "XCarnival"
+          },
+          "reportDate": null,
+          "reportPath": "audit_reports/PeckShield-Audit-Report-XCarnival-v1.0.pdf",
+          "reportSha256": "448e08e7e46fb9d5b2fec0b9696d887edff4efcefb999042e8a448d57ff3f36b",
+          "reportUrl": "https://raw.githubusercontent.com/peckshield/publications/37558e095a7c82c9f4f8db4a84af313ed5eba67c/audit_reports/PeckShield-Audit-Report-XCarnival-v1.0.pdf",
+          "timing": "unknown"
+        }
+      ],
+      "name": "PeckShield",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [
+        {
+          "branch": "master",
+          "commit": "37558e095a7c82c9f4f8db4a84af313ed5eba67c",
+          "dateNote": "Most names carry no date. Older names hold YYYY_NN or YYYY-NN where NN is a report sequence number (14, 16, 22, 48, 89, 108 and 119 occur, which cannot be months), so those are not read as dates. Only YYYYMMDD is read.",
+          "howCounted": "Every PDF under audit_reports/ and reviews/, except audit_reports/test.pdf. Chinese and English copies of one report (-cn- / -en- in the name) count once (the English copy).",
+          "repo": "peckshield/publications",
+          "repoUrlAtCommit": "https://github.com/peckshield/publications/tree/37558e095a7c82c9f4f8db4a84af313ed5eba67c",
+          "treeUrl": "https://api.github.com/repos/peckshield/publications/git/trees/37558e095a7c82c9f4f8db4a84af313ed5eba67c?recursive=1"
+        }
+      ],
+      "status": "counted",
+      "unknownReason": null
+    },
+    {
+      "aliases": [
+        "ABDK Consulting",
+        "ABDK",
+        "abdk.consulting"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": 1,
+        "outcomes": {
+          "confirmedInScopeExploit": 0,
+          "eligible": 0,
+          "excluded": {
+            "dateUnknown": 4,
+            "protocolNotIdentified": 216
+          },
+          "noKnownExploitRecorded": 0,
+          "unknown": 0
+        },
+        "uncounted": 0,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": "The source does not group reports by engagement in a machine-checkable way.",
+          "projects": 120,
+          "projectsReason": null,
+          "protocolsIdentified": 4,
+          "reauditsLabelled": 0,
+          "reports": 220
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "Verified public reports found in abdk-consulting/audits at commit fd9e2c65c4095d512daa51d468d504599708c5c0. Reports the firm published elsewhere are not counted."
+      },
+      "detailFile": "firms/abdk-consulting.json",
+      "id": "abdk-consulting",
+      "identity": "production",
+      "incidentLinks": [
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 8500,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Protocol Logic",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1783900800,
+            "dateIso": "2026-07-13",
+            "defillamaId": "4617",
+            "name": "Chi Protocol",
+            "source": "",
+            "technique": "Redeem Logic Flaw"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "4617",
+            "name": "Chi Protocol"
+          },
+          "reportDate": null,
+          "reportPath": "chi/ABDK_Chi_ChiProtocol_v_1_0.pdf",
+          "reportSha256": "4463adbe0aadc82ae36e341ee28824b05191cf2f5669e2892e92daf080d4497a",
+          "reportUrl": "https://raw.githubusercontent.com/abdk-consulting/audits/fd9e2c65c4095d512daa51d468d504599708c5c0/chi/ABDK_Chi_ChiProtocol_v_1_0.pdf",
+          "timing": "unknown"
+        }
+      ],
+      "name": "ABDK Consulting",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [
+        {
+          "branch": "main",
+          "commit": "fd9e2c65c4095d512daa51d468d504599708c5c0",
+          "dateNote": "Most names carry no date; a few older names say 'Review <Month> <Year>', read with month precision.",
+          "howCounted": "Every PDF in the per-client directories (<client>/<report>.pdf).",
+          "repo": "abdk-consulting/audits",
+          "repoUrlAtCommit": "https://github.com/abdk-consulting/audits/tree/fd9e2c65c4095d512daa51d468d504599708c5c0",
+          "treeUrl": "https://api.github.com/repos/abdk-consulting/audits/git/trees/fd9e2c65c4095d512daa51d468d504599708c5c0?recursive=1"
+        }
+      ],
+      "status": "counted",
+      "unknownReason": null
+    },
+    {
+      "aliases": [
+        "Oxorio",
+        "OXORIO"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": 0,
+        "outcomes": {
+          "confirmedInScopeExploit": 0,
+          "eligible": 0,
+          "excluded": {
+            "dateUnknown": 0,
+            "protocolNotIdentified": 50
+          },
+          "noKnownExploitRecorded": 0,
+          "unknown": 0
+        },
+        "uncounted": 0,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": "The source does not group reports by engagement in a machine-checkable way.",
+          "projects": 19,
+          "projectsReason": null,
+          "protocolsIdentified": 0,
+          "reauditsLabelled": 4,
+          "reports": 50
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "Verified public reports found in oxor-io/public_audits at commit 03b41a0c2160fb76e3bdb1de8d3b8b4e028a8e01. Reports the firm published elsewhere are not counted."
+      },
+      "detailFile": "firms/oxorio.json",
+      "id": "oxorio",
+      "identity": "new",
+      "incidentLinks": [],
+      "name": "Oxorio",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [
+        {
+          "branch": "master",
+          "commit": "03b41a0c2160fb76e3bdb1de8d3b8b4e028a8e01",
+          "dateNote": "Some names end with a two-digit day-month-year fragment (for example 04-11-25) whose order the firm does not state; it is not read, so every report's date is unknown.",
+          "howCounted": "Every PDF in the per-client directories (<client>/<report>.pdf). The company profile oxorio.pdf at the root is not a report.",
+          "repo": "oxor-io/public_audits",
+          "repoUrlAtCommit": "https://github.com/oxor-io/public_audits/tree/03b41a0c2160fb76e3bdb1de8d3b8b4e028a8e01",
+          "treeUrl": "https://api.github.com/repos/oxor-io/public_audits/git/trees/03b41a0c2160fb76e3bdb1de8d3b8b4e028a8e01?recursive=1"
+        }
+      ],
+      "status": "counted",
+      "unknownReason": null
+    },
+    {
+      "aliases": [
+        "Sherlock"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": 1,
+        "outcomes": {
+          "confirmedInScopeExploit": 0,
+          "eligible": 3,
+          "excluded": {
+            "dateUnknown": 0,
+            "protocolNotIdentified": 265
+          },
+          "noKnownExploitRecorded": 2,
+          "unknown": 1
+        },
+        "uncounted": 2,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": "The source does not group reports by engagement in a machine-checkable way.",
+          "projects": null,
+          "projectsReason": "The repository is not organised one directory per client.",
+          "protocolsIdentified": 3,
+          "reauditsLabelled": 0,
+          "reports": 268
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "Verified public reports found in sherlock-protocol/sherlock-reports at commit 497f7158dcd99b7cc6512638e5da4465086832ad. Reports the firm published elsewhere are not counted."
+      },
+      "detailFile": "firms/sherlock.json",
+      "id": "sherlock",
+      "identity": "production",
+      "incidentLinks": [
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 1000000,
+            "chain": [
+              "Arbitrum"
+            ],
+            "classification": "Reentrancy",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1680566400,
+            "dateIso": "2023-04-04",
+            "defillamaId": "2285",
+            "name": "Sentiment",
+            "source": "",
+            "technique": "Reentrancy"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "2285",
+            "name": "Sentiment"
+          },
+          "reportDate": {
+            "ambiguousDayMonth": false,
+            "earliest": "2022-10-18",
+            "format": "YYYY-MM-DD",
+            "latest": "2022-10-18",
+            "precision": "day",
+            "raw": "2022.10.18",
+            "source": "file_path",
+            "value": "2022-10-18"
+          },
+          "reportPath": "audits/2022.10.18 - Final - Sentiment Audit Report.pdf",
+          "reportSha256": "b27fadd42417dad9eb42d6f8855a697bcf4271fb26179622277226f15503f3bc",
+          "reportUrl": "https://raw.githubusercontent.com/sherlock-protocol/sherlock-reports/497f7158dcd99b7cc6512638e5da4465086832ad/audits/2022.10.18%20-%20Final%20-%20Sentiment%20Audit%20Report.pdf",
+          "timing": "audit_before_hack_verified"
+        }
+      ],
+      "name": "Sherlock",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [
+        {
+          "branch": "main",
+          "commit": "497f7158dcd99b7cc6512638e5da4465086832ad",
+          "dateNote": "Names start YYYY.MM.DD, but 11 names are YYYY.DD.MM (checked 2026-11-16: a value above 12 in the month position), so the order is not reliable: when day and month could be swapped, the date spans both readings.",
+          "howCounted": "Every PDF under audits/. These are Sherlock's published audit contest and collaborative audit reports, written by many independent researchers rather than one firm team. coverage-agreements/ and Docs and Addenda/ are not reports.",
+          "repo": "sherlock-protocol/sherlock-reports",
+          "repoUrlAtCommit": "https://github.com/sherlock-protocol/sherlock-reports/tree/497f7158dcd99b7cc6512638e5da4465086832ad",
+          "treeUrl": "https://api.github.com/repos/sherlock-protocol/sherlock-reports/git/trees/497f7158dcd99b7cc6512638e5da4465086832ad?recursive=1"
+        }
+      ],
+      "status": "counted",
+      "unknownReason": null
+    },
+    {
+      "aliases": [
+        "Blackthorn"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": null,
+        "outcomes": {
+          "confirmedInScopeExploit": null,
+          "eligible": null,
+          "excluded": {
+            "dateUnknown": null,
+            "protocolNotIdentified": null
+          },
+          "noKnownExploitRecorded": null,
+          "unknown": null
+        },
+        "uncounted": null,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": null,
+          "projects": null,
+          "projectsReason": null,
+          "protocolsIdentified": null,
+          "reauditsLabelled": null,
+          "reports": null
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "No public GitHub repository of Blackthorn's audit reports was found (checked 2026-11-16), so no list of reports can be counted. One report named for Blackthorn ('Cascade - Final Blackthorn Report.pdf') sits in sherlock-protocol/sherlock-reports and is counted only under Sherlock."
+      },
+      "detailFile": "firms/blackthorn.json",
+      "id": "blackthorn",
+      "identity": "production",
+      "incidentLinks": [],
+      "name": "Blackthorn",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [],
+      "status": "count_unknown",
+      "unknownReason": "No public GitHub repository of Blackthorn's audit reports was found (checked 2026-11-16), so no list of reports can be counted. One report named for Blackthorn ('Cascade - Final Blackthorn Report.pdf') sits in sherlock-protocol/sherlock-reports and is counted only under Sherlock."
+    },
+    {
+      "aliases": [
+        "Savant"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": null,
+        "outcomes": {
+          "confirmedInScopeExploit": null,
+          "eligible": null,
+          "excluded": {
+            "dateUnknown": null,
+            "protocolNotIdentified": null
+          },
+          "noKnownExploitRecorded": null,
+          "unknown": null
+        },
+        "uncounted": null,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": null,
+          "projects": null,
+          "projectsReason": null,
+          "protocolsIdentified": null,
+          "reauditsLabelled": null,
+          "reports": null
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "No public GitHub repository of Savant's audit reports was found (checked 2026-11-16), so no list of reports can be counted."
+      },
+      "detailFile": "firms/savant.json",
+      "id": "savant",
+      "identity": "new",
+      "incidentLinks": [],
+      "name": "Savant",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [],
+      "status": "count_unknown",
+      "unknownReason": "No public GitHub repository of Savant's audit reports was found (checked 2026-11-16), so no list of reports can be counted."
+    },
+    {
+      "aliases": [
+        "OpenZeppelin",
+        "Open Zeppelin"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": null,
+        "outcomes": {
+          "confirmedInScopeExploit": null,
+          "eligible": null,
+          "excluded": {
+            "dateUnknown": null,
+            "protocolNotIdentified": null
+          },
+          "noKnownExploitRecorded": null,
+          "unknown": null
+        },
+        "uncounted": null,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": null,
+          "projects": null,
+          "projectsReason": null,
+          "protocolsIdentified": null,
+          "reauditsLabelled": null,
+          "reports": null
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "No public GitHub repository of OpenZeppelin's audit reports was found (github.com/OpenZeppelin/audits returns 404, checked 2026-11-16). OpenZeppelin publishes reports on its website, which this version of the skill does not read."
+      },
+      "detailFile": "firms/openzeppelin.json",
+      "id": "openzeppelin",
+      "identity": "production",
+      "incidentLinks": [],
+      "name": "OpenZeppelin",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [],
+      "status": "count_unknown",
+      "unknownReason": "No public GitHub repository of OpenZeppelin's audit reports was found (github.com/OpenZeppelin/audits returns 404, checked 2026-11-16). OpenZeppelin publishes reports on its website, which this version of the skill does not read."
+    },
+    {
+      "aliases": [
+        "Trail of Bits",
+        "TrailOfBits",
+        "ToB",
+        "TOB"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": 4,
+        "outcomes": {
+          "confirmedInScopeExploit": 0,
+          "eligible": 11,
+          "excluded": {
+            "dateUnknown": 8,
+            "protocolNotIdentified": 444
+          },
+          "noKnownExploitRecorded": 10,
+          "unknown": 1
+        },
+        "uncounted": 1,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": "The source does not group reports by engagement in a machine-checkable way.",
+          "projects": null,
+          "projectsReason": "The repository is not organised one directory per client.",
+          "protocolsIdentified": 19,
+          "reauditsLabelled": 14,
+          "reports": 463
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "Verified public reports found in trailofbits/publications at commit e08944909b8fcb747aef40ee294d92b2a9663685. Reports the firm published elsewhere are not counted."
+      },
+      "detailFile": "firms/trail-of-bits.json",
+      "id": "trail-of-bits",
+      "identity": "production",
+      "incidentLinks": [
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 3300000,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Token & Share Accounting",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1699574400,
+            "dateIso": "2023-11-10",
+            "defillamaId": "3068",
+            "name": "Raft",
+            "source": "",
+            "technique": "Infinite Mint"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "3068",
+            "name": "Raft"
+          },
+          "reportDate": {
+            "ambiguousDayMonth": false,
+            "earliest": "2023-04-01",
+            "format": "YYYY-MM",
+            "latest": "2023-04-30",
+            "precision": "month",
+            "raw": "2023-04",
+            "source": "file_path",
+            "value": "2023-04"
+          },
+          "reportPath": "reviews/2023-04-tempus-raft-securityreview.pdf",
+          "reportSha256": "0df19ae630ce953d44e15163633371e9a93e7c5d1fcda9885c749498a9321334",
+          "reportUrl": "https://raw.githubusercontent.com/trailofbits/publications/e08944909b8fcb747aef40ee294d92b2a9663685/reviews/2023-04-tempus-raft-securityreview.pdf",
+          "timing": "audit_before_hack_verified"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 6400000,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Key Compromise",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1569628800,
+            "dateIso": "2019-09-28",
+            "defillamaId": "3948",
+            "name": "Chain Fusion",
+            "source": "",
+            "technique": "Private Key Compromised"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "3948",
+            "name": "Chain Fusion"
+          },
+          "reportDate": {
+            "ambiguousDayMonth": false,
+            "earliest": "2023-06-01",
+            "format": "YYYY-MM",
+            "latest": "2023-06-30",
+            "precision": "month",
+            "raw": "2023-06",
+            "source": "file_path",
+            "value": "2023-06"
+          },
+          "reportPath": "reviews/2023-06-dfinity-ckBTC-securityreview.pdf",
+          "reportSha256": "01fbd18457dedcf1acc847e89070e99c42d9e302d39afde3741cc8a6e1f8f022",
+          "reportUrl": "https://raw.githubusercontent.com/trailofbits/publications/e08944909b8fcb747aef40ee294d92b2a9663685/reviews/2023-06-dfinity-ckBTC-securityreview.pdf",
+          "timing": "hack_before_audit"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 3800000,
+            "chain": [
+              "Ethereum"
+            ],
+            "classification": "Social Engineering",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1680134400,
+            "dateIso": "2023-03-30",
+            "defillamaId": "900",
+            "name": "Rocket Pool",
+            "source": "",
+            "technique": "Phishing"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "900",
+            "name": "Rocket Pool"
+          },
+          "reportDate": null,
+          "reportPath": "reviews/RocketPool.pdf",
+          "reportSha256": "0505d200d1e1ea6196db4eb635dd981b32744d46426ceccb79f6fe6396ff973b",
+          "reportUrl": "https://raw.githubusercontent.com/trailofbits/publications/e08944909b8fcb747aef40ee294d92b2a9663685/reviews/RocketPool.pdf",
+          "timing": "unknown"
+        },
+        {
+          "attribution": "unconfirmed",
+          "hack": {
+            "amount": 181000,
+            "chain": [
+              "Arbitrum"
+            ],
+            "classification": "Token & Share Accounting",
+            "datasetUrl": "https://api.llama.fi/hacks",
+            "date": 1714435200,
+            "dateIso": "2024-04-30",
+            "defillamaId": "876",
+            "name": "Yield Protocol",
+            "source": "",
+            "technique": "Incorrect Share Accounting"
+          },
+          "method": "defillamaId",
+          "protocol": {
+            "defillamaId": "876",
+            "name": "Yield Protocol"
+          },
+          "reportDate": null,
+          "reportPath": "reviews/YieldV2.pdf",
+          "reportSha256": "45bc70563fd30896a85d4502b14fa48d5b86a04357a35d36a12283705fbbefa5",
+          "reportUrl": "https://raw.githubusercontent.com/trailofbits/publications/e08944909b8fcb747aef40ee294d92b2a9663685/reviews/YieldV2.pdf",
+          "timing": "unknown"
+        }
+      ],
+      "name": "Trail of Bits",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [
+        {
+          "branch": "master",
+          "commit": "e08944909b8fcb747aef40ee294d92b2a9663685",
+          "dateNote": "Newer names start YYYY-MM or YYYY-MM-DD (ISO order); older names carry no date. Names such as 2025.12- or 2025-1- do not match and get no date.",
+          "howCounted": "Every report under reviews/: security reviews, fix reviews and other code reviews of any software, not only smart contracts. papers/, presentations/, workshops/ and other directories are not counted.",
+          "repo": "trailofbits/publications",
+          "repoUrlAtCommit": "https://github.com/trailofbits/publications/tree/e08944909b8fcb747aef40ee294d92b2a9663685",
+          "treeUrl": "https://api.github.com/repos/trailofbits/publications/git/trees/e08944909b8fcb747aef40ee294d92b2a9663685?recursive=1"
+        }
+      ],
+      "status": "counted",
+      "unknownReason": null
+    },
+    {
+      "aliases": [
+        "Cantina",
+        "Cantina Managed"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": null,
+        "outcomes": {
+          "confirmedInScopeExploit": null,
+          "eligible": null,
+          "excluded": {
+            "dateUnknown": null,
+            "protocolNotIdentified": null
+          },
+          "noKnownExploitRecorded": null,
+          "unknown": null
+        },
+        "uncounted": null,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": null,
+          "projects": null,
+          "projectsReason": null,
+          "protocolsIdentified": null,
+          "reauditsLabelled": null,
+          "reports": null
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "No public GitHub repository of Cantina's audit reports was found (github.com/cantina-xyz/portfolio returns 404, checked 2026-11-16). Cantina publishes reports as cantina.xyz portfolio pages, which this version of the skill does not read."
+      },
+      "detailFile": "firms/cantina.json",
+      "id": "cantina",
+      "identity": "production",
+      "incidentLinks": [],
+      "name": "Cantina",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [],
+      "status": "count_unknown",
+      "unknownReason": "No public GitHub repository of Cantina's audit reports was found (github.com/cantina-xyz/portfolio returns 404, checked 2026-11-16). Cantina publishes reports as cantina.xyz portfolio pages, which this version of the skill does not read."
+    },
+    {
+      "aliases": [
+        "Spearbit"
+      ],
+      "collectedAt": "2026-11-16T17:31:08Z",
+      "counts": {
+        "incidentLinks": null,
+        "outcomes": {
+          "confirmedInScopeExploit": null,
+          "eligible": null,
+          "excluded": {
+            "dateUnknown": null,
+            "protocolNotIdentified": null
+          },
+          "noKnownExploitRecorded": null,
+          "unknown": null
+        },
+        "uncounted": null,
+        "volume": {
+          "engagements": null,
+          "engagementsReason": null,
+          "projects": null,
+          "projectsReason": null,
+          "protocolsIdentified": null,
+          "reauditsLabelled": null,
+          "reports": null
+        }
+      },
+      "coverage": {
+        "complete": false,
+        "statement": "spearbit/portfolio (branch master, checked 2026-11-16) holds no report files: only workshop slides and bridge checklists. Its README lists engagements that link to cantina.xyz portfolio pages, which this version of the skill does not read."
+      },
+      "detailFile": "firms/spearbit.json",
+      "id": "spearbit",
+      "identity": "production",
+      "incidentLinks": [],
+      "name": "Spearbit",
+      "remediation": {
+        "counts": null,
+        "reason": "Fix status was not extracted from report text in this version of the skill.",
+        "severityScale": null,
+        "status": "unknown"
+      },
+      "scopeToDeployment": {
+        "source": "aave-v3-expansion workflow",
+        "status": "not_computed",
+        "value": null
+      },
+      "sources": [],
+      "status": "count_unknown",
+      "unknownReason": "spearbit/portfolio (branch master, checked 2026-11-16) holds no report files: only workshop slides and bridge checklists. Its README lists engagements that link to cantina.xyz portfolio pages, which this version of the skill does not read."
+    }
+  ],
+  "generatedAt": "2026-11-16T17:31:08Z",
+  "generator": {
+    "commands": [
+      "python3 scripts/track_record.py collect --config config/firms.json --attributions config/attributions.json",
+      "python3 scripts/track_record.py build --snapshot $POA_TRACK_STORE/snapshots/2026-11-16T173058Z --out <repo>/products/proofofaudits/frontend/public/evidence/firm-track-record",
+      "python3 scripts/track_record.py verify --data <repo>/products/proofofaudits/frontend/public/evidence/firm-track-record --sample 25"
+    ],
+    "skill": "poa-firm-track-record",
+    "version": "1.0.0",
+    "workingDirectory": ".kiro/skills/poa-firm-track-record"
+  },
+  "identitySource": {
+    "file": "products/proofofaudits/frontend/public/evidence/auditors/firms.v1.json",
+    "generatedAt": "2026-11-14T05:17:04Z",
+    "schemaVersion": "poa-auditor-firms-v1",
+    "sha256": "e5034f6d2e5e36e89e8f747a610bfc549adb72d3bf904b79f820f61c93102de0"
+  },
+  "schemaVersion": "poa-firm-track-record-v3",
+  "snapshot": "2026-11-16T173058Z",
+  "sources": {
+    "hacks": {
+      "bytes": 791220,
+      "fetchedAt": "2026-11-16T17:31:07Z",
+      "records": 1355,
+      "sha256": "d8c2c75dc265fd8b8aeea91ecaeb3fbc3d76ed6f69198c5f9889f048b4b83fce",
+      "url": "https://api.llama.fi/hacks"
+    },
+    "protocols": {
+      "bytes": 9632414,
+      "fetchedAt": "2026-11-16T17:31:08Z",
+      "records": 9055,
+      "sha256": "6a4b910de9fc1a4c54c546a488f29edfe57a01941955d47d8796c5d9891095bc",
+      "url": "https://api.llama.fi/protocols",
+      "withAuditLinks": 2970
+    }
+  }
+}

@@ -1,0 +1,2044 @@
+{
+  "id": "spark",
+  "name": "Spark",
+  "versionTemplate": "SparkLend · Pool revision {value}",
+  "versionRead": {
+    "method": "POOL_REVISION",
+    "abiKey": "spark-implementation",
+    "to": "spark",
+    "expect": "4"
+  },
+  "deploymentSource": "https://github.com/sparkdotfi/spark-address-registry/blob/f9aa5cd6ebd688da81a5beed74ddd90a1dea116d/src/SparkLend.sol",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-spark-2026-11-22.json",
+  "addressBook": {
+    "repo": "sparkdotfi/spark-address-registry",
+    "commit": "f9aa5cd6ebd688da81a5beed74ddd90a1dea116d",
+    "file": "src/SparkLend.sol",
+    "url": "https://github.com/sparkdotfi/spark-address-registry/blob/f9aa5cd6ebd688da81a5beed74ddd90a1dea116d/src/SparkLend.sol"
+  },
+  "deploymentDoc": {
+    "repo": "sparkdotfi/spark-address-registry",
+    "commit": "f9aa5cd6ebd688da81a5beed74ddd90a1dea116d",
+    "file": "src/Ethereum.sol"
+  },
+  "reportSummary": "reports/spark-chainsecurity-sparklend-core-updates.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "spark-implementation",
+      "address": "0x5aE329203E00f76891094DcfedD5Aca082a50e1b",
+      "addressBookName": "POOL_IMPL",
+      "role": "implementation",
+      "storage": "spark",
+      "compilationTarget": "lib/sparklend-v1-core/contracts/protocol/pool/Pool.sol:Pool"
+    },
+    {
+      "key": "spark",
+      "address": "0xC13e21B648A5Ee794902342038FF3aDAB66BE987",
+      "addressBookName": "POOL",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "spark-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/libraries/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "spark-lib-borrow",
+      "address": "0x68fB4530e156ED17cB849D19102892B7AF8cbeef",
+      "addressBookName": "BORROW_LOGIC",
+      "role": "linked library",
+      "storage": "spark",
+      "compilationTarget": "lib/sparklend-v1-core/contracts/protocol/libraries/logic/BorrowLogic.sol:BorrowLogic"
+    },
+    {
+      "key": "spark-lib-bridge",
+      "address": "0x813C6C11ac19e7E8aA4148d5C6EDF31a4a160867",
+      "addressBookName": "BRIDGE_LOGIC",
+      "role": "linked library",
+      "storage": "spark",
+      "compilationTarget": "lib/sparklend-v1-core/contracts/protocol/libraries/logic/BridgeLogic.sol:BridgeLogic"
+    },
+    {
+      "key": "spark-lib-emode",
+      "address": "0xC814B56BAaeE8574C169Cc0226C97466dab68c95",
+      "addressBookName": "EMODE_LOGIC",
+      "role": "linked library",
+      "storage": "spark",
+      "compilationTarget": "lib/sparklend-v1-core/contracts/protocol/libraries/logic/EModeLogic.sol:EModeLogic"
+    },
+    {
+      "key": "spark-lib-flashloan",
+      "address": "0xCC3037F5aef5831730A9AcB1739D0562117314C0",
+      "addressBookName": "FLASH_LOAN_LOGIC",
+      "role": "linked library",
+      "storage": "spark",
+      "compilationTarget": "lib/sparklend-v1-core/contracts/protocol/libraries/logic/FlashLoanLogic.sol:FlashLoanLogic"
+    },
+    {
+      "key": "spark-lib-liquidation",
+      "address": "0xC0816EFC31779C697B18B3B68f1DfBeDe313e1fA",
+      "addressBookName": "LIQUIDATION_LOGIC",
+      "role": "linked library",
+      "storage": "spark",
+      "compilationTarget": "lib/sparklend-v1-core/contracts/protocol/libraries/logic/LiquidationLogic.sol:LiquidationLogic"
+    },
+    {
+      "key": "spark-lib-pool",
+      "address": "0xD072fF8184E873a938cb15B20f2Ad5Cc1a02D8bf",
+      "addressBookName": "POOL_LOGIC",
+      "role": "linked library",
+      "storage": "spark",
+      "compilationTarget": "lib/sparklend-v1-core/contracts/protocol/libraries/logic/PoolLogic.sol:PoolLogic"
+    },
+    {
+      "key": "spark-lib-supply",
+      "address": "0x4c83d30CE4D0f92A867C2006B33d9b102D29F707",
+      "addressBookName": "SUPPLY_LOGIC",
+      "role": "linked library",
+      "storage": "spark",
+      "compilationTarget": "lib/sparklend-v1-core/contracts/protocol/libraries/logic/SupplyLogic.sol:SupplyLogic"
+    },
+    {
+      "key": "spark-configurator-implementation",
+      "address": "0xF7b656C95420194b79687fc86D965FB51DA4799F",
+      "addressBookName": "POOL_CONFIGURATOR_IMPL",
+      "role": "implementation",
+      "storage": "spark-configurator",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/pool/PoolConfigurator.sol:PoolConfigurator"
+    },
+    {
+      "key": "spark-configurator",
+      "address": "0x542DBa469bdE58FAeE189ffB60C6b49CE60E0738",
+      "addressBookName": "POOL_CONFIGURATOR",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "spark-configurator-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/libraries/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "spark-lib-configurator",
+      "address": "0x66aC02C3120B848d65231ce977aF3dB1f60B97F9",
+      "role": "linked library",
+      "storage": "spark-configurator",
+      "linkedByKey": "spark-configurator-implementation",
+      "deploymentNote": "Not listed in the registry: linked into the PoolConfigurator implementation (POOL_CONFIGURATOR_IMPL) as ConfiguratorLogic in its Sourcify compilerSettings.libraries.",
+      "compilationTarget": "@aave/core-v3/contracts/protocol/libraries/logic/ConfiguratorLogic.sol:ConfiguratorLogic"
+    },
+    {
+      "key": "spark-addresses-provider",
+      "address": "0x02C3eA4e34C0cBd694D2adFa2c690EECbC1793eE",
+      "addressBookName": "POOL_ADDRESSES_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/configuration/PoolAddressesProvider.sol:PoolAddressesProvider"
+    },
+    {
+      "key": "spark-addresses-provider-registry",
+      "address": "0x03cFa0C4622FF84E50E75062683F44c9587e6Cc1",
+      "addressBookName": "POOL_ADDRESSES_PROVIDER_REGISTRY",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/configuration/PoolAddressesProviderRegistry.sol:PoolAddressesProviderRegistry"
+    },
+    {
+      "key": "spark-acl-manager",
+      "address": "0xdA135Cd78A086025BcdC87B038a1C462032b510C",
+      "addressBookName": "ACL_MANAGER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/configuration/ACLManager.sol:ACLManager"
+    },
+    {
+      "key": "spark-oracle",
+      "address": "0x8105f69D9C41644c6A0803fDA7D03Aa70996cFD9",
+      "addressBookName": "AAVE_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-core/contracts/misc/AaveOracle.sol:AaveOracle"
+    },
+    {
+      "key": "spark-data-provider",
+      "address": "0xFc21d6d146E6086B8359705C8b28512a983db0cb",
+      "addressBookName": "PROTOCOL_DATA_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-core/contracts/misc/AaveProtocolDataProvider.sol:AaveProtocolDataProvider"
+    },
+    {
+      "key": "spark-incentives-implementation",
+      "address": "0x0ee554F6A1f7a4Cb4f82D4C124DdC2AD3E37fde1",
+      "addressBookName": "INCENTIVES_IMPL",
+      "role": "implementation",
+      "storage": "spark-incentives",
+      "compilationTarget": "lib/aave-v3-periphery/contracts/rewards/RewardsController.sol:RewardsController"
+    },
+    {
+      "key": "spark-incentives",
+      "address": "0x4370D3b6C9588E02ce9D22e684387859c7Ff5b34",
+      "addressBookName": "INCENTIVES",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "spark-incentives-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/aave-v3-core/contracts/dependencies/openzeppelin/upgradeability/InitializableAdminUpgradeabilityProxy.sol:InitializableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "spark-emission-manager",
+      "address": "0xf09e48dd4CA8e76F63a57ADd428bB06fee7932a4",
+      "addressBookName": "EMISSION_MANAGER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-periphery/contracts/rewards/EmissionManager.sol:EmissionManager"
+    },
+    {
+      "key": "spark-treasury-implementation",
+      "address": "0xF1E57711Eb5F897b415de1aEFCB64d9BAe58D312",
+      "addressBookName": "TREASURY_IMPL",
+      "role": "implementation",
+      "storage": "spark-treasury",
+      "compilationTarget": "lib/aave-v3-periphery/contracts/treasury/Collector.sol:Collector"
+    },
+    {
+      "key": "spark-treasury",
+      "address": "0xb137E7d16564c81ae2b0C8ee6B55De81dd46ECe5",
+      "addressBookName": "TREASURY",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "spark-treasury-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/aave-v3-core/contracts/dependencies/openzeppelin/upgradeability/InitializableAdminUpgradeabilityProxy.sol:InitializableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "spark-dai-treasury",
+      "address": "0x856900aa78e856a5df1a2665eE3a66b2487cD68f",
+      "addressBookName": "DAI_TREASURY",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "spark-treasury-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/aave-v3-core/contracts/dependencies/openzeppelin/upgradeability/InitializableAdminUpgradeabilityProxy.sol:InitializableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "spark-treasury-controller",
+      "address": "0x92eF091C5a1E01b3CE1ba0D0150C84412d818F7a",
+      "addressBookName": "TREASURY_CONTROLLER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-periphery/contracts/treasury/CollectorController.sol:CollectorController"
+    },
+    {
+      "key": "spark-weth-gateway",
+      "address": "0xBD7D6a9ad7865463DE44B05F04559f65e3B11704",
+      "addressBookName": "WETH_GATEWAY",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-periphery/contracts/misc/WrappedTokenGatewayV3.sol:WrappedTokenGatewayV3"
+    },
+    {
+      "key": "spark-atoken-implementation",
+      "address": "0x6175ddEc3B9b38c88157C10A01ed4A3fa8639cC6",
+      "addressBookName": "A_TOKEN_IMPL",
+      "role": "implementation template",
+      "storage": "Per-reserve spToken proxy not selected",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/tokenization/AToken.sol:AToken"
+    },
+    {
+      "key": "spark-sdebt-implementation",
+      "address": "0x026a5B6114431d8F3eF2fA0E1B2EDdDccA9c540E",
+      "addressBookName": "STABLE_DEBT_TOKEN_IMPL",
+      "role": "implementation template",
+      "storage": "Per-reserve stable debt token proxy not selected",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/tokenization/StableDebtToken.sol:StableDebtToken"
+    },
+    {
+      "key": "spark-vdebt-implementation",
+      "address": "0x86C71796CcDB31c3997F8Ec5C2E3dB3e9e40b985",
+      "addressBookName": "VARIABLE_DEBT_TOKEN_IMPL",
+      "role": "implementation template",
+      "storage": "Per-reserve variable debt token proxy not selected",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/tokenization/VariableDebtToken.sol:VariableDebtToken"
+    },
+    {
+      "key": "spark-reserve-token-proxy",
+      "address": "0x4DEDf26112B3Ec8eC46e7E31EA5e123490B05B8B",
+      "addressBookName": "DAI_SPTOKEN",
+      "role": "proxy class",
+      "storage": "Per-reserve token storage; the sample instance is not a selected reserve",
+      "proxyOf": "spark-atoken-implementation",
+      "proxyKind": "eip1967",
+      "implementations": [
+        "spark-atoken-implementation",
+        "spark-sdebt-implementation",
+        "spark-vdebt-implementation"
+      ],
+      "sampleNote": "InitializableImmutableAdminUpgradeabilityProxy (0.8.10, @aave/core-v3 build). Sample: the DAI_SPTOKEN proxy. The spToken, stable debt token and variable debt token of every reserve use the same proxy code; the PoolConfigurator deployed each one when the reserve was listed.",
+      "instances": {
+        "enumeration": "reserve-tokens"
+      },
+      "compilationTarget": "@aave/core-v3/contracts/protocol/libraries/aave-upgradeability/InitializableImmutableAdminUpgradeabilityProxy.sol:InitializableImmutableAdminUpgradeabilityProxy"
+    },
+    {
+      "key": "spark-cap-automator",
+      "address": "0x4C1341636721b8B687647920B2E9481f3AB1F2eE",
+      "addressBookName": "CAP_AUTOMATOR",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/CapAutomator.sol:CapAutomator"
+    },
+    {
+      "key": "spark-freezer-mom",
+      "address": "0x237e3985dD7E373F2ec878EC1Ac48A228Cf2e7a3",
+      "addressBookName": "FREEZER_MOM",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SparkLendFreezerMom.sol:SparkLendFreezerMom"
+    },
+    {
+      "key": "spark-kill-switch-oracle",
+      "address": "0x909A86f78e1cdEd68F9c2Fe2c9CD922c401abe82",
+      "addressBookName": "KILL_SWITCH_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/KillSwitchOracle.sol:KillSwitchOracle"
+    },
+    {
+      "key": "spark-ssr-rate-source",
+      "address": "0x57027B6262083E3aC3c8B2EB99f7e8005f669973",
+      "addressBookName": "SSR_RATE_SOURCE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SSRRateSource.sol:SSRRateSource"
+    },
+    {
+      "key": "spark-ratio-oracle-cbbtc",
+      "address": "0x64B157212C21097002920D57322B671b88DFcCBC",
+      "addressBookName": "CBBTC_BTC_RATIO_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Ratio oracle the KillSwitchOracle watches (sparklend-advanced CBBTCRatioOracle).",
+      "compilationTarget": "src/CBBTCRatioOracle.sol:CBBTCRatioOracle"
+    },
+    {
+      "key": "spark-ratio-oracle-reth",
+      "address": "0xd0B378dA552D06B6D3497e4b5ba2A83418f78d06",
+      "addressBookName": "RETH_ETH_RATIO_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Ratio oracle the KillSwitchOracle watches (sparklend-advanced RETHRatioOracle).",
+      "compilationTarget": "src/RETHRatioOracle.sol:RETHRatioOracle"
+    },
+    {
+      "key": "spark-ratio-oracle-weeth",
+      "address": "0x4C805FD3c64B79840d36813Fc90c165bf77bb7E4",
+      "addressBookName": "WEETH_ETH_RATIO_ORACLE",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Ratio oracle the KillSwitchOracle watches (sparklend-advanced WEETHRatioOracle).",
+      "compilationTarget": "src/WEETHRatioOracle.sol:WEETHRatioOracle"
+    },
+    {
+      "key": "spark-config-engine",
+      "address": "0x3254F7cd0565aA67eEdC86c2fB608BE48d5cCd78",
+      "addressBookName": "CONFIG_ENGINE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-helpers/src/v3-config-engine/AaveV3ConfigEngine.sol:AaveV3ConfigEngine"
+    },
+    {
+      "key": "spark-proxy-admin",
+      "address": "0x883A82BDd3d07ae6ACfD151020faD350df25087e",
+      "addressBookName": "PROXY_ADMIN",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/V2-V3-migration-helpers/lib/solidity-utils/src/contracts/transparent-proxy/ProxyAdmin.sol:ProxyAdmin"
+    },
+    {
+      "key": "spark-rates-factory-implementation",
+      "address": "0xD1A42B609362655e1290Ec3B77fCeA304D1cba99",
+      "role": "implementation",
+      "storage": "spark-rates-factory",
+      "deploymentNote": "Not listed in the registry: the EIP-1967 implementation slot of RATES_FACTORY (a TransparentUpgradeableProxy) names it at the pinned block (two providers).",
+      "compilationTarget": "lib/aave-helpers/src/v3-config-engine/V3RateStrategyFactory.sol:V3RateStrategyFactory"
+    },
+    {
+      "key": "spark-rates-factory",
+      "address": "0xfE57e187EF6285e90d7049e6a21571aa47cF11a2",
+      "addressBookName": "RATES_FACTORY",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "spark-rates-factory-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "lib/V2-V3-migration-helpers/lib/solidity-utils/src/contracts/transparent-proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy"
+    },
+    {
+      "key": "spark-transparent-proxy-factory",
+      "address": "0x777803CbDD89D5D5Bc1DdD2151B51b0B07F6bf37",
+      "addressBookName": "TRANSPARENT_PROXY_FACTORY",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/V2-V3-migration-helpers/lib/solidity-utils/src/contracts/transparent-proxy/TransparentProxyFactory.sol:TransparentProxyFactory"
+    },
+    {
+      "key": "spark-ui-pool-data-provider",
+      "address": "0xF028c2F4b19898718fD0F77b9b881CbfdAa5e8Bb",
+      "addressBookName": "UI_POOL_DATA_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-periphery/contracts/misc/UiPoolDataProviderV3.sol:UiPoolDataProviderV3"
+    },
+    {
+      "key": "spark-ui-incentive-data-provider",
+      "address": "0xA7F8A757C4f7696c015B595F51B2901AC0121B18",
+      "addressBookName": "UI_INCENTIVE_DATA_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-periphery/contracts/misc/UiIncentiveDataProviderV3.sol:UiIncentiveDataProviderV3"
+    },
+    {
+      "key": "spark-wallet-balance-provider",
+      "address": "0xd2AeF86F51F92E8e49F42454c287AE4879D1BeDc",
+      "addressBookName": "WALLET_BALANCE_PROVIDER",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/aave-v3-periphery/contracts/misc/WalletBalanceProvider.sol:WalletBalanceProvider"
+    },
+    {
+      "key": "spark-irm-rate-target-kink",
+      "address": "0x8a95998639A34462A1FdAaaA5506F66F90Ef2fDd",
+      "role": "deployment class",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: Pool.getReserveData(asset).interestRateStrategyAddress names it for DAI, USDS at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0xDE99e49E9e42B1d8490C38926e6C9A79010e6eF2",
+          "note": "USDC"
+        },
+        {
+          "address": "0xD5114e1E780f13eD82fB36440Dc4d381D7743C81",
+          "note": "WETH"
+        },
+        {
+          "address": "0x4FA65B096681bD6FeecF78e5D83096bf4A5762A0",
+          "note": "USDT"
+        }
+      ],
+      "routingNote": "Interest rate strategy the Pool calls for the reserve (getReserveData(asset).interestRateStrategyAddress). The same verified source, compiler and settings are deployed at 4 addresses with different constructor arguments; this entry is the DAI and USDS deployment.",
+      "compilationTarget": "src/RateTargetKinkInterestRateStrategy.sol:RateTargetKinkInterestRateStrategy"
+    },
+    {
+      "key": "spark-irm-rate-target-base",
+      "address": "0x5EB8926757E75D06d3014633FF1705Cab8dB0a17",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: Pool.getReserveData(asset).interestRateStrategyAddress names it for PYUSD, USDG, RLUSD at the pinned block (two providers).",
+      "routingNote": "Interest rate strategy the Pool calls for the reserve (getReserveData(asset).interestRateStrategyAddress).",
+      "compilationTarget": "src/RateTargetBaseInterestRateStrategy.sol:RateTargetBaseInterestRateStrategy"
+    },
+    {
+      "key": "spark-irm-default-a",
+      "address": "0xDD94eC5C14407e0bd6760c8eBDcD4Ec1327D3656",
+      "role": "deployment class",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: Pool.getReserveData(asset).interestRateStrategyAddress names it for wstETH at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0xD2139d6d63Acb1e7Cc91cE32bbD86eFb17eBEe46",
+          "note": "WBTC"
+        },
+        {
+          "address": "0xc1077B2De7b328A84c66A3e419369F8537DC1cFe",
+          "note": "rETH"
+        },
+        {
+          "address": "0xDe5Dde40E12763464dc859A9F03793988dE953FB",
+          "note": "weETH, LBTC, ezETH, rsETH"
+        },
+        {
+          "address": "0xa8632b2f0A3C5327a77ee51a47A168B6490A7178",
+          "note": "sUSDS"
+        }
+      ],
+      "routingNote": "Interest rate strategy the Pool calls for the reserve (getReserveData(asset).interestRateStrategyAddress). The same verified source, compiler and settings are deployed at 5 addresses with different constructor arguments; this entry is the wstETH deployment.",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/pool/DefaultReserveInterestRateStrategy.sol:DefaultReserveInterestRateStrategy"
+    },
+    {
+      "key": "spark-irm-default-sdai",
+      "address": "0xeC4cf692c18E62159a39704Aa1Db82ca2306fF90",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: Pool.getReserveData(asset).interestRateStrategyAddress names it for sDAI at the pinned block (two providers).",
+      "routingNote": "Interest rate strategy the Pool calls for the reserve (getReserveData(asset).interestRateStrategyAddress).",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/pool/DefaultReserveInterestRateStrategy.sol:DefaultReserveInterestRateStrategy"
+    },
+    {
+      "key": "spark-irm-default-gno",
+      "address": "0x554265A713D6746A62d86A797254590784D436AA",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: Pool.getReserveData(asset).interestRateStrategyAddress names it for GNO at the pinned block (two providers).",
+      "routingNote": "Interest rate strategy the Pool calls for the reserve (getReserveData(asset).interestRateStrategyAddress).",
+      "compilationTarget": "lib/aave-v3-core/contracts/protocol/pool/DefaultReserveInterestRateStrategy.sol:DefaultReserveInterestRateStrategy"
+    },
+    {
+      "key": "spark-irm-default-btc",
+      "address": "0x75a1397c72e2965447D2282Dd99eFC75cC080396",
+      "role": "direct contract",
+      "storage": "self",
+      "sourceRegistry": "blockscout",
+      "deploymentNote": "Not listed in the registry: Pool.getReserveData(asset).interestRateStrategyAddress names it for cbBTC, tBTC at the pinned block (two providers). Sourcify has no match; the source is Blockscout's eth-bytecode-db verification (partial).",
+      "routingNote": "Interest rate strategy the Pool calls for the reserve (getReserveData(asset).interestRateStrategyAddress).",
+      "compilationTarget": "contracts/protocol/pool/DefaultReserveInterestRateStrategy.sol:DefaultReserveInterestRateStrategy"
+    },
+    {
+      "key": "spark-feed-fixed-usd",
+      "address": "0x42a03F81dd8A1cEcD746dc262e4d1CD9fD39F777",
+      "addressBookName": "FIXED_USD_PRICE_FEED",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset). At the pinned block it is the source of DAI, USDC, USDT, USDS, PYUSD, USDG, RLUSD.",
+      "compilationTarget": "src/FixedPriceOracle.sol:FixedPriceOracle"
+    },
+    {
+      "key": "spark-feed-savings",
+      "address": "0x0c0864837C7e65458aCD3C665222203217019436",
+      "role": "deployment class",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: AaveOracle.getSourceOfAsset(asset) names it for sDAI at the pinned block (two providers).",
+      "sameSource": [
+        {
+          "address": "0x27f3A665c75aFdf43CfbF6B3A859B698f46ef656",
+          "note": "sUSDS"
+        }
+      ],
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset). The same verified source, compiler and settings are deployed at 2 addresses with different constructor arguments; this entry is the sDAI deployment.",
+      "compilationTarget": "src/SavingsDaiOracle.sol:SavingsDaiOracle"
+    },
+    {
+      "key": "spark-feed-wsteth",
+      "address": "0xE98d51fa014C7Ed68018DbfE6347DE9C3f39Ca39",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: AaveOracle.getSourceOfAsset(asset) names it for wstETH at the pinned block (two providers).",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/WSTETHExchangeRateOracle.sol:WSTETHExchangeRateOracle"
+    },
+    {
+      "key": "spark-feed-reth",
+      "address": "0xFDdf8D19D092839A26b31365c927cA236B5086cf",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: AaveOracle.getSourceOfAsset(asset) names it for rETH at the pinned block (two providers).",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/RETHExchangeRateOracle.sol:RETHExchangeRateOracle"
+    },
+    {
+      "key": "spark-feed-weeth",
+      "address": "0xBE21C54Dff3b2F1708970d185aa5b0eEB70556f1",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: AaveOracle.getSourceOfAsset(asset) names it for weETH at the pinned block (two providers).",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/WEETHExchangeRateOracle.sol:WEETHExchangeRateOracle"
+    },
+    {
+      "key": "spark-feed-ezeth",
+      "address": "0x52E85eB49e07dF74c8A9466D2164b4C4cA60014A",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: AaveOracle.getSourceOfAsset(asset) names it for ezETH at the pinned block (two providers).",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/EZETHExchangeRateOracle.sol:EZETHExchangeRateOracle"
+    },
+    {
+      "key": "spark-feed-rseth",
+      "address": "0x70942D6b580741CF50A7906f4100063EE037b8eb",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not listed in the registry: AaveOracle.getSourceOfAsset(asset) names it for rsETH at the pinned block (two providers).",
+      "routingNote": "Price source the AaveOracle reads for the reserve (getSourceOfAsset).",
+      "compilationTarget": "src/RSETHExchangeRateOracle.sol:RSETHExchangeRateOracle"
+    },
+    {
+      "key": "spark-alm-controller",
+      "address": "0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentDoc": {
+        "line": 46,
+        "label": "ALM_CONTROLLER"
+      },
+      "deploymentNote": "Spark Liquidity Layer: listed as ALM_CONTROLLER in src/Ethereum.sol of spark-address-registry at the same commit (line 46: spark-alm-controller/MainnetController.sol@984ec54 (v1.10.0)).",
+      "compilationTarget": "src/MainnetController.sol:MainnetController"
+    },
+    {
+      "key": "spark-alm-proxy",
+      "address": "0x1601843c5E9bC251A3272907010AFa41Fa18347E",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentDoc": {
+        "line": 47,
+        "label": "ALM_PROXY"
+      },
+      "deploymentNote": "Spark Liquidity Layer: listed as ALM_PROXY in src/Ethereum.sol of spark-address-registry at the same commit (line 47: spark-alm-controller/ALMProxy.sol@6058f68 (v1.0.0)).",
+      "compilationTarget": "src/ALMProxy.sol:ALMProxy"
+    },
+    {
+      "key": "spark-alm-rate-limits",
+      "address": "0x7A5FD5cf045e010e62147F065cEAe59e5344b188",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentDoc": {
+        "line": 49,
+        "label": "ALM_RATE_LIMITS"
+      },
+      "deploymentNote": "Spark Liquidity Layer: listed as ALM_RATE_LIMITS in src/Ethereum.sol of spark-address-registry at the same commit (line 49: spark-alm-controller/RateLimits.sol@6058f68 (v1.0.0)).",
+      "compilationTarget": "src/RateLimits.sol:RateLimits"
+    },
+    {
+      "key": "spark-alm-lib-psm",
+      "address": "0x7a08EFf9AA16Daa6474565bBF1B606F1C70EE164",
+      "role": "linked library",
+      "storage": "spark-alm-controller",
+      "linkedByKey": "spark-alm-controller",
+      "deploymentNote": "Not listed in the registry: linked into MainnetController (ALM_CONTROLLER) as PSMLib in its Sourcify compilerSettings.libraries.",
+      "compilationTarget": "src/libraries/PSMLib.sol:PSMLib"
+    },
+    {
+      "key": "spark-alm-lib-aave",
+      "address": "0xbf5d85793261D3f22e83BC367daB23A322A7Ee7B",
+      "role": "linked library",
+      "storage": "spark-alm-controller",
+      "linkedByKey": "spark-alm-controller",
+      "deploymentNote": "Not listed in the registry: linked into MainnetController (ALM_CONTROLLER) as AaveLib in its Sourcify compilerSettings.libraries.",
+      "compilationTarget": "src/libraries/AaveLib.sol:AaveLib"
+    },
+    {
+      "key": "spark-alm-lib-cctp",
+      "address": "0x3Dd96B97d1B90Aca8A60Ab2b333F1e61be952B9F",
+      "role": "linked library",
+      "storage": "spark-alm-controller",
+      "linkedByKey": "spark-alm-controller",
+      "deploymentNote": "Not listed in the registry: linked into MainnetController (ALM_CONTROLLER) as CCTPLib in its Sourcify compilerSettings.libraries.",
+      "compilationTarget": "src/libraries/CCTPLib.sol:CCTPLib"
+    },
+    {
+      "key": "spark-alm-lib-curve",
+      "address": "0xcf78616fa86cda22EBc860e7C1c47B2a9EAFcE03",
+      "role": "linked library",
+      "storage": "spark-alm-controller",
+      "linkedByKey": "spark-alm-controller",
+      "deploymentNote": "Not listed in the registry: linked into MainnetController (ALM_CONTROLLER) as CurveLib in its Sourcify compilerSettings.libraries.",
+      "compilationTarget": "src/libraries/CurveLib.sol:CurveLib"
+    },
+    {
+      "key": "spark-alm-lib-weeth",
+      "address": "0x61222fF9D449FCda264270998E4554Bd521c5C35",
+      "role": "linked library",
+      "storage": "spark-alm-controller",
+      "linkedByKey": "spark-alm-controller",
+      "deploymentNote": "Not listed in the registry: linked into MainnetController (ALM_CONTROLLER) as WEETHLib in its Sourcify compilerSettings.libraries.",
+      "compilationTarget": "src/libraries/WEETHLib.sol:WEETHLib"
+    },
+    {
+      "key": "spark-alm-lib-erc4626",
+      "address": "0x6481bb265878A72603F3955f67A019B0310B8f96",
+      "role": "linked library",
+      "storage": "spark-alm-controller",
+      "linkedByKey": "spark-alm-controller",
+      "deploymentNote": "Not listed in the registry: linked into MainnetController (ALM_CONTROLLER) as ERC4626Lib in its Sourcify compilerSettings.libraries.",
+      "compilationTarget": "src/libraries/ERC4626Lib.sol:ERC4626Lib"
+    },
+    {
+      "key": "spark-alm-lib-layerzero",
+      "address": "0xdC1f57d806a4d28EBd70652d963873FcF4a53c7E",
+      "role": "linked library",
+      "storage": "spark-alm-controller",
+      "linkedByKey": "spark-alm-controller",
+      "deploymentNote": "Not listed in the registry: linked into MainnetController (ALM_CONTROLLER) as LayerZeroLib in its Sourcify compilerSettings.libraries.",
+      "compilationTarget": "src/libraries/LayerZeroLib.sol:LayerZeroLib"
+    },
+    {
+      "key": "spark-alm-lib-uniswap-v4",
+      "address": "0xfDAc54ef2A98c37405F759D42DeDF05bb2Ea0a4A",
+      "role": "linked library",
+      "storage": "spark-alm-controller",
+      "linkedByKey": "spark-alm-controller",
+      "deploymentNote": "Not listed in the registry: linked into MainnetController (ALM_CONTROLLER) as UniswapV4Lib in its Sourcify compilerSettings.libraries.",
+      "compilationTarget": "src/libraries/UniswapV4Lib.sol:UniswapV4Lib"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "aave-address",
+      "contract": "spark-addresses-provider",
+      "getter": "getPool",
+      "expectKey": "spark"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "spark-addresses-provider",
+      "getter": "getPoolConfigurator",
+      "expectKey": "spark-configurator"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "spark-addresses-provider",
+      "getter": "getPriceOracle",
+      "expectKey": "spark-oracle"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "spark-addresses-provider",
+      "getter": "getACLManager",
+      "expectKey": "spark-acl-manager"
+    },
+    {
+      "kind": "aave-address",
+      "contract": "spark-addresses-provider",
+      "getter": "getPoolDataProvider",
+      "expectKey": "spark-data-provider"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "DAI_SPTOKEN",
+      "proxy": "0x4dedf26112b3ec8ec46e7e31ea5e123490b05b8b",
+      "expectKey": "spark-atoken-implementation"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "DAI stable debt token",
+      "proxy": "0xfe2b7a7f4cc0fb76f7fc1c6518d586f1e4559176",
+      "expectKey": "spark-sdebt-implementation"
+    },
+    {
+      "kind": "reserve-token-implementation",
+      "token": "DAI_DEBT_TOKEN",
+      "proxy": "0xf705d2b7e92b3f38e6ae7afadaa2fee110fe5914",
+      "expectKey": "spark-vdebt-implementation"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReservesList",
+      "expect": "0x6B175474E89094C44Da98b954EedeAC495271d0F,0x83F20F44975D03b1b09e64809B757c47f942BEeA,0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48,0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2,0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0,0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599,0x6810e776880C02933D47DB1b9fc05908e5386b96,0xae78736Cd615f374D3085123A210448E74Fc6393,0xdAC17F958D2ee523a2206206994597C13D831ec7,0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee,0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf,0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD,0xdC035D45d973E3EC169d2276DDab16f1e407384F,0x8236a87084f8B84306f72007F36F2618A5634494,0x18084fbA666a33d37592fA2633fD49a74DD93a88,0xbf5495Efe5DB9ce00f80364C8B423567e58d2110,0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7,0x6c3ea9036406852006290770BEdFcAbA0e23A0e8,0xe343167631d89B6Ffc58B88d6b7fB0228795491D,0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD",
+      "note": "The 20 reserves at the pinned block, in Pool order."
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x4DEDf26112B3Ec8eC46e7E31EA5e123490B05B8B",
+      "note": "DAI reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xfe2B7a7F4cC0Fb76f7Fc1C6518D586F1e4559176",
+      "note": "DAI reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xf705d2B7e92B3F38e6ae7afaDAA2fEE110fE5914",
+      "note": "DAI reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "DAI interest rate strategy",
+      "expectKey": "spark-irm-rate-target-kink"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+      ],
+      "note": "DAI price source",
+      "expectKey": "spark-feed-fixed-usd"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x83F20F44975D03b1b09e64809B757c47f942BEeA"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x78f897F0fE2d3B5690EbAe7f19862DEacedF10a7",
+      "note": "sDAI reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x83F20F44975D03b1b09e64809B757c47f942BEeA"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xEc6C6aBEd4DC03299EFf82Ac8A0A83643d3cB335",
+      "note": "sDAI reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x83F20F44975D03b1b09e64809B757c47f942BEeA"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xaBc57081C04D921388240393ec4088Aa47c6832B",
+      "note": "sDAI reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x83F20F44975D03b1b09e64809B757c47f942BEeA"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "sDAI interest rate strategy",
+      "expectKey": "spark-irm-default-sdai"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0x83F20F44975D03b1b09e64809B757c47f942BEeA"
+      ],
+      "note": "sDAI price source",
+      "expectKey": "spark-feed-savings"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x377C3bd93f2a2984E1E7bE6A5C22c525eD4A4815",
+      "note": "USDC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x887Ac022983Ff083AEb623923789052A955C6798",
+      "note": "USDC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x7B70D04099CB9cfb1Db7B6820baDAfB4C5C70A67",
+      "note": "USDC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "USDC interest rate strategy (a spark-irm-rate-target-kink deployment)",
+      "expect": "0xDE99e49E9e42B1d8490C38926e6C9A79010e6eF2"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      ],
+      "note": "USDC price source",
+      "expectKey": "spark-feed-fixed-usd"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x59cD1C87501baa753d0B5B5Ab5D8416A45cD71DB",
+      "note": "WETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x3c6b93D38ffA15ea995D1BC950d5D0Fa6b22bD05",
+      "note": "WETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x2e7576042566f8D6990e07A1B61Ad1efd86Ae70d",
+      "note": "WETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "WETH interest rate strategy (a spark-irm-rate-target-kink deployment)",
+      "expect": "0xD5114e1E780f13eD82fB36440Dc4d381D7743C81"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+      ],
+      "note": "WETH price source (outside the boundary: see notIncluded)",
+      "expect": "0x2750e4CB635aF1FCCFB10C0eA54B5b5bfC2759b6"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x12B54025C112Aa61fAce2CDB7118740875A566E9",
+      "note": "wstETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x9832D969a0c8662D98fFf334A4ba7FeE62b109C2",
+      "note": "wstETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xd5c3E3B566a42A6110513Ac7670C1a86D76E13E6",
+      "note": "wstETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "wstETH interest rate strategy",
+      "expectKey": "spark-irm-default-a"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+      ],
+      "note": "wstETH price source",
+      "expectKey": "spark-feed-wsteth"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x4197ba364AE6698015AE5c1468f54087602715b2",
+      "note": "WBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x4b29e6cBeE62935CfC92efcB3839eD2c2F35C1d9",
+      "note": "WBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xf6fEe3A8aC8040C3d6d81d9A4a168516Ec9B51D2",
+      "note": "WBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "WBTC interest rate strategy (a spark-irm-default-a deployment)",
+      "expect": "0xD2139d6d63Acb1e7Cc91cE32bbD86eFb17eBEe46"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+      ],
+      "note": "WBTC price source (outside the boundary: see notIncluded)",
+      "expect": "0x230E0321Cf38F09e247e50Afc7801EA2351fe56F"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6810e776880C02933D47DB1b9fc05908e5386b96"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x7b481aCC9fDADDc9af2cBEA1Ff2342CB1733E50F",
+      "note": "GNO reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6810e776880C02933D47DB1b9fc05908e5386b96"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xbf13910620722D4D4F8A03962894EB3335Bf4FaE",
+      "note": "GNO reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6810e776880C02933D47DB1b9fc05908e5386b96"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x57a2957651DA467fCD4104D749f2F3684784c25a",
+      "note": "GNO reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6810e776880C02933D47DB1b9fc05908e5386b96"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "GNO interest rate strategy",
+      "expectKey": "spark-irm-default-gno"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0x6810e776880C02933D47DB1b9fc05908e5386b96"
+      ],
+      "note": "GNO price source (outside the boundary: see notIncluded)",
+      "expect": "0x4A7Ad931cb40b564A1C453545059131B126BC828"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xae78736Cd615f374D3085123A210448E74Fc6393"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x9985dF20D7e9103ECBCeb16a84956434B6f06ae8",
+      "note": "rETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xae78736Cd615f374D3085123A210448E74Fc6393"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xa9a4037295Ea3a168DC3F65fE69FdA524d52b3e1",
+      "note": "rETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xae78736Cd615f374D3085123A210448E74Fc6393"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xBa2C8F2eA5B56690bFb8b709438F049e5Dd76B96",
+      "note": "rETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xae78736Cd615f374D3085123A210448E74Fc6393"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "rETH interest rate strategy (a spark-irm-default-a deployment)",
+      "expect": "0xc1077B2De7b328A84c66A3e419369F8537DC1cFe"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xae78736Cd615f374D3085123A210448E74Fc6393"
+      ],
+      "note": "rETH price source",
+      "expectKey": "spark-feed-reth"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xe7dF13b8e3d6740fe17CBE928C7334243d86c92f",
+      "note": "USDT reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x0Dae62F953Ceb2E969fB4dE85f3F9074fa920776",
+      "note": "USDT reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x529b6158d1D2992E3129F7C69E81a7c677dc3B12",
+      "note": "USDT reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "USDT interest rate strategy (a spark-irm-rate-target-kink deployment)",
+      "expect": "0x4FA65B096681bD6FeecF78e5D83096bf4A5762A0"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+      ],
+      "note": "USDT price source",
+      "expectKey": "spark-feed-fixed-usd"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x3CFd5C0D4acAA8Faee335842e4f31159fc76B008",
+      "note": "weETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x5B1F8aF3E6C0BF4d20e8e5220a4e4A3A8fA6Dc0A",
+      "note": "weETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xc2bD6d2fEe70A0A73a33795BdbeE0368AeF5c766",
+      "note": "weETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "weETH interest rate strategy (a spark-irm-default-a deployment)",
+      "expect": "0xDe5Dde40E12763464dc859A9F03793988dE953FB"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xCd5fE23C85820F7B72D0926FC9b05b43E359b7ee"
+      ],
+      "note": "weETH price source",
+      "expectKey": "spark-feed-weeth"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xb3973D459df38ae57797811F2A1fd061DA1BC123",
+      "note": "cbBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x26a76E2fa1EaDbe7C30f0c333059Bcc3642c28d2",
+      "note": "cbBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x661fE667D2103eb52d3632a3eB2cAbd123F27938",
+      "note": "cbBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "cbBTC interest rate strategy",
+      "expectKey": "spark-irm-default-btc"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf"
+      ],
+      "note": "cbBTC price source (outside the boundary: see notIncluded)",
+      "expect": "0x4219aA1A99f3fe90C2ACB97fCbc1204f6485B537"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x6715bc100A183cc65502F05845b589c1919ca3d3",
+      "note": "sUSDS reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x55580770e14E008082aB2E8d08a16Cc1dC192741",
+      "note": "sUSDS reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x4e89b83f426fED3f2EF7Bb2d7eb5b53e288e1A13",
+      "note": "sUSDS reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "sUSDS interest rate strategy (a spark-irm-default-a deployment)",
+      "expect": "0xa8632b2f0A3C5327a77ee51a47A168B6490A7178"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xa3931d71877C0E7a3148CB7Eb4463524FEc27fbD"
+      ],
+      "note": "sUSDS price source (a spark-feed-savings deployment)",
+      "expect": "0x27f3A665c75aFdf43CfbF6B3A859B698f46ef656"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xC02aB1A5eaA8d1B114EF786D9bde108cD4364359",
+      "note": "USDS reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xDFf828d767E560cf94E4907b2e60673E772748A4",
+      "note": "USDS reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x8c147debea24Fb98ade8dDa4bf142992928b449e",
+      "note": "USDS reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "USDS interest rate strategy",
+      "expectKey": "spark-irm-rate-target-kink"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xdC035D45d973E3EC169d2276DDab16f1e407384F"
+      ],
+      "note": "USDS price source",
+      "expectKey": "spark-feed-fixed-usd"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8236a87084f8B84306f72007F36F2618A5634494"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xa9d4EcEBd48C282a70CfD3c469d6C8F178a5738E",
+      "note": "LBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8236a87084f8B84306f72007F36F2618A5634494"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xfBaF333a919cb92CAf9e85966D4E28FFF80e5D1D",
+      "note": "LBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8236a87084f8B84306f72007F36F2618A5634494"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x096bdDFEE63F44A97cC6D2945539Ee7C8f94637D",
+      "note": "LBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8236a87084f8B84306f72007F36F2618A5634494"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "LBTC interest rate strategy (a spark-irm-default-a deployment)",
+      "expect": "0xDe5Dde40E12763464dc859A9F03793988dE953FB"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0x8236a87084f8B84306f72007F36F2618A5634494"
+      ],
+      "note": "LBTC price source (outside the boundary: see notIncluded)",
+      "expect": "0x4219aA1A99f3fe90C2ACB97fCbc1204f6485B537"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x18084fbA666a33d37592fA2633fD49a74DD93a88"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xce6Ca9cDce00a2b0c0d1dAC93894f4Bd2c960567",
+      "note": "tBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x18084fbA666a33d37592fA2633fD49a74DD93a88"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xf4B45Ed75B50eC613661bcdF2353AA45a288872E",
+      "note": "tBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x18084fbA666a33d37592fA2633fD49a74DD93a88"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x764591dC9ba21c1B92049331b80b6E2a2acF8B17",
+      "note": "tBTC reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x18084fbA666a33d37592fA2633fD49a74DD93a88"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "tBTC interest rate strategy",
+      "expectKey": "spark-irm-default-btc"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0x18084fbA666a33d37592fA2633fD49a74DD93a88"
+      ],
+      "note": "tBTC price source (outside the boundary: see notIncluded)",
+      "expect": "0x4219aA1A99f3fe90C2ACB97fCbc1204f6485B537"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xbf5495Efe5DB9ce00f80364C8B423567e58d2110"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0xB131cD463d83782d4DE33e00e35EF034F0869bA1",
+      "note": "ezETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xbf5495Efe5DB9ce00f80364C8B423567e58d2110"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x6bA1a093F5328cA31Ee6ed70E243cBA40d24B174",
+      "note": "ezETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xbf5495Efe5DB9ce00f80364C8B423567e58d2110"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xB0B14Dd477E6159B4F3F210cF45F0954F57c0FAb",
+      "note": "ezETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xbf5495Efe5DB9ce00f80364C8B423567e58d2110"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "ezETH interest rate strategy (a spark-irm-default-a deployment)",
+      "expect": "0xDe5Dde40E12763464dc859A9F03793988dE953FB"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xbf5495Efe5DB9ce00f80364C8B423567e58d2110"
+      ],
+      "note": "ezETH price source",
+      "expectKey": "spark-feed-ezeth"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x856f1Ea78361140834FDCd0dB0b08079e4A45062",
+      "note": "rsETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x1B16e95958e06291c028e709727f8B0BB56451D3",
+      "note": "rsETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0xc528F0C91CFAE4fd86A68F6Dfd4d7284707Bec68",
+      "note": "rsETH reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "rsETH interest rate strategy (a spark-irm-default-a deployment)",
+      "expect": "0xDe5Dde40E12763464dc859A9F03793988dE953FB"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xA1290d69c65A6Fe4DF752f95823fae25cB99e5A7"
+      ],
+      "note": "rsETH price source",
+      "expectKey": "spark-feed-rseth"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x779224df1c756b4EDD899854F32a53E8c2B2ce5d",
+      "note": "PYUSD reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0x76e39b016ae2B4db14b40845aBE4B9b7aDAf0c12",
+      "note": "PYUSD reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x3357D2DB7763D6Cd3a99f0763EbF87e0096D95f9",
+      "note": "PYUSD reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "PYUSD interest rate strategy",
+      "expectKey": "spark-irm-rate-target-base"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0x6c3ea9036406852006290770BEdFcAbA0e23A0e8"
+      ],
+      "note": "PYUSD price source",
+      "expectKey": "spark-feed-fixed-usd"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xe343167631d89B6Ffc58B88d6b7fB0228795491D"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x6f335538257ef440F3c51e925a5C820f722a1F9F",
+      "note": "USDG reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xe343167631d89B6Ffc58B88d6b7fB0228795491D"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xae6b43B08230e697dCa6a727da29D490877f8Bf3",
+      "note": "USDG reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xe343167631d89B6Ffc58B88d6b7fB0228795491D"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x4Eb8Bf7d764D6B243a41c167dcF0E2A08C88ff3F",
+      "note": "USDG reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0xe343167631d89B6Ffc58B88d6b7fB0228795491D"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "USDG interest rate strategy",
+      "expectKey": "spark-irm-rate-target-base"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0xe343167631d89B6Ffc58B88d6b7fB0228795491D"
+      ],
+      "note": "USDG price source",
+      "expectKey": "spark-feed-fixed-usd"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD"
+      ],
+      "field": "aTokenAddress",
+      "expect": "0x59275Fb72c8004F44BA44432e25082932Fd677f1",
+      "note": "RLUSD reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD"
+      ],
+      "field": "stableDebtTokenAddress",
+      "expect": "0xb315B086A051a2030c6901833F70685d584D933F",
+      "note": "RLUSD reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD"
+      ],
+      "field": "variableDebtTokenAddress",
+      "expect": "0x5cf1eaf763e8CE5F949bEa9a0Cd051e8db252D5B",
+      "note": "RLUSD reserve token (instance of spark-reserve-token-proxy)"
+    },
+    {
+      "kind": "call",
+      "contract": "spark",
+      "abiKey": "spark-implementation",
+      "method": "getReserveData",
+      "args": [
+        "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD"
+      ],
+      "field": "interestRateStrategyAddress",
+      "note": "RLUSD interest rate strategy",
+      "expectKey": "spark-irm-rate-target-base"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-oracle",
+      "method": "getSourceOfAsset",
+      "args": [
+        "0x8292Bb45bf1Ee4d140127049757C2E0fF06317eD"
+      ],
+      "note": "RLUSD price source",
+      "expectKey": "spark-feed-fixed-usd"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-alm-proxy",
+      "method": "hasRole",
+      "args": [
+        "0x70546d1c92f8c2132ae23a23f5177aa8526356051c7510df99f50e012d221529",
+        "0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3"
+      ],
+      "expect": "true",
+      "note": "The ALMProxy grants CONTROLLER (keccak256(\"CONTROLLER\")) to MainnetController at the pinned block."
+    },
+    {
+      "kind": "call",
+      "contract": "spark-alm-rate-limits",
+      "method": "hasRole",
+      "args": [
+        "0x70546d1c92f8c2132ae23a23f5177aa8526356051c7510df99f50e012d221529",
+        "0x5c46Fc65855c0C7465a1EA85EEA0B24B601502D3"
+      ],
+      "expect": "true",
+      "note": "RateLimits grants CONTROLLER to MainnetController at the pinned block."
+    },
+    {
+      "kind": "call",
+      "contract": "spark-alm-controller",
+      "method": "proxy",
+      "expectKey": "spark-alm-proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "spark-alm-controller",
+      "method": "rateLimits",
+      "expectKey": "spark-alm-rate-limits"
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "reserve-tokens",
+      "list": {
+        "static": [
+          "0x4DEDf26112B3Ec8eC46e7E31EA5e123490B05B8B",
+          "0xfe2B7a7F4cC0Fb76f7Fc1C6518D586F1e4559176",
+          "0xf705d2B7e92B3F38e6ae7afaDAA2fEE110fE5914",
+          "0x78f897F0fE2d3B5690EbAe7f19862DEacedF10a7",
+          "0xEc6C6aBEd4DC03299EFf82Ac8A0A83643d3cB335",
+          "0xaBc57081C04D921388240393ec4088Aa47c6832B",
+          "0x377C3bd93f2a2984E1E7bE6A5C22c525eD4A4815",
+          "0x887Ac022983Ff083AEb623923789052A955C6798",
+          "0x7B70D04099CB9cfb1Db7B6820baDAfB4C5C70A67",
+          "0x59cD1C87501baa753d0B5B5Ab5D8416A45cD71DB",
+          "0x3c6b93D38ffA15ea995D1BC950d5D0Fa6b22bD05",
+          "0x2e7576042566f8D6990e07A1B61Ad1efd86Ae70d",
+          "0x12B54025C112Aa61fAce2CDB7118740875A566E9",
+          "0x9832D969a0c8662D98fFf334A4ba7FeE62b109C2",
+          "0xd5c3E3B566a42A6110513Ac7670C1a86D76E13E6",
+          "0x4197ba364AE6698015AE5c1468f54087602715b2",
+          "0x4b29e6cBeE62935CfC92efcB3839eD2c2F35C1d9",
+          "0xf6fEe3A8aC8040C3d6d81d9A4a168516Ec9B51D2",
+          "0x7b481aCC9fDADDc9af2cBEA1Ff2342CB1733E50F",
+          "0xbf13910620722D4D4F8A03962894EB3335Bf4FaE",
+          "0x57a2957651DA467fCD4104D749f2F3684784c25a",
+          "0x9985dF20D7e9103ECBCeb16a84956434B6f06ae8",
+          "0xa9a4037295Ea3a168DC3F65fE69FdA524d52b3e1",
+          "0xBa2C8F2eA5B56690bFb8b709438F049e5Dd76B96",
+          "0xe7dF13b8e3d6740fe17CBE928C7334243d86c92f",
+          "0x0Dae62F953Ceb2E969fB4dE85f3F9074fa920776",
+          "0x529b6158d1D2992E3129F7C69E81a7c677dc3B12",
+          "0x3CFd5C0D4acAA8Faee335842e4f31159fc76B008",
+          "0x5B1F8aF3E6C0BF4d20e8e5220a4e4A3A8fA6Dc0A",
+          "0xc2bD6d2fEe70A0A73a33795BdbeE0368AeF5c766",
+          "0xb3973D459df38ae57797811F2A1fd061DA1BC123",
+          "0x26a76E2fa1EaDbe7C30f0c333059Bcc3642c28d2",
+          "0x661fE667D2103eb52d3632a3eB2cAbd123F27938",
+          "0x6715bc100A183cc65502F05845b589c1919ca3d3",
+          "0x55580770e14E008082aB2E8d08a16Cc1dC192741",
+          "0x4e89b83f426fED3f2EF7Bb2d7eb5b53e288e1A13",
+          "0xC02aB1A5eaA8d1B114EF786D9bde108cD4364359",
+          "0xDFf828d767E560cf94E4907b2e60673E772748A4",
+          "0x8c147debea24Fb98ade8dDa4bf142992928b449e",
+          "0xa9d4EcEBd48C282a70CfD3c469d6C8F178a5738E",
+          "0xfBaF333a919cb92CAf9e85966D4E28FFF80e5D1D",
+          "0x096bdDFEE63F44A97cC6D2945539Ee7C8f94637D",
+          "0xce6Ca9cDce00a2b0c0d1dAC93894f4Bd2c960567",
+          "0xf4B45Ed75B50eC613661bcdF2353AA45a288872E",
+          "0x764591dC9ba21c1B92049331b80b6E2a2acF8B17",
+          "0xB131cD463d83782d4DE33e00e35EF034F0869bA1",
+          "0x6bA1a093F5328cA31Ee6ed70E243cBA40d24B174",
+          "0xB0B14Dd477E6159B4F3F210cF45F0954F57c0FAb",
+          "0x856f1Ea78361140834FDCd0dB0b08079e4A45062",
+          "0x1B16e95958e06291c028e709727f8B0BB56451D3",
+          "0xc528F0C91CFAE4fd86A68F6Dfd4d7284707Bec68",
+          "0x779224df1c756b4EDD899854F32a53E8c2B2ce5d",
+          "0x76e39b016ae2B4db14b40845aBE4B9b7aDAf0c12",
+          "0x3357D2DB7763D6Cd3a99f0763EbF87e0096D95f9",
+          "0x6f335538257ef440F3c51e925a5C820f722a1F9F",
+          "0xae6b43B08230e697dCa6a727da29D490877f8Bf3",
+          "0x4Eb8Bf7d764D6B243a41c167dcF0E2A08C88ff3F",
+          "0x59275Fb72c8004F44BA44432e25082932Fd677f1",
+          "0xb315B086A051a2030c6901833F70685d584D933F",
+          "0x5cf1eaf763e8CE5F949bEa9a0Cd051e8db252D5B"
+        ],
+        "source": "Pool.getReserveData(asset) aTokenAddress, stableDebtTokenAddress and variableDebtTokenAddress for each of the 20 assets of Pool.getReservesList() at the pinned block (both are extraReads of this config, read on two providers); the spTokens and variable debt tokens are also the *_SPTOKEN and *_DEBT_TOKEN constants of https://github.com/sparkdotfi/spark-address-registry/blob/f9aa5cd6ebd688da81a5beed74ddd90a1dea116d/src/SparkLend.sol"
+      },
+      "note": "Every spToken, stable debt token and variable debt token of the 20 SparkLend reserves at the pinned block; each must have the sample's runtime and an EIP-1967 implementation slot naming one of the three templates."
+    }
+  ],
+  "limitations": [
+    "The version boundary is SparkLend V1 on Ethereum as src/SparkLend.sol of sparkdotfi/spark-address-registry lists it at f9aa5cd (core, implementations, libraries, data providers, config engine, auxiliary contracts and kill-switch ratio oracles), plus the interest rate strategies and price sources the Pool and AaveOracle name for the 20 reserves at the pinned block, and the Spark Liquidity Layer's MainnetController (with its 8 linked libraries), ALMProxy and RateLimits from src/Ethereum.sol at the same commit.",
+    "Reserve tokens are one proxy class: the entry is one sample proxy (its code and its EIP-1967 slot read from two providers), and its 60 instances (20 spTokens, 20 stable debt tokens, 20 variable debt tokens) are listed from Pool.getReserveData at the pinned block and checked on two providers. The three implementation entries are templates with no reserve storage.",
+    "Interest rate strategies and price sources deployed at several addresses from the same verified sources, compiler and settings (spark-irm-rate-target-kink, spark-irm-default-a, spark-feed-savings) are deployment classes: the entry is one sample deployment, and the other deployments are listed with their own two-provider runtime reads. Their constructor arguments differ.",
+    "spark-irm-default-btc (the cbBTC and tBTC interest rate strategy) is not verified on Sourcify. Its source is Blockscout's eth-bytecode-db verification (partial match); the build recompiles it with the official solc and compares the runtime with the onchain runtime apart from the metadata hash and immutables.",
+    "The SparkLend Pool and its seven logic libraries compile lib/sparklend-v1-core; every other SparkLend core and periphery contract compiles lib/aave-v3-core, lib/aave-v3-periphery or lib/aave-helpers paths of the Spark deployment repository. MainnetController compiles lib/aave-v3-origin interfaces and src/ files of spark-alm-controller.",
+    {
+      "computed": "library-source-check"
+    },
+    "Upgrade authority and role holders are not recorded in this build, apart from the ALMProxy and RateLimits CONTROLLER role of MainnetController.",
+    "Interface calls are not resolved to contracts of this build; every interface call stays a dynamic call.",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Individual reserve token proxies (20 spTokens, 20 stable debt tokens, 20 variable debt tokens)",
+      "reason": "Per-reserve instances of one proxy code: the spark-reserve-token-proxy class entry, with its instances listed at the pinned block, and the three implementation templates."
+    },
+    {
+      "item": "LBTC_BTC_ORACLE, STETH_ETH_ORACLE and WBTC_BTC_CHAINLINK_ORACLE (SparkLend.sol 'External addresses')",
+      "reason": "Chainlink EACAggregatorProxy feeds that the registry lists as external: deployed and operated by Chainlink, not Spark."
+    },
+    {
+      "item": "Price sources outside Spark's code: 0x230E0321Cf38F09e247e50Afc7801EA2351fe56F (WBTC; CLSynchronicityPriceAdapterPegToBase), 0x2750e4CB635aF1FCCFB10C0eA54B5b5bfC2759b6 (WETH; Chronicle_Aggor_ETH_USD), 0x4219aA1A99f3fe90C2ACB97fCbc1204f6485B537 (cbBTC, LBTC, tBTC; Chronicle_Aggor_BTC_USD), 0x4A7Ad931cb40b564A1C453545059131B126BC828 (GNO; Fig)",
+      "reason": "Chronicle Labs aggregators (Chronicle_Aggor_*), the Fig GNO oracle and BGD Labs' CLSynchronicityPriceAdapterPegToBase: third-party oracle code that AaveOracle reads, not SparkLend, sparklend-advanced or other Spark repository code, and not named in the registry. Their addresses are checked at the pinned block (extraReads)."
+    },
+    {
+      "item": "Spark DAO, PAU core and facets, Spark Vaults V1 and V2, SPUSDC segregated PAU, intents, SSR/DSR forwarders, emergency spells, rewards, OTC buffer and user actions (src/Ethereum.sol 'Spark authored' sections other than the three Spark Liquidity Layer contracts ALM_CONTROLLER, ALM_PROXY and ALM_RATE_LIMITS)",
+      "reason": "Separate Spark product lines with their own audits (spark-vaults, spark-vaults-v2, diamond-pau, xchain-ssr-oracle, sparklend-freezer spells, spark-rewards, spark-user-actions); outside the SparkLend V1 + Liquidity Layer boundary of this build. ALM_PROXY_FREEZABLE is a diamond-pau contract."
+    },
+    {
+      "item": "Spark-managed constants in src/Ethereum.sol (stSPK, SPK OFT, operational, custodial and emergency multisigs, Morpho vaults, DSS_VEST)",
+      "reason": "Multisig accounts (Safe proxies), governance and token contracts and vaults of other protocols (Morpho), not SparkLend or Liquidity Layer code."
+    },
+    {
+      "item": "External constants in src/Ethereum.sol (tokens, Sky contracts and allocators, bridges, LayerZero, Aave, BlackRock BUIDL, Centrifuge, Curve, Ethena, Fluid, Lido, Maple, Morpho, Superstate and other venues)",
+      "reason": "Third-party and Sky-owned contracts the Liquidity Layer calls; deployed and operated by those projects."
+    },
+    {
+      "item": "SPARK_PROXY (0x3300f198988e4C9C63F75dF86De36421f06af8c4), the Spark SubProxy",
+      "reason": "Governance executor (a Sky DssProxy-style SubProxy owned by the Sky pause proxy), not SparkLend code; it is the admin of the Incentives and Treasury proxies at the pinned block."
+    },
+    {
+      "item": "Spark deployments on other chains (src/Arbitrum.sol, Base.sol, Gnosis.sol and the other chain files)",
+      "reason": "Not Ethereum mainnet."
+    }
+  ]
+}

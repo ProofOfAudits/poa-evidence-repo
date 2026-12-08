@@ -1,0 +1,1077 @@
+{
+  "id": "euler",
+  "name": "Euler",
+  "version": "V2 · Ethereum · EVC, EVK v1.0.0 and periphery",
+  "deploymentSource": "https://github.com/euler-xyz/euler-interfaces/tree/0ea27dcf23c31249857180a0753638c040c4df1b/addresses/1",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-euler-2026-11-21.json",
+  "addressBook": {
+    "format": "json-files",
+    "repo": "euler-xyz/euler-interfaces",
+    "commit": "0ea27dcf23c31249857180a0753638c040c4df1b",
+    "folder": "addresses/1",
+    "files": [
+      "BridgeAddresses.json",
+      "CoreAddresses.json",
+      "EulerSwapAddresses.json",
+      "GovernorAddresses.json",
+      "LensAddresses.json",
+      "MultisigAddresses.json",
+      "PeripheryAddresses.json",
+      "TokenAddresses.json"
+    ],
+    "url": "https://github.com/euler-xyz/euler-interfaces/tree/0ea27dcf23c31249857180a0753638c040c4df1b/addresses/1"
+  },
+  "reportSummary": "reports/euler-chainsecurity-evc-2024-06-18.summary.json",
+  "reportBindingPath": "(^|/)ethereum-vault-connector/src/",
+  "contracts": [
+    {
+      "key": "euler",
+      "address": "0x0c9a3dd6b8f28529d72d7f9ce918d493519ee383",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "evc",
+      "compilationTarget": "lib/ethereum-vault-connector/src/EthereumVaultConnector.sol:EthereumVaultConnector"
+    },
+    {
+      "key": "euler-vault",
+      "address": "0x8ff1c814719096b61abf00bb46ead0c9a529dd7d",
+      "role": "vault implementation template",
+      "storage": "User vault instance not selected",
+      "addressBookName": "eVaultImplementation",
+      "routingNote": "EVault implementation: every EVault proxy (BeaconProxy, through eVaultFactory.implementation()) DELEGATECALLs to it; the module functions it dispatches DELEGATECALL on to the eight module contracts in the proxy's storage.",
+      "compilationTarget": "lib/euler-vault-kit/src/EVault/EVault.sol:EVault"
+    },
+    {
+      "key": "euler-module-initialize",
+      "address": "0x7dd834c7844710435bd471b7499b16421ee84f3c",
+      "role": "direct contract",
+      "storage": "EVault proxy storage (DELEGATECALL)",
+      "addressRead": {
+        "contract": "euler-vault",
+        "method": "MODULE_INITIALIZE"
+      },
+      "deploymentNote": "EVault module: the MODULE_INITIALIZE() immutable of the EVault implementation 0x8ff1c814719096b61abf00bb46ead0c9a529dd7d names it at the pinned block (euler-vault-kit Dispatch.sol). Not listed in the address book.",
+      "routingNote": "EVault module: the EVault (through an EVault proxy) DELEGATECALLs the functions it dispatches with use()/useView() to this contract, so they run in the vault proxy's storage.",
+      "compilationTarget": "lib/euler-vault-kit/src/EVault/modules/Initialize.sol:Initialize"
+    },
+    {
+      "key": "euler-module-token",
+      "address": "0x8a58aecbe677682d0f037c67f37f5a7a2e94973c",
+      "role": "direct contract",
+      "storage": "EVault proxy storage (DELEGATECALL)",
+      "addressRead": {
+        "contract": "euler-vault",
+        "method": "MODULE_TOKEN"
+      },
+      "deploymentNote": "EVault module: the MODULE_TOKEN() immutable of the EVault implementation 0x8ff1c814719096b61abf00bb46ead0c9a529dd7d names it at the pinned block (euler-vault-kit Dispatch.sol). Not listed in the address book.",
+      "routingNote": "EVault module: the EVault (through an EVault proxy) DELEGATECALLs the functions it dispatches with use()/useView() to this contract, so they run in the vault proxy's storage.",
+      "compilationTarget": "lib/euler-vault-kit/src/EVault/modules/Token.sol:Token"
+    },
+    {
+      "key": "euler-module-vault",
+      "address": "0xb4ad4d9c02c01b01cf586c16f01c58c73c7f0188",
+      "role": "direct contract",
+      "storage": "EVault proxy storage (DELEGATECALL)",
+      "addressRead": {
+        "contract": "euler-vault",
+        "method": "MODULE_VAULT"
+      },
+      "deploymentNote": "EVault module: the MODULE_VAULT() immutable of the EVault implementation 0x8ff1c814719096b61abf00bb46ead0c9a529dd7d names it at the pinned block (euler-vault-kit Dispatch.sol). Not listed in the address book.",
+      "routingNote": "EVault module: the EVault (through an EVault proxy) DELEGATECALLs the functions it dispatches with use()/useView() to this contract, so they run in the vault proxy's storage.",
+      "compilationTarget": "lib/euler-vault-kit/src/EVault/modules/Vault.sol:Vault"
+    },
+    {
+      "key": "euler-module-borrowing",
+      "address": "0x639156f8feb0cd88205e4861a0224ec169605acf",
+      "role": "direct contract",
+      "storage": "EVault proxy storage (DELEGATECALL)",
+      "addressRead": {
+        "contract": "euler-vault",
+        "method": "MODULE_BORROWING"
+      },
+      "deploymentNote": "EVault module: the MODULE_BORROWING() immutable of the EVault implementation 0x8ff1c814719096b61abf00bb46ead0c9a529dd7d names it at the pinned block (euler-vault-kit Dispatch.sol). Not listed in the address book.",
+      "routingNote": "EVault module: the EVault (through an EVault proxy) DELEGATECALLs the functions it dispatches with use()/useView() to this contract, so they run in the vault proxy's storage.",
+      "compilationTarget": "lib/euler-vault-kit/src/EVault/modules/Borrowing.sol:Borrowing"
+    },
+    {
+      "key": "euler-module-liquidation",
+      "address": "0x16fa62d8c322a6156fb5ef267342a3c7952ad23c",
+      "role": "direct contract",
+      "storage": "EVault proxy storage (DELEGATECALL)",
+      "addressRead": {
+        "contract": "euler-vault",
+        "method": "MODULE_LIQUIDATION"
+      },
+      "deploymentNote": "EVault module: the MODULE_LIQUIDATION() immutable of the EVault implementation 0x8ff1c814719096b61abf00bb46ead0c9a529dd7d names it at the pinned block (euler-vault-kit Dispatch.sol). Not listed in the address book.",
+      "routingNote": "EVault module: the EVault (through an EVault proxy) DELEGATECALLs the functions it dispatches with use()/useView() to this contract, so they run in the vault proxy's storage.",
+      "compilationTarget": "lib/euler-vault-kit/src/EVault/modules/Liquidation.sol:Liquidation"
+    },
+    {
+      "key": "euler-module-risk-manager",
+      "address": "0x402c858dac359dc1165b782c22d2524f672ca376",
+      "role": "direct contract",
+      "storage": "EVault proxy storage (DELEGATECALL)",
+      "addressRead": {
+        "contract": "euler-vault",
+        "method": "MODULE_RISKMANAGER"
+      },
+      "deploymentNote": "EVault module: the MODULE_RISKMANAGER() immutable of the EVault implementation 0x8ff1c814719096b61abf00bb46ead0c9a529dd7d names it at the pinned block (euler-vault-kit Dispatch.sol). Not listed in the address book.",
+      "routingNote": "EVault module: the EVault (through an EVault proxy) DELEGATECALLs the functions it dispatches with use()/useView() to this contract, so they run in the vault proxy's storage.",
+      "compilationTarget": "lib/euler-vault-kit/src/EVault/modules/RiskManager.sol:RiskManager"
+    },
+    {
+      "key": "euler-module-balance-forwarder",
+      "address": "0xa252af9208e53c0ac6a79a5d0933a8d1f184fee5",
+      "role": "direct contract",
+      "storage": "EVault proxy storage (DELEGATECALL)",
+      "addressRead": {
+        "contract": "euler-vault",
+        "method": "MODULE_BALANCE_FORWARDER"
+      },
+      "deploymentNote": "EVault module: the MODULE_BALANCE_FORWARDER() immutable of the EVault implementation 0x8ff1c814719096b61abf00bb46ead0c9a529dd7d names it at the pinned block (euler-vault-kit Dispatch.sol). Not listed in the address book.",
+      "routingNote": "EVault module: the EVault (through an EVault proxy) DELEGATECALLs the functions it dispatches with use()/useView() to this contract, so they run in the vault proxy's storage.",
+      "compilationTarget": "lib/euler-vault-kit/src/EVault/modules/BalanceForwarder.sol:BalanceForwarder"
+    },
+    {
+      "key": "euler-module-governance",
+      "address": "0xa61f5016f2cd5cec12d091f871fce1e1df5f0b67",
+      "role": "direct contract",
+      "storage": "EVault proxy storage (DELEGATECALL)",
+      "addressRead": {
+        "contract": "euler-vault",
+        "method": "MODULE_GOVERNANCE"
+      },
+      "deploymentNote": "EVault module: the MODULE_GOVERNANCE() immutable of the EVault implementation 0x8ff1c814719096b61abf00bb46ead0c9a529dd7d names it at the pinned block (euler-vault-kit Dispatch.sol). Not listed in the address book.",
+      "routingNote": "EVault module: the EVault (through an EVault proxy) DELEGATECALLs the functions it dispatches with use()/useView() to this contract, so they run in the vault proxy's storage.",
+      "compilationTarget": "lib/euler-vault-kit/src/EVault/modules/Governance.sol:Governance"
+    },
+    {
+      "key": "euler-evault-factory",
+      "address": "0x29a56a1b8214D9Cf7c5561811750D5cBDb45CC8e",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eVaultFactory",
+      "compilationTarget": "lib/euler-vault-kit/src/GenericFactory/GenericFactory.sol:GenericFactory"
+    },
+    {
+      "key": "euler-protocol-config",
+      "address": "0x4cD6BF1D183264c02Be7748Cb5cd3A47d013351b",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "protocolConfig",
+      "compilationTarget": "lib/euler-vault-kit/src/ProtocolConfig/ProtocolConfig.sol:ProtocolConfig"
+    },
+    {
+      "key": "euler-sequence-registry",
+      "address": "0xEADDD21618ad5Deb412D3fD23580FD461c106B54",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "sequenceRegistry",
+      "compilationTarget": "lib/euler-vault-kit/src/SequenceRegistry/SequenceRegistry.sol:SequenceRegistry"
+    },
+    {
+      "key": "euler-balance-tracker",
+      "address": "0x0D52d06ceB8Dcdeeb40Cfd9f17489B350dD7F8a3",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "balanceTracker",
+      "compilationTarget": "lib/reward-streams/src/TrackingRewardStreams.sol:TrackingRewardStreams"
+    },
+    {
+      "key": "euler-earn-factory",
+      "address": "0x59709B029B140C853FE28d277f83C3a65e308aF4",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerEarnFactory",
+      "compilationTarget": "src/EulerEarnFactory.sol:EulerEarnFactory"
+    },
+    {
+      "key": "euler-permit2",
+      "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "permit2",
+      "routingNote": "Uniswap's canonical Permit2, listed in euler-interfaces CoreAddresses because EVaults and EulerEarn pull tokens through it. Euler did not deploy it.",
+      "compilationTarget": "src/Permit2.sol:Permit2"
+    },
+    {
+      "key": "euler-vault-proxy",
+      "address": "0xb3b36220fa7d12f7055dab5c9fd18e860e9a6bf8",
+      "role": "proxy class",
+      "storage": "Per-vault BeaconProxy storage; the sample instance is not a selected vault",
+      "proxyOf": "euler-vault",
+      "proxyKind": "eip1967-beacon",
+      "beacon": "euler-evault-factory",
+      "implementations": [
+        "euler-vault"
+      ],
+      "instances": {
+        "enumeration": "evault-proxies"
+      },
+      "sampleNote": "Sample: the first proxy in eVaultFactory.getProxyList (an upgradeable EVault). Its beacon slot names eVaultFactory; each call asks eVaultFactory.implementation() and DELEGATECALLs to it with the vault's trailing metadata (asset, oracle, unit of account) from the proxy's immutables.",
+      "compilationTarget": "lib/euler-vault-kit/src/GenericFactory/BeaconProxy.sol:BeaconProxy"
+    },
+    {
+      "key": "euler-dtoken",
+      "address": "0x6ac3bd91be9a390aeb12c9e5512f4f75b7589311",
+      "role": "instance class",
+      "storage": "self (reads its EVault through the eVault immutable)",
+      "instances": {
+        "enumeration": "evault-dtokens"
+      },
+      "addressRead": {
+        "contract": "euler-vault-proxy",
+        "abiKey": "euler-vault",
+        "method": "dToken"
+      },
+      "deploymentNote": "DToken of the sample EVault proxy 0xb3b36220fa7d12f7055dab5c9fd18e860e9a6bf8 (its dToken() at the pinned block). Each EVault creates one DToken when it is initialized.",
+      "sampleNote": "Every EVault's dToken(): the runtime equals this sample's outside the immutable ranges (the eVault address).",
+      "compilationTarget": "lib/euler-vault-kit/src/EVault/DToken.sol:DToken"
+    },
+    {
+      "key": "euler-oracle-router-factory",
+      "address": "0x70B3f6F61b7Bf237DF04589DdAA842121072326A",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "oracleRouterFactory",
+      "compilationTarget": "src/EulerRouterFactory/EulerRouterFactory.sol:EulerRouterFactory"
+    },
+    {
+      "key": "euler-kink-irm-factory",
+      "address": "0xcAe0A39B45Ee9C3213f64392FA6DF30CE034C9F9",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "kinkIRMFactory",
+      "compilationTarget": "src/IRMFactory/EulerKinkIRMFactory.sol:EulerKinkIRMFactory"
+    },
+    {
+      "key": "euler-kinky-irm-factory",
+      "address": "0x010102daAB6133d4f8cEB4C8842a70B9899Fc102",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "kinkyIRMFactory",
+      "compilationTarget": "src/IRMFactory/EulerKinkyIRMFactory.sol:EulerKinkyIRMFactory"
+    },
+    {
+      "key": "euler-adaptive-curve-irm-factory",
+      "address": "0x3EC2d5af936bBB57DD19C292BAfb89da0E377F42",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "adaptiveCurveIRMFactory",
+      "compilationTarget": "src/IRMFactory/EulerIRMAdaptiveCurveFactory.sol:EulerIRMAdaptiveCurveFactory"
+    },
+    {
+      "key": "euler-fixed-cyclical-binary-irm-factory",
+      "address": "0xa8F8E82C9Da15A991D7BF2486aE26e22743aC8d0",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "fixedCyclicalBinaryIRMFactory",
+      "compilationTarget": "src/IRMFactory/EulerFixedCyclicalBinaryIRMFactory.sol:EulerFixedCyclicalBinaryIRMFactory"
+    },
+    {
+      "key": "euler-evk-factory-perspective",
+      "address": "0xB30f23bc5F93F097B3A699f71B0b1718Fc82e182",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "evkFactoryPerspective",
+      "compilationTarget": "src/Perspectives/deployed/EVKFactoryPerspective.sol:EVKFactoryPerspective"
+    },
+    {
+      "key": "euler-escrowed-collateral-perspective",
+      "address": "0x4e58BBEa423c4B9A2Fc7b8E58F5499f9927fADdE",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "escrowedCollateralPerspective",
+      "compilationTarget": "src/Perspectives/deployed/EscrowedCollateralPerspective.sol:EscrowedCollateralPerspective"
+    },
+    {
+      "key": "euler-earn-factory-perspective",
+      "address": "0xA45895144F2b6E7E6D2fCAFfe6eA19E86aa1667E",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerEarnFactoryPerspective",
+      "compilationTarget": "src/Perspectives/deployed/EulerEarnFactoryPerspective.sol:EulerEarnFactoryPerspective"
+    },
+    {
+      "key": "euler-earn-public-allocator",
+      "address": "0x8fdCb80a2894F0dC052c8d52D22544DC90274800",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerEarnPublicAllocator",
+      "compilationTarget": "src/PublicAllocator.sol:PublicAllocator"
+    },
+    {
+      "key": "euler-swapper",
+      "address": "0x719F8b330CcA71cb6195D032A43194C7D3F9Fb45",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "swapper",
+      "compilationTarget": "src/Swaps/Swapper.sol:Swapper"
+    },
+    {
+      "key": "euler-swap-verifier",
+      "address": "0xB1C777BE7965dCdE810645497CC1e6e5997BD6C5",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "swapVerifier",
+      "compilationTarget": "src/Swaps/SwapVerifier.sol:SwapVerifier"
+    },
+    {
+      "key": "euler-fee-flow-controller",
+      "address": "0xFcd3Db06EA814eB21C84304fC7F90798C00D1e32",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "feeFlowController",
+      "compilationTarget": "lib/fee-flow/src/FeeFlowController.sol:FeeFlowController"
+    },
+    {
+      "key": "euler-fee-flow-controller-util",
+      "address": "0x653eD9b915c7e7C413e7b2a2B6d83dFe02dd36DF",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "feeFlowControllerUtil",
+      "compilationTarget": "src/Util/FeeFlowControllerUtil.sol:FeeFlowControllerUtil"
+    },
+    {
+      "key": "euler-governor-factory-v2",
+      "address": "0xece1042A1B06D994B90AB5D41F8c7898Ab96aeA0",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "governorAccessControlEmergencyFactoryV2",
+      "compilationTarget": "src/GovernorFactory/GovernorAccessControlEmergencyFactoryV2.sol:GovernorAccessControlEmergencyFactoryV2"
+    },
+    {
+      "key": "euler-cap-risk-steward-factory",
+      "address": "0x821bdC8C22666ddf8eDA33dB6d7E22C87daA391C",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "capRiskStewardFactory",
+      "compilationTarget": "src/GovernorFactory/CapRiskStewardFactory.sol:CapRiskStewardFactory"
+    },
+    {
+      "key": "euler-securitize-factory",
+      "address": "0x5F51D980F15fE6075aE30394dc35De57A4f76Cbb",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "securitizeFactory",
+      "compilationTarget": "src/VaultFactory/ERC4626EVCCollateralSecuritizeFactory.sol:ERC4626EVCCollateralSecuritizeFactory"
+    },
+    {
+      "key": "euler-terms-of-use-signer",
+      "address": "0x9ba11Acd88B79b657BDbD00B6dE759718AaAdCbA",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "termsOfUseSigner",
+      "compilationTarget": "src/TermsOfUseSigner/TermsOfUseSigner.sol:TermsOfUseSigner"
+    },
+    {
+      "key": "euler-router",
+      "address": "0x83b3b76873d36a28440cf53371df404c42497136",
+      "role": "instance class",
+      "storage": "Per-router storage; the sample instance is not a selected router",
+      "instances": {
+        "enumeration": "oracle-routers"
+      },
+      "sampleNote": "Created by oracleRouterFactory (EulerRouterFactory); every instance in its deployment list has this sample's runtime outside the immutable ranges (the constructor parameters). The sample is the router the recorded USDC vault uses (external-calls.v1.json).",
+      "compilationTarget": "lib/euler-price-oracle/src/EulerRouter.sol:EulerRouter"
+    },
+    {
+      "key": "euler-kink-irm",
+      "address": "0x3ff20b354dcc623073647e4f2a2cd955a45defb1",
+      "role": "instance class",
+      "storage": "self (parameters are immutables)",
+      "instances": {
+        "enumeration": "kink-irms"
+      },
+      "sampleNote": "Created by kinkIRMFactory; every instance in its deployment list has this sample's runtime outside the immutable ranges (the constructor parameters).",
+      "compilationTarget": "lib/euler-vault-kit/src/InterestRateModels/IRMLinearKink.sol:IRMLinearKink"
+    },
+    {
+      "key": "euler-kinky-irm",
+      "address": "0x6081164816aec450250fdb45af22d80cfad8c8f5",
+      "role": "instance class",
+      "storage": "self (parameters are immutables)",
+      "instances": {
+        "enumeration": "kinky-irms"
+      },
+      "sampleNote": "Created by kinkyIRMFactory; every instance in its deployment list has this sample's runtime outside the immutable ranges (the constructor parameters). The first listed instances are not verified on Sourcify; the sample is a verified one.",
+      "compilationTarget": "lib/evk-periphery/src/IRM/IRMLinearKinky.sol:IRMLinearKinky"
+    },
+    {
+      "key": "euler-adaptive-curve-irm",
+      "address": "0xfc2e7203d82b0b18a34aeccb842ab51da017b656",
+      "role": "instance class",
+      "storage": "Per-IRM storage; the sample instance is not a selected IRM",
+      "instances": {
+        "enumeration": "adaptive-curve-irms"
+      },
+      "sampleNote": "Created by adaptiveCurveIRMFactory; every instance in its deployment list has this sample's runtime outside the immutable ranges (the constructor parameters). The first listed instances are not verified on Sourcify; the sample is a verified one.",
+      "compilationTarget": "src/IRM/IRMAdaptiveCurve.sol:IRMAdaptiveCurve"
+    },
+    {
+      "key": "euler-fixed-cyclical-binary-irm",
+      "address": "0x817afd80d546c2ca9ca18b9b12123295dbfab38c",
+      "role": "instance class",
+      "storage": "self (parameters are immutables)",
+      "instances": {
+        "enumeration": "fixed-cyclical-binary-irms"
+      },
+      "sampleNote": "Created by fixedCyclicalBinaryIRMFactory; every instance in its deployment list has this sample's runtime outside the immutable ranges (the constructor parameters).",
+      "compilationTarget": "src/IRM/IRMFixedCyclicalBinary.sol:IRMFixedCyclicalBinary"
+    },
+    {
+      "key": "euler-earn-vault",
+      "address": "0x3b4802fdb0e5d74aa37d58fd77d63e93d4f9a4af",
+      "role": "instance class",
+      "storage": "Per-vault storage; the sample instance is not a selected vault",
+      "instances": {
+        "enumeration": "earn-vaults"
+      },
+      "sampleNote": "Created by eulerEarnFactory (createEulerEarn); every vault in getVaultList has this sample's runtime outside the immutable ranges. The first listed vault is not verified on Sourcify; the sample is the second.",
+      "compilationTarget": "src/EulerEarn.sol:EulerEarn"
+    },
+    {
+      "key": "euler-securitize-vault",
+      "address": "0xdb6856e8478db159c383a0c4b274e259af83cb15",
+      "role": "instance class",
+      "storage": "Per-vault storage; the sample instance is not a selected vault",
+      "instances": {
+        "enumeration": "securitize-vaults"
+      },
+      "sampleNote": "Created by securitizeFactory (ERC4626EVCCollateralSecuritizeFactory); every instance in its deployment list has this sample's runtime outside the immutable ranges (the constructor parameters).",
+      "compilationTarget": "src/Vault/deployed/ERC4626EVCCollateralSecuritize.sol:ERC4626EVCCollateralSecuritize"
+    },
+    {
+      "key": "euler-governor-v1",
+      "address": "0x35400831044167e9e2de613d26515eee37e30a1b",
+      "role": "instance class",
+      "storage": "Per-governor storage; the sample instance is not a selected governor",
+      "instances": {
+        "enumeration": "governors-v1"
+      },
+      "sampleNote": "Created by the V1 governor suite factory (GovernorAccessControlEmergencyFactory, deprecated); every instance in its deployment list has this sample's runtime outside the immutable ranges (the constructor parameters).",
+      "compilationTarget": "src/Governor/GovernorAccessControlEmergency.sol:GovernorAccessControlEmergency"
+    },
+    {
+      "key": "euler-governor-v1-timelock",
+      "address": "0x42bC735222E024fefe13f945d10598099738ebF6",
+      "role": "instance class",
+      "storage": "Per-timelock storage; the sample instance is not a selected timelock",
+      "instances": {
+        "enumeration": "governor-v1-timelocks"
+      },
+      "sampleNote": "Admin and wildcard TimelockControllers of the five V1 governor suites.",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol:TimelockController"
+    },
+    {
+      "key": "euler-governor-v2-timelock",
+      "address": "0xc9bE7638B77e2E30192463a22E5288a9188b9230",
+      "role": "instance class",
+      "storage": "Per-timelock storage; the sample instance is not a selected timelock",
+      "instances": {
+        "enumeration": "governor-v2-timelocks"
+      },
+      "sampleNote": "Admin and wildcard TimelockControllers of the V2 governor suite.",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol:TimelockController"
+    },
+    {
+      "key": "euler-account-lens",
+      "address": "0x2C5C13e4600AAbf77c1FdaA7b63d2D654DdFf7C5",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "accountLens",
+      "compilationTarget": "src/Lens/AccountLens.sol:AccountLens"
+    },
+    {
+      "key": "euler-earn-vault-lens",
+      "address": "0xE88969DbAF01661dBf4227CEF1B09e0b2Eb81665",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerEarnVaultLens",
+      "compilationTarget": "src/Lens/EulerEarnVaultLens.sol:EulerEarnVaultLens"
+    },
+    {
+      "key": "euler-irm-lens",
+      "address": "0xC828534733Cc201cC0ab4523c7B89db54Bf71fF7",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "irmLens",
+      "compilationTarget": "src/Lens/IRMLens.sol:IRMLens"
+    },
+    {
+      "key": "euler-oracle-lens",
+      "address": "0x4bCfa9761816beA3fe0beb15bDA2324aff84A795",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "oracleLens",
+      "compilationTarget": "src/Lens/OracleLens.sol:OracleLens"
+    },
+    {
+      "key": "euler-utils-lens",
+      "address": "0xF5868adEedAa9Dd070e86BB40D981590C86db5A2",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "utilsLens",
+      "compilationTarget": "src/Lens/UtilsLens.sol:UtilsLens"
+    },
+    {
+      "key": "euler-vault-lens",
+      "address": "0x4A7Bc3bf4db4dD6eEE1b2c27A7C9e35A6fD14bDE",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "vaultLens",
+      "compilationTarget": "src/Lens/VaultLens.sol:VaultLens"
+    },
+    {
+      "key": "euler-factory-governor",
+      "address": "0x2F13256E04022d6356d8CE8C53C7364e13DC1f3d",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eVaultFactoryGovernor",
+      "compilationTarget": "src/Governor/FactoryGovernor.sol:FactoryGovernor"
+    },
+    {
+      "key": "euler-factory-timelock",
+      "address": "0xfb034c1C6c7F42171b2d1Cb8486E0f43ED07A968",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eVaultFactoryTimelockController",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol:TimelockController"
+    },
+    {
+      "key": "euler-swap-v1-factory",
+      "address": "0xb013be1D0D380C13B58e889f412895970A2Cf228",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerSwapV1Factory",
+      "compilationTarget": "src/EulerSwapFactory.sol:EulerSwapFactory"
+    },
+    {
+      "key": "euler-swap-v1-implementation",
+      "address": "0xc35a0FDA69e9D71e68C0d9CBb541Adfd21D6B117",
+      "role": "direct contract",
+      "storage": "EulerSwap pool storage (DELEGATECALL)",
+      "addressBookName": "eulerSwapV1Implementation",
+      "routingNote": "EulerSwap implementation: each EulerSwap pool (a proxy its factory creates) DELEGATECALLs to it in the pool's storage.",
+      "compilationTarget": "src/EulerSwap.sol:EulerSwap"
+    },
+    {
+      "key": "euler-swap-v1-periphery",
+      "address": "0x208fF5Eb543814789321DaA1B5Eb551881D16b06",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerSwapV1Periphery",
+      "compilationTarget": "src/EulerSwapPeriphery.sol:EulerSwapPeriphery"
+    },
+    {
+      "key": "euler-swap-v2-factory",
+      "address": "0xD05213331221fAB8a3C387F2affBb605Bb04DF5F",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerSwapV2Factory",
+      "compilationTarget": "lib/euler-swap/src/EulerSwapFactory.sol:EulerSwapFactory"
+    },
+    {
+      "key": "euler-swap-v2-implementation",
+      "address": "0x8B0E044E364F2cE913799d53b300e15A6974DC97",
+      "role": "direct contract",
+      "storage": "EulerSwap pool storage (DELEGATECALL)",
+      "addressBookName": "eulerSwapV2Implementation",
+      "routingNote": "EulerSwap implementation: each EulerSwap pool (a proxy its factory creates) DELEGATECALLs to it in the pool's storage.",
+      "compilationTarget": "lib/euler-swap/src/EulerSwap.sol:EulerSwap"
+    },
+    {
+      "key": "euler-swap-v2-periphery",
+      "address": "0xD3a349EE0A21eA0A7E9513ac236ae614b5FD513E",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerSwapV2Periphery",
+      "compilationTarget": "lib/euler-swap/src/EulerSwapPeriphery.sol:EulerSwapPeriphery"
+    },
+    {
+      "key": "euler-swap-v2-protocol-fee-config",
+      "address": "0x5171Aed04Fa9551DB484F07c853F252Bc6F53b63",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerSwapV2ProtocolFeeConfig",
+      "compilationTarget": "lib/euler-swap/src/EulerSwapProtocolFeeConfig.sol:EulerSwapProtocolFeeConfig"
+    },
+    {
+      "key": "euler-swap-v2-registry",
+      "address": "0x5FcCB84363F020c0cADE052C9c654aABF932814A",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerSwapV2Registry",
+      "compilationTarget": "lib/euler-swap/src/EulerSwapRegistry.sol:EulerSwapRegistry"
+    },
+    {
+      "key": "euler-eul-oft-adapter",
+      "address": "0x4d7e09f73843Bd4735AaF7A74b6d877bac75a531",
+      "role": "proxy surface",
+      "storage": "self",
+      "addressBookName": "eulOFTAdapter",
+      "proxyOf": "euler-eul-oft-adapter-implementation",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0xbb19d158f95df5d256ecd677e6fa0498cca01f4f",
+          "note": "EIP-1967 admin slot: the ProxyAdmin the TransparentUpgradeableProxy created (euler-eul-oft-adapter-proxy-admin)"
+        }
+      ],
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy"
+    },
+    {
+      "key": "euler-eul-oft-adapter-implementation",
+      "address": "0x3bf1bd5db4457d22a85d45791b6291b98d0fc5b5",
+      "role": "implementation",
+      "storage": "euler-eul-oft-adapter",
+      "compilationTarget": "src/OFT/OFTAdapterUpgradeable.sol:OFTAdapterUpgradeable"
+    },
+    {
+      "key": "euler-eul-oft-adapter-proxy-admin",
+      "address": "0xbb19d158f95df5d256ecd677e6fa0498cca01f4f",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "ProxyAdmin of eulOFTAdapter: the EIP-1967 admin slot of 0x4d7e09f73843bd4735aaf7a74b6d877bac75a531 names it at the pinned block (read in that entry's slotReads). Not listed in the address book.",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin"
+    },
+    {
+      "key": "euler-eul",
+      "address": "0xd9Fcd98c322942075A5C3860693e9f4f03AAE07b",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "EUL",
+      "compilationTarget": "contracts/governance/Eul.sol:Eul"
+    },
+    {
+      "key": "euler-reul",
+      "address": "0xf3e621395fc714B90dA337AA9108771597b4E696",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "rEUL",
+      "compilationTarget": "src/ERC20/deployed/RewardToken.sol:RewardToken"
+    },
+    {
+      "key": "euler-dao-safe",
+      "address": "0xcAD001c30E96765aC90307669d578219D4fb1DCe",
+      "role": "direct contract",
+      "storage": "Safe account storage",
+      "addressBookName": "DAO",
+      "slotReads": [
+        {
+          "slot": "0x0",
+          "expect": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+          "note": "Slot 0 of a Safe proxy names its singleton: Safe 1.3.0 GnosisSafe"
+        }
+      ],
+      "routingNote": "Safe account (GnosisSafeProxy 1.3.0): every call is DELEGATECALLed to the singleton in slot 0, Safe 1.3.0 GnosisSafe 0xd9db270c1b5e3bd161e8c8503c55ceabee709552. The singleton is not part of this build.",
+      "compilationTarget": "GnosisSafeProxy.sol:GnosisSafeProxy"
+    },
+    {
+      "key": "euler-safe-multisig",
+      "address": "0xB1345E7A4D35FB3E6bF22A32B3741Ae74E5Fba27",
+      "role": "deployment class",
+      "storage": "Safe account storage",
+      "addressBookName": "labs",
+      "sameSource": [
+        {
+          "address": "0xb3b84e8320250Afe7a5fb313Ee32B52982b73c53",
+          "addressBookNames": [
+            "securityCouncil"
+          ]
+        },
+        {
+          "address": "0xd5b7bC743a94978d9fE6cAcED3F09Bc194cBd471",
+          "addressBookNames": [
+            "securityPartnerA"
+          ]
+        },
+        {
+          "address": "0x62962b4d506b0065a133f37e19D163E5b002b655",
+          "addressBookNames": [
+            "securityPartnerB"
+          ]
+        }
+      ],
+      "slotReads": [
+        {
+          "slot": "0x0",
+          "expect": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+          "note": "Slot 0 of the sample Safe proxy names its singleton: Safe 1.4.1"
+        }
+      ],
+      "routingNote": "Safe accounts (SafeProxy 1.4.1): labs (the sample), securityCouncil, securityPartnerA and securityPartnerB. Every call is DELEGATECALLed to the singleton in slot 0, Safe 1.4.1 0x41675c099f32341bf84bfc5382af534df5c7461a (the Safe catalog).",
+      "compilationTarget": "contracts/proxies/SafeProxy.sol:SafeProxy"
+    },
+    {
+      "key": "euler-governed-perspective",
+      "address": "0xC0121817FF224a018840e4D15a864747d36e6Eb2",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "governedPerspective",
+      "addressBookCommit": "d938bc264d6e1cee68a559798044d43ade8ac95e",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit d0e9a42; still deployed. addressBookCommit is the last commit that lists it.",
+      "compilationTarget": "src/Perspectives/deployed/GovernedPerspective.sol:GovernedPerspective"
+    },
+    {
+      "key": "euler-oracle-adapter-registry",
+      "address": "0xA084A7F49723E3cc5722E052CF7fce910E7C5Fe6",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "oracleAdapterRegistry",
+      "addressBookCommit": "d938bc264d6e1cee68a559798044d43ade8ac95e",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit d0e9a42; still deployed. addressBookCommit is the last commit that lists it.",
+      "compilationTarget": "src/SnapshotRegistry/SnapshotRegistry.sol:SnapshotRegistry"
+    },
+    {
+      "key": "euler-irm-registry",
+      "address": "0x0a64670763777E59898AE28d6ACb7f2062BF459C",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "irmRegistry",
+      "addressBookCommit": "d938bc264d6e1cee68a559798044d43ade8ac95e",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit d0e9a42; still deployed. addressBookCommit is the last commit that lists it.",
+      "sourceRegistry": "blockscout",
+      "compilationTarget": "src/SnapshotRegistry/SnapshotRegistry.sol:SnapshotRegistry"
+    },
+    {
+      "key": "euler-external-vault-registry",
+      "address": "0xB3b30ffb54082CB861B17DfBE459370d1Cc219AC",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "externalVaultRegistry",
+      "addressBookCommit": "d938bc264d6e1cee68a559798044d43ade8ac95e",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit d0e9a42; still deployed. addressBookCommit is the last commit that lists it.",
+      "compilationTarget": "src/SnapshotRegistry/SnapshotRegistry.sol:SnapshotRegistry"
+    },
+    {
+      "key": "euler-ungoverned-0x-perspective",
+      "address": "0xb50a07C2B0F128Faa065bD18Ea2091F5da5e7FbF",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerUngoverned0xPerspective",
+      "addressBookCommit": "d938bc264d6e1cee68a559798044d43ade8ac95e",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit d0e9a42; still deployed. addressBookCommit is the last commit that lists it.",
+      "sourceRegistry": "blockscout",
+      "compilationTarget": "src/Perspectives/deployed/EulerUngovernedPerspective.sol:EulerUngovernedPerspective"
+    },
+    {
+      "key": "euler-ungoverned-nzx-perspective",
+      "address": "0x600bBe1D0759F380Fea72B2e9B2B6DCb4A21B507",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerUngovernedNzxPerspective",
+      "addressBookCommit": "d938bc264d6e1cee68a559798044d43ade8ac95e",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit d0e9a42; still deployed. addressBookCommit is the last commit that lists it.",
+      "sourceRegistry": "blockscout",
+      "compilationTarget": "src/Perspectives/deployed/EulerUngovernedPerspective.sol:EulerUngovernedPerspective"
+    },
+    {
+      "key": "euler-earn-governed-perspective",
+      "address": "0x492e9FE1289d43F8bB6275237BF16c9248C74D44",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerEarnGovernedPerspective",
+      "addressBookCommit": "d938bc264d6e1cee68a559798044d43ade8ac95e",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit d0e9a42; still deployed. addressBookCommit is the last commit that lists it.",
+      "sourceRegistry": "blockscout",
+      "compilationTarget": "src/Perspectives/deployed/GovernedPerspective.sol:GovernedPerspective"
+    },
+    {
+      "key": "euler-edge-factory",
+      "address": "0xA969B8a46166B135fD5AC533AdC28c816E1659Bd",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "edgeFactory",
+      "addressBookCommit": "d938bc264d6e1cee68a559798044d43ade8ac95e",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit d0e9a42; still deployed. addressBookCommit is the last commit that lists it.",
+      "sourceRegistry": "blockscout",
+      "compilationTarget": "src/EdgeFactory/EdgeFactory.sol:EdgeFactory"
+    },
+    {
+      "key": "euler-edge-factory-perspective",
+      "address": "0x8c7543f83D3d295F68447792581F73d7d5D4d788",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "edgeFactoryPerspective",
+      "addressBookCommit": "d938bc264d6e1cee68a559798044d43ade8ac95e",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit d0e9a42; still deployed. addressBookCommit is the last commit that lists it.",
+      "sourceRegistry": "blockscout",
+      "compilationTarget": "src/Perspectives/deployed/EdgeFactoryPerspective.sol:EdgeFactoryPerspective"
+    },
+    {
+      "key": "euler-governor-factory-v1",
+      "address": "0x025C8831c6E45420DF8E71F7B6b99F733D120Faf",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "governorAccessControlEmergencyFactory",
+      "addressBookCommit": "07f8e012d68fc43ad3f8db9c7d8fade98c6e6128",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit 8a0cb8c; still deployed. addressBookCommit is the last commit that lists it.",
+      "compilationTarget": "src/GovernorFactory/GovernorAccessControlEmergencyFactory.sol:GovernorAccessControlEmergencyFactory"
+    },
+    {
+      "key": "euler-earn-factory-v1",
+      "address": "0x9a20d3C0c283646e9701a049a2f8C152Bc1e3427",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerEarnFactory",
+      "addressBookCommit": "c2ede0c6f25372fcf83f036c443cc1b03ca746d9",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit bc34eda; still deployed. addressBookCommit is the last commit that lists it.",
+      "compilationTarget": "src/EulerEarnFactory.sol:EulerEarnFactory"
+    },
+    {
+      "key": "euler-earn-implementation-v1",
+      "address": "0xBa42141648dFD74388f3541C1d80fa9387043Da9",
+      "role": "direct contract",
+      "storage": "self",
+      "addressBookName": "eulerEarnImplementation",
+      "addressBookCommit": "c2ede0c6f25372fcf83f036c443cc1b03ca746d9",
+      "deploymentNote": "Removed from the euler-interfaces mainnet address book by commit bc34eda; still deployed. addressBookCommit is the last commit that lists it.",
+      "compilationTarget": "src/EulerEarn.sol:EulerEarn"
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "evault-proxies",
+      "note": "eVaultFactory.getProxyListSlice(0, max) at the pinned block: every EVault proxy the factory created.",
+      "list": {
+        "contract": "euler-evault-factory",
+        "method": "getProxyListSlice",
+        "args": [
+          "0",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash",
+      "others": {
+        "note": "Non-upgradeable EVault proxies (GenericFactory MetaProxy, 118-byte runtime): not verified on Sourcify or Blockscout, so not a class of this build. Each DELEGATECALLs to the EVault implementation fixed in its code at creation."
+      }
+    },
+    {
+      "id": "evault-dtokens",
+      "note": "dToken() of every EVault proxy in eVaultFactory.getProxyListSlice(0, max).",
+      "list": {
+        "contract": "euler-evault-factory",
+        "method": "getProxyListSlice",
+        "args": [
+          "0",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "maps": [
+        {
+          "on": "item",
+          "abiKey": "euler-vault",
+          "method": "dToken"
+        }
+      ],
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "oracle-routers",
+      "note": "getDeploymentsListSlice(0, max) of euler-oracle-router-factory at the pinned block: every EulerRouter it deployed.",
+      "list": {
+        "contract": "euler-oracle-router-factory",
+        "method": "getDeploymentsListSlice",
+        "args": [
+          "0",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "kink-irms",
+      "note": "getDeploymentsListSlice(0, max) of euler-kink-irm-factory at the pinned block: every IRMLinearKink it deployed.",
+      "list": {
+        "contract": "euler-kink-irm-factory",
+        "method": "getDeploymentsListSlice",
+        "args": [
+          "0",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "kinky-irms",
+      "note": "getDeploymentsListSlice(0, max) of euler-kinky-irm-factory at the pinned block: every IRMLinearKinky it deployed.",
+      "list": {
+        "contract": "euler-kinky-irm-factory",
+        "method": "getDeploymentsListSlice",
+        "args": [
+          "0",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "adaptive-curve-irms",
+      "note": "getDeploymentsListSlice(0, max) of euler-adaptive-curve-irm-factory at the pinned block: every IRMAdaptiveCurve it deployed.",
+      "list": {
+        "contract": "euler-adaptive-curve-irm-factory",
+        "method": "getDeploymentsListSlice",
+        "args": [
+          "0",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "fixed-cyclical-binary-irms",
+      "note": "getDeploymentsListSlice(0, max) of euler-fixed-cyclical-binary-irm-factory at the pinned block: every IRMFixedCyclicalBinary it deployed.",
+      "list": {
+        "contract": "euler-fixed-cyclical-binary-irm-factory",
+        "method": "getDeploymentsListSlice",
+        "args": [
+          "0",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "securitize-vaults",
+      "note": "getDeploymentsListSlice(0, max) of euler-securitize-factory at the pinned block: every ERC4626EVCCollateralSecuritize it deployed.",
+      "list": {
+        "contract": "euler-securitize-factory",
+        "method": "getDeploymentsListSlice",
+        "args": [
+          "0",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "governors-v1",
+      "note": "getDeploymentsListSlice(0, max) of euler-governor-factory-v1 at the pinned block: every GovernorAccessControlEmergency it deployed.",
+      "list": {
+        "contract": "euler-governor-factory-v1",
+        "method": "getDeploymentsListSlice",
+        "args": [
+          "0",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "earn-vaults",
+      "note": "eulerEarnFactory.getVaultListSlice(0, max) at the pinned block: every EulerEarn vault it created.",
+      "list": {
+        "contract": "euler-earn-factory",
+        "method": "getVaultListSlice",
+        "args": [
+          "0",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ]
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "governor-v1-timelocks",
+      "note": "adminTimelockController and wildcardTimelockController of the five GovernorAccessControlEmergencySuiteDeployed events of the V1 suite factory 0x025c8831c6e45420df8e71f7b6b99f733d120faf.",
+      "list": {
+        "static": [
+          "0x42bC735222E024fefe13f945d10598099738ebF6",
+          "0x9F4B375e06857849723f7beEaE2706E0dC53294F",
+          "0xB9A54a06a84862f532B3e2e8cEdD990F908DEb21",
+          "0xA8C5e2e85aAADC47D88BB3c414bA9E853F674F85",
+          "0xBf42215f5F00CA21dB1F41F998f68bDA7E521a27",
+          "0xc0077b44b30eB81dB993bbdaa80a10420Ff05Ac3",
+          "0x91d8742B3dafC50118261A7D2922eFBaeae7B2F9",
+          "0xFD910D831bbB6493D81543131A53c0A2a32c63Fc",
+          "0xBfeE2D937FB9223FFD65b7cDF607bd1DA9B97E59",
+          "0x1b8C367aE56656b1D0901b2ADd1AD3226fF74f5a"
+        ],
+        "source": "https://eth.blockscout.com/api/v2/addresses/0x025C8831c6E45420DF8E71F7B6b99F733D120Faf/logs (GovernorAccessControlEmergencySuiteDeployed, 2026-11-21)"
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    },
+    {
+      "id": "governor-v2-timelocks",
+      "note": "adminTimelockController and wildcardTimelockController of the GovernorAccessControlEmergencySuiteDeployed event of the V2 suite factory 0xece1042a1b06d994b90ab5d41f8c7898ab96aea0.",
+      "list": {
+        "static": [
+          "0xc9bE7638B77e2E30192463a22E5288a9188b9230",
+          "0x97239F494FCeAd30FbaD67a268E09bF6cc327612"
+        ],
+        "source": "https://eth.blockscout.com/api/v2/addresses/0xece1042A1B06D994B90AB5D41F8c7898Ab96aeA0/logs (GovernorAccessControlEmergencySuiteDeployed, 2026-11-21)"
+      },
+      "compare": "outside-immutables",
+      "storeRuntime": "hash"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Individual EVaults, DTokens, routers, IRMs, EulerEarn vaults, Securitize vaults, governors and timelocks",
+      "reason": "Per-instance contracts. Each class is one entry (a verified sample) with its instances enumerated at the pinned block on two providers."
+    },
+    {
+      "item": "Non-upgradeable EVault proxies (GenericFactory MetaProxy, 5 of the 902 eVaultFactory proxies)",
+      "reason": "No verified source: the 118-byte MetaProxy runtime is not verified on Sourcify or Blockscout. Each one DELEGATECALLs to the EVault implementation fixed at creation (0x8ff1c814719096b61abf00bb46ead0c9a529dd7d for all five, GenericFactory.getProxyConfig). They are listed in the evault-proxies enumeration as members outside every class."
+    },
+    {
+      "item": "GovernorAccessControlEmergency of the V2 governor suite (0x4da108e28d8073c3beb49f735778323e6dd896cb)",
+      "reason": "No verified source on Sourcify or Blockscout; it is the only governor the V2 suite factory deployed. Its two TimelockControllers are the euler-governor-v2-timelock class."
+    },
+    {
+      "item": "EulerSwap pools (24 created by the V1 factory, 49 PoolDeployed events of the V2 factory)",
+      "reason": "No verified source: the pools are small per-pool proxies with their parameters in the code (878 and 494 bytes); the samples checked (0x701f1f0b053e215a7bc8939200e06e200c3e68a8, 0x0422ee946d19ff1efabfb7efbe3603bf7fcb28a8) are verified on neither Sourcify nor Blockscout. Their logic is the EulerSwap implementation entries."
+    },
+    {
+      "item": "Vaults of the deprecated EulerEarn factory 0x9a20d3c0c283646e9701a049a2f8c152bc1e3427",
+      "reason": "Its three DeployEulerEarn vaults have no code at the pinned block."
+    },
+    {
+      "item": "CapRiskSteward and EdgeFactory instances",
+      "reason": "capRiskStewardFactory and edgeFactory list no deployments at the pinned block (getDeploymentsListLength() = 0 for the steward factory; no logs for edgeFactory)."
+    },
+    {
+      "item": "Oracle adapters, hook targets, liquidators and other contracts configured per vault or per router",
+      "reason": "Chosen per vault (govSetHookConfig) or per router (govSetConfig) and not listed in the address book; not enumerated in this build."
+    },
+    {
+      "item": "Earlier deployments the address book replaced (142 other addresses removed from addresses/1 over its history)",
+      "reason": "Not part of the current version. The twelve contracts removed by the three most recent removal commits (d0e9a42, 8a0cb8c, bc34eda) and still referenced by deployed vaults or perspectives are included as deprecated entries."
+    },
+    {
+      "item": "Safe singletons of the Euler multisigs (Safe 1.3.0 0xd9db270c1b5e3bd161e8c8503c55ceabee709552, Safe 1.4.1 0x41675c099f32341bf84bfc5382af534df5c7461a)",
+      "reason": "Safe protocol code (the Safe catalog holds 1.4.1). The multisig entries are the Euler Safe accounts (proxies) themselves."
+    }
+  ],
+  "limitations": [
+    "Euler V2 on Ethereum: every contract named in the euler-interfaces mainnet address book at 0ea27dc, the eight EVault modules read from the EVault implementation, the eulOFTAdapter implementation and ProxyAdmin read from its EIP-1967 slots, twelve deprecated contracts, and one class entry per kind of factory-created contract.",
+    "EVault, DToken, EulerRouter, IRM, EulerEarn, Securitize, governor and timelock classes: each entry is one verified sample instance. Its instances were enumerated from the factory list getters at the pinned block (the timelocks from the suite factories' events), read on two providers, and each instance runtime equals the sample's once the sample's immutable ranges are zeroed. Instances whose own source is not verified are counted by that code match, not by their own verification.",
+    "The EVault implementation dispatches 70 of its functions with use()/useView() to the eight module contracts, which run in the vault proxy's storage (DELEGATECALL). Its catalog functions show the EVault.sol stubs; the module entries show the code that runs.",
+    "Euler Safe accounts (DAO, labs, securityCouncil, securityPartnerA/B) are listed with their proxy function only; their Safe singleton code is in the Safe catalog (1.4.1) or not included (1.3.0).",
+    "Permit2 is Uniswap's contract, listed in the Euler address book; Euler did not deploy it.",
+    "Several builds embed the same file path at different versions (for example lib/ethereum-vault-connector/src/utils/EVCUtil.sol). A report binding names one path; its code comparison is per reviewed commit, not per contract.",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "supersedes": [
+    {
+      "buildId": "db43ae18d658b898f277aad4f125c840a59247b731069dca707db24844c3302b",
+      "dataUrl": "/evidence/catalog/euler-db43ae18d658b898.json",
+      "reason": "EVC and EVault implementation only (2 contracts, 141 functions, ChainSecurity EVC report of 6 May 2024); superseded by the full Euler V2 build of 2026-11-21, kept for history"
+    }
+  ]
+}

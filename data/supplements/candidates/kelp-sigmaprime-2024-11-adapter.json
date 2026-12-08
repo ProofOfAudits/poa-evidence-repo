@@ -1,0 +1,94 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "full-versions-2026-11-30-kelp-sigmaprime-2024-11-adapter",
+ "origin": {
+  "url": "https://kerneldao.com/kelp/audits/smartcontracts/SigmaPrime_4.pdf",
+  "publisher": "Kelp DAO (docs Audits page)",
+  "fetchedAt": "2026-11-30T00:00:00Z",
+  "contentSha256": "e0f2a75bae6829be1e30080221f514b7e086b11b609564bd2d9452dd0d483598",
+  "etag": null,
+  "contentType": "application/pdf",
+  "discoveredVia": "https://kerneldao.gitbook.io/kernel/getting-started/kelp/security/audits"
+ },
+ "report": {
+  "title": "Kelp DAO rsETH Adapter Security Assessment Report",
+  "firmName": "Sigma Prime",
+  "publishedAt": "2024-11-01",
+  "reportUri": "https://kerneldao.com/kelp/audits/smartcontracts/SigmaPrime_4.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/Kelp-DAO/LRT-rsETH",
+  "reviewedCommit": null,
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "kelp-sigmaprime-2024-11-adapter-0984036ea1",
+   "kind": "included_contract",
+   "target": "contracts/oracles/RETHPriceOracle.sol:RETHPriceOracle",
+   "statement": "The report's scope list names RETHPriceOracle.sol.",
+   "sourceLocation": {
+    "documentSha256": "e0f2a75bae6829be1e30080221f514b7e086b11b609564bd2d9452dd0d483598",
+    "locator": "page:4;section:Security Assessment Summary",
+    "page": 4,
+    "quote": "RETHPriceOracle.sol",
+    "quoteSha256": "5ca6c082f8781bd685ad512f02a74cacbfa6ed3f4c8643ee067a853a5caf3a96"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "in scope · the reviewed commit is not public (no commit the report writes resolves in Kelp-DAO/LRT-rsETH), so the deployed code could not be compared with it."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the report link on the Kelp docs Audits page, not from the firm's own site.",
+   "claimId": null
+  },
+  {
+   "code": "reviewed_commit_unresolved",
+   "gate": "G2",
+   "detail": "Each binding compares the deployed file with the file at every commit the report writes; same-code credits pass tp_gate.py.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "exclusions_not_stated",
+   "gate": "G5",
+   "detail": "Exclusions and dependency applicability have not been exhaustively reconciled.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro poa-evidence-collector 2026-11-30 (pypdf 7.1.1)"
+ },
+ "publicationState": "candidate"
+}

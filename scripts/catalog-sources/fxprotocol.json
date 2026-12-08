@@ -1,0 +1,1478 @@
+{
+  "id": "fxprotocol",
+  "name": "f(x) Protocol",
+  "version": "f(x) 2.0 · Ethereum · fxUSD, fxBASE, fxSAVE, long and short pools, routers and helpers",
+  "deploymentSource": "https://github.com/AladdinDAO/fx-protocol-contracts/tree/5e198e93657db008a57129e7eea21a996618f17f/ignition/deployments",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-fxprotocol-2026-12-06.json",
+  "deploymentRegistry": {
+    "format": "json-key",
+    "repo": "AladdinDAO/fx-protocol-contracts",
+    "commit": "5e198e93657db008a57129e7eea21a996618f17f",
+    "folder": "ignition/deployments",
+    "url": "https://github.com/AladdinDAO/fx-protocol-contracts/tree/5e198e93657db008a57129e7eea21a996618f17f/ignition/deployments"
+  },
+  "reportSummary": "reports/fxprotocol-secbit-2025-01.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "fxprotocol-proxy-admin",
+      "address": "0x9B54B7703551D9d0ced177A78367560a8B2eDDA4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ProxyAdmin.sol:ProxyAdmin",
+      "deployments": {
+        "file": "upgrade-20251031/deployed_addresses.json",
+        "key": "Upgrade20251031#ProxyAdmin"
+      },
+      "deploymentNote": "Listed as \"Upgrade20251031#ProxyAdmin\" in ignition/deployments/upgrade-20251031/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The FxProxyAdmin (also ProxyAdmin#FxProxyAdmin in the ethereum and upgrade folders): the EIP-1967 admin of every proxy of this build (two-provider slot reads). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-fxusd",
+      "address": "0x085780639CC2cACd35E474e71f4d000e2405d8f6",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-fxusd-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts/proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "FxProtocol#FxUSDProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"FxProtocol#FxUSDProxy\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). fxUSD, the protocol stablecoin (the same address is FxProtocol#FxUSD and Upgrade20250318#FxUSDRegeneracy). A solc 0.7.6 proxy from f(x) 1.0 times, upgraded to the 2.0 FxUSDRegeneracy. OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-fxusd-implementation",
+      "address": "0xf729422D68c2cf00574fb5712972454cf402A9b1",
+      "role": "implementation",
+      "storage": "fxprotocol-fxusd",
+      "compilationTarget": "project/contracts/core/FxUSDRegeneracy.sol:FxUSDRegeneracy",
+      "deployments": {
+        "file": "upgrade-20260217/deployed_addresses.json",
+        "key": "Upgrade20260217#FxUSDRegeneracy"
+      },
+      "deploymentNote": "Listed as \"Upgrade20260217#FxUSDRegeneracy\" in ignition/deployments/upgrade-20260217/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of the fxUSD proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "fxprotocol-fxbase",
+      "address": "0x65C9A641afCEB9C0E6034e558A319488FA0FA3be",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-fxbase-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "FxProtocol#FxUSDBasePoolProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"FxProtocol#FxUSDBasePoolProxy\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). FxUSDBasePool (fxBASE, the stability pool; also FxProtocol#FxUSDBasePool and Upgrade20250318#FxUSDBasePool). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-fxbase-implementation",
+      "address": "0x9CFeFD90d4C8428D4CBaC9bAAA6D52C6BA7897f9",
+      "role": "implementation",
+      "storage": "fxprotocol-fxbase",
+      "compilationTarget": "project/contracts/core/FxUSDBasePool.sol:FxUSDBasePool",
+      "deployments": {
+        "file": "upgrade-20251126/deployed_addresses.json",
+        "key": "Upgrade20251126#FxUSDBasePoolImplementation"
+      },
+      "deploymentNote": "Listed as \"Upgrade20251126#FxUSDBasePoolImplementation\" in ignition/deployments/upgrade-20251126/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of the FxUSDBasePool proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "fxprotocol-peg-keeper",
+      "address": "0x50562fe7e870420F5AAe480B7F94EB4ace2fcd70",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-peg-keeper-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "FxProtocol#PegKeeperProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"FxProtocol#PegKeeperProxy\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). PegKeeper (also FxProtocol#PegKeeper). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-peg-keeper-implementation",
+      "address": "0x17e2e8ca0B35aA750771e000D1E926417b97f29d",
+      "role": "implementation",
+      "storage": "fxprotocol-peg-keeper",
+      "compilationTarget": "contracts/core/PegKeeper.sol:PegKeeper",
+      "deployments": {
+        "file": "upgrade-20250605/deployed_addresses.json",
+        "key": "Upgrade20250605#PegKeeperImplementation"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250605#PegKeeperImplementation\" in ignition/deployments/upgrade-20250605/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of the PegKeeper proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "fxprotocol-pool-manager",
+      "address": "0x250893CA4Ba5d05626C785e8da758026928FCD24",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-pool-manager-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "FxProtocol#PoolManagerProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"FxProtocol#PoolManagerProxy\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). PoolManager, the long-pool manager (also FxProtocol#PoolManager, Upgrade20250318#PoolManager and ShortPoolManager#PoolManager). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-pool-manager-implementation",
+      "address": "0xa70DDDb8ddD06B1C26061d998E041748b18eCf85",
+      "role": "implementation",
+      "storage": "fxprotocol-pool-manager",
+      "compilationTarget": "project/contracts/core/PoolManager.sol:PoolManager",
+      "deployments": {
+        "file": "upgrade-20251031/deployed_addresses.json",
+        "key": "Upgrade20251031#PoolManagerImplementation"
+      },
+      "deploymentNote": "Listed as \"Upgrade20251031#PoolManagerImplementation\" in ignition/deployments/upgrade-20251031/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of the PoolManager proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "fxprotocol-short-pool-manager",
+      "address": "0xaCDc0AB51178d0Ae8F70c1EAd7d3cF5421FDd66D",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-short-pool-manager-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250719/deployed_addresses.json",
+        "key": "ShortPoolManager#ShortPoolManagerProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"ShortPoolManager#ShortPoolManagerProxy\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). ShortPoolManager (also ShortPoolManager#ShortPoolManager). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-short-pool-manager-implementation",
+      "address": "0x73A7B27308f2c8B3769FB88734f561C23A4AFb66",
+      "role": "implementation",
+      "storage": "fxprotocol-short-pool-manager",
+      "compilationTarget": "project/contracts/core/short/ShortPoolManager.sol:ShortPoolManager",
+      "deployments": {
+        "file": "upgrade-20251031/deployed_addresses.json",
+        "key": "Upgrade20251031#ShortPoolManagerImplementation"
+      },
+      "deploymentNote": "Listed as \"Upgrade20251031#ShortPoolManagerImplementation\" in ignition/deployments/upgrade-20251031/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of the ShortPoolManager proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "fxprotocol-wsteth-long-pool",
+      "address": "0x6Ecfa38FeE8a5277B91eFdA204c235814F0122E8",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-long-pool-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "WstETHPool#WstETHPoolProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"WstETHPool#WstETHPoolProxy\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The wstETH long pool (also WstETHPool#WstETHPool and ShortPoolManager#WstETHLongPool); the PoolManager registered it (RegisterPool event, block 21,529,397). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-wbtc-long-pool",
+      "address": "0xAB709e26Fa6B0A30c119D8c55B887DeD24952473",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-long-pool-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "FxSaveAndWBTCPool#WBTCPoolProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"FxSaveAndWBTCPool#WBTCPoolProxy\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The WBTC long pool (also FxSaveAndWBTCPool#WBTCPool, ShortPoolManager#WBTCLongPool and Upgrade20250725#WBTCLongPool); the PoolManager registered it (RegisterPool event, block 22,081,079). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-long-pool-implementation",
+      "address": "0x25739865593fA498E92D91E62019DBC051BDC993",
+      "role": "implementation",
+      "storage": "Per-pool storage of the wstETH and WBTC long pool proxies",
+      "compilationTarget": "project/contracts/core/pool/AaveFundingPool.sol:AaveFundingPool",
+      "deploymentNote": "Implementation of the wstETH and WBTC long pool proxies: each one's EIP-1967 slot names this address at the pinned block (two providers). Not listed in the ignition deployment files (the latest listed AaveFundingPoolImplementation, Upgrade20251031 0x449014A5…d51, is not the one the pools run); Sourcify exact_match AaveFundingPool. Both long pools run this one implementation with their own storage."
+    },
+    {
+      "key": "fxprotocol-wsteth-short-pool",
+      "address": "0x25707b9e6690B52C60aE6744d711cf9C1dFC1876",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-short-pool-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250719/deployed_addresses.json",
+        "key": "ShortPoolManager#WstETHShortPoolProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"ShortPoolManager#WstETHShortPoolProxy\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The wstETH short pool (also ShortPoolManager#WstETHShortPool); the ShortPoolManager registered it (RegisterPool event, block 22,953,766). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-wbtc-short-pool",
+      "address": "0xA0cC8162c523998856D59065fAa254F87D20A5b0",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-short-pool-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250725/deployed_addresses.json",
+        "key": "Upgrade20250725#WBTCShortPoolProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"Upgrade20250725#WBTCShortPoolProxy\" in ignition/deployments/upgrade-20250725/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The WBTC short pool (also Upgrade20250725#WBTCShortPool); the ShortPoolManager registered it (RegisterPool event, block 23,132,084). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-short-pool-implementation",
+      "address": "0xfa525154c6371E9d46570b44C7328e6cC3e7cc47",
+      "role": "implementation",
+      "storage": "Per-pool storage of the wstETH and WBTC short pool proxies",
+      "compilationTarget": "project/contracts/core/short/ShortPool.sol:ShortPool",
+      "deploymentNote": "Implementation of the wstETH and WBTC short pool proxies: each one's EIP-1967 slot names this address at the pinned block (two providers). Not listed in the ignition deployment files (the latest listed ShortPoolImplementation, Upgrade20251031 0xf3d24bb5…a098, is not the one the pools run); Sourcify exact_match ShortPool. Both short pools run this one implementation with their own storage."
+    },
+    {
+      "key": "fxprotocol-fxsave",
+      "address": "0x7743e50F534a7f9F1791DdE7dCD89F7783Eefc39",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-fxsave-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "FxSaveAndWBTCPool#SavingFxUSDProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"FxSaveAndWBTCPool#SavingFxUSDProxy\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). SavingFxUSD (fxSAVE). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-fxsave-implementation",
+      "address": "0xE4031e271809d20074E4bef1caeEfEc5f710e8A6",
+      "role": "implementation",
+      "storage": "fxprotocol-fxsave",
+      "compilationTarget": "contracts/core/SavingFxUSD.sol:SavingFxUSD",
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "FxSaveAndWBTCPool#SavingFxUSDImplementation"
+      },
+      "deploymentNote": "Listed as \"FxSaveAndWBTCPool#SavingFxUSDImplementation\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of the SavingFxUSD proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "fxprotocol-pool-configuration",
+      "address": "0x16b334f2644cc00b85DB1A1efF0C2C395e00C28d",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-pool-configuration-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250719/deployed_addresses.json",
+        "key": "ShortPoolManager#PoolConfigurationProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"ShortPoolManager#PoolConfigurationProxy\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). PoolConfiguration (also ShortPoolManager#PoolConfiguration). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-pool-configuration-implementation",
+      "address": "0x67a94c63689cdA730e99491d29E56acD247e5430",
+      "role": "implementation",
+      "storage": "fxprotocol-pool-configuration",
+      "compilationTarget": "project/contracts/core/PoolConfiguration.sol:PoolConfiguration",
+      "deploymentNote": "Implementation of the PoolConfiguration proxy: its EIP-1967 slot names this address at the pinned block (two providers). Not listed in the ignition deployment files (the latest listed PoolConfigurationImplementation, Upgrade20251031 0x69c40892…E10, is not the one the proxy runs); Sourcify exact_match PoolConfiguration."
+    },
+    {
+      "key": "fxprotocol-fxusd-price-oracle",
+      "address": "0x3eC677Ba393f2257ED0E1d37aA8442EB7F0953Fa",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-fxusd-price-oracle-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250719/deployed_addresses.json",
+        "key": "ShortPoolManager#FxUSDPriceOracleProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"ShortPoolManager#FxUSDPriceOracleProxy\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). FxUSDPriceOracle (also ShortPoolManager#FxUSDPriceOracle). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-fxusd-price-oracle-implementation",
+      "address": "0x12be1e1E1F4632f68A78E0Ea0247d7E3C2DBc8aA",
+      "role": "implementation",
+      "storage": "fxprotocol-fxusd-price-oracle",
+      "compilationTarget": "project/contracts/core/FxUSDPriceOracle.sol:FxUSDPriceOracle",
+      "deployments": {
+        "file": "upgrade-20251031/deployed_addresses.json",
+        "key": "Upgrade20251031#FxUSDPriceOracleImplementation"
+      },
+      "deploymentNote": "Listed as \"Upgrade20251031#FxUSDPriceOracleImplementation\" in ignition/deployments/upgrade-20251031/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of the FxUSDPriceOracle proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "fxprotocol-wsteth-credit-note",
+      "address": "0x7c5350BaC0eB97F86A366Ee4F9619a560480F05A",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-credit-note-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250719/deployed_addresses.json",
+        "key": "ShortPoolManager#CreditNoteProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"ShortPoolManager#CreditNoteProxy\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The CreditNote of the wstETH short pool (also ShortPoolManager#CreditNote). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-wbtc-credit-note",
+      "address": "0xB25a554033C59e33e48c5dc05A7192Fb1bbDdfc6",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-credit-note-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250725/deployed_addresses.json",
+        "key": "Upgrade20250725#CreditNoteProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"Upgrade20250725#CreditNoteProxy\" in ignition/deployments/upgrade-20250725/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The CreditNote of the WBTC short pool (also Upgrade20250725#CreditNote). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-credit-note-implementation",
+      "address": "0x55A51450b1D025b4f6Fa259b2008851553343cdE",
+      "role": "implementation",
+      "storage": "Per-note storage of the wstETH and WBTC CreditNote proxies",
+      "compilationTarget": "contracts/core/short/CreditNote.sol:CreditNote",
+      "deployments": {
+        "file": "upgrade-20250725/deployed_addresses.json",
+        "key": "Upgrade20250725#CreditNoteImplementation"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250725#CreditNoteImplementation\" in ignition/deployments/upgrade-20250725/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of both CreditNote proxies: each one's EIP-1967 slot names this address at the pinned block (two providers); also ShortPoolManager#CreditNoteImplementation."
+    },
+    {
+      "key": "fxprotocol-protocol-treasury",
+      "address": "0x32356FE312Eba9B7D6A157ad28D1ca91b571CdA6",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-protocol-treasury-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250719/deployed_addresses.json",
+        "key": "ShortPoolManager#ProtocolTreasuryProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"ShortPoolManager#ProtocolTreasuryProxy\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). A ProtocolTreasury. OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-protocol-treasury-funding-0719",
+      "address": "0xb178197E88D58Da21bE22A408E850d1e6Dc09A38",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-protocol-treasury-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250719/deployed_addresses.json",
+        "key": "ShortPoolManager#ProtocolTreasuryProxy_Funding"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"ShortPoolManager#ProtocolTreasuryProxy_Funding\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The ProtocolTreasury deployed as the funding treasury in the 2025-07-19 batch. OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-protocol-treasury-funding",
+      "address": "0x6D9e81c5b7C4b37d0Fe9E8CDA776e057f4040868",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-protocol-treasury-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "npm/@openzeppelin/contracts@4.9.6/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20251031/deployed_addresses.json",
+        "key": "Upgrade20251031#ProtocolTreasuryProxy_Funding"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"Upgrade20251031#ProtocolTreasuryProxy_Funding\" in ignition/deployments/upgrade-20251031/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The funding ProtocolTreasury of the 2025-10-31 batch (also Upgrade20251031#ProtocolTreasuryFunding). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-protocol-treasury-peg-keeper",
+      "address": "0x87d5e4cAaF4358A4337C10859c7107c7AEF4f8Ce",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-protocol-treasury-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "npm/@openzeppelin/contracts@4.9.6/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20251031/deployed_addresses.json",
+        "key": "Upgrade20251031#ProtocolTreasuryProxy_PegKeeper"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"Upgrade20251031#ProtocolTreasuryProxy_PegKeeper\" in ignition/deployments/upgrade-20251031/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The PegKeeper ProtocolTreasury (also Upgrade20251031#ProtocolTreasuryPegKeeper). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-protocol-treasury-implementation",
+      "address": "0x253d0C045eE4fB6F2707Fe7d1Fcd0ef036E032A9",
+      "role": "implementation",
+      "storage": "Per-treasury storage of the four ProtocolTreasury proxies",
+      "compilationTarget": "project/contracts/helpers/ProtocolTreasury.sol:ProtocolTreasury",
+      "deployments": {
+        "file": "upgrade-20251031/deployed_addresses.json",
+        "key": "Upgrade20251031#ProtocolTreasuryImplementation"
+      },
+      "deploymentNote": "Listed as \"Upgrade20251031#ProtocolTreasuryImplementation\" in ignition/deployments/upgrade-20251031/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of the four ProtocolTreasury proxies: each one's EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "fxprotocol-limit-order-manager",
+      "address": "0x112873b395B98287F3A4db266a58e2D01779Ad96",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-limit-order-manager-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20251014/deployed_addresses.json",
+        "key": "LimitOrderManager#LimitOrderManagerProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"LimitOrderManager#LimitOrderManagerProxy\" in ignition/deployments/upgrade-20251014/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). LimitOrderManager (also LimitOrderManager#LimitOrderManager). OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-limit-order-manager-implementation",
+      "address": "0xF01CCEA9704Ca0acA3d2982DBB6b40bAd7075c42",
+      "role": "implementation",
+      "storage": "fxprotocol-limit-order-manager",
+      "compilationTarget": "contracts/limit-order/LimitOrderManager.sol:LimitOrderManager",
+      "deployments": {
+        "file": "upgrade-20251014/deployed_addresses.json",
+        "key": "LimitOrderManager#LimitOrderManagerImplementation"
+      },
+      "deploymentNote": "Listed as \"LimitOrderManager#LimitOrderManagerImplementation\" in ignition/deployments/upgrade-20251014/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of the LimitOrderManager proxy: its EIP-1967 slot names this address at the pinned block (two providers)."
+    },
+    {
+      "key": "fxprotocol-fxbase-gauge",
+      "address": "0xEd92dDe3214c24Ae04F5f96927E3bE8f8DbC3289",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-gauge-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "FxProtocol#FxUSDBasePoolGaugeProxy"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"FxProtocol#FxUSDBasePoolGaugeProxy\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The fxBASE liquidity gauge (also FxProtocol#LinearMultipleRewardDistributor); SavingFxUSD.gauge() names it. OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-fxbase-gauge-v2",
+      "address": "0x215D87bd3c7482E2348338815E059DE07Daf798A",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "fxprotocol-gauge-implementation",
+      "proxyKind": "eip1967",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "FxSaveAndWBTCPool#FxUSDBasePoolGaugeProxyV2"
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "fxprotocol-proxy-admin",
+          "note": "EIP-1967 admin slot: the FxProxyAdmin (the admin of every f(x) 2.0 proxy in this build)"
+        }
+      ],
+      "deploymentNote": "Listed as \"FxSaveAndWBTCPool#FxUSDBasePoolGaugeProxyV2\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The second fxBASE liquidity gauge (also FxSaveAndWBTCPool#LinearMultipleRewardDistributor); the Router whitelists it. OpenZeppelin TransparentUpgradeableProxy: its EIP-1967 implementation slot names the implementation below at the pinned block (two providers), and its EIP-1967 admin slot names the FxProxyAdmin 0x9B54B770…DDA4."
+    },
+    {
+      "key": "fxprotocol-gauge-implementation",
+      "address": "0xF62F458D2F6dd2AD074E715655064d7632e136D6",
+      "role": "implementation",
+      "storage": "Per-gauge storage of the two fxBASE gauge proxies",
+      "compilationTarget": "contracts/voting-escrow/gauges/liquidity/SharedLiquidityGauge.sol:SharedLiquidityGauge",
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "FxSaveAndWBTCPool#ILiquidityGauge"
+      },
+      "deploymentNote": "Listed as \"FxSaveAndWBTCPool#ILiquidityGauge\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Implementation of both fxBASE gauge proxies: each one's EIP-1967 slot names this address at the pinned block (two providers); also FxProtocol#ILiquidityGauge in the ethereum folder. Sourcify exact_match SharedLiquidityGauge; its source is the f(x) voting-escrow gauge code (contracts/voting-escrow/gauges/, held in AladdinDAO/aladdin-v3-contracts until 2024-06, not in fx-protocol-contracts)."
+    },
+    {
+      "key": "fxprotocol-router",
+      "address": "0x33636D49FbefBE798e15e7F356E8DBef543CC708",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/common/EIP2535/Diamond.sol:Diamond",
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "Router#Diamond"
+      },
+      "deploymentNote": "Listed as \"Router#Diamond\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The Router, an EIP-2535 diamond (also Router#RouterManagementFacet and the DiamondCutFacet entries of later batches). Not upgradeable itself; its fallback DELEGATECALLs the facet that facetAddress(msg.sig) names (the twelve facets below; facetAddresses() is read on two providers).",
+      "routingNote": "EIP-2535 diamond: every external call other than receive() is DELEGATECALLed to the facet the selector maps to; the twelve facets are the selector-routed facet entries of this build."
+    },
+    {
+      "key": "fxprotocol-fxmint-router",
+      "address": "0xB753366082466c4B5984312f0c4Bb97554be067E",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "project/contracts/common/EIP2535/Diamond.sol:Diamond",
+      "deployments": {
+        "file": "upgrade-20251030/deployed_addresses.json",
+        "key": "Upgrade20251030#FxMintRouter"
+      },
+      "deploymentNote": "Listed as \"Upgrade20251030#FxMintRouter\" in ignition/deployments/upgrade-20251030/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The FxMintRouter, an EIP-2535 diamond (also Upgrade20251030#RouterManagementFacet and #OwnershipFacet). Its facetAddresses() names five facets (two providers): the DiamondCut, DiamondLoupe, Ownership and RouterManagement facets it shares with the Router, and the PositionOperateFacet.",
+      "routingNote": "EIP-2535 diamond: every external call is DELEGATECALLed to the facet the selector maps to. Four of its five facets are the Router's facet entries (the catalog lists each facet once, under the Router); PositionOperateFacet is routed by this diamond only."
+    },
+    {
+      "key": "fxprotocol-diamond-cut-facet",
+      "address": "0x221ffB180AD01213FF882ab7DE9c75E23F9efA63",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/common/EIP2535/facets/DiamondCutFacet.sol:DiamondCutFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "ERC2535#DiamondCutFacet"
+      },
+      "deploymentNote": "Listed as \"ERC2535#DiamondCutFacet\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers). The FxMintRouter routes the same facet (its facetAddresses() names it)."
+    },
+    {
+      "key": "fxprotocol-diamond-loupe-facet",
+      "address": "0x6793De5E5a329bE514B51184Db13639DC7ccf8dd",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/common/EIP2535/facets/DiamondLoupeFacet.sol:DiamondLoupeFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "ERC2535#DiamondLoupeFacet"
+      },
+      "deploymentNote": "Listed as \"ERC2535#DiamondLoupeFacet\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers). The FxMintRouter routes the same facet (its facetAddresses() names it)."
+    },
+    {
+      "key": "fxprotocol-ownership-facet",
+      "address": "0x14F1CbAE37F765614655967aFC51b544b8143749",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/common/EIP2535/facets/OwnershipFacet.sol:OwnershipFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "ERC2535#OwnershipFacet"
+      },
+      "deploymentNote": "Listed as \"ERC2535#OwnershipFacet\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers). The FxMintRouter routes the same facet (its facetAddresses() names it)."
+    },
+    {
+      "key": "fxprotocol-router-management-facet",
+      "address": "0x447d902da96A22727d0B53F215D0C387fe1AE114",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/periphery/facets/RouterManagementFacet.sol:RouterManagementFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "ERC2535#RouterManagementFacet"
+      },
+      "deploymentNote": "Listed as \"ERC2535#RouterManagementFacet\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers). The FxMintRouter routes the same facet (its facetAddresses() names it)."
+    },
+    {
+      "key": "fxprotocol-saving-fxusd-facet",
+      "address": "0x56afB443dE36340c32f1a461605171992480059D",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/periphery/facets/SavingFxUSDFacet.sol:SavingFxUSDFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "FxSaveAndWBTCPool#SavingFxUSDFacet"
+      },
+      "deploymentNote": "Listed as \"FxSaveAndWBTCPool#SavingFxUSDFacet\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers)."
+    },
+    {
+      "key": "fxprotocol-saving-fxusd-facet-1031",
+      "address": "0x3cfE091C9028154cc5Cb721258E9360803B130f5",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "project/contracts/periphery/facets/SavingFxUSDFacet.sol:SavingFxUSDFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "upgrade-20251031/deployed_addresses.json",
+        "key": "Upgrade20251031#SavingFxUSDFacet"
+      },
+      "deploymentNote": "Listed as \"Upgrade20251031#SavingFxUSDFacet\" in ignition/deployments/upgrade-20251031/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers)."
+    },
+    {
+      "key": "fxprotocol-fxbase-v2-facet",
+      "address": "0x24177D4ad619aE2582872D25985dcef4d1DE7Ba5",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/periphery/facets/FxUSDBasePoolV2Facet.sol:FxUSDBasePoolV2Facet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "Upgrade20250318#FxUSDBasePoolV2Facet"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250318#FxUSDBasePoolV2Facet\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers)."
+    },
+    {
+      "key": "fxprotocol-morpho-flash-loan-callback-facet",
+      "address": "0x9d205a512c62B14f87B13d1B2Efe9bB8073C4cf6",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/periphery/facets/MorphoFlashLoanCallbackFacet.sol:MorphoFlashLoanCallbackFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "Upgrade20250318#MorphoFlashLoanCallbackFacet"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250318#MorphoFlashLoanCallbackFacet\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers)."
+    },
+    {
+      "key": "fxprotocol-position-operate-flash-loan-facet-v2",
+      "address": "0x1f844447ecF5b1523BfbADaD3d9DEA975982Ea93",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/periphery/facets/PositionOperateFlashLoanFacetV2.sol:PositionOperateFlashLoanFacetV2",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "upgrade-20250812/deployed_addresses.json",
+        "key": "Upgrade20250812#PositionOperateFlashLoanFacetV2"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250812#PositionOperateFlashLoanFacetV2\" in ignition/deployments/upgrade-20250812/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers)."
+    },
+    {
+      "key": "fxprotocol-fxbase-facet",
+      "address": "0x9F224Aa807C6FC3086eD3c552ba54bD3a8AAcE33",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/periphery/facets/FxUSDBasePoolFacet.sol:FxUSDBasePoolFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "ERC2535#FxUSDBasePoolFacet"
+      },
+      "deploymentNote": "Listed as \"ERC2535#FxUSDBasePoolFacet\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers)."
+    },
+    {
+      "key": "fxprotocol-short-position-operate-flash-loan-facet",
+      "address": "0xB0c25521fB7dC1EeAd2f99132c852Ac9C715e8d6",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/periphery/facets/ShortPositionOperateFlashLoanFacet.sol:ShortPositionOperateFlashLoanFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "upgrade-20250812/deployed_addresses.json",
+        "key": "Upgrade20250812#ShortPositionOperateFlashLoanFacet"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250812#ShortPositionOperateFlashLoanFacet\" in ignition/deployments/upgrade-20250812/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers)."
+    },
+    {
+      "key": "fxprotocol-long-position-emergency-close-facet",
+      "address": "0xa5145ff1E321B717D5f137961FE2Dc8Ec5af31E1",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-router",
+      "compilationTarget": "contracts/periphery/facets/LongPositionEmergencyCloseFacet.sol:LongPositionEmergencyCloseFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "upgrade-20250812/deployed_addresses.json",
+        "key": "Upgrade20250812#LongPositionEmergencyCloseFacet"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250812#LongPositionEmergencyCloseFacet\" in ignition/deployments/upgrade-20250812/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the Router diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers)."
+    },
+    {
+      "key": "fxprotocol-position-operate-facet",
+      "address": "0x155C0c3Cde438a3D10bD38f3257CD8d17b8B3cfF",
+      "role": "selector-routed facet",
+      "storage": "fxprotocol-fxmint-router",
+      "compilationTarget": "project/contracts/periphery/facets/PositionOperateFacet.sol:PositionOperateFacet",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "fxprotocol-fxmint-router",
+        "method": "facetAddress"
+      },
+      "deployments": {
+        "file": "upgrade-20251030/deployed_addresses.json",
+        "key": "Upgrade20251030#PositionOperateFacet"
+      },
+      "deploymentNote": "Listed as \"Upgrade20251030#PositionOperateFacet\" in ignition/deployments/upgrade-20251030/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Facet of the FxMintRouter diamond: its facetAddress(bytes4) names this facet at the pinned block for the selectors the build keeps (two providers)."
+    },
+    {
+      "key": "fxprotocol-reserve-pool",
+      "address": "0xE93F5DD55eC9bdAbbba5eA88E4b4f3C253ee45Ed",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/ReservePool.sol:ReservePool",
+      "deployments": {
+        "file": "upgrade-20250719/deployed_addresses.json",
+        "key": "ShortPoolManager#ReservePool"
+      },
+      "deploymentNote": "Listed as \"ShortPoolManager#ReservePool\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). PoolManager.reservePool() and ShortPoolManager.reservePool() name it (two providers). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-revenue-pool",
+      "address": "0x361f88157073B8522deF857761484CA7b1D5c8be",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "contracts/helpers/RevenuePool.sol:RevenuePool",
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "FxProtocol#RevenuePool"
+      },
+      "deploymentNote": "Listed as \"FxProtocol#RevenuePool\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block).",
+      "sameSource": [
+        {
+          "address": "0xD36845bd3Ce4Ea0D60aEfa6a902eBfd23Cf44dF7",
+          "note": "Listed as \"Upgrade20250318#CloseRevenuePool\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block); PoolManager.closeRevenuePool() names it (two providers)"
+        },
+        {
+          "address": "0x94172E0b1714792c54f0b077b64e37c8050e89D6",
+          "note": "Listed as \"Upgrade20250318#MiscRevenuePool\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block); PoolManager.miscRevenuePool() names it (two providers)"
+        },
+        {
+          "address": "0x4Fb9445019ba1e3A39bD1dfBe9cC7815E0a3C285",
+          "note": "Listed as \"Router#RevenuePool\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block); the Router's getRevenuePool() names it (two providers)"
+        },
+        {
+          "address": "0x0E67460226A71dF07115C1f169418dD159e5521B",
+          "note": "Listed as \"FxSaveAndWBTCPool#PlatformSplitterV2\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block); deployed as PlatformSplitterV2"
+        }
+      ],
+      "routingNote": "RevenuePool: one verified source deployed at five addresses (constructor arguments differ). This entry is the open-revenue pool (PoolManager.openRevenuePool() names it, two providers)."
+    },
+    {
+      "key": "fxprotocol-steth-price-oracle",
+      "address": "0x0C5C61025f047cB7e3e85852dC8eAFd7b9a4Abfb",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/price-oracle/StETHPriceOracle.sol:StETHPriceOracle",
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "FxSaveAndWBTCPool#StETHPriceOracle"
+      },
+      "deploymentNote": "Listed as \"FxSaveAndWBTCPool#StETHPriceOracle\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The wstETH long pool's priceOracle() names it (two providers). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-wbtc-price-oracle",
+      "address": "0xb3c90e64EB6f456A5F5C17Aa99b6aecA6f4a6390",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/price-oracle/WBTCPriceOracle.sol:WBTCPriceOracle",
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "FxSaveAndWBTCPool#WBTCPriceOracle"
+      },
+      "deploymentNote": "Listed as \"FxSaveAndWBTCPool#WBTCPriceOracle\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The WBTC long pool's priceOracle() names it (two providers). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-inverse-wsteth-price-oracle",
+      "address": "0x222786833b5fd5eE21532d8b576391bAbeFdAAd1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/price-oracle/InverseWstETHPriceOracle.sol:InverseWstETHPriceOracle",
+      "deployments": {
+        "file": "upgrade-20250719/deployed_addresses.json",
+        "key": "ShortPoolManager#InverseWstETHPriceOracle"
+      },
+      "deploymentNote": "Listed as \"ShortPoolManager#InverseWstETHPriceOracle\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The wstETH short pool's priceOracle() names it (two providers). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-inverse-wbtc-price-oracle",
+      "address": "0x5d2c6215555B36889ef235c6d5cCDE22E9964e6a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/price-oracle/InversePriceOracle.sol:InversePriceOracle",
+      "deployments": {
+        "file": "upgrade-20250725/deployed_addresses.json",
+        "key": "Upgrade20250725#InverseWBTCPriceOracle"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250725#InverseWBTCPriceOracle\" in ignition/deployments/upgrade-20250725/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The WBTC short pool's priceOracle() names it (two providers). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-multi-path-converter",
+      "address": "0x12AF4529129303D7FbD2563E242C4a2890525912",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/helpers/converter/MultiPathConverter.sol:MultiPathConverter",
+      "deployments": {
+        "file": "ethereum/deployed_addresses.json",
+        "key": "TokenConverter#MultiPathConverter"
+      },
+      "deploymentNote": "Listed as \"TokenConverter#MultiPathConverter\" in ignition/deployments/ethereum/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). PegKeeper.converter() names it and both routers' getApprovedTargets() list it (two providers). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-gauge-rewarder",
+      "address": "0x5Ac1A882E6CeDc58511b7e42b02BAB42E2c02956",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/helpers/GaugeRewarder.sol:GaugeRewarder",
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "Upgrade20250318#GaugeRewarder"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250318#GaugeRewarder\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Its gauge() names the fxBASE gauge (two providers); also FxProtocol#GaugeRewarder in the ethereum folder. Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-reward-harvester",
+      "address": "0x0559a1b22409Eef7559a5c88cbaA4e285e7b9C30",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/helpers/RewardHarvester.sol:RewardHarvester",
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "FxSaveAndWBTCPool#RewardHarvester"
+      },
+      "deploymentNote": "Listed as \"FxSaveAndWBTCPool#RewardHarvester\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). SavingFxUSD.harvester() names it (two providers). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-debt-reducer",
+      "address": "0xF32fFd90133C7EC15e1519b9f7De8143310961aC",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "contracts/helpers/DebtReducer.sol:DebtReducer",
+      "deployments": {
+        "file": "upgrade-20250719/deployed_addresses.json",
+        "key": "ShortPoolManager#DebtReducer_Long"
+      },
+      "deploymentNote": "Listed as \"ShortPoolManager#DebtReducer_Long\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block).",
+      "sameSource": [
+        {
+          "address": "0x2AC0a3b5Cb25d6071f05e9729922261bDF8e7Cb4",
+          "note": "Listed as \"ShortPoolManager#DebtReducer_Short\" in ignition/deployments/upgrade-20250719/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block); its poolManager() names the ShortPoolManager (two providers)"
+        }
+      ],
+      "routingNote": "DebtReducer: one verified source deployed at two addresses (constructor arguments differ). This entry is the long-side reducer (its poolManager() names the PoolManager, two providers)."
+    },
+    {
+      "key": "fxprotocol-aave-v3-compound-strategy",
+      "address": "0xd023Aac0e2D46c93d4c6e8e2A449bF2d4687804f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/fund/strategy/AaveV3CompoundStrategy.sol:AaveV3CompoundStrategy",
+      "deployments": {
+        "file": "upgrade-20250605/deployed_addresses.json",
+        "key": "Upgrade20250605#AaveV3CompoundStrategy"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250605#AaveV3CompoundStrategy\" in ignition/deployments/upgrade-20250605/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). FxUSDBasePool.allocations(USDC) names it (two providers). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-aave-v3-strategy-wsteth",
+      "address": "0xFd3A6540e21D0E285f88FBFd904883B23e08F5C8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/fund/strategy/AaveV3Strategy.sol:AaveV3Strategy",
+      "deployments": {
+        "file": "upgrade-20250318/deployed_addresses.json",
+        "key": "FxSaveAndWBTCPool#AaveV3StrategyWstETH"
+      },
+      "deploymentNote": "Listed as \"FxSaveAndWBTCPool#AaveV3StrategyWstETH\" in ignition/deployments/upgrade-20250318/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). PoolManager.allocations(wstETH) names it (two providers). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-smart-wallet-whitelist",
+      "address": "0xAc94B8eA0E3a080F0Fa6aE89cC873d956F72aa3e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/voting-escrow/SmartWalletWhitelist.sol:SmartWalletWhitelist",
+      "deployments": {
+        "file": "upgrade-20250801/deployed_addresses.json",
+        "key": "Upgrade20250801#SmartWalletWhitelist"
+      },
+      "deploymentNote": "Listed as \"Upgrade20250801#SmartWalletWhitelist\" in ignition/deployments/upgrade-20250801/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). Not upgradeable."
+    },
+    {
+      "key": "fxprotocol-position-airdrop",
+      "address": "0x0FDB73Ae370a0b3f349dc046cfEB54C0fA870799",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "contracts/helpers/PositionAirdrop.sol:PositionAirdrop",
+      "deployments": {
+        "file": "upgrade-20250519/deployed_addresses.json",
+        "key": "PositionAirdrop#PositionAirdrop"
+      },
+      "deploymentNote": "Listed as \"PositionAirdrop#PositionAirdrop\" in ignition/deployments/upgrade-20250519/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block).",
+      "sameSource": [
+        {
+          "address": "0x1359FcE197cf743016Cd1a620939a1A80Df259a5",
+          "note": "Listed as \"PositionAirdrop#PositionAirdrop\" in ignition/deployments/upgrade-20250713/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block); the second PositionAirdrop deployment"
+        }
+      ],
+      "routingNote": "PositionAirdrop: one verified source deployed at two addresses (constructor arguments differ). This entry is the 2025-05-19 deployment."
+    },
+    {
+      "key": "fxprotocol-custom-proxy-admin",
+      "address": "0xd41d29fc53fE5Ce9f0fB2328E54d35A2a03a324B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts-v4/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "deployments": {
+        "file": "upgrade-20250725/deployed_addresses.json",
+        "key": "ProxyAdmin#CustomProxyAdmin"
+      },
+      "deploymentNote": "Listed as \"ProxyAdmin#CustomProxyAdmin\" in ignition/deployments/upgrade-20250725/deployed_addresses.json of AladdinDAO/fx-protocol-contracts at 5e198e93 (main, the last commit before the pinned block). The CustomProxyAdmin of the ignition ProxyAdmin module (listed in the ethereum and upgrade folders). No proxy of this build names it as its EIP-1967 admin. Not upgradeable."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "fxprotocol-pool-manager",
+      "abiKey": "fxprotocol-pool-manager-implementation",
+      "method": "fxUSD",
+      "expectKey": "fxprotocol-fxusd",
+      "note": "PoolManager.fxUSD() names the fxusd entry"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-pool-manager",
+      "abiKey": "fxprotocol-pool-manager-implementation",
+      "method": "configuration",
+      "expectKey": "fxprotocol-pool-configuration",
+      "note": "PoolManager.configuration() names the pool-configuration entry"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-pool-manager",
+      "abiKey": "fxprotocol-pool-manager-implementation",
+      "method": "reservePool",
+      "expectKey": "fxprotocol-reserve-pool",
+      "note": "PoolManager.reservePool() names the reserve-pool entry"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-pool-manager",
+      "abiKey": "fxprotocol-pool-manager-implementation",
+      "method": "openRevenuePool",
+      "expectKey": "fxprotocol-revenue-pool",
+      "note": "PoolManager.openRevenuePool() names the revenue-pool entry"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-short-pool-manager",
+      "abiKey": "fxprotocol-short-pool-manager-implementation",
+      "method": "fxUSD",
+      "expectKey": "fxprotocol-fxusd",
+      "note": "ShortPoolManager.fxUSD() names the fxusd entry"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-short-pool-manager",
+      "abiKey": "fxprotocol-short-pool-manager-implementation",
+      "method": "configuration",
+      "expectKey": "fxprotocol-pool-configuration",
+      "note": "ShortPoolManager.configuration() names the pool-configuration entry"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-short-pool-manager",
+      "abiKey": "fxprotocol-short-pool-manager-implementation",
+      "method": "reservePool",
+      "expectKey": "fxprotocol-reserve-pool",
+      "note": "ShortPoolManager.reservePool() names the reserve-pool entry"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-short-pool-manager",
+      "abiKey": "fxprotocol-short-pool-manager-implementation",
+      "method": "openRevenuePool",
+      "expectKey": "fxprotocol-revenue-pool",
+      "note": "ShortPoolManager.openRevenuePool() names the revenue-pool entry"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-pool-manager",
+      "abiKey": "fxprotocol-pool-manager-implementation",
+      "method": "counterparty",
+      "expectKey": "fxprotocol-short-pool-manager",
+      "note": "PoolManager.counterparty() names the ShortPoolManager"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-short-pool-manager",
+      "abiKey": "fxprotocol-short-pool-manager-implementation",
+      "method": "counterparty",
+      "expectKey": "fxprotocol-pool-manager",
+      "note": "ShortPoolManager.counterparty() names the PoolManager"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-pool-manager",
+      "abiKey": "fxprotocol-pool-manager-implementation",
+      "method": "fxBASE",
+      "expectKey": "fxprotocol-fxbase",
+      "note": "PoolManager.fxBASE() names FxUSDBasePool"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-pool-manager",
+      "abiKey": "fxprotocol-pool-manager-implementation",
+      "method": "closeRevenuePool",
+      "expect": "0xD36845bd3Ce4Ea0D60aEfa6a902eBfd23Cf44dF7",
+      "note": "PoolManager.closeRevenuePool() names a RevenuePool sameSource deployment"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-pool-manager",
+      "abiKey": "fxprotocol-pool-manager-implementation",
+      "method": "miscRevenuePool",
+      "expect": "0x94172E0b1714792c54f0b077b64e37c8050e89D6",
+      "note": "PoolManager.miscRevenuePool() names a RevenuePool sameSource deployment"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wsteth-long-pool",
+      "abiKey": "fxprotocol-long-pool-implementation",
+      "method": "priceOracle",
+      "expectKey": "fxprotocol-steth-price-oracle",
+      "note": "wsteth-long-pool.priceOracle() names steth-price-oracle"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wsteth-long-pool",
+      "abiKey": "fxprotocol-long-pool-implementation",
+      "method": "counterparty",
+      "expectKey": "fxprotocol-wsteth-short-pool",
+      "note": "wsteth-long-pool.counterparty() names wsteth-short-pool"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wsteth-long-pool",
+      "abiKey": "fxprotocol-long-pool-implementation",
+      "method": "poolManager",
+      "expectKey": "fxprotocol-pool-manager",
+      "note": "wsteth-long-pool.poolManager() names its manager"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wbtc-long-pool",
+      "abiKey": "fxprotocol-long-pool-implementation",
+      "method": "priceOracle",
+      "expectKey": "fxprotocol-wbtc-price-oracle",
+      "note": "wbtc-long-pool.priceOracle() names wbtc-price-oracle"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wbtc-long-pool",
+      "abiKey": "fxprotocol-long-pool-implementation",
+      "method": "counterparty",
+      "expectKey": "fxprotocol-wbtc-short-pool",
+      "note": "wbtc-long-pool.counterparty() names wbtc-short-pool"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wbtc-long-pool",
+      "abiKey": "fxprotocol-long-pool-implementation",
+      "method": "poolManager",
+      "expectKey": "fxprotocol-pool-manager",
+      "note": "wbtc-long-pool.poolManager() names its manager"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wsteth-short-pool",
+      "abiKey": "fxprotocol-short-pool-implementation",
+      "method": "priceOracle",
+      "expectKey": "fxprotocol-inverse-wsteth-price-oracle",
+      "note": "wsteth-short-pool.priceOracle() names inverse-wsteth-price-oracle"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wsteth-short-pool",
+      "abiKey": "fxprotocol-short-pool-implementation",
+      "method": "counterparty",
+      "expectKey": "fxprotocol-wsteth-long-pool",
+      "note": "wsteth-short-pool.counterparty() names wsteth-long-pool"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wsteth-short-pool",
+      "abiKey": "fxprotocol-short-pool-implementation",
+      "method": "poolManager",
+      "expectKey": "fxprotocol-short-pool-manager",
+      "note": "wsteth-short-pool.poolManager() names its manager"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wbtc-short-pool",
+      "abiKey": "fxprotocol-short-pool-implementation",
+      "method": "priceOracle",
+      "expectKey": "fxprotocol-inverse-wbtc-price-oracle",
+      "note": "wbtc-short-pool.priceOracle() names inverse-wbtc-price-oracle"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wbtc-short-pool",
+      "abiKey": "fxprotocol-short-pool-implementation",
+      "method": "counterparty",
+      "expectKey": "fxprotocol-wbtc-long-pool",
+      "note": "wbtc-short-pool.counterparty() names wbtc-long-pool"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wbtc-short-pool",
+      "abiKey": "fxprotocol-short-pool-implementation",
+      "method": "poolManager",
+      "expectKey": "fxprotocol-short-pool-manager",
+      "note": "wbtc-short-pool.poolManager() names its manager"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wsteth-short-pool",
+      "abiKey": "fxprotocol-short-pool-implementation",
+      "method": "creditNote",
+      "expectKey": "fxprotocol-wsteth-credit-note",
+      "note": "wstETH short pool creditNote()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-wbtc-short-pool",
+      "abiKey": "fxprotocol-short-pool-implementation",
+      "method": "creditNote",
+      "expectKey": "fxprotocol-wbtc-credit-note",
+      "note": "WBTC short pool creditNote()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-fxbase",
+      "abiKey": "fxprotocol-fxbase-implementation",
+      "method": "pegKeeper",
+      "expectKey": "fxprotocol-peg-keeper",
+      "note": "FxUSDBasePool.pegKeeper()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-fxbase",
+      "abiKey": "fxprotocol-fxbase-implementation",
+      "method": "fxUSDPriceOracle",
+      "expectKey": "fxprotocol-fxusd-price-oracle",
+      "note": "FxUSDBasePool.fxUSDPriceOracle()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-fxusd",
+      "abiKey": "fxprotocol-fxusd-implementation",
+      "method": "pegKeeper",
+      "expectKey": "fxprotocol-peg-keeper",
+      "note": "fxUSD.pegKeeper()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-fxusd",
+      "abiKey": "fxprotocol-fxusd-implementation",
+      "method": "poolManager",
+      "expectKey": "fxprotocol-pool-manager",
+      "note": "fxUSD.poolManager()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-peg-keeper",
+      "abiKey": "fxprotocol-peg-keeper-implementation",
+      "method": "converter",
+      "expectKey": "fxprotocol-multi-path-converter",
+      "note": "PegKeeper.converter()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-fxsave",
+      "abiKey": "fxprotocol-fxsave-implementation",
+      "method": "gauge",
+      "expectKey": "fxprotocol-fxbase-gauge",
+      "note": "SavingFxUSD.gauge()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-fxsave",
+      "abiKey": "fxprotocol-fxsave-implementation",
+      "method": "harvester",
+      "expectKey": "fxprotocol-reward-harvester",
+      "note": "SavingFxUSD.harvester()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-fxsave",
+      "abiKey": "fxprotocol-fxsave-implementation",
+      "method": "base",
+      "expectKey": "fxprotocol-fxbase",
+      "note": "SavingFxUSD.base()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-gauge-rewarder",
+      "abiKey": "fxprotocol-gauge-rewarder",
+      "method": "gauge",
+      "expectKey": "fxprotocol-fxbase-gauge",
+      "note": "GaugeRewarder.gauge()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-debt-reducer",
+      "abiKey": "fxprotocol-debt-reducer",
+      "method": "poolManager",
+      "expectKey": "fxprotocol-pool-manager",
+      "note": "DebtReducer (long).poolManager()"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-debt-reducer",
+      "abiKey": "fxprotocol-debt-reducer",
+      "method": "poolManager",
+      "expectKey": "fxprotocol-short-pool-manager",
+      "note": "DebtReducer (short).poolManager()",
+      "at": "0x2AC0a3b5Cb25d6071f05e9729922261bDF8e7Cb4"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-fxbase",
+      "abiKey": "fxprotocol-fxbase-implementation",
+      "method": "allocations",
+      "args": [
+        "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+      ],
+      "expectKey": "fxprotocol-aave-v3-compound-strategy",
+      "note": "FxUSDBasePool.allocations(USDC).strategy"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-pool-manager",
+      "abiKey": "fxprotocol-pool-manager-implementation",
+      "method": "allocations",
+      "args": [
+        "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+      ],
+      "expectKey": "fxprotocol-aave-v3-strategy-wsteth",
+      "note": "PoolManager.allocations(wstETH).strategy"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-router",
+      "abiKey": "fxprotocol-router-management-facet",
+      "method": "getRevenuePool",
+      "expect": "0x4Fb9445019ba1e3A39bD1dfBe9cC7815E0a3C285",
+      "note": "Router.getRevenuePool() names a RevenuePool sameSource deployment"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-router",
+      "abiKey": "fxprotocol-diamond-loupe-facet",
+      "method": "facetAddresses",
+      "expect": "0x221ffB180AD01213FF882ab7DE9c75E23F9efA63,0x6793De5E5a329bE514B51184Db13639DC7ccf8dd,0x14F1CbAE37F765614655967aFC51b544b8143749,0x447d902da96A22727d0B53F215D0C387fe1AE114,0x56afB443dE36340c32f1a461605171992480059D,0x3cfE091C9028154cc5Cb721258E9360803B130f5,0x24177D4ad619aE2582872D25985dcef4d1DE7Ba5,0x9d205a512c62B14f87B13d1B2Efe9bB8073C4cf6,0x1f844447ecF5b1523BfbADaD3d9DEA975982Ea93,0x9F224Aa807C6FC3086eD3c552ba54bD3a8AAcE33,0xB0c25521fB7dC1EeAd2f99132c852Ac9C715e8d6,0xa5145ff1E321B717D5f137961FE2Dc8Ec5af31E1",
+      "note": "Router.facetAddresses(): exactly the twelve facet entries routed by the Router"
+    },
+    {
+      "kind": "call",
+      "contract": "fxprotocol-fxmint-router",
+      "abiKey": "fxprotocol-diamond-loupe-facet",
+      "method": "facetAddresses",
+      "expect": "0x221ffB180AD01213FF882ab7DE9c75E23F9efA63,0x6793De5E5a329bE514B51184Db13639DC7ccf8dd,0x14F1CbAE37F765614655967aFC51b544b8143749,0x447d902da96A22727d0B53F215D0C387fe1AE114,0x155C0c3Cde438a3D10bD38f3257CD8d17b8B3cfF",
+      "note": "FxMintRouter.facetAddresses(): the DiamondCut, DiamondLoupe, Ownership and RouterManagement facets and PositionOperateFacet"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "f(x) 1.0 (fETH / xETH, fxUSD 1.0 markets, rebalance pools, AladdinDAO/aladdin-v3-contracts contracts/f(x)), including the two V1 market proxies the 2.0 migration upgraded (Migration#SfrxETHMarketProxy 0x714B853b…bB42 and Migration#WstETHMarketProxy 0xAD9A0E7C…6155, MarketV2 implementations)",
+      "reason": "A separate version line (f(x) 1.0); this build is f(x) 2.0 (AladdinDAO/fx-protocol-contracts)."
+    },
+    {
+      "item": "Implementations and facets of the ignition files that no proxy or diamond runs at the pinned block: earlier FxUSDRegeneracy, FxUSDBasePool, PegKeeper, PoolManager, ShortPoolManager, AaveFundingPool, ShortPool, PoolConfiguration and FxUSDPriceOracle implementations and the ProtocolTreasury implementation 0xc4160f6D…2882; the facets FlashLoanCallbackFacet, MigrateFacet, PositionOperateFlashLoanFacet and the earlier PositionOperateFlashLoanFacetV2, ShortPositionOperateFlashLoanFacet and LongPositionEmergencyCloseFacet deployments",
+      "reason": "Superseded: each proxy's EIP-1967 slot and each diamond's facetAddresses() name other addresses at the pinned block (two providers)."
+    },
+    {
+      "item": "ReservePool 0x297dD697…7D11df, StETHPriceOracle 0x3716352d…3069 and AaveV3Strategy (USDC) 0x376aa908…Aa0C of the earlier batches",
+      "reason": "Superseded: PoolManager.reservePool(), the wstETH long pool's priceOracle() and FxUSDBasePool.allocations(USDC) name the later deployments at the pinned block (two providers)."
+    },
+    {
+      "item": "EmptyContract 0x387568e1…E206",
+      "reason": "The placeholder implementation the ignition modules deploy proxies with; it has no functions."
+    },
+    {
+      "item": "The treasury PlatformFeeSpliter 0x0084c2e1…d703 (PoolManager.treasury()) and the Gnosis Safe owners",
+      "reason": "Not in the f(x) 2.0 deployment files: PlatformFeeSpliter is f(x) 1.0 code; the Safes are multisig wallets."
+    },
+    {
+      "item": "The f(x) voting-escrow system the gauges read (veFXN, the gauge controller and FXN minter) and external tokens and pools (USDC, wstETH, WBTC, the Curve fxUSD/USDC pool, Aave V3, Morpho)",
+      "reason": "Not f(x) 2.0 code (veFXN and the gauge controller are Vyper contracts of f(x) 1.0 governance); external protocols are other projects."
+    },
+    {
+      "item": "f(x) 2.0 on Katana, Base and other chains",
+      "reason": "Ethereum mainnet only."
+    }
+  ],
+  "limitations": [
+    "The version boundary is f(x) 2.0 on Ethereum as listed in the ignition deployment files of AladdinDAO/fx-protocol-contracts at 5e198e93 (the ethereum folder and the sixteen upgrade-* folders): every listed contract that a proxy, a diamond or another listed contract runs or names at the pinned block, with the implementation each proxy's EIP-1967 slot names. Three implementations the proxies run (the long pool, short pool and PoolConfiguration implementations) are not listed in the files; they are included through the proxies' slots.",
+    "The pools are the four RegisterPool events of the PoolManager and the ShortPoolManager up to the pinned block (Blockscout getLogs, 2026-12-06): wstETH and WBTC long pools, wstETH and WBTC short pools.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+ "schemaVersion": "poa-evidence-candidate-v1",
+ "ingestionId": "aave-reports-2026-11-16-aave-sigmaprime-v3-0-1",
+ "origin": {
+  "url": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2022-12-23_SigmaPrime_AaveV3-0-1.pdf",
+  "publisher": "aave-dao",
+  "fetchedAt": "2026-11-16T14:09:26Z",
+  "contentSha256": "9dc9c8f8023406fb6fdc1268eab83f46b8ed4aa0c1b337f2cd044f841f11a36a",
+  "etag": "\"d118a9f4c17543b591a7ca6006574775af8b5965f11689063c8d6b8d84c67f90\"",
+  "contentType": "application/octet-stream",
+  "discoveredVia": null
+ },
+ "report": {
+  "title": "Aave v3.0.1 Contract Review",
+  "firmName": "Sigma Prime",
+  "publishedAt": "2022-12-23",
+  "reportUri": "https://raw.githubusercontent.com/aave-dao/aave-v3-origin/8305565ae342f1773c42cd2e4593f175fe5968a0/audits/2022-12-23_SigmaPrime_AaveV3-0-1.pdf"
+ },
+ "reviewedCode": {
+  "repositoryUrl": "https://github.com/aave/aave-v3-core",
+  "reviewedCommit": "428e2582a3b78624204d02ec2934bad77176c57d",
+  "recheckCommit": null,
+  "chainId": null,
+  "deploymentAddress": null
+ },
+ "claims": [
+  {
+   "claimId": "aave-sigmaprime-v3-0-1-method-v301-updates",
+   "kind": "methodology_limit",
+   "target": "scope:v3.0.0-to-v3.0.1-updates",
+   "statement": "The review assessed the updates from v3.0.0 to v3.0.1 in PR #701, not the whole code base.",
+   "sourceLocation": {
+    "documentSha256": "9dc9c8f8023406fb6fdc1268eab83f46b8ed4aa0c1b337f2cd044f841f11a36a",
+    "locator": "page:4;section:Security Assessment Summary",
+    "page": 4,
+    "quote": "assessed updates from v3.0.0 to v3.0.1 as seen in PR #701 @ 428e258.",
+    "quoteSha256": "0dcafb689a8b95ac2b595901e552d487a72d8a7a121094707b6576df56449233"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-sigmaprime-v3-0-1-excl-openzeppelin",
+   "kind": "excluded_contract",
+   "target": "OpenZeppelin libraries and dependencies",
+   "statement": "The report excludes the OpenZeppelin libraries and dependencies from scope.",
+   "sourceLocation": {
+    "documentSha256": "9dc9c8f8023406fb6fdc1268eab83f46b8ed4aa0c1b337f2cd044f841f11a36a",
+    "locator": "page:4;section:Security Assessment Summary",
+    "page": 4,
+    "quote": "Note: the OpenZeppelin libraries and dependencies were excluded from the scope of this assessment.",
+    "quoteSha256": "4d428dd460704fb0808f1d6ab7264625aa6f423c90e2c3de88be5170b98f4b83"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": null
+  },
+  {
+   "claimId": "aave-sigmaprime-v3-0-1-reviewed-revision",
+   "kind": "reviewed_revision",
+   "target": "428e2582a3b78624204d02ec2934bad77176c57d",
+   "statement": "The report states 428e2582a3 is the reviewed code of aave/aave-v3-core.",
+   "sourceLocation": {
+    "documentSha256": "9dc9c8f8023406fb6fdc1268eab83f46b8ed4aa0c1b337f2cd044f841f11a36a",
+    "locator": "page:4;section:Security Assessment Summary",
+    "page": 4,
+    "quote": "This review was conducted on the ﬁles hosted on the aave-v3-core repository and assessed updates from v3.0.0 to v3.0.1 as seen in PR #701 @ 428e258.",
+    "quoteSha256": "4913b652404a1598e5ce2f938a51f90d22f2f0e3b7fe411bfb2dc0ad8a4d034f"
+   },
+   "evidenceLevel": "ai_extracted",
+   "notes": "Full SHA resolved with gh api repos/<repo>/commits/<sha> (check_specs.py)."
+  }
+ ],
+ "codeLinkage": {
+  "status": "unlinked",
+  "sourceBundleSha256": null,
+  "compiler": null,
+  "matchQuality": null,
+  "transformations": [],
+  "verifier": null
+ },
+ "blockers": [
+  {
+   "code": "publisher_unverified",
+   "gate": "G0",
+   "detail": "Fetched from the aave-dao/aave-v3-origin repository audits folder, not from Sigma Prime's own site.",
+   "claimId": null
+  },
+  {
+   "code": "compilation_not_reproducible",
+   "gate": "G3",
+   "detail": "No deterministic build with a pinned compiler has been reproduced.",
+   "claimId": null
+  },
+  {
+   "code": "deployed_code_unmatched",
+   "gate": "G4",
+   "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+   "claimId": null
+  },
+  {
+   "code": "firm_attestation_missing",
+   "gate": "G6",
+   "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+   "claimId": null
+  }
+ ],
+ "extraction": {
+  "method": "ai",
+  "modelOrToolVersion": "kiro/poa-evidence-collector 2026-11-16 (Aave report specs, docs/evidence/supplements-2026-11-16)"
+ },
+ "publicationState": "candidate"
+}
