@@ -11,7 +11,7 @@ The Exchange Proxy surface has 118 classified callables at this pin. The 115 rou
 | Audit found, code not confirmed | 42 |
 | No report found yet | 61 |
 
-The [callable inventory](data/drafts/68/callables.ndjson) and [checkpoint](data/drafts/68/checkpoint.json) contain all 118 rows. The [routed scope index](data/drafts/68/scope/README.md) links 57 routed rows to quoted scope and 58 to their source and report-search receipts.
+The [callable inventory](data/drafts/68/callables.ndjson) and [checkpoint](data/drafts/68/checkpoint.json) contain all 118 rows. The [normalized scope index](data/drafts/68/scope/README.md) covers all 118 rows. It links 57 to quoted scope and 61 to report-search evidence, including the three native version-specific receipts.
 
 ## Native ZeroEx source and report scope
 
@@ -52,3 +52,9 @@ The [0x Ethereum deployment registry](https://github.com/0xProject/protocol/blob
 The [March 2023 registry](https://github.com/0xProject/protocol/blob/6e926af41cd93ebd8686163f5ac34759b4ff1446/packages/contract-addresses/addresses.json) lists `0xd8e10b0689d0b2f28136777635caa4abd2bb9f04` for FillQuoteTransformer. The current registry lists `0x2fd08c1f9fc8406c1d7e3a799a13883a7e7949f0`. Both have matching pinned runtime and source. The older transformer remains a reachability question.
 
 The [fixed dependency receipt](data/drafts/68/closure/fixed-dependency-receipt.json.gz) also resolves the allowance target `0xf740b67da229f2f10bcbd38a7979992fcc71b8eb`, fee collector controller `0x795e7d412dd832f094291108fdf0298cb65bdab2` and staking implementation `0xc46e213cc97653a8ac24b005bc7e20badacb91b8`. These in-protocol dependencies need callable classification. The [0x fee collector documentation](https://github.com/0xProject/protocol/blob/2c8e51e36ccbafa39f7c9003f4087710665acb02/docs/architecture/fee_collectors.rst) describes per-pool CREATE2 deployments. Their enumeration and the transformer dispatch closure remain pending.
+
+## Verification and release blockers
+
+The [validation receipt](data/drafts/68/closure/validation.json) reconciles all 118 normalized evidence pointers, preserves the 115 previous rows in both inventories, and records the website checker results. The local catalog generator independently produced the same 118 address, signature and selector tuples. The draft's baseline catalog verifier passed for 55 builds. In an isolated overlay on current `main`, the verifier passed for 61 builds and 50,631 previously published callables with identical tracked evidence files.
+
+The website's later-version checker allow-list still omits 0x Exchange Proxy. A diagnostic using the released checker and four held 0x reports flagged the three native rows and four preserved routed rows. The source receipts establish the version-specific rulings. The four canonical status checks still require a complete canonical export and reconciliation. The Multiplex facet has an exact independent rebuild, while Sourcify has no match and Blockscout returns bytecode without verified source. The dependency inventory and independent release review are also open.
