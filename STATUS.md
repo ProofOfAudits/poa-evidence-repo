@@ -104,7 +104,7 @@ and verified all 7,469 baseline rows and the 79 added GLMx rows. These checks co
 
 Eight historical implementations have live bytecode on two providers at the pin. Their Sourcify source and
 checksum-pinned compiler output identify 257 direct callables outside the draft count. They require per-file report
-search, scope and reviewed-code comparison, plus closure of linked-library dependencies. The [compiler receipt](data/drafts/66/provenance/historical-implementation-source.json)
+search, scope and reviewed-code comparison, and the library callable evidence below. The [compiler receipt](data/drafts/66/provenance/historical-implementation-source.json)
 records the callable rosters and the library addresses extracted from deployed bytecode.
 
 | Implementation | Ethereum address | Direct callables |
@@ -118,6 +118,16 @@ records the callable rosters and the library addresses extracted from deployed b
 | GDA | `0x25456ab28afc368c39e5274af59c4028e85718bf` | 36 |
 | SuperToken factory | `0xa90e28d1d0eb9ff67018dbdd315ea3e7d28783e1` | 19 |
 
+The [linked-library ledger](data/drafts/66/provenance/historical-library-source.json) reconciles all 12 distinct
+historical link addresses to two pinned runtime reads. Ten have exact Sourcify matches and complete runtime rebuilds,
+including the current SlotsBitmapLibrary already in the draft. The other nine qualified libraries add 20 compiler
+methods awaiting per-file audit status. Two SuperfluidPoolDeployerLibrary addresses still need accepted source.
+
+| Library address | Consumer implementation | Source gap |
+| --- | --- | --- |
+| `0x614af783f33707236afee6144fe99650cd5815a5` | `0xd5529d1f9bd3aee2efe7a5d6c2330541d2030879` | Sourcify 404 and Blockscout partial. The partial source rebuild matches the executable bytes and differs in metadata. |
+| `0x7ecd98cd9de70e5465b36533e95d86e5fd578b88` | `0x25456ab28afc368c39e5274af59c4028e85718bf` | Sourcify 404 and Blockscout partial. The partial source rebuild matches the executable bytes and differs in metadata. |
+
 ## Release gates
 
 The repository manifest and catalog verifier pass for the existing branch catalog (55 protocols, 49,891 callables).
@@ -125,5 +135,8 @@ The comparison checkout of `origin/main` at `f5ce73b` also passes both checks (6
 The Superfluid catalog build in scratch stops first at the byte-identical proxy source-address assertion. A
 diagnostic subset without those proxies and GLMx then stops on the linked-library address mapping for
 `0x658aace714e6307f89b7740e07aa0838416c9abd`. The collection has the verified runtime link offsets but the builder
-looks for their addresses in compiler settings. The website's four status checkers require a canonical Superfluid
+looks for their addresses in compiler settings. Wiring the pinned link addresses into the scratch settings let
+the diagnostic subset build 692 callable entries with zero scope bindings across 54 contracts. The diagnostics also
+flagged Solidity library ABI inputs typed as `ISuperfluidToken` that the current ABI parser skips. The website's
+four status checkers require a canonical Superfluid
 export, including immutable-beacon routing and per-instance expansion. Independent PR review is pending.
