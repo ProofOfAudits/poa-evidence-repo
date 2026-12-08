@@ -28,3 +28,7 @@ The function catalog and active release are unchanged. No four-status classifica
 ## Audit scope for publication
 
 The upstream audit index cites reviews of Seaport 1.0 and 1.2. A file from those reports qualifies for the v1.6 audit scope only after its scope citation, reviewed commit, and deployed defining source are compared. A matching runtime across the 48 conduits establishes one deployed runtime group. Report scope still needs to be established for that group, the v1.6 core, and the helpers.
+
+[The conduit scope comparison](./conduit-audit-scope.json) cites PDF page 11 of the Trail of Bits report. The report ties both Conduit and ConduitController to the fuzz-testing commit. A compiler rebuild of the representative conduit matched executable bytes for the group of 48. Both defining files differ from the tested version after normalization. The report treats manual review as a separate commit.
+
+[Trail of Bits report](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf)
