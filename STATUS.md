@@ -8,4 +8,6 @@ The callable checkpoint is under `data/drafts/61/`. `checkpoint.json` records th
 
 ## Callable scope index
 
-The scope index covers 81,687 classified callable rows. 81,669 rows link to quoted report scope. The other rows link to the underlying source and report-search receipt. See [the scope index](data/drafts/61/scope/README.md) for the callable list, report citations and counts. This section includes callable scope work added after the earlier checkpoint.
+The scope index covers 81,745 classified callable rows. 81,727 rows link to quoted report scope. The other rows link to the underlying source and report-search receipt. See [the scope index](data/drafts/61/scope/README.md) for the callable list, report citations and counts. This section includes callable scope work added after the earlier checkpoint.
+
+Twenty-one callables now have reviewed earlier versions. The recovered WeightedPool class adds 37 callable rows with direct registry verification pending. Thirty-three enumerated callables still need scope decisions and 222 discovered addresses still need callable inventories.
