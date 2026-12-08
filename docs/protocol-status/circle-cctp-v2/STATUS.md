@@ -11,7 +11,7 @@ Official registry: https://developers.circle.com/cctp/references/contract-addres
 
 - The Circle registry snapshot dated December 8, 2026 lists five Ethereum addresses for this product. All five were read, and the three EIP-1967 implementations resolved at the pinned block.
 - The TokenMessengerV2 `localMinter()` read resolves to the listed TokenMinterV2. For the registry entry labeled MessageV2, the explorer identifies the deployed contract as AddressUtilsExternal. Keep both names pending a source/linkage comparison.
-- The remaining dependency inventory, compiled-source comparison and reviewed-commit report evidence are open. The project security policy does not provide a scoped audit report.
+- All eight observed registry addresses and implementations matched a Solidity rebuild, either exactly or after normalization of compiler metadata and immutables. The remaining dependency inventory and reviewed-commit report evidence are open. The project security policy does not provide a scoped audit report.
 - Protocol source reference: https://github.com/circlefin/evm-cctp-contracts/tree/a92a2b4e7e6ef99bf0b05dca71780f5ec190e729
 - Circle registry snapshot SHA-256: `7f036b0f5175352354d5e95d09bc81572bd1cbb11ada9a0217b989f2cd9c8b34`.
 
