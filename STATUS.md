@@ -99,8 +99,10 @@ and verified all 7,469 baseline rows and the 79 added GLMx rows. These checks co
   return 404 for all three. Blockscout reports partial verification for
   `0x2db017cb7cbfc0846b8bec8a863e28a9913a0a1f` and `0x5ca039dd9ff82c4550087674ee118d9fcb5f7c8a`,
   and an unverified address with a twin for `0x5000a4b01c0cfa41850a2f42819e570dec8cd121`.
-  The canonical builder currently requires the source snapshot address to equal the catalog address. The
-  [registry receipts](data/drafts/66/provenance/registry-probes.json) record direct lookups and runtime digests.
+  The [registry receipts](data/drafts/66/provenance/registry-probes.json) record direct lookups and runtime digests.
+  The [scratch proxy-class build](data/drafts/66/provenance/same-runtime-token-proxy-class.json) passes the existing
+  EIP-1967 class checks for all three addresses using the exact witness and separate two-provider implementation
+  slot checks. Canonical catalog integration still needs to carry that class and its per-instance statuses.
 
 ## Historical deployments awaiting audit status
 
@@ -131,9 +133,12 @@ methods awaiting per-file audit status. Two SuperfluidPoolDeployerLibrary addres
 | `0x7ecd98cd9de70e5465b36533e95d86e5fd578b88` | `0x25456ab28afc368c39e5274af59c4028e85718bf` | Sourcify 404 and Blockscout partial. The partial source rebuild matches the executable bytes and differs in metadata. |
 
 The [historical report comparisons](data/drafts/66/provenance/historical-report-comparisons.json) recheck the held
-report bytes, quoted scope, reviewed-commit roles and exact defining contract or library file paths for 17 source
-bundles. Five normalized files equal their reviewed revisions and 12 differ. Function-level classification still
-requires inherited defining-file resolution, inline closure and the held-report search for each status.
+report bytes, quoted scope, reviewed-commit roles and exact defining paths for 21 file comparisons.
+Five normalized files equal their reviewed revisions and 16 differ. The
+[historical callable source ledger](data/drafts/66/provenance/historical-callable-source.json) maps all 277 known
+registry-qualified historical callables to compiler AST definitions. It links 244 to the historical comparisons
+and 33 to exact-path, exact-hash file evidence in the earlier inventory. Function-level classification still
+requires replaying the held-report search and the callable inline closure before assigning final statuses.
 
 ## Release gates
 
@@ -143,7 +148,8 @@ The Superfluid catalog build in scratch stops first at the byte-identical proxy 
 diagnostic subset without those proxies and GLMx then stops on the linked-library address mapping for
 `0x658aace714e6307f89b7740e07aa0838416c9abd`. The collection has the verified runtime link offsets but the builder
 looks for their addresses in compiler settings. Wiring the pinned link addresses into the scratch settings let
-the diagnostic subset build 692 callable entries with zero scope bindings across 54 contracts. The diagnostics also
+the diagnostic subset build 692 callable entries with zero scope bindings across 54 contracts. The existing
+proxy-class configuration then represented the three token proxy instances with the same witness. The diagnostics also
 flagged Solidity library ABI inputs typed as `ISuperfluidToken` that the current ABI parser skips. The website's
 four status checkers require a canonical Superfluid
 export, including immutable-beacon routing and per-instance expansion. Independent PR review is pending.
