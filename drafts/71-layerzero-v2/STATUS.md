@@ -1,0 +1,9 @@
+# 71 LayerZero V2
+
+Snapshot: Ethereum mainnet block 26,392,435.
+
+The inventory records 172 callable definitions across 11 code addresses. The report receipts cover 88 definitions whose deployed defining file or flattened contract body matches a reviewed revision.
+
+The executor implementation at the snapshot has no published matching Ethereum source. Verified executors on five other chains differ from this runtime. Audit scope and release validation remain open.
+
+Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
