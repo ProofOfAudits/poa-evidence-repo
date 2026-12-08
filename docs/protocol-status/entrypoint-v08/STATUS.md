@@ -34,3 +34,5 @@ The four protocol-owned defining files for EntryPoint and SenderCreator are byte
 The [audit scope map](./audit-scope.json) covers EntryPoint and its SenderCreator. It maps 25 callable entries, including receive. The four protocol files account for 24 entries and match the March 2025 report’s follow-up commit. The OpenZeppelin EIP712 entry is cited by the separate v5.0 report on PDF page 7. Its deployed file matches the v5.1.0 and v5.2.0 release files, and differs after normalization from the v5.0 reviewed commit.
 
 The sample account deployments do not carry over into this EntryPoint audit scope without independent scope evidence. Their addresses remain documented in the deployment inventory. The scope map is pre-classification evidence and still requires gate results and approval.
+
+[Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
