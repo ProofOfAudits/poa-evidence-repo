@@ -17,9 +17,11 @@ The remaining 36 uncited entries are defined in OpenZeppelin files. Additional r
 | Candidate status | Callables |
 |---|---:|
 | Audited, same code | 18 |
-| Audited earlier version, code changed | 75 |
+| Audited earlier version, code changed | 19 |
 | Audit found, code not confirmed | 2 |
 | No report found yet | 36 |
-| Pending | 0 |
+| Pending | 56 |
 
-The rows that match the Hexens fix-only commit have earlier-version candidates where the report names a reviewed revision and the defining file differs at that revision. The fix commit carries no reviewed-version credit. The two adapter initializers have a named scope and unavailable reviewed source.
+[Zellic comparison receipts](zellic-2025-scope-review.json) record 60 LayerZero-defined entries whose deployed defining files match the September 2025 reviewed repository revision. Four already have same-code evidence from Hexens. The other 56 are pending while the exact upgradeable file scope of the Zellic review is established. The report's private initial review reference is unavailable in the public repositories checked.
+
+The [isolated explorer status checks](isolated-catalog-status-check.json) joined all 98 catalog callables to source hashes. The report-naming check passed for 36 no-report candidates and the defining-source comparison passed for four same-code candidates. Both initializer rows still have the unavailable reviewed revision. The two source URLs named in the initializer receipts and the LayerZero public mirror returned HTTP 404 on a new check. The site export, all four release checks, and independent review remain pending.
