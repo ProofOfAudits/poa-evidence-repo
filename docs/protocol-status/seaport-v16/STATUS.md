@@ -34,3 +34,5 @@ The upstream audit index cites reviews of Seaport 1.0 and 1.2. A file from those
 [Trail of Bits report](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf)
 
 [Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
+
+The [core and validator source maps](./core-validator-source-maps.json) verify the exact pinned runtime via Sourcify and resolve the Solidity definitions of 19 Seaport and 30 SeaportValidator callables. The v1.6 Consideration file differs from the older manual-review file after normalization. Navigator source verification and later audit scopes remain open.
