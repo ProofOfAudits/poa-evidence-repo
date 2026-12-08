@@ -29,3 +29,7 @@ The two RPC providers returned identical runtime for every address in this table
 | MessageTransmitterV2 eip1967Implementation | `0xa30c41865729c248067704d4db9f38385cbe1186` | 16882 | 31 |
 
 The function catalog and active release are unchanged. No four-status classification or independent sign-off is claimed for this draft.
+
+## Audit scope for publication
+
+The audited-scope candidate set is pending. The pinned runtime inventory identifies deployment targets. A public report with a verifiable reviewed commit and file citation for the V2 Ethereum deployment is still required before selecting any callable entries.
