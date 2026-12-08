@@ -24,6 +24,8 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 |---|---:|
 | Audited, same code | 52 |
 | Audited earlier version, code changed | 0 |
-| Audit found, code not confirmed | 0 |
+| Audit found, code not confirmed | 23 |
 | No report found yet | 58 |
-| Pending | 92 |
+| Pending | 69 |
+
+The 23 lzRead candidates have a named scope in Zellic’s report. Both stated private review versions return HTTP 404 in the monorepo and 422 in the public mirror. Paladin’s later public diff target matches the defining files. Its private diff base still needs verification for same-code credit.
