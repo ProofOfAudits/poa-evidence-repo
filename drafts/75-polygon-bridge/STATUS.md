@@ -13,3 +13,15 @@ The isolated catalog verifier passed on 288 entries after the StateSender and li
 The comparison receipts include Halborn’s listed files at `d062711` and ChainSecurity’s second PoS Portal version at `ece4e54`. CertiK names the StateSender module on PDF page 8 and the reviewed commit `c810a2400e54f61014943544719246f0c8b66401` on page 7. That tree contains only the interface and a dummy StateSender in the scoped module. The deployed StateSender defining file still needs a report binding.
 
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
+
+## Four-status classification
+
+[Status candidates by callable](status-candidates.csv) records the current candidate labels and the evidence for each row. [Report scan findings](status-review-findings.json) records the held document hashes and the pages that name defining files. Candidates still need the published catalog checks and independent review. A blank candidate means the evidence does not yet support a label.
+
+| Candidate status | Callables |
+|---|---:|
+| Audited, same code | 91 |
+| Audited earlier version, code changed | 0 |
+| Audit found, code not confirmed | 0 |
+| No report found yet | 43 |
+| Pending | 154 |
