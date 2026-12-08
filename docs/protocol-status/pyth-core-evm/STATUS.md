@@ -24,3 +24,5 @@ The two RPC providers returned identical runtime for every address in this table
 | Pyth Ethereum registry entry B eip1967Implementation | `0xe15357fb7ab31e091583b9c4b4135bb2f176f38e` | 24498 | 51 |
 
 The function catalog and active release are unchanged. No four-status classification or independent sign-off is claimed for this draft.
+
+Both Pyth price-feed deployments resolve to the same protocol-owned WormholeReceiver proxy through `wormhole()`. The proxy and its EIP-1967 implementation were pinned. Both main price-feed proxy shells matched Solidity rebuilds exactly, and both price-feed implementations matched executable bytes. Receiver implementation source, routing and audit scopes remain to be closed.
