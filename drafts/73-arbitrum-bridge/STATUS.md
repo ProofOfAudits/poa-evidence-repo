@@ -29,3 +29,7 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 | Audit found, code not confirmed | 0 |
 | No report found yet | 204 |
 | Pending | 290 |
+
+## Live contract coverage
+
+The validator wallet factory has eight matching WalletCreated events before the pinned block. All eight wallet addresses and eight distinct event admin addresses are outside the draft inventory. The validator wallet implementation template is already present. The runtime receipts identify verified code and any unavailable read separately. [On-chain route and event receipts](live-contract-coverage.json).
