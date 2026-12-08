@@ -8,4 +8,6 @@ Bind the adapter and inherited LayerZero and OpenZeppelin sources to reviewed re
 
 The isolated catalog verifier passed on 98 adapter and administrator entries. The separate inventory includes the documented Safe and singleton. The ChainSecurity report names the deployed defining file for both initializer entries, with the stated reviewed revision unavailable in the public repositories checked.
 
+Pinned reads from both adapters point to the LayerZero V2 endpoint and the external USDT token.
+
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
