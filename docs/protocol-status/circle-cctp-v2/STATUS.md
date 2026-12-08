@@ -35,3 +35,5 @@ The function catalog and active release are unchanged. No four-status classifica
 The audited-scope candidate set is pending. The pinned runtime inventory identifies deployment targets. A public report with a verifiable reviewed commit and file citation for the V2 Ethereum deployment is still required before selecting any callable entries.
 
 [Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
+
+The [MessageV2 address identity check](./messagev2-address-identity.json) verifies that the address labeled MessageV2 in Circle’s registry runs AddressUtilsExternal. The compiler reproduced the pinned runtime exactly, and the deployed source matches Circle’s published AddressUtilsExternal.sol byte for byte. Its two actual callable signatures remain in the inventory under the registry label and compiled identity. A report citation for this file remains open.

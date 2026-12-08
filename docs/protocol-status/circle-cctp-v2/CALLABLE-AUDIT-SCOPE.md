@@ -81,7 +81,7 @@ Delegated execution resolves to `0xa30c41865729c248067704d4db9f38385cbe1186`. Th
 | `updatePauser(address)` | `0x554bab3c` | `src/roles/Pausable.sol` | Reviewed file and commit citation still needed. |
 | `updateRescuer(address)` | `0x2ab60045` | `src/roles/Rescuable.sol` | Reviewed file and commit citation still needed. |
 
-## MessageV2
+## AddressUtilsExternal (listed as MessageV2)
 
 `0xec546b6B005471ECf012e5aF77FBeC07e0FD8f78`
 
