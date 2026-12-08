@@ -49,3 +49,5 @@ The [new callable evidence](new-live-callable-status-evidence.json) records 41 d
 The isolated [true-positive scope gate](same-code-scope-gate.json) passed for 37 callable rows.
 
 The full explorer export and per-protocol release gates remain open.
+
+The [isolated Bedrock earlier-version check](base-bedrock-earlier-version-check.json) passed for 109 callable rows. It compared the defining files against the OpenZeppelin Bedrock review revision and checked held reports for other scope leads.
