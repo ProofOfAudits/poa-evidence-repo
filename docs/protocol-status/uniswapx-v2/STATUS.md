@@ -31,3 +31,7 @@ The [audit scope map](./audit-scope.json) tracks the V2 reactor’s 10 callable 
 [Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
 
 [Solmate scope search](./solmate-scope-search.json) verifies that the deployed Owned.sol exactly matches the V2 submodule file. The Fixed Point Solutions report covers src/auth/ at commit 938b2d6. Owned.sol was added on May 14, 2022 at c8f454a, after that reviewed commit and the December 2021 report. The two inherited callables receive no scope credit from that report.
+
+## Generated catalog checkpoint
+
+The isolated Ethereum V2 reactor build contains 10 callable entries, including receive. Five pinned reads agreed on two providers. The source supplement records two prior-version defining files for eight callables and an audit search for the two Solmate callables. The production status export and independent review are pending.
