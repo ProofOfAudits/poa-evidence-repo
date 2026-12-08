@@ -6,4 +6,6 @@ The inventory records 172 callable definitions across 11 code addresses. The rep
 
 The executor implementation at the snapshot has no published matching Ethereum source. Verified executors on five other chains differ from this runtime. Audit scope and release validation remain open.
 
+The official April 2026 Executor package was recompiled with Solidity 0.8.22. The pinned Ethereum runtime differed in every tested configuration. A Zellic report names the defining files for 23 lzRead entries, with the stated reviewed revision unavailable in the public repositories checked.
+
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
