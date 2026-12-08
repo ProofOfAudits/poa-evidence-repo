@@ -36,3 +36,5 @@ The upstream audit index cites reviews of Seaport 1.0 and 1.2. A file from those
 [Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
 
 The [core and validator source maps](./core-validator-source-maps.json) verify the exact pinned runtime via Sourcify and resolve the Solidity definitions of 19 Seaport and 30 SeaportValidator callables. The v1.6 Consideration file differs from the older manual-review file after normalization. Navigator source verification and later audit scopes remain open.
+
+The [Code4rena v1.2 comparison](./seaport-v12-audit-scope-comparison.json) binds the official contest scope to its Seaport gitlink. The scope includes contracts/lib/. At its reviewed commit, that directory contains Consideration.sol and ReentrancyGuard.sol. Their deployed v1.6 definitions differ from the reviewed files after normalization. This maps the prior scope to all 19 Seaport core callables. Navigator verification and current-version helper scope remain open.
