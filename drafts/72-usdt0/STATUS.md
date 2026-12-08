@@ -9,3 +9,17 @@ The inventory records 131 callable definitions across eight code addresses. The 
 [Defining-file comparisons](reviewed-file-comparisons.json) include the Hexens report’s cited fix commit for the LayerZero packages and the Ackee Safe report’s initial and follow-up reviews. The Safe receipts include the import chain from the report’s listed scope root to each defining file. The Hexens fix-commit rows record code identity. They carry no reviewed-version credit under the release rules. The ChainSecurity report names the adapter source for both initializer entries. Its reviewed revision is unavailable in the public repositories checked.
 
 The remaining 36 uncited entries are defined in OpenZeppelin files. Additional report and revision review is also needed for entries with a differing comparison. The protocol release status checks, zero-unchecked gate, and second review are pending.
+
+## Four-status classification
+
+[Status candidates by callable](status-candidates.csv) records the current candidate labels and the evidence for each row. [Report scan findings](status-review-findings.json) records the held document hashes and the pages that name defining files. Candidates still need the published catalog checks and independent review. A blank candidate means the evidence does not yet support a label.
+
+| Candidate status | Callables |
+|---|---:|
+| Audited, same code | 18 |
+| Audited earlier version, code changed | 75 |
+| Audit found, code not confirmed | 2 |
+| No report found yet | 36 |
+| Pending | 0 |
+
+The rows that match the Hexens fix-only commit have earlier-version candidates where the report names a reviewed revision and the defining file differs at that revision. The fix commit carries no reviewed-version credit. The two adapter initializers have a named scope and unavailable reviewed source.
