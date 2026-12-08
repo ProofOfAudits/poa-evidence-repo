@@ -4,3 +4,22 @@ Slot #78. Ethereum mainnet only. Verification block 26,392,435.
 
 - Official starting registry: https://github.com/Uniswap/UniswapX#deployment-addresses
 - Review in progress. Catalog publication requires a complete address and function inventory, pinned source, audit evidence, all four gates, and zero unchecked rows.
+
+## Pinned deployment inventory
+
+Official registry: https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b42ad37aa920cf3aaf308/README.md#ethereum-mainnet
+
+- The Ethereum registry associates the V2 Dutch Order Reactor with tag v2.0.0, commit `33fa564cfaa6d58f6e3fcf7e7988cb5fc1c61de7`. Its explorer ABI lists nine functions. Permit2 is tracked as a shared external dependency. The V3 reactor, V1.1 exclusive reactor and V1.1 quoter are separately versioned entries in that registry.
+- The V2 Cantina report identifies reviewed commit `abd7a0b080148fc42ef7c86536d14de714eec4c7` (page 4 of the PDF). Page 5 includes “Context: V2DutchOrderReactor.sol#L126-L129”. Page 6 includes “Context: BaseReactor.sol#L102-L103, ResolvedOrderLib.sol#L18-L20, V2DutchOrderReactor.sol#L76”.
+- The tag is 14 commits ahead of the reviewed commit. The comparison lists changes to both V2DutchOrderReactor.sol and BaseReactor.sol. Callable definition, reviewed-file and library comparisons are still open.
+- Report SHA-256: `cce45eeb112984b42b1268104a9d143dda17700ac7d99dc5f40997658a2df2c4`.
+- Report: https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b42ad37aa920cf3aaf308/audit/v2/spearbit.pdf
+
+The two RPC providers returned identical runtime for every address in this table. [The receipt](./pinned-deployments.json) records SHA-256 of the decoded runtime, route reads, and signatures obtained where the explorer provided an ABI. ABI counts are for each listed address and can include overlapping or delegated surfaces. They are not catalog totals.
+
+| Contract or observed route | Address | Runtime bytes | Explorer ABI functions |
+| --- | --- | ---: | ---: |
+| V2DutchOrderReactor | `0x00000011F84B9aa48e5f8aA8B9897600006289Be` | 13220 | 9 |
+| Permit2 (shared dependency) | `0x000000000022D473030F116dDEE9F6B43aC78BA3` | 9152 | 15 |
+
+The function catalog and active release are unchanged. No four-status classification or independent sign-off is claimed for this draft.
