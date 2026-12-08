@@ -15,3 +15,7 @@ The scope index covers 15,234 classified callable rows. 14,625 rows link to quot
 Every configured address on the [official Ethereum V1 deployment list](https://github.com/superform-xyz/superform-core/blob/a006e14479ebd60ff538760a44ecdaa65bbfe070/script/deployments/v1_deployment/1/Ethereum-latest.json) is in the callable inventory. The official file has 30 configured addresses and two unconfigured zero entries. The [deployment reconciliation](data/drafts/64/closure/deployment-completeness.json) records the disposition for every named entry and the count reconciliation for 503 clones, 22 aERC20 tokens and nine wrappers.
 
 All 15,234 callable rows of the reconciled inventory have scope evidence. A fresh check of the seven aERC20 addresses and nine wrapper addresses returned no direct Sourcify match or full Blockscout verification. These 16 deployments cover 363 callable rows with exact factory-source, creation and runtime evidence. The direct source registry gate and the protocol-specific release and review checks remain open.
+
+## Direct source verification closed
+
+Sourcify now reports exact creation and runtime matches for all 16 previously outstanding addresses, covering 363 callable rows. Each returned runtime was hashed and checked against the retained pinned runtime. The [direct source receipts](data/drafts/64/closure/sourcify-direct-match.json) supersede the negative registry probes above. The callable audit statuses are unchanged. Canonical catalog integration, status gates and independent review are still pending.
