@@ -2,7 +2,7 @@
 
 Snapshot: Ethereum mainnet block 26,392,435.
 
-The inventory records 202 callable definitions across 14 code addresses. The report receipts cover 88 definitions whose deployed defining file or flattened contract body matches a reviewed revision.
+The inventory records 202 callable definitions across 14 code addresses. The report receipts cover 92 definitions whose deployed defining file or flattened contract body matches a reviewed revision.
 
 The executor implementation at the snapshot has no published matching Ethereum source. Verified executors on five other chains differ from this runtime. Audit scope and release validation remain open.
 
@@ -10,6 +10,8 @@ The official April 2026 Executor package was recompiled with Solidity 0.8.22. Th
 
 Two proxy admins and the treasury were verified and added. All four libraries returned by the endpoint registry were already present. The Executor still needs matching source.
 
-[Callable audit scope](callable-audit-scope.csv) lists 202 mapped definitions. 88 match reviewed defining code, 0 differ from a cited revision selected for comparison, 23 have a cited scope with unavailable reviewed code, and 91 have scope verification open. A comparison with one reviewed revision records a finding for that revision. The protocol release status checks are pending.
+[Callable audit scope](callable-audit-scope.csv) lists 202 mapped definitions. 92 match reviewed defining code, 23 match the public lzRead diff-review target, and 87 have scope verification open. The 23 diff-target matches retain the separate unavailable Zellic reviewed revision in the comparison receipts. A comparison with one reviewed revision records a finding for that revision. The protocol release status checks are pending.
+
+Paladin’s Endpoint V2 report lists MessagingComposer in its audited-file table. All four defining callables match the public audited commit. Its lzRead diff report also names ReadLib1002 and ReadLibBase, and both defining files match the public diff target. The receipts record which report reviewed the diff and which reviewed source is unavailable.
 
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
