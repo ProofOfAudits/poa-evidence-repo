@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-12-08T00:00:00Z",
+  "reports": [
+    {
+      "id": "fv-uma-oov3-optimistic-asserter",
+      "protocolId": "uma-oov3",
+      "firm": "OpenZeppelin",
+      "title": "UMA Optimistic Asserter Audit",
+      "url": "https://www.openzeppelin.com/news/uma-optimistic-asserter-audit",
+      "dateLabel": "2023-01-30",
+      "sha256": "5642c6f2fcb8c39f041bb5b313c5b04340c3fe282874878998287f0dbbade2ea",
+      "reviewedCommit": "fed1c5677b5e764eb0b3e59817941c129e6c26f7",
+      "candidatePath": "/evidence/catalog/reports/uma-optimistic-asserter-oz-2023-01-e71c19fd25db283e.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "uma-oov3",
+      "sourcePath": "contracts/optimistic-oracle-v3/implementation/OptimisticOracleV3.sol",
+      "file": "OptimisticAsserter.sol",
+      "reportId": "fv-uma-oov3-optimistic-asserter",
+      "citation": {
+        "documentSha256": "5642c6f2fcb8c39f041bb5b313c5b04340c3fe282874878998287f0dbbade2ea",
+        "page": 1,
+        "section": "Scope",
+        "quote": "OptimisticAsserter.sol",
+        "quoteSha256": "990d042a02d0065585cd9d31a8cb3c3093843bed6276376c01d1acfbe7676747",
+        "locator": "page:1;section:Scope"
+      },
+      "pathBasis": "exact-path",
+      "basis": "renamed-file",
+      "contractIds": [
+        "uma-oov3"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "fed1c5677b5e764eb0b3e59817941c129e6c26f7",
+        "repo": "UMAprotocol/protocol",
+        "repoPath": "packages/core/contracts/optimistic-asserter/implementation/OptimisticAsserter.sol",
+        "deployedSha256": "9ec1b19da4adc8771c8f02c7a3210fdfb80927f2dcfd775b6bd3e55b97479346",
+        "reviewedSha256": "10c5a76b61a3fa2341fefc90370f6252292b38e531f29dd84814c046f22a4f7f",
+        "changedLines": 134,
+        "statements": {
+          "state": "differs",
+          "changed": 56
+        }
+      },
+      "note": "UMA renamed OptimisticAsserter.sol to OptimisticOracleV3.sol in e5fd7556a1b88dc02c078f03e724b55a768decaa."
+    },
+    {
+      "protocolId": "uma-oov3",
+      "sourcePath": "contracts/common/implementation/MultiCaller.sol",
+      "file": "MultiCaller.sol",
+      "reportId": "fv-uma-oov3-optimistic-asserter",
+      "citation": {
+        "documentSha256": "5642c6f2fcb8c39f041bb5b313c5b04340c3fe282874878998287f0dbbade2ea",
+        "quote": "https://github.com/UMAprotocol/protocol/blob/fed1c5677b5e764eb0b3e59817941c129e6c26f7/packages/core/contracts/common/implementation/MultiCaller.sol#L9",
+        "quoteSha256": "3ada5380f4795db72c3d5abb70a0886ea2eeab98066d1e85eebcd6e4d67b704b",
+        "page": 1,
+        "locator": "page:1"
+      },
+      "pathBasis": "exact-path",
+      "basis": "contract-named",
+      "contractIds": [
+        "uma-oov3"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "fed1c5677b5e764eb0b3e59817941c129e6c26f7",
+        "repo": "UMAprotocol/protocol",
+        "repoPath": "packages/core/contracts/common/implementation/MultiCaller.sol",
+        "deployedSha256": "9945b7b76b9b5e4b6131fdd7e519312a68af1a21dcdf9032bd6777b19acbeb5b",
+        "reviewedSha256": "b5003f1ae4b4f52288d7fd0c822a2a1296d3892cc73967103cbf116c2110fd09",
+        "changedLines": 7,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      }
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "uma-oov3",
+      "documentSha256": "5642c6f2fcb8c39f041bb5b313c5b04340c3fe282874878998287f0dbbade2ea",
+      "sourcePath": "contracts/optimistic-oracle-v3/implementation/OptimisticOracleV3.sol",
+      "contractIds": [
+        "uma-oov3"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed file differs from the reviewed OptimisticAsserter.sol revision. UMA records the intervening rename in PR #4440."
+    },
+    {
+      "protocolId": "uma-oov3",
+      "documentSha256": "5642c6f2fcb8c39f041bb5b313c5b04340c3fe282874878998287f0dbbade2ea",
+      "sourcePath": "contracts/common/implementation/MultiCaller.sol",
+      "contractIds": [
+        "uma-oov3"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "OpenZeppelin cites MultiCaller.sol at the reviewed commit, and the deployed implementation differs."
+    }
+  ]
+}
