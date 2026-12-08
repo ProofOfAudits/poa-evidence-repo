@@ -7,6 +7,7 @@
  *
  *   --write-manifest  write src/lib/server/evidence/release.generated.json (the release the site pins)
  *   --check           exit 1 when the files and the bundled manifest differ
+ *   --activate        with --upload: once every document reads back, make this release the one the site builds from
  *   --upload          insert the documents and the release into MongoDB, then read every document back and
  *                     re-hash it. Requires MONGODB_URI; MONGODB_DB defaults to veersec_docs (as the backend).
  * No flag = --write-manifest. `npm run evidence:sync` = --write-manifest --upload.
@@ -109,8 +110,12 @@ async function collStats(db, name) {
 
 /** Room under MongoDB's 16 MiB document limit for the other fields of a proof_evidence_documents record. */
 const MAX_DOCUMENT_BYTES = 16 * 1024 * 1024 - 64 * 1024;
+const CHUNK_BYTES = 8 * 1024 * 1024;
+const CHUNKS = "proof_evidence_chunks";
+/** One document, _id "site": the release the website builds from (scripts/evidence-pull.mjs). */
+const ACTIVE = "proof_evidence_active";
 
-async function upload(release) {
+async function upload(release, activate = false) {
   const uri = (process.env.MONGODB_URI ?? "").trim();
   if (!uri) fail("EVIDENCE_SYNC_CONFIG MONGODB_URI required", "", 2);
   const dbName = process.env.MONGODB_DB?.trim() || "veersec_docs";
@@ -149,6 +154,27 @@ async function upload(release) {
       },
     }));
     const r = await docs.bulkWrite(ops, { ordered: false });
+    // Files over the limit go to proof_evidence_chunks as numbered parts of one sha256 (owner decision 2026-12-08), so
+    // every file of a release is in MongoDB. The reader reassembles them and checks the sha256 of the whole file.
+    const chunks = db.collection(CHUNKS);
+    for (const sha of tooLarge) {
+      const { buf, firstPath } = release.bytesBySha.get(sha);
+      const n = Math.ceil(buf.length / CHUNK_BYTES);
+      const parts = Array.from({ length: n }, (_, i) => ({
+        updateOne: {
+          filter: { _id: `${sha}:${i}` },
+          update: { $setOnInsert: { schemaVersion: "poa-evidence-chunk-v1", sha256: sha, index: i, count: n, size: buf.length, firstPath, bytes: new Binary(buf.subarray(i * CHUNK_BYTES, (i + 1) * CHUNK_BYTES)), createdAt: now } },
+          upsert: true,
+        },
+      }));
+      await chunks.bulkWrite(parts, { ordered: false });
+      const back = await chunks.find({ sha256: sha }).sort({ index: 1 }).toArray();
+      const joined = Buffer.concat(back.map((c) => Buffer.from(c.bytes.buffer.subarray(0, c.bytes.position))));
+      if (back.length !== n || sha256(joined) !== sha) {
+        console.error(`EVIDENCE_SYNC_CHUNK_READBACK_MISMATCH ${firstPath}`);
+        process.exitCode = 1;
+      } else console.log(`EVIDENCE_SYNC_CHUNKED ${firstPath} parts=${n}`);
+    }
     const inserted = r.upsertedCount;
     const existing = ops.length - inserted;
 
@@ -177,6 +203,11 @@ async function upload(release) {
       if (b && sha256(b) === d._id) ok.add(d._id);
     }
     const bad = release.files.filter((f) => !ok.has(f.sha256) && !tooLarge.has(f.sha256));
+    if (activate && !bad.length && !process.exitCode) {
+      stage = "EVIDENCE_SYNC_ACTIVATE_FAILED";
+      await db.collection(ACTIVE).updateOne({ _id: "site" }, { $set: { releaseId: release.releaseId, fileCount: release.files.length, activatedAt: now, gitCommit: gitCommit() } }, { upsert: true });
+      console.log(`EVIDENCE_SYNC_ACTIVE release=${release.releaseId.slice(0, 8)}`);
+    }
     if (bad.length) {
       for (const f of bad) console.error(`EVIDENCE_SYNC_READBACK_MISMATCH ${f.path}`);
       process.exitCode = 1;
@@ -199,7 +230,7 @@ async function upload(release) {
 
 async function main() {
   const args = new Set(process.argv.slice(2));
-  for (const a of args) if (!["--write-manifest", "--check", "--upload"].includes(a)) fail("EVIDENCE_SYNC_USAGE", `unknown flag ${a}`, 2);
+  for (const a of args) if (!["--write-manifest", "--check", "--upload", "--activate"].includes(a)) fail("EVIDENCE_SYNC_USAGE", `unknown flag ${a}`, 2);
   if (args.size === 0) args.add("--write-manifest");
 
   const release = computeRelease();
@@ -212,7 +243,8 @@ async function main() {
     if (readManifestText() !== release.text) fail("EVIDENCE_MANIFEST_STALE", "public/evidence differs from src/lib/server/evidence/release.generated.json; run `npm run evidence:manifest`");
     if (args.has("--check")) console.log(`check ok release=${release.releaseId.slice(0, 8)} files=${release.files.length}`);
   }
-  if (args.has("--upload")) await upload(release);
+  if (args.has("--activate") && !args.has("--upload")) fail("EVIDENCE_SYNC_USAGE", "--activate needs --upload", 2);
+  if (args.has("--upload")) await upload(release, args.has("--activate"));
 }
 
 await main();
