@@ -32,3 +32,5 @@ The upstream audit index cites reviews of Seaport 1.0 and 1.2. A file from those
 [The conduit scope comparison](./conduit-audit-scope.json) cites PDF page 11 of the Trail of Bits report. The report ties both Conduit and ConduitController to the fuzz-testing commit. A compiler rebuild of the representative conduit matched executable bytes for the group of 48. Both defining files differ from the tested version after normalization. The report treats manual review as a separate commit.
 
 [Trail of Bits report](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf)
+
+[Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
