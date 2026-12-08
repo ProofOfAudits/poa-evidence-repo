@@ -17,3 +17,15 @@ Two providers and matching verified sources confirmed the proof entry, four prov
 The Trail of Bits BoLD and Delay Buffer report names EdgeChallengeManager on PDF page 11 and its reviewed commit on page 6. The deployed file differs from this reviewed revision. The comparison covers all 32 callable rows defined there. Its final scope status depends on checking the other applicable reviewed versions.
 
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
+
+## Four-status classification
+
+[Status candidates by callable](status-candidates.csv) records the current candidate labels and the evidence for each row. [Report scan findings](status-review-findings.json) records the held document hashes and the pages that name defining files. Candidates still need the published catalog checks and independent review. A blank candidate means the evidence does not yet support a label.
+
+| Candidate status | Callables |
+|---|---:|
+| Audited, same code | 15 |
+| Audited earlier version, code changed | 32 |
+| Audit found, code not confirmed | 0 |
+| No report found yet | 204 |
+| Pending | 290 |
