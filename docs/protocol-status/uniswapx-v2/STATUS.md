@@ -11,7 +11,7 @@ Official registry: https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b
 
 - The Ethereum registry associates the V2 Dutch Order Reactor with tag v2.0.0, commit `33fa564cfaa6d58f6e3fcf7e7988cb5fc1c61de7`. Its explorer ABI lists nine functions. Permit2 is tracked as a shared external dependency. The V3 reactor, V1.1 exclusive reactor and V1.1 quoter are separately versioned entries in that registry.
 - The V2 Cantina report identifies reviewed commit `abd7a0b080148fc42ef7c86536d14de714eec4c7` (page 4 of the PDF). Page 5 includes “Context: V2DutchOrderReactor.sol#L126-L129”. Page 6 includes “Context: BaseReactor.sol#L102-L103, ResolvedOrderLib.sol#L18-L20, V2DutchOrderReactor.sol#L76”.
-- The tag is 14 commits ahead of the reviewed commit. The comparison lists changes to both V2DutchOrderReactor.sol and BaseReactor.sol. Callable definition, reviewed-file and library comparisons are still open.
+- The tag is 14 commits ahead of the reviewed commit. The comparison lists changes to both V2DutchOrderReactor.sol and BaseReactor.sol. The reactor rebuild matches executable bytes. Its defining protocol files and reactor root match the v2.0.0 tag exactly and differ in raw content from the initial reviewed commit. Normalized comparison, any follow-up scope, and the inherited Solmate Owned source still need review.
 - Report SHA-256: `cce45eeb112984b42b1268104a9d143dda17700ac7d99dc5f40997658a2df2c4`.
 - Report: https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b42ad37aa920cf3aaf308/audit/v2/spearbit.pdf
 
