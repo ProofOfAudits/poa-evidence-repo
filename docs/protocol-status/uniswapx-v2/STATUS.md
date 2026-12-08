@@ -39,3 +39,7 @@ The isolated Ethereum V2 reactor build contains 10 callable entries, including r
 ## Independent review
 
 The reviewer approved all 10 reactor rows and independently reproduced the pinned runtime and Permit2 route. Cantina PDF page 4 explicitly identifies the [reviewed revision](./reviewed-commit-role.json). The PDF’s Fixed in references link to PRs 247 and 243. They describe project remediation, and the report gives neither merge commit an audit review statement. PR 247’s merge commit a5d7abf0d9f55fc5cfde02703becbf9303d863e6 matches both deployed defining files exactly. PR 243’s merge commit ad671bf66ba327c9f97c68cbf27fc9eb38567950 matches BaseReactor. The eight callables retain earlier-version credit based on the reviewed pin. The two Owned callables retain the no-report finding based on the checked sources and Solmate history.
+
+## Release verification
+
+The production exporter returned eight earlier-version and two no-report entries, with zero unchecked. The full export preserved all 50,656 earlier callable rows exactly. All four status checkers passed for this reactor. The [release receipt](./release-checks.json) contains the per-gate and export checks.
