@@ -4,7 +4,7 @@ Ethereum mainnet at block **26,392,435**. Each row records the defining file whe
 
 These observations are the evidence for the draft scope. The published four-status catalog and its verification gates are tracked in [STATUS.md](./STATUS.md).
 
-**67 listed callable entries**, including 18 with a defining-file PDF citation and 19 with a pinned contest-scope comparison. Full callable definitions remain open for SeaportNavigator.
+**78 listed callable entries**, including 18 with a defining-file PDF citation and 19 with a pinned contest-scope comparison. Seven Navigator helper contracts were identified and still require callable inventories.
 
 ## Seaport
 
@@ -40,20 +40,20 @@ Compiler AST definitions are mapped below. The Sourcify runtime equals the pinne
 
 | Callable signature | Selector | Defining file | Audit scope and code comparison |
 | --- | --- | --- | --- |
-| `acceptOwnership(address)` | `0x51710e45` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `cancelOwnershipTransfer(address)` | `0x7b37e561` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `createConduit(bytes32,address)` | `0x794593bc` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `getChannel(address,uint256)` | `0x027cc764` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `getChannels(address)` | `0x8b9e028b` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `getChannelStatus(address,address)` | `0x33bc8572` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `getConduit(bytes32)` | `0x6e9bfd9f` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `getConduitCodeHashes()` | `0x0a96ad39` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `getKey(address)` | `0x93790f44` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `getPotentialOwner(address)` | `0x906c87cc` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `getTotalChannels(address)` | `0x4e3f9580` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `ownerOf(address)` | `0x14afd79e` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `transferOwnership(address,address)` | `0x6d435421` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
-| `updateChannel(address,address,bool)` | `0x13ad9cab` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). Defining file differs from the fuzz-tested commit. |
+| `acceptOwnership(address)` | `0x51710e45` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `cancelOwnershipTransfer(address)` | `0x7b37e561` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `createConduit(bytes32,address)` | `0x794593bc` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `getChannel(address,uint256)` | `0x027cc764` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `getChannels(address)` | `0x8b9e028b` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `getChannelStatus(address,address)` | `0x33bc8572` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `getConduit(bytes32)` | `0x6e9bfd9f` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `getConduitCodeHashes()` | `0x0a96ad39` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `getKey(address)` | `0x93790f44` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `getPotentialOwner(address)` | `0x906c87cc` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `getTotalChannels(address)` | `0x4e3f9580` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `ownerOf(address)` | `0x14afd79e` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `transferOwnership(address,address)` | `0x6d435421` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
+| `updateChannel(address,address,bool)` | `0x13ad9cab` | `contracts/conduit/ConduitController.sol` | [Trail of Bits, PDF p. 11](https://github.com/trailofbits/publications/blob/master/reviews/SeaportProtocol.pdf). The defining file differs from the fuzz-tested commit. Its normalized statements match the [Code4rena v1.2 contest file](./seaport-v12-audit-scope-comparison.json), which was scoped with a v1.2 channel assumption. |
 
 ## SeaportValidator
 
@@ -98,7 +98,21 @@ Compiler AST definitions are mapped below. The Sourcify runtime equals the pinne
 
 `0x0000f00000627D293Ab4Dfb40082001724dB006F`
 
-ABI and defining source are unavailable from the checked registries.
+The official historical source rebuilt to the exact creation bytecode and matched the pinned runtime outside the compiler-reported immutable fields.
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `criteriaHelper()` | `0x8ead90e9` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
+| `criteriaProof(uint256[],uint256)` | `0x0547a94f` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
+| `criteriaRoot(uint256[])` | `0xd439baa8` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
+| `executionsHelper()` | `0x3ced3f7a` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
+| `fulfillmentsHelper()` | `0x24618571` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
+| `helpers(uint256)` | `0x8e7d36dc` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
+| `orderDetailsHelper()` | `0x46a0ec20` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
+| `prepare((address,address,((address,address,(uint8,address,uint256,uint256,uint256,uint256[])[],(uint8,address,uint256,uint256,uint256,address,uint256[])[],uint8,uint256,uint256,bytes32,uint256,bytes32,uint256),uint120,uint120,bytes,bytes)[],address,address,uint256,uint256,bytes32,uint256,(uint8,uint8,uint8),(uint256,uint8,uint256,uint256,bytes32[])[],bool))` | `0x7dc86c20` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
+| `requestValidator()` | `0x5cf6b6d0` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
+| `suggestedActionHelper()` | `0x1fc01662` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
+| `validatorHelper()` | `0x055b49cd` | `contracts/helpers/navigator/SeaportNavigator.sol` | Reviewed file and commit citation still needed. |
 
 ## Conduit (runtime shared by 48 instances)
 
