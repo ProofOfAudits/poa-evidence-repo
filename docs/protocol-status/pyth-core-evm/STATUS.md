@@ -34,3 +34,5 @@ The Zellic Pyth Governance, Pyth Oracle Client and Pyth2Wormhole reports were ch
 [Source for the reports](https://github.com/Zellic/publications/tree/0211799c7fd97cb96c2227da784922359d443419)
 
 [Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
+
+The checksum-pinned compiler reproduced the shared receiver implementation runtime byte for byte. The [receiver rebuild](./receiver-implementation-rebuild.json) maps all 16 callable entries on that implementation to defining Solidity files. The search for a report that names and reviews those deployed files continues.

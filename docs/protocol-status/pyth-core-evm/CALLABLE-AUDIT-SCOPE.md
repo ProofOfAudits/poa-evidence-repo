@@ -161,23 +161,23 @@ The callable list comes from the registry ABI. Defining-file assignment remains 
 
 `0x8d289cdd60e7f73f352f42c8524a06ef1ad746f8`
 
-The callable list comes from the registry ABI. Defining-file assignment remains open.
+The checksum-pinned compiler reproduced this implementation runtime byte for byte. The following callables map to their compiler-defined source files.
 
 | Callable signature | Selector | Defining file | Audit scope and code comparison |
 | --- | --- | --- | --- |
-| `chainId()` | `0x9a8a0592` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `fallback` | `fallback` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `getCurrentGuardianSetIndex()` | `0x1cfe7951` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `getGuardianSet(uint32)` | `0xf951975a` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `getGuardianSetExpiry()` | `0xeb8d3f12` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `governanceActionIsConsumed(bytes32)` | `0x2c3c02a4` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `governanceChainId()` | `0xfbe3c2cd` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `governanceContract()` | `0xb172b222` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `isInitialized(address)` | `0xd60b347f` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `parseAndVerifyVM(bytes)` | `0xc0fd8bde` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `parseGuardianSetUpgrade(bytes)` | `0x04ca84cf` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `parseVM(bytes)` | `0xa9e11893` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `receive` | `receive` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `submitNewGuardianSet(bytes)` | `0x6606b4e0` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `verifySignatures(bytes32,(bytes32,bytes32,uint8,uint8)[],(address[],uint32))` | `0xa0cce1b3` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
-| `verifyVM((uint8,uint32,uint32,uint16,bytes32,uint64,uint8,bytes,uint32,(bytes32,bytes32,uint8,uint8)[],bytes32))` | `0x875be02a` | Defining source not yet assigned. | Reviewed file and commit citation still needed. |
+| `chainId()` | `0x9a8a0592` | `contracts/wormhole-receiver/ReceiverGetters.sol` | Reviewed file and commit citation still needed. |
+| `fallback` | `fallback` | `contracts/wormhole-receiver/ReceiverImplementation.sol` | Reviewed file and commit citation still needed. |
+| `getCurrentGuardianSetIndex()` | `0x1cfe7951` | `contracts/wormhole-receiver/ReceiverGetters.sol` | Reviewed file and commit citation still needed. |
+| `getGuardianSet(uint32)` | `0xf951975a` | `contracts/wormhole-receiver/ReceiverGetters.sol` | Reviewed file and commit citation still needed. |
+| `getGuardianSetExpiry()` | `0xeb8d3f12` | `contracts/wormhole-receiver/ReceiverGetters.sol` | Reviewed file and commit citation still needed. |
+| `governanceActionIsConsumed(bytes32)` | `0x2c3c02a4` | `contracts/wormhole-receiver/ReceiverGetters.sol` | Reviewed file and commit citation still needed. |
+| `governanceChainId()` | `0xfbe3c2cd` | `contracts/wormhole-receiver/ReceiverGetters.sol` | Reviewed file and commit citation still needed. |
+| `governanceContract()` | `0xb172b222` | `contracts/wormhole-receiver/ReceiverGetters.sol` | Reviewed file and commit citation still needed. |
+| `isInitialized(address)` | `0xd60b347f` | `contracts/wormhole-receiver/ReceiverGetters.sol` | Reviewed file and commit citation still needed. |
+| `parseAndVerifyVM(bytes)` | `0xc0fd8bde` | `contracts/wormhole-receiver/ReceiverMessages.sol` | Reviewed file and commit citation still needed. |
+| `parseGuardianSetUpgrade(bytes)` | `0x04ca84cf` | `contracts/wormhole-receiver/ReceiverGovernanceStructs.sol` | Reviewed file and commit citation still needed. |
+| `parseVM(bytes)` | `0xa9e11893` | `contracts/wormhole-receiver/ReceiverMessages.sol` | Reviewed file and commit citation still needed. |
+| `receive` | `receive` | `contracts/wormhole-receiver/ReceiverImplementation.sol` | Reviewed file and commit citation still needed. |
+| `submitNewGuardianSet(bytes)` | `0x6606b4e0` | `contracts/wormhole-receiver/ReceiverGovernance.sol` | Reviewed file and commit citation still needed. |
+| `verifySignatures(bytes32,(bytes32,bytes32,uint8,uint8)[],(address[],uint32))` | `0xa0cce1b3` | `contracts/wormhole-receiver/ReceiverMessages.sol` | Reviewed file and commit citation still needed. |
+| `verifyVM((uint8,uint32,uint32,uint16,bytes32,uint64,uint8,bytes,uint32,(bytes32,bytes32,uint8,uint8)[],bytes32))` | `0x875be02a` | `contracts/wormhole-receiver/ReceiverMessages.sol` | Reviewed file and commit citation still needed. |
