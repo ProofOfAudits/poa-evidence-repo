@@ -33,3 +33,21 @@ The 23 lzRead candidates have a named scope in Zellic’s report. Both stated pr
 ## Live contract coverage
 
 The Executor points to an additional PriceFeed proxy. The sampled Arbitrum, Polygon, and Base send and receive default ULN configurations each point to four DVN contracts outside the draft. Each has matching bytecode reads at both blocks. The same four registered message libraries remain in the draft. [On-chain route and event receipts](live-contract-coverage.json).
+
+## Defining-source status checks
+
+The [held-report naming check](no-report-naming-check.json) passed for 58 no-report candidates in the original draft inventory.
+
+The [new callable evidence](new-live-callable-status-evidence.json) records 193 definitions with matching pinned runtime and compiler-derived source attribution.
+
+| Status candidate for the new callables | Count |
+|---|---:|
+| Audited, same code | 0 |
+| Audited earlier version, code changed | 0 |
+| Audit found, code not confirmed | 141 |
+| No report found yet | 9 |
+| Pending | 43 |
+
+The isolated [unavailable-reviewed-code check](unavailable-reviewed-code-check.json) passed for 141 callable rows.
+
+The full explorer export and per-protocol release gates remain open.
