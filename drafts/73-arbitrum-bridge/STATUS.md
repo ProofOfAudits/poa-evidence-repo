@@ -51,3 +51,5 @@ The [new callable evidence](new-live-callable-status-evidence.json) records 120 
 The isolated [true-positive scope gate](same-code-scope-gate.json) passed for 120 callable rows.
 
 The full explorer export and per-protocol release gates remain open.
+
+The [isolated earlier-version check](edge-earlier-version-check.json) passed for all 32 EdgeChallengeManager callables. It compared their defining source to the version named by Trail of Bits and checked the held reports for other scope leads.
