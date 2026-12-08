@@ -29,3 +29,7 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 | Pending | 69 |
 
 The 23 lzRead candidates have a named scope in Zellic’s report. Both stated private review versions return HTTP 404 in the monorepo and 422 in the public mirror. Paladin’s later public diff target matches the defining files. Its private diff base still needs verification for same-code credit.
+
+## Live contract coverage
+
+The Executor points to an additional PriceFeed proxy. The sampled Arbitrum, Polygon, and Base send and receive default ULN configurations each point to four DVN contracts outside the draft. Each has matching bytecode reads at both blocks. The same four registered message libraries remain in the draft. [On-chain route and event receipts](live-contract-coverage.json).
