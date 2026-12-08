@@ -12,4 +12,6 @@ The reconciliation adds the bridge and rollup administration routes, the active 
 
 Two providers and matching verified sources confirmed the proof entry, four prover contracts and the validator wallet template. This adds 28 callable definitions to the inventory.
 
+[Callable audit scope](callable-audit-scope.csv) lists 541 mapped definitions. 15 match reviewed defining code, 78 differ from a cited revision selected for comparison, 0 have a cited scope with unavailable reviewed code, and 448 have scope verification open. A comparison with one reviewed revision records a finding for that revision. The protocol release status checks are pending.
+
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
