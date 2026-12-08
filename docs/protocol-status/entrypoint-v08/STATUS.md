@@ -52,3 +52,7 @@ The reviewer approved the 25 core rows and independently checked both runtimes, 
 The OpenZeppelin v5.4 audit at e4f70216d759d8e6a64144a9e1f7bbeed78e7079...f6fea85717b1a09300c7a783554696a0d6f3df12 limits its review of existing files to changes. In EIP712.sol that range changes an inherited documentation comment only. See PDF pages 5–6, SHA-256 7bd915d77258f17a3d098eadf703294c8ee49955bc4f27d6cc3d1da5389c6289. [OpenZeppelin v5.4 report](https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/efaa6f78ab1dde05416246e801c0baaf4f900d49/audits/2025-07-v5.4.pdf)
 
 The OpenZeppelin v5.6 audit covers changes in c64a1edb67b6e3f4a15cca8909c9482ad33a02b0...68e4095c1de9853ae264852178c4466a3046323e. Its EIP712.sol changes affect the version header and compiler pragma. See PDF pages 5 and 7, SHA-256 15249a5439c42a2e4805d742bbc462a61ddfe579c6dbf18abb4f543505f8e80b. [OpenZeppelin v5.6 report](https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/efaa6f78ab1dde05416246e801c0baaf4f900d49/audits/2026-02-v5.6.pdf)
+
+## Release verification
+
+The production status exporter returned 24 same-code and one earlier-version callable, with zero unchecked. The full export preserved all 50,631 earlier entries exactly. All four checkers passed for the new protocol. The [release-check receipt](./release-checks.json) records the gate counts and export hashes.
