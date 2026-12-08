@@ -27,3 +27,5 @@ The function catalog and active release are unchanged. No four-status classifica
 ## Audit scope for publication
 
 The [audit scope map](./audit-scope.json) tracks the V2 reactor’s 10 callable entries, including receive. The report names the files defining eight of these entries. Their normalized deployed code differs from the initial reviewed commit. The other two entries inherit the Solmate Owned module and require separate evidence. Permit2 remains a shared external dependency with its own scope.
+
+[Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
