@@ -15,3 +15,15 @@ The factory game audit receipts match 156 callable definitions across three impl
 The OpenZeppelin Bedrock and Periphery audit explicitly lists the upstream proxy, proxy admin, bridge and messenger defining files at `93d3bd4`. The newly cited 109 callable rows differ at that revision. Release status depends on comparing every applicable review.
 
 Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
+
+## Four-status classification
+
+[Status candidates by callable](status-candidates.csv) records the current candidate labels and the evidence for each row. [Report scan findings](status-review-findings.json) records the held document hashes and the pages that name defining files. Candidates still need the published catalog checks and independent review. A blank candidate means the evidence does not yet support a label.
+
+| Candidate status | Callables |
+|---|---:|
+| Audited, same code | 168 |
+| Audited earlier version, code changed | 118 |
+| Audit found, code not confirmed | 0 |
+| No report found yet | 145 |
+| Pending | 873 |
