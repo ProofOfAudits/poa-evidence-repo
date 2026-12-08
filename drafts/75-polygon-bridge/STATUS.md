@@ -29,3 +29,23 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 ## Live contract coverage
 
 All 12 historical PredicateRegistered keys remain mapped at both blocks. Four registered targets are outside the draft inventory, including an Aavegotchi diamond with five additional live facets. The checkpoint manager also points to an existing Ethereum Timelock outside the inventory. [On-chain route and event receipts](live-contract-coverage.json).
+
+## Defining-source status checks
+
+The [held-report naming check](no-report-naming-check.json) passed for 43 no-report candidates in the original draft inventory.
+
+The [new callable evidence](new-live-callable-status-evidence.json) records 44 definitions with matching pinned runtime and compiler-derived source attribution.
+
+| Status candidate for the new callables | Count |
+|---|---:|
+| Audited, same code | 0 |
+| Audited earlier version, code changed | 0 |
+| Audit found, code not confirmed | 0 |
+| No report found yet | 44 |
+| Pending | 0 |
+
+2 newly found addresses still lack source verified for their pinned bytecode.
+
+The isolated [true-positive scope gate](same-code-scope-gate.json) passed for 91 callable rows.
+
+The full explorer export and per-protocol release gates remain open.
