@@ -9,3 +9,9 @@ The callable checkpoint is under `data/drafts/63/`. `checkpoint.json` records th
 ## Callable scope index
 
 The scope index covers 633 classified callable rows. 496 rows link to quoted report scope. The other rows link to the underlying source and report-search receipt. See [the scope index](data/drafts/63/scope/README.md) for the callable list, report citations and counts. This section includes callable scope work added after the earlier checkpoint.
+
+## Deployment completeness and source verification
+
+The [official Ethereum Stargate V2 deployment directory](https://github.com/stargate-protocol/stargate-v2/tree/348621c5430064e8d79445b8c1b8136fe3fbd967/packages/stg-evm-v2/deployments/ethereum-mainnet/) contains 21 deployment artifacts. Nineteen contracts contribute 525 compiled entry points. The two verified linked libraries have zero standalone callable entry points. The six LP tokens created by the pools contribute 108 callable rows, for 633 total at the pinned block. [Deployment reconciliation](data/drafts/63/closure/deployment-completeness.json) lists the address, inclusion reason and artifact digest for every deployment. It also records pinned reads showing the common planner address has no runtime. LayerZero V2 is the external dependency.
+
+The EURC LP token's 18 callable rows use factory-source and runtime proof. The direct registry recheck returned no Sourcify match and only partial Blockscout verification. This direct source gate and the protocol-specific release and review checks remain open.
