@@ -10,7 +10,7 @@ Slot #79. Ethereum mainnet only. Verification block 26,392,435.
 Official registry: https://github.com/ProjectOpenSea/seaport/blob/cb29ff3fe46784761669a02daa7c990e3eb969a1/docs/Deployments.md
 
 - The Ethereum product inventory starts with Seaport v1.6, the shared ConduitController, SeaportValidator, and SeaportNavigator. Two providers returned matching runtime for all four. Seaport versions 1.1–1.5 are separately listed releases.
-- Conduit creation history and runtime equivalence still need to be checked. Neither source lookup returned the Navigator ABI, so the published helper source must be compiled and matched before counting its functions.
+- The controller’s paginated creation logs returned 48 conduits at or before the pinned block. Each had matching runtime on two providers and all 48 share one runtime hash. Event inventory cross-check and conduit defining-source comparison are still open. Sourcify’s on-chain bytecode for Seaport and SeaportValidator matched the two-provider pinned runtime. Neither source lookup returned the Navigator ABI, so the published helper source must be compiled and matched before counting its functions.
 - The upstream README lists public reports for Seaport 1.0 and 1.2. Evidence for 1.6 requires exact defining-file comparisons and a separate check for reports on version 1.6 or its helpers.
 - Report index: https://github.com/ProjectOpenSea/seaport/blob/cb29ff3fe46784761669a02daa7c990e3eb969a1/README.md#audits
 
