@@ -29,3 +29,9 @@ The [isolated explorer status checks](isolated-catalog-status-check.json) joined
 ## Live contract coverage
 
 The two Ethereum adapters resolve to the same already-inventoried Safe, the external USDT token, and the LayerZero V2 endpoint. The pre-crime and message-inspector routes are unset at both blocks. The routes checked disclose no further USDT0-owned contract. [On-chain route and event receipts](live-contract-coverage.json).
+
+## Defining-source status checks
+
+The [held-report naming check](no-report-naming-check.json) passed for 36 no-report candidates in the original draft inventory.
+
+The full explorer export and per-protocol release gates remain open.
