@@ -21,3 +21,19 @@ The factory bundle contains the BeaconProxy class. Its reproduced runtime matche
 The [report-phase receipt](data/drafts/62/review/report-phase-review.json) records the hashed OpenZeppelin reports, scope quotes and public PR lookups. The 2024 V3 report names private PRs #1 and #29, both with public API 404s. The V3 and Oval report names public PRs #514 and #515, whose current PR heads are recorded as leads. The reports do not tie these four phases to immutable reviewed snapshots. 155 of the 156 phase-linked rows conflict with the current document-wide predicate because it picks up the separately reviewed V3 diff. The 2022 V2 report explicitly names the reviewed snapshots for PRs #73 and #119. Their scoped role records are retained for canonical review.
 
 The draft remains open for the 26 supplemental callable gaps, standalone proxy verification, phase-aware canonical checks and independent review.
+
+## Validation
+
+| Classified status | Draft rows |
+| --- | ---: |
+| Audited, same code | 5,141 |
+| Audited earlier version, code changed | 376 |
+| Audit found, code not confirmed | 156 |
+| No report found yet | 36,438 |
+| **Total** | **42,111** |
+
+- `npm run manifest` and `npm run check` passed for release `952f73df992824f89ff8ec8f57bccc32a45fded6a19d6a94be54e11f54a7da0d` with 3,647 files.
+- `npm run verify` passed for the 55 canonical protocol builds, covering 49,891 callables, 117,520 source nodes and 871 scope references.
+- The website's native Part 2 export at veersec `17a30ca9472641eb07ea43019aa4cf32b6c994da` passed with 55 protocols and 49,891 rows. Export SHA-256 is `7e2344d19c210b221424d38f19a14361202c31546d1344eaf0304d6a9ab559c3`. Across V3 is present as draft evidence only, so the four production status checkers have no canonical Across rows to validate.
+- The native `check_not_confirmed.compare_check` predicate was replayed with the held report quotes and verified deployed source for three defining-source groups. Seven cited phases returned `not-comparable` with phase-specific input. The document-wide comparison returned `comparison-possible` for the two SpokePool source groups covering 155 rows.
+- The draft validation checked uniqueness and status totals, preserved all 42,088 earlier scope rows and all 3,643 earlier manifest entries byte-for-byte, and confirmed that this branch adds no changes to published catalog data. The comparison used the prior draft head `bb80f806c7e49e160acd0825352a228a5ba95c64` and branch ancestry against `origin/main` at `f5ce73b3de2d06237dd41c99949612ee11345564`.
