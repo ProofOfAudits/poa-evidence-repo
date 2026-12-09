@@ -19,3 +19,7 @@ The EURC LP token's 18 callable rows use factory-source and runtime proof. The d
 ## Direct source verification closed
 
 Sourcify now reports exact creation and runtime matches for all 1 previously outstanding addresses, covering 18 callable rows. Each returned runtime was hashed and checked against the retained pinned runtime. The [direct source receipts](data/drafts/63/closure/sourcify-direct-match.json) supersede the negative registry probes above. The callable audit statuses are unchanged. Canonical catalog integration, status gates and independent review are still pending.
+
+## Reviewed CreditMessaging patch
+
+The Zellic patch review lists `CreditMessagingMintableBurnable.sol` on physical page 5 and identifies the reviewed change from `1d37fcc` to `c2c9c7f`. The source file was added in that review diff and matches the deployed defining file byte-for-byte. This separate binding supports the same-code status for `mintCredits` and `burnCredits`. The [reviewed diff receipt](data/drafts/63/closure/stargate-credit-messaging-reviewed-diff.json) and [commit role receipts](data/drafts/63/closure/reviewed-commit-roles.json) preserve the source comparison and report quotes.
