@@ -1,60 +1,67 @@
-# #68 0x Exchange Proxy
+# #68 0x Exchange Proxy (`zerox-exchange-proxy`)
 
-Ethereum mainnet block 26,392,435.
-
-The Exchange Proxy surface has 118 classified callables at this pin. The 115 routed rows are byte-for-byte identical to the prior checkpoint. Three native entries were appended. The draft remains open for deployment completeness, canonical catalog checks and independent review.
+Ethereum mainnet block 26,392,435 (hash `0xb91f33be…2a54`). Catalog build `data/catalog/zerox-exchange-proxy-92ce48c2598ed1bd.json`:
+82 contracts, 512 callables, **0 unchecked** by the website's `explorerSummaries()`.
 
 | Status | Callables |
 | --- | ---: |
-| Audited, same code | 0 |
-| Audited earlier version, code changed | 15 |
-| Audit found, code not confirmed | 42 |
-| No report found yet | 61 |
+| Audited, same code | 91 |
+| Audited earlier version, code changed | 100 |
+| Audit found, code not confirmed | 33 |
+| No report found yet | 288 |
+| Not checked | 0 |
 
-The [callable inventory](data/drafts/68/callables.ndjson) and [checkpoint](data/drafts/68/checkpoint.json) contain all 118 rows. The [normalized scope index](data/drafts/68/scope/README.md) covers all 118 rows. It links 57 to quoted scope and 61 to report-search evidence, including the three native version-specific receipts.
+Exchange Proxy surface (proxy + routed features, 110 of the 512): same code 11, earlier version 15, not confirmed 23, no report 61.
+The draft's 118 rows minus the 8 Multiplex rows (see open items).
 
-## Native ZeroEx source and report scope
+## Official deployment list
 
-The exact runtime rebuild identifies three native entries in `ZeroEx.sol`. They are `fallback()` at line 49, `receive()` at line 64 and `getFunctionImplementation(bytes4)` at line 71. The deployed source equals the file at `548c30d6a036a61f8c455a92e6eb3929088a63ed`.
+[0x `packages/contract-addresses/addresses.json` at `652d4226`](https://github.com/0xProject/protocol/blob/652d4226229c97895ae9350bbf276370ebb38c5e/packages/contract-addresses/addresses.json)
+(sha256 `9139d1f3…8713`), 19 Ethereum addresses.
 
-Consensys Diligence names `ZeroEx.sol` in Appendix 1 and gives the SHA-1 of the file at its December 2020 reviewed commit. Ourovoros names the same path in the governance report's Files In Scope table on pages 5–6, at the pre-audit commit on page 2. Each reviewed revision descends from the deployed source anchor and differs by six normalized statements. The two ABDK reports searched contain no defining-file scope hit. The version-specific ruling for all three native entries is **No report found yet**. See the [source and scope receipt](data/drafts/68/closure/native-source-and-scope.json) for the file hashes, exact quotes and ancestry.
-
-## Pinned replay
-
-MEV Blocker and Tenderly agreed on 176 queries per provider, including the block hash, 39 runtimes, 129 selector getter reads and six dispatch observations. The 320 registry update events reconcile to 116 nonzero selector entries. Of those, 115 reach callable bodies. The remaining ERC-165 registration routes to a facet with no matching selector or fallback. The [replay verification](data/drafts/68/closure/replay-verification.json) links the raw receipts and the [exclusion proof](data/drafts/68/closure/exclusions.json) records the exact compiled method identifiers.
-
-## Official deployment coverage
-
-The [0x Ethereum deployment registry](https://github.com/0xProject/protocol/blob/652d4226229c97895ae9350bbf276370ebb38c5e/packages/contract-addresses/addresses.json) is pinned to `652d4226229c97895ae9350bbf276370ebb38c5e` (November 15, 2023). MEV Blocker and Tenderly returned matching nonempty runtime at all 19 listed Ethereum addresses. Sourcify returned matching runtime for each. The [deployment coverage receipt](data/drafts/68/closure/official-deployment-coverage.json) records the source verification and status of each address. “Pending” means the address still needs inclusion and callable status evidence.
-
-| Registry entry | Address | Inventory disposition |
+| Entry | Address | In build |
 | --- | --- | --- |
-| `zrxToken` | `0xe41d2489571d322189246dafa5ebde1f4699f498` | ZRX token product. This registry entry is distinct from the Exchange Proxy surface and its fixed in-protocol call targets identified here. |
-| `etherToken` | `0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2` | External WETH9 deployment used by the protocol. Recorded as a dependency boundary. |
-| `zeroExGovernor` | `0x7d3455421bbc5ed534a83c88fd80387dc8271392` | Separate legacy governor address. The pinned Exchange Proxy owner is exchangeProxyGovernor. |
-| `zrxVault` | `0xba7f8b5fb1b19c1211c5d49550fcd149177a5eaf` | Legacy ZRX staking custody contract. Its reachability through the in-scope staking dependency is still open. |
-| `staking` | `0x2a17c35ff147b32f13f19f2e311446eeb02503f3` | The standalone legacy Staking address. The pinned staking proxy uses a different implementation, recorded below. |
-| `stakingProxy` | `0xa26e80e7dea86279c6d778d702cc413e6cffa777` | Live in-protocol dependency. Native Orders fee collection names this staking proxy, and the pinned getter resolves its implementation. |
-| `erc20BridgeProxy` | `0x8ed95d1746bf1e4dab58d8ed4724f1ef95b20db0` | Legacy v3 ERC-20 bridge asset proxy. The v4 transformer and bridge-adapter dependency closure remains open. |
-| `erc20BridgeSampler` | `0xd8c38704c9937ea3312de29f824b4ad3450a5e61` | Separate quote-sampling contract. It has no route in the pinned Exchange Proxy registry. |
-| `exchangeProxyGovernor` | `0x618f9c67ce7bf1a50afa1e7e0238422601b0ff6e` | The pinned owner() route returns this governor address. Its own callable inventory needs status evidence. |
-| `exchangeProxy` | `0xdef1c0ded9bec7f1a1670819833240f027b25eff` | 118 classified native and selector-routed callables are in ../callables.ndjson. |
-| `exchangeProxyTransformerDeployer` | `0x39dce47a67ad34344eab877eae3ef1fa2a1d50bb` | The pinned getTransformerDeployer() route returns this deployer. Its own callable inventory needs status evidence. |
-| `exchangeProxyFlashWallet` | `0x22f9dcf4647084d6c31b2765f6910cd85c178c18` | The pinned getTransformWallet() route returns this wallet. Its own callable inventory needs status evidence. |
-| `exchangeProxyLiquidityProviderSandbox` | `0x407b4128e9ecad8769b2332312a9f655cb9f5f3a` | A pinned routed facet embeds and calls this sandbox. Its own callable inventory needs status evidence. |
-| `zrxTreasury` | `0x0bb1810061c2f5b2088054ee184e6c79e1591101` | Separate treasury deployment. The Exchange Proxy registry and owner getter do not route to it. |
-| `transformers.wethTransformer` | `0xb2bc06a4efb20fc6553a69dbfa49b7be938034a7` | Official Exchange Proxy transformer. Exchange Proxy uses a configured wallet and nonce-derived transformer addresses. This receipt verifies deployment and source. Per-address dispatch and callable scope need reconciliation. |
-| `transformers.payTakerTransformer` | `0xea500d073652336a58846ada15c25f2c6d2d241f` | Official Exchange Proxy transformer. Exchange Proxy uses a configured wallet and nonce-derived transformer addresses. This receipt verifies deployment and source. Per-address dispatch and callable scope need reconciliation. |
-| `transformers.affiliateFeeTransformer` | `0x8146cbbe327364b13d0699f2ced39c637f92501a` | Official Exchange Proxy transformer. Exchange Proxy uses a configured wallet and nonce-derived transformer addresses. This receipt verifies deployment and source. Per-address dispatch and callable scope need reconciliation. |
-| `transformers.fillQuoteTransformer` | `0x2fd08c1f9fc8406c1d7e3a799a13883a7e7949f0` | Official Exchange Proxy transformer. Exchange Proxy uses a configured wallet and nonce-derived transformer addresses. This receipt verifies deployment and source. Per-address dispatch and callable scope need reconciliation. |
-| `transformers.positiveSlippageFeeTransformer` | `0x818a4a855bfeb16c305cb65e8d4fb239a308bc48` | Official Exchange Proxy transformer. Exchange Proxy uses a configured wallet and nonce-derived transformer addresses. This receipt verifies deployment and source. Per-address dispatch and callable scope need reconciliation. |
+| exchangeProxy | 0xdef1c0de…25eff | included (ZeroEx + 17 verified features routed by `getFunctionImplementation`) |
+| exchangeProxyGovernor | 0x618f9c67…ff6e | included (`owner()` of proxy, deployer, allowance target) |
+| exchangeProxyTransformerDeployer | 0x39dce47a…50bb | included |
+| exchangeProxyFlashWallet | 0x22f9dcf4…8c18 | included |
+| exchangeProxyLiquidityProviderSandbox | 0x407b4128…3f5a | included |
+| transformers.* (5) | 0xb2bc06a4, 0xea500d07, 0x8146cbbe, 0x2fd08c1f, 0x818a4a85 | included, with all 33 deployer nonces (all have code) |
+| stakingProxy | 0xa26e80e7…a777 | included (immutable of NativeOrders and FeeCollectorController) + implementation 0xc46e213c |
+| zrxVault | 0xba7f8b5f…5eaf | included: constant of the staking implementation, `getZrxVault()` returns it |
+| zeroExGovernor | 0x7d345542…1392 | included (`owner()` of staking proxy and ZrxVault) |
+| erc20BridgeProxy | 0x8ed95d17…20db0 | notIncluded: no v4 runtime embeds it, no pinned getter returns it; reachable only via the v3 Exchange registry (owner decision: stop at v3) |
+| staking | 0x2a17c35f…03f3 | notIncluded: superseded, `stakingContract()` = 0xc46e |
+| erc20BridgeSampler | 0xd8c38704…5e61 | notIncluded: off-chain sampler, not routed |
+| zrxTreasury | 0x0bb18100…1101 | notIncluded: not referenced by included code |
+| zrxToken | 0xe41d2489…f498 | notIncluded (flagged): token product; solc 0.4.11 gives no compact AST for the pipeline |
+| etherToken | WETH9 | notIncluded: external (external-scope WETH9) |
 
-The [March 2023 registry](https://github.com/0xProject/protocol/blob/6e926af41cd93ebd8686163f5ac34759b4ff1446/packages/contract-addresses/addresses.json) lists `0xd8e10b0689d0b2f28136777635caa4abd2bb9f04` for FillQuoteTransformer. The current registry lists `0x2fd08c1f9fc8406c1d7e3a799a13883a7e7949f0`. Both have matching pinned runtime and source. The older transformer remains a reachability question.
+Also included as fixed dependencies: AllowanceTarget 0xf740b67d, FeeCollectorController 0x795e7d41, v3 ERC20Proxy 0x95e6f482
+(`zrxAssetProxy()` of the vault), and 20 verified bridge adapters (`bridgeAdapter()` of each FillQuoteTransformer).
+The full `notIncluded` list with evidence is in `scripts/catalog-sources/zerox-exchange-proxy.json`.
 
-The [fixed dependency receipt](data/drafts/68/closure/fixed-dependency-receipt.json.gz) also resolves the allowance target `0xf740b67da229f2f10bcbd38a7979992fcc71b8eb`, fee collector controller `0x795e7d412dd832f094291108fdf0298cb65bdab2` and staking implementation `0xc46e213cc97653a8ac24b005bc7e20badacb91b8`. These in-protocol dependencies need callable classification. The [0x fee collector documentation](https://github.com/0xProject/protocol/blob/2c8e51e36ccbafa39f7c9003f4087710665acb02/docs/architecture/fee_collectors.rst) describes per-pool CREATE2 deployments. Their enumeration and the transformer dispatch closure remain pending.
+## Evidence
 
-## Verification and release blockers
+`data/supplements/full-version-zerox-exchange-proxy.v1.json` (7 reports, 64 bindings, 42 credit rulings) and
+`full-version-zerox-exchange-proxy-audit-search.v1.json` (27 searches). Reports: Consensys Diligence Exchange v4
+(475b608), ABDK MetaTransaction v1.0 (code with fixes 6e926af), ABDK NFT orders v1.0 (branch only, no commit),
+Ourovoros governance (bcbfbfa/3574ea5), Consensys v3 Staking (b8e01d7), Consensys v3 Exchange (file SHA-1s),
+Trail of Bits v3 (abd479dc/d21f978d), Consensys v2 (a05b14e4). Each reviewed file was fetched at its commit and compared.
 
-The [validation receipt](data/drafts/68/closure/validation.json) reconciles all 118 normalized evidence pointers, preserves the 115 previous rows in both inventories, and records the website checker results. The local catalog generator independently produced the same 118 address, signature and selector tuples. The draft's baseline catalog verifier passed for 55 builds. In an isolated overlay on current `main`, the verifier passed for 61 builds and 50,631 previously published callables with identical tracked evidence files.
+The 7 flagged no-report rows (ZeroEx.sol x3, MetaTransactionsFeature.sol at 0x1f01 x3, TransformERC20Feature.sol at
+0x0f52 x1) were re-searched: Consensys v4 and Ourovoros name those files, but every reviewed commit postdates the
+deployment and the file differs, so the reports reviewed later versions. They stay **No report found yet** (README
+"Protocol later version"). `check_no_report.py` will flag them until `zerox-exchange-proxy` is added to
+`PROTOCOL_LATER_VERSION_PROTOCOLS` in veersec `tnlib.py`.
 
-The website's later-version checker allow-list still omits 0x Exchange Proxy. A diagnostic using the released checker and four held 0x reports flagged the three native rows and four preserved routed rows. The source receipts establish the version-specific rulings. The four canonical status checks still require a complete canonical export and reconciliation. The Multiplex facet has an exact independent rebuild, while Sourcify has no match and Blockscout returns bytecode without verified source. The dependency inventory and independent release review are also open.
+## Checks
+
+`npm run manifest`, `npm run check`, `npm run verify` pass (67 builds). Site check: `not-checked` = 0.
+
+## Open
+
+1. MultiplexFeature 0xc8c10815… (8 routed selectors): no verified source on Sourcify or Blockscout. Not submitted (not approved).
+2. BridgeAdapter 0x250f7e62… (FillQuoteTransformer nonce 31): no verified source.
+3. Four website status checks and the second reviewer: Kiro. The later-version allow-list entry is needed (above).
+4. Review the scope decisions: v3 Exchange chain and ZRX token left out.
