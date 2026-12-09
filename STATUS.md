@@ -40,10 +40,13 @@ Done:
 4. `scripts/catalog-sources/balancerv3.json` committed. It has 93 entries: 67 direct contracts and 26 instance classes, each sampled by its registry `Mock…` entry, with one static-list enumeration per factory compared outside immutables. 92 entries are Sourcify exact matches. VaultExplorer v2 `0xfc29…5832` is not on Sourcify (HTTP 404) and uses Blockscout's full verification.
 5. Prepare and compile passed for all 93 entries. A local `$W/col` collection exists, but it is not committed.
 
-In progress:
-1. Capture: two-provider reads of all entries and of the 2,412 class members. It is slow, about 3,800 requests.
+Blocked:
+1. Capture (`capture-catalog-state.mjs --only balancerv3`) needs 3,841 two-provider reads. Three runs reached 3,183, 2,913 (with `--batch 3 --concurrency 6`) and 0 of 3,841. The first two stopped at the 30-minute limit of one sandbox command, and the third failed with drpc HTTP 400 at `--batch 10`. Changing `--concurrency` did not change the rate, so the providers' rate limits are the bottleneck. The script keeps no partial results, and the sandbox ends background processes when a command returns. Ways forward:
+   - run the capture on a machine without the 30-minute limit (about 40 to 45 minutes);
+   - add a resumable response cache to `capture-catalog-state.mjs`, which is a website-repo change;
+   - use the factory-event instance class (`instances.factory` plus `factoryCheck: "isPoolFromFactory"`, as in Balancer V2). Its eth_getLogs scan is cached and resumable, but it does not compare each member's runtime, so it is a weaker claim than the one above.
 
-Not started:
+Not started (after capture):
 1. Build and verify.
 2. Supplements: convert the per-defining-file evidence in `data/drafts/61/scope/audit-scope-proofs.json` and `deployment/official-mainnet-defining-file-bindings.json` into `data/supplements/full-version-balancerv3.v1.json` bindings (schema `poa-scope-supplement-v1`). Then add the audit-search file and report candidates.
 3. The 33 version-order rows. The website status code has no later-version rule. The true-negative checker admits only nexusmutual, mellow and veda (`tnlib.py` `PROTOCOL_LATER_VERSION_PROTOCOLS`). The reviewed commit `fd1c3712` holds a later version than the deployed code, so "Audited earlier version, code changed" would not describe these rows correctly. The planned status is a binding with `codeMatch.state: "source-differs"` and no weak ruling. This shows as "Audit found, code not confirmed", with a note that the deployed file matches an ancestor of the reviewed commit. The rows move only if the owner admits Balancer V3 to the later-version rule.
