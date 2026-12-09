@@ -64,8 +64,12 @@ search order for reports and the exact comparison rules.
 
 1. Run `npm run manifest` after your last data change, so `release.json` lists every file.
 2. Merge the PR into `main` only when everything in step 3 is true. Merge one PR at a time; rebase on `main` first.
-3. The `main` workflow runs the checks again and uploads the release to MongoDB. The website shows the active release
-   from MongoDB. No website deploy is needed.
+3. The `main` workflow runs the checks again, uploads the release to MongoDB and marks it active. Merging does **not**
+   rebuild the website.
+4. The website shows a release only after a rebuild: its build reads the active release from MongoDB. Kiro merges a
+   batch of protocols, then runs this workflow once by hand (Actions, "Evidence checks and MongoDB upload", Run
+   workflow, `rebuild` ticked). That calls the Vercel deploy hook for one build of about 20 minutes. Kiro confirms the
+   protocols are live afterwards.
 
 ## 6. Never
 
