@@ -4,6 +4,28 @@ Pinned block **26,392,435**, hash `0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053
 
 The [draft scope index](scope/README.md) now contains **42,137** classified rows, including 40,632 rows across 5,079 factory instances and 49 rows from the periphery supplement. 5,675 rows link to quoted report scope in that historical draft snapshot. The earlier [checkpoint](checkpoint.json) records the first 1,437 individually classified rows and their evidence-file digests.
 
+## Full official Ethereum deployment catalog
+
+The [catalog build](../../catalog/acrossv3-29b5a46b9815e3b3.json) contains **104 contract entries and 1,371 callable definitions** at block 26,392,435. It includes every one of the **77 distinct official Ethereum addresses**, the Ethereum SpokePool proxy and its pinned implementation, Safe components, LP token and adapter routes, and the three periphery SwapProxy children. The [address-by-address receipt](review/final-catalog-coverage.json) identifies the matching catalog entry for every official address. The official list is Across contracts commit `d0725ea001ca119a529065c22134298ec353941c`, using its [broadcast list](https://github.com/across-protocol/contracts/blob/d0725ea001ca119a529065c22134298ec353941c/broadcast/deployed-addresses.json), [legacy list](https://github.com/across-protocol/contracts/blob/d0725ea001ca119a529065c22134298ec353941c/deployments/legacy-addresses.json), and [Hardhat mainnet artifacts](https://github.com/across-protocol/contracts/tree/d0725ea001ca119a529065c22134298ec353941c/deployments/mainnet).
+
+The 5,079 counterfactual BeaconProxy deployments are represented by one proxy class and the shared CounterfactualDeposit implementation. The compiler reproduced the proxy from the Sourcify-verified factory bundle. The sample and every class member have identical pinned runtime, the same beacon pointer, and a zero EIP-1967 implementation slot. Blast and MEV Blocker agreed on all 15,556 pinned reads. The class uses the independently reconciled factory-event list. The [factory replay](review/verified-factory-child-replays.json) also proves the Hardhat SwapProxy child byte-for-byte from its verified parent. The screened address `0x4e9ef0a5fe749079dd11e68aad5d75fccfaaf9af` is outside the official registry set and both providers report empty runtime there.
+
+| Website audit status | Callables |
+| --- | ---: |
+| Audited, same code | 36 |
+| Audited earlier version, code changed | 359 |
+| Audit found, code not confirmed | 102 |
+| No report found yet | 874 |
+| Unchecked | 0 |
+
+The [audit scope supplement](../../supplements/full-version-acrossv3.v1.json) records defining-file bindings. The [audit-search supplement](../../supplements/full-version-acrossv3-audit-search.v1.json) records the corpus for the no-report rows. The full branch passed `npm run manifest`, `npm run check`, and `npm run verify`. The website's scoped export, the no-report checker and the code-not-confirmed checker passed for the complete Across build.
+
+The four MultiCaller rows use the 2022 auditor-linked UMA dependency as their cited comparison. The audited Across lockfile fixes the dependency to that exact file. One deployed copy equals it, and three periphery copies differ. The [file-specific review decision](review/config-store-multicaller.json) explains why those rows retain the source-supported status and why the default commit-role table rejects the linked revision.
+
+Three current OpenZeppelin HTML reports and the re-fetched 2022 report have new artifact hashes. The [reviewed-role receipt](review/final-reviewed-role-proofs.json) connects each fresh hash to the report-stated reviewed commit or the finding-linked file. The local checker replay loads those records and uses the existing per-file library-phase rule. Published checker data remains on the website revision noted in the validation receipt.
+
+The SpokePool audit-found rows cite the report's individually named PR phases. These phase links lack immutable reviewed revisions. The earlier main diff in the same report belongs to a separate audit phase. The defining-file receipts preserve that boundary.
+
 ## Expanded catalog build — Configuration Store and SpokePool Periphery
 
 The [current catalog build](../../catalog/acrossv3-2255c8f89ac915d4.json) contains six Ethereum contracts and 77 callable definitions. It includes the Configuration Store, all three SpokePoolPeriphery addresses listed by the broadcast, legacy, and Hardhat registries, and two SwapProxy children discovered through the pinned `swapProxy()` getter.
