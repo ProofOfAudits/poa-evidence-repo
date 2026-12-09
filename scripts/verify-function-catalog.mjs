@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { eip1167Callable, eip1167Reads } from './catalog-eip1167.mjs';
+import { eip1167Callable, eip1167Reads, eip1167Target } from './catalog-eip1167.mjs';
 import { FunctionFragment, Interface, keccak256 } from 'ethers';
 
 // Usage: node scripts/verify-function-catalog.mjs [--dir <catalogDir>] (default public/evidence/catalog).
@@ -23,7 +23,7 @@ const manifest = await read('manifest.json');
 for (const [file, expected] of Object.entries(manifest.files)) assert.equal(digest(await readFile(path.join(dir, file))), expected, file);
 const index = await read('index.json');
 assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
-assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['aave', 'aavev2', 'aavev4', 'acrossv3', 'angletransmuter', 'balancer', 'circle-cctp-v2', 'compound', 'compoundv2', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'entrypoint-v08', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'origin', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierlockup', 'safe', 'seaport-v16', 'silo', 'sky', 'spark', 'ssv', 'stader', 'stargate-v2', 'superformv1', 'swell', 'symbiotic', 'theo', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'veda', 'wbeth', 'zerox-exchange-proxy']);
+assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['aave', 'aavev2', 'aavev4', 'acrossv3', 'angletransmuter', 'balancer', 'circle-cctp-v2', 'compound', 'compoundv2', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'entrypoint-v08', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'origin', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierlockup', 'safe', 'seaport-v16', 'silo', 'sky', 'spark', 'ssv', 'stader', 'stargate-v2', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'veda', 'wbeth', 'zerox-exchange-proxy']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
 // Pinned reads: the base file, then extension files (pinned-state-<id>-<date>.json) whose base is the same block.
@@ -84,6 +84,31 @@ for (const protocol of index.protocols) {
     assert.equal(new Set(catalog.contracts.map((c) => c.address)).size, catalog.contracts.length, `${catalog.id}: duplicate deployment address`);
   }
   const implementationOf = (proxy) => catalog.contracts.find((c) => c.id !== proxy.id && ((c.role === 'implementation' && c.storageAddress === proxy.address) || (c.routing?.kind === 'implementation' && c.routing.proxies.some((p) => p.address.toLowerCase() === proxy.address))));
+  // EIP-1167 clones recorded as instances of their template class (eip1167Instances; Tokemak): each member's runtime is
+  // read on two providers in the named pinned-state extension, is the canonical EIP-1167 proxy of this contract, and
+  // its hash is the recorded one. A clone is never also a catalog contract or a member of two classes.
+  const cloneMembers = new Set();
+  for (const contract of catalog.contracts.filter((c) => c.eip1167Instances)) {
+    const { file, count, members } = contract.eip1167Instances;
+    assert.ok(manifest.files[file] && /^pinned-state-.+\.json$/.test(file), `${contract.id}: clone instance file ${file} is not a pinned-state extension in the manifest`);
+    const set = pinnedSets.find((s) => s.file === file);
+    assert.ok(set.endpoint && set.crossCheckEndpoint && set.endpoint !== set.crossCheckEndpoint, `${contract.id}: clone instances need two distinct providers`);
+    assert.equal(members.length, count, `${contract.id}: clone instance count`);
+    assert.ok(contract.routing?.kind === 'direct' && contract.storageAddress === contract.address, `${contract.id}: clone instances belong to a direct template contract`);
+    for (const m of members) {
+      assert.ok(!cloneMembers.has(m.address) && !catalog.contracts.some((c) => c.address === m.address), `${contract.id}: clone ${m.address} is listed twice or is a catalog contract`);
+      cloneMembers.add(m.address);
+      const i = set.labels.findIndex((l) => l.kind === 'eip1167-instance' && l.protocol === catalog.id && l.address === m.address);
+      assert.ok(i >= 0, `${contract.id}: clone ${m.address} has no capture in ${file}`);
+      const request = set.request[i];
+      assert.equal(request.method, 'eth_getCode'); assert.deepEqual(request.params, [m.address, manifest.snapshotBlock], `${m.address}: clone capture address or block`);
+      const code = set.rpc.get(request.id)?.result;
+      assert.equal(set.cross.get(request.id)?.result, code, `${m.address}: clone runtime differs between providers`);
+      assert.equal(eip1167Target(code), contract.address, `${m.address}: clone runtime does not name ${contract.id}`);
+      assert.equal(keccak256(code), m.runtimeHash, `${m.address}: clone runtime hash`);
+      assert.deepEqual(m.reads, [{ endpoint: set.endpoint, runtimeHash: m.runtimeHash }, { endpoint: set.crossCheckEndpoint, runtimeHash: m.runtimeHash }], `${m.address}: clone runtime reads`);
+    }
+  }
   for (const contract of catalog.contracts) {
     const source = await read(contract.sourceUri.replace('/evidence/catalog/', ''));
     assert.equal(source.runtimeObservedAtBlock, true, `${contract.id}: runtime not observed at pinned block`);
