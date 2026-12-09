@@ -43,7 +43,9 @@ Done:
 6. Capture done (2026-12-09) with a resumable read cache added to `capture-catalog-state.mjs` (website patch, see the PR comment). Three runs of under 23 minutes: 5,105 reads, drpc and MEV Blocker agree, and all 2,412 enumerated members match their class outside immutables (`data/catalog/pinned-state-balancerv3-2026-12-09.json`).
 7. Build `data/catalog/balancerv3-9525e82b12b7fc67.json`: 2,363 callable entries, 6,082 source nodes. Primary report: Certora, January 2026 (`data/catalog/reports/balancerv3-certora-2026-01.summary.json`). `verify-function-catalog`, `npm run manifest` and `npm run check` pass. All 2,363 callables are unchecked until the supplements land.
 
-Resume here: write `data/supplements/full-version-balancerv3.v1.json` (bindings per defining file) and the audit-search file.
+8. Supplements written by `gen/build.py` (in the session workspace, summarised in the PR comment): `data/supplements/full-version-balancerv3.v1.json` (12 reports, 143 bindings, 57 credit rulings), `full-version-balancerv3-audit-search.v1.json` (3 searches), candidates under `data/supplements/candidates/balancerv3-*.json`. Manifest, check and verify pass.
+
+Resume here: run the site check (explorerSummaries for balancerv3, not-checked must be 0), then update the counts below and comment READY FOR KIRO.
 
 Not started (after capture):
 1. Build and verify.
