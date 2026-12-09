@@ -35,3 +35,8 @@ The two Ethereum adapters resolve to the same already-inventoried Safe, the exte
 The [held-report naming check](no-report-naming-check.json) passed for 36 no-report candidates in the original draft inventory.
 
 The full explorer export and per-protocol release gates remain open.
+
+
+## Release preflight
+
+The [isolated release build](structural-release-preflight.json) includes all eight Ethereum code addresses, including the Safe proxy and singleton. The manifest and catalog verifier passed with 64 protocols and 50,797 callable entries. The 63 existing catalog builds were preserved byte for byte. All 131 new explorer rows join to the pinned defining source by hash. The 56 Zellic scope decisions and the full audit-status export remain open.
