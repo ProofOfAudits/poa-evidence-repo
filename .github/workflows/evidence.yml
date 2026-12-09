@@ -46,9 +46,6 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    env:
-      MONGODB_URI: ${{ secrets.MONGODB_URI }}
-      MONGODB_DB: ${{ secrets.MONGODB_DB || 'veersec_docs' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -57,15 +54,63 @@ jobs:
           cache: npm
       - name: Skip when MongoDB is not configured
         id: gate
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
         run: |
           if [ -z "$MONGODB_URI" ]; then echo "::notice::MONGODB_URI is not set; skipping the upload."; echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
       - if: steps.gate.outputs.run == 'true'
         run: npm ci
+      - name: Validate the pinned website renderer
+        if: steps.gate.outputs.run == 'true'
+        env:
+          EXPORT_REF: ${{ vars.POA_EXPLORER_RUNTIME_EXPORT_REF }}
+          NO_REBUILD: ${{ vars.POA_EXPLORER_NO_REBUILD }}
+        run: |
+          if [ -n "$EXPORT_REF" ] && ! [[ "$EXPORT_REF" =~ ^[a-f0-9]{40}$ ]]; then
+            echo "::error::POA_EXPLORER_RUNTIME_EXPORT_REF must be a full commit SHA."
+            exit 1
+          fi
+          if [ "$NO_REBUILD" = 1 ] && [ -z "$EXPORT_REF" ]; then
+            echo "::error::No-rebuild publishing requires a pinned website renderer."
+            exit 1
+          fi
+      - name: Check out the pinned website renderer
+        if: steps.gate.outputs.run == 'true' && vars.POA_EXPLORER_RUNTIME_EXPORT_REF != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ProofOfAudits/veersec
+          ref: ${{ vars.POA_EXPLORER_RUNTIME_EXPORT_REF }}
+          path: website-renderer
+          token: ${{ secrets.POA_EXPLORER_RENDERER_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: |
+            products/proofofaudits/frontend
+            products/proofofaudits/proof-before-sign
+            packages/evidence-contracts
+      - name: Generate explorer data for the release
+        if: steps.gate.outputs.run == 'true' && vars.POA_EXPLORER_RUNTIME_EXPORT_REF != ''
+        working-directory: website-renderer/products/proofofaudits/frontend
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+          POA_RUNTIME_EXPORT_DIR: ${{ runner.temp }}/poa-runtime-export
+        run: |
+          npm ci
+          ln -s "$GITHUB_WORKSPACE/data" public/evidence
+          cp "$GITHUB_WORKSPACE/release.json" src/lib/server/evidence/release.generated.json
+          npm run evidence:materialize-explorer
+          test -f "$POA_RUNTIME_EXPORT_DIR/runtime/explorer/ready.v1.json"
+          cp -R "$POA_RUNTIME_EXPORT_DIR/runtime" "$GITHUB_WORKSPACE/data/"
+      - name: Verify the generated release
+        if: steps.gate.outputs.run == 'true' && vars.POA_EXPLORER_RUNTIME_EXPORT_REF != ''
+        run: npm run manifest && npm run check
       - name: Upload, read back, mark the release active
         if: steps.gate.outputs.run == 'true'
+        env:
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          MONGODB_DB: ${{ secrets.MONGODB_DB || 'veersec_docs' }}
         run: npm run upload
       - name: Rebuild the website from the active release
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && vars.POA_EXPLORER_NO_REBUILD != '1'
         env:
           VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
