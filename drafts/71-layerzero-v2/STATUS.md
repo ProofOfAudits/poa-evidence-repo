@@ -22,11 +22,11 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 
 | Candidate status | Callables |
 |---|---:|
-| Audited, same code | 52 |
+| Audited, same code | 108 |
 | Audited earlier version, code changed | 0 |
 | Audit found, code not confirmed | 23 |
-| No report found yet | 58 |
-| Pending | 69 |
+| No report found yet | 71 |
+| Pending | 0 |
 
 The 23 lzRead candidates have a named scope in Zellic’s report. Both stated private review versions return HTTP 404 in the monorepo and 422 in the public mirror. Paladin’s later public diff target matches the defining files. Its private diff base still needs verification for same-code credit.
 
@@ -36,18 +36,23 @@ The Executor points to an additional PriceFeed proxy. The sampled Arbitrum, Poly
 
 ## Defining-source status checks
 
-The [held-report naming check](no-report-naming-check.json) passed for 58 no-report candidates in the original draft inventory.
+The [held-report naming check](no-report-naming-check.json) passed for 53 no-report candidates in the original draft inventory. A separate version-line check covers 18 additional rows.
 
 The [new callable evidence](new-live-callable-status-evidence.json) records 193 definitions with matching pinned runtime and compiler-derived source attribution.
 
 | Status candidate for the new callables | Count |
 |---|---:|
-| Audited, same code | 0 |
-| Audited earlier version, code changed | 0 |
-| Audit found, code not confirmed | 141 |
-| No report found yet | 9 |
-| Pending | 43 |
+| Audited, same code | 116 |
+| Audited earlier version, code changed | 23 |
+| Audit found, code not confirmed | 25 |
+| No report found yet | 29 |
+| Pending | 0 |
 
-The isolated [unavailable-reviewed-code check](unavailable-reviewed-code-check.json) passed for 141 callable rows.
+The isolated [unavailable-reviewed-code check](unavailable-reviewed-code-check.json) passed for the 25 DVN rows whose code remains unconfirmed.
 
 The full explorer export and per-protocol release gates remain open.
+
+
+[OtterSec and Paladin scope comparisons](layerzero-audit-review-comparisons.json) record 172 additional same-code rows that passed the isolated repository gate. OtterSec identifies its reviewed revision in the Scope section. The [PriceFeed earlier-version check](pricefeed-earlier-version-check.json) passed for its 23 defining callables. Exact OpenZeppelin 4.9 source matches support [18 Ownable](ownable-version-line-check.json) and [20 DVN library](dvn-library-version-line-check.json) no-report rows under the version-line rule.
+
+All 395 mapped callables now have status candidates. The catalog completeness gate remains open because the pinned Executor implementation still lacks a matching verified source bundle.
