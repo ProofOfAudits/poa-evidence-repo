@@ -50,3 +50,9 @@ The [CertiK scope checksum reconciliation](./certik-scope-checksum-reconciliatio
 The [Zellic patch comparison](./zellic-patch-scope-comparison.json) records the report's scope citation to PR #929, its single visible commit, and the files named as changed. The pinned deployed defining files differ from that source for all 56 callable entries mapped to those files. The report describes a patch review. Its PR link does not establish that unchanged statements received review.
 
 The [dependency provenance receipt](./inherited-source-provenance.json) identifies the defining sources for all 26 inherited callables. The deployed AbstractPyth.sol bytes match the integrity-verified npm packages 4.2.0 and 4.3.1. The OpenZeppelin files match specific 4.x source releases. Neither source identity nor a package version establishes audit coverage. Exact file scope for the inherited dependencies and the status gates remain open.
+
+## Draft catalog build
+
+The generated catalog contains six deployed contracts and 124 callable entries at Ethereum block 26,392,435. All 22 pinned reads agreed on two independent RPC providers. These reads tie both official registry entries to their live implementations and to the shared receiver.
+
+The scope supplement compares 98 entries to report-scoped historical source using reviewed file pins. CertiK evidence uses the listed revision whose exact file bytes match the published scope checksum. Twenty-six inherited entries still require file-specific audit status verification. The draft catalog is pending final status checkers and independent review.
