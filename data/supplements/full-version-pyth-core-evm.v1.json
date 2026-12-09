@@ -1,0 +1,692 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-12-09T00:00:00Z",
+  "reports": [
+    {
+      "id": "fv-pyth-core-evm-zellic",
+      "protocolId": "pyth-core-evm",
+      "firm": "Zellic",
+      "title": "Pyth Crosschain Smart Contract Security Assessment",
+      "dateLabel": "October 24, 2022 \u00b7 report date",
+      "url": "https://raw.githubusercontent.com/pyth-network/audit-reports/0adc4269c685ca7515907f50f1376ebfd02e8154/2022_11_01/pyth.pdf",
+      "sha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae",
+      "reviewedCommit": "079f8cc0b7ebcdd19415547269c4187fd91b8e70",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "passed",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "candidatePath": "/evidence/catalog/reports/pyth-core-evm-zellic-2022-10-047dcf1c73216696.json",
+      "citedCommits": [
+        {
+          "sha": "079f8cc0b7ebcdd19415547269c4187fd91b8e70",
+          "repo": "pyth-network/pyth-crosschain",
+          "citation": {
+            "documentSha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae",
+            "locator": "page:7;section:Reviewed revision",
+            "page": 7,
+            "section": "Reviewed revision",
+            "quote": "079f8cc0b7ebcdd19415547269c4187fd91b8e70",
+            "quoteSha256": "5aa95dbe81274455fbc1c3eb20e8c709a79148137e69c81829d01b61089ca02b"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fv-pyth-core-evm-certik",
+      "protocolId": "pyth-core-evm",
+      "firm": "CertiK",
+      "title": "pyth2wormhole - Ethereum",
+      "dateLabel": "February 23, 2023 \u00b7 report date",
+      "url": "https://raw.githubusercontent.com/pyth-network/audit-reports/0adc4269c685ca7515907f50f1376ebfd02e8154/2023_02_23/pyth-crosschain-eth.pdf",
+      "sha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+      "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "passed",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "candidatePath": "/evidence/supplements/candidates/pyth-core-evm-certik.json",
+      "citedCommits": [
+        {
+          "sha": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "repo": "pyth-network/pyth-crosschain",
+          "citation": {
+            "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+            "locator": "page:4;section:Reviewed revision",
+            "page": 4,
+            "section": "Reviewed revision",
+            "quote": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+            "quoteSha256": "8591676b22e3913f86a02bab37565a02a6d50a1f8e1bd17f007b807368556081"
+          }
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/pyth/PythGetters.sol",
+      "file": "PythGetters.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "PGB                 pyth/PythGetters.sol",
+        "quoteSha256": "b05b6566bd7673cdda3447f164d3556ff62bbc381c08ea57be244ec2761fc3fb"
+      },
+      "contractIds": [
+        "pyth-pricefeed-a-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/pyth/PythGetters.sol",
+        "deployedSha256": "ecbd99f8d2c23d5cd32d96b49a49045248d7a70a8c429a302e43dcd5e33ff2ec",
+        "reviewedSha256": "0c551785a124e638d3245463428163a1b0df5901d8b401636d25d89de8c70ef6",
+        "changedLines": 84,
+        "statements": {
+          "state": "differs",
+          "changed": 43
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-zellic",
+      "sourcePath": "contracts/pyth/PythGovernance.sol",
+      "file": "PythGovernance.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae",
+        "locator": "page:7;section:File scope",
+        "page": 7,
+        "section": "File scope",
+        "quote": "\u2022 ethereum/contracts/pyth/PythGovernance.sol",
+        "quoteSha256": "3d3fbc4dd7d8ff29c236d3fa6c1437a4e18ab564ced3671b0ec760721e5c3655"
+      },
+      "contractIds": [
+        "pyth-pricefeed-a-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "079f8cc0b7ebcdd19415547269c4187fd91b8e70",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/pyth/PythGovernance.sol",
+        "deployedSha256": "f678cd762e4dd4da5d0a65eb30b07cf533181921e93914530ae9d68965ae9d13",
+        "reviewedSha256": "79c7177f4917fca3c06058572b8e1959b51604d320872efc6c0a47920fa3adf0",
+        "changedLines": 233,
+        "statements": {
+          "state": "differs",
+          "changed": 95
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/pyth/Pyth.sol",
+      "file": "Pyth.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "PYP                 pyth/Pyth.sol",
+        "quoteSha256": "91f01d33e3819d66ca0754711e5d943745b1706c9b7e94ce58b147fb3907423b"
+      },
+      "contractIds": [
+        "pyth-pricefeed-a-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/pyth/Pyth.sol",
+        "deployedSha256": "a63794e3455e3e9025f0c1a6f683f87fb2f55915b0eac2c192eaa5df444775cb",
+        "reviewedSha256": "678153a18862383bb994e69f742891ab1beb819d2f5fd96fb9b22589564b10d3",
+        "changedLines": 949,
+        "statements": {
+          "state": "differs",
+          "changed": 491
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/pyth/PythUpgradable.sol",
+      "file": "PythUpgradable.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "PUB                 pyth/PythUpgradable.sol",
+        "quoteSha256": "69613dea07fc48a46a90146e4e578ad29a8f7ca658502b701a6500ef4b488a98"
+      },
+      "contractIds": [
+        "pyth-pricefeed-a-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/pyth/PythUpgradable.sol",
+        "deployedSha256": "802a34d1b707827b58a68f9d998bbc6f7b14afc9b01f1b72e7297bb6e566b1e7",
+        "reviewedSha256": "39a8b91648a6fb760ecb09c66284266885c76ff9f0d442631ff56e5758b84537",
+        "changedLines": 59,
+        "statements": {
+          "state": "differs",
+          "changed": 21
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-zellic",
+      "sourcePath": "contracts/pyth/PythGovernanceInstructions.sol",
+      "file": "PythGovernanceInstructions.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae",
+        "locator": "page:7;section:File scope",
+        "page": 7,
+        "section": "File scope",
+        "quote": "\u2022 ethereum/contracts/pyth/PythGovernanceInstructions.sol",
+        "quoteSha256": "beb011ca878970255fc2ecf91cc5dffa128a25fa619a9fe695a4577d8c1e06da"
+      },
+      "contractIds": [
+        "pyth-pricefeed-a-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "079f8cc0b7ebcdd19415547269c4187fd91b8e70",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/pyth/PythGovernanceInstructions.sol",
+        "deployedSha256": "5a65d67a431b062833e598d780f00d801e2b7a6481c7f9e9f8e8cf4b9082742a",
+        "reviewedSha256": "a2ce1661e4356432a10dae01ed27f7d3483b57f30e2de47265753163b1f568bb",
+        "changedLines": 202,
+        "statements": {
+          "state": "differs",
+          "changed": 76
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/pyth/PythGetters.sol",
+      "file": "PythGetters.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "PGB                 pyth/PythGetters.sol",
+        "quoteSha256": "b05b6566bd7673cdda3447f164d3556ff62bbc381c08ea57be244ec2761fc3fb"
+      },
+      "contractIds": [
+        "pyth-pricefeed-b-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/pyth/PythGetters.sol",
+        "deployedSha256": "ecbd99f8d2c23d5cd32d96b49a49045248d7a70a8c429a302e43dcd5e33ff2ec",
+        "reviewedSha256": "0c551785a124e638d3245463428163a1b0df5901d8b401636d25d89de8c70ef6",
+        "changedLines": 84,
+        "statements": {
+          "state": "differs",
+          "changed": 43
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-zellic",
+      "sourcePath": "contracts/pyth/PythGovernance.sol",
+      "file": "PythGovernance.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae",
+        "locator": "page:7;section:File scope",
+        "page": 7,
+        "section": "File scope",
+        "quote": "\u2022 ethereum/contracts/pyth/PythGovernance.sol",
+        "quoteSha256": "3d3fbc4dd7d8ff29c236d3fa6c1437a4e18ab564ced3671b0ec760721e5c3655"
+      },
+      "contractIds": [
+        "pyth-pricefeed-b-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "079f8cc0b7ebcdd19415547269c4187fd91b8e70",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/pyth/PythGovernance.sol",
+        "deployedSha256": "959bea93203d89c5feffb4fa3623fa5e8b2af241148a613ab5e015950dd1de51",
+        "reviewedSha256": "79c7177f4917fca3c06058572b8e1959b51604d320872efc6c0a47920fa3adf0",
+        "changedLines": 263,
+        "statements": {
+          "state": "differs",
+          "changed": 101
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/pyth/Pyth.sol",
+      "file": "Pyth.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "PYP                 pyth/Pyth.sol",
+        "quoteSha256": "91f01d33e3819d66ca0754711e5d943745b1706c9b7e94ce58b147fb3907423b"
+      },
+      "contractIds": [
+        "pyth-pricefeed-b-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/pyth/Pyth.sol",
+        "deployedSha256": "083c00a3c023af60f32604d794fb7affb4cb745b8ba1fcae67f44aa4f1f8c548",
+        "reviewedSha256": "678153a18862383bb994e69f742891ab1beb819d2f5fd96fb9b22589564b10d3",
+        "changedLines": 949,
+        "statements": {
+          "state": "differs",
+          "changed": 491
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/pyth/PythUpgradable.sol",
+      "file": "PythUpgradable.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "PUB                 pyth/PythUpgradable.sol",
+        "quoteSha256": "69613dea07fc48a46a90146e4e578ad29a8f7ca658502b701a6500ef4b488a98"
+      },
+      "contractIds": [
+        "pyth-pricefeed-b-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/pyth/PythUpgradable.sol",
+        "deployedSha256": "802a34d1b707827b58a68f9d998bbc6f7b14afc9b01f1b72e7297bb6e566b1e7",
+        "reviewedSha256": "39a8b91648a6fb760ecb09c66284266885c76ff9f0d442631ff56e5758b84537",
+        "changedLines": 59,
+        "statements": {
+          "state": "differs",
+          "changed": 21
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-zellic",
+      "sourcePath": "contracts/pyth/PythGovernanceInstructions.sol",
+      "file": "PythGovernanceInstructions.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae",
+        "locator": "page:7;section:File scope",
+        "page": 7,
+        "section": "File scope",
+        "quote": "\u2022 ethereum/contracts/pyth/PythGovernanceInstructions.sol",
+        "quoteSha256": "beb011ca878970255fc2ecf91cc5dffa128a25fa619a9fe695a4577d8c1e06da"
+      },
+      "contractIds": [
+        "pyth-pricefeed-b-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "079f8cc0b7ebcdd19415547269c4187fd91b8e70",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/pyth/PythGovernanceInstructions.sol",
+        "deployedSha256": "76167ff1efd889c3eac6bc80e2c7b2a596af6b6d450a1a160dd789c0aaa040ae",
+        "reviewedSha256": "a2ce1661e4356432a10dae01ed27f7d3483b57f30e2de47265753163b1f568bb",
+        "changedLines": 198,
+        "statements": {
+          "state": "differs",
+          "changed": 76
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/wormhole-receiver/ReceiverGetters.sol",
+      "file": "ReceiverGetters.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "RGB                 wormhole-receiver/ReceiverGetters.sol",
+        "quoteSha256": "e7bf08d1361292b392f0f8266fb8ad0792ecca20cefb0002e7f7cb4059e50267"
+      },
+      "contractIds": [
+        "pyth-guardian-receiver-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/wormhole-receiver/ReceiverGetters.sol",
+        "deployedSha256": "47123469cb929047cd62dade6b1302cbb6deaa1c10344fb81261369f51df76cf",
+        "reviewedSha256": "fd0b56b8804ae7f7f72e2030c052cfc4392c36ed5ffecfda438deb68a99829bf",
+        "changedLines": 20,
+        "statements": {
+          "state": "differs",
+          "changed": 6
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/wormhole-receiver/ReceiverImplementation.sol",
+      "file": "ReceiverImplementation.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "RIB                 wormhole-receiver/ReceiverImplementation.sol",
+        "quoteSha256": "1dc6d32f49e418fe492df3bc54f728c399c2576b1000d27dfeb04a9e81c8a7cf"
+      },
+      "contractIds": [
+        "pyth-guardian-receiver-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/wormhole-receiver/ReceiverImplementation.sol",
+        "deployedSha256": "7a477fe24033dc0773fc6a4a9c893163b7dcb791f4139df880312e6d9cb65d77",
+        "reviewedSha256": "1b968bbfdab3b1a4f81ce406e6459e923f5d284daa6f597b6a500a46c9e8cac3",
+        "changedLines": 14,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/wormhole-receiver/ReceiverMessages.sol",
+      "file": "ReceiverMessages.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "RMB                 wormhole-receiver/ReceiverMessages.sol",
+        "quoteSha256": "e6ca3511d45cdd20a8992e864c962f3eb423dc351434b3125444ded411bb77d2"
+      },
+      "contractIds": [
+        "pyth-guardian-receiver-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/wormhole-receiver/ReceiverMessages.sol",
+        "deployedSha256": "403d72093b552d7ec1ba104265d2f37342f5fd81f92eb74effba640819a25566",
+        "reviewedSha256": "015f5415506408d5ba537a52afe6d2225fbe23e58008498c8a9ee36af5dafe88",
+        "changedLines": 308,
+        "statements": {
+          "state": "differs",
+          "changed": 106
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/wormhole-receiver/ReceiverGovernanceStructs.sol",
+      "file": "ReceiverGovernanceStructs.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "RGS                 wormhole-receiver/ReceiverGovernanceStructs.sol",
+        "quoteSha256": "424e415b69421ab32c8ad76e60acee8558d00123a9ebd92543f83f391098a9d0"
+      },
+      "contractIds": [
+        "pyth-guardian-receiver-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/wormhole-receiver/ReceiverGovernanceStructs.sol",
+        "deployedSha256": "ed53a285e27ad7ab8e755e83fa943c669255a4d0624649c7ef4381103f315a5c",
+        "reviewedSha256": "6ec955f2afc91fd3bcd24fcfa7011e991db3008db1f624ba7e6144ebfcc24522",
+        "changedLines": 12,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "reportId": "fv-pyth-core-evm-certik",
+      "sourcePath": "contracts/wormhole-receiver/ReceiverGovernance.sol",
+      "file": "ReceiverGovernance.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+        "locator": "page:5;section:File scope",
+        "page": 5,
+        "section": "File scope",
+        "quote": "RGU                 wormhole-receiver/ReceiverGovernance.sol",
+        "quoteSha256": "6f4c061a24e5381662e5b8771dc41c75736100f6155d33f0796a58705ea5c544"
+      },
+      "contractIds": [
+        "pyth-guardian-receiver-implementation"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+        "repo": "pyth-network/pyth-crosschain",
+        "repoPath": "ethereum/contracts/wormhole-receiver/ReceiverGovernance.sol",
+        "deployedSha256": "600b7eeb049e78a0b090875509831271e2cbb9e4e799d96a493c4dc480b46a2f",
+        "reviewedSha256": "7fd7e2e6981430491f5d14df9ae4a6752f7681585cc82f6ae4c62a9e35cdbc8d",
+        "changedLines": 69,
+        "statements": {
+          "state": "differs",
+          "changed": 17
+        }
+      }
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+      "sourcePath": "contracts/pyth/PythGetters.sol",
+      "contractIds": [
+        "pyth-pricefeed-a-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae",
+      "sourcePath": "contracts/pyth/PythGovernance.sol",
+      "contractIds": [
+        "pyth-pricefeed-a-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+      "sourcePath": "contracts/pyth/Pyth.sol",
+      "contractIds": [
+        "pyth-pricefeed-a-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+      "sourcePath": "contracts/pyth/PythUpgradable.sol",
+      "contractIds": [
+        "pyth-pricefeed-a-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae",
+      "sourcePath": "contracts/pyth/PythGovernanceInstructions.sol",
+      "contractIds": [
+        "pyth-pricefeed-a-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+      "sourcePath": "contracts/pyth/PythGetters.sol",
+      "contractIds": [
+        "pyth-pricefeed-b-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae",
+      "sourcePath": "contracts/pyth/PythGovernance.sol",
+      "contractIds": [
+        "pyth-pricefeed-b-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+      "sourcePath": "contracts/pyth/Pyth.sol",
+      "contractIds": [
+        "pyth-pricefeed-b-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+      "sourcePath": "contracts/pyth/PythUpgradable.sol",
+      "contractIds": [
+        "pyth-pricefeed-b-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae",
+      "sourcePath": "contracts/pyth/PythGovernanceInstructions.sol",
+      "contractIds": [
+        "pyth-pricefeed-b-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+      "sourcePath": "contracts/wormhole-receiver/ReceiverGetters.sol",
+      "contractIds": [
+        "pyth-guardian-receiver-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+      "sourcePath": "contracts/wormhole-receiver/ReceiverMessages.sol",
+      "contractIds": [
+        "pyth-guardian-receiver-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    },
+    {
+      "protocolId": "pyth-core-evm",
+      "documentSha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2",
+      "sourcePath": "contracts/wormhole-receiver/ReceiverGovernance.sol",
+      "contractIds": [
+        "pyth-guardian-receiver-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report names the historical file. The pinned deployment defining file differs after normalization."
+    }
+  ]
+}

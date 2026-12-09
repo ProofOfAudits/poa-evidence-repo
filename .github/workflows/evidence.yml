@@ -9,6 +9,13 @@ on:
   pull_request:
   push:
     branches: [main]
+    # Upload and rebuild only when the evidence or its scripts change, not for docs.
+    paths:
+      - "data/**"
+      - "release.json"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
   workflow_dispatch:
 
 permissions:
