@@ -24,11 +24,11 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 
 | Candidate status | Callables |
 |---|---:|
-| Audited, same code | 15 |
+| Audited, same code | 59 |
 | Audited earlier version, code changed | 32 |
 | Audit found, code not confirmed | 0 |
 | No report found yet | 204 |
-| Pending | 290 |
+| Pending | 246 |
 
 ## Live contract coverage
 
@@ -49,6 +49,8 @@ The [new callable evidence](new-live-callable-status-evidence.json) records 120 
 | Pending | 0 |
 
 The isolated [true-positive scope gate](same-code-scope-gate.json) passed for 120 callable rows.
+
+The isolated [pinned library scope gate](pinned-library-same-code-check.json) passed for 44 additional rows in the original inventory. Their defining OpenZeppelin files are byte-identical to the vendored sources in the ChainSecurity Comet review.
 
 The full explorer export and per-protocol release gates remain open.
 
