@@ -313,7 +313,32 @@
       "note": "OptimismPortal2.superchainConfig() names the SuperchainConfig proxy"
     }
   ],
-  "notIncluded": [],
+  "notIncluded": [
+    {
+      "item": "Base L2 contracts (the L2 Contract Addresses tables of the same page: predeploys 0x4200\u2026, L2 OptimismMintableERC20Factory, LegacyERC20ETH)",
+      "reason": "Deployed on Base, not on Ethereum mainnet; the catalog is pinned to Ethereum block 26,392,435."
+    },
+    {
+      "item": "Base admin addresses on the same page (Base Security Council, CB Multisig, Proxy Admin Owner / Guardian 0x7bb41c30\u2026, SystemConfig owner / Incident Multisig 0x14536667\u2026, Batch Sender, Batch Inbox, Output Proposer, Challenger, Registrar)",
+      "reason": "Gnosis Safe wallets and EOAs that hold admin roles; they are accounts, not Base Bridge contract code. The Safes are Safe singleton proxies whose code belongs to the Safe protocol."
+    },
+    {
+      "item": "26,219 dispute game proxies created by DisputeGameFactory 0x43edb88c\u2026 up to the pinned block (13,710 of game type 0, 12,509 of game type 621; enumerated from DisputeGameCreated logs in drafts/74-base-bridge/factory-games)",
+      "reason": "Each game is a clone-with-immutable-args proxy that forwards every call to its template; the clones have no verified source on Sourcify or Blockscout and the catalog has no clone-with-immutable-args routing. The current template AggregateVerifier 0xc08b8ffa\u2026 is included. Submitting the clones to Sourcify is not allowed in this pass."
+    },
+    {
+      "item": "Ten earlier dispute game templates verified on Sourcify: FaultDisputeGame 0xcd3c0194\u2026, 0xc5f3677c\u2026, 0x13fbbdef\u2026, 0xab91fb6c\u2026, 0xe4066890\u2026, FaultDisputeGameV2 0x6ddba09b\u2026, AggregateVerifier 0x327dde84\u2026, 0xeecb8a59\u2026, 0x1bd8db51\u2026, 0xee303ba0\u2026",
+      "reason": "Superseded templates: at the pinned block DisputeGameFactory.gameImpls names only AggregateVerifier 0xc08b8ffa\u2026 (game type 621; game type 0 was set to the zero address at block 25,181,743). Games created from them still forward to them; they are recorded in drafts/74-base-bridge/factory-games and left for a follow-up build."
+    },
+    {
+      "item": "Four earlier dispute game templates without a Sourcify match: FaultDisputeGame 0x979cb7e3\u2026, 0xe17d6700\u2026, AggregateVerifier 0xef9ecea1\u2026, 0x4c0daf5d\u2026",
+      "reason": "Superseded templates (see above) with only a partial Blockscout verification; left for a follow-up build."
+    },
+    {
+      "item": "SP1VerifierGateway 0xdc32e228636273285befa5f001dbb5142517c106 (ZkVerifier.SP1_VERIFIER()) and the verifiers behind RiscZeroVerifierRouter",
+      "reason": "External proof verifiers maintained by Succinct and RISC Zero, not on the Base contracts page; ZkVerifier and the router are included."
+    }
+  ],
   "limitations": [
     "The version boundary is the 22 Ethereum mainnet addresses of the Base contracts page, the implementations their proxies name at the pinned block, and the SuperchainConfig proxy and implementation that SystemConfig and OptimismPortal2 read.",
     {
