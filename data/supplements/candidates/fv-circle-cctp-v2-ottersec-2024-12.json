@@ -1,0 +1,106 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "full-versions-2026-12-09-fv-circle-cctp-v2-ottersec-2024-12",
+    "origin": {
+      "url": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/PDFs/public_evm_cctp_audit_final%20(2).pdf",
+      "publisher": "OtterSec",
+      "fetchedAt": "2026-12-09T00:00:00Z",
+      "contentSha256": "6213097e86951acff8d1f4213bbf8002b5dd62674994b250a133dbb963b71c0e",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/PDFs/public_evm_cctp_audit_final%20(2).pdf"
+    },
+    "report": {
+      "title": "EVM CCTP Public Security Assessment",
+      "firmName": "OtterSec",
+      "publishedAt": null,
+      "reportUri": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/PDFs/public_evm_cctp_audit_final%20(2).pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/circlefin/evm-cctp-contracts",
+      "reviewedCommit": "7d703109a2cfcb3f76375fef5f1a97f03c447b94",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "claims": [
+      {
+        "claimId": "scope-0",
+        "kind": "included_contract",
+        "target": "src/messages/v2/AddressUtilsExternal.sol",
+        "statement": "OtterSec reviewed the cctp-v2 program delivered as circlefin/evm-cctp-contracts-private from 5ee9bbd up to 7d70310 (the report names the repository, not a file list). Commit 7d703109a2cf is public in circlefin/evm-cctp-contracts and the deployed file is byte-identical to src/messages/v2/AddressUtilsExternal.sol at that commit.",
+        "sourceLocation": {
+          "documentSha256": "6213097e86951acff8d1f4213bbf8002b5dd62674994b250a133dbb963b71c0e",
+          "locator": "page:3;section:Scope",
+          "page": 3,
+          "quote": "This audit was performed against 5ee9bbd up to 7d70310.",
+          "quoteSha256": "5e48df881bb466e6695f2acc01c016af514c853fdd1817f0c164bd5c5f870407"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "Documented scope only. Does not establish function attestation or POA coverage."
+      }
+    ],
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Fetched from 6778953.fs1.hubspotusercontent-na1.net; no publisher signature.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build of the reviewed commit has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "Source-file comparison only; no runtime bytecode match to a build of the reviewed commit.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The report states no file-level exclusions for the deployed Circle contracts.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-09 (pypdf)"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "errors": []
+  }
+}

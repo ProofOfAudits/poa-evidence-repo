@@ -1,0 +1,3336 @@
+{
+ "id": "silo",
+ "name": "Silo V3",
+ "version": "V3 \u00b7 Ethereum",
+ "deploymentSource": "https://github.com/silo-finance/silo-contracts-v2/tree/ed18f3a33be1a08e786279c50b914b1d6eaf04c7/silo-core/deployments/mainnet and https://github.com/silo-finance/silo-contracts-v2/tree/ed18f3a33be1a08e786279c50b914b1d6eaf04c7/silo-oracles/deployments/mainnet (the official Ethereum deployment files), plus every market SiloFactory 0x1dab4a310447185144467076b116dac7aec3b48f lists at the pinned block",
+ "evidenceMode": "full",
+ "pinnedExtension": "pinned-state-silo-2026-12-09.json",
+ "librariesLinkedByAny": true,
+ "reportSummary": "reports/silo-certora-2026-02.summary.json",
+ "reportBindingPath": "(?!)",
+ "catalogReportContracts": [],
+ "deploymentRegistry": {
+  "kind": "json-pointer",
+  "repo": "silo-finance/silo-contracts-v2",
+  "commit": "ed18f3a33be1a08e786279c50b914b1d6eaf04c7",
+  "files": {
+   "silo-core/deployments/mainnet/AaveFlashloan.sol.json": null,
+   "silo-core/deployments/mainnet/DynamicKinkModelFactory.sol.json": null,
+   "silo-core/deployments/mainnet/GlobalPause.sol.json": null,
+   "silo-core/deployments/mainnet/InterestRateModelV2.sol.json": null,
+   "silo-core/deployments/mainnet/InterestRateModelV2Factory.sol.json": null,
+   "silo-core/deployments/mainnet/LeverageRouter.sol.json": null,
+   "silo-core/deployments/mainnet/LeverageUsingSiloFlashloanWithGeneralSwap.sol.json": null,
+   "silo-core/deployments/mainnet/LiquidationHelper_1INCH.json": null,
+   "silo-core/deployments/mainnet/LiquidationHelper_ENSO.json": null,
+   "silo-core/deployments/mainnet/LiquidationHelper_ODOS.json": null,
+   "silo-core/deployments/mainnet/ManualLiquidationHelper.sol.json": null,
+   "silo-core/deployments/mainnet/PermissionedLiquidationControllerFactory.sol.json": null,
+   "silo-core/deployments/mainnet/ShareDebtToken.sol.json": null,
+   "silo-core/deployments/mainnet/ShareProtectedCollateralToken.sol.json": null,
+   "silo-core/deployments/mainnet/Silo.sol.json": null,
+   "silo-core/deployments/mainnet/SiloDeployer.sol.json": null,
+   "silo-core/deployments/mainnet/SiloFactory.sol.json": null,
+   "silo-core/deployments/mainnet/SiloHookV1.sol.json": null,
+   "silo-core/deployments/mainnet/SiloHookV2.sol.json": null,
+   "silo-core/deployments/mainnet/SiloHookV3.sol.json": null,
+   "silo-core/deployments/mainnet/SiloIncentivesControllerFactory.sol.json": null,
+   "silo-core/deployments/mainnet/SiloLens.sol.json": null,
+   "silo-core/deployments/mainnet/SiloRouterV2.sol.json": null,
+   "silo-core/deployments/mainnet/Tower.sol.json": null,
+   "silo-oracles/deployments/mainnet/ChainlinkV3OracleFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/DIAOracleFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/ERC4626OracleFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/ERC4626OracleHardcodeQuoteFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/ERC4626OracleWithUnderlyingFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/FlatPriceOracleFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/ManageableOracleFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/OracleScalerFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/PTLinearOracleFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/PendlePTOracleFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/PendlePTToAssetOracleFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/PendleWrapperLPTToSyOracleFactory.sol.json": null,
+   "silo-oracles/deployments/mainnet/RevertingOracle.sol.json": null,
+   "silo-oracles/deployments/mainnet/SiloVirtualAsset8Decimals.sol.json": null,
+   "silo-oracles/deployments/mainnet/SiloVirtualAssetBTC.sol.json": null,
+   "silo-oracles/deployments/mainnet/SiloVirtualAssetEUR.sol.json": null,
+   "silo-oracles/deployments/mainnet/SiloVirtualAssetUSD.sol.json": null,
+   "silo-oracles/deployments/mainnet/VirtualTokenPrice.sol.json": null,
+   "silo-oracles/deployments/mainnet/WstEthToStEthAdapterMainnet.sol.json": null
+  }
+ },
+ "limitations": [
+  "EIP-1167 clone entries (silos, share tokens, hook receivers, interest rate models and oracles of the 53 markets) use the pinned clone runtime and storage address. Callable definitions and source come from the verified implementation the clone code names.",
+  "The 53 SiloConfig contracts are one instance class: each runtime equals the sample outside the immutable ranges.",
+  {
+   "computed": "library-source-check"
+  },
+  {
+   "computed": "not-included"
+  }
+ ],
+ "notIncluded": [
+  {
+   "item": "SiloHookV1 0x4bdde891aa6bb8f94d014bbd7bd5eca3fd54e9bb (silo-core/deployments/mainnet/SiloHookV1.sol.json)",
+   "address": "0x4bdde891aa6bb8f94d014bbd7bd5eca3fd54e9bb",
+   "reason": "Neither Sourcify (HTTP 404) nor Blockscout holds a verified source for this address at the time of the build (checked 2026-12-09). The draft rebuilt its runtime from the official artifact and the source at the deployment commit, but the catalog pipeline only accepts registry-verified sources. No market of the pinned block uses it as a hook receiver."
+  },
+  {
+   "item": "Oracle 0x9a57747671578829edb659c76312c34c90c7d1e5 (solvencyOracle and maxLtvOracle of market 3015 silo 0xdab53ce5bc383a7eea219cd775599522cb3a868c)",
+   "address": "0x9a57747671578829edb659c76312c34c90c7d1e5",
+   "reason": "Neither Sourcify (HTTP 404) nor Blockscout holds a verified source or ABI for this address (checked 2026-12-09); it is not on the official deployment list. Its callables cannot be listed from verified source, so it stays open."
+  },
+  {
+   "item": "Oracle 0x506f1154e22ff3ba8276e3e5460095562ca12bcc (solvencyOracle and maxLtvOracle of market 3016 silo 0x3fba9b9040433d08fc2a27b301bafdf7d81df12e)",
+   "address": "0x506f1154e22ff3ba8276e3e5460095562ca12bcc",
+   "reason": "Neither Sourcify (HTTP 404) nor Blockscout holds a verified source or ABI for this address (checked 2026-12-09); it is not on the official deployment list. Its callables cannot be listed from verified source, so it stays open."
+  }
+ ],
+ "extraReads": [
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "getNextSiloId",
+   "expect": "3054",
+   "note": "SiloFactory: the next market id at the pinned block; ids 3001..3053 are the 53 markets."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3001"
+   ],
+   "expect": "0x273C6757ccC156cf6886F46D6F620EB02A22B4bf",
+   "note": "SiloConfig of market 3001."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3002"
+   ],
+   "expect": "0x762DDdcFD468c91E3B672f35A87b6cDAA52a0e71",
+   "note": "SiloConfig of market 3002."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3003"
+   ],
+   "expect": "0x74b21D458b9D5CF59f4b4E10A2E829C221670EE3",
+   "note": "SiloConfig of market 3003."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3004"
+   ],
+   "expect": "0x1857A92daA1C4d4C331F7e510182B53482798072",
+   "note": "SiloConfig of market 3004."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3005"
+   ],
+   "expect": "0x4DE77A375473179e078B69fDa1A710fb1176E70f",
+   "note": "SiloConfig of market 3005."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3006"
+   ],
+   "expect": "0xDeF915d7B4E11D469388d048a1A25C8a85d61b3C",
+   "note": "SiloConfig of market 3006."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3007"
+   ],
+   "expect": "0xA82f02b1d60805E1a4405fFbc9008EB878052C48",
+   "note": "SiloConfig of market 3007."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3008"
+   ],
+   "expect": "0x104B1CfA0248Cc97811d37562E0044B39bB55217",
+   "note": "SiloConfig of market 3008."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3009"
+   ],
+   "expect": "0x18B178B50F1fFd3dC7855C893a4e1Ac618F9B76A",
+   "note": "SiloConfig of market 3009."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3010"
+   ],
+   "expect": "0x1Af7a388E92a084Cb25Ba1685a1dF4006986BE98",
+   "note": "SiloConfig of market 3010."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3011"
+   ],
+   "expect": "0x493558E4201bDe0a4b2d4C1E0234a3d88D4CDAd8",
+   "note": "SiloConfig of market 3011."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3012"
+   ],
+   "expect": "0x624B94EC5D863bFaAE5938C7381DCD9C9bB25E3a",
+   "note": "SiloConfig of market 3012."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3013"
+   ],
+   "expect": "0xA64c7FE1FA7e5dA01d765b346126ff7c068EEa91",
+   "note": "SiloConfig of market 3013."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3014"
+   ],
+   "expect": "0xE8b89384d636A37487070C9A6869C0960B13cF72",
+   "note": "SiloConfig of market 3014."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3015"
+   ],
+   "expect": "0x1D7fF9d2BA39a2ECd619AaD40ba920bE872F9A87",
+   "note": "SiloConfig of market 3015."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3016"
+   ],
+   "expect": "0xCB1d6efDA5542e82ade1571A096e51DF3B12E76b",
+   "note": "SiloConfig of market 3016."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3017"
+   ],
+   "expect": "0xD17DF50549491712320D7874C3C9B9E4954aaf82",
+   "note": "SiloConfig of market 3017."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3018"
+   ],
+   "expect": "0xc4a51929542E196F39cad90F24003F9bee9f920b",
+   "note": "SiloConfig of market 3018."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3019"
+   ],
+   "expect": "0x781cDF4235de2166d5C451280E617BC1142DfAe4",
+   "note": "SiloConfig of market 3019."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3020"
+   ],
+   "expect": "0x3D554F79d82826A5440b910480299C4235D70C86",
+   "note": "SiloConfig of market 3020."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3021"
+   ],
+   "expect": "0xEb09584f2Bd3FB2C1cA4D1748cF314A14bA0Cd6f",
+   "note": "SiloConfig of market 3021."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3022"
+   ],
+   "expect": "0xb61AD7976c49F1Fd651d183491f5e2a28d7Ece17",
+   "note": "SiloConfig of market 3022."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3023"
+   ],
+   "expect": "0x7C9b554eF06E56bBA7e4bE4DDCc920b1F4819A97",
+   "note": "SiloConfig of market 3023."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3024"
+   ],
+   "expect": "0x49248Bfa7fBB08cb7AD559287c07052428970461",
+   "note": "SiloConfig of market 3024."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3025"
+   ],
+   "expect": "0xe02cCFAaC970365E47628770C6BC94Be46aC6323",
+   "note": "SiloConfig of market 3025."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3026"
+   ],
+   "expect": "0xC329c205d350F1b17AaCd696072EbAe4a100EA73",
+   "note": "SiloConfig of market 3026."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3027"
+   ],
+   "expect": "0x837679fbad7a9810D252d71800FE2f742FbeB37f",
+   "note": "SiloConfig of market 3027."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3028"
+   ],
+   "expect": "0xf1496Cee66d09a4866b44C0C5a11d1892Bc6BE7f",
+   "note": "SiloConfig of market 3028."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3029"
+   ],
+   "expect": "0x03C34bdaeeF79C201DEab697D46437809B12f147",
+   "note": "SiloConfig of market 3029."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3030"
+   ],
+   "expect": "0x7222b98c4DaFaf38771A6E93De9cBa05B3DC0b96",
+   "note": "SiloConfig of market 3030."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3031"
+   ],
+   "expect": "0xb373c5295Db1a30A0fB4d436f800261BFdf02983",
+   "note": "SiloConfig of market 3031."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3032"
+   ],
+   "expect": "0xfF5313509F25065877093bCBAA7110789D47476a",
+   "note": "SiloConfig of market 3032."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3033"
+   ],
+   "expect": "0x87E9716F71DAe4638dA5a9B9C21aF9081aB18000",
+   "note": "SiloConfig of market 3033."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3034"
+   ],
+   "expect": "0xDDeD9b1CFcF7B7C54BFD869C1c683fF05f425266",
+   "note": "SiloConfig of market 3034."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3035"
+   ],
+   "expect": "0x05152941145B43B4c3c2Bd8F3dA3a5E0DCe98b55",
+   "note": "SiloConfig of market 3035."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3036"
+   ],
+   "expect": "0xcCE169aff97665D840974d372a8952ABed0F15b2",
+   "note": "SiloConfig of market 3036."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3037"
+   ],
+   "expect": "0x1C41EED11325bbC3180CA797719A7cBEC53ecA46",
+   "note": "SiloConfig of market 3037."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3038"
+   ],
+   "expect": "0xdc08753Fa0482817c090C737aeb6969ACc461834",
+   "note": "SiloConfig of market 3038."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3039"
+   ],
+   "expect": "0x1a240090BA8Eef26B697D5896Ee3677A5d02d9Ac",
+   "note": "SiloConfig of market 3039."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3040"
+   ],
+   "expect": "0x3bB38bCc8Cd7cbe36e89defea6AcA9EdE10D0986",
+   "note": "SiloConfig of market 3040."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3041"
+   ],
+   "expect": "0x51B26191C9Ca44887798246E7f449442D5a5D188",
+   "note": "SiloConfig of market 3041."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3042"
+   ],
+   "expect": "0xF55565fb833067Ecc67780dD43aa610FfBa7C7d4",
+   "note": "SiloConfig of market 3042."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3043"
+   ],
+   "expect": "0x3092Ecf1508b882BA3d1B8D25F36F6B2518556FA",
+   "note": "SiloConfig of market 3043."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3044"
+   ],
+   "expect": "0x2d5138fB3688e04a2242D3E696309263613aC9C7",
+   "note": "SiloConfig of market 3044."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3045"
+   ],
+   "expect": "0xe7A781B1B84e4Df74Ea50437b58820922ce81b37",
+   "note": "SiloConfig of market 3045."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3046"
+   ],
+   "expect": "0x37Ba0c1207c395475beE22CfD38BA1444Cf4ce41",
+   "note": "SiloConfig of market 3046."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3047"
+   ],
+   "expect": "0xfB5f03eC775BCe93396622e208009Ef2dC4E46b4",
+   "note": "SiloConfig of market 3047."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3048"
+   ],
+   "expect": "0x5749F03d78eEa81E7d7522c8CA621Fb55bAAC6B5",
+   "note": "SiloConfig of market 3048."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3049"
+   ],
+   "expect": "0x09fb6EF79ea3FC18BB190eBA9CBA75D593358717",
+   "note": "SiloConfig of market 3049."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3050"
+   ],
+   "expect": "0xd1272E311842c9B354aC293cB066DE91C9742880",
+   "note": "SiloConfig of market 3050."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3051"
+   ],
+   "expect": "0x82289E933c52DE22dE0BB9EbDfbe978b738188b2",
+   "note": "SiloConfig of market 3051."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3052"
+   ],
+   "expect": "0x3Ca15faE563598228CeC176513d9877561cE1cb8",
+   "note": "SiloConfig of market 3052."
+  },
+  {
+   "kind": "call",
+   "contract": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "method": "idToSiloConfig",
+   "args": [
+    "3053"
+   ],
+   "expect": "0x343b64A86dc256e5C356421A0a0cE3fa2C5A40DB",
+   "note": "SiloConfig of market 3053."
+  }
+ ],
+ "instanceEnumerations": [
+  {
+   "id": "silo-configs",
+   "note": "SiloFactory 0x1dab4a310447185144467076b116dac7aec3b48f idToSiloConfig(3001..3053) at the pinned block (getNextSiloId() = 3054); each read is a two-provider extraRead of this build.",
+   "list": {
+    "static": [
+     "0x273C6757ccC156cf6886F46D6F620EB02A22B4bf",
+     "0x762DDdcFD468c91E3B672f35A87b6cDAA52a0e71",
+     "0x74b21D458b9D5CF59f4b4E10A2E829C221670EE3",
+     "0x1857A92daA1C4d4C331F7e510182B53482798072",
+     "0x4DE77A375473179e078B69fDa1A710fb1176E70f",
+     "0xDeF915d7B4E11D469388d048a1A25C8a85d61b3C",
+     "0xA82f02b1d60805E1a4405fFbc9008EB878052C48",
+     "0x104B1CfA0248Cc97811d37562E0044B39bB55217",
+     "0x18B178B50F1fFd3dC7855C893a4e1Ac618F9B76A",
+     "0x1Af7a388E92a084Cb25Ba1685a1dF4006986BE98",
+     "0x493558E4201bDe0a4b2d4C1E0234a3d88D4CDAd8",
+     "0x624B94EC5D863bFaAE5938C7381DCD9C9bB25E3a",
+     "0xA64c7FE1FA7e5dA01d765b346126ff7c068EEa91",
+     "0xE8b89384d636A37487070C9A6869C0960B13cF72",
+     "0x1D7fF9d2BA39a2ECd619AaD40ba920bE872F9A87",
+     "0xCB1d6efDA5542e82ade1571A096e51DF3B12E76b",
+     "0xD17DF50549491712320D7874C3C9B9E4954aaf82",
+     "0xc4a51929542E196F39cad90F24003F9bee9f920b",
+     "0x781cDF4235de2166d5C451280E617BC1142DfAe4",
+     "0x3D554F79d82826A5440b910480299C4235D70C86",
+     "0xEb09584f2Bd3FB2C1cA4D1748cF314A14bA0Cd6f",
+     "0xb61AD7976c49F1Fd651d183491f5e2a28d7Ece17",
+     "0x7C9b554eF06E56bBA7e4bE4DDCc920b1F4819A97",
+     "0x49248Bfa7fBB08cb7AD559287c07052428970461",
+     "0xe02cCFAaC970365E47628770C6BC94Be46aC6323",
+     "0xC329c205d350F1b17AaCd696072EbAe4a100EA73",
+     "0x837679fbad7a9810D252d71800FE2f742FbeB37f",
+     "0xf1496Cee66d09a4866b44C0C5a11d1892Bc6BE7f",
+     "0x03C34bdaeeF79C201DEab697D46437809B12f147",
+     "0x7222b98c4DaFaf38771A6E93De9cBa05B3DC0b96",
+     "0xb373c5295Db1a30A0fB4d436f800261BFdf02983",
+     "0xfF5313509F25065877093bCBAA7110789D47476a",
+     "0x87E9716F71DAe4638dA5a9B9C21aF9081aB18000",
+     "0xDDeD9b1CFcF7B7C54BFD869C1c683fF05f425266",
+     "0x05152941145B43B4c3c2Bd8F3dA3a5E0DCe98b55",
+     "0xcCE169aff97665D840974d372a8952ABed0F15b2",
+     "0x1C41EED11325bbC3180CA797719A7cBEC53ecA46",
+     "0xdc08753Fa0482817c090C737aeb6969ACc461834",
+     "0x1a240090BA8Eef26B697D5896Ee3677A5d02d9Ac",
+     "0x3bB38bCc8Cd7cbe36e89defea6AcA9EdE10D0986",
+     "0x51B26191C9Ca44887798246E7f449442D5a5D188",
+     "0xF55565fb833067Ecc67780dD43aa610FfBa7C7d4",
+     "0x3092Ecf1508b882BA3d1B8D25F36F6B2518556FA",
+     "0x2d5138fB3688e04a2242D3E696309263613aC9C7",
+     "0xe7A781B1B84e4Df74Ea50437b58820922ce81b37",
+     "0x37Ba0c1207c395475beE22CfD38BA1444Cf4ce41",
+     "0xfB5f03eC775BCe93396622e208009Ef2dC4E46b4",
+     "0x5749F03d78eEa81E7d7522c8CA621Fb55bAAC6B5",
+     "0x09fb6EF79ea3FC18BB190eBA9CBA75D593358717",
+     "0xd1272E311842c9B354aC293cB066DE91C9742880",
+     "0x82289E933c52DE22dE0BB9EbDfbe978b738188b2",
+     "0x3Ca15faE563598228CeC176513d9877561cE1cb8",
+     "0x343b64A86dc256e5C356421A0a0cE3fa2C5A40DB"
+    ],
+    "source": "SiloFactory.idToSiloConfig(id) for id 3001..3053 at block 26,392,435 (extraReads of pinned-state-silo-2026-12-09.json)"
+   },
+   "compare": "outside-immutables"
+  }
+ ],
+ "eip1167Clones": [
+  {
+   "address": "0x013113da8d9a9c203e82d340b42bac09657e376a",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x013238b5375182c5a88a668199f5b86d0fd37959",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x0135fec9ac06f509d8d693b7a49a41a18a328273",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x01cbe4a6bf0dbe0f4c66c5b2e87d7bcdcb6b32bb",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x01fda7bea40aefc5295827d35da205f2044cc786",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x01fe82fdecef70aec4e9e5f6dd384615fb796bfe",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x0242b962a05fa0c4b3a5b8520c086f496e78791f",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x02bd4cc28111658e980aa7539b289a333923a824",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x02ddc853a49a7299156b2a7d3d20db17d13eb926",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x05a42199b3fb67ce838f83b9a5d85ff17362a167",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x05aaf0f3adf65583d05bfe624358fd7524b1846a",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x05e46c0117f2aa62a52f093fc41ce314a5bde0a6",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x0637151cce8bccf7c98e2ac3e2fc0ecd42214afa",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x0661ed4b2b413d1d09a41247c078378e0a4f74fe",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x0742f7afcafa4ad3a7f296635de610f6cad67c99",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x07688569277ec3a24d2a7d0d470a866a7cbf5817",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x0785d2ad80b0f41cc958261e802fb1b965ce688a",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x07cd8f02f486f2b8d22b08474f8fd37b2dd7a1a2",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x0859419c9ad2345b43bbe027e48f14be98615033",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x08bd5ba7d14160f88ea1e684f2c815fcab96858c",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x096fa5740dbd3e73a6c8ff67c6c8f2e06d9904fd",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x09ce00fab05c39a4cc74023cda3b6a6f6ebef396",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x0a155265efd30029054435d14b508d962275a468",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x0b95577ead43444c7d581d2f3ca791a87eb72aa7",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x0c98d990519aef5021a191bef65c2f76d64ed5c8",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x0e52826d43d078b545b6e05ba3444c5494e7390c",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x0e6e3fae0413e8286aa129d1fde2fe0ea94d03dd",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x0fd70f28e116480c779d1cd6f9883cc589097281",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x10033b25700df8ff01c5e4384e246406311a6e16",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x102f9d13ad5bd69895a104638b24d6e7d4c175e4",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x11ada893795a0d25d850d29da9c4d61d171a6d0f",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x124362c1c2625ddbb110525b6328b8a4559f897c",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x12a7582e77e60bfc7087dcdbba73882bf4c2566a",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x130f215269eff623adda5da48c42e36c96be6463",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x135ea75b3d3e4ee048f9c267194dcb1c72b98820",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x13f887fb0e73cc11b838c6bbfbc61ea51d29485d",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x14f214969033f084cd5857c06eb90c7f80292885",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x152a55e5580428f30994401e7f4f59f49bfff6ec",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x1572960536882bff95c07a5f6f7ca2049472784a",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x16814460c9b5bea37eded2e97d2f03bf323bf5c4",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x16f8255938aee2cd0f58b0caa94b2743610b689e",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x174d157251ac4be301a3c538a78bab2fb3dcb6b7",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x18ad31c80cf304de7cf8c79450a5983eeb786962",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x19bddf6562f9adde2ac8a2fb5b96335a9c3c803b",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x1a39bf64adaebfd2af9b064c23614e1ad03afd47",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x1bc2b17bf52bdd10e9c012c29074b94353b4b956",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x1c704d7836d7b0f4e9068f55a8a0fa513c74ab36",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x1c82f20f5edfb9251976a74b33869006b291cb18",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x1d2be735c2b329c79c9576168508b2d87ade9404",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x1d735e653cd510d2945a618078d8746083ac922f",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x1dc60dec3913f3999ad392a9509503c51866632e",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x1dd8e8578eaa71b01151ce8b104c2db499e871c2",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x1eb9e08f69a7ec9758f084092edc25a45a2e041d",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x1f8a302becf834906b62001fd870d87ee5f0ff50",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x1fa2bf655277f86d11b265775bd4876e33603c07",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x20089dd2ce46cbb5f9df5156f3f240579a47946a",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x21c0260feeb3d1664e73a2ab3126b30cffd30a0a",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x224b85e581fb6eaf11329c3ab4eac2d747a0ef39",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x22c55192dc97411706c23a447a52f29dba6d2169",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x22da8f77b724bfe36a2d2451f6bcd91bec7d2ed8",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x233892864a0f3566ff1981c639b7acec3a00a1d1",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x241d02b0fc3250c0f15238ed05c0a1b68bf469ce",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x258744591c8014a828d6276a293e7aaa3d99e42b",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x25d1fee3cb7dd21058a7ad1dddd1e310d1cc904d",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x25d81ac91074d40e34888e5bdef151be3bdb9755",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x263e3d6d90c5ddd2dd657b149db739d232affabe",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x265ef0f0b4ce66cf9aa1579251129e6bd9dc5a2e",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x271431d25133b08c2becb8b01ec81dbb528d7673",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x274258eab9333971adbeffa61c1f5d2c8e56ce17",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x274ac103b2264f62b569033b3d4fcfeb3b087870",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x278271d18c574edb1385dc43863d83a5149be183",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x2783c0a7a7beba562029eb806b64dc9389f0c819",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x296d519df9afe04a524387c732de0c2e14ef8629",
+   "implementation": "0x1982f512ab107aa2e3fedabbdd744972a4e18fa5"
+  },
+  {
+   "address": "0x2ba05452ff4a807fc8616ad24fcf83ee0503e41d",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x2e49a816d5fcd0c54bb470f1d91d752baf0adbf0",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x2e624ce4eff313f1778456135ba6dc45991782a7",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x2fa952baae1653a3b593a4fbae9758664ceb6e0e",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x2fc879c45e06fc9c867762073b5e441166503fea",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x2fffd8ff0a3d94003ae0f43d1ddd3e2de2a5943b",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x30ecc160200a7f3bb0e35c888e150d761bf82f91",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x313d2aa5f3473c2796f4d295084331b6675d44c6",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x31ac28a9da6ec52fcfec6bba5e5848fbd27aac6b",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x32e9a473f2700467d03e22c09d5229202415b5db",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x3314afc9a584ebe20f5e957183f3fa5c6912a075",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x333a2cbeec45156863a967fec5be4cf23727e5c0",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x33557fada7e00ebcc015981b5781e682e6e7ee80",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x33954ea15a3aaca19f8942dff603cbf55d10871b",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x33e0294d90b5087dd451e44cea6054da25a237e3",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x3434478110e4bf508b3c94679313eab14dea32e4",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x345e28626286fc992387ad85cffe11e0a38db375",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x35bf8af482265f996529289aa8fed369c84b4939",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x35fd9fe76407c287441ceac00616d9e4f10d07c9",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x39145865a4b7fc7f1a1767a403ed242f120f6349",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x3b04c3a17cefd2d4b6edf07c8b095b94dcc53d8e",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x3b6400206627547bda3628e6720c46d4261ac890",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x3bc7e4ee63e1f3827d88dad3eafa6009cc6558ac",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x3bed9f60963b9afbc56ff925cd3549baf12cd271",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x3c4eb5986da245922be8af2bfa5854eaa24166b4",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x3db150d862a8df0d880f27842162dea6cff04041",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x3dc4e4782435ce16762c5ade97056506debb4499",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x3f6aa4f32daabef901e79e6c9d26a2febe59895f",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x3fba9b9040433d08fc2a27b301bafdf7d81df12e",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x3ff9848b8a9bcc8b28ffe2b6dd16cac0b91790a2",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x40088e92d9c6fca86acd7f00f6b66269cd5fb428",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x40b4ece7a335820d6b2b2e6dc3f3003393c413ce",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x41d340dcad8ebdfeaafc86859ae1b905ffcfddb6",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x434065c0ccab0920c03a86c75e129d37443d9fa6",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x43cc8dd788e8f7d9d8d220ac9e6991446062574c",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x45ed57b5f7994f23f2d02003a3c70f4a06fc550d",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x4635b77e0fa2272cb4d75e5c618934bcb6eed019",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x4653e22c8eca2c32c1678e9e8863671ce34eefa6",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x466ab2a4736832099a59342fd263ee1478a227d1",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x483dd8f144bb1981bb0dd37c81bc0d2f96ab518d",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x49782c1b6f4aaf0a164048eca9d34b4e07684b1a",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x4a379f6f05f8f6caa28a8f5f5a9855d24032e22d",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x4aa2858cf7380b5c8a6d6169c7e4af2887bb8b64",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x4b713f5bc64b62c5acde348bd01d592dd017c1da",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x4b8d2ce788ebbf470fe0b7c47dd3b35e81f238c7",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x4d31b1249c0451a60b054bbfeb1871dda1aacc53",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x4e7fdac7b196c37cb41aee314d2bd8a3093f5d83",
+   "implementation": "0xb4d9b6f2b0423921beb72e33274fee925689a11e"
+  },
+  {
+   "address": "0x4f6340749c1e888cdba3a8cb1cdd49b7e65c1e88",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x4fa2073bfe5c25500920cf9d3c745a40bd176bc7",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x50a8bc871836e690d1b78296ea348e0393072be7",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x51f1a9a5d846486e64bbb8f4f375464f9bafe83b",
+   "implementation": "0xb4d9b6f2b0423921beb72e33274fee925689a11e"
+  },
+  {
+   "address": "0x522a7fc2bbf417e4a392446faacd51b7d5ea67bb",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x523fddb75451fb1442804f456e3826f18e86f533",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x52e7913af4d75ec4960813f6c75ba700fe0b96ae",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x52f234883ad83577a2b811571d0ddd94a4e5c65e",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x55ae6511978c85ab25330f48e2687e29cfeda772",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x55e40cfae3bc73c2ae64b387458f07eb591f986e",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x55f91f0b85c9871865e6081dd104ab382e821cf1",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x569e5fd33c1d869c5290101a8bc66a389c869256",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x56d34b66207c16a70f7b51fc6d60c99784a87718",
+   "implementation": "0x1982f512ab107aa2e3fedabbdd744972a4e18fa5"
+  },
+  {
+   "address": "0x5715c02257caa0511c93e8463fb7b2c9330cc8af",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x571c75af6eed9eac1e49a1d23ace054fc73370a2",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x57812a4ceaaaa9a6e0f5fe97b79160aa76c1899d",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x597416e4d3c824ead2fd84194e070e9473cba4bc",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x5a226ce68a59fd385f528d0242261362fc0f09db",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x5b1c372f0adeb4cca7ed441196f2c62a05742df3",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x5b81abd5b7765415586834c496033e5c5007869e",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x5ba875cf7806dafd4bbd0d4854f222a9841f6ed0",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x5d0d1ce3a287a5cee5e9d5a90ff7dca34812ae77",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x5d85f128987bc0f0e8c0201cc4572935decfb756",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x5d8d536947396732925ef126f4d6595b71071c67",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x5e598b8bb828d157c86237a5b5d61c124acb3491",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x5f2cb6d8b370857b4663aea9202608e48dc79bc8",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x5f6305bb2e46a76a303163b952fc65c07208e09e",
+   "implementation": "0xd168c3ce05f0b3a157634ad729ee2d858736f10e"
+  },
+  {
+   "address": "0x60d14e732693537f7224e8427288c7bb76bccb11",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x611b4bf9f09d660cfcbe220b514692a9066c76dc",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x619814016490e19ea3d6a1a34f60462c76c4bf32",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x619bb99f1d07e9ebca2494a7d1dee6127531459a",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x626e556738ea9c741c104f045e10cfce290e206f",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x62c5def9c25bc96123bc881ba57c3afcac56bc1b",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x637658f3b03286e05e9014998a0053853bac0a5a",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x63e51a3919e5d41c12fe0acb55b6aa24c1310894",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x6557b391994b773ffe478dde28e8223e170ae1d0",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x65b46970746f95afb8f05b38f918057a0525e170",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x664b3f28d913466e21e851092037c5e1d2e73393",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x68f43626af78188b06dc08a99f653de390bb6563",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x699ea654bc04a6cc9545967c38367e09168de739",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x6a1612a7e4e047d78a920f2c7ce3c01030c5d019",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x6b1baba25168171b229aed897447afbce51c0780",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x6bb1cd30322c5941d4b2bfab33bbb634965d0572",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x6c56e120145b52d9cbb83409e71a18322be789e0",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x6d0554d60684e237814a919d0bc6e71f31ccb85c",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x6d0a4e8abb0906ce096c7f71a8666a75737f4cc5",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x6d5b3ab15e72750a8143f01c923e9d5f7be7d58b",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x6e282d07a6692c08511e223370b5d50d23dc9471",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x6e8dc0de33f583b571eab70249eb43fa41e85e0a",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x6fa30d6f49618738bc1ea3a262c67d8108ead8fe",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x6fd87e10325428668c08fbbd15593763de58fe1c",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x70677ec9d71d7952db6f2c0599904bea8b9d15a5",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x712d3c599f4a0be4ad86d087d9e4190f87b8ea91",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x712d8678fff70df86d15109eb4577502594be417",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x71fdff1eea56911532ce8049982532df5dc07ffe",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x7288fe20ba7595ce4f985f25a61e7aa304f8a8c3",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x7448798c55c24b1fdc4b2a159750c261ba12bfc9",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x745fc87c6eb5f9243fa80ab1c5c4b864a08dd7b9",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x74c2cfc65b98303d6957a460bf151e1f1606bc48",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x759c421e4f3da792e74503f5e808b1c9ec957a26",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x77d96c52263c7ac657080a275296d059d813372d",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x78b6c57a5cce14e7a9218f731c0f1f8918c834c1",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x78ef40aa2c8db0185ba692fc517f656f631fd4ab",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x794bb768a483241215a34c512877b907a62c80f7",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x7ac15eb0b6434b67943597977d7eba3837a52001",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x7ad55e5a320fa51ce3163c15662fdb54cf0a471a",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x7aef054bc3673e5bc2e659e2c97ab6903021a291",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x7aff303eabb6dc50ca53e21db313a039794d7242",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x7b0bba2e11123d2fc65a456e5a7bc4a663a27ea6",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x7b69f2f78d30dbade80ad155a89be367cb1c9503",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x7b6c0561c8b18f6ba9459040440696afce8fded2",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x7bb32b5114f5f1cc96906823aadbd56b04f2a84c",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x7d4e90342733b339141ad8c7abc7dbf2b9e18de8",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x7e6477583ddc8ba880858f2b3994a733ace3a2c2",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x7e675bf8166d872ffd63ae0c677e156b242ae4a4",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x7f590fe26dcaef0adb3bbfa5eee0b432874801b0",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x7feb11cccc4305f527e5aa274c2269f583e50f09",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x80435e631f39bdb1120e45f2998fbda1247646c0",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x809ad6314b9f45a7cf3aee6a9bfb75cd66624607",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x81dfa3fc1ba73f83624414f4250ab155b97e95a0",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x824b2f1bdbdda1ae2b8ec9d4f9ebff5abafbf5d8",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x82db0debbe21735e416f1d4ddc64f2ff5a618a78",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x83575bbfa7a7b9ec34bbd89353a87da31cdd951e",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x83d7df24c4105836f3e27ccb820ed142bf54d22f",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x83f439a928852098e5fe2a7abaaff2238bd51067",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x848b59bc0f87ce48361f21bee26da83424dca048",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x85abbe70e5758951da859177ace8d843594902db",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x88d3a5f9708640331741c5e97525316d501d63a1",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x893de44828ed8e0ed31aa6e0110d11167c836608",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x89510219b8d5478b7156601859f5d878d1a8d7a3",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x89fcac6be91a8502fc8771f3d4d2c4307f384fff",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x8a26fbaa8b078623bbe1d3b56d8354700da20de1",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x8b3f7dc8f76e0883c24daaaf7a4da43212c116f4",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x8c6564ad2f1728a0e024dbdbfe8108680b909008",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x8ccfb1ae541abaf31b5753a3e0c27f45ea3f2237",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x8cd0261e05259a411605366197508cbfbaee7fb3",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x8cec1ff9f78683f1d20d323e1919881476d7d343",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x8d0cac091a83952c36010478c7968b37c2d36622",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x8ddf8df2cf2f4624339d2984c383a392e3a78f9e",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x8df201f7e04932fc3d27765716beaf517d201937",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x8e17e52fdf66118a7ce6f110ee370b53cc849965",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x8e68ce0d92e66150362da496ee7f6e2195c8f1b9",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x8ef75af027f382b6e0b4241f6ea0057d3f257cc5",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x8f0d78cd39668e4705a94f40bf8034df745f8898",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x8f392fe2c33b11f3668235994de0ccfd487e5282",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x8f52e3200455ed042ed8ee2c41e053877e435bfb",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x8facfb8049c5607dc8973f28e5a140004a2a3373",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x904479322c10934f0a8b93db9aeab9d19c0a9f25",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x90efc59cf12127f8f8f6e0ab62216ebb52e0bcea",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x9197e01a60ee5d9ab28248938674be5b51558867",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x924e17e33830f0e1db83c621085f8ebfb67ebd75",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x934dc382d20d7852705aa0bb8f19e22c5fbc4a86",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x94f0e770c92d700db90b162028968775271e984b",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x94f998df72290f04c467acee4f886b917cf2e56c",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0x950cd5189e53d8999e65af377309d9000b717407",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x9608beadc33c02fea238e775a82ba2ccf0d2f687",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x96c1250f4603521cb6de0155e188a3c989e43704",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x9734caa0a4fde12c4d841402057ed8569d713537",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x97b4edbbda443da67f2815bef44620dcc8e60fc2",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0x97b5e0c7238af6c4443f1a331ba02e7b8bd04e46",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0x983d9a5527d6eb92603e125b1ecc59190e380c8a",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x98d577860fc2d1cc9847d9e262799422ac2006c8",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x9a7cd55e411686712c84051131c702b27d3e3ae8",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0x9b364f22e219c20c36bc7ff227ccb13781d98e5a",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x9b6ea535f5999c5ebad42cd16dc5ba440b25a0b3",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x9c164a8fe1900dfdb6f72ce88e91e4c76ea23bcb",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x9c1743be0e242a03bad6a73b4c361502c0e23695",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x9c5709dffefa4651b79820a17f7e25fd42d93481",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x9c9373b7590394c09bf98a74ffe5eb240e34058d",
+   "implementation": "0xf53b6fffb6adb0facb9e4cc199dceedd0ab971ab"
+  },
+  {
+   "address": "0x9c9f0d5059004dc9650c76cb76ab7e18c5c0a45c",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x9caa13677659c1e8cbac19779bad42e8fdcc215d",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x9d1b81589054ecd65a2744cc095857c01f7f49fd",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x9d6c9830d8239dafdea9c31447a13186a5ed3b75",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x9d9316cadbf001fa55f8d04a2d518f396fff2762",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x9d9b89f6c58ac273e41982ada746fcafdbbba581",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0x9e2371b254d55a3ab8643b64c3102e5a39bc75d2",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0x9fb957c8616f4dc3e69814146ef485ee981ed757",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0x9fe889b75527d85e29dca1d527910961614e73c3",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xa05574ca92394094f57fd77f9fb754bbfe52a815",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0xa0c6a2b907e389b784bafa02069c2764a52bdefe",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xa0d50a3a06e7183179d7fc96851a6658e9cb91fc",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xa189ad3e3953c8b0646e35a32c7832ed32758ff9",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xa394d5e9e30350f8b57fe22682a5912d5ffb92a8",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xa57de36fe33020c76c494a79eb43ab8e8c699873",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xa5ba2f4317c3a4d848d0ba031b0a86a6ea549815",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xa6a06c435e2402778477e67943042ef2cb47cadc",
+   "implementation": "0x5bb562685c4eaf975c9a62c7987da0a4732e022f"
+  },
+  {
+   "address": "0xa6b1adaad0b504be1f1949da02412bb73c20dd0d",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xa7a0080ed53221c547e2293dd1a0e50421d53a18",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xa7acba6c7e904cb6ac60eb46279121a7a6a0d5c9",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xa7cd3a4a4feb19c9839f8013e995bca66c4ed932",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xa8008333b490d07170c95104b1380389e6198280",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xa83dcea1fe87c6d7354a83ca4db577f86b39a9c8",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xa930f27ad7a4dd796ccb0121b1e5b957beb857eb",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xa9bc92b33dc0887074a563b136505fd379b699a1",
+   "implementation": "0x5bb562685c4eaf975c9a62c7987da0a4732e022f"
+  },
+  {
+   "address": "0xabc8279757bb8676c5ec712db6415278c9c12980",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xac7bb50615fbeeff6e7eb8f357d52f83cb980634",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xacd2b7c6bca27b2f1d4263f8753445e4ba5da774",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xae88efdd74f6b5cef7d4e2dab396db0583ea93e9",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xaee2cb5b70d988c490ba104e0b18f8c4362be450",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xaefb386f37c67437c549dc0c8de8bea2b1926da2",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xaf051fd697724a3ffab9fdca57fe6ca482cbd8fb",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xafbccda8b678760755defa3737552763075050b6",
+   "implementation": "0xc77d7de053dc9843cfaffaa45f2f294b0dcb05aa"
+  },
+  {
+   "address": "0xb05ad3d9bef249b5cc9e5dbd35556a11ff8c69cb",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xb196fd972cf4b78a2046b39197bd706bbb61e30c",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xb1baee0d5a2795f4e423b78b1271799448bd8956",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xb3baefaf242bb71dfaeac4896b3ad83d38c9702f",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xb3d596c46ef7192e79b90e1eedabba7bb3a6ac75",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xb55ea2be2cd3bd2aa6e284b3c0f0c2489e984479",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xb5ccb475b83d2d9d8df526248be547d5ad9934d3",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xb68e21a53f337f5a921e66b234fd953e9141f2a6",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xb6e4e3f66ab318ffaeb80485ea69e81ac27f5b0d",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xb6e5cd3d1af875065a00d624b07d73490ec4f5fd",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xb723b2bded5ee36a9680adf0a475a6884792f416",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xb75348742d93b061b0ffd81e5c03dd334c523559",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xb8a7674a28e1f9d6ce9e5c278b095a3d4e97a166",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0xb8fd9530d8c06b31b0463538b41e723af5deb8f6",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xb93eb06e816e586f2ddb3b0c69031c1a52a55223",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xb943452fef0ba5a87ccce9e46c8b4d9a66b816f0",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xbb0987c90032520d25a6e1b671f5411b0617684d",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xbb495fde0ad0c14ff063e808f43e6de12af34380",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xbba4faa64b9688e9e353fcf04aa2cd1c9810d363",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xbbd00ba06524ff7ff3f0d8a8a1307c1760106746",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xbc521de45cc31d8bf3a6424d74ce252f1a2643d5",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xbd0fd76cb0f0e2a13260e4513e3c515fae1bf9d6",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xbf54c640f741d1e0019b85114316199cd681dcbd",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xbf9e199c0e882df62641e287b740e9b83079f553",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xc081561c14ea40e8e4ea0a8b97a76e09b2b7bf3f",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xc1c9f5691fbb24b316f2e1ad8654384f7fd275f9",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xc1dbb3a4d6b0cc8463696147037d28c02eed4134",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0xc1e80c07e8dd43bb83ced5eccec98eda65639992",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xc21f1c25fc6fa5b86618c5786d58997621804cbe",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xc256b2adba2f06f6f65322e8ded018934411fd5a",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xc2b4316331303bf31fee9854709271851099138e",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xc3433020601f33b7d224c62b063365cb99c8f4aa",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xc41993c2c34c1c38ff54496dc10c1d2db0772947",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xc586b4d26ac021d926b114ae040ccd51499f7283",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xc6384ae943d56ddbef6f44f35abf0f522d8ac212",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xc6654c89d67b46a0f0207a0f42bb8db8897a76e1",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xc6a55b366266119911a0388e33fe682fe6140b2c",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xc7933c2ac196f8c59e3703f326b5f443210664b6",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xc7ea7a35a48b7c96cb5787f2b89a14d61ba15cc0",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xc7f3cc64a11f0b68540a1875256a9a1c76f8040d",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xc963656c56804a01fdd44abedbc0725bc52b034a",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0xc9ffcd0c340f8c4e46423a8b6694b0f51d772bc4",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xcae92adcfe4129b3dd57bfca124a4c9e095d768d",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xcbc117a197a05345375595c7ad6015b0b3f4b16a",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xccc99923e896768b22d6e41c917b7320c6e09653",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xccdd04e036661b9d0775ed8fb1f1ed6dd8484c62",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xccdf3f52d97f71d468e592730300212f827901ab",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xcd126c3fc5e891d0455d679f32ee3ec3d3718686",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xcd7fa4e0833cbc49940370d8e4964b549b4e4cfc",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xce4a79ffccb3ea4c59d936ecee4b065091be5289",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xce6462d47fb1b00a028a456837822446997a5ca7",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xcf0162d94a10bd1e8d41d0f1bed2b7a76cd8f999",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xcf09aeb65f77be4399b0e572e0d7db12d229dfc4",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xcf0c835e75ac42b6dd07223786fb32f110490602",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xcf4f52cd7d98ea160f9c9d3b14afc9c7f3da7f30",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xcf9376b1a62a3e31466fe14f1bfb22b70465643e",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xcfcfe2a1b62f6ccd058191ac1c85961466685105",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xcff3611ce273f8d0380bda8cff712d8dca12c4eb",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xd08d3916a48cfc0b805b0796d1d89677031da12e",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xd0ef4017b3e04d4ae6c6c789309d89855f9e9ae0",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xd14f0db69273356b94425dea72528f1797b7447d",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xd294a37a72bac84dfe3548c3e5cbd64e6db704f5",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xd31065d3170fc9da43c4b825ab31c51ef9c08572",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xd317aa419eee3e200b7662bb3b676cf5539a9b91",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0xd3a606faf3df5377913a4fbe0b95325bfea5bf58",
+   "implementation": "0xf53b6fffb6adb0facb9e4cc199dceedd0ab971ab"
+  },
+  {
+   "address": "0xd42adf85474d51cafc3053498d239d27dde4362f",
+   "implementation": "0x28459d11c56353c993347b2db964d620cfede5ca"
+  },
+  {
+   "address": "0xd4c1fa30481d986c903167d39a561cf80a86b65d",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xd4f7d4f6ea6dfa0343f720898320f28f3c085824",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0xd5d149bbcf3ce01274f805966fbba5a1b8a6ef74",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xd6abd702d1b440d67c701a97f5c58936dfdff7f7",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xd6d9bc087614d198d99b3a6e3368d222cca7d983",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xd6e8711290797aae163d27c4ae9b8705626d1de4",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xd701d0c0d798873db4ba046d941678aac7006f72",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xd796071dc7f9418c1004545bb830429a359c34eb",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xd7be9ee4c0704aff8486f28428a9fde6210b1c22",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xd86512ac61256cb0f700d9db1582e7fcfdb6ba69",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xd882dcfcd36d6cc41df83595db30f73ec30fb755",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xd8a678b13191eb748211a8d6253dc25e81d0df35",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xd8dc8a92f71209223ae6015af8b40f947c5b4eb9",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xd9165b9c3067bb7337043e473f848e7200849a8d",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xd9eae3a83013442585191f86be96f889f253a194",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xda010c2cca1c2f99d05479e33f5e2a03bbb30089",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xda91b60783bcac95a95ba50feadd8ac3bff9e35a",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xdab53ce5bc383a7eea219cd775599522cb3a868c",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xdaf9920170978ce080763ddaeb4c4353d4cef10c",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xdb5023041b097d6139ab53503a5cd2724d7e0d00",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xdc74b19efeea0ad2ad9441e2b5742ab333753f94",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xdd7771c92742cc38b11a6d733951912aa716ea1f",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xddb4f286b6747bd13e72221db253fa9cb72aed45",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0xddff29efa7de4e6935031d7b4fdb6c26317f7dd6",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xde0d03ced19f7a651b4ffebec336340848388476",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xde173bdd7ba9bec1b1918a1755f57f081b867a6d",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xde463ce9c9e60e48d6995f7ed5b15c749ac07075",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xdf63dd9f1ccc86cd69445fc2518c4796a491ef5c",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xdf82dcca520a159b0d570e9499273eff54e368d3",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xdfae0124a3a1bcd192408bfec0c0e9327f116857",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xdfb6fc59382595958e40fee8ebbdc85eb14ea9b1",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xdff0ad2c0858474f27af9300e83760afa82ee59c",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xe1a4036f6b5333f6b36541f12f2931081cca0452",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xe1d0e149ef86ac22248f5709758a16615a73ba04",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xe23d5ea589ce585a793f97c48fa31c0ed6eca0f2",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xe31354ab6c7dcab50332ecc6f580d58f056ababc",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xe3ad0898f465536be0132f3b69573ac7eb4f262f",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xe457d463838d40cf8ffb760941d5c327e5756daa",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xe460924c4233482373281ff8b6c193c794fde565",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xe487267af7a5365c1e1faf3334265f61dfcca076",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xe48ba2de3659d51b93a3031741c578162614c681",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xe5b46c67975ab024e08fe3bc1bec4204f27fd169",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xe5c987916a427be10bb5906b97985608f236e7ff",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xe67fede1e09308346426da2657aa80c4a1da5766",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xe6b10e58f4093223765e119f5062429a05f34fc7",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xe758031fbd676b751fe2082eb2c80a82955b1b5e",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xe7ed4a2282e220064f9c22c40f88951612d13129",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xe8605b36f59b3dd953655ad6177affff31550216",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xe88589a376e217f0f6c94975313b40a491d65eb5",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xe8b5d7fa42bf186e6cb7c97bd10a44f4e9852fd8",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xe94ee87f2a44664017148d699635ed63e507b863",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xea40bd8680f5ac5cd13e186fa712ae4a7bf2db5c",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xea728eefb9a0ee928b474eae1a1a785b28028612",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xeb0c0d0be8a823d8b374f46858cf34028a8e7a3f",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0xeb68a7f0dc889b4729494e40bc0bf87ccc579760",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xec036351b605c2fe861b3df6235d7d3bd94f745e",
+   "implementation": "0x28459d11c56353c993347b2db964d620cfede5ca"
+  },
+  {
+   "address": "0xec9ff453634f29729083ae11e87dcba39f7ddaa2",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xecb7d114d0322f239f83486662c8c942efbff049",
+   "implementation": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b"
+  },
+  {
+   "address": "0xed2ad58ddf4e4b0e6d7d606d40d617d3c9a9d7c3",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xee106eab992a20ffb2d020b442d5aebdbc2f2b8a",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xef051efdc9d6517ea88a823ebecfbecdeb2f7db9",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xef4df252f0041695bdf0554ab9c94545ca50295e",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xef641a74f19af7c2efef0d64fd6508b976350a5d",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xef8f633e821cfaa8f60e158f35a7cf01db736c9d",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xefac6e1c6c5858687319099f30a032201b2a6cf4",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xf08bb5c76fa6c054b9cc4d78656ff58516f09b7f",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xf0aecde5cdd5a051a6e97c0cd16f5b839f7db4f4",
+   "implementation": "0xd168c3ce05f0b3a157634ad729ee2d858736f10e"
+  },
+  {
+   "address": "0xf219f8e175a66e24ccc342836b545dac76e1b5c7",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xf26480310da0225e4301bf273a765213daaa8072",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xf2cf6cc636026b289255df3bba69a5b58d97ce2d",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xf458a97d3f443c7d43b663beb9bb362f56506da3",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0xf467de3d37b222e89ed35bb29fee564e0b954f06",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xf52fd292494aea70868b110ece337c404e0c28e6",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xf5d9a9e07b8310456713427812dc403ad20affad",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xf6be1c4a59859d3228da737239fed7bcb46cbe8f",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0xf6dfa308d7030be2fe994dc3685cb25316f7233a",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xf803d8ec11512db7cf34d420e31ded5a51329f6c",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xf82c626e99c68e7af81f4e6afc8cd25ca13702db",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xf88aca9a5691592498ddb45df2859193a6be207e",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xf8d04e08a76d911ad99b282381a0f5dfefca59ad",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xf9c5c99b326a8cccfc2882676f7a6d5491cf83e9",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xfa8f5f4925f52634c90f291124726255b0f01867",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xfb66e84865054bb6c18fe42b8bf81bc2ba3b5d3a",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xfbd33de84444a35ce2c9f239571d52e9dc1a6b34",
+   "implementation": "0xda39759b7a4fc66bb86c34103f9903253e330b85"
+  },
+  {
+   "address": "0xfbdd120de71bf11ee1571084029f9dc17f1be30b",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xfc0ab120bd7b26da7d64b5e4de23599c257b3966",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xfc56fb7def13658abd854b279175d64e067a1597",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xfc82fedd6df7b5d79a5c85eb491a2db2af0340bb",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xfc895276de85cbbf92ebc8514f53e88aa2ab5d47",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xfccceb4e07eba5ddabb93599e61987bf52858b17",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xfd2edb299ff1005fa05216a42745562cb2def87b",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xfda109d1111514b44f0e6331a18e13d627d86a9c",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xfdd60b3060bb641b3956351a5be744c460266ea7",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xfe06c860625034a6f610c23fc4babf76d38f1450",
+   "implementation": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab"
+  },
+  {
+   "address": "0xfe2b129aec31854eadd61a7b3f7bcb7827830aaa",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xfe2ebb9fdb404d88349a386b9cdf3c3a41597094",
+   "implementation": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55"
+  },
+  {
+   "address": "0xfe35551ad812d4fd695a69a6c7a962dc130b7c70",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  },
+  {
+   "address": "0xfea7073cc8a1b1f0fabf4ba87167e9960c534b41",
+   "implementation": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710"
+  },
+  {
+   "address": "0xffb349d424696480fac12f195c9d4deb29313942",
+   "implementation": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001"
+  },
+  {
+   "address": "0xffe388a824babbd685e39cb021392ab612f9a8cd",
+   "implementation": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe"
+  }
+ ],
+ "contracts": [
+  {
+   "key": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "address": "0x1dab4a310447185144467076b116dac7aec3b48f",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/SiloFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe",
+   "address": "0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/Silo.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x25a39b66fc3a85d13b3e9143d5095560fa73a6b8",
+   "address": "0x25a39b66fc3a85d13b3e9143d5095560fa73a6b8",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/VirtualTokenPrice.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x2a1ee876ed23d356a7b73b42c1c16a9bcd932bfa",
+   "address": "0x2a1ee876ed23d356a7b73b42c1c16a9bcd932bfa",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/GlobalPause.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x2a3ba33389cedaf9bbc8b00f5f9e8732d805e3e2",
+   "address": "0x2a3ba33389cedaf9bbc8b00f5f9e8732d805e3e2",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/SiloIncentivesControllerFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x39021662ef7679845e6851e38e01912f556a861f",
+   "address": "0x39021662ef7679845e6851e38e01912f556a861f",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/PendlePTToAssetOracleFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x3c9b67d3407929dfa7aca76a83deff7e1df2f668",
+   "address": "0x3c9b67d3407929dfa7aca76a83deff7e1df2f668",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/LiquidationHelper_ODOS.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x4e33a86df2e16803ec463bfff670b236a2514a14",
+   "address": "0x4e33a86df2e16803ec463bfff670b236a2514a14",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/InterestRateModelV2Factory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x504b8ca9c664afe72324388122cabafb72f9269f",
+   "address": "0x504b8ca9c664afe72324388122cabafb72f9269f",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/PendleWrapperLPTToSyOracleFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x57073028155901314e860666a4b3a88b8df88167",
+   "address": "0x57073028155901314e860666a4b3a88b8df88167",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/LeverageUsingSiloFlashloanWithGeneralSwap.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x6870a4403203bc4e1ccb0ebd9eaced8a5e45db5e",
+   "address": "0x6870a4403203bc4e1ccb0ebd9eaced8a5e45db5e",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/SiloHookV3.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x6ac197a9dea6e956e5591fa25ce27848832cfb30",
+   "address": "0x6ac197a9dea6e956e5591fa25ce27848832cfb30",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/OracleScalerFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x7f736f08a1e0fba121f7fae7887be31de7b08a47",
+   "address": "0x7f736f08a1e0fba121f7fae7887be31de7b08a47",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/ERC4626OracleWithUnderlyingFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab",
+   "address": "0x81f55f37361e515c1528ac6a80d90bebf1e503ab",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/ShareProtectedCollateralToken.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x8997884de7a1d7bdd8ad41e618e3c2ea2dc2e043",
+   "address": "0x8997884de7a1d7bdd8ad41e618e3c2ea2dc2e043",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/ManualLiquidationHelper.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x92b70a15283d6b5dd7078cc4085fea8e4b7940df",
+   "address": "0x92b70a15283d6b5dd7078cc4085fea8e4b7940df",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/WstEthToStEthAdapterMainnet.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x931e59f06b83dd3d9a622fd4537989b6c63b9bde",
+   "address": "0x931e59f06b83dd3d9a622fd4537989b6c63b9bde",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/LeverageRouter.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x9673d118c54672ac7b1cbbf2397d6dd4b7e45f07",
+   "address": "0x9673d118c54672ac7b1cbbf2397d6dd4b7e45f07",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/SiloHookV2.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x9e64f0cd206cce2da5de08e7f482d62f57013d0e",
+   "address": "0x9e64f0cd206cce2da5de08e7f482d62f57013d0e",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/PTLinearOracleFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x9ea2867dbb81ddd45d28276f513622988fe21a10",
+   "address": "0x9ea2867dbb81ddd45d28276f513622988fe21a10",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/SiloRouterV2.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xa1bc7c2d9185f10d6d50075faea3c1e20927674c",
+   "address": "0xa1bc7c2d9185f10d6d50075faea3c1e20927674c",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/SiloVirtualAsset8Decimals.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xa34b4145c6a5b144193ba7870b6e685bcf3846cd",
+   "address": "0xa34b4145c6a5b144193ba7870b6e685bcf3846cd",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/AaveFlashloan.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xa418681a28e3513aa9dc092658e583561ac4e720",
+   "address": "0xa418681a28e3513aa9dc092658e583561ac4e720",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/InterestRateModelV2.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xa95314ac0da743d8f389b7d62c925dd5020bfe3a",
+   "address": "0xa95314ac0da743d8f389b7d62c925dd5020bfe3a",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/SiloDeployer.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xafd8f792cb025a76c4916652cfc8e20eee3b6fe2",
+   "address": "0xafd8f792cb025a76c4916652cfc8e20eee3b6fe2",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/ERC4626OracleHardcodeQuoteFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xb1d1b13015c116d3814646c687ea9280374603d4",
+   "address": "0xb1d1b13015c116d3814646c687ea9280374603d4",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/PendlePTOracleFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xb381828ef5a8158893aa647823b73893d00e3409",
+   "address": "0xb381828ef5a8158893aa647823b73893d00e3409",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/ChainlinkV3OracleFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xb477131cf512fe4d2f46888b7a352763a168a30c",
+   "address": "0xb477131cf512fe4d2f46888b7a352763a168a30c",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/SiloLens.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xbdd37b244e5e02fde2e3f0510ab0bf3fd621d089",
+   "address": "0xbdd37b244e5e02fde2e3f0510ab0bf3fd621d089",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/SiloVirtualAssetUSD.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xca22fb764b77661d8d2c3b969e7aef856795c51c",
+   "address": "0xca22fb764b77661d8d2c3b969e7aef856795c51c",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/DynamicKinkModelFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xcedbca44a243ff5f67857aa242aaf039465e52ab",
+   "address": "0xcedbca44a243ff5f67857aa242aaf039465e52ab",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/ERC4626OracleFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xd248d7eca045fa93a51cdce0eac9fdb985a06658",
+   "address": "0xd248d7eca045fa93a51cdce0eac9fdb985a06658",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/SiloVirtualAssetEUR.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xd634d89caae561811fd6326e628a405d6dd72a61",
+   "address": "0xd634d89caae561811fd6326e628a405d6dd72a61",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/LiquidationHelper_1INCH.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001",
+   "address": "0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/ShareDebtToken.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xd98c025cf5d405fe3385be8c9be64b219ec750f8",
+   "address": "0xd98c025cf5d405fe3385be8c9be64b219ec750f8",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/Tower.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xde67a8bbd0b3118b21ede247588444af374450cf",
+   "address": "0xde67a8bbd0b3118b21ede247588444af374450cf",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/FlatPriceOracleFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xe07783619264e1affbb309b6aa4c54139b1356be",
+   "address": "0xe07783619264e1affbb309b6aa4c54139b1356be",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/ManageableOracleFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xe90b09771636e9511b8cffdfd24e3bed84514efc",
+   "address": "0xe90b09771636e9511b8cffdfd24e3bed84514efc",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/LiquidationHelper_ENSO.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xe90c78dbe44a59848cefefbb3866854ddb509f0e",
+   "address": "0xe90c78dbe44a59848cefefbb3866854ddb509f0e",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/SiloVirtualAssetBTC.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xefd889cc63ddc71306e73fa0d0040160799e6075",
+   "address": "0xefd889cc63ddc71306e73fa0d0040160799e6075",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/RevertingOracle.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xf81d90df1b63d48536e78564d24d5dd8f2be58ad",
+   "address": "0xf81d90df1b63d48536e78564d24d5dd8f2be58ad",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "file": "silo-oracles/deployments/mainnet/DIAOracleFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0xff8032c8f7a7e2ea4826f6a73430a1523fd31255",
+   "address": "0xff8032c8f7a7e2ea4826f6a73430a1523fd31255",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deployments": {
+    "file": "silo-core/deployments/mainnet/PermissionedLiquidationControllerFactory.sol.json",
+    "pointer": "/address"
+   }
+  },
+  {
+   "key": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55",
+   "address": "0x09402f0f9f490e38413a5d4892d1e927acc0ae55",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "implementation of the EIP-1167 interestRateModel 0xf5d9a9e07b8310456713427812dc403ad20affad (market 3001); implementation of the EIP-1167 interestRateModel 0xf08bb5c76fa6c054b9cc4d78656ff58516f09b7f (market 3001); implementation of the EIP-1167 interestRateModel 0x6bb1cd30322c5941d4b2bfab33bbb634965d0572 (market 3002); implementation of the EIP-1167 interestRateModel 0xa7a0080ed53221c547e2293dd1a0e50421d53a18 (market 3002); implementation of the EIP-1167 interestRateModel 0x571c75af6eed9eac1e49a1d23ace054fc73370a2 (market 3003); implementation of the EIP-1167 interestRateModel 0xa57de36fe33020c76c494a79eb43ab8e8c699873 (market 3003) (and 36 more). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x097727b44cc316b203cd893d0c498de285e1d354",
+   "address": "0x097727b44cc316b203cd893d0c498de285e1d354",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "solvencyOracle of silo 0xec9ff453634f29729083ae11e87dcba39f7ddaa2 (market 3034); maxLtvOracle of silo 0xec9ff453634f29729083ae11e87dcba39f7ddaa2 (market 3034). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x0c0869a2098157ad8d13352ab7f62f8a7394954f",
+   "address": "0x0c0869a2098157ad8d13352ab7f62f8a7394954f",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "solvencyOracle of silo 0xef4df252f0041695bdf0554ab9c94545ca50295e (market 3031); maxLtvOracle of silo 0xef4df252f0041695bdf0554ab9c94545ca50295e (market 3031). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x1982f512ab107aa2e3fedabbdd744972a4e18fa5",
+   "address": "0x1982f512ab107aa2e3fedabbdd744972a4e18fa5",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "implementation of the EIP-1167 hookReceiver 0x296d519df9afe04a524387c732de0c2e14ef8629 (market 3034); implementation of the EIP-1167 hookReceiver 0x56d34b66207c16a70f7b51fc6d60c99784a87718 (market 3035). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x1bfa2d5a4c79d4eedf9effe7f6dfb5dc399c6c8f",
+   "address": "0x1bfa2d5a4c79d4eedf9effe7f6dfb5dc399c6c8f",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "solvencyOracle of silo 0x0742f7afcafa4ad3a7f296635de610f6cad67c99 (market 3047); maxLtvOracle of silo 0x0742f7afcafa4ad3a7f296635de610f6cad67c99 (market 3047); solvencyOracle of silo 0xe88589a376e217f0f6c94975313b40a491d65eb5 (market 3051); maxLtvOracle of silo 0xe88589a376e217f0f6c94975313b40a491d65eb5 (market 3051). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x220f18f3a02b0f003a7f8d24ebecf6045abe014e",
+   "address": "0x220f18f3a02b0f003a7f8d24ebecf6045abe014e",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "solvencyOracle of silo 0x09ce00fab05c39a4cc74023cda3b6a6f6ebef396 (market 3020); maxLtvOracle of silo 0x09ce00fab05c39a4cc74023cda3b6a6f6ebef396 (market 3020). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x28459d11c56353c993347b2db964d620cfede5ca",
+   "address": "0x28459d11c56353c993347b2db964d620cfede5ca",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "implementation of the EIP-1167 hookReceiver 0xec036351b605c2fe861b3df6235d7d3bd94f745e (market 3036); implementation of the EIP-1167 hookReceiver 0xd42adf85474d51cafc3053498d239d27dde4362f (market 3037). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x2cb1965e4295c71b2403c4276da467a25dd985a5",
+   "address": "0x2cb1965e4295c71b2403c4276da467a25dd985a5",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "hookReceiver of silo 0xdab53ce5bc383a7eea219cd775599522cb3a868c (market 3015); hookReceiver of silo 0x9fb957c8616f4dc3e69814146ef485ee981ed757 (market 3015). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x31db46a8834246a9bc8660633dda93e8f53f596f",
+   "address": "0x31db46a8834246a9bc8660633dda93e8f53f596f",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "hookReceiver of silo 0x09ce00fab05c39a4cc74023cda3b6a6f6ebef396 (market 3020); hookReceiver of silo 0xa7acba6c7e904cb6ac60eb46279121a7a6a0d5c9 (market 3020). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x3ee55cdba879ca05959f66daf29045f8108fca6b",
+   "address": "0x3ee55cdba879ca05959f66daf29045f8108fca6b",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deploymentNote": "solvencyOracle of silo 0x7288fe20ba7595ce4f985f25a61e7aa304f8a8c3 (market 3023); maxLtvOracle of silo 0x7288fe20ba7595ce4f985f25a61e7aa304f8a8c3 (market 3023). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x3fd3e6817f4b12605b6cf890b661848bf4464113",
+   "address": "0x3fd3e6817f4b12605b6cf890b661848bf4464113",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "solvencyOracle of silo 0xe7ed4a2282e220064f9c22c40f88951612d13129 (market 3041); maxLtvOracle of silo 0xe7ed4a2282e220064f9c22c40f88951612d13129 (market 3041); solvencyOracle of silo 0x8b3f7dc8f76e0883c24daaaf7a4da43212c116f4 (market 3045); maxLtvOracle of silo 0x8b3f7dc8f76e0883c24daaaf7a4da43212c116f4 (market 3045). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x4b2b8c8aa4e4cc749b1612135f130b4cb135c5e1",
+   "address": "0x4b2b8c8aa4e4cc749b1612135f130b4cb135c5e1",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deploymentNote": "solvencyOracle of silo 0x2fc879c45e06fc9c867762073b5e441166503fea (market 3024); maxLtvOracle of silo 0x2fc879c45e06fc9c867762073b5e441166503fea (market 3024). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710",
+   "address": "0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "implementation of the EIP-1167 hookReceiver 0x6c56e120145b52d9cbb83409e71a18322be789e0 (market 3038); implementation of the EIP-1167 hookReceiver 0x934dc382d20d7852705aa0bb8f19e22c5fbc4a86 (market 3039); implementation of the EIP-1167 hookReceiver 0x8facfb8049c5607dc8973f28e5a140004a2a3373 (market 3040); implementation of the EIP-1167 hookReceiver 0x0b95577ead43444c7d581d2f3ca791a87eb72aa7 (market 3041); implementation of the EIP-1167 hookReceiver 0xd317aa419eee3e200b7662bb3b676cf5539a9b91 (market 3042); implementation of the EIP-1167 hookReceiver 0x9608beadc33c02fea238e775a82ba2ccf0d2f687 (market 3043) (and 10 more). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b",
+   "address": "0x577bfb0c8ee0fee2b9efd7307a1f4f86bcc0f45b",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "implementation of the EIP-1167 solvencyOracle 0xe457d463838d40cf8ffb760941d5c327e5756daa (market 3001); implementation of the EIP-1167 maxLtvOracle 0xe457d463838d40cf8ffb760941d5c327e5756daa (market 3001); implementation of the EIP-1167 solvencyOracle 0x523fddb75451fb1442804f456e3826f18e86f533 (market 3001); implementation of the EIP-1167 maxLtvOracle 0x523fddb75451fb1442804f456e3826f18e86f533 (market 3001); implementation of the EIP-1167 solvencyOracle 0x8ccfb1ae541abaf31b5753a3e0c27f45ea3f2237 (market 3002); implementation of the EIP-1167 maxLtvOracle 0x8ccfb1ae541abaf31b5753a3e0c27f45ea3f2237 (market 3002) (and 70 more). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x5bb562685c4eaf975c9a62c7987da0a4732e022f",
+   "address": "0x5bb562685c4eaf975c9a62c7987da0a4732e022f",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "implementation of the EIP-1167 hookReceiver 0xa9bc92b33dc0887074a563b136505fd379b699a1 (market 3032); implementation of the EIP-1167 hookReceiver 0xa6a06c435e2402778477e67943042ef2cb47cadc (market 3033). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x5cf0ba9cbea2583ec62dd1fa4a5c804dbeb1a8af",
+   "address": "0x5cf0ba9cbea2583ec62dd1fa4a5c804dbeb1a8af",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "hookReceiver of silo 0x3fba9b9040433d08fc2a27b301bafdf7d81df12e (market 3016); hookReceiver of silo 0x0785d2ad80b0f41cc958261e802fb1b965ce688a (market 3016). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x61a89a4a3229920669fea1b56f75766e93571d7a",
+   "address": "0x61a89a4a3229920669fea1b56f75766e93571d7a",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deploymentNote": "solvencyOracle of silo 0xe8b5d7fa42bf186e6cb7c97bd10a44f4e9852fd8 (market 3029); maxLtvOracle of silo 0xe8b5d7fa42bf186e6cb7c97bd10a44f4e9852fd8 (market 3029). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x6d3f1405563217dbb14cbf84a10ab3af3d480aef",
+   "address": "0x6d3f1405563217dbb14cbf84a10ab3af3d480aef",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "hookReceiver of silo 0x05a42199b3fb67ce838f83b9a5d85ff17362a167 (market 3021); hookReceiver of silo 0x1c82f20f5edfb9251976a74b33869006b291cb18 (market 3021). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x746c1a9a34986948992df4961ffe92ae3076a340",
+   "address": "0x746c1a9a34986948992df4961ffe92ae3076a340",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "solvencyOracle of silo 0x3314afc9a584ebe20f5e957183f3fa5c6912a075 (market 3046); maxLtvOracle of silo 0x3314afc9a584ebe20f5e957183f3fa5c6912a075 (market 3046); solvencyOracle of silo 0x1d735e653cd510d2945a618078d8746083ac922f (market 3050); maxLtvOracle of silo 0x1d735e653cd510d2945a618078d8746083ac922f (market 3050). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x7a55a5c573ff2ae7918920ff423478e93da3ec55",
+   "address": "0x7a55a5c573ff2ae7918920ff423478e93da3ec55",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "solvencyOracle of silo 0x3bc7e4ee63e1f3827d88dad3eafa6009cc6558ac (market 3035); maxLtvOracle of silo 0x3bc7e4ee63e1f3827d88dad3eafa6009cc6558ac (market 3035). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x7b1877f88a2638fd13fa666d42ece14e1835a051",
+   "address": "0x7b1877f88a2638fd13fa666d42ece14e1835a051",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "solvencyOracle of silo 0xa189ad3e3953c8b0646e35a32c7832ed32758ff9 (market 3039); maxLtvOracle of silo 0xa189ad3e3953c8b0646e35a32c7832ed32758ff9 (market 3039); solvencyOracle of silo 0x983d9a5527d6eb92603e125b1ecc59190e380c8a (market 3043); maxLtvOracle of silo 0x983d9a5527d6eb92603e125b1ecc59190e380c8a (market 3043). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x8d18463619397e43c947582f7a33fccd32c6738a",
+   "address": "0x8d18463619397e43c947582f7a33fccd32c6738a",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "solvencyOracle of silo 0xef051efdc9d6517ea88a823ebecfbecdeb2f7db9 (market 3048); maxLtvOracle of silo 0xef051efdc9d6517ea88a823ebecfbecdeb2f7db9 (market 3048); solvencyOracle of silo 0x848b59bc0f87ce48361f21bee26da83424dca048 (market 3052); maxLtvOracle of silo 0x848b59bc0f87ce48361f21bee26da83424dca048 (market 3052). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x97cfc790f79f5163fa2e062793c9b8bdc9ab6822",
+   "address": "0x97cfc790f79f5163fa2e062793c9b8bdc9ab6822",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "solvencyOracle of silo 0x74c2cfc65b98303d6957a460bf151e1f1606bc48 (market 3049); maxLtvOracle of silo 0x74c2cfc65b98303d6957a460bf151e1f1606bc48 (market 3049); solvencyOracle of silo 0xac7bb50615fbeeff6e7eb8f357d52f83cb980634 (market 3053); maxLtvOracle of silo 0xac7bb50615fbeeff6e7eb8f357d52f83cb980634 (market 3053). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xa4e786d8951cf383ead3fd6ce242ecd234c7f248",
+   "address": "0xa4e786d8951cf383ead3fd6ce242ecd234c7f248",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "solvencyOracle of silo 0x05a42199b3fb67ce838f83b9a5d85ff17362a167 (market 3021); maxLtvOracle of silo 0x05a42199b3fb67ce838f83b9a5d85ff17362a167 (market 3021). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xa8f7af5bc0e8568b2b6774a4a9564c22e5518e6f",
+   "address": "0xa8f7af5bc0e8568b2b6774a4a9564c22e5518e6f",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "solvencyOracle of silo 0xea728eefb9a0ee928b474eae1a1a785b28028612 (market 3040); maxLtvOracle of silo 0xea728eefb9a0ee928b474eae1a1a785b28028612 (market 3040); solvencyOracle of silo 0xd08d3916a48cfc0b805b0796d1d89677031da12e (market 3044); maxLtvOracle of silo 0xd08d3916a48cfc0b805b0796d1d89677031da12e (market 3044). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xb2368c5fda80eee42fd9707b38284efb6b3c871b",
+   "address": "0xb2368c5fda80eee42fd9707b38284efb6b3c871b",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "solvencyOracle of silo 0xb55ea2be2cd3bd2aa6e284b3c0f0c2489e984479 (market 3033); maxLtvOracle of silo 0xb55ea2be2cd3bd2aa6e284b3c0f0c2489e984479 (market 3033). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xb4d9b6f2b0423921beb72e33274fee925689a11e",
+   "address": "0xb4d9b6f2b0423921beb72e33274fee925689a11e",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "implementation of the EIP-1167 hookReceiver 0x4e7fdac7b196c37cb41aee314d2bd8a3093f5d83 (market 3028); implementation of the EIP-1167 hookReceiver 0x51f1a9a5d846486e64bbb8f4f375464f9bafe83b (market 3029). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xb5f562b7790c02c75b8ecdb77f8010eb6c34d64a",
+   "address": "0xb5f562b7790c02c75b8ecdb77f8010eb6c34d64a",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "solvencyOracle of silo 0xabc8279757bb8676c5ec712db6415278c9c12980 (market 3030); maxLtvOracle of silo 0xabc8279757bb8676c5ec712db6415278c9c12980 (market 3030). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xc615b7e88ce22d4383a9844368c8f7ee2deeef29",
+   "address": "0xc615b7e88ce22d4383a9844368c8f7ee2deeef29",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deploymentNote": "solvencyOracle of silo 0xda91b60783bcac95a95ba50feadd8ac3bff9e35a (market 3028); maxLtvOracle of silo 0xda91b60783bcac95a95ba50feadd8ac3bff9e35a (market 3028). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xc77d7de053dc9843cfaffaa45f2f294b0dcb05aa",
+   "address": "0xc77d7de053dc9843cfaffaa45f2f294b0dcb05aa",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deploymentNote": "implementation of the EIP-1167 interestRateModel 0xafbccda8b678760755defa3737552763075050b6 (market 3028); implementation of the EIP-1167 interestRateModel 0xafbccda8b678760755defa3737552763075050b6 (market 3029); implementation of the EIP-1167 interestRateModel 0xafbccda8b678760755defa3737552763075050b6 (market 3030); implementation of the EIP-1167 interestRateModel 0xafbccda8b678760755defa3737552763075050b6 (market 3031); implementation of the EIP-1167 interestRateModel 0xafbccda8b678760755defa3737552763075050b6 (market 3032); implementation of the EIP-1167 interestRateModel 0xafbccda8b678760755defa3737552763075050b6 (market 3033) (and 20 more). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xd168c3ce05f0b3a157634ad729ee2d858736f10e",
+   "address": "0xd168c3ce05f0b3a157634ad729ee2d858736f10e",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "implementation of the EIP-1167 hookReceiver 0x5f6305bb2e46a76a303163b952fc65c07208e09e (market 3030); implementation of the EIP-1167 hookReceiver 0xf0aecde5cdd5a051a6e97c0cd16f5b839f7db4f4 (market 3031). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xda39759b7a4fc66bb86c34103f9903253e330b85",
+   "address": "0xda39759b7a4fc66bb86c34103f9903253e330b85",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "implementation of the EIP-1167 hookReceiver 0xa05574ca92394094f57fd77f9fb754bbfe52a815 (market 3001); implementation of the EIP-1167 hookReceiver 0x82db0debbe21735e416f1d4ddc64f2ff5a618a78 (market 3002); implementation of the EIP-1167 hookReceiver 0xeb0c0d0be8a823d8b374f46858cf34028a8e7a3f (market 3003); implementation of the EIP-1167 hookReceiver 0x01cbe4a6bf0dbe0f4c66c5b2e87d7bcdcb6b32bb (market 3004); implementation of the EIP-1167 hookReceiver 0x08bd5ba7d14160f88ea1e684f2c815fcab96858c (market 3005); implementation of the EIP-1167 hookReceiver 0x94f998df72290f04c467acee4f886b917cf2e56c (market 3006) (and 15 more). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xf01f0713f56a03be2ad371ec9000dc3f622d998f",
+   "address": "0xf01f0713f56a03be2ad371ec9000dc3f622d998f",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "solvencyOracle of silo 0x759c421e4f3da792e74503f5e808b1c9ec957a26 (market 3037); maxLtvOracle of silo 0x759c421e4f3da792e74503f5e808b1c9ec957a26 (market 3037). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xf4d9c21bbd7ab13caed14cd51f6337b605805c62",
+   "address": "0xf4d9c21bbd7ab13caed14cd51f6337b605805c62",
+   "role": "direct contract",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "solvencyOracle of silo 0x7448798c55c24b1fdc4b2a159750c261ba12bfc9 (market 3038); maxLtvOracle of silo 0x7448798c55c24b1fdc4b2a159750c261ba12bfc9 (market 3038); solvencyOracle of silo 0xdd7771c92742cc38b11a6d733951912aa716ea1f (market 3042); maxLtvOracle of silo 0xdd7771c92742cc38b11a6d733951912aa716ea1f (market 3042). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xf53b6fffb6adb0facb9e4cc199dceedd0ab971ab",
+   "address": "0xf53b6fffb6adb0facb9e4cc199dceedd0ab971ab",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "implementation of the EIP-1167 hookReceiver 0xd3a606faf3df5377913a4fbe0b95325bfea5bf58 (market 3023); implementation of the EIP-1167 hookReceiver 0x9c9373b7590394c09bf98a74ffe5eb240e34058d (market 3024). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xf90be42388a6681b5bf42302338314437eccd318",
+   "address": "0xf90be42388a6681b5bf42302338314437eccd318",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "solvencyOracle of silo 0x10033b25700df8ff01c5e4384e246406311a6e16 (market 3036); maxLtvOracle of silo 0x10033b25700df8ff01c5e4384e246406311a6e16 (market 3036). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0xfd056e5025ef99262fa940ce085b6ecc9bcecd09",
+   "address": "0xfd056e5025ef99262fa940ce085b6ecc9bcecd09",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "solvencyOracle of silo 0x9197e01a60ee5d9ab28248938674be5b51558867 (market 3032); maxLtvOracle of silo 0x9197e01a60ee5d9ab28248938674be5b51558867 (market 3032). Read from the SiloConfig getConfig(silo) of the 53 markets at the pinned block on two providers (pinned-state-silo-2026-12-09-markets.json)."
+  },
+  {
+   "key": "0x03c34bdaeef79c201deab697d46437809b12f147",
+   "address": "0x03c34bdaeef79c201deab697d46437809b12f147",
+   "role": "instance class",
+   "storage": "self",
+   "instances": {
+    "enumeration": "silo-configs"
+   },
+   "deploymentNote": "SiloConfig of market 3029 (SiloFactory.idToSiloConfig at the pinned block, pinned-state-silo-2026-12-09.json); Sourcify exact_match.",
+   "sampleNote": "Every SiloConfig that SiloFactory.idToSiloConfig(3001..3053) names at the pinned block has this runtime outside the immutable ranges (SiloDeployer creates each with new SiloConfig; the immutables hold the market addresses and parameters)."
+  },
+  {
+   "key": "0x1564bdda6b19c3767ba09bc6c4bdcb8263b14882",
+   "address": "0x1564bdda6b19c3767ba09bc6c4bdcb8263b14882",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0xb477131cf512fe4d2f46888b7a352763a168a30c."
+  },
+  {
+   "key": "0x1cd3ed014a9993947fd3fcbb0e7c388907694349",
+   "address": "0x1cd3ed014a9993947fd3fcbb0e7c388907694349",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe."
+  },
+  {
+   "key": "0x2e6e78e8d1c2af29f09ed2eac15d2d13bac711e0",
+   "address": "0x2e6e78e8d1c2af29f09ed2eac15d2d13bac711e0",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0x6870a4403203bc4e1ccb0ebd9eaced8a5e45db5e, 0x9673d118c54672ac7b1cbbf2397d6dd4b7e45f07."
+  },
+  {
+   "key": "0x42742314de8207570695e1de4bd38fef91dc4b2e",
+   "address": "0x42742314de8207570695e1de4bd38fef91dc4b2e",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe."
+  },
+  {
+   "key": "0x84f6c770baded84b78af287c0f0d7c949de82646",
+   "address": "0x84f6c770baded84b78af287c0f0d7c949de82646",
+   "role": "linked library",
+   "storage": "self",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe."
+  },
+  {
+   "key": "0x8940eb0e22728c14f0f8839614aa44adcfd1a02b",
+   "address": "0x8940eb0e22728c14f0f8839614aa44adcfd1a02b",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0x1982f512ab107aa2e3fedabbdd744972a4e18fa5, 0x28459d11c56353c993347b2db964d620cfede5ca, 0x55cfd65b3dd84926cbb491e48cf4a4de10a4a710, 0x5bb562685c4eaf975c9a62c7987da0a4732e022f, 0x6870a4403203bc4e1ccb0ebd9eaced8a5e45db5e, 0x9673d118c54672ac7b1cbbf2397d6dd4b7e45f07, 0xb4d9b6f2b0423921beb72e33274fee925689a11e, 0xd168c3ce05f0b3a157634ad729ee2d858736f10e, 0xda39759b7a4fc66bb86c34103f9903253e330b85."
+  },
+  {
+   "key": "0x92075a5e6f4e825dc1a4749f08739c9ee71d10e3",
+   "address": "0x92075a5e6f4e825dc1a4749f08739c9ee71d10e3",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0xda39759b7a4fc66bb86c34103f9903253e330b85."
+  },
+  {
+   "key": "0xb221f1f4a60c32e532b0d3feea9d5cfe47cf3c0e",
+   "address": "0xb221f1f4a60c32e532b0d3feea9d5cfe47cf3c0e",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0xf53b6fffb6adb0facb9e4cc199dceedd0ab971ab."
+  },
+  {
+   "key": "0xbe6b6a00962d948f6c8e72c6e311ac503696714c",
+   "address": "0xbe6b6a00962d948f6c8e72c6e311ac503696714c",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe."
+  },
+  {
+   "key": "0xd1a15e1e5b65e1cc9d1ae5f0a94ca4f67a3a9c77",
+   "address": "0xd1a15e1e5b65e1cc9d1ae5f0a94ca4f67a3a9c77",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0x1f39ed01ac23a1abc4038e87291d4e9ff599b7fe."
+  },
+  {
+   "key": "0xda0090733bd62d803f9edf80f5cfcfdb827f651a",
+   "address": "0xda0090733bd62d803f9edf80f5cfcfdb827f651a",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0x81f55f37361e515c1528ac6a80d90bebf1e503ab."
+  },
+  {
+   "key": "0xf2086544cebe5b670d0250574f0cec875aa42646",
+   "address": "0xf2086544cebe5b670d0250574f0cec875aa42646",
+   "role": "linked library",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "blockscoutShape": "bytecode-db",
+   "deploymentNote": "Linked library named in the verified compiler settings of 0x81f55f37361e515c1528ac6a80d90bebf1e503ab, 0xd9070b732cdd4ab18a97b0da4f9c7c60741ac001."
+  }
+ ]
+}
