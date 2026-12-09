@@ -1,0 +1,247 @@
+{
+  "protocol": "entrypoint-v08",
+  "chainId": 1,
+  "block": 26392435,
+  "draft": true,
+  "report": {
+    "url": "https://github.com/eth-infinitism/account-abstraction/blob/1c6b669d0eea734e09a87e095ba15e076151718a/audits/SpearBit%20Account%20Abstraction%20Security%20Review%20-%20Mar%202025.pdf",
+    "sha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+    "commits": {
+      "initialReview": "ed8a5c79b50361b2f1742ee9efecd45f494df597",
+      "followUpReview": "57f9a8d7b352d9e18d217513ad4592d36ee9ce11"
+    }
+  },
+  "contracts": [
+    {
+      "address": "0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+      "name": "EntryPoint",
+      "callables": [
+        {
+          "signature": "addStake(uint32)",
+          "selector": "0x0396cb60",
+          "definingFile": "contracts/core/StakeManager.sol"
+        },
+        {
+          "signature": "balanceOf(address)",
+          "selector": "0x70a08231",
+          "definingFile": "contracts/core/StakeManager.sol"
+        },
+        {
+          "signature": "delegateAndRevert(address,bytes)",
+          "selector": "0x850aaf62",
+          "definingFile": "contracts/core/EntryPoint.sol"
+        },
+        {
+          "signature": "depositTo(address)",
+          "selector": "0xb760faf9",
+          "definingFile": "contracts/core/StakeManager.sol"
+        },
+        {
+          "signature": "eip712Domain()",
+          "selector": "0x84b0196e",
+          "definingFile": "@openzeppelin/contracts/utils/cryptography/EIP712.sol"
+        },
+        {
+          "signature": "getDepositInfo(address)",
+          "selector": "0x5287ce12",
+          "definingFile": "contracts/core/StakeManager.sol"
+        },
+        {
+          "signature": "getDomainSeparatorV4()",
+          "selector": "0x13c65a6e",
+          "definingFile": "contracts/core/EntryPoint.sol"
+        },
+        {
+          "signature": "getNonce(address,uint192)",
+          "selector": "0x35567e1a",
+          "definingFile": "contracts/core/NonceManager.sol"
+        },
+        {
+          "signature": "getPackedUserOpTypeHash()",
+          "selector": "0x154e58dc",
+          "definingFile": "contracts/core/EntryPoint.sol"
+        },
+        {
+          "signature": "getSenderAddress(bytes)",
+          "selector": "0x9b249f69",
+          "definingFile": "contracts/core/EntryPoint.sol"
+        },
+        {
+          "signature": "getUserOpHash((address,uint256,bytes,bytes,bytes32,uint256,bytes32,bytes,bytes))",
+          "selector": "0x22cdde4c",
+          "definingFile": "contracts/core/EntryPoint.sol"
+        },
+        {
+          "signature": "handleAggregatedOps(((address,uint256,bytes,bytes,bytes32,uint256,bytes32,bytes,bytes)[],address,bytes)[],address)",
+          "selector": "0xdbed18e0",
+          "definingFile": "contracts/core/EntryPoint.sol"
+        },
+        {
+          "signature": "handleOps((address,uint256,bytes,bytes,bytes32,uint256,bytes32,bytes,bytes)[],address)",
+          "selector": "0x765e827f",
+          "definingFile": "contracts/core/EntryPoint.sol"
+        },
+        {
+          "signature": "incrementNonce(uint192)",
+          "selector": "0x0bd28e3b",
+          "definingFile": "contracts/core/NonceManager.sol"
+        },
+        {
+          "signature": "innerHandleOp(bytes,((address,uint256,uint256,uint256,uint256,uint256,uint256,address,uint256,uint256),bytes32,uint256,uint256,uint256),bytes)",
+          "selector": "0x0042dc53",
+          "definingFile": "contracts/core/EntryPoint.sol"
+        },
+        {
+          "signature": "nonceSequenceNumber(address,uint192)",
+          "selector": "0x1b2e01b8",
+          "definingFile": "contracts/core/NonceManager.sol"
+        },
+        {
+          "signature": "receive",
+          "selector": "receive",
+          "definingFile": "contracts/core/StakeManager.sol"
+        },
+        {
+          "signature": "senderCreator()",
+          "selector": "0x09ccb880",
+          "definingFile": "contracts/core/EntryPoint.sol"
+        },
+        {
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "definingFile": "contracts/core/EntryPoint.sol"
+        },
+        {
+          "signature": "unlockStake()",
+          "selector": "0xbb9fe6bf",
+          "definingFile": "contracts/core/StakeManager.sol"
+        },
+        {
+          "signature": "withdrawStake(address)",
+          "selector": "0xc23a5cea",
+          "definingFile": "contracts/core/StakeManager.sol"
+        },
+        {
+          "signature": "withdrawTo(address,uint256)",
+          "selector": "0x205c2878",
+          "definingFile": "contracts/core/StakeManager.sol"
+        }
+      ]
+    },
+    {
+      "address": "0x449ed7c3e6fee6a97311d4b55475df59c44add33",
+      "name": "SenderCreator",
+      "callables": [
+        {
+          "signature": "createSender(bytes)",
+          "selector": "0x570e1a36",
+          "definingFile": "contracts/core/SenderCreator.sol"
+        },
+        {
+          "signature": "entryPoint()",
+          "selector": "0xb0d691fe",
+          "definingFile": "contracts/core/SenderCreator.sol"
+        },
+        {
+          "signature": "initEip7702Sender(address,bytes)",
+          "selector": "0xc09ad0d9",
+          "definingFile": "contracts/core/SenderCreator.sol"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "@openzeppelin/contracts/utils/cryptography/EIP712.sol",
+      "report": {
+        "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/acd4ff74de833399287ed6b31b4debf6b2b35527/audits/2023-10-v5.0.pdf",
+        "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8"
+      },
+      "scopeCitation": {
+        "pdfPage": 7,
+        "quote": "EIP712.sol",
+        "repositoryScopeQuote": "We audited the OpenZeppelin/openzeppelin-contracts repository at commit 8fff875"
+      },
+      "sourceComparisons": {
+        "initialReview": {
+          "state": "differs",
+          "changed": 4
+        }
+      },
+      "deploymentInputSha256": "e7f41ef62494c6c26ddaaac0f2790fa365b635e7c5aaacbeafba3067574e38d7",
+      "identicalReleaseFiles": [
+        "v5.1.0",
+        "v5.2.0"
+      ]
+    },
+    {
+      "path": "contracts/core/EntryPoint.sol",
+      "scopeCitation": {
+        "pdfPage": 7,
+        "quote": "Context: EntryPoint.sol#L258-L263, EntryPoint.sol#L602-L629"
+      },
+      "sourceComparisons": {
+        "initialReview": {
+          "state": "differs",
+          "changed": 366
+        },
+        "followUpReview": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "path": "contracts/core/NonceManager.sol",
+      "scopeCitation": {
+        "pdfPage": 18,
+        "quote": "NonceManager.sol#L22-L26, SenderCreator.sol#L53-L58"
+      },
+      "sourceComparisons": {
+        "initialReview": {
+          "state": "differs",
+          "changed": 2
+        },
+        "followUpReview": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "path": "contracts/core/SenderCreator.sol",
+      "scopeCitation": {
+        "pdfPage": 22,
+        "quote": "Context: SenderCreator.sol#L33"
+      },
+      "sourceComparisons": {
+        "initialReview": {
+          "state": "differs",
+          "changed": 6
+        },
+        "followUpReview": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "path": "contracts/core/StakeManager.sol",
+      "scopeCitation": {
+        "pdfPage": 10,
+        "quote": "Context: StakeManager.sol#L42-L44"
+      },
+      "sourceComparisons": {
+        "initialReview": {
+          "state": "differs",
+          "changed": 24
+        },
+        "followUpReview": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    }
+  ]
+}

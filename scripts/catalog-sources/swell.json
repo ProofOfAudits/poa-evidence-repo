@@ -1,0 +1,215 @@
+{
+  "id": "swell",
+  "name": "Swell",
+  "version": "Ethereum swETH liquid staking",
+  "deploymentSource": "https://github.com/SwellNetwork/Pendle-Market-Deployment/blob/2036c371dceff085b2eb30a8e06b13819d4a835b/README.md#L46",
+  "deploymentDoc": {
+    "repo": "SwellNetwork/Pendle-Market-Deployment",
+    "commit": "2036c371dceff085b2eb30a8e06b13819d4a835b",
+    "file": "README.md"
+  },
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-swell-2026-12-07.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "swell-deposit-manager-implementation",
+      "address": "0xEeE6207D514c2845394b5F4b9F12B6D155F4524B",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/implementations/DepositManager.sol:DepositManager"
+    },
+    {
+      "key": "swell-deposit-manager",
+      "address": "0xb3D9cf8E163bbc840195a97E81F8A34E295B8f39",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "swell-deposit-manager-implementation",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x25eaf579ca2255faa5463c635eec28697b5b8846",
+          "note": "The EIP-1967 admin slot identifies the ProxyAdmin shared by all five swETH system proxies."
+        }
+      ]
+    },
+    {
+      "key": "swell-node-operator-registry-implementation",
+      "address": "0xEA6c9A14B96777a448687272bf0e6F6D9Ce0e68a",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/implementations/NodeOperatorRegistry.sol:NodeOperatorRegistry"
+    },
+    {
+      "key": "swell-node-operator-registry",
+      "address": "0x46DdC39E780088B1B146Aba8cBBe15DC321A1A1d",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "swell-node-operator-registry-implementation",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x25eaf579ca2255faa5463c635eec28697b5b8846",
+          "note": "The EIP-1967 admin slot identifies the ProxyAdmin shared by all five swETH system proxies."
+        }
+      ]
+    },
+    {
+      "key": "swell-treasury",
+      "address": "0xf17b581496bc2669ce0931FAcAA1ADe35029E85D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/FeeFlowController.sol:FeeFlowController"
+    },
+    {
+      "key": "swell-sweth-implementation",
+      "address": "0xce95ba824ae9A4Df9B303C0bbf4D605BA2aFfbfC",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/implementations/swETH.sol:swETH"
+    },
+    {
+      "key": "swell-sweth",
+      "address": "0xf951E335afb289353dc249e82926178EaC7DEd78",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "swell-sweth-implementation",
+      "deploymentDoc": {
+        "line": 46
+      },
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x25eaf579ca2255faa5463c635eec28697b5b8846",
+          "note": "The EIP-1967 admin slot identifies the ProxyAdmin shared by all five swETH system proxies."
+        }
+      ]
+    },
+    {
+      "key": "swell-swexit-implementation",
+      "address": "0x02454D649054276e3ED8B9f17F8D5F49aC6C8F78",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/implementations/swEXIT.sol:swEXIT"
+    },
+    {
+      "key": "swell-swexit",
+      "address": "0x48C11b86807627AF70a34662D4865cF854251663",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "swell-swexit-implementation",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x25eaf579ca2255faa5463c635eec28697b5b8846",
+          "note": "The EIP-1967 admin slot identifies the ProxyAdmin shared by all five swETH system proxies."
+        }
+      ]
+    },
+    {
+      "key": "swell-access-control-manager-implementation",
+      "address": "0xBB7B99C2BE525C0A6B719344F89A4255ef593E64",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/implementations/AccessControlManager.sol:AccessControlManager"
+    },
+    {
+      "key": "swell-access-control-manager",
+      "address": "0x625087d72c762254a72cb22cc2eca40da6b95eac",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "swell-access-control-manager-implementation",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x25eaf579ca2255faa5463c635eec28697b5b8846",
+          "note": "The EIP-1967 admin slot identifies the ProxyAdmin shared by all five swETH system proxies."
+        }
+      ]
+    },
+    {
+      "key": "swell-proxy-admin",
+      "address": "0x25eaf579ca2255faa5463c635eec28697b5b8846",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "All five scoped Swell proxies point to this shared ProxyAdmin in their EIP-1967 admin slots at the pinned Ethereum block."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "swell-sweth",
+      "abiKey": "swell-sweth-implementation",
+      "method": "AccessControlManager",
+      "expectKey": "swell-access-control-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "swell-access-control-manager",
+      "abiKey": "swell-access-control-manager-implementation",
+      "method": "DepositManager",
+      "expectKey": "swell-deposit-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "swell-access-control-manager",
+      "abiKey": "swell-access-control-manager-implementation",
+      "method": "NodeOperatorRegistry",
+      "expectKey": "swell-node-operator-registry"
+    },
+    {
+      "kind": "call",
+      "contract": "swell-access-control-manager",
+      "abiKey": "swell-access-control-manager-implementation",
+      "method": "SwellTreasury",
+      "expectKey": "swell-treasury"
+    },
+    {
+      "kind": "call",
+      "contract": "swell-access-control-manager",
+      "abiKey": "swell-access-control-manager-implementation",
+      "method": "swETH",
+      "expectKey": "swell-sweth"
+    },
+    {
+      "kind": "call",
+      "contract": "swell-access-control-manager",
+      "abiKey": "swell-access-control-manager-implementation",
+      "method": "swEXIT",
+      "expectKey": "swell-swexit"
+    }
+  ],
+  "limitations": [
+    "The Ethereum swETH address comes from the official Swell deployment example. The pinned swETH and access-control getters identify the other system addresses.",
+    {
+      "computed": "not-included"
+    },
+    {
+      "computed": "interfaces-not-resolved"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "rswETH, swBTC, Swellchain and the SWELL token",
+      "reason": "Separate products or chains outside Ethereum swETH staking."
+    },
+    {
+      "item": "Validator deposit contract and external DeFi integrations",
+      "reason": "External dependencies outside the Swell staking system."
+    }
+  ],
+  "supersedes": [],
+  "reportSummary": "reports/swell-cyfrin-2024-02.summary.json"
+}
