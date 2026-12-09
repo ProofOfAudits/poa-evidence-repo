@@ -1,0 +1,651 @@
+{
+  "chainId": 1,
+  "block": 26392435,
+  "reportsReDownloadedAndHashVerified": [
+    {
+      "label": "Zellic EVM assessment",
+      "reportUrl": "https://raw.githubusercontent.com/pyth-network/audit-reports/0adc4269c685ca7515907f50f1376ebfd02e8154/2022_11_01/pyth.pdf",
+      "sha256": "61e1421a9e4f71e5998c26e238535bc8ee4059de543514dd95e5eaf2197b47ae"
+    },
+    {
+      "label": "CertiK Ethereum assessment",
+      "reportUrl": "https://raw.githubusercontent.com/pyth-network/audit-reports/0adc4269c685ca7515907f50f1376ebfd02e8154/2023_02_23/pyth-crosschain-eth.pdf",
+      "sha256": "6f39210951f17313bd37ef4bfa807a70d3adb2d0af55a63adc26e3119a4eead2"
+    },
+    {
+      "label": "Zellic EVM patch review",
+      "reportUrl": "https://raw.githubusercontent.com/pyth-network/audit-reports/0adc4269c685ca7515907f50f1376ebfd02e8154/2023_07_26/EVM%20Patch%20Review.pdf",
+      "sha256": "9174eb67924236475fdca6618bb29093502f0574323d92c0f411ade44449dd9e"
+    }
+  ],
+  "counts": {
+    "certikScopeChecksumBacked": 76,
+    "normalizedDifference": 73,
+    "otherHistoricalFileComparisons": 22,
+    "normalizedMatch": 3
+  },
+  "comparisons": [
+    {
+      "address": "0x3f38404a2e3cb949bcdfa19a5c3bdf3fe375feb0",
+      "file": "contracts/pyth/PythGetters.sol",
+      "signatures": [
+        "chainId()",
+        "governanceDataSource()",
+        "governanceDataSourceIndex()",
+        "hashDataSource((uint16,bytes32))",
+        "isValidDataSource(uint16,bytes32)",
+        "isValidGovernanceDataSource(uint16,bytes32)",
+        "lastExecutedGovernanceSequence()",
+        "latestPriceInfoPublishTime(bytes32)",
+        "singleUpdateFeeInWei()",
+        "transactionFeeInWei()",
+        "validDataSources()",
+        "validTimePeriodSeconds()",
+        "wormhole()"
+      ],
+      "result": "normalized statements differ from the checksum-backed historical files",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "0c551785a124e638d3245463428163a1b0df5901d8b401636d25d89de8c70ef6",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "PGB                 pyth/PythGetters.sol",
+              "sha256": "0c551785a124e638d3245463428163a1b0df5901d8b401636d25d89de8c70ef6"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "4513098506a849adb6599b1c3192cc05a93bfd2c74b3e64c16dab4cfef854423",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 7,
+              "quote": "PGU          pyth/PythGetters.sol",
+              "sha256": "4513098506a849adb6599b1c3192cc05a93bfd2c74b3e64c16dab4cfef854423"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "8f8eee7c92eb3979d0a9916a9b36acc2d911afb1",
+          "sourceSha256": "4513098506a849adb6599b1c3192cc05a93bfd2c74b3e64c16dab4cfef854423",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 7,
+              "quote": "PGU          pyth/PythGetters.sol",
+              "sha256": "4513098506a849adb6599b1c3192cc05a93bfd2c74b3e64c16dab4cfef854423"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "0x3f38404a2e3cb949bcdfa19a5c3bdf3fe375feb0",
+      "file": "contracts/pyth/Pyth.sol",
+      "signatures": [
+        "getEmaPriceUnsafe(bytes32)",
+        "getPriceUnsafe(bytes32)",
+        "getTwapUpdateFee(bytes[])",
+        "getUpdateFee(bytes[])",
+        "getUpdateFee(uint256)",
+        "getValidTimePeriod()",
+        "parsePriceFeedUpdates(bytes[],bytes32[],uint64,uint64)",
+        "parsePriceFeedUpdatesUnique(bytes[],bytes32[],uint64,uint64)",
+        "parsePriceFeedUpdatesWithConfig(bytes[],bytes32[],uint64,uint64,bool,bool,bool)",
+        "parseTwapPriceFeedUpdates(bytes[],bytes32[])",
+        "priceFeedExists(bytes32)",
+        "queryPriceFeed(bytes32)",
+        "updatePriceFeeds(bytes[])",
+        "updatePriceFeedsIfNecessary(bytes[],bytes32[],uint64[])",
+        "version()"
+      ],
+      "result": "normalized statements differ from the checksum-backed historical files",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "678153a18862383bb994e69f742891ab1beb819d2f5fd96fb9b22589564b10d3",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "PYP                 pyth/Pyth.sol",
+              "sha256": "678153a18862383bb994e69f742891ab1beb819d2f5fd96fb9b22589564b10d3"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "835aceb1741ad56ce15e8bcdb3432813191bd62eabf42442cff41f64d90ce90c",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 7,
+              "quote": "PYY          pyth/Pyth.sol",
+              "sha256": "835aceb1741ad56ce15e8bcdb3432813191bd62eabf42442cff41f64d90ce90c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "0x3f38404a2e3cb949bcdfa19a5c3bdf3fe375feb0",
+      "file": "contracts/pyth/PythUpgradable.sol",
+      "signatures": [
+        "initialize(address,uint16[],bytes32[],uint16,bytes32,uint64,uint256,uint256)",
+        "pythUpgradableMagic()"
+      ],
+      "result": "normalized statements differ from the checksum-backed historical files",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "39a8b91648a6fb760ecb09c66284266885c76ff9f0d442631ff56e5758b84537",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "PUB                 pyth/PythUpgradable.sol",
+              "sha256": "39a8b91648a6fb760ecb09c66284266885c76ff9f0d442631ff56e5758b84537"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "809d5fdd3d686a1e09ac68230bf02c16d0f60db15fd9a4499fe879b040b95893",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 7,
+              "quote": "PUU          pyth/PythUpgradable.sol",
+              "sha256": "809d5fdd3d686a1e09ac68230bf02c16d0f60db15fd9a4499fe879b040b95893"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "8f8eee7c92eb3979d0a9916a9b36acc2d911afb1",
+          "sourceSha256": "809d5fdd3d686a1e09ac68230bf02c16d0f60db15fd9a4499fe879b040b95893",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 7,
+              "quote": "PUU          pyth/PythUpgradable.sol",
+              "sha256": "809d5fdd3d686a1e09ac68230bf02c16d0f60db15fd9a4499fe879b040b95893"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "0xe15357fb7ab31e091583b9c4b4135bb2f176f38e",
+      "file": "contracts/pyth/PythGetters.sol",
+      "signatures": [
+        "chainId()",
+        "governanceDataSource()",
+        "governanceDataSourceIndex()",
+        "hashDataSource((uint16,bytes32))",
+        "isValidDataSource(uint16,bytes32)",
+        "isValidGovernanceDataSource(uint16,bytes32)",
+        "lastExecutedGovernanceSequence()",
+        "latestPriceInfoPublishTime(bytes32)",
+        "singleUpdateFeeInWei()",
+        "transactionFeeInWei()",
+        "validDataSources()",
+        "validTimePeriodSeconds()",
+        "wormhole()"
+      ],
+      "result": "normalized statements differ from the checksum-backed historical files",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "0c551785a124e638d3245463428163a1b0df5901d8b401636d25d89de8c70ef6",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "PGB                 pyth/PythGetters.sol",
+              "sha256": "0c551785a124e638d3245463428163a1b0df5901d8b401636d25d89de8c70ef6"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "4513098506a849adb6599b1c3192cc05a93bfd2c74b3e64c16dab4cfef854423",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 7,
+              "quote": "PGU          pyth/PythGetters.sol",
+              "sha256": "4513098506a849adb6599b1c3192cc05a93bfd2c74b3e64c16dab4cfef854423"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "8f8eee7c92eb3979d0a9916a9b36acc2d911afb1",
+          "sourceSha256": "4513098506a849adb6599b1c3192cc05a93bfd2c74b3e64c16dab4cfef854423",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 7,
+              "quote": "PGU          pyth/PythGetters.sol",
+              "sha256": "4513098506a849adb6599b1c3192cc05a93bfd2c74b3e64c16dab4cfef854423"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "0xe15357fb7ab31e091583b9c4b4135bb2f176f38e",
+      "file": "contracts/pyth/Pyth.sol",
+      "signatures": [
+        "getEmaPriceUnsafe(bytes32)",
+        "getPriceUnsafe(bytes32)",
+        "getTwapUpdateFee(bytes[])",
+        "getUpdateFee(bytes[])",
+        "getUpdateFee(uint256)",
+        "getValidTimePeriod()",
+        "parsePriceFeedUpdates(bytes[],bytes32[],uint64,uint64)",
+        "parsePriceFeedUpdatesUnique(bytes[],bytes32[],uint64,uint64)",
+        "parsePriceFeedUpdatesWithConfig(bytes[],bytes32[],uint64,uint64,bool,bool,bool)",
+        "parseTwapPriceFeedUpdates(bytes[],bytes32[])",
+        "priceFeedExists(bytes32)",
+        "queryPriceFeed(bytes32)",
+        "updatePriceFeeds(bytes[])",
+        "updatePriceFeedsIfNecessary(bytes[],bytes32[],uint64[])",
+        "version()"
+      ],
+      "result": "normalized statements differ from the checksum-backed historical files",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "678153a18862383bb994e69f742891ab1beb819d2f5fd96fb9b22589564b10d3",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "PYP                 pyth/Pyth.sol",
+              "sha256": "678153a18862383bb994e69f742891ab1beb819d2f5fd96fb9b22589564b10d3"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "835aceb1741ad56ce15e8bcdb3432813191bd62eabf42442cff41f64d90ce90c",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 7,
+              "quote": "PYY          pyth/Pyth.sol",
+              "sha256": "835aceb1741ad56ce15e8bcdb3432813191bd62eabf42442cff41f64d90ce90c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "0xe15357fb7ab31e091583b9c4b4135bb2f176f38e",
+      "file": "contracts/pyth/PythUpgradable.sol",
+      "signatures": [
+        "initialize(address,uint16[],bytes32[],uint16,bytes32,uint64,uint256,uint256)",
+        "pythUpgradableMagic()"
+      ],
+      "result": "normalized statements differ from the checksum-backed historical files",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "39a8b91648a6fb760ecb09c66284266885c76ff9f0d442631ff56e5758b84537",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "PUB                 pyth/PythUpgradable.sol",
+              "sha256": "39a8b91648a6fb760ecb09c66284266885c76ff9f0d442631ff56e5758b84537"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "809d5fdd3d686a1e09ac68230bf02c16d0f60db15fd9a4499fe879b040b95893",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 7,
+              "quote": "PUU          pyth/PythUpgradable.sol",
+              "sha256": "809d5fdd3d686a1e09ac68230bf02c16d0f60db15fd9a4499fe879b040b95893"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "8f8eee7c92eb3979d0a9916a9b36acc2d911afb1",
+          "sourceSha256": "809d5fdd3d686a1e09ac68230bf02c16d0f60db15fd9a4499fe879b040b95893",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 7,
+              "quote": "PUU          pyth/PythUpgradable.sol",
+              "sha256": "809d5fdd3d686a1e09ac68230bf02c16d0f60db15fd9a4499fe879b040b95893"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "0x8d289cdd60e7f73f352f42c8524a06ef1ad746f8",
+      "file": "contracts/wormhole-receiver/ReceiverGetters.sol",
+      "signatures": [
+        "chainId()",
+        "getCurrentGuardianSetIndex()",
+        "getGuardianSet(uint32)",
+        "getGuardianSetExpiry()",
+        "governanceActionIsConsumed(bytes32)",
+        "governanceChainId()",
+        "governanceContract()",
+        "isInitialized(address)"
+      ],
+      "result": "normalized statements differ from the checksum-backed historical files",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "fd0b56b8804ae7f7f72e2030c052cfc4392c36ed5ffecfda438deb68a99829bf",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RGB                 wormhole-receiver/ReceiverGetters.sol",
+              "sha256": "fd0b56b8804ae7f7f72e2030c052cfc4392c36ed5ffecfda438deb68a99829bf"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RGH          wormhole-receiver/ReceiverGetters.sol",
+              "sha256": "fd0b56b8804ae7f7f72e2030c052cfc4392c36ed5ffecfda438deb68a99829bf"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "fd0b56b8804ae7f7f72e2030c052cfc4392c36ed5ffecfda438deb68a99829bf",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RGB                 wormhole-receiver/ReceiverGetters.sol",
+              "sha256": "fd0b56b8804ae7f7f72e2030c052cfc4392c36ed5ffecfda438deb68a99829bf"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RGH          wormhole-receiver/ReceiverGetters.sol",
+              "sha256": "fd0b56b8804ae7f7f72e2030c052cfc4392c36ed5ffecfda438deb68a99829bf"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "8f8eee7c92eb3979d0a9916a9b36acc2d911afb1",
+          "sourceSha256": "fd0b56b8804ae7f7f72e2030c052cfc4392c36ed5ffecfda438deb68a99829bf",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RGB                 wormhole-receiver/ReceiverGetters.sol",
+              "sha256": "fd0b56b8804ae7f7f72e2030c052cfc4392c36ed5ffecfda438deb68a99829bf"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RGH          wormhole-receiver/ReceiverGetters.sol",
+              "sha256": "fd0b56b8804ae7f7f72e2030c052cfc4392c36ed5ffecfda438deb68a99829bf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "0x8d289cdd60e7f73f352f42c8524a06ef1ad746f8",
+      "file": "contracts/wormhole-receiver/ReceiverImplementation.sol",
+      "signatures": [
+        "fallback",
+        "receive"
+      ],
+      "result": "normalized statements match a checksum-backed historical file",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "1b968bbfdab3b1a4f81ce406e6459e923f5d284daa6f597b6a500a46c9e8cac3",
+          "normalizedComparison": "identical",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RIB                 wormhole-receiver/ReceiverImplementation.sol",
+              "sha256": "1b968bbfdab3b1a4f81ce406e6459e923f5d284daa6f597b6a500a46c9e8cac3"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RIU          wormhole-receiver/ReceiverImplementation.sol",
+              "sha256": "1b968bbfdab3b1a4f81ce406e6459e923f5d284daa6f597b6a500a46c9e8cac3"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "1b968bbfdab3b1a4f81ce406e6459e923f5d284daa6f597b6a500a46c9e8cac3",
+          "normalizedComparison": "identical",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RIB                 wormhole-receiver/ReceiverImplementation.sol",
+              "sha256": "1b968bbfdab3b1a4f81ce406e6459e923f5d284daa6f597b6a500a46c9e8cac3"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RIU          wormhole-receiver/ReceiverImplementation.sol",
+              "sha256": "1b968bbfdab3b1a4f81ce406e6459e923f5d284daa6f597b6a500a46c9e8cac3"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "8f8eee7c92eb3979d0a9916a9b36acc2d911afb1",
+          "sourceSha256": "1b968bbfdab3b1a4f81ce406e6459e923f5d284daa6f597b6a500a46c9e8cac3",
+          "normalizedComparison": "identical",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RIB                 wormhole-receiver/ReceiverImplementation.sol",
+              "sha256": "1b968bbfdab3b1a4f81ce406e6459e923f5d284daa6f597b6a500a46c9e8cac3"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RIU          wormhole-receiver/ReceiverImplementation.sol",
+              "sha256": "1b968bbfdab3b1a4f81ce406e6459e923f5d284daa6f597b6a500a46c9e8cac3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "0x8d289cdd60e7f73f352f42c8524a06ef1ad746f8",
+      "file": "contracts/wormhole-receiver/ReceiverMessages.sol",
+      "signatures": [
+        "parseAndVerifyVM(bytes)",
+        "parseVM(bytes)",
+        "verifySignatures(bytes32,(bytes32,bytes32,uint8,uint8)[],(address[],uint32))",
+        "verifyVM((uint8,uint32,uint32,uint16,bytes32,uint64,uint8,bytes,uint32,(bytes32,bytes32,uint8,uint8)[],bytes32))"
+      ],
+      "result": "normalized statements differ from the checksum-backed historical files",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "015f5415506408d5ba537a52afe6d2225fbe23e58008498c8a9ee36af5dafe88",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RMB                 wormhole-receiver/ReceiverMessages.sol",
+              "sha256": "015f5415506408d5ba537a52afe6d2225fbe23e58008498c8a9ee36af5dafe88"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RMU          wormhole-receiver/ReceiverMessages.sol",
+              "sha256": "015f5415506408d5ba537a52afe6d2225fbe23e58008498c8a9ee36af5dafe88"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "015f5415506408d5ba537a52afe6d2225fbe23e58008498c8a9ee36af5dafe88",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RMB                 wormhole-receiver/ReceiverMessages.sol",
+              "sha256": "015f5415506408d5ba537a52afe6d2225fbe23e58008498c8a9ee36af5dafe88"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RMU          wormhole-receiver/ReceiverMessages.sol",
+              "sha256": "015f5415506408d5ba537a52afe6d2225fbe23e58008498c8a9ee36af5dafe88"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "8f8eee7c92eb3979d0a9916a9b36acc2d911afb1",
+          "sourceSha256": "015f5415506408d5ba537a52afe6d2225fbe23e58008498c8a9ee36af5dafe88",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RMB                 wormhole-receiver/ReceiverMessages.sol",
+              "sha256": "015f5415506408d5ba537a52afe6d2225fbe23e58008498c8a9ee36af5dafe88"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RMU          wormhole-receiver/ReceiverMessages.sol",
+              "sha256": "015f5415506408d5ba537a52afe6d2225fbe23e58008498c8a9ee36af5dafe88"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "0x8d289cdd60e7f73f352f42c8524a06ef1ad746f8",
+      "file": "contracts/wormhole-receiver/ReceiverGovernanceStructs.sol",
+      "signatures": [
+        "parseGuardianSetUpgrade(bytes)"
+      ],
+      "result": "normalized statements match a checksum-backed historical file",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "6ec955f2afc91fd3bcd24fcfa7011e991db3008db1f624ba7e6144ebfcc24522",
+          "normalizedComparison": "identical",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RGS                 wormhole-receiver/ReceiverGovernanceStructs.sol",
+              "sha256": "6ec955f2afc91fd3bcd24fcfa7011e991db3008db1f624ba7e6144ebfcc24522"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "REC          wormhole-receiver/ReceiverGovernanceStructs.sol",
+              "sha256": "6ec955f2afc91fd3bcd24fcfa7011e991db3008db1f624ba7e6144ebfcc24522"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "6ec955f2afc91fd3bcd24fcfa7011e991db3008db1f624ba7e6144ebfcc24522",
+          "normalizedComparison": "identical",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RGS                 wormhole-receiver/ReceiverGovernanceStructs.sol",
+              "sha256": "6ec955f2afc91fd3bcd24fcfa7011e991db3008db1f624ba7e6144ebfcc24522"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "REC          wormhole-receiver/ReceiverGovernanceStructs.sol",
+              "sha256": "6ec955f2afc91fd3bcd24fcfa7011e991db3008db1f624ba7e6144ebfcc24522"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "8f8eee7c92eb3979d0a9916a9b36acc2d911afb1",
+          "sourceSha256": "6ec955f2afc91fd3bcd24fcfa7011e991db3008db1f624ba7e6144ebfcc24522",
+          "normalizedComparison": "identical",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RGS                 wormhole-receiver/ReceiverGovernanceStructs.sol",
+              "sha256": "6ec955f2afc91fd3bcd24fcfa7011e991db3008db1f624ba7e6144ebfcc24522"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "REC          wormhole-receiver/ReceiverGovernanceStructs.sol",
+              "sha256": "6ec955f2afc91fd3bcd24fcfa7011e991db3008db1f624ba7e6144ebfcc24522"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "address": "0x8d289cdd60e7f73f352f42c8524a06ef1ad746f8",
+      "file": "contracts/wormhole-receiver/ReceiverGovernance.sol",
+      "signatures": [
+        "submitNewGuardianSet(bytes)"
+      ],
+      "result": "normalized statements differ from the checksum-backed historical files",
+      "sources": [
+        {
+          "reviewedCommit": "b5555b80f74b88bb9f93275ab9ef293e99653f4b",
+          "sourceSha256": "7fd7e2e6981430491f5d14df9ae4a6752f7681585cc82f6ae4c62a9e35cdbc8d",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RGU                 wormhole-receiver/ReceiverGovernance.sol",
+              "sha256": "7fd7e2e6981430491f5d14df9ae4a6752f7681585cc82f6ae4c62a9e35cdbc8d"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RGT          wormhole-receiver/ReceiverGovernance.sol",
+              "sha256": "7fd7e2e6981430491f5d14df9ae4a6752f7681585cc82f6ae4c62a9e35cdbc8d"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "da1f19bf0b35673773ce642905fcbe3e75611b87",
+          "sourceSha256": "7fd7e2e6981430491f5d14df9ae4a6752f7681585cc82f6ae4c62a9e35cdbc8d",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RGU                 wormhole-receiver/ReceiverGovernance.sol",
+              "sha256": "7fd7e2e6981430491f5d14df9ae4a6752f7681585cc82f6ae4c62a9e35cdbc8d"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RGT          wormhole-receiver/ReceiverGovernance.sol",
+              "sha256": "7fd7e2e6981430491f5d14df9ae4a6752f7681585cc82f6ae4c62a9e35cdbc8d"
+            }
+          ]
+        },
+        {
+          "reviewedCommit": "8f8eee7c92eb3979d0a9916a9b36acc2d911afb1",
+          "sourceSha256": "7fd7e2e6981430491f5d14df9ae4a6752f7681585cc82f6ae4c62a9e35cdbc8d",
+          "normalizedComparison": "differs",
+          "scopeTable": [
+            {
+              "pdfPage": 5,
+              "quote": "RGU                 wormhole-receiver/ReceiverGovernance.sol",
+              "sha256": "7fd7e2e6981430491f5d14df9ae4a6752f7681585cc82f6ae4c62a9e35cdbc8d"
+            },
+            {
+              "pdfPage": 7,
+              "quote": "RGT          wormhole-receiver/ReceiverGovernance.sol",
+              "sha256": "7fd7e2e6981430491f5d14df9ae4a6752f7681585cc82f6ae4c62a9e35cdbc8d"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

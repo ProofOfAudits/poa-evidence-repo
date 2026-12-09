@@ -1,0 +1,116 @@
+{
+  "protocol": "uniswapx-v2",
+  "chainId": 1,
+  "block": 26392435,
+  "draft": true,
+  "report": {
+    "url": "https://github.com/Uniswap/UniswapX/blob/eb7ce077036258b9510b42ad37aa920cf3aaf308/audit/v2/spearbit.pdf",
+    "sha256": "cce45eeb112984b42b1268104a9d143dda17700ac7d99dc5f40997658a2df2c4",
+    "commits": {
+      "initialReview": "abd7a0b080148fc42ef7c86536d14de714eec4c7"
+    }
+  },
+  "contracts": [
+    {
+      "address": "0x00000011F84B9aa48e5f8aA8B9897600006289Be",
+      "name": "V2DutchOrderReactor",
+      "callables": [
+        {
+          "signature": "execute((bytes,bytes))",
+          "selector": "0x3f62192e",
+          "definingFile": "src/reactors/BaseReactor.sol"
+        },
+        {
+          "signature": "executeBatch((bytes,bytes)[])",
+          "selector": "0x0d7a16c3",
+          "definingFile": "src/reactors/BaseReactor.sol"
+        },
+        {
+          "signature": "executeBatchWithCallback((bytes,bytes)[],bytes)",
+          "selector": "0x13fb72c7",
+          "definingFile": "src/reactors/BaseReactor.sol"
+        },
+        {
+          "signature": "executeWithCallback((bytes,bytes),bytes)",
+          "selector": "0x0d335884",
+          "definingFile": "src/reactors/BaseReactor.sol"
+        },
+        {
+          "signature": "feeController()",
+          "selector": "0x6999b377",
+          "definingFile": "src/base/ProtocolFees.sol"
+        },
+        {
+          "signature": "owner()",
+          "selector": "0x8da5cb5b",
+          "definingFile": "lib/solmate/src/auth/Owned.sol"
+        },
+        {
+          "signature": "permit2()",
+          "selector": "0x12261ee7",
+          "definingFile": "src/reactors/BaseReactor.sol"
+        },
+        {
+          "signature": "receive",
+          "selector": "receive",
+          "definingFile": "src/reactors/BaseReactor.sol"
+        },
+        {
+          "signature": "setProtocolFeeController(address)",
+          "selector": "0x2d771389",
+          "definingFile": "src/base/ProtocolFees.sol"
+        },
+        {
+          "signature": "transferOwnership(address)",
+          "selector": "0xf2fde38b",
+          "definingFile": "lib/solmate/src/auth/Owned.sol"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "lib/solmate/src/auth/Owned.sol",
+      "scope": "separate library evidence required"
+    },
+    {
+      "path": "src/base/ProtocolFees.sol",
+      "scopeCitation": {
+        "pdfPage": 5,
+        "quote": "Context: ProtocolFees.sol#L81-L84"
+      },
+      "sourceComparisons": {
+        "initialReview": {
+          "state": "differs",
+          "changed": 21
+        }
+      }
+    },
+    {
+      "path": "src/reactors/BaseReactor.sol",
+      "scopeCitation": {
+        "pdfPage": 6,
+        "quote": "Context: BaseReactor.sol#L102-L103, ResolvedOrderLib.sol#L18-L20, V2DutchOrderReactor.sol#L76"
+      },
+      "sourceComparisons": {
+        "initialReview": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "path": "src/reactors/V2DutchOrderReactor.sol",
+      "scopeCitation": {
+        "pdfPage": 5,
+        "quote": "Context: V2DutchOrderReactor.sol#L126-L129"
+      },
+      "sourceComparisons": {
+        "initialReview": {
+          "state": "differs",
+          "changed": 20
+        }
+      }
+    }
+  ]
+}
