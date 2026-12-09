@@ -1,0 +1,46 @@
+{
+  "id": "entrypoint-v08",
+  "name": "ERC-4337 EntryPoint v0.8 (core scope)",
+  "version": "Ethereum v0.8.0 EntryPoint and SenderCreator",
+  "deploymentSource": "https://github.com/eth-infinitism/account-abstraction/blob/4cbc06072cdc19fd60f285c5997f4f7f57a588de/deployments/ethereum/EntryPoint.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-entrypoint-v08-2026-12-08.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "entrypoint-v08-core",
+      "address": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/EntryPoint.sol:EntryPoint"
+    },
+    {
+      "key": "entrypoint-v08-sender-creator",
+      "address": "0x449ed7c3e6fee6a97311d4b55475df59c44add33",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/SenderCreator.sol:SenderCreator",
+      "sourceRegistry": "blockscout"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "entrypoint-v08-core",
+      "method": "senderCreator",
+      "expect": "0x449ED7C3e6Fee6a97311d4b55475DF59C44AdD33"
+    }
+  ],
+  "limitations": [
+    {
+      "computed": "not-included"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Sample account deployments",
+      "reason": "Separately deployed account and factory examples outside the EntryPoint core scope."
+    }
+  ]
+}
