@@ -1,0 +1,31 @@
+diff --git a/products/proofofaudits/frontend/scripts/build-function-catalog.mjs b/products/proofofaudits/frontend/scripts/build-function-catalog.mjs
+index c68de4421..33c8c60e8 100644
+--- a/products/proofofaudits/frontend/scripts/build-function-catalog.mjs
++++ b/products/proofofaudits/frontend/scripts/build-function-catalog.mjs
+@@ -866,8 +866,13 @@ function blockscoutRuntimeCheck(key, snapshot, artifact) {
+   assert.ok(compiled, `${key}: no recompiled runtime (compile with the Blockscout output selection)`);
+   const onchain = Buffer.from(snapshot.runtimeBytecode.onchainBytecode.slice(2), 'hex');
+   const rebuilt = Buffer.from(compiled, 'hex');
++  // Silo (2026-12-09): a library's runtime starts with PUSH20 <deployment address> ADDRESS; the compiler writes zeros there.
++  if (rebuilt.subarray(0, 22).equals(Buffer.from(`73${'00'.repeat(20)}30`, 'hex')) && onchain.subarray(1, 21).equals(Buffer.from(snapshot.address.slice(2), 'hex'))) Buffer.from(snapshot.address.slice(2), 'hex').copy(rebuilt, 1);
+   for (const ranges of Object.values(artifact.evm.deployedBytecode.immutableReferences ?? {})) for (const r of ranges) onchain.fill(0, r.start, r.start + r.length);
+   const strip = (b) => b.subarray(0, b.length - 2 - b.readUInt16BE(b.length - 2));
++  // Silo (2026-12-09): a runtime can end with more than one CBOR metadata section (a2 64 'ipfs' 58 22 12 20 <32-byte hash> ... 'solc'); only the IPFS hashes are zeroed, every other byte is compared.
++  const metaless = (buf) => { const pat = Buffer.from('a2646970667358221220', 'hex'); for (let i = buf.indexOf(pat); i >= 0; i = buf.indexOf(pat, i + 1)) buf.fill(0, i + 10, i + 42); return buf; };
++  metaless(onchain); metaless(rebuilt);
+   assert.ok(strip(onchain).equals(strip(rebuilt)), `${key}: recompiled runtime differs from the onchain runtime (metadata and immutables excluded)`);
+ }
+ 
+diff --git a/products/proofofaudits/frontend/scripts/prepare-catalog-collection.mjs b/products/proofofaudits/frontend/scripts/prepare-catalog-collection.mjs
+index 2ffa6a6a7..9c9d9b63b 100644
+--- a/products/proofofaudits/frontend/scripts/prepare-catalog-collection.mjs
++++ b/products/proofofaudits/frontend/scripts/prepare-catalog-collection.mjs
+@@ -57,7 +57,7 @@ async function get(url, attempts = 10) {
+  */
+ const BLOCKSCOUT_SHAPE = { aave: 'bytecode-db', euler: 'bytecode-db', lido: 'registry', spark: 'bytecode-db' };
+ async function blockscoutEntrySnapshot(config, entry) {
+-  const shape = BLOCKSCOUT_SHAPE[config.id] ?? 'recompiled';
++  const shape = entry.blockscoutShape ?? BLOCKSCOUT_SHAPE[config.id] ?? 'recompiled';
+   if (shape === 'bytecode-db') return Buffer.from(JSON.stringify(await blockscoutBytecodeDbSnapshot(entry.address)));
+   if (shape === 'registry') return Buffer.from(JSON.stringify(await blockscoutRegistrySnapshot(entry)));
+   return blockscoutSnapshot(entry);

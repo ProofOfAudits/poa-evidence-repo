@@ -1,0 +1,147 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "full-versions-2026-12-09-circle-cctp-v2-chainsecurity-2025-03",
+    "origin": {
+      "url": "https://www.chainsecurity.com/reports/Circle/ChainSecurity_Circle_CCTPV2_Audit.pdf",
+      "publisher": "ChainSecurity (report page https://www.chainsecurity.com/security-audit/cctp-v2-smart-contracts-2/)",
+      "fetchedAt": "2026-12-09T00:00:00Z",
+      "contentSha256": "6fe58bd8970eafc17d3ccd21a098372de250a42714ff8fcbf33fdc84f2164b56",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://www.chainsecurity.com/security-audit/cctp-v2-smart-contracts-2/"
+    },
+    "report": {
+      "title": "Code Assessment of the CCTP V2 Smart Contracts",
+      "firmName": "ChainSecurity",
+      "publishedAt": "2025-03-24",
+      "reportUri": "https://www.chainsecurity.com/reports/Circle/ChainSecurity_Circle_CCTPV2_Audit.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/circlefin/evm-cctp-contracts",
+      "reviewedCommit": "7d703109a2cfcb3f76375fef5f1a97f03c447b94",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "scope-version-2",
+        "kind": "reviewed_commit",
+        "target": "circlefin/evm-cctp-contracts@7d703109a2cfcb3f76375fef5f1a97f03c447b94",
+        "statement": "The report's Scope table lists version 2 (Final Version) at commit 7d703109a2cfcb3f76375fef5f1a97f03c447b94.",
+        "sourceLocation": {
+          "documentSha256": "6fe58bd8970eafc17d3ccd21a098372de250a42714ff8fcbf33fdc84f2164b56",
+          "locator": "page:5;section:Scope",
+          "page": 5,
+          "quote": "2 20 Jan 2025 7d703109a2cfcb3f76375fef5f1a97f03c447b94 Final Version",
+          "quoteSha256": "7d97eef6f95a8893804fa423a324fdb9ac904d933a9eac80d23601a7ff4fbe96"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "Documented scope only. Does not establish function attestation, current deployment applicability or POA coverage."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Fetched from chainsecurity.com (the report page https://www.chainsecurity.com/security-audit/cctp-v2-smart-contracts-2/ links it); no publisher signature.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build of the reviewed commit has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode has been matched to a build of the reviewed commit; file comparisons are in full-version-circle-cctp-v2.v1.json.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "Third-party libraries are excluded except the TypedMemView functions used; the Fee Orchestrator contracts (TokenMessengerWithFees, FeeManager) are not in this report's scope.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "kiro poa-evidence-collector 2026-12-09 (pypdf 6.x)"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Fetched from chainsecurity.com (the report page https://www.chainsecurity.com/security-audit/cctp-v2-smart-contracts-2/ links it); no publisher signature.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build of the reviewed commit has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode has been matched to a build of the reviewed commit; file comparisons are in full-version-circle-cctp-v2.v1.json.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "Third-party libraries are excluded except the TypedMemView functions used; the Fee Orchestrator contracts (TokenMessengerWithFees, FeeManager) are not in this report's scope.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      }
+    ],
+    "validator": "build/summary.py: document sha256 and every quote on its cited page"
+  },
+  "dateCitation": {
+    "documentSha256": "6fe58bd8970eafc17d3ccd21a098372de250a42714ff8fcbf33fdc84f2164b56",
+    "locator": "page:1;section:Cover",
+    "page": 1,
+    "quote": "March 24, 2025",
+    "quoteSha256": "7fa2efffb4c2efdd904d46deb7a472803f168cdccd403113d0d929bb779f549c"
+  },
+  "dateMeaning": "March 24, 2025 · cover page"
+}
