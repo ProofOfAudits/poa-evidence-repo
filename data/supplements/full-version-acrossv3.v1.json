@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-12-09T07:55:00Z",
+  "reports": [
+    {
+      "id": "acrossv3-config-store-oz-across-v2-2022",
+      "protocolId": "acrossv3",
+      "firm": "OpenZeppelin",
+      "title": "UMA Across V2 Audit 2022",
+      "dateLabel": "May 11, 2022",
+      "url": "https://www.openzeppelin.com/news/uma-across-v2-audit",
+      "sha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+      "reviewedCommit": "bf03255cbd1db3045cd2fbf1580f24081f46b43a",
+      "citedCommits": [
+        {
+          "sha": "bf03255cbd1db3045cd2fbf1580f24081f46b43a",
+          "repo": "across-protocol/contracts-v2",
+          "citation": {
+            "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+            "locator": "page:1;section:Scope",
+            "page": 1,
+            "quote": "The audited commit was bf03255cbd1db3045cd2fbf1580f24081f46b43a of the across-protocol/contracts-v2 repository.",
+            "quoteSha256": "19827ec1bf59028b99db363095b7331ea6f33276e9d0272337a4b7233d2b46ba"
+          }
+        },
+        {
+          "sha": "5b37ea818a28479c01e458389a83c3e736306b17",
+          "repo": "UMAprotocol/protocol",
+          "citation": {
+            "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+            "locator": "page:1;section:Notes & Additional Information",
+            "page": 1,
+            "quote": "The MultiCaller contract is inherited by the HubPool and SpokePool contracts. It provides the public multiCall function that facilitates calling multiple methods within the same contract with only a single call.",
+            "quoteSha256": "ff9db06b3e13aa34020debe0be9cebe8254e4b66df86a3041d6586b983c3d786"
+          }
+        }
+      ],
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "candidatePath": "/evidence/supplements/candidates/acrossv3-config-store-oz-across-v2-2022.json"
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "acrossv3",
+      "sourcePath": "@uma/core/contracts/common/implementation/MultiCaller.sol",
+      "file": "MultiCaller.sol",
+      "reportId": "acrossv3-config-store-oz-across-v2-2022",
+      "citation": {
+        "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+        "locator": "page:1;section:Notes & Additional Information",
+        "page": 1,
+        "quote": "The MultiCaller contract is inherited by the HubPool and SpokePool contracts. It provides the public multiCall function that facilitates calling multiple methods within the same contract with only a single call.",
+        "quoteSha256": "ff9db06b3e13aa34020debe0be9cebe8254e4b66df86a3041d6586b983c3d786"
+      },
+      "basis": "contract-named",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "acrossv3-config-store"
+      ],
+      "contracts": [
+        "MultiCaller"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "5b37ea818a28479c01e458389a83c3e736306b17",
+        "repo": "UMAprotocol/protocol",
+        "repoPath": "packages/core/contracts/common/implementation/MultiCaller.sol",
+        "deployedSha256": "04357035df4820915cdb16246f38c58505bc9291cd8df0a5174cb6202ad97006",
+        "reviewedSha256": "04357035df4820915cdb16246f38c58505bc9291cd8df0a5174cb6202ad97006",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The report links the numbered MultiCaller declaration and guard. The Across audited commit bf03255cbd1db3045cd2fbf1580f24081f46b43a locks @uma/core 2.24.1. Its integrity-verified package source, the finding’s linked revision and the deployed Sourcify source are byte-identical."
+    }
+  ]
+}
