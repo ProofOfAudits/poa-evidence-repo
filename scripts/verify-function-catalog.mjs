@@ -3,6 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { eip1167Callable, eip1167Reads } from './catalog-eip1167.mjs';
 import { FunctionFragment, Interface, keccak256 } from 'ethers';
 
 // Usage: node scripts/verify-function-catalog.mjs [--dir <catalogDir>] (default public/evidence/catalog).
@@ -22,7 +23,7 @@ const manifest = await read('manifest.json');
 for (const [file, expected] of Object.entries(manifest.files)) assert.equal(digest(await readFile(path.join(dir, file))), expected, file);
 const index = await read('index.json');
 assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
-assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['aave', 'aavev2', 'aavev4', 'angletransmuter', 'balancer', 'compound', 'compoundv2', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'entrypoint-v08', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'origin', 'pendle', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierlockup', 'safe', 'sky', 'spark', 'ssv', 'stader', 'stargate-v2', 'swell', 'symbiotic', 'theo', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'veda', 'wbeth']);
+assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['aave', 'aavev2', 'aavev4', 'angletransmuter', 'balancer', 'compound', 'compoundv2', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'entrypoint-v08', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'origin', 'pendle', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierlockup', 'safe', 'sky', 'spark', 'ssv', 'stader', 'stargate-v2', 'superformv1', 'swell', 'symbiotic', 'theo', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'veda', 'wbeth']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
 // Pinned reads: the base file, then extension files (pinned-state-<id>-<date>.json) whose base is the same block.
@@ -40,7 +41,7 @@ for (const file of (await readdir(dir)).filter((f) => /^pinned-state-.+\.json$/.
     assert.ok(rpc.has(cross.id), `${file}: cross-check response ${cross.id} has no primary response`);
     assert.deepEqual(cross.result, rpc.get(cross.id).result, `${file}: request ${cross.id} differs between ${ext.endpoint} and ${ext.crossCheckEndpoint}`);
   }
-  pinnedSets.push({ file, labels: ext.labels, request: ext.request, rpc });
+  pinnedSets.push({ file, labels: ext.labels, request: ext.request, rpc, endpoint: ext.endpoint, crossCheckEndpoint: ext.crossCheckEndpoint, cross: new Map(ext.crossCheckResponse.map((r) => [r.id, r])) });
 }
 /** The pinned response of the first label (base, then extensions) that matches, or null. */
 const pinnedRead = (match) => {
@@ -65,15 +66,64 @@ for (const protocol of index.protocols) {
   assert.equal(catalog.functions.length, protocol.functionCount); assert.equal(catalog.contracts.length, protocol.contractCount);
   assert.equal(catalog.snapshotHash, manifest.snapshotHash); assert.ok(catalog.version && catalog.buildId.length === 64);
   assert.equal(new Set(catalog.functions.map((f) => f.id)).size, catalog.functions.length, 'Duplicate callable ID');
+  const cloneReads = eip1167Reads(pinnedSets, catalog.id, manifest.snapshotBlock);
+  const clones = catalog.contracts.filter((c) => c.routing?.kind === 'eip1167-proxy');
+  const contractsById = new Map(catalog.contracts.map((c) => [c.id, c]));
+  const functionsById = new Map(catalog.functions.map((f) => [f.id, f]));
+  assert.deepEqual(clones.map((c) => c.address).sort(), [...cloneReads.keys()].sort(), `${catalog.id}: EIP-1167 catalog addresses differ from pinned captures`);
+  const configuredClones = new Map();
+  if (clones.length || catalog.id === 'superformv1') {
+    const config = JSON.parse(await readFile(path.join(frontend, `scripts/catalog-sources/${catalog.id}.json`), 'utf8'));
+    for (const { address, implementation } of config.eip1167Clones) {
+      assert.ok(!configuredClones.has(address), `${catalog.id}: duplicate configured EIP-1167 clone ${address}`);
+      configuredClones.set(address, implementation);
+    }
+    assert.deepEqual([...configuredClones.keys()].sort(), [...cloneReads.keys()].sort(), `${catalog.id}: EIP-1167 config addresses differ from pinned captures`);
+    if (catalog.id === 'superformv1') assert.equal(clones.length, 503, 'superformv1: pinned EIP-1167 inventory must contain 503 clones');
+    assert.equal(contractsById.size, catalog.contracts.length, `${catalog.id}: duplicate contract ID`);
+    assert.equal(new Set(catalog.contracts.map((c) => c.address)).size, catalog.contracts.length, `${catalog.id}: duplicate deployment address`);
+  }
   const implementationOf = (proxy) => catalog.contracts.find((c) => c.id !== proxy.id && ((c.role === 'implementation' && c.storageAddress === proxy.address) || (c.routing?.kind === 'implementation' && c.routing.proxies.some((p) => p.address.toLowerCase() === proxy.address))));
   for (const contract of catalog.contracts) {
     const source = await read(contract.sourceUri.replace('/evidence/catalog/', ''));
     assert.equal(source.runtimeObservedAtBlock, true, `${contract.id}: runtime not observed at pinned block`);
     const code = pinnedRead((l) => l.kind === 'runtime' && l.address.toLowerCase() === contract.address);
-    assert.ok(code?.response?.result, `${contract.id}: pinned runtime capture missing`);
-    // storeRuntime "hash" (capture): the read is stored as the keccak256 of the returned code.
-    assert.equal(code.label.stored === 'keccak256' ? code.response.result : keccak256(code.response.result), contract.runtimeHash, `${contract.id}: runtime hash differs from captured code`);
-    assert.equal(source.runtimeHash, contract.runtimeHash);
+    const clone = contract.routing?.kind === 'eip1167-proxy';
+    if (clone) {
+      const { address, id, routing } = contract;
+      const captured = cloneReads.get(address);
+      const implementation = configuredClones.get(address);
+      assert.equal(routing.implementation.contractId, implementation, `${id}: EIP-1167 route differs from configured implementation`);
+      const template = contractsById.get(implementation);
+      assert.ok(template?.role === 'direct contract' && template.routing?.kind === 'direct' && template.storageAddress === template.address, `${id}: EIP-1167 target is not a direct catalog implementation`);
+      assert.equal(routing.implementation.address, template.address, `${id}: EIP-1167 routing address differs from implementation`);
+      assert.equal(captured.target, template.address, `${id}: embedded EIP-1167 target differs from implementation`);
+      assert.equal(contract.runtimeHash, captured.runtimeHash, `${id}: EIP-1167 runtime hash differs from captured code`);
+      assert.equal(contract.role, 'proxy surface', `${id}: EIP-1167 role`);
+      assert.equal(id, address, `${id}: EIP-1167 ID must be its address`);
+      assert.equal(contract.storageAddress, address, `${id}: EIP-1167 storage must be its address`);
+      assert.equal(contract.chainId, 1, `${id}: EIP-1167 chain ID`);
+      assert.equal(contract.registryMatch, null, `${id}: EIP-1167 source registry match belongs to the implementation`);
+      assert.equal(contract.sourceVerification, undefined, `${id}: EIP-1167 source verification belongs to the implementation`);
+      assert.ok(manifest.files[contract.sourceUri.replace('/evidence/catalog/', '')], `${id}: EIP-1167 template source is missing from the manifest`);
+      for (const field of ['sourceUri', 'sourceBundleHash', 'compiler', 'compilerSha256', 'abiHash']) assert.equal(contract[field], template[field], `${id}: EIP-1167 implementation ${field} differs`);
+      assert.equal(source.address.toLowerCase(), template.address, `${id}: EIP-1167 source address differs from implementation`);
+      assert.equal(source.runtimeHash, template.runtimeHash, `${id}: EIP-1167 source runtime differs from implementation`);
+      assert.equal(digest(JSON.stringify(source.abi)), contract.abiHash, `${id}: EIP-1167 implementation ABI hash differs`);
+      assert.deepEqual(contract.onchain?.reads, captured.reads, `${id}: EIP-1167 runtime reads differ from capture`);
+      const templateFunctions = catalog.functions.filter((f) => f.contractId === template.id);
+      assert.equal(templateFunctions.length, contract.functionCount, `${id}: EIP-1167 callable count differs from implementation`);
+      for (const fn of templateFunctions) {
+        const expected = eip1167Callable(fn, address);
+        assert.deepEqual(functionsById.get(expected.id), expected, `${id}: EIP-1167 callable differs from implementation for ${fn.signature}`);
+        assert.equal(catalog.nodes[fn.nodeId]?.contractId, template.id, `${id}: EIP-1167 source node belongs to another contract`);
+      }
+    } else {
+      assert.ok(code?.response?.result, `${contract.id}: pinned runtime capture missing`);
+      // storeRuntime "hash" (capture): the read is stored as the keccak256 of the returned code.
+      assert.equal(code.label.stored === 'keccak256' ? code.response.result : keccak256(code.response.result), contract.runtimeHash, `${contract.id}: runtime hash differs from captured code`);
+      assert.equal(source.runtimeHash, contract.runtimeHash);
+    }
     // A proxy is paired with its own implementation (storageAddress or routing), never the first one listed.
     const slot = pinnedRead((l) => l.kind === 'implementation' && l.address.toLowerCase() === contract.address);
     const implementation = implementationOf(contract);
