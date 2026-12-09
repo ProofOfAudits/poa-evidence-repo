@@ -27,8 +27,8 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 | Audited, same code | 59 |
 | Audited earlier version, code changed | 124 |
 | Audit found, code not confirmed | 0 |
-| No report found yet | 204 |
-| Pending | 154 |
+| No report found yet | 266 |
+| Pending | 92 |
 
 ## Live contract coverage
 
@@ -57,3 +57,5 @@ The full explorer export and per-protocol release gates remain open.
 The [isolated earlier-version check](edge-earlier-version-check.json) passed for all 32 EdgeChallengeManager callables. It compared their defining source to the version named by Trail of Bits and checked the held reports for other scope leads.
 
 The [isolated gateway and inbox earlier-version check](gateway-inbox-earlier-version-check.json) passed for 92 more callables. It verified the ConsenSys gateway scope against the cited revision and the scoped Nitro AbsInbox review against the immutable PR #100 audit head and base.
+
+The [isolated library version-line check](pinned-library-version-line-check.json) passed for 62 additional callables after matching their pinned defining sources to upstream OpenZeppelin release tags and checking the held report corpus. Ten transparent proxy callables remain open because a held audit names the defining file.
