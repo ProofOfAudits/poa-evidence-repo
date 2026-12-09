@@ -2,8 +2,49 @@
 
 Slot #79. Ethereum mainnet only. Verification block 26,392,435.
 
+## Current state (2026-12-09)
+
+The catalog build `seaport-v16-4e9c4ff4249fc46c` covers 4 contract entries and 67 callables. The website's `explorerSummaries()` shows 0 not checked. `npm run manifest`, `npm run check` and `npm run verify` pass. **Open:** SeaportNavigator and nine helper contracts cannot enter the build (see below), so this PR is not ready for Kiro.
+
+Official list: [docs/Deployments.md at cb29ff3f](https://github.com/ProjectOpenSea/seaport/blob/cb29ff3fe46784761669a02daa7c990e3eb969a1/docs/Deployments.md) (sha256 `4151492b…f110`), lines 9 to 17.
+
+| Address | Contract | In the build |
+| --- | --- | --- |
+| `0x0000000000000068F116a894984e2DB1123eB395` | Seaport 1.6 | Included (`seaport-v16`), Sourcify match, line 9 |
+| `0x00000000F9490004C11Cef243f5400493c00Ad63` | ConduitController | Included (`seaport-conduit-controller`), line 10 |
+| `0x00e5F120f500006757E984F1DED400fc00370000` | SeaportValidator | Included (`seaport-validator`), line 11 |
+| `0x0000f00000627D293Ab4Dfb40082001724dB006F` | SeaportNavigator | **Not included, open.** It has no verified source on Sourcify or Blockscout. |
+| 49 conduits created by the controller | Conduit | Included as instance class `seaport-conduit` (sample `0x5bc94f0d…`). Its static enumeration lists all 48 event-backed conduits plus the constructor conduit `0xf9ed144b…`. Each was read on two providers, and 49 of 49 have the exact sample runtime. |
+| `0x00000000000000ADc04C56Bf30aC9d3c0aAF14dC`, `0x00000000000001ad428e4906aE43D8F9852d0dD6`, `0x0000000000000aD24e80fd803C6ac37206a45f15`, `0x00000000000006c7676171937C444f6BDe3D6282`, `0x00000000006c3852cbEf3e08E8dF289169EdE581` | Seaport 1.5, 1.4, 1.3, 1.2, 1.1 | Not included: these are separate earlier releases (`notIncluded`) |
+
+Contracts called by the included code, and helpers of the Navigator, that are **not included (open)**:
+
+- Navigator helpers: RequestValidator `0x1bad6f35…`, CriteriaHelper `0x446abb94…`, ValidatorHelper `0x9a32df76…`, OrderDetailsHelper `0xa096754b…`, FulfillmentsHelper `0x78c3d751…`, SuggestedActionHelper `0xde93a735…` and ExecutionsHelper `0x31646e76…`.
+- Validator helpers: ReadOnlyOrderValidator `0x5345fc1b…` and SeaportValidatorHelper `0xb9e372e5…`.
+
+Why they are open: the catalog pipeline (`prepare-catalog-collection.mjs`) accepts only a Sourcify snapshot or a Blockscout verified source. On 2026-12-09 both returned nothing for these ten addresses: Sourcify answered 404, and Blockscout reported them as unverified. The [helper source inventory](./helper-source-inventory.json) and [creation receipts](./helper-deployment-creation-review.json) show that the official source rebuilds to their creation code. Adding them needs either a Sourcify verification submission, which the brief forbids for this session, or pipeline support for a GitHub-source rebuild, which is a change to the website repository. The owner has to decide which. Together they hold 34 callables: Navigator 11, Navigator helpers 7, ReadOnlyOrderValidator 1, SeaportValidatorHelper 15. No status is claimed for them. The [audit search](../../../data/supplements/full-version-seaport-v16-audit-search.v1.json) already records that no report names their files.
+
+### Four statuses (website `explorerSummaries()`, 67 callables)
+
+| Status | Count | Defining files |
+| --- | ---: | --- |
+| Audited, same code | 14 | `contracts/conduit/ConduitController.sol` (14). Its normalized statements equal the Code4rena 2023-01 reviewed file at `5de7302b`; only the pragma and line wrapping differ. The contest assumed that only Seaport v1.2 would be added as a channel, and the binding note says so. |
+| Audited earlier version, code changed | 23 | `src/lib/Consideration.sol` (18, 19 changed statements) and `src/lib/ReentrancyGuard.sol` (1, 106) against `contracts/lib/*` at `5de7302b`. `contracts/conduit/Conduit.sol` (4) differs by one statement: the deployed Seaport 1.1 source reverts with `InvalidERC721TransferAmount()`, the reviewed file with `InvalidERC721TransferAmount(item.amount)`. |
+| Audit found, code not confirmed | 0 | |
+| No report found yet | 30 | `contracts/helpers/order-validator/SeaportValidator.sol` (30), recorded in the audit-search file |
+| Not checked | 0 | |
+
+Evidence:
+
+- Scope document: the [Code4rena 2023-01 contest README at 89cac588](https://raw.githubusercontent.com/code-423n4/2023-01-opensea/89cac588aefd5b9cdc77cf0c275101e3a492451c/README.md), sha256 `ff812e4e…f80e`, quoted at the scope-table lines. The reviewed commit is the contest repository's seaport gitlink `5de7302bc773d9821ba4759e47fc981680911ea0`, and the published report (`3896eb89…488f`, dated 2023-03-21) links its findings to that revision.
+- Comparisons are normalized: comments, whitespace, pragma and line wrapping are ignored.
+- Searched with no hit for SeaportValidator or the helper files: Trail of Bits (`01c33d03…260b`), Code4rena 2022-05 (`dad3177e…3861`), Spearbit v1.2 (`9ac564d3…c252`), Code4rena 2023-01 report and README, the trees at every stated review commit, the seaport, seaport-1.6, seaport-core and seaport-types repositories (none has an audits folder; the README "Audits" section is the index), the trailofbits/publications and spearbit/portfolio archives, and a web search.
+
+Files: `scripts/catalog-sources/seaport-v16.json`, `data/catalog/seaport-v16-4e9c4ff4249fc46c.json`, `data/catalog/pinned-state-seaport-v16-2026-12-09.json`, `data/catalog/reports/seaport-v16-code4rena-2023-01*.json`, `data/supplements/full-version-seaport-v16.v1.json`, `data/supplements/full-version-seaport-v16-audit-search.v1.json`, `data/supplements/candidates/seaport-v16-code4rena-2023-01-scope.json`.
+
+## Earlier draft notes
+
 - Official starting registry: https://github.com/ProjectOpenSea/seaport/blob/HEAD/docs/Deployments.md
-- Review in progress. Catalog publication requires a complete address and function inventory, pinned source, audit evidence, all four gates, and zero unchecked rows.
 
 ## Pinned deployment inventory
 
