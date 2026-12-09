@@ -1,0 +1,86 @@
+diff --git a/products/proofofaudits/frontend/scripts/capture-catalog-state.mjs b/products/proofofaudits/frontend/scripts/capture-catalog-state.mjs
+index 3f018da7f..ed79b8858 100644
+--- a/products/proofofaudits/frontend/scripts/capture-catalog-state.mjs
++++ b/products/proofofaudits/frontend/scripts/capture-catalog-state.mjs
+@@ -1,4 +1,5 @@
+-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
++import { appendFileSync } from 'node:fs';
++import { appendFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+ import path from 'node:path';
+ import { AbiCoder, Interface, id, keccak256 } from 'ethers';
+ import { loadCatalogSource } from './catalog-sources.mjs';
+@@ -219,6 +220,51 @@ async function captureExtension(protocol, outFile, countInstances) {
+       }
+     }
+   }
++  // Resumable read cache (2026-12-09, Balancer V3: 3,841 two-provider reads at ~1.7 reads/s outlast a 30-minute
++  // command limit). Every successful answer is appended as one NDJSON line {k: [provider, method, params], r: result}
++  // to <collectionDir>/capture-cache-<protocol>.ndjson (or --cache <file>), flushed every --flush-every <n> reads
++  // (default 30) and on SIGINT/SIGTERM. A later run answers a cached (provider, method, params) read from the file and
++  // sends only the rest. The params carry the address, slot or calldata and the pinned block, so a read is reused only
++  // for the same block. Errors are not cached. Both providers are still compared below, and the written capture is the
++  // same as an uncached run's (apart from capturedAt). --no-cache disables the cache.
++  const useCache = !process.argv.includes('--no-cache');
++  const cacheFlag = process.argv.indexOf('--cache');
++  const cacheFile = path.resolve(dir, cacheFlag >= 0 ? process.argv[cacheFlag + 1] : `capture-cache-${protocol}.ndjson`);
++  const flushFlag = process.argv.indexOf('--flush-every');
++  const flushEvery = flushFlag >= 0 ? Number(process.argv[flushFlag + 1]) : 30;
++  if (!Number.isInteger(flushEvery) || flushEvery < 1) throw Error('--flush-every needs a positive integer');
++  const readCache = new Map(); let unflushed = []; let cacheHits = 0;
++  const cacheKey = (url, q) => JSON.stringify([url, q.method, q.params]);
++  if (useCache) {
++    let text = '';
++    try { text = await readFile(cacheFile, 'utf8'); } catch { /* no cache yet */ }
++    // A run killed mid-append can leave a partial last line: it is skipped, and a newline keeps the next append apart.
++    for (const line of text.split('\n')) {
++      if (!line) continue;
++      try { const e = JSON.parse(line); if (typeof e.k === 'string' && e.r !== undefined) readCache.set(e.k, e.r); } catch { /* partial line */ }
++    }
++    if (text && !text.endsWith('\n')) await appendFile(cacheFile, '\n');
++    if (readCache.size) console.log(`${path.basename(cacheFile)}: ${readCache.size} cached reads`);
++    const flushNow = () => { if (unflushed.length) { appendFileSync(cacheFile, unflushed.join('')); unflushed = []; } };
++    for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { flushNow(); process.exit(130); });
++  }
++  const flush = async () => { if (!unflushed.length) return; const lines = unflushed.join(''); unflushed = []; await appendFile(cacheFile, lines); };
++  async function cachedSend(url, batch) {
++    if (!useCache) return send(url, batch);
++    const misses = batch.filter((q) => !readCache.has(cacheKey(url, q)));
++    cacheHits += batch.length - misses.length;
++    const fresh = misses.length ? await send(url, misses) : [];
++    for (const r of fresh) {
++      if (r.error || r.result === undefined) continue;
++      const q = misses.find((m) => m.id === r.id);
++      if (!q) continue;
++      const k = cacheKey(url, q);
++      readCache.set(k, r.result); unflushed.push(JSON.stringify({ k, r: r.result }) + '\n');
++    }
++    if (unflushed.length >= flushEvery) await flush();
++    const freshIds = new Set(fresh.map((r) => r.id));
++    return [...fresh, ...batch.filter((q) => !freshIds.has(q.id)).map((q) => ({ jsonrpc: '2.0', id: q.id, result: readCache.get(cacheKey(url, q)) }))];
++  }
+   const response = []; const crossCheckResponse = [];
+   let sent = 0;
+   // --batch <n> (default 3): requests per JSON-RPC batch; both providers are asked for the same batch at once.
+@@ -233,12 +279,13 @@ async function captureExtension(protocol, outFile, countInstances) {
+     for (let start = sent; start < request.length; start += size * concurrency) {
+       const batches = [];
+       for (let b = start; b < Math.min(request.length, start + size * concurrency); b += size) batches.push(request.slice(b, b + size));
+-      const answers = await Promise.all(batches.flatMap((batch) => [send(endpoint, batch), send(crossCheckEndpoint, batch)]));
++      const answers = await Promise.all(batches.flatMap((batch) => [cachedSend(endpoint, batch), cachedSend(crossCheckEndpoint, batch)]));
+       for (let i = 0; i < answers.length; i += 2) { response.push(...answers[i]); crossCheckResponse.push(...answers[i + 1]); }
+       const done = Math.min(start + size * concurrency, request.length);
+       if (Math.floor(start / (size * concurrency)) % 20 === 0 || done >= request.length) console.log(`${done} / ${request.length} read-only requests on 2 providers`);
+     }
+     sent = request.length;
++    await flush();
+   }
+   await sendPending();
+   // Instance enumerations (config instanceEnumerations): a list getter at the pinned block (or a static list with its
+@@ -277,6 +324,7 @@ async function captureExtension(protocol, outFile, countInstances) {
+     await sendPending();
+     enumerated.push({ x, items, members: members.map((m) => ({ address: m.address, via: m.via, item: m.item, runtime: answer(m.codeAt), runtimeHash: keccak256(answer(m.codeAt)), implementation: word(answer(m.slotAt)), beacon: beacons ? word(answer(m.beaconAt)) : null })) });
+   }
++  if (useCache) console.log(`${cacheHits} of ${2 * request.length} provider reads answered from ${path.basename(cacheFile)}`);
+   response.sort((a, b) => a.id - b.id); crossCheckResponse.sort((a, b) => a.id - b.id);
+   const capture = { schemaVersion: 'poa-pinned-extension-v1', base: { file: 'pinned-state.json', block: number, blockHash: base.block.hash }, endpoint, crossCheckEndpoint, capturedAt: new Date().toISOString(), labels, request, response, crossCheckResponse };
+   const problems = [];
