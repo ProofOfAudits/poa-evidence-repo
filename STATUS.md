@@ -37,3 +37,18 @@ Estimated callables:
 - Per-clone entries limited to the 28 destinations on the docs list, with the other 149 registry destinations in notIncluded: about 8,000.
 
 Open: the representation choice, then the whole pipeline from step 1 (config, collection, state capture, build, audit statuses).
+
+## Build session 2026-12-09 (instance classes, option B): progress and resume point
+
+Decision (Kiro): instance classes. One sample contract per implementation; every docs and registry address is an instance of its class, with its runtime read on two providers.
+
+Done so far (read-only; files in `docs/protocol-status/tokemak/`):
+- `inventory/docs-eth.json`: the 157 unique addresses of the docs Eth Mainnet tab (page sha256 29963225…53dec6, unchanged since the size check).
+- `inventory/inventory.json`: 311 unique addresses = 157 docs + 177 DestinationVaultRegistry.listVaults() + 11 AutopoolRegistry.listVaults() at block 26,392,435, read on mainnet.gateway.tenderly.co and rpc.mevblocker.io (identical answers). 233 are EIP-1167 clones (52 targets), 7 are EIP-1967 proxies (the autoUSD, autoDOLA, siloUSD, anchrgUSD and three registry-only autopools), 71 have their own code. drpc refuses batches above 3 and rate-limits, so the reads use Tenderly plus MEV Blocker.
+- `inventory/sourcify.json`: Sourcify status of every class address and linked library. `inventory/blockscout-missing-sourcify.txt`: Blockscout status of the ones Sourcify does not have.
+- `inventory/deps.json`: SystemRegistry getters, autopool rewarder/strategy/factory, proxy admin slots. The registry's current systemSecurity() (0xe57a2ec5…) and swapRouter() (SwapRouterV2 0x955b5adc…) differ from the docs entries (0x027a3359…, 0x62015231…); both are included.
+- `inventory/dvdeps.json`: rewarder(), getStats() and extension() of each of the 177 destinations. 177 rewarders (own code, two runtime sizes), 36 stats calculators (clones of calculator templates and 6 own-code contracts), extension() is zero for all.
+
+Not verifiable without a source submission (Sourcify 404; Blockscout partial or none), so they go in notIncluded: the SiloMainnetDestinationVault implementation 0x679d6fa2… (5 registry clones), rewarders 0xe041b3b1…, 0xf590865e…, 0xc707ea01…, 0xfec9c1d4…, UpgradeableAutopoolFactory 0x90f74abb…, 0x866cf49b…, 0x2567c995…, the four ProxyAdmins, three autopool proxies (0x408b6a3e…, 0x52f0d57f…, 0xc7d7f434…; their implementations are included), and 23 linked libraries (one, DestinationVaultExtension 0x00de12a6…, has a full Blockscout verification and can be included).
+
+Next: write `scripts/catalog-sources/tokemak.json`, prepare/compile, capture (`--only tokemak`, `--endpoint https://mainnet.gateway.tenderly.co`), build, clone-instance capture, verify, audit statuses.
