@@ -23,8 +23,8 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 | Audited, same code | 91 |
 | Audited earlier version, code changed | 0 |
 | Audit found, code not confirmed | 0 |
-| No report found yet | 43 |
-| Pending | 154 |
+| No report found yet | 109 |
+| Pending | 88 |
 
 ## Live contract coverage
 
@@ -44,8 +44,10 @@ The [new callable evidence](new-live-callable-status-evidence.json) records 44 d
 | No report found yet | 44 |
 | Pending | 0 |
 
-2 newly found addresses still lack source verified for their pinned bytecode.
+The two Aavegotchi addresses that lack a registry source match now have [exact source rebuilds](verified-aavegotchi-source-rebuilds.json). The official deployment-era source reproduces both complete runtimes, including metadata, and both creation bytecode prefixes. Two providers agree on the pinned runtime and all six BridgeFacet selectors routed by the Diamond. The seven additional callable definitions still need audit status checks.
 
 The isolated [true-positive scope gate](same-code-scope-gate.json) passed for 91 callable rows.
 
 The full explorer export and per-protocol release gates remain open.
+
+The [OpenZeppelin version-line check](openzeppelin-v3-version-line-check.json) passed for 66 original callables. The defining AccessControl and ERC165 sources match immutable OpenZeppelin 3.x releases byte-for-byte. The held library reports that name them cover other major versions.
