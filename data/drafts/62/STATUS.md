@@ -4,6 +4,26 @@ Pinned block **26,392,435**, hash `0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053
 
 The [draft scope index](scope/README.md) now contains **42,137** classified rows, including 40,632 rows across 5,079 factory instances and 49 rows from the periphery supplement. 5,675 rows link to quoted report scope in that historical draft snapshot. The earlier [checkpoint](checkpoint.json) records the first 1,437 individually classified rows and their evidence-file digests.
 
+## Follow-up audit scope
+
+The [publisher scope receipt](review/publisher-scope-follow-up.json) records 15 OpenZeppelin articles fetched from the [publisher sitemap](https://www.openzeppelin.com/sitemap.xml). Twenty file bindings use five reports with named code and immutable reviewed revisions. A [website export comparison](review/publisher-scope-follow-up.json) covers the same 1,371 callable IDs and the same 104 contract entries.
+
+| Website audit status | Prior build | Follow-up |
+| --- | ---: | ---: |
+| Audited, same code | 38 | 180 |
+| Audited earlier version, code changed | 357 | 473 |
+| Audit found, code not confirmed | 102 | 48 |
+| No report found yet | 874 | 670 |
+| Unchecked | 0 | 0 |
+
+The auditor’s V5 bridging report includes two phases reviewing the Across V3 contracts repository. The Ethereum SpokePool and periphery defining files have identical normalized statements at the respective reviewed heads. The OFT differential report explicitly names the adapter and transport files and identifies the base and reviewed snapshots. The ERC-3009 report adds comparisons for the older periphery sources. The ZkStack and Arbitrum reports add reviewed versions of the named adapter files. These file-level comparisons preserve the report’s diff scope where the review was differential.
+
+The OFT report cites OP_Adapter.sol for a documentation typo outside its defining-file scope list. Its base and reviewed commit have identical normalized statements for that file. The 30 OP Adapter callables retain their previous status. The receipt records the quote and the base-to-reviewed comparison.
+
+The website’s `explorerSummaries()` confirms 0 unchecked. The repository verification passed. The scope replay passed all four groups with the documented reviewed-commit, phase, and documentation-only decisions. The unadjusted no-report checker still flags the 30 OP Adapter rows. This draft preserves that result for independent review.
+
+The remaining 48 unconfirmed callables belong to the older SpokePool defining file and the SpokePoolVerifier. Priority remains establishing all relevant reviewed revisions for those deployments, including the private phases recorded below.
+
 ## Full official Ethereum deployment catalog
 
 The [catalog build](../../catalog/acrossv3-29b5a46b9815e3b3.json) contains **104 contract entries and 1,371 callable definitions** at block 26,392,435. It includes every one of the **77 distinct official Ethereum addresses**, the Ethereum SpokePool proxy and its pinned implementation, Safe components, LP token and adapter routes, and the three periphery SwapProxy children. The [address-by-address receipt](review/final-catalog-coverage.json) identifies the matching catalog entry for every official address. The official list is Across contracts commit `d0725ea001ca119a529065c22134298ec353941c`, using its [broadcast list](https://github.com/across-protocol/contracts/blob/d0725ea001ca119a529065c22134298ec353941c/broadcast/deployed-addresses.json), [legacy list](https://github.com/across-protocol/contracts/blob/d0725ea001ca119a529065c22134298ec353941c/deployments/legacy-addresses.json), and [Hardhat mainnet artifacts](https://github.com/across-protocol/contracts/tree/d0725ea001ca119a529065c22134298ec353941c/deployments/mainnet).
