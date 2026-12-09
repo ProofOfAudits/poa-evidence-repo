@@ -1,0 +1,52 @@
+{
+  "block": 26392435,
+  "statusEvidenceGaps": [],
+  "nonCallableRegistrations": [
+    {
+      "address": "0xdef1c0ded9bec7f1a1670819833240f027b25eff",
+      "selector": "0x01ffc9a7",
+      "implementationAddress": "0x781ee6683595f823208be6540a279f940e6af196",
+      "registrySignature": "supportsInterface(bytes4)",
+      "compiledTargetSignature": "supportInterface(bytes4)",
+      "compiledTargetSelector": "0x75e79be6",
+      "disposition": "registered-selector-not-callable",
+      "reason": "ZeroEx forwards calldata unchanged. The verified facet contains no entry or fallback for 0x01ffc9a7. Both pinned RPCs returned an empty revert at the proxy and the facet for 0x01ffc9a7. The direct facet call for 0x75e79be6 returns true for the ERC-165 interface ID and the proxy registry reports zero for that selector.",
+      "receipts": [
+        "erc165-dispatch-receipt.json",
+        "defining-source-receipt.json"
+      ]
+    }
+  ],
+  "unconfirmedReviewedRevisions": [
+    {
+      "report": {
+        "file": "followup-68/nft-abdk.pdf",
+        "sha256": "e34e2c832f09d5efda5f08663a87175b04c7e40487952e44c4afcac2e278706c",
+        "firm": "ABDK Consulting",
+        "url": "https://s3.us-east-2.amazonaws.com/zeips.0x.org/audits/abdk-consulting/ABDK_0x_Solidity_v_1_0.pdf"
+      },
+      "selectors": 23,
+      "reason": "The report identifies a mutable branch and remediation PR; an auditor-issued immutable reviewed revision is needed for stronger status."
+    },
+    {
+      "report": {
+        "file": "rerun-blocked/0x-abdk-multiplex.pdf",
+        "sha256": "cf375c29ebe38e98ed064645b62ef507d46abd7162d6c984305e74e497717f89",
+        "firm": "ABDK Consulting",
+        "url": "https://raw.githubusercontent.com/0xProject/ZEIPs/master/zeip96_images/ABDK_0x_MetaTransaction_v_1_0.pdf"
+      },
+      "selectors": 11,
+      "reason": "The original compare URL is mutable. The linked fixed-code candidate matches both defining files, but its report role is ambiguous under the canonical classifier."
+    }
+  ],
+  "integrationNotes": [
+    {
+      "selectors": 14,
+      "reason": "The local inventory applies the documented protocol later-version test to five older deployed source variants. The current canonical check_no_report allow-list only enables its built-in later-version inference for selected protocols. The row receipts carry the explicit comparisons and ancestry for integration review."
+    }
+  ],
+  "releaseChecksPending": [
+    "Generated catalog and repository acceptance checks",
+    "Second reviewer approval"
+  ]
+}
