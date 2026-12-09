@@ -1,0 +1,87 @@
+{
+  "chainId": 1,
+  "block": 26392435,
+  "report": {
+    "reportUrl": "https://code4rena.com/reports/2022-05-alchemix",
+    "reportSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "firm": "Code4rena",
+    "linkedContestRepo": "code-423n4/2022-05-alchemix",
+    "scopeAnnexUrl": "https://raw.githubusercontent.com/code-423n4/2022-05-alchemix/71abbe683dfd5c0686b7e594fb4f78a14b668d8b/README.md",
+    "scopeAnnexSha256": "d06b7f82e96a0b449ce91cee3f1326b2886af8038e03b2cb7605ce15c00b3535",
+    "scopePage": 1,
+    "scopeQuote": "All the contracts in the `contracts-full` folder are to be reviewed.",
+    "observedArchiveCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "archiveReviewRole": "ambiguous",
+    "reason": "The contest scope annex covers the archived file. The report links the repo and source snapshots without stating that this checkout is the reviewed revision."
+  },
+  "officialDefiningSource": {
+    "url": "https://github.com/alchemix-finance/v2-contracts/blob/2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53/contracts/base/Multicall.sol",
+    "sha256": "5c0a14f1f4f8b454a900f68949d07223de85aab15dc022d9345fef6cf491a650"
+  },
+  "officialErrorInterface": {
+    "url": "https://github.com/alchemix-finance/v2-contracts/blob/2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53/contracts/interfaces/IMulticall.sol",
+    "sha256": "80dc6c6cd87cef148eb9089984603aed24dcf16209986810fcee38fbff4ee838"
+  },
+  "contestDefiningSource": {
+    "url": "https://github.com/code-423n4/2022-05-alchemix/blob/71abbe683dfd5c0686b7e594fb4f78a14b668d8b/contracts-full/base/Multicall.sol",
+    "sha256": "5c0a14f1f4f8b454a900f68949d07223de85aab15dc022d9345fef6cf491a650"
+  },
+  "comparisonRule": "The compiler-selected callable bodies and the custom error declaration agree after removing whitespace. The complete flattened contract differs in its interface inheritance, override modifier and location of the error declaration.",
+  "ruling": "The linked contest annex includes the defining ancestor. The report does not establish a reviewed revision for that file. Audit scope is supported and deployed code at a reviewed revision remains unconfirmed.",
+  "callables": [
+    {
+      "address": "0x9735f7d3ea56b454b24ffd74c58e9bd85cfad31b",
+      "codeAddress": "0x9735f7d3ea56b454b24ffd74c58e9bd85cfad31b",
+      "signature": "multicall(bytes[])",
+      "selector": "0xac9650d8",
+      "runtimeSha256": "6a8be6b8f8eaf4c456a9da2cc9077d8f6e54b6dc1855cf046f4ebc464fe0025d",
+      "sourceVerification": "https://sourcify.dev/server/v2/contract/1/0x9735f7d3ea56b454b24ffd74c58e9bd85cfad31b?fields=abi,compilation,sources,runtimeBytecode",
+      "runtimeMatch": "match",
+      "verifiedSource": {
+        "file": "ThreePoolAssetManager.sol",
+        "contract": "Multicall",
+        "line": 114,
+        "sha256": "b2197a2af21f1f80d65fb5c2ed38704576adf7e3864bcacdc1203a38b126a1b2",
+        "span": [
+          3822,
+          453
+        ]
+      },
+      "normalizedContractComparison": {
+        "state": "differs",
+        "changed": 5,
+        "ratio": 0.828
+      },
+      "normalizedCallableBodySha256": "ab93063a2b745766d4522d1eeef02ea5eb5e3397ac7dbf1033ee07d96de2defa",
+      "normalizedCustomErrorSha256": "598594c17e72cd1e5ab910922d54644fc05089fe5d33967212c5b6569d821b95",
+      "status": "Audit found, code not confirmed"
+    },
+    {
+      "address": "0xe761bf731a06fe8259fee05897b2687d56933110",
+      "codeAddress": "0xe761bf731a06fe8259fee05897b2687d56933110",
+      "signature": "multicall(bytes[])",
+      "selector": "0xac9650d8",
+      "runtimeSha256": "9fd1598a8165ec89f55986f74092e180201fcb009a9d34889f733695c47365d7",
+      "sourceVerification": "https://sourcify.dev/server/v2/contract/1/0xe761bf731a06fe8259fee05897b2687d56933110?fields=abi,compilation,sources,runtimeBytecode",
+      "runtimeMatch": "match",
+      "verifiedSource": {
+        "file": "EthAssetManager.sol",
+        "contract": "Multicall",
+        "line": 113,
+        "sha256": "a978220c90c952d45645eb1080c4ed5cd46c1ac6b0935c28caf6e8602d85623d",
+        "span": [
+          3820,
+          453
+        ]
+      },
+      "normalizedContractComparison": {
+        "state": "differs",
+        "changed": 5,
+        "ratio": 0.828
+      },
+      "normalizedCallableBodySha256": "ab93063a2b745766d4522d1eeef02ea5eb5e3397ac7dbf1033ee07d96de2defa",
+      "normalizedCustomErrorSha256": "598594c17e72cd1e5ab910922d54644fc05089fe5d33967212c5b6569d821b95",
+      "status": "Audit found, code not confirmed"
+    }
+  ]
+}

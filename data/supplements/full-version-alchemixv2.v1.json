@@ -1,0 +1,1222 @@
+{
+ "schemaVersion": "poa-scope-supplement-v1",
+ "generatedAt": "2026-12-09T00:00:00Z",
+ "reports": [
+  {
+   "id": "fv-alchemixv2-code4rena",
+   "protocolId": "alchemixv2",
+   "firm": "Code4rena",
+   "title": "Alchemix contest Findings & Analysis Report",
+   "dateLabel": "July 18, 2022 \u00b7 report header",
+   "url": "https://code4rena.com/reports/2022-05-alchemix",
+   "sha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+   "gates": {
+    "SCHEMA": "passed",
+    "INVARIANT": "passed",
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "passed",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "candidatePath": "/evidence/supplements/candidates/alchemixv2-code4rena-2022-07.json",
+   "citedCommits": [
+    {
+     "sha": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+     "repo": "code-423n4/2022-05-alchemix",
+     "citation": {
+      "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+      "locator": "page:1;section:Findings",
+      "page": 1,
+      "quote": "https://github.com/code-423n4/2022-05-alchemix/blob/71abbe683dfd5c0686b7e594fb4f78a14b668d8b/contracts-full/TransmuterBuffer.sol#L515",
+      "quoteSha256": "d52a7a8a07c734dc26d68a24d6a6c52900cf324d2f61b1c685dd18d7ed8973c4"
+     }
+    }
+   ],
+   "textKind": "markdown",
+   "textExtractor": "HTML of code4rena.com/reports/2022-05-alchemix with tags stripped and whitespace collapsed; the page is located as page 1",
+   "note": "Code4rena contest (May 5-18, 2022). The Scope section links https://github.com/code-423n4/2022-05-alchemix; the repository README puts every contract in contracts-full in scope. Finding links name commits 71abbe68 and de65c34c; between them only package.json changes, so the contracts-full sources are the same at both."
+  },
+  {
+   "id": "fv-alchemixv2-runtime-verification",
+   "protocolId": "alchemixv2",
+   "firm": "Runtime Verification",
+   "title": "Audit Report Alchemix v2",
+   "dateLabel": "January 13, 2022 \u00b7 delivered (updated February 19, 2022)",
+   "url": "https://raw.githubusercontent.com/runtimeverification/publications/HEAD/reports/smart-contracts/Alchemix_v2.pdf",
+   "sha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+   "reviewedCommit": null,
+   "gates": {
+    "SCHEMA": "passed",
+    "INVARIANT": "passed",
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "passed",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "candidatePath": "/evidence/supplements/candidates/alchemixv2-runtime-verification-2022-01.json",
+   "textKind": "pdftotext",
+   "textExtractor": "pypdf 6.1.1",
+   "note": "The review encompassed a private code repository frozen at commit b5f677106d31aa5301efadaaf542e07b64c29531 (page 9); GitHub does not hold that commit in alchemix-finance/v2-contracts or v2-foundry (checked 2026-12-09), so no deployed file can be compared with the reviewed code."
+  }
+ ],
+ "bindings": [
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "EthAssetManager.sol",
+   "file": "EthAssetManager.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-amo-eth-asset-manager"
+   ],
+   "contracts": [
+    "EthAssetManager"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/EthAssetManager.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/EthAssetManager.sol",
+    "deployedSha256": "a978220c90c952d45645eb1080c4ed5cd46c1ac6b0935c28caf6e8602d85623d",
+    "reviewedSha256": "0b61e50a56eba3deda1683efb15f450681093e48d96b5ddf7a7d254e3ac087df",
+    "changedLines": 410,
+    "statements": {
+     "state": "differs",
+     "changed": 166
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "EthAssetManager.sol",
+   "file": "EthAssetManager.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-amo-eth-asset-manager"
+   ],
+   "contracts": [
+    "Multicall"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/base/Multicall.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/base/Multicall.sol",
+    "deployedSha256": "a978220c90c952d45645eb1080c4ed5cd46c1ac6b0935c28caf6e8602d85623d",
+    "reviewedSha256": "5c0a14f1f4f8b454a900f68949d07223de85aab15dc022d9345fef6cf491a650",
+    "changedLines": 1089,
+    "statements": {
+     "state": "differs",
+     "changed": 421
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "PoolAssetManager.sol",
+   "file": "PoolAssetManager.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-amo-pool-asset-manager"
+   ],
+   "contracts": [
+    "Multicall"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/base/Multicall.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/base/Multicall.sol",
+    "deployedSha256": "cd6eaa615ea16f23797e635c40a8278aeab185fd3ece60483b66d84f7ea08357",
+    "reviewedSha256": "5c0a14f1f4f8b454a900f68949d07223de85aab15dc022d9345fef6cf491a650",
+    "changedLines": 1255,
+    "statements": {
+     "state": "differs",
+     "changed": 455
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "RETHAdapterV1.sol",
+   "file": "RETHAdapterV1.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-adapter-aleth-rethadapterv1-docs"
+   ],
+   "contracts": [
+    "RETHAdapterV1"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/adapters/rocket/RETHAdapterV1.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/adapters/rocket/RETHAdapterV1.sol",
+    "deployedSha256": "ccb14caab3d0c0758a3959eaddf2c4dcc7faec0e681b84e712c36f2cb9ca84dd",
+    "reviewedSha256": "aceda687fff06bd338409bd010ee828e7d9758072528c7aba305267a5901dd48",
+    "changedLines": 477,
+    "statements": {
+     "state": "differs",
+     "changed": 187
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "TransmuterV2.sol",
+   "file": "TransmuterV2.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-transmuter-fraxeth-implementation"
+   ],
+   "contracts": [
+    "TransmuterV2"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/TransmuterV2.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/TransmuterV2.sol",
+    "deployedSha256": "6c393afd806d80e3d8950f14fd3aa0e01c5019b9b525a95b838b1372eef5c0a5",
+    "reviewedSha256": "bdfd2f11bd946c0ee92ee0565960e12789ea719b4c1e9dd34d63f2873e2b7c92",
+    "changedLines": 3834,
+    "statements": {
+     "state": "differs",
+     "changed": 954
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-runtime-verification",
+   "sourcePath": "TransmuterV2.sol",
+   "file": "TransmuterV2.sol",
+   "pathBasis": "exact-path",
+   "basis": "contract-named",
+   "citation": {
+    "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+    "locator": "page:8;section:Scope",
+    "page": 8,
+    "quote": "\u25cf AlchemistV2\u25cf AlchemicToken\u25cf TransmuterV2\u25cf TransmuterBuffer\u25cf WETHGateway\u25cf YearnTokenAdapter",
+    "quoteSha256": "ace7d3e25986e71d4977deafcd8d7d6837e8c004af919355090525904f5b688f"
+   },
+   "contractIds": [
+    "alchemix-transmuter-fraxeth-implementation"
+   ],
+   "contracts": [
+    "TransmuterV2"
+   ],
+   "note": "The Scope section lists the TransmuterV2 contract. The reviewed code is a private repository at b5f67710, so the deployed file cannot be compared with it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "VesperAdapterV1.sol",
+   "file": "VesperAdapterV1.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-adapter-aleth-vesperadapterv1-fcd619",
+    "alchemix-adapter-alusd-vesperadapterv1-54aed3"
+   ],
+   "contracts": [
+    "VesperAdapterV1"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/adapters/vesper/VesperAdapterV1.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/adapters/vesper/VesperAdapterV1.sol",
+    "deployedSha256": "bc9e0e83bb27db36406a0b44f7bcef3d7d9205178e92ab51364661903aaa959a",
+    "reviewedSha256": "1b09496af0900c76d12a8833a471e67d83434714b21e3a4d3f647d6f4159b6b1",
+    "changedLines": 453,
+    "statements": {
+     "state": "differs",
+     "changed": 136
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "VesperAdapterV1.sol",
+   "file": "VesperAdapterV1.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-adapter-alusd-vesperadapterv1-70267d"
+   ],
+   "contracts": [
+    "VesperAdapterV1"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/adapters/vesper/VesperAdapterV1.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/adapters/vesper/VesperAdapterV1.sol",
+    "deployedSha256": "09235498721ff5babe1dc48a6a11d763a2eca7750550a49a1549917b4ce6282b",
+    "reviewedSha256": "1b09496af0900c76d12a8833a471e67d83434714b21e3a4d3f647d6f4159b6b1",
+    "changedLines": 457,
+    "statements": {
+     "state": "differs",
+     "changed": 136
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "VesperAdapterV1.sol",
+   "file": "VesperAdapterV1.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-adapter-alusd-vesperadapterv1-bc8003"
+   ],
+   "contracts": [
+    "VesperAdapterV1"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/adapters/vesper/VesperAdapterV1.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/adapters/vesper/VesperAdapterV1.sol",
+    "deployedSha256": "90aefa6ba3dc4b6eedd3d953bd4f6357ef45d5faec431925180eb1315c20a949",
+    "reviewedSha256": "1b09496af0900c76d12a8833a471e67d83434714b21e3a4d3f647d6f4159b6b1",
+    "changedLines": 454,
+    "statements": {
+     "state": "differs",
+     "changed": 136
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "Whitelist.sol",
+   "file": "Whitelist.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-whitelist-aleth-transmuter-fraxeth"
+   ],
+   "contracts": [
+    "Whitelist"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/utils/Whitelist.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/utils/Whitelist.sol",
+    "deployedSha256": "5f4ada74562e4838567995620ef5a7dca3dcde7f6faa6020ee4c86127f73d9c2",
+    "reviewedSha256": "01462d321f1ed2d4d3deaac65558bf29311ec4db3915917ccb7026ad057abee0",
+    "changedLines": 268,
+    "statements": {
+     "state": "differs",
+     "changed": 89
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "WstETHAdapterV1.sol",
+   "file": "WstETHAdapterV1.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-adapter-aleth-wstethadapterv1-docs"
+   ],
+   "contracts": [
+    "WstETHAdapterV1"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/adapters/lido/WstETHAdapterV1.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/adapters/lido/WstETHAdapterV1.sol",
+    "deployedSha256": "d7ba759bbe864e6f8537c131012e87f505581211ca7d80fcd03f5d20025979aa",
+    "reviewedSha256": "629e485c07c416506bc53092af473e34f972aa72f3141bbeafb5df968002427d",
+    "changedLines": 458,
+    "statements": {
+     "state": "differs",
+     "changed": 164
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "YearnTokenAdapter.sol",
+   "file": "YearnTokenAdapter.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-adapter-alusd-yearntokenadapter-8427a8"
+   ],
+   "contracts": [
+    "YearnTokenAdapter"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/adapters/yearn/YearnTokenAdapter.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/adapters/yearn/YearnTokenAdapter.sol",
+    "deployedSha256": "043b4bec06a2a3a85d564d404ec620043203a09f75f97f358ddd2969eb0398cc",
+    "reviewedSha256": "c07cce09f7f577925b229e04e5a74594129135e561efcc449a7e018c152bc1dd",
+    "changedLines": 622,
+    "statements": {
+     "state": "differs",
+     "changed": 143
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-runtime-verification",
+   "sourcePath": "YearnTokenAdapter.sol",
+   "file": "YearnTokenAdapter.sol",
+   "pathBasis": "exact-path",
+   "basis": "contract-named",
+   "citation": {
+    "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+    "locator": "page:8;section:Scope",
+    "page": 8,
+    "quote": "\u25cf AlchemistV2\u25cf AlchemicToken\u25cf TransmuterV2\u25cf TransmuterBuffer\u25cf WETHGateway\u25cf YearnTokenAdapter",
+    "quoteSha256": "ace7d3e25986e71d4977deafcd8d7d6837e8c004af919355090525904f5b688f"
+   },
+   "contractIds": [
+    "alchemix-adapter-alusd-yearntokenadapter-8427a8"
+   ],
+   "contracts": [
+    "YearnTokenAdapter"
+   ],
+   "note": "The Scope section lists the YearnTokenAdapter contract. The reviewed code is a private repository at b5f67710, so the deployed file cannot be compared with it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "contracts/TransmuterBuffer.sol",
+   "file": "TransmuterBuffer.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-transmuter-buffer-implementation"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/TransmuterBuffer.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/TransmuterBuffer.sol",
+    "deployedSha256": "c8843c8a8a966c34297b0d7dc426822256da3591f907f56f4b6b70fd89c98a61",
+    "reviewedSha256": "c8843c8a8a966c34297b0d7dc426822256da3591f907f56f4b6b70fd89c98a61",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-runtime-verification",
+   "sourcePath": "contracts/TransmuterBuffer.sol",
+   "file": "TransmuterBuffer.sol",
+   "pathBasis": "exact-path",
+   "basis": "contract-named",
+   "citation": {
+    "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+    "locator": "page:8;section:Scope",
+    "page": 8,
+    "quote": "\u25cf AlchemistV2\u25cf AlchemicToken\u25cf TransmuterV2\u25cf TransmuterBuffer\u25cf WETHGateway\u25cf YearnTokenAdapter",
+    "quoteSha256": "ace7d3e25986e71d4977deafcd8d7d6837e8c004af919355090525904f5b688f"
+   },
+   "contractIds": [
+    "alchemix-transmuter-buffer-implementation"
+   ],
+   "note": "The Scope section lists the TransmuterBuffer contract. The reviewed code is a private repository at b5f67710, so the deployed file cannot be compared with it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "contracts/TransmuterV2.sol",
+   "file": "TransmuterV2.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-transmuter-implementation"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/TransmuterV2.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/TransmuterV2.sol",
+    "deployedSha256": "4c63154a21d00acf42574d4f1c9b83373c75d05930b450f32e4fb0eedc8232b6",
+    "reviewedSha256": "bdfd2f11bd946c0ee92ee0565960e12789ea719b4c1e9dd34d63f2873e2b7c92",
+    "changedLines": 12,
+    "statements": {
+     "state": "differs",
+     "changed": 5
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-runtime-verification",
+   "sourcePath": "contracts/TransmuterV2.sol",
+   "file": "TransmuterV2.sol",
+   "pathBasis": "exact-path",
+   "basis": "contract-named",
+   "citation": {
+    "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+    "locator": "page:8;section:Scope",
+    "page": 8,
+    "quote": "\u25cf AlchemistV2\u25cf AlchemicToken\u25cf TransmuterV2\u25cf TransmuterBuffer\u25cf WETHGateway\u25cf YearnTokenAdapter",
+    "quoteSha256": "ace7d3e25986e71d4977deafcd8d7d6837e8c004af919355090525904f5b688f"
+   },
+   "contractIds": [
+    "alchemix-transmuter-implementation"
+   ],
+   "note": "The Scope section lists the TransmuterV2 contract. The reviewed code is a private repository at b5f67710, so the deployed file cannot be compared with it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "contracts/WETHGateway.sol",
+   "file": "WETHGateway.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-weth-gateway"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/WETHGateway.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/WETHGateway.sol",
+    "deployedSha256": "1428d6b4c74a275c78750462db020ff68378f94e709981f31fd40c690656140c",
+    "reviewedSha256": "1428d6b4c74a275c78750462db020ff68378f94e709981f31fd40c690656140c",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-runtime-verification",
+   "sourcePath": "contracts/WETHGateway.sol",
+   "file": "WETHGateway.sol",
+   "pathBasis": "exact-path",
+   "basis": "contract-named",
+   "citation": {
+    "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+    "locator": "page:8;section:Scope",
+    "page": 8,
+    "quote": "\u25cf AlchemistV2\u25cf AlchemicToken\u25cf TransmuterV2\u25cf TransmuterBuffer\u25cf WETHGateway\u25cf YearnTokenAdapter",
+    "quoteSha256": "ace7d3e25986e71d4977deafcd8d7d6837e8c004af919355090525904f5b688f"
+   },
+   "contractIds": [
+    "alchemix-weth-gateway"
+   ],
+   "note": "The Scope section lists the WETHGateway contract. The reviewed code is a private repository at b5f67710, so the deployed file cannot be compared with it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "contracts/adapters/yearn/YearnTokenAdapter.sol",
+   "file": "YearnTokenAdapter.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-adapter-aleth-yearntokenadapter-7e30fc",
+    "alchemix-adapter-alusd-yearntokenadapter-1d28d4",
+    "alchemix-adapter-alusd-yearntokenadapter-5951f1",
+    "alchemix-adapter-alusd-yearntokenadapter-a7aa5b"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/adapters/yearn/YearnTokenAdapter.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/adapters/yearn/YearnTokenAdapter.sol",
+    "deployedSha256": "c07cce09f7f577925b229e04e5a74594129135e561efcc449a7e018c152bc1dd",
+    "reviewedSha256": "c07cce09f7f577925b229e04e5a74594129135e561efcc449a7e018c152bc1dd",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-runtime-verification",
+   "sourcePath": "contracts/adapters/yearn/YearnTokenAdapter.sol",
+   "file": "YearnTokenAdapter.sol",
+   "pathBasis": "exact-path",
+   "basis": "contract-named",
+   "citation": {
+    "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+    "locator": "page:8;section:Scope",
+    "page": 8,
+    "quote": "\u25cf AlchemistV2\u25cf AlchemicToken\u25cf TransmuterV2\u25cf TransmuterBuffer\u25cf WETHGateway\u25cf YearnTokenAdapter",
+    "quoteSha256": "ace7d3e25986e71d4977deafcd8d7d6837e8c004af919355090525904f5b688f"
+   },
+   "contractIds": [
+    "alchemix-adapter-aleth-yearntokenadapter-7e30fc",
+    "alchemix-adapter-alusd-yearntokenadapter-1d28d4",
+    "alchemix-adapter-alusd-yearntokenadapter-5951f1",
+    "alchemix-adapter-alusd-yearntokenadapter-a7aa5b"
+   ],
+   "note": "The Scope section lists the YearnTokenAdapter contract. The reviewed code is a private repository at b5f67710, so the deployed file cannot be compared with it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "contracts/utils/Whitelist.sol",
+   "file": "Whitelist.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-whitelist-aleth-alchemist",
+    "alchemix-whitelist-aleth-transmuter-weth",
+    "alchemix-whitelist-aleth-wethgateway",
+    "alchemix-whitelist-alusd-alchemist",
+    "alchemix-whitelist-alusd-transmuter-dai",
+    "alchemix-whitelist-alusd-transmuter-usdc",
+    "alchemix-whitelist-alusd-transmuter-usdt"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/utils/Whitelist.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-identical",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/utils/Whitelist.sol",
+    "deployedSha256": "01462d321f1ed2d4d3deaac65558bf29311ec4db3915917ccb7026ad057abee0",
+    "reviewedSha256": "01462d321f1ed2d4d3deaac65558bf29311ec4db3915917ccb7026ad057abee0",
+    "changedLines": 0,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "src/AlchemistV2.sol",
+   "file": "AlchemistV2.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-alchemist-implementation"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/AlchemistV2.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/AlchemistV2.sol",
+    "deployedSha256": "57e4fba1afa601f6d925950c55f57ec3423384398a1b25eab86f1c95467fdf38",
+    "reviewedSha256": "4ed31587fe355b4b2a8b9dd13caf2ba2dc56bcbd5d123e560944324f3f4763f8",
+    "changedLines": 635,
+    "statements": {
+     "state": "differs",
+     "changed": 449
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-runtime-verification",
+   "sourcePath": "src/AlchemistV2.sol",
+   "file": "AlchemistV2.sol",
+   "pathBasis": "exact-path",
+   "basis": "contract-named",
+   "citation": {
+    "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+    "locator": "page:8;section:Scope",
+    "page": 8,
+    "quote": "\u25cf AlchemistV2\u25cf AlchemicToken\u25cf TransmuterV2\u25cf TransmuterBuffer\u25cf WETHGateway\u25cf YearnTokenAdapter",
+    "quoteSha256": "ace7d3e25986e71d4977deafcd8d7d6837e8c004af919355090525904f5b688f"
+   },
+   "contractIds": [
+    "alchemix-alchemist-implementation"
+   ],
+   "note": "The Scope section lists the AlchemistV2 contract. The reviewed code is a private repository at b5f67710, so the deployed file cannot be compared with it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "src/TransmuterV2.sol",
+   "file": "TransmuterV2.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-transmuter-frax-implementation"
+   ],
+   "contracts": [
+    "TransmuterV2"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/TransmuterV2.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/TransmuterV2.sol",
+    "deployedSha256": "de53aaa61cdb43f8a6c6d0df5760f17d4115f4611d30c67a8767f3ce712995dc",
+    "reviewedSha256": "bdfd2f11bd946c0ee92ee0565960e12789ea719b4c1e9dd34d63f2873e2b7c92",
+    "changedLines": 3850,
+    "statements": {
+     "state": "differs",
+     "changed": 959
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-runtime-verification",
+   "sourcePath": "src/TransmuterV2.sol",
+   "file": "TransmuterV2.sol",
+   "pathBasis": "exact-path",
+   "basis": "contract-named",
+   "citation": {
+    "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+    "locator": "page:8;section:Scope",
+    "page": 8,
+    "quote": "\u25cf AlchemistV2\u25cf AlchemicToken\u25cf TransmuterV2\u25cf TransmuterBuffer\u25cf WETHGateway\u25cf YearnTokenAdapter",
+    "quoteSha256": "ace7d3e25986e71d4977deafcd8d7d6837e8c004af919355090525904f5b688f"
+   },
+   "contractIds": [
+    "alchemix-transmuter-frax-implementation"
+   ],
+   "contracts": [
+    "TransmuterV2"
+   ],
+   "note": "The Scope section lists the TransmuterV2 contract. The reviewed code is a private repository at b5f67710, so the deployed file cannot be compared with it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "src/adapters/rocket/RETHAdapterV1.sol",
+   "file": "RETHAdapterV1.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-adapter-aleth-rethadapterv1-e5e42b"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/adapters/rocket/RETHAdapterV1.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/adapters/rocket/RETHAdapterV1.sol",
+    "deployedSha256": "59bfb3d70353bb32066128e004c68164e075cd09972432d4c741151c77ff8294",
+    "reviewedSha256": "aceda687fff06bd338409bd010ee828e7d9758072528c7aba305267a5901dd48",
+    "changedLines": 45,
+    "statements": {
+     "state": "differs",
+     "changed": 34
+    }
+   }
+  },
+  {
+   "protocolId": "alchemixv2",
+   "reportId": "fv-alchemixv2-code4rena",
+   "sourcePath": "src/base/Multicall.sol",
+   "file": "Multicall.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+    "locator": "page:1;section:Scope",
+    "page": 1,
+    "quote": "The code under review can be found within the C4 Alchemix contest repository, and is composed of 27 smart contracts written in the Solidity programming language and includes 7,000 lines of Solidity code.",
+    "quoteSha256": "7413b14d9601a9abd21c34fd157f34e1b8b99feb18c8133f8394607b8080db78"
+   },
+   "contractIds": [
+    "alchemix-alchemist-implementation"
+   ],
+   "note": "The Scope section links the code under review to the code-423n4/2022-05-alchemix contest repository, whose README puts every contract in contracts-full in scope; contracts-full/base/Multicall.sol is in that folder at 71abbe68.",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/base/Multicall.sol",
+    "deployedSha256": "c9e701b7b628a08e2968c9da3275f144164c0b43cee7b4fef3267700184dfced",
+    "reviewedSha256": "5c0a14f1f4f8b454a900f68949d07223de85aab15dc022d9345fef6cf491a650",
+    "changedLines": 15,
+    "statements": {
+     "state": "differs",
+     "changed": 7
+    }
+   }
+  }
+ ],
+ "creditRulings": [
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "EthAssetManager.sol",
+   "contractIds": [
+    "alchemix-amo-eth-asset-manager"
+   ],
+   "contracts": [
+    "EthAssetManager"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/EthAssetManager.sol",
+    "deployedSha256": "a978220c90c952d45645eb1080c4ed5cd46c1ac6b0935c28caf6e8602d85623d",
+    "reviewedSha256": "0b61e50a56eba3deda1683efb15f450681093e48d96b5ddf7a7d254e3ac087df",
+    "changedLines": 410,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "Flattened verified source: the EthAssetManager contract body in EthAssetManager.sol equals the EthAssetManager contract in contracts-full/EthAssetManager.sol at 71abbe68 after normalization (comments, whitespace, pragma)."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "EthAssetManager.sol",
+   "contractIds": [
+    "alchemix-amo-eth-asset-manager"
+   ],
+   "contracts": [
+    "Multicall"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The deployed Multicall contract body differs from contracts-full/base/Multicall.sol at 71abbe68 in 5 normalized statements; no report we hold names a later reviewed revision of it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "PoolAssetManager.sol",
+   "contractIds": [
+    "alchemix-amo-pool-asset-manager"
+   ],
+   "contracts": [
+    "Multicall"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The deployed Multicall contract body differs from contracts-full/base/Multicall.sol at 71abbe68 in 6 normalized statements; no report we hold names a later reviewed revision of it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "RETHAdapterV1.sol",
+   "contractIds": [
+    "alchemix-adapter-aleth-rethadapterv1-docs"
+   ],
+   "contracts": [
+    "RETHAdapterV1"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/adapters/rocket/RETHAdapterV1.sol",
+    "deployedSha256": "ccb14caab3d0c0758a3959eaddf2c4dcc7faec0e681b84e712c36f2cb9ca84dd",
+    "reviewedSha256": "aceda687fff06bd338409bd010ee828e7d9758072528c7aba305267a5901dd48",
+    "changedLines": 477,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "Flattened verified source: the RETHAdapterV1 contract body in RETHAdapterV1.sol equals the RETHAdapterV1 contract in contracts-full/adapters/rocket/RETHAdapterV1.sol at 71abbe68 after normalization (comments, whitespace, pragma)."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+   "sourcePath": "TransmuterV2.sol",
+   "contractIds": [
+    "alchemix-transmuter-fraxeth-implementation"
+   ],
+   "contracts": [
+    "TransmuterV2"
+   ],
+   "ruling": "weak",
+   "reason": "commit-not-public",
+   "note": "Runtime Verification reviewed a private repository frozen at b5f677106d31aa5301efadaaf542e07b64c29531; that commit is not public, so the deployed TransmuterV2 cannot be compared with the reviewed code."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "VesperAdapterV1.sol",
+   "contractIds": [
+    "alchemix-adapter-aleth-vesperadapterv1-fcd619",
+    "alchemix-adapter-alusd-vesperadapterv1-54aed3"
+   ],
+   "contracts": [
+    "VesperAdapterV1"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The deployed VesperAdapterV1 contract body differs from contracts-full/adapters/vesper/VesperAdapterV1.sol at 71abbe68 in 2 normalized statements; no report we hold names a later reviewed revision of it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "VesperAdapterV1.sol",
+   "contractIds": [
+    "alchemix-adapter-alusd-vesperadapterv1-70267d"
+   ],
+   "contracts": [
+    "VesperAdapterV1"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The deployed VesperAdapterV1 contract body differs from contracts-full/adapters/vesper/VesperAdapterV1.sol at 71abbe68 in 2 normalized statements; no report we hold names a later reviewed revision of it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "VesperAdapterV1.sol",
+   "contractIds": [
+    "alchemix-adapter-alusd-vesperadapterv1-bc8003"
+   ],
+   "contracts": [
+    "VesperAdapterV1"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The deployed VesperAdapterV1 contract body differs from contracts-full/adapters/vesper/VesperAdapterV1.sol at 71abbe68 in 2 normalized statements; no report we hold names a later reviewed revision of it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "Whitelist.sol",
+   "contractIds": [
+    "alchemix-whitelist-aleth-transmuter-fraxeth"
+   ],
+   "contracts": [
+    "Whitelist"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/utils/Whitelist.sol",
+    "deployedSha256": "5f4ada74562e4838567995620ef5a7dca3dcde7f6faa6020ee4c86127f73d9c2",
+    "reviewedSha256": "01462d321f1ed2d4d3deaac65558bf29311ec4db3915917ccb7026ad057abee0",
+    "changedLines": 268,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "Flattened verified source: the Whitelist contract body in Whitelist.sol equals the Whitelist contract in contracts-full/utils/Whitelist.sol at 71abbe68 after normalization (comments, whitespace, pragma)."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "WstETHAdapterV1.sol",
+   "contractIds": [
+    "alchemix-adapter-aleth-wstethadapterv1-docs"
+   ],
+   "contracts": [
+    "WstETHAdapterV1"
+   ],
+   "ruling": "compared",
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "71abbe683dfd5c0686b7e594fb4f78a14b668d8b",
+    "repo": "code-423n4/2022-05-alchemix",
+    "repoPath": "contracts-full/adapters/lido/WstETHAdapterV1.sol",
+    "deployedSha256": "d7ba759bbe864e6f8537c131012e87f505581211ca7d80fcd03f5d20025979aa",
+    "reviewedSha256": "629e485c07c416506bc53092af473e34f972aa72f3141bbeafb5df968002427d",
+    "changedLines": 458,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "Flattened verified source: the WstETHAdapterV1 contract body in WstETHAdapterV1.sol equals the WstETHAdapterV1 contract in contracts-full/adapters/lido/WstETHAdapterV1.sol at 71abbe68 after normalization (comments, whitespace, pragma)."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+   "sourcePath": "YearnTokenAdapter.sol",
+   "contractIds": [
+    "alchemix-adapter-alusd-yearntokenadapter-8427a8"
+   ],
+   "contracts": [
+    "YearnTokenAdapter"
+   ],
+   "ruling": "weak",
+   "reason": "commit-not-public",
+   "note": "Runtime Verification reviewed a private repository frozen at b5f677106d31aa5301efadaaf542e07b64c29531; that commit is not public, so the deployed YearnTokenAdapter cannot be compared with the reviewed code."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+   "sourcePath": "contracts/TransmuterBuffer.sol",
+   "contractIds": [
+    "alchemix-transmuter-buffer-implementation"
+   ],
+   "ruling": "weak",
+   "reason": "commit-not-public",
+   "note": "Runtime Verification reviewed a private repository frozen at b5f677106d31aa5301efadaaf542e07b64c29531; that commit is not public, so the deployed TransmuterBuffer cannot be compared with the reviewed code."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+   "sourcePath": "contracts/TransmuterV2.sol",
+   "contractIds": [
+    "alchemix-transmuter-implementation"
+   ],
+   "ruling": "weak",
+   "reason": "commit-not-public",
+   "note": "Runtime Verification reviewed a private repository frozen at b5f677106d31aa5301efadaaf542e07b64c29531; that commit is not public, so the deployed TransmuterV2 cannot be compared with the reviewed code."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+   "sourcePath": "contracts/WETHGateway.sol",
+   "contractIds": [
+    "alchemix-weth-gateway"
+   ],
+   "ruling": "weak",
+   "reason": "commit-not-public",
+   "note": "Runtime Verification reviewed a private repository frozen at b5f677106d31aa5301efadaaf542e07b64c29531; that commit is not public, so the deployed WETHGateway cannot be compared with the reviewed code."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+   "sourcePath": "contracts/adapters/yearn/YearnTokenAdapter.sol",
+   "contractIds": [
+    "alchemix-adapter-aleth-yearntokenadapter-7e30fc",
+    "alchemix-adapter-alusd-yearntokenadapter-1d28d4",
+    "alchemix-adapter-alusd-yearntokenadapter-5951f1",
+    "alchemix-adapter-alusd-yearntokenadapter-a7aa5b"
+   ],
+   "ruling": "weak",
+   "reason": "commit-not-public",
+   "note": "Runtime Verification reviewed a private repository frozen at b5f677106d31aa5301efadaaf542e07b64c29531; that commit is not public, so the deployed YearnTokenAdapter cannot be compared with the reviewed code."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+   "sourcePath": "src/AlchemistV2.sol",
+   "contractIds": [
+    "alchemix-alchemist-implementation"
+   ],
+   "ruling": "weak",
+   "reason": "commit-not-public",
+   "note": "Runtime Verification reviewed a private repository frozen at b5f677106d31aa5301efadaaf542e07b64c29531; that commit is not public, so the deployed AlchemistV2 cannot be compared with the reviewed code."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82",
+   "sourcePath": "src/TransmuterV2.sol",
+   "contractIds": [
+    "alchemix-transmuter-frax-implementation"
+   ],
+   "contracts": [
+    "TransmuterV2"
+   ],
+   "ruling": "weak",
+   "reason": "commit-not-public",
+   "note": "Runtime Verification reviewed a private repository frozen at b5f677106d31aa5301efadaaf542e07b64c29531; that commit is not public, so the deployed TransmuterV2 cannot be compared with the reviewed code."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "src/adapters/rocket/RETHAdapterV1.sol",
+   "contractIds": [
+    "alchemix-adapter-aleth-rethadapterv1-e5e42b"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The deployed RETHAdapterV1 file differs from contracts-full/adapters/rocket/RETHAdapterV1.sol at 71abbe68 in 34 normalized statements; no report we hold names a later reviewed revision of it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "documentSha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4",
+   "sourcePath": "src/base/Multicall.sol",
+   "contractIds": [
+    "alchemix-alchemist-implementation"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The deployed Multicall file differs from contracts-full/base/Multicall.sol at 71abbe68 in 7 normalized statements; no report we hold names a later reviewed revision of it."
+  }
+ ]
+}

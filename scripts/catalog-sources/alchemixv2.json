@@ -1,0 +1,1013 @@
+{
+ "id": "alchemixv2",
+ "name": "Alchemix V2 (alUSD and alETH debt systems)",
+ "version": "Alchemix V2 debt systems on Ethereum (alUSD and alETH Alchemists, Transmuters, TransmuterBuffers, yield-token adapters, Static Aave wrappers, whitelists, WETHGateway, alUSD and alETH tokens, proxy admins) at block 26,392,435",
+ "deploymentSource": "https://alchemix-finance.gitbook.io/v2/verifieddeployments.md (Alchemix V2 developer docs, VerifiedDeployments; read 2026-12-09, sha256 62af170602a21f0fea42dedc9db023318d632444f64d64554c5f7c05c708492b), cross-checked with https://github.com/alchemix-finance/deployments/tree/cd0740cf897deda5e4afc63a835f660271a3d91b/mainnet and https://github.com/alchemix-finance/v2-contracts/tree/2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53/deployments/mainnet",
+ "evidenceMode": "full",
+ "pinnedExtension": "pinned-state-alchemixv2-2026-12-09.json",
+ "storeRuntime": "hash",
+ "reportSummary": "reports/alchemixv2-code4rena-2022-07.summary.json",
+ "reportBindingPath": "(?!)",
+ "contracts": [
+  {
+   "key": "alchemix-alchemist-alusd",
+   "address": "0x5c6374a2ac4ebc38dea0fc1f8716e5ea1add94dd",
+   "role": "proxy surface",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+   "deploymentNote": "Listed as alUSD Alchemist Contract on the Alchemix V2 developer docs VerifiedDeployments page. TransparentUpgradeableProxy; its EIP-1967 implementation slot names AlchemistV2 0x0f17d856\u2026955a at the pinned block (two providers). Deployment artifact: deployments/mainnet/AlchemistV2_alUSD.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/AlchemistV2_alUSD.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b.",
+   "proxyOf": "alchemix-alchemist-implementation",
+   "proxyKind": "eip1967",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "alchemix-proxy-admin",
+     "note": "EIP-1967 admin slot: the Alchemix ProxyAdmin"
+    }
+   ]
+  },
+  {
+   "key": "alchemix-alchemist-aleth",
+   "address": "0x062bf725dc4cdf947aa79ca2aaccd4f385b13b5c",
+   "role": "proxy surface",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+   "deploymentNote": "Listed as alETH Alchemist Contract on the Alchemix V2 developer docs VerifiedDeployments page. TransparentUpgradeableProxy; its EIP-1967 implementation slot names AlchemistV2 0x0f17d856\u2026955a at the pinned block (two providers). Deployment artifact: deployments/mainnet/AlchemistV2_alETH.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/AlchemistV2_alETH.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b.",
+   "proxyOf": "alchemix-alchemist-implementation",
+   "proxyKind": "eip1967",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "alchemix-proxy-admin",
+     "note": "EIP-1967 admin slot: the Alchemix ProxyAdmin"
+    }
+   ]
+  },
+  {
+   "key": "alchemix-alchemist-implementation",
+   "address": "0x0f17d856ecc7c8ce9bd7d5b3e52a47eca5e8955a",
+   "role": "implementation",
+   "storage": "Per-system storage of the alUSD and alETH Alchemist proxies",
+   "compilationTarget": "src/AlchemistV2.sol:AlchemistV2",
+   "deploymentNote": "EIP-1967 implementation of both Alchemist proxies at the pinned block (version() 2.2.8). The docs list the earlier implementation 0xf547b87c\u2026aCFb, which no proxy names at the pinned block."
+  },
+  {
+   "key": "alchemix-transmuter-buffer-alusd",
+   "address": "0x1eed2dbeb9fc23ab483f447f38f289ca15f79bac",
+   "role": "proxy surface",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+   "deploymentNote": "Listed as alUSD TransmuterBuffer Contract on the Alchemix V2 developer docs VerifiedDeployments page; the alUSD Alchemist transmuter() names it. TransparentUpgradeableProxy; its EIP-1967 implementation slot names TransmuterBuffer 0x0fba3630\u20267f42 at the pinned block. Deployment artifact: deployments/mainnet/TransmuterBuffer_alUSD.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/TransmuterBuffer_alUSD.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b.",
+   "proxyOf": "alchemix-transmuter-buffer-implementation",
+   "proxyKind": "eip1967",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "alchemix-proxy-admin",
+     "note": "EIP-1967 admin slot: the Alchemix ProxyAdmin"
+    }
+   ]
+  },
+  {
+   "key": "alchemix-transmuter-buffer-aleth",
+   "address": "0xbc2fb245594a68c927c930fbe2d00680a8c90b9e",
+   "role": "proxy surface",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+   "deploymentNote": "Listed as alETH TransmuterBuffer Contract on the Alchemix V2 developer docs VerifiedDeployments page; the alETH Alchemist transmuter() names it. TransparentUpgradeableProxy; its EIP-1967 implementation slot names TransmuterBuffer 0x0fba3630\u20267f42 at the pinned block. Deployment artifact: deployments/mainnet/TransmuterBuffer_alETH.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/TransmuterBuffer_alETH.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b.",
+   "proxyOf": "alchemix-transmuter-buffer-implementation",
+   "proxyKind": "eip1967",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "alchemix-proxy-admin",
+     "note": "EIP-1967 admin slot: the Alchemix ProxyAdmin"
+    }
+   ]
+  },
+  {
+   "key": "alchemix-transmuter-buffer-implementation",
+   "address": "0x0fba3630ddf56457d3ffc2864f260fbe73167f42",
+   "role": "implementation",
+   "storage": "Per-system storage of the alUSD and alETH TransmuterBuffer proxies",
+   "compilationTarget": "contracts/TransmuterBuffer.sol:TransmuterBuffer",
+   "deploymentNote": "EIP-1967 implementation of both TransmuterBuffer proxies at the pinned block. The docs list the earlier implementation 0x4370675a\u2026948f, which no proxy names at the pinned block."
+  },
+  {
+   "key": "alchemix-transmuter-dai",
+   "address": "0xa840c73a004026710471f727252a9a2800a5197f",
+   "role": "proxy surface",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+   "deploymentNote": "Listed as alUSD Transmuter (DAI) Contract on the Alchemix V2 developer docs VerifiedDeployments page. TransparentUpgradeableProxy; its EIP-1967 implementation slot names the implementation below at the pinned block. Deployment artifact: deployments/mainnet/TransmuterV2_DAI.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/TransmuterV2_DAI.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b.",
+   "proxyOf": "alchemix-transmuter-implementation",
+   "proxyKind": "eip1967",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "alchemix-proxy-admin",
+     "note": "EIP-1967 admin slot: the ProxyAdmin of this transmuter"
+    }
+   ]
+  },
+  {
+   "key": "alchemix-transmuter-usdc",
+   "address": "0x49930ad9ebbbc0eb120ccf1a318c3ae5bb24df55",
+   "role": "proxy surface",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+   "deploymentNote": "Listed as alUSD Transmuter (USDC) Contract on the Alchemix V2 developer docs VerifiedDeployments page. TransparentUpgradeableProxy; its EIP-1967 implementation slot names the implementation below at the pinned block. Deployment artifact: deployments/mainnet/TransmuterV2_USDC.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/TransmuterV2_USDC.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b.",
+   "proxyOf": "alchemix-transmuter-implementation",
+   "proxyKind": "eip1967",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "alchemix-proxy-admin",
+     "note": "EIP-1967 admin slot: the ProxyAdmin of this transmuter"
+    }
+   ]
+  },
+  {
+   "key": "alchemix-transmuter-usdt",
+   "address": "0xfc30820ba6d045b95d13a5b8df4fb0e6b5bdf5b9",
+   "role": "proxy surface",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+   "deploymentNote": "Listed as alUSD Transmuter (USDT) Contract on the Alchemix V2 developer docs VerifiedDeployments page. TransparentUpgradeableProxy; its EIP-1967 implementation slot names the implementation below at the pinned block. Deployment artifact: deployments/mainnet/TransmuterV2_USDT.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/TransmuterV2_USDT.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b.",
+   "proxyOf": "alchemix-transmuter-implementation",
+   "proxyKind": "eip1967",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "alchemix-proxy-admin",
+     "note": "EIP-1967 admin slot: the ProxyAdmin of this transmuter"
+    }
+   ]
+  },
+  {
+   "key": "alchemix-transmuter-weth",
+   "address": "0x03323143a5f0d0679026c2a9fb6b0391e4d64811",
+   "role": "proxy surface",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+   "deploymentNote": "Listed as alETH Transmuter (WETH) Contract on the Alchemix V2 developer docs VerifiedDeployments page. TransparentUpgradeableProxy; its EIP-1967 implementation slot names the implementation below at the pinned block. Deployment artifact: deployments/mainnet/TransmuterV2_ETH.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/TransmuterV2_ETH.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b.",
+   "proxyOf": "alchemix-transmuter-implementation",
+   "proxyKind": "eip1967",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "alchemix-proxy-admin",
+     "note": "EIP-1967 admin slot: the ProxyAdmin of this transmuter"
+    }
+   ]
+  },
+  {
+   "key": "alchemix-transmuter-frax",
+   "address": "0xe107fa35d775c77924926c0292a9ec1fc14262b2",
+   "role": "proxy surface",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+   "deploymentNote": "Not on the docs page: the alUSD TransmuterBuffer transmuter(FRAX 0x853d955a\u2026b99e) names it at the pinned block (two providers). TransparentUpgradeableProxy; its EIP-1967 implementation slot names the implementation below at the pinned block. Deployment artifact: mainnet/TransmuterV2_FRAX.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b.",
+   "proxyOf": "alchemix-transmuter-frax-implementation",
+   "proxyKind": "eip1967",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "alchemix-proxy-admin-frax",
+     "note": "EIP-1967 admin slot: the ProxyAdmin of this transmuter"
+    }
+   ]
+  },
+  {
+   "key": "alchemix-transmuter-fraxeth",
+   "address": "0x7066fab261a48693cd55de4d1ad0925b843a5005",
+   "role": "proxy surface",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+   "deploymentNote": "Not on the docs page: the alETH TransmuterBuffer transmuter(frxETH 0x5E842234\u2026Aa1f) names it at the pinned block (two providers). TransparentUpgradeableProxy; its EIP-1967 implementation slot names the implementation below at the pinned block. Deployment artifact: mainnet/TransmuterV2_FRAXETH.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b.",
+   "proxyOf": "alchemix-transmuter-fraxeth-implementation",
+   "proxyKind": "eip1967",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "alchemix-proxy-admin-frax",
+     "note": "EIP-1967 admin slot: the ProxyAdmin of this transmuter"
+    }
+   ]
+  },
+  {
+   "key": "alchemix-transmuter-implementation",
+   "address": "0xfd092e88600852ff6be6c1b8e16c95ed466af5c6",
+   "role": "implementation",
+   "storage": "Per-transmuter storage of the four docs-listed Transmuter proxies",
+   "compilationTarget": "contracts/TransmuterV2.sol:TransmuterV2",
+   "deploymentNote": "EIP-1967 implementation of the DAI, USDC, USDT and WETH Transmuter proxies at the pinned block. The docs list the earlier implementation 0xAD2A6C1C\u20260298, which no proxy names at the pinned block."
+  },
+  {
+   "key": "alchemix-transmuter-frax-implementation",
+   "address": "0xa4158f90cd65e6e5916bdca9e3bfe70f511e36e1",
+   "role": "implementation",
+   "storage": "alchemix-transmuter-frax",
+   "compilationTarget": "src/TransmuterV2.sol:TransmuterV2",
+   "deploymentNote": "EIP-1967 implementation of the alUSD FRAX Transmuter proxy 0xE107Fa35\u202662b2 at the pinned block."
+  },
+  {
+   "key": "alchemix-transmuter-fraxeth-implementation",
+   "address": "0xe04bb5b4de60fa2fba69a93ade13a8b3b569d5b4",
+   "role": "implementation",
+   "storage": "alchemix-transmuter-fraxeth",
+   "compilationTarget": "TransmuterV2.sol:TransmuterV2",
+   "deploymentNote": "EIP-1967 implementation of the alETH frxETH Transmuter proxy 0x7066FAb2\u20265005 at the pinned block."
+  },
+  {
+   "key": "alchemix-proxy-admin",
+   "address": "0xe0fc5cb7665041cda26969a2d1ceb5cd5046347d",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+   "deploymentNote": "Not on the docs page: the EIP-1967 admin slot of both Alchemists, both TransmuterBuffers and the four docs-listed Transmuters names it at the pinned block (two providers). OpenZeppelin ProxyAdmin."
+  },
+  {
+   "key": "alchemix-proxy-admin-frax",
+   "address": "0x20c572cbd7c3e40b580af22582398b6580d124cf",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+   "deploymentNote": "Not on the docs page: the EIP-1967 admin slot of the FRAX and frxETH Transmuter proxies names it at the pinned block (two providers). OpenZeppelin ProxyAdmin."
+  },
+  {
+   "key": "alchemix-whitelist-alusd-alchemist",
+   "address": "0x78537a6ceba16f412e123a90472c6e0e9a8f1132",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/utils/Whitelist.sol:Whitelist",
+   "deploymentNote": "Listed as alUSD Whitelist Alchemist on the Alchemix V2 developer docs VerifiedDeployments page; the contract it guards names it in whitelist() at the pinned block. Deployment artifact: deployments/mainnet/Whitelist_alUSD_Alchemist.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/Whitelist_alUSD_Alchemist.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-whitelist-alusd-transmuter-dai",
+   "address": "0xdd8ac2d5a739bb4a591c5b0c7e613b810fe83ff1",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/utils/Whitelist.sol:Whitelist",
+   "deploymentNote": "Listed as alUSD Whitelist Transmuter (DAI) on the Alchemix V2 developer docs VerifiedDeployments page; the contract it guards names it in whitelist() at the pinned block. Deployment artifact: deployments/mainnet/Whitelist_alUSD_Transmuter_DAI.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/Whitelist_alUSD_Transmuter_DAI.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-whitelist-alusd-transmuter-usdc",
+   "address": "0x35b2c16de6f283ab0949964d90ccf930f378ade6",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/utils/Whitelist.sol:Whitelist",
+   "deploymentNote": "Listed as alUSD Whitelist Transmuter (USDC) on the Alchemix V2 developer docs VerifiedDeployments page; the contract it guards names it in whitelist() at the pinned block. Deployment artifact: deployments/mainnet/Whitelist_alUSD_Transmuter_USDC.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/Whitelist_alUSD_Transmuter_USDC.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-whitelist-alusd-transmuter-usdt",
+   "address": "0x46f992d00c2dfb6fbbbb64d69ab353c2fc435ace",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/utils/Whitelist.sol:Whitelist",
+   "deploymentNote": "Listed as alUSD Whitelist Transmuter (USDT) on the Alchemix V2 developer docs VerifiedDeployments page; the contract it guards names it in whitelist() at the pinned block. Deployment artifact: deployments/mainnet/Whitelist_alUSD_Transmuter_USDT.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/Whitelist_alUSD_Transmuter_USDT.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-whitelist-aleth-alchemist",
+   "address": "0xa3dfccbad1333dc69997da28c961ff8b2879e653",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/utils/Whitelist.sol:Whitelist",
+   "deploymentNote": "Listed as alETH Whitelist Alchemist on the Alchemix V2 developer docs VerifiedDeployments page; the contract it guards names it in whitelist() at the pinned block. Deployment artifact: deployments/mainnet/Whitelist_alETH_Alchemist.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/Whitelist_alETH_Alchemist.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-whitelist-aleth-transmuter-weth",
+   "address": "0x211c74db951c161c5a379363716ebdca5125ef59",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/utils/Whitelist.sol:Whitelist",
+   "deploymentNote": "Listed as alETH Whitelist Transmuter (WETH) on the Alchemix V2 developer docs VerifiedDeployments page; the contract it guards names it in whitelist() at the pinned block. Deployment artifact: deployments/mainnet/Whitelist_alETH_Transmuter.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/Whitelist_alETH_Transmuter.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-whitelist-aleth-wethgateway",
+   "address": "0x3f950f06064a43d42a8e7c199bb77b8e3a4b2096",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/utils/Whitelist.sol:Whitelist",
+   "deploymentNote": "Listed as alETH Whitelist WETHGateway on the Alchemix V2 developer docs VerifiedDeployments page; the contract it guards names it in whitelist() at the pinned block. Deployment artifact: deployments/mainnet/Whitelist_WETHGateway.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/Whitelist_WETHGateway.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-whitelist-aleth-transmuter-fraxeth",
+   "address": "0x4d9c4ead535cac13471d5a597fb7510ccea99772",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "Whitelist.sol:Whitelist",
+   "deploymentNote": "Not on the docs page: the alETH frxETH Transmuter whitelist() names it at the pinned block (two providers). Deployment artifact: mainnet/Whitelist_alETH_Transmuter_FRAXETH.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-weth-gateway",
+   "address": "0xa22a7ec2d82a471b1dacc4b37345cf428e76d67a",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/WETHGateway.sol:WETHGateway",
+   "deploymentNote": "Listed as alETH WETHGateway Contract on the Alchemix V2 developer docs VerifiedDeployments page. Deployment artifact: deployments/mainnet/WETHGateway.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/WETHGateway.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-alusd-token",
+   "address": "0xbc6da0fe9ad5f3b0d58160288917aa56653660e9",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/AlToken.sol:AlToken",
+   "deploymentNote": "Not on the V2 docs page: the alUSD Alchemist debtToken() names it at the pinned block (two providers). The alUSD token the Alchemist mints and burns. Deployment artifact: mainnet/AlToken.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-aleth-token",
+   "address": "0x0100546f2cd4c9d97f798ffc9755e47865ff7ee6",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/AlEth.sol:AlEth",
+   "deploymentNote": "Not on the V2 docs page: the alETH Alchemist debtToken() names it at the pinned block (two providers). The alETH token the Alchemist mints and burns. Deployment artifact: mainnet/AlEth.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-alusd-yearntokenadapter-a7aa5b",
+   "address": "0xa7aa5be408b817a516b40daea7a919664f13f193",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/adapters/yearn/YearnTokenAdapter.sol:YearnTokenAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0xdA816459\u20260c95).adapter names it at the pinned block (two providers); yield token enabled: true. Also listed on the Alchemix V2 developer docs VerifiedDeployments page. Deployment artifact: deployments/mainnet/YearnAdapter_DAI.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/YearnAdapter_DAI.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-alusd-yearntokenadapter-1d28d4",
+   "address": "0x1d28d426e4e20b9d43130c23252b8ed6f9cb388e",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/adapters/yearn/YearnTokenAdapter.sol:YearnTokenAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0xa354F358\u2026C4DE).adapter names it at the pinned block (two providers); yield token enabled: true. Also listed on the Alchemix V2 developer docs VerifiedDeployments page. Deployment artifact: deployments/mainnet/YearnAdapter_USDC.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/YearnAdapter_USDC.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-alusd-yearntokenadapter-5951f1",
+   "address": "0x5951f159ef502f0571a5d7e136a580dcadea42eb",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/adapters/yearn/YearnTokenAdapter.sol:YearnTokenAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0x7Da96a38\u202687a7).adapter names it at the pinned block (two providers); yield token enabled: true. Also listed on the Alchemix V2 developer docs VerifiedDeployments page. Deployment artifact: deployments/mainnet/YearnAdapter_USDT.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/YearnAdapter_USDT.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-alusd-aavetokenadapter-d5d43a",
+   "address": "0xd5d43a11668881d17c9adeedf26fc06fc26d3c67",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "submodules/v2-foundry/src/adapters/aave/AAVETokenAdapter.sol:AAVETokenAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0xcE4a49d7\u202688d8).adapter names it at the pinned block (two providers); yield token enabled: true. Deployment artifact: mainnet/AAVETokenAdapter_DAI.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-alusd-aavetokenadapter-b7d935",
+   "address": "0xb7d9356b0d5b2367e730b583a2b140269a647b55",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "submodules/v2-foundry/src/adapters/aave/AAVETokenAdapter.sol:AAVETokenAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0xf591D878\u2026E37a).adapter names it at the pinned block (two providers); yield token enabled: true. Deployment artifact: mainnet/AAVETokenAdapter_USDC.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-alusd-aavetokenadapter-65bc96",
+   "address": "0x65bc963576d3831741f75c3eae43ac28fc7b4afb",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "submodules/v2-foundry/src/adapters/aave/AAVETokenAdapter.sol:AAVETokenAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0xBC11De1F\u2026E315).adapter names it at the pinned block (two providers); yield token enabled: true. Deployment artifact: mainnet/AAVETokenAdapter_USDT.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-alusd-yearntokenadapter-8427a8",
+   "address": "0x8427a81940d30333c880b92baa7b007f69d9b99e",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "YearnTokenAdapter.sol:YearnTokenAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0x3B27F92C\u20260c65).adapter names it at the pinned block (two providers); yield token enabled: true."
+  },
+  {
+   "key": "alchemix-adapter-alusd-vesperadapterv1-54aed3",
+   "address": "0x54aed38abe51bb39c8e75ac1d9d9335d6136b6a1",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "VesperAdapterV1.sol:VesperAdapterV1",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0xa8b607Aa\u20260452).adapter names it at the pinned block (two providers); yield token enabled: true. Deployment artifact: mainnet/VesperAdapter_Usdc.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-alusd-vesperadapterv1-70267d",
+   "address": "0x70267d3d9eeb78529fce63c7185fdb5f594fb0c9",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "VesperAdapterV1.sol:VesperAdapterV1",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0x0538C8bA\u202636ee).adapter names it at the pinned block (two providers); yield token enabled: true. Deployment artifact: mainnet/VesperAdapter_vaDAI.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-alusd-vesperadapterv1-bc8003",
+   "address": "0xbc8003aa713df9c4887700a7a42f26f06c810819",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "VesperAdapterV1.sol:VesperAdapterV1",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0xc14900dF\u20267ba5).adapter names it at the pinned block (two providers); yield token enabled: true. Deployment artifact: mainnet/VesperAdapter_Frax.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-alusd-aavetokenadapter-c5fe32",
+   "address": "0xc5fe32e46fd226364bff7a035e8ca2abe390a68f",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "AAVETokenAdapter.sol:AAVETokenAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alUSD Alchemist getYieldTokenParameters(0x318334A6\u2026416E).adapter names it at the pinned block (two providers); yield token enabled: true. Deployment artifact: mainnet/AAVETokenAdapter_FRAX.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-aleth-yearntokenadapter-7e30fc",
+   "address": "0x7e30fc3411afd4c0381a4ec6e6ba09e19b9edb5b",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/adapters/yearn/YearnTokenAdapter.sol:YearnTokenAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alETH Alchemist getYieldTokenParameters(0xa258C460\u2026168c).adapter names it at the pinned block (two providers); yield token enabled: true. Also listed on the Alchemix V2 developer docs VerifiedDeployments page. Deployment artifact: deployments/mainnet/YearnAdapter_WETH.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/YearnAdapter_WETH.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-aleth-wstethadapter-ae7e9e",
+   "address": "0xae7e9e8a7986c0be2562141791bb776dac241f7f",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "WstETHAdapter.sol:WstETHAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alETH Alchemist getYieldTokenParameters(0x7f39C581\u20262Ca0).adapter names it at the pinned block (two providers); yield token enabled: true. Deployment artifact: mainnet/wstETHTokenAdapter.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-aleth-rethadapterv1-e5e42b",
+   "address": "0xe5e42b3fe5f2554d0051baa5bc59a3c7592bf310",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "src/adapters/rocket/RETHAdapterV1.sol:RETHAdapterV1",
+   "deploymentNote": "Not on the docs page unless stated: the alETH Alchemist getYieldTokenParameters(0xae78736C\u20266393).adapter names it at the pinned block (two providers); yield token enabled: true."
+  },
+  {
+   "key": "alchemix-adapter-aleth-aavetokenadapter-53bff8",
+   "address": "0x53bff8132a9dcf65814b713542cf658927536c8e",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "submodules/v2-foundry/src/adapters/aave/AAVETokenAdapter.sol:AAVETokenAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alETH Alchemist getYieldTokenParameters(0x61134511\u20263967).adapter names it at the pinned block (two providers); yield token enabled: true. Deployment artifact: mainnet/AAVETokenAdapter_WETH.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-aleth-vesperadapterv1-fcd619",
+   "address": "0xfcd619923456e20eae298b35e3606277b391bbb4",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "VesperAdapterV1.sol:VesperAdapterV1",
+   "deploymentNote": "Not on the docs page unless stated: the alETH Alchemist getYieldTokenParameters(0xd1C11731\u202605F2).adapter names it at the pinned block (two providers); yield token enabled: true. Deployment artifact: mainnet/VesperAdapter_Eth.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-adapter-aleth-fraxethadapter-fa6a5d",
+   "address": "0xfa6a5d33e18cb0d52991536ab15750fb13119e45",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "FraxEthAdapter.sol:FraxEthAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alETH Alchemist getYieldTokenParameters(0xac3E0184\u2026e38F).adapter names it at the pinned block (two providers); yield token enabled: true."
+  },
+  {
+   "key": "alchemix-adapter-aleth-apxethadapter-c36b19",
+   "address": "0xc36b190cdfffc4252aa12ddb595dbb4bbf19bfa7",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "apxETHAdapter.sol:apxETHAdapter",
+   "deploymentNote": "Not on the docs page unless stated: the alETH Alchemist getYieldTokenParameters(0x9Ba021B0\u2026b3E6).adapter names it at the pinned block (two providers); yield token enabled: true."
+  },
+  {
+   "key": "alchemix-adapter-aleth-wstethadapterv1-docs",
+   "address": "0x3c2c6fa5398cdd933465f6fd04f3575f7201bcf8",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "WstETHAdapterV1.sol:WstETHAdapterV1",
+   "deploymentNote": "Listed as alETH wstETHTokenAdapter on the Alchemix V2 developer docs VerifiedDeployments page. Not the adapter the alETH Alchemist names for wstETH at the pinned block (that is 0xAE7E9e8a\u20261f7f); deployed code at the pinned block. Deployment artifact: deployments/mainnet/wstETHTokenAdapter.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53."
+  },
+  {
+   "key": "alchemix-adapter-aleth-rethadapterv1-docs",
+   "address": "0x7a172816c0560964e6ad54ef54afabb035614047",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "RETHAdapterV1.sol:RETHAdapterV1",
+   "deploymentNote": "Listed as alETH rETHTokenAdapter on the Alchemix V2 developer docs VerifiedDeployments page. Not the adapter the alETH Alchemist names for rETH at the pinned block (that is 0xe5e42b3F\u2026f310); deployed code at the pinned block. Deployment artifact: deployments/mainnet/rETHTokenAdapter.json in alchemix-finance/v2-contracts@2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53; mainnet/rETHTokenAdapter.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-static-atoken-weth",
+   "address": "0x61134511187a9a2df38d10dbe07ba2e8e5563967",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "submodules/v2-foundry/src/external/aave/StaticAToken.sol:StaticAToken",
+   "deploymentNote": "Not on the docs page: a supported yield token of the alETH Alchemist at the pinned block (getSupportedYieldTokens), deployed by Alchemix as the Static Aave WETH wrapper its AAVETokenAdapter wraps into. Deployment artifact: mainnet/StaticAToken_WETH.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-static-atoken-usdt",
+   "address": "0xbc11de1f20e83f0a6889b8c7a7868e722694e315",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "submodules/v2-foundry/src/external/aave/StaticAToken.sol:StaticAToken",
+   "deploymentNote": "Not on the docs page: a supported yield token of the alUSD Alchemist at the pinned block (getSupportedYieldTokens), deployed by Alchemix as the Static Aave USDT wrapper its AAVETokenAdapter wraps into. Deployment artifact: mainnet/StaticAToken_USDT.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-static-atoken-dai",
+   "address": "0xce4a49d7ed99c7c8746b713ee2f0c9aa631688d8",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "submodules/v2-foundry/src/external/aave/StaticAToken.sol:StaticAToken",
+   "deploymentNote": "Not on the docs page: a supported yield token of the alUSD Alchemist at the pinned block (getSupportedYieldTokens), deployed by Alchemix as the Static Aave DAI wrapper its AAVETokenAdapter wraps into. Deployment artifact: mainnet/StaticAToken_DAI.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-static-atoken-usdc",
+   "address": "0xf591d878608e2e5c7d4f1e499330f4ab9bbae37a",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "submodules/v2-foundry/src/external/aave/StaticAToken.sol:StaticAToken",
+   "deploymentNote": "Not on the docs page: a supported yield token of the alUSD Alchemist at the pinned block (getSupportedYieldTokens), deployed by Alchemix as the Static Aave USDC wrapper its AAVETokenAdapter wraps into. Deployment artifact: mainnet/StaticAToken_USDC.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-static-atoken-frax",
+   "address": "0x318334a6dd21d16a8442ab0b7204e81aa3fb416e",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "StaticAToken.sol:StaticAToken",
+   "deploymentNote": "Not on the docs page: a supported yield token of the alUSD Alchemist at the pinned block (getSupportedYieldTokens), deployed by Alchemix as the Static Aave FRAX wrapper its AAVETokenAdapter wraps into. Deployment artifact: mainnet/StaticAToken_FRAX.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-amo-eth-asset-manager",
+   "address": "0xe761bf731a06fe8259fee05897b2687d56933110",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "EthAssetManager.sol:EthAssetManager",
+   "deploymentNote": "Not on the docs page: the alETH TransmuterBuffer amos(WETH) names it at the pinned block (two providers); the buffer calls its onERC20Received when it flushes WETH to the AMO. Deployment artifact: mainnet/EthAssetManager.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  },
+  {
+   "key": "alchemix-amo-pool-asset-manager",
+   "address": "0x9fb54d1f6f506feb4c65b721be931e59bb538c63",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "PoolAssetManager.sol:PoolAssetManager",
+   "deploymentNote": "Not on the docs page: the alETH TransmuterBuffer amos(frxETH) names it at the pinned block (two providers); the buffer calls its onERC20Received when it flushes frxETH to the AMO. Deployment artifact: mainnet/PoolAssetManager.json in alchemix-finance/deployments@cd0740cf897deda5e4afc63a835f660271a3d91b."
+  }
+ ],
+ "extraReads": [
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "transmuter",
+   "expectKey": "alchemix-transmuter-buffer-alusd",
+   "note": "alUSD Alchemist transmuter() names its TransmuterBuffer"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "whitelist",
+   "expectKey": "alchemix-whitelist-alusd-alchemist",
+   "note": "alUSD Alchemist whitelist() names its Whitelist"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "debtToken",
+   "expectKey": "alchemix-alusd-token",
+   "note": "alUSD Alchemist debtToken() names the alUSD token"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-buffer-alusd",
+   "abiKey": "alchemix-transmuter-buffer-implementation",
+   "method": "alchemist",
+   "expectKey": "alchemix-alchemist-alusd",
+   "note": "alUSD TransmuterBuffer alchemist() names the alUSD Alchemist"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-aleth",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "transmuter",
+   "expectKey": "alchemix-transmuter-buffer-aleth",
+   "note": "alETH Alchemist transmuter() names its TransmuterBuffer"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-aleth",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "whitelist",
+   "expectKey": "alchemix-whitelist-aleth-alchemist",
+   "note": "alETH Alchemist whitelist() names its Whitelist"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-aleth",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "debtToken",
+   "expectKey": "alchemix-aleth-token",
+   "note": "alETH Alchemist debtToken() names the alETH token"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-buffer-aleth",
+   "abiKey": "alchemix-transmuter-buffer-implementation",
+   "method": "alchemist",
+   "expectKey": "alchemix-alchemist-aleth",
+   "note": "alETH TransmuterBuffer alchemist() names the alETH Alchemist"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-yearntokenadapter-a7aa5b",
+   "note": "alUSD Alchemist getYieldTokenParameters(0xdA816459F1AB5631232FE5e97a05BBBb94970c95).adapter names this adapter",
+   "args": [
+    "0xdA816459F1AB5631232FE5e97a05BBBb94970c95"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-yearntokenadapter-1d28d4",
+   "note": "alUSD Alchemist getYieldTokenParameters(0xa354F35829Ae975e850e23e9615b11Da1B3dC4DE).adapter names this adapter",
+   "args": [
+    "0xa354F35829Ae975e850e23e9615b11Da1B3dC4DE"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-yearntokenadapter-5951f1",
+   "note": "alUSD Alchemist getYieldTokenParameters(0x7Da96a3891Add058AdA2E826306D812C638D87a7).adapter names this adapter",
+   "args": [
+    "0x7Da96a3891Add058AdA2E826306D812C638D87a7"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-aavetokenadapter-d5d43a",
+   "note": "alUSD Alchemist getYieldTokenParameters(0xcE4a49d7ed99C7c8746B713EE2f0C9aA631688d8).adapter names this adapter",
+   "args": [
+    "0xcE4a49d7ed99C7c8746B713EE2f0C9aA631688d8"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-aavetokenadapter-b7d935",
+   "note": "alUSD Alchemist getYieldTokenParameters(0xf591D878608e2e5c7D4f1E499330f4AB9BbaE37a).adapter names this adapter",
+   "args": [
+    "0xf591D878608e2e5c7D4f1E499330f4AB9BbaE37a"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-aavetokenadapter-65bc96",
+   "note": "alUSD Alchemist getYieldTokenParameters(0xBC11De1F20e83F0a6889B8c7A7868E722694E315).adapter names this adapter",
+   "args": [
+    "0xBC11De1F20e83F0a6889B8c7A7868E722694E315"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-yearntokenadapter-8427a8",
+   "note": "alUSD Alchemist getYieldTokenParameters(0x3B27F92C0e212C671EA351827EDF93DB27cc0c65).adapter names this adapter",
+   "args": [
+    "0x3B27F92C0e212C671EA351827EDF93DB27cc0c65"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-vesperadapterv1-54aed3",
+   "note": "alUSD Alchemist getYieldTokenParameters(0xa8b607Aa09B6A2E306F93e74c282Fb13f6A80452).adapter names this adapter",
+   "args": [
+    "0xa8b607Aa09B6A2E306F93e74c282Fb13f6A80452"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-vesperadapterv1-70267d",
+   "note": "alUSD Alchemist getYieldTokenParameters(0x0538C8bAc84E95A9dF8aC10Aad17DbE81b9E36ee).adapter names this adapter",
+   "args": [
+    "0x0538C8bAc84E95A9dF8aC10Aad17DbE81b9E36ee"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-vesperadapterv1-bc8003",
+   "note": "alUSD Alchemist getYieldTokenParameters(0xc14900dFB1Aa54e7674e1eCf9ce02b3b35157ba5).adapter names this adapter",
+   "args": [
+    "0xc14900dFB1Aa54e7674e1eCf9ce02b3b35157ba5"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-alusd",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-alusd-aavetokenadapter-c5fe32",
+   "note": "alUSD Alchemist getYieldTokenParameters(0x318334A6dD21d16A8442aB0b7204E81Aa3FB416E).adapter names this adapter",
+   "args": [
+    "0x318334A6dD21d16A8442aB0b7204E81Aa3FB416E"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-aleth",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-aleth-yearntokenadapter-7e30fc",
+   "note": "alETH Alchemist getYieldTokenParameters(0xa258C4606Ca8206D8aA700cE2143D7db854D168c).adapter names this adapter",
+   "args": [
+    "0xa258C4606Ca8206D8aA700cE2143D7db854D168c"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-aleth",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-aleth-wstethadapter-ae7e9e",
+   "note": "alETH Alchemist getYieldTokenParameters(0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0).adapter names this adapter",
+   "args": [
+    "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-aleth",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-aleth-rethadapterv1-e5e42b",
+   "note": "alETH Alchemist getYieldTokenParameters(0xae78736Cd615f374D3085123A210448E74Fc6393).adapter names this adapter",
+   "args": [
+    "0xae78736Cd615f374D3085123A210448E74Fc6393"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-aleth",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-aleth-aavetokenadapter-53bff8",
+   "note": "alETH Alchemist getYieldTokenParameters(0x61134511187a9a2DF38D10DBe07Ba2e8E5563967).adapter names this adapter",
+   "args": [
+    "0x61134511187a9a2DF38D10DBe07Ba2e8E5563967"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-aleth",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-aleth-vesperadapterv1-fcd619",
+   "note": "alETH Alchemist getYieldTokenParameters(0xd1C117319B3595fbc39b471AB1fd485629eb05F2).adapter names this adapter",
+   "args": [
+    "0xd1C117319B3595fbc39b471AB1fd485629eb05F2"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-aleth",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-aleth-fraxethadapter-fa6a5d",
+   "note": "alETH Alchemist getYieldTokenParameters(0xac3E018457B222d93114458476f3E3416Abbe38F).adapter names this adapter",
+   "args": [
+    "0xac3E018457B222d93114458476f3E3416Abbe38F"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-alchemist-aleth",
+   "abiKey": "alchemix-alchemist-implementation",
+   "method": "getYieldTokenParameters",
+   "expectKey": "alchemix-adapter-aleth-apxethadapter-c36b19",
+   "note": "alETH Alchemist getYieldTokenParameters(0x9Ba021B0a9b958B5E75cE9f6dff97C7eE52cb3E6).adapter names this adapter",
+   "args": [
+    "0x9Ba021B0a9b958B5E75cE9f6dff97C7eE52cb3E6"
+   ],
+   "field": "adapter"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-buffer-alusd",
+   "abiKey": "alchemix-transmuter-buffer-implementation",
+   "method": "transmuter",
+   "expectKey": "alchemix-transmuter-dai",
+   "note": "TransmuterBuffer transmuter(0x6B175474E89094C44Da98b954EedeAC495271d0F) names this Transmuter",
+   "args": [
+    "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+   ]
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-buffer-alusd",
+   "abiKey": "alchemix-transmuter-buffer-implementation",
+   "method": "transmuter",
+   "expectKey": "alchemix-transmuter-usdc",
+   "note": "TransmuterBuffer transmuter(0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48) names this Transmuter",
+   "args": [
+    "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+   ]
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-buffer-alusd",
+   "abiKey": "alchemix-transmuter-buffer-implementation",
+   "method": "transmuter",
+   "expectKey": "alchemix-transmuter-usdt",
+   "note": "TransmuterBuffer transmuter(0xdAC17F958D2ee523a2206206994597C13D831ec7) names this Transmuter",
+   "args": [
+    "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+   ]
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-buffer-alusd",
+   "abiKey": "alchemix-transmuter-buffer-implementation",
+   "method": "transmuter",
+   "expectKey": "alchemix-transmuter-frax",
+   "note": "TransmuterBuffer transmuter(0x853d955aCEf822Db058eb8505911ED77F175b99e) names this Transmuter",
+   "args": [
+    "0x853d955aCEf822Db058eb8505911ED77F175b99e"
+   ]
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-buffer-aleth",
+   "abiKey": "alchemix-transmuter-buffer-implementation",
+   "method": "transmuter",
+   "expectKey": "alchemix-transmuter-weth",
+   "note": "TransmuterBuffer transmuter(0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2) names this Transmuter",
+   "args": [
+    "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+   ]
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-buffer-aleth",
+   "abiKey": "alchemix-transmuter-buffer-implementation",
+   "method": "transmuter",
+   "expectKey": "alchemix-transmuter-fraxeth",
+   "note": "TransmuterBuffer transmuter(0x5E8422345238F34275888049021821E8E08CAa1f) names this Transmuter",
+   "args": [
+    "0x5E8422345238F34275888049021821E8E08CAa1f"
+   ]
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-dai",
+   "abiKey": "alchemix-transmuter-implementation",
+   "method": "whitelist",
+   "expectKey": "alchemix-whitelist-alusd-transmuter-dai",
+   "note": "Transmuter whitelist() names its Whitelist"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-usdc",
+   "abiKey": "alchemix-transmuter-implementation",
+   "method": "whitelist",
+   "expectKey": "alchemix-whitelist-alusd-transmuter-usdc",
+   "note": "Transmuter whitelist() names its Whitelist"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-usdt",
+   "abiKey": "alchemix-transmuter-implementation",
+   "method": "whitelist",
+   "expectKey": "alchemix-whitelist-alusd-transmuter-usdt",
+   "note": "Transmuter whitelist() names its Whitelist"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-weth",
+   "abiKey": "alchemix-transmuter-implementation",
+   "method": "whitelist",
+   "expectKey": "alchemix-whitelist-aleth-transmuter-weth",
+   "note": "Transmuter whitelist() names its Whitelist"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-fraxeth",
+   "abiKey": "alchemix-transmuter-fraxeth-implementation",
+   "method": "whitelist",
+   "expectKey": "alchemix-whitelist-aleth-transmuter-fraxeth",
+   "note": "Transmuter whitelist() names its Whitelist"
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-buffer-aleth",
+   "abiKey": "alchemix-transmuter-buffer-implementation",
+   "method": "amos",
+   "expectKey": "alchemix-amo-eth-asset-manager",
+   "note": "alETH TransmuterBuffer amos(WETH) names the EthAssetManager",
+   "args": [
+    "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+   ]
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-transmuter-buffer-aleth",
+   "abiKey": "alchemix-transmuter-buffer-implementation",
+   "method": "amos",
+   "expectKey": "alchemix-amo-pool-asset-manager",
+   "note": "alETH TransmuterBuffer amos(frxETH) names the PoolAssetManager",
+   "args": [
+    "0x5E8422345238F34275888049021821E8E08CAa1f"
+   ]
+  },
+  {
+   "kind": "call",
+   "contract": "alchemix-weth-gateway",
+   "abiKey": "alchemix-weth-gateway",
+   "method": "whitelist",
+   "expectKey": "alchemix-whitelist-aleth-wethgateway",
+   "note": "WETHGateway whitelist() names its Whitelist"
+  }
+ ],
+ "notIncluded": [
+  {
+   "item": "Alchemix V1 contracts in the official artifacts: Alchemist 0xc21d353f\u2026f35b, AlchemistEth 0xf8317bd5\u20267203, Transmuter 0xab7a49b9\u20262086, TransmuterB 0xee69bd81\u202696e7, TransmuterEth 0x9fd9946e\u2026c4ac, AlKeeper 0xcc19b661\u2026eac7, YearnVaultAdapter 0xb039ea61\u2026214a, YearnVaultAdapterEth 0x546e6711\u2026b3bc, YearnVaultAdapterWithIndirection 0x6fe02be0\u2026f661, YearnVaultAdapterWithIndirectionEth 0x6d756577\u20260132, AlchemistEthArb 0x13b8447c\u202626ae",
+   "reason": "Alchemix V1 (or a V1 deployment artifact); this build covers the V2 debt systems. None of them is named by an included contract at the pinned block."
+  },
+  {
+   "item": "Historical V2 implementations: AlchemistV2 0xf547b87c\u2026aCFb (docs), TransmuterV2 0xad2a6c1c\u20260298 (docs), TransmuterBuffer 0x4370675a\u2026948f (docs), AlchemistV2 0x938dba3b\u20267ed7 and TransmuterV2 0x645ce936\u202665cb (artifacts)",
+   "reason": "Not the EIP-1967 implementation of any Alchemist, Transmuter or TransmuterBuffer proxy at the pinned block (two providers); each proxy names the implementation included in this build. Their code is not reachable through the protocol at the pinned block."
+  },
+  {
+   "item": "Four disabled Static Aave strategy adapters registered in the Alchemists: 0x10dea9d2\u2026d3bf, 0x24002395\u20266df4, 0xb5e99961\u202618e9 (alUSD) and 0x9b59f7fc\u2026f5b (alETH), and their four yield-token wrappers 0xc5c0d3e2\u20268c75, 0xf350c6b7\u20262236, 0x59417c1b\u2026097f, 0x400509d0\u20260f80",
+   "reason": "No verified source in a source registry: Sourcify answers 404 and Blockscout holds no verified source for all eight addresses (checked 2026-12-09). The draft rebuilt the four adapters from public v2-foundry revision 5c6c1c79 (data/drafts/67/closure/legacy-aave-source.json), but the catalog pipeline only accepts Sourcify or Blockscout-verified source and submitting the source to Sourcify is not allowed in this pass. Their yield tokens are disabled (enabled=false) at the pinned block. This item stays open."
+  },
+  {
+   "item": "alUSD FRAX Transmuter whitelist 0x7f50923e\u20268f68 (the FRAX Transmuter whitelist() names it at the pinned block)",
+   "reason": "No full verified source: Sourcify answers 404 and Blockscout holds only a partial verification. Its runtime differs from the verified frxETH whitelist 0x4d9c4ead\u20269772, so it cannot be bound as the same code. This item stays open."
+  },
+  {
+   "item": "TransferAdapter 0x72a7cb4d\u2026945a (alUSD Alchemist transferAdapter()) and 0xb4e7cc74\u20261b24 (alETH Alchemist transferAdapter())",
+   "reason": "No verified source: Sourcify answers 404 and Blockscout holds no verified source. The Alchemist does not call them; it only accepts debt-transfer calls from them. This item stays open."
+  },
+  {
+   "item": "Other artifacts without verified source: RewardRouter 0x665f58d9\u2026ade1 (Blockscout partial only), RewardCollectorETH 0xa7ea9ef9\u2026b723, RewardCollectorUSD 0xe9342848\u20267b35, VaultMigrationTool_ETH 0xf0d5dcc4\u20267203, VaultMigrationTool_USD 0xaeff0d3f\u2026564e, YearnAdapter_*_old 0x057a4814\u202681df, 0x443d61f3\u2026f4e8, 0xb7bdd251\u202652fe, 0xf4431bad\u20267e90",
+   "reason": "No verified source (Sourcify 404; Blockscout none or partial). None of them is named by an included contract at the pinned block: the old Yearn adapters are not registered in either Alchemist, and the reward and migration contracts are callers of the Alchemists, not callees."
+  },
+  {
+   "item": "V2 periphery that calls into the debt systems: ATokenGateway 0x67ec822a\u2026d4f3 (alUSD) and 0xa067c885\u20269809 (alETH), AutoleverageCurveFactoryethpool 0x0256fc7b\u20269a49, AutoleverageCurveMetapool 0xe3cfdbfa\u2026d56e, TransmuterConduit 0xf65a1e41\u2026e424, 0xefc8a5a8\u2026f20f, 0x4ac2377e\u2026b41c, 0x8412d4c0\u2026eee, HarvestResolver 0x718660da\u2026b333 and 0x9825f776\u20265b49, AlchemixHarvester 0x7879a9c4\u2026f91 and 0xdc8eb117\u2026810, Migrator 0xa311f930\u202685d, MigrationCalcs 0xe7ad39d1\u20262da, V1Deprecatooooor 0xdb39286f\u2026ec",
+   "reason": "Helpers, keepers and migration tools that call the Alchemists or Transmuters. No included contract calls them or names them at the pinned block; this build covers the debt systems and the contracts they call."
+  },
+  {
+   "item": "Adapters in the artifacts that neither Alchemist registers at the pinned block: IdleTrancheAdapter 0x0b20f9fc\u202638a1c5, 0x2158953b\u20264c3d, 0xa3d66d60\u2026a5b, 0xa3f16f80\u2026c9d9, VesperAdapterV1 0x36033e1f\u2026fca5, RETHAdapterV1 0x80ca99d6\u2026739d",
+   "reason": "Not returned by getYieldTokenParameters for any supported yield token of either Alchemist at the pinned block (two providers), so the debt systems do not call them."
+  },
+  {
+   "item": "Separate Alchemix products in the artifacts: ALCX token 0xdbdb4d16\u20268df, gALCX 0x93dede06\u20264b35, StakingPools 0xab8e7401\u2026deca, TimeToken 0x869d1b86\u20268917, PoolToken 0x8a2f2e0f\u20261683, PoolBridge 0xe66db0f1\u2026dcb8, SDLController 0x13ee9d8a\u202660e8 and 0x6a188383\u202650d1, SDTController proxy 0x3216d2a5\u20266273 with implementations 0x6428f6ec\u20266c9b and 0x1eb7d78d\u2026c9d4, ThreePoolAssetManager 0x9735f7d3\u20261b, TwoPoolAssetManager 0x06378717\u20263495, MultiSigWalletWithTimeLock 0x8392f666\u2026e225",
+   "reason": "Governance token, staking, gauge-voting and AMO contracts outside the debt systems. The alUSD TransmuterBuffer names no AMO (amos() is zero for DAI, USDC, USDT and FRAX) and the alETH buffer names only the two included AMOs; the multisig is the protocolFeeReceiver() of both Alchemists and only receives fee transfers."
+  },
+  {
+   "item": "External yield tokens and underlying tokens (Yearn vaults, Vesper pools, Aave aTokens, Lido wstETH, Rocket Pool rETH, Frax sfrxETH and frxETH, Dinero apxETH, DAI, USDC, USDT, FRAX, WETH)",
+   "reason": "Contracts of other protocols that the adapters, Alchemists and Transmuters call; calls into them are external calls."
+  },
+  {
+   "item": "Alchemist admin 0xF56D6601\u2026293D (Gnosis Safe)",
+   "reason": "Governance multisig (Safe product code, catalogued separately as Safe); it calls the Alchemists and is not called by them."
+  }
+ ],
+ "limitations": [
+  "The version boundary is the Ethereum mainnet addresses of the Alchemix V2 developer docs VerifiedDeployments page that are live at the pinned block, the implementations their proxies name, and the contracts the debt systems call or name at the pinned block (alUSD and alETH tokens, registered yield-token adapters, Alchemix Static Aave wrappers, the FRAX and frxETH Transmuters with their whitelist, the two AMOs the alETH buffer calls, and the proxy admins).",
+  {
+   "computed": "not-included"
+  }
+ ]
+}

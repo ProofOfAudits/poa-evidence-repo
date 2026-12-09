@@ -1,0 +1,252 @@
+{
+ "schemaVersion": "poa-audit-search-v1",
+ "searches": [
+  {
+   "protocolId": "alchemixv2",
+   "files": [
+    "AccessControl.sol",
+    "AccessControlUpgradeable.sol",
+    "ERC20.sol",
+    "Ownable.sol",
+    "Proxy.sol",
+    "ProxyAdmin.sol",
+    "TransparentUpgradeableProxy.sol"
+   ],
+   "paths": [
+    "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+    "@openzeppelin/contracts/access/AccessControl.sol",
+    "@openzeppelin/contracts/access/Ownable.sol",
+    "@openzeppelin/contracts/proxy/Proxy.sol",
+    "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol",
+    "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+    "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "submodules/v2-foundry/lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "alchemix-alchemist-aleth",
+    "alchemix-alchemist-alusd",
+    "alchemix-aleth-token",
+    "alchemix-alusd-token",
+    "alchemix-proxy-admin",
+    "alchemix-proxy-admin-frax",
+    "alchemix-static-atoken-dai",
+    "alchemix-static-atoken-usdc",
+    "alchemix-static-atoken-usdt",
+    "alchemix-static-atoken-weth",
+    "alchemix-transmuter-buffer-aleth",
+    "alchemix-transmuter-buffer-alusd",
+    "alchemix-transmuter-buffer-implementation",
+    "alchemix-transmuter-dai",
+    "alchemix-transmuter-frax",
+    "alchemix-transmuter-fraxeth",
+    "alchemix-transmuter-implementation",
+    "alchemix-transmuter-usdc",
+    "alchemix-transmuter-usdt",
+    "alchemix-transmuter-weth",
+    "alchemix-weth-gateway",
+    "alchemix-whitelist-aleth-alchemist",
+    "alchemix-whitelist-aleth-transmuter-weth",
+    "alchemix-whitelist-aleth-wethgateway",
+    "alchemix-whitelist-alusd-alchemist",
+    "alchemix-whitelist-alusd-transmuter-dai",
+    "alchemix-whitelist-alusd-transmuter-usdc",
+    "alchemix-whitelist-alusd-transmuter-usdt"
+   ],
+   "manual": true,
+   "searchedAt": "2026-12-09",
+   "reports": [
+    {
+     "firm": "Runtime Verification",
+     "title": "Audit Report Alchemix v2 (private commit b5f67710)",
+     "url": "https://raw.githubusercontent.com/runtimeverification/publications/HEAD/reports/smart-contracts/Alchemix_v2.pdf",
+     "sha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82"
+    },
+    {
+     "firm": "Code4rena",
+     "title": "Alchemix contest Findings & Analysis Report (contest repository code-423n4/2022-05-alchemix at 71abbe68)",
+     "url": "https://code4rena.com/reports/2022-05-alchemix",
+     "sha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4"
+    }
+   ],
+   "summary": "We read {n} reports: the two V2 audits on the Alchemix Audits & Reports page (alchemix-finance.gitbook.io/user-docs/resources/audits-and-reports): Runtime Verification's Alchemix v2 audit, whose scope lists AlchemistV2, AlchemicToken, TransmuterV2, TransmuterBuffer, WETHGateway and YearnTokenAdapter and assumes external libraries correct, and the Code4rena May 2022 contest report, whose scope is the contest repository (contracts-full at 71abbe68). The Alchemix V3 audits listed in alchemix-v3-docs cover V3 code only, and alchemix-finance/v2-foundry has no audits folder. This OpenZeppelin package file is not in either scope: the contest repository's contracts-full folder holds only Alchemix files, and Runtime Verification assumed external libraries correct. The deployed copies carry OpenZeppelin 3.x or 4.x headers of v4.7 or earlier (or none, in the solc 0.6.12 and 0.8.2 builds). OpenZeppelin's audits folder holds release audits for 2.0 (2018), 4.9 and 5.x and two 4.8 feature audits (Checkpoints, ERC4626); none lists this file at the deployed version."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "files": [
+    "AAVETokenAdapter.sol",
+    "FraxEthAdapter.sol",
+    "WstETHAdapter.sol",
+    "apxETHAdapter.sol"
+   ],
+   "paths": [
+    "AAVETokenAdapter.sol",
+    "FraxEthAdapter.sol",
+    "WstETHAdapter.sol",
+    "apxETHAdapter.sol",
+    "submodules/v2-foundry/src/adapters/aave/AAVETokenAdapter.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "alchemix-adapter-aleth-aavetokenadapter-53bff8",
+    "alchemix-adapter-aleth-apxethadapter-c36b19",
+    "alchemix-adapter-aleth-fraxethadapter-fa6a5d",
+    "alchemix-adapter-aleth-wstethadapter-ae7e9e",
+    "alchemix-adapter-alusd-aavetokenadapter-65bc96",
+    "alchemix-adapter-alusd-aavetokenadapter-b7d935",
+    "alchemix-adapter-alusd-aavetokenadapter-c5fe32",
+    "alchemix-adapter-alusd-aavetokenadapter-d5d43a"
+   ],
+   "manual": true,
+   "searchedAt": "2026-12-09",
+   "reports": [
+    {
+     "firm": "Runtime Verification",
+     "title": "Audit Report Alchemix v2 (private commit b5f67710)",
+     "url": "https://raw.githubusercontent.com/runtimeverification/publications/HEAD/reports/smart-contracts/Alchemix_v2.pdf",
+     "sha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82"
+    },
+    {
+     "firm": "Code4rena",
+     "title": "Alchemix contest Findings & Analysis Report (contest repository code-423n4/2022-05-alchemix at 71abbe68)",
+     "url": "https://code4rena.com/reports/2022-05-alchemix",
+     "sha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4"
+    }
+   ],
+   "summary": "We read {n} reports: the two V2 audits on the Alchemix Audits & Reports page (alchemix-finance.gitbook.io/user-docs/resources/audits-and-reports): Runtime Verification's Alchemix v2 audit, whose scope lists AlchemistV2, AlchemicToken, TransmuterV2, TransmuterBuffer, WETHGateway and YearnTokenAdapter and assumes external libraries correct, and the Code4rena May 2022 contest report, whose scope is the contest repository (contracts-full at 71abbe68). The Alchemix V3 audits listed in alchemix-v3-docs cover V3 code only, and alchemix-finance/v2-foundry has no audits folder. This file is not in contracts-full of the contest repository at 71abbe68 (which holds YearnTokenAdapter, FuseTokenAdapterV1, WstETHAdapterV1, RETHAdapterV1 and VesperAdapterV1 only) and Runtime Verification's scope does not list it. The deployed copies are v2-foundry builds (solc 0.8.13). No report we found names it."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "files": [
+    "PoolAssetManager.sol"
+   ],
+   "paths": [
+    "PoolAssetManager.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "alchemix-amo-pool-asset-manager"
+   ],
+   "manual": true,
+   "searchedAt": "2026-12-09",
+   "reports": [
+    {
+     "firm": "Runtime Verification",
+     "title": "Audit Report Alchemix v2 (private commit b5f67710)",
+     "url": "https://raw.githubusercontent.com/runtimeverification/publications/HEAD/reports/smart-contracts/Alchemix_v2.pdf",
+     "sha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82"
+    },
+    {
+     "firm": "Code4rena",
+     "title": "Alchemix contest Findings & Analysis Report (contest repository code-423n4/2022-05-alchemix at 71abbe68)",
+     "url": "https://code4rena.com/reports/2022-05-alchemix",
+     "sha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4"
+    }
+   ],
+   "summary": "We read {n} reports: the two V2 audits on the Alchemix Audits & Reports page (alchemix-finance.gitbook.io/user-docs/resources/audits-and-reports): Runtime Verification's Alchemix v2 audit, whose scope lists AlchemistV2, AlchemicToken, TransmuterV2, TransmuterBuffer, WETHGateway and YearnTokenAdapter and assumes external libraries correct, and the Code4rena May 2022 contest report, whose scope is the contest repository (contracts-full at 71abbe68). The Alchemix V3 audits listed in alchemix-v3-docs cover V3 code only, and alchemix-finance/v2-foundry has no audits folder. PoolAssetManager.sol is not in contracts-full of the contest repository (which holds EthAssetManager and ThreePoolAssetManager) and Runtime Verification's scope does not list it. No report we found names it. Its inlined Multicall contract is bound separately to the contest's base/Multicall.sol."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "files": [
+    "StaticAToken.sol"
+   ],
+   "paths": [
+    "StaticAToken.sol",
+    "submodules/v2-foundry/src/external/aave/StaticAToken.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "alchemix-static-atoken-dai",
+    "alchemix-static-atoken-frax",
+    "alchemix-static-atoken-usdc",
+    "alchemix-static-atoken-usdt",
+    "alchemix-static-atoken-weth"
+   ],
+   "manual": true,
+   "searchedAt": "2026-12-09",
+   "reports": [
+    {
+     "firm": "Runtime Verification",
+     "title": "Audit Report Alchemix v2 (private commit b5f67710)",
+     "url": "https://raw.githubusercontent.com/runtimeverification/publications/HEAD/reports/smart-contracts/Alchemix_v2.pdf",
+     "sha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82"
+    },
+    {
+     "firm": "Code4rena",
+     "title": "Alchemix contest Findings & Analysis Report (contest repository code-423n4/2022-05-alchemix at 71abbe68)",
+     "url": "https://code4rena.com/reports/2022-05-alchemix",
+     "sha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4"
+    }
+   ],
+   "summary": "We read {n} reports: the two V2 audits on the Alchemix Audits & Reports page (alchemix-finance.gitbook.io/user-docs/resources/audits-and-reports): Runtime Verification's Alchemix v2 audit, whose scope lists AlchemistV2, AlchemicToken, TransmuterV2, TransmuterBuffer, WETHGateway and YearnTokenAdapter and assumes external libraries correct, and the Code4rena May 2022 contest report, whose scope is the contest repository (contracts-full at 71abbe68). The Alchemix V3 audits listed in alchemix-v3-docs cover V3 code only, and alchemix-finance/v2-foundry has no audits folder. StaticAToken.sol is Alchemix's modified copy of Aave's Static aToken wrapper (v2-foundry src/external/aave, using Alchemix TokenUtils). It is not in contracts-full of the contest repository and Runtime Verification's scope does not list it. No Aave V2 report held in this repository names StaticAToken.sol, and the Aave V3 static aToken reviews cover a different contract (StataToken / StaticATokenLM). In the flattened copy (StaticAToken.sol) the inlined OpenZeppelin ERC20 (v4.7 or earlier header) is not in either scope and no OpenZeppelin release audit lists it at that version."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "files": [
+    "TransmuterV2.sol",
+    "Whitelist.sol"
+   ],
+   "paths": [
+    "TransmuterV2.sol",
+    "Whitelist.sol",
+    "src/TransmuterV2.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "alchemix-transmuter-frax-implementation",
+    "alchemix-transmuter-fraxeth-implementation",
+    "alchemix-whitelist-aleth-transmuter-fraxeth"
+   ],
+   "manual": true,
+   "searchedAt": "2026-12-09",
+   "reports": [
+    {
+     "firm": "Runtime Verification",
+     "title": "Audit Report Alchemix v2 (private commit b5f67710)",
+     "url": "https://raw.githubusercontent.com/runtimeverification/publications/HEAD/reports/smart-contracts/Alchemix_v2.pdf",
+     "sha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82"
+    },
+    {
+     "firm": "Code4rena",
+     "title": "Alchemix contest Findings & Analysis Report (contest repository code-423n4/2022-05-alchemix at 71abbe68)",
+     "url": "https://code4rena.com/reports/2022-05-alchemix",
+     "sha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4"
+    }
+   ],
+   "summary": "We read {n} reports: the two V2 audits on the Alchemix Audits & Reports page (alchemix-finance.gitbook.io/user-docs/resources/audits-and-reports): Runtime Verification's Alchemix v2 audit, whose scope lists AlchemistV2, AlchemicToken, TransmuterV2, TransmuterBuffer, WETHGateway and YearnTokenAdapter and assumes external libraries correct, and the Code4rena May 2022 contest report, whose scope is the contest repository (contracts-full at 71abbe68). The Alchemix V3 audits listed in alchemix-v3-docs cover V3 code only, and alchemix-finance/v2-foundry has no audits folder. This flattened verified source inlines an OpenZeppelin contract (AccessControlUpgradeable or Ownable) next to the Alchemix contract; the functions shown here are defined in that OpenZeppelin contract. Neither scope covers it: contracts-full holds only Alchemix files and Runtime Verification assumed external libraries correct. No OpenZeppelin release audit lists it at the inlined 4.x version (v4.7 or earlier headers)."
+  },
+  {
+   "protocolId": "alchemixv2",
+   "files": [
+    "AlEth.sol",
+    "AlToken.sol"
+   ],
+   "paths": [
+    "contracts/AlEth.sol",
+    "contracts/AlToken.sol"
+   ],
+   "matchPaths": true,
+   "contractIds": [
+    "alchemix-aleth-token",
+    "alchemix-alusd-token"
+   ],
+   "manual": true,
+   "searchedAt": "2026-12-09",
+   "reports": [
+    {
+     "firm": "Runtime Verification",
+     "title": "Audit Report Alchemix v2 (private commit b5f67710)",
+     "url": "https://raw.githubusercontent.com/runtimeverification/publications/HEAD/reports/smart-contracts/Alchemix_v2.pdf",
+     "sha256": "5e1a3420fd814f0a797087b4229bc71c18c24b3c68328f116ae00abfa63dba82"
+    },
+    {
+     "firm": "Code4rena",
+     "title": "Alchemix contest Findings & Analysis Report (contest repository code-423n4/2022-05-alchemix at 71abbe68)",
+     "url": "https://code4rena.com/reports/2022-05-alchemix",
+     "sha256": "3aa36f2d0b9c59dc6bbc2858d07c96388ee144a5ee2af41901e38eec0f583bd4"
+    }
+   ],
+   "summary": "We read {n} reports: the two V2 audits on the Alchemix Audits & Reports page (alchemix-finance.gitbook.io/user-docs/resources/audits-and-reports): Runtime Verification's Alchemix v2 audit, whose scope lists AlchemistV2, AlchemicToken, TransmuterV2, TransmuterBuffer, WETHGateway and YearnTokenAdapter and assumes external libraries correct, and the Code4rena May 2022 contest report, whose scope is the contest repository (contracts-full at 71abbe68). The Alchemix V3 audits listed in alchemix-v3-docs cover V3 code only, and alchemix-finance/v2-foundry has no audits folder. This is the Alchemix V1 synthetic token (AlToken / AlEth, solc 0.6.12), which the V2 Alchemist mints. The contest repository holds AlchemicTokenV1.sol, a different file whose normalized code differs (92 statements), and Runtime Verification's scope lists AlchemicToken (the V2 token). CertiK Skynet lists a May 2021 CertiK assessment of the V1 Alchemix Protocol, but its PDF could not be retrieved from a public URL, so its scope could not be read. No report we read names this file."
+  }
+ ]
+}
