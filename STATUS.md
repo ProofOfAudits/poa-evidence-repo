@@ -1,60 +1,87 @@
-# Tokemak Autopilot evidence draft
+# Tokemak Autopilot (#59): status
 
-Ethereum block 26,392,435. The checkpoint includes the deployed registry, vault and destination routes, the later proxy administrator inventory, and the defining source for discovered callable functions.
+Ethereum block 26,392,435. Instance-class build (option B, Kiro's decision of 2026-12-09). One sample contract per implementation; every docs and registry address is an instance of its class, and each instance's runtime is read on two providers.
 
-The linked-library follow-up reproduces three previously unavailable executable bodies from their callers' compiler inputs and maps 14 callable functions. The standalone addresses still lack the required source-registry confirmation. Four proxy administrators and other versions only have partial registry verification. Reviewed source remains unavailable for several cited phases, including the Hexens SwapRouter review.
+## Result
 
-The JSON records evidence observations for review. The protocol has no published catalog entry and the four protocol status gates have not passed.
+- Catalog `data/catalog/tokemak-9e8f346edf39677f.json`: 146 contracts, 3,220 callables, 7,527 source nodes.
+- Statuses, from the website's `explorerSummaries()` (site check, 2026-12-09):
 
-## Vault dependency follow-up
+| Status | Callables |
+|---|---|
+| Audited, same code | 953 |
+| Audited earlier version, code changed | 1,589 |
+| Audit found, code not confirmed | 17 |
+| No report found yet | 661 |
+| Not checked | 0 |
 
-The pinned vault and registry reads identify additional strategy, rewarder, and factory contracts. Four strategy clone routes resolve to three verified implementations. Repeated calls to the two vaults whose strategy pointer is the burn address agree on that pointer, and two providers confirm it has no deployed code.
+- `npm run manifest`, `npm run check` and `npm run verify` pass. The verifier now covers 75 protocols and 79 pinned-state extensions.
 
-There are 675 callable entries across the 22 dependency version records. Of these, 441 have both approved source-registry provenance and a matching executable rebuild. Fourteen entries have a reviewed defining-source match. Several factory candidates still fail the runtime rebuild even after retrying the source settings. Other entries still require scope attribution, and the earlier standalone-library registry gaps remain open.
+## Official list and completeness
 
-## Factory bytecode reconciliation
+Official list: Auto Finance (formerly Tokemak) docs, "Contract Addresses", Eth Mainnet tab, https://docs.auto.finance/developer-docs/contracts-overview/contract-addresses.md (read 2026-12-09, sha256 299632258f4761d39b875080af0f65d956cbce3e0a3fbb86e2ebf07ef353dec6). It has 157 unique addresses. The build also enumerates DestinationVaultRegistry.listVaults() (177) and AutopoolRegistry.listVaults() (11) at the pinned block. Together that is 311 unique addresses. `docs/protocol-status/tokemak/inventory/accounting.json` gives each address with how it is accounted for:
 
-Two factories that had appeared to differ now reproduce their pinned runtime. The independent compiler output agrees with the Sourcify recompilation outside the documented relocations. Applying only the validated immutable and CBOR metadata ranges, including metadata embedded in factory-produced bytecode, reproduces the runtime returned by both Ethereum providers.
+| List | Catalog contract | Clone instance (EIP-1167) | Enumerated instance | notIncluded |
+|---|---|---|---|---|
+| Docs, 157 | 68 | 81 | 3 (rewarders) | 5 |
+| Destinations, 177 | 0 | 157 | 0 | 20 |
+| Autopools, 11 | 0 | 4 | 0 | 7 |
 
-This resolves the runtime and source provenance for 29 callable entries. Four inherited entries, accessController and getSystemRegistry on each factory, match reviewed defining source. The other 25 still need final audit-scope evidence. Three other factory builds now reproduce the pinned executable after the compiler metadata digests and immutable values are accounted for. These 45 entries still have only partial Blockscout source verification.
+Instance representation:
+- **EIP-1167 clones (224).** `pinned-state-tokemak-2026-12-09-clones.json` has `eth_getCode` of every clone on mainnet.gateway.tenderly.co and rpc.mevblocker.io. That covers the docs entries, the registry destinations and autopools, each destination's getStats() and each autopool's autoPoolStrategy(). `tools/add-clone-instances.mjs` records each clone under its template's `eip1167Instances`; no callables are duplicated. `scripts/verify-function-catalog.mjs` checks each member: the two-provider read, the canonical EIP-1167 runtime naming the template, the recorded hash, and that no clone is listed twice.
+- **Rewarders.** Instance classes over enumerations with maps: 177 destination rewarders (rewarder() of each DestinationVaultRegistry member) and the autopool rewarders. Every member matches a Sourcify-verified sample outside its immutable ranges; capture checks this on two providers.
+- **Contracts the included code reads** are included. These are the current SystemRegistry systemSecurity() and swapRouter() (both differ from the docs entries), TOKE, the strategy templates, the factories and the destination stats contracts.
 
-The standalone AutopoolFactory now has a documented earlier audit observation for 12 callable entries. GitHub records both path renames from LMPVaultFactory.sol to AutopoolFactory.sol and confirms that the original Halborn-reviewed commit is an ancestor of the change. Halborn's preliminary report covers that earlier file under its page 21 source-folder scope. The deployed defining source differs at that reviewed revision. The final status still depends on completing the applicable later audit comparisons.
+Left out (`notIncluded` in `scripts/catalog-sources/tokemak.json`, each with its reason):
+- **No verified source.** Sourcify 404 and Blockscout partial or none; source submissions are not allowed. This covers:
+  - the SiloMainnetDestinationVault template 0x679d6fa2… (5 clones)
+  - the HoldTokenCalculator template 0x076f94ef… (4 clones)
+  - UpgradeableAutopoolFactory 0x90f74abb…, 0x866cf49b… and 0x2567c995…
+  - the four ProxyAdmins
+  - three stats contracts (ZeroCalculator 0x3818d369…, used by 57 destinations; WrapZeroCalculator 0x35d30581…; 0x8cccdb90…)
+  - 23 linked libraries
+- **Calls a library without verified source.** The shared builder requires every library a callable reaches to be a verified catalog contract. The following contracts have verified source but reach one of those libraries, so they are left out with the library named:
+  - the four AutopoolETH proxy implementations, and with them the seven TransparentUpgradeableProxy autopools (autoUSD, autoDOLA, siloUSD, anchrgUSD and three registry-only autopools)
+  - the destination templates BalancerAuraDestinationVault 0x5f134958…, BalancerV3AuraDestinationVault 0x04697655… and 0x34d81fc5…, and ERC20DestinationVault 0x8b025dd2… (15 clones)
+  - UpgradeableAutopoolFactory 0x2b2ca9b7…
+  - five library versions, plus 20 libraries that only those contracts linked
+- **Not Tokemak code:** the SystemRegistry owner Safe, WETH and the external pools and feeds.
+- **Outside the version boundary:** registry calculators that are neither on the docs list nor a destination's getStats(), and the extra rewarders of destination rewarders.
 
-## Catalog size check (2026-12-09): build paused for a representation decision
+## Audit evidence (`data/supplements/full-version-tokemak.v1.json`, `full-version-tokemak-audit-search.v1.json`)
 
-No catalog has been built yet. The size check says a per-address catalog would pass 10,000 callables, so the build is paused until someone chooses how identical-code instances are represented.
+Reports were downloaded from the Auto Finance "Security and Audits" page and hashed:
 
-Official list: Auto Finance (formerly Tokemak) docs, "Contract Addresses", Eth Mainnet tab, https://docs.auto.finance/developer-docs/contracts-overview/contract-addresses.md (read 2026-12-09, sha256 29963225…53dec6). The tab lists 157 addresses. 101 of them are not in the draft yet: calculator templates, calculators, oracles, swappers and misc.
+| Report | sha256 | Scope (page, quote) | Reviewed commit |
+|---|---|---|---|
+| Hexens, May 2024 | e47583b4… | p.6 "The analyzed resources are located on: https://github.com/tokemak/v2-core/tree/4a5746b9…"; p.5 "This audit covered all core smart contracts of Tokemak Autopilot" | p.6 fixes at 7e29c070, validated (p.5). Public in Tokemak/v2-core-pub. |
+| Hexens, July 2024 | f6a87e19… | p.5, v2-core 4138bd22 | Review of the changes only. Not used for credit. |
+| Hexens, December 2024 | 65dd4cbd… | p.5, v2-core b1c44a19 | Not public |
+| Hexens, March 2025 (autoUSD) | f31ec383… | p.5, v2-core 9e3ce2fd | Not public |
+| Halborn, September 2023 | 30dfa73f… | p.21 "Every smart contract under /src folder is considered in scope" (eight exceptions) | 62445b8e (public) |
+| Sherlock, contest 101 (Jul 17 - Aug 29, 2023) | 943e73ae… | p.2: repository and commit 62445b8e; detailed scope in the contest details | 62445b8e |
+| Certora, LMPStrategy | 251c6996… | LMPStrategy only | — |
+| Halborn, November 2022 (accTOKE) | 3ced1be6… | p.10: AccToke.sol and Staking.sol only | 7dd64ad9 / 414ad20d |
 
-Factory instances at block 26,392,435:
-- Destination vaults: 177 addresses in the on-chain DestinationVaultRegistry. The docs list 28 of them. All are EIP-1167 clones of 31 implementations.
-- Autopools: 11 EIP-1167 clones of 5 implementations.
-- Stats calculators: 52 on the docs list. The sampled ones are EIP-1167 clones of the 22 calculator templates.
+Hats.Finance: the docs page for the Hats competition embeds the Certora FV report (github.com/Certora/tokemak-v2-core-fv). No Hats report document was found, so none is credited.
 
-Estimated callables:
-- Per-clone entries (as silo, 20,994, and superformv1, 15,234, do): about 18,500. That is 3,888 shared implementation, library and dependency callables, 11,593 for the destination clones, 836 for the autopool clones, and about 2,250 for the calculators and templates.
-- Instance-class entries (one sample per implementation, with the clones in an instance enumeration, as morpho, balancer, maple and compound do): about 4,800 to 5,000.
-- Per-clone entries limited to the 28 destinations on the docs list, with the other 149 registry destinations in notIncluded: about 8,000.
+Rules applied, per defining file (path plus deployed sha256); `tools/gen-supplements.py` applies them and `inventory/compare.json` holds the comparisons:
+- **src/ files present at 7e29c070.** They are credited to Hexens May 2024 at that commit.
+  - Identical file, or identical statements: Audited, same code.
+  - Otherwise: Audited earlier version (creditRuling weak/earlier-version).
+- **Files Hexens December 2024 or March 2025 refer to in a finding.** These are src/swapper/SwapRouterV2.sol (Dec 2024, p.10) and src/stats/calculators/base/BalancerV3StablePoolCalculatorBase.sol (Mar 2025, p.10). The repository is in scope but the commit is not public, so they are "Audit found, code not confirmed".
+- **No report found yet** (47 search entries, each listing the 9 reports checked):
+  - src/ files not present at any public reviewed commit and not named by the later reports
+  - the flattened AutopoolMainRewarder.sol (0.8.26)
+  - the OpenZeppelin 4.8.x and 3.4.0 files, for which OpenZeppelin published no release audit of these versions, and which the Tokemak reports exclude
+  - TOKE (contracts/token/Toke.sol, Tokemak v1)
 
-Open: the representation choice, then the whole pipeline from step 1 (config, collection, state capture, build, audit statuses).
+## For Kiro (re-running)
 
-## Build session 2026-12-09 (instance classes, option B): progress and resume point
-
-Decision (Kiro): instance classes. One sample contract per implementation; every docs and registry address is an instance of its class, with its runtime read on two providers.
-
-Done so far (read-only; files in `docs/protocol-status/tokemak/`):
-- `inventory/docs-eth.json`: the 157 unique addresses of the docs Eth Mainnet tab (page sha256 29963225…53dec6, unchanged since the size check).
-- `inventory/inventory.json`: 311 unique addresses = 157 docs + 177 DestinationVaultRegistry.listVaults() + 11 AutopoolRegistry.listVaults() at block 26,392,435, read on mainnet.gateway.tenderly.co and rpc.mevblocker.io (identical answers). 233 are EIP-1167 clones (52 targets), 7 are EIP-1967 proxies (the autoUSD, autoDOLA, siloUSD, anchrgUSD and three registry-only autopools), 71 have their own code. drpc refuses batches above 3 and rate-limits, so the reads use Tenderly plus MEV Blocker.
-- `inventory/sourcify.json`: Sourcify status of every class address and linked library. `inventory/blockscout-missing-sourcify.txt`: Blockscout status of the ones Sourcify does not have.
-- `inventory/deps.json`: SystemRegistry getters, autopool rewarder/strategy/factory, proxy admin slots. The registry's current systemSecurity() (0xe57a2ec5…) and swapRouter() (SwapRouterV2 0x955b5adc…) differ from the docs entries (0x027a3359…, 0x62015231…); both are included.
-- `inventory/dvdeps.json`: rewarder(), getStats() and extension() of each of the 177 destinations. 177 rewarders (own code, two runtime sizes), 36 stats calculators (clones of calculator templates and 6 own-code contracts), extension() is zero for all.
-
-Not verifiable without a source submission (Sourcify 404; Blockscout partial or none), so they go in notIncluded: the SiloMainnetDestinationVault implementation 0x679d6fa2… (5 registry clones), rewarders 0xe041b3b1…, 0xf590865e…, 0xc707ea01…, 0xfec9c1d4…, UpgradeableAutopoolFactory 0x90f74abb…, 0x866cf49b…, 0x2567c995…, the four ProxyAdmins, three autopool proxies (0x408b6a3e…, 0x52f0d57f…, 0xc7d7f434…; their implementations are included), and 23 linked libraries (one, DestinationVaultExtension 0x00de12a6…, has a full Blockscout verification and can be included).
-
-Pipeline state (resume here):
-- `scripts/catalog-sources/tokemak.json`: generated by `docs/protocol-status/tokemak/tools/gen-config.py`, then `exclude-unlinked.py` and `fix-links.py`. The shared builder requires every linked library a callable reaches to be a configured, verified contract. 14 contracts reach a library without verified source, so they are left out (notIncluded, with the library named). These are the four AutopoolETH proxy implementations (so the seven TransparentUpgradeableProxy autopools are left out too), four destination templates (15 clones), UpgradeableAutopoolFactory 0x2b2ca9b7…, and five library versions. 20 libraries that only those contracts linked are left out as well. Result: 146 contracts.
-- prepare, compile, capture (1,006 reads, Tenderly plus MEV Blocker, all agree) and build pass: 3,220 callables, 7,527 nodes.
-- Clone instances: done. `pinned-state-tokemak-2026-12-09-clones.json` holds `eth_getCode` of 248 clones on two providers. `tools/add-clone-instances.mjs` records 224 of them as `eip1167Instances` of 51 template classes. The other 24 are clones of templates left out (notIncluded). `scripts/verify-function-catalog.mjs` now checks every clone instance: two-provider read, canonical EIP-1167 runtime naming the class, recorded hash, and no clone listed twice. `tokemak` is added to the verifier id list.
-- Catalog in `data/catalog`: `tokemak-9e8f346edf39677f.json` (146 contracts, 3,220 callables). `npm run manifest`, `npm run check` and `npm run verify` pass.
-- Audit statuses: `data/supplements/full-version-tokemak.v1.json` (113 bindings, 46 earlier-version rulings) and `-audit-search.v1.json` (47 searches) are written by `tools/gen-supplements.py` from `inventory/compare.json`. Expected per callable: 953 Audited, same code (948 identical plus 5 import-only); 1,589 Audited earlier version; 17 Audit found, code not confirmed; 661 No report found yet.
-- Next: site check (`explorerSummaries`, not-checked must be 0), then the PR comment and label.
+- `scripts/catalog-sources/tokemak.json`. The order to regenerate it is `docs/protocol-status/tokemak/tools/gen-config.py`, then `exclude-unlinked.py` with the build log, then `fix-links.py`. It is committed as used.
+- **Pipeline.**
+  1. `prepare-catalog-collection.mjs --only tokemak`, then compile (180 snapshots, or 146 after exclusions).
+  2. `capture-catalog-state.mjs --only tokemak --endpoint https://mainnet.gateway.tenderly.co --batch 3 --concurrency 1`. drpc refuses batches above 3 and was rate-limited; one capture at batch 5 hit transient Tenderly internal errors, and a retry passed.
+  3. `build-function-catalog.mjs --only tokemak`.
+  4. `docs/protocol-status/tokemak/tools/capture-clones.mjs <col> inventory/clones.json`, then `add-clone-instances.mjs <catalogDir>` run from the frontend scripts folder. It recomputes buildId, index and manifest.
+- The verifier change in `scripts/verify-function-catalog.mjs` adds the `eip1167Instances` check and the `tokemak` id. The website builder itself is unchanged.
