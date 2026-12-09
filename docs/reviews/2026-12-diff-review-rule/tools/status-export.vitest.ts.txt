@@ -1,0 +1,34 @@
+import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { it } from "vitest";
+import { buildStatusMap, explorerSummaries } from "@/app/explorer/functions/statusMap";
+import { evidenceGroup } from "@/components/explorer/functions/statusTypes";
+import { functionEvidence, loadCatalogs } from "@/lib/site/evidence/callEvidence";
+
+const FOCUS = ["arbitrum-bridge", "acrossv3"];
+
+it("dump", () => {
+  const out = process.env.ZZ_OUT!;
+  const hashes: Record<string, string> = {};
+  const focus: Record<string, unknown[]> = {};
+  for (const cat of loadCatalogs()) {
+    const map = buildStatusMap(cat.id);
+    hashes[cat.id] = createHash("sha256").update(JSON.stringify(map)).digest("hex");
+    if (!FOCUS.includes(cat.id)) continue;
+    focus[cat.id] = cat.functions.map((f) => {
+      const entry = map!.functions[f.id];
+      const ev = functionEvidence(cat.id, f.id)!;
+      return {
+        id: f.id,
+        contractId: f.contractId,
+        signature: (f as { signature?: string }).signature ?? null,
+        sourcePath: ev.sourcePath,
+        group: evidenceGroup(entry),
+        note: ev.note,
+        sources: ev.sources.flatMap((s) => (s.kind !== "scope" ? [] : [{ firm: s.report.firm, title: s.report.title, file: s.file, weak: s.weak?.reason ?? null, cm: s.codeMatch?.state ?? null, st: s.codeMatch?.statements?.state ?? null }])),
+      };
+    });
+  }
+  const sums = explorerSummaries().protocols.filter((p) => FOCUS.includes(p.id)).map((p) => ({ id: p.id, groups: p.groups }));
+  writeFileSync(out, JSON.stringify({ hashes, focus, sums }, null, 1));
+}, 1_700_000);

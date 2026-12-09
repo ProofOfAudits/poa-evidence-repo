@@ -572,7 +572,7 @@
      "changed": 0
     }
    },
-   "note": "OpenZeppelin OpenZeppelin Contracts Release v5.4 Diff Audit names EIP712.sol in its scope (page:6;section:Scope), reviewed at OpenZeppelin/openzeppelin-contracts@f6fea85717b1. Compared with the reviewed file: same code (only comments, whitespace or pragma differ)."
+   "note": "OpenZeppelin OpenZeppelin Contracts Release v5.4 Diff Audit names EIP712.sol in its scope (page:6;section:Scope), reviewed at OpenZeppelin/openzeppelin-contracts@f6fea85717b1. Compared with the reviewed file: same code (only comments, whitespace or pragma differ). The v5.4 audit is a diff audit: page 5 says commit f6fea857 was compared with e4f7021 (release v5.3). EIP712.sol differs between e4f70216d759 and f6fea85717b1 only in a doc comment (\"@inheritdoc IERC5267\"), so the reviewed diff did not change its code and the report gives no whole-file credit; the credit is withdrawn (creditRulings)."
   },
   {
    "protocolId": "superfluid",
@@ -2065,6 +2065,186 @@
     }
    },
    "note": "Halborn scope (page 10) names this file. Compared with the reviewed file: 68 normalized statement lines differ (162 raw lines)."
+  },
+  {
+   "protocolId": "superfluid",
+   "reportId": "superfluid-oz-v5-0",
+   "sourcePath": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+   "file": "EIP712.sol",
+   "pathBasis": "exact-path",
+   "citation": {
+    "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+    "locator": "page:7;section:Scope Phase 2",
+    "page": 7,
+    "section": "Scope Phase 2",
+    "quote": "EIP712.sol",
+    "quoteSha256": "d6a089da5d3309ca2d90a2a4bac47b3544aaf61961174da4b24a62e5fb64ecc4"
+   },
+   "basis": "scope-list",
+   "contractIds": [
+    "superfluid-clear-macro-forwarder-permit2"
+   ],
+   "contracts": [
+    "EIP712"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+    "repo": "OpenZeppelin/openzeppelin-contracts",
+    "repoPath": "contracts/utils/cryptography/EIP712.sol",
+    "deployedSha256": "c20e0789a53610b2551058e0bd556dcd2caa20a7457348c3c73df037fba88861",
+    "reviewedSha256": "4972885c2553247e7dec183c3e159e89fb4ac5bac4257f9871282edc40a69c59",
+    "changedLines": 22,
+    "statements": {
+     "state": "differs",
+     "changed": 4
+    }
+   },
+   "note": "OpenZeppelin Contracts 5.0 Release Audit names EIP712.sol in its Phase 2 scope (page:7;section:Scope Phase 2), reviewed at OpenZeppelin/openzeppelin-contracts@8fff87558944. Compared with the reviewed file: 4 normalized statement lines differ (22 raw lines): the constant _TYPE_HASH was renamed TYPE_HASH."
+  },
+  {
+   "protocolId": "superfluid",
+   "reportId": "superfluid-trailofbits-2023-12",
+   "sourcePath": "project:/contracts/upgradability/BeaconProxiable.sol",
+   "file": "BeaconProxiable.sol",
+   "pathBasis": "exact-path",
+   "citation": {
+    "documentSha256": "386e2d667de9c0efc2a35fd3c420394c2c663b7c6ed535a0cc7aa151110469be",
+    "locator": "page:10;section:Project Targets",
+    "page": 10,
+    "section": "Project Targets",
+    "quote": "Packages ethereum-contracts (only the GeneralDistributionAgreementV1 and SuperfluidPool contracts, and their dependencies)",
+    "quoteSha256": "fb36fa34701bf62bcd77ea2ef3e47d582abef67862e5a416a22e56ff2e2f4a57"
+   },
+   "basis": "scope-imports",
+   "contractIds": [
+    "superfluid-pool-implementation"
+   ],
+   "contracts": [
+    "BeaconProxiable"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "4ece1a3f4aff8b5a9cbf37118d261023960c0f0f",
+    "repo": "superfluid-org/protocol-monorepo",
+    "repoPath": "packages/ethereum-contracts/contracts/upgradability/BeaconProxiable.sol",
+    "deployedSha256": "ab1144191047eef890927e9a615aae0a2b5a23c5a5cc825c0ce7c740ab252eb1",
+    "reviewedSha256": "1884ca026baad512d7df66d7ec46f32f27561f6805c06205f0919e08cdcc94f6",
+    "changedLines": 4,
+    "statements": {
+     "state": "imports-only",
+     "changed": 2
+    }
+   },
+   "note": "Trail of Bits scope (page 10) covers the GeneralDistributionAgreementV1 and SuperfluidPool contracts \"and their dependencies\" at 4ece1a3f4aff; at that commit SuperfluidPool.sol (line 25: import { BeaconProxiable } from \"../../upgradability/BeaconProxiable.sol\"), so BeaconProxiable.sol is a direct dependency of a named contract. Compared with the reviewed file: same code; only an import line differs (Initializable is imported from ./Initializable.sol instead of @openzeppelin/contracts/proxy/utils/Initializable.sol)."
+  },
+  {
+   "protocolId": "superfluid",
+   "reportId": "superfluid-trailofbits-2023-12",
+   "sourcePath": "project:/contracts/libs/SlotsBitmapLibrary.sol",
+   "file": "SlotsBitmapLibrary.sol",
+   "pathBasis": "exact-path",
+   "citation": {
+    "documentSha256": "386e2d667de9c0efc2a35fd3c420394c2c663b7c6ed535a0cc7aa151110469be",
+    "locator": "page:10;section:Project Targets",
+    "page": 10,
+    "section": "Project Targets",
+    "quote": "Packages ethereum-contracts (only the GeneralDistributionAgreementV1 and SuperfluidPool contracts, and their dependencies)",
+    "quoteSha256": "fb36fa34701bf62bcd77ea2ef3e47d582abef67862e5a416a22e56ff2e2f4a57"
+   },
+   "basis": "scope-imports",
+   "contractIds": [
+    "superfluid-slots-bitmap-library"
+   ],
+   "contracts": [
+    "SlotsBitmapLibrary"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "4ece1a3f4aff8b5a9cbf37118d261023960c0f0f",
+    "repo": "superfluid-org/protocol-monorepo",
+    "repoPath": "packages/ethereum-contracts/contracts/libs/SlotsBitmapLibrary.sol",
+    "deployedSha256": "70159a2b3909a853ec69166e0b7360e0b2b4fc30a7ebd285dc32aad4913b851a",
+    "reviewedSha256": "b629832a5ef9dfbd8e56e4ca9d47f938d0468019d2fe50a825e8f1725057415a",
+    "changedLines": 69,
+    "statements": {
+     "state": "differs",
+     "changed": 34
+    }
+   },
+   "note": "Trail of Bits scope (page 10) covers the GeneralDistributionAgreementV1 and SuperfluidPool contracts \"and their dependencies\" at 4ece1a3f4aff; at that commit GeneralDistributionAgreementV1.sol (line 29: import { SlotsBitmapLibrary } from \"../../libs/SlotsBitmapLibrary.sol\"), so SlotsBitmapLibrary.sol is a direct dependency of a named contract. Compared with the reviewed file: 34 normalized statement lines differ (69 raw lines)."
+  },
+  {
+   "protocolId": "superfluid",
+   "reportId": "superfluid-trailofbits-2023-12",
+   "sourcePath": "project:/contracts/interfaces/agreements/gdav1/IGeneralDistributionAgreementV1.sol",
+   "file": "IGeneralDistributionAgreementV1.sol",
+   "pathBasis": "exact-path",
+   "citation": {
+    "documentSha256": "386e2d667de9c0efc2a35fd3c420394c2c663b7c6ed535a0cc7aa151110469be",
+    "locator": "page:10;section:Project Targets",
+    "page": 10,
+    "section": "Project Targets",
+    "quote": "Packages ethereum-contracts (only the GeneralDistributionAgreementV1 and SuperfluidPool contracts, and their dependencies)",
+    "quoteSha256": "fb36fa34701bf62bcd77ea2ef3e47d582abef67862e5a416a22e56ff2e2f4a57"
+   },
+   "basis": "scope-imports",
+   "contractIds": [
+    "superfluid-gda-implementation"
+   ],
+   "contracts": [
+    "IGeneralDistributionAgreementV1"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "4ece1a3f4aff8b5a9cbf37118d261023960c0f0f",
+    "repo": "superfluid-org/protocol-monorepo",
+    "repoPath": "packages/ethereum-contracts/contracts/interfaces/agreements/gdav1/IGeneralDistributionAgreementV1.sol",
+    "deployedSha256": "f07dbd524d704aa7a595bbb711c3c48ab14de9494f06e3783e2b6d46d0c9a854",
+    "reviewedSha256": "ecbc502bab10f6d37267e4cc00c1680667acce0e5675d75c04ebf177aae835dc",
+    "changedLines": 99,
+    "statements": {
+     "state": "differs",
+     "changed": 58
+    }
+   },
+   "note": "Trail of Bits scope (page 10) covers the GeneralDistributionAgreementV1 and SuperfluidPool contracts \"and their dependencies\" at 4ece1a3f4aff; at that commit GeneralDistributionAgreementV1.sol (lines 20-23: import { IGeneralDistributionAgreementV1, PoolConfig } from \"../../interfaces/agreements/gdav1/IGeneralDistributionAgreementV1.sol\"), so IGeneralDistributionAgreementV1.sol is a direct dependency of a named contract. Compared with the reviewed file: 58 normalized statement lines differ (99 raw lines)."
+  },
+  {
+   "protocolId": "superfluid",
+   "reportId": "superfluid-peckshield-2021-01",
+   "sourcePath": "contracts/superfluid/FullUpgradeableSuperTokenProxy.sol",
+   "file": "protocol-monorepo",
+   "pathBasis": "exact-path",
+   "citation": {
+    "documentSha256": "17840400c68dda731e48341241febba652c50deab2478a0489deae289f7fdd51",
+    "locator": "page:5;section:Scope",
+    "page": 5,
+    "section": "Scope",
+    "quote": "\u2022 https://github.com/superfluid-finance/protocol-monorepo (e31d135)",
+    "quoteSha256": "217ddb555259f35fe3285a727807e3a4bdcea11c827d192b926e4182b5880d37"
+   },
+   "basis": "renamed-file",
+   "contractIds": [
+    "superfluid-full-upgradable-supertoken-proxy"
+   ],
+   "contracts": [
+    "FullUpgradableSuperTokenProxy"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "e31d135a937211fb175b70a89744d374abdc0577",
+    "repo": "superfluid-org/protocol-monorepo",
+    "repoPath": "packages/ethereum-contracts/contracts/tokens/FullUpgradableSuperTokenProxy.sol",
+    "deployedSha256": "31b166b0f010f29b58339c964cebb966ac52ee38ad1cffb00fd09413a1f1ce5d",
+    "reviewedSha256": "01843c5dfb9fcb96dd882f310c8fd27ba7d6846eb8a5d79a70c70ef5112e5c27",
+    "changedLines": 35,
+    "statements": {
+     "state": "differs",
+     "changed": 17
+    }
+   },
+   "note": "PeckShield scope (page 5) names the repository at commit e31d135. The FullUpgradableSuperTokenProxy contract is held there at packages/ethereum-contracts/contracts/tokens/FullUpgradableSuperTokenProxy.sol; the deployed source holds it at contracts/superfluid/FullUpgradeableSuperTokenProxy.sol (file moved and renamed). Compared with the reviewed file: 17 normalized statement lines differ (35 raw lines), e.g. the require messages became custom errors / an assert."
   }
  ],
  "creditRulings": [
@@ -2569,6 +2749,60 @@
    "ruling": "weak",
    "reason": "earlier-version",
    "note": "The report reviewed an earlier version of this file at 2fb0afd71147; the deployed file differs after normalization."
+  },
+  {
+   "protocolId": "superfluid",
+   "documentSha256": "7bd915d77258f17a3d098eadf703294c8ee49955bc4f27d6cc3d1da5389c6289",
+   "sourcePath": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+   "contractIds": [
+    "superfluid-clear-macro-forwarder-permit2"
+   ],
+   "ruling": "withdrawn",
+   "note": "OpenZeppelin v5.4 is a diff audit against v5.3 (page 5: compared with commit e4f7021). EIP712.sol changed between e4f70216d759 and f6fea85717b1 only in a doc comment, so the audited diff did not touch its code; the report gives no whole-file credit."
+  },
+  {
+   "protocolId": "superfluid",
+   "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+   "sourcePath": "lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+   "contractIds": [
+    "superfluid-clear-macro-forwarder-permit2"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed an earlier version of this file at 8fff87558944; the deployed file differs after normalization (_TYPE_HASH renamed TYPE_HASH)."
+  },
+  {
+   "protocolId": "superfluid",
+   "documentSha256": "386e2d667de9c0efc2a35fd3c420394c2c663b7c6ed535a0cc7aa151110469be",
+   "sourcePath": "project:/contracts/libs/SlotsBitmapLibrary.sol",
+   "contractIds": [
+    "superfluid-slots-bitmap-library"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed an earlier version of this file at 4ece1a3f4aff; the deployed file differs after normalization."
+  },
+  {
+   "protocolId": "superfluid",
+   "documentSha256": "386e2d667de9c0efc2a35fd3c420394c2c663b7c6ed535a0cc7aa151110469be",
+   "sourcePath": "project:/contracts/interfaces/agreements/gdav1/IGeneralDistributionAgreementV1.sol",
+   "contractIds": [
+    "superfluid-gda-implementation"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed an earlier version of this file at 4ece1a3f4aff; the deployed file differs after normalization."
+  },
+  {
+   "protocolId": "superfluid",
+   "documentSha256": "17840400c68dda731e48341241febba652c50deab2478a0489deae289f7fdd51",
+   "sourcePath": "contracts/superfluid/FullUpgradeableSuperTokenProxy.sol",
+   "contractIds": [
+    "superfluid-full-upgradable-supertoken-proxy"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed an earlier version of this contract at e31d135a9372 (packages/ethereum-contracts/contracts/tokens/FullUpgradableSuperTokenProxy.sol); the deployed file is moved and differs after normalization."
   }
  ]
 }
