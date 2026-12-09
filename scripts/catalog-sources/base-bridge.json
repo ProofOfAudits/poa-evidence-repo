@@ -1,0 +1,323 @@
+{
+  "id": "base-bridge",
+  "name": "Base Bridge (Ethereum L1 contracts)",
+  "version": "Base's Ethereum mainnet L1 contracts (OP Stack bridge, portal, system config and proof system) at block 26,392,435",
+  "deploymentSource": "https://docs.base.org/base-chain/network-information/base-contracts (L1 Contract Addresses, Ethereum Mainnet table, 22 addresses; page read 2026-12-09 as https://docs.base.org/base-chain/network-information/base-contracts.md, 16,960 bytes, sha256 b25f067db1498a74532ff2df3308cdeaff101295c4eac2e823fe337a230b348e)",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-base-bridge-2026-12-09.json",
+  "storeRuntime": "hash",
+  "reportSummary": "reports/base-bridge-cantina-2026-03.summary.json",
+  "reportBindingPath": "(?!)",
+  "catalogReportContracts": [],
+  "contracts": [
+    {
+      "key": "base-address-manager",
+      "address": "0x8EfB6B5c4767B09Dc9AA6Af4eAA89F749522BaE2",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "base-aggregate-verifier",
+      "address": "0xc08b8fFAF04Abb1d7013B74a0E57Eccbd7fa5A70",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "Dispute game template for game type 621: DisputeGameFactory.gameImpls(621) names it at the pinned block. Each game is a clone that forwards calls to this template with its own immutable arguments."
+    },
+    {
+      "key": "base-anchor-state-registry",
+      "address": "0x909f6cf47ed12f010A796527f562bFc26C7F4E72",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-anchor-state-registry-implementation"
+    },
+    {
+      "key": "base-anchor-state-registry-implementation",
+      "address": "0x4483f964f6711cb55f633820ed174e780369b99d",
+      "role": "implementation",
+      "storage": "base-anchor-state-registry"
+    },
+    {
+      "key": "base-cert-manager",
+      "address": "0x7227d8C477CD0A9EC1446A19b1FCf940Ba3Fba17",
+      "role": "direct contract",
+      "storage": "self",
+      "sourceRegistry": "blockscout",
+      "blockscoutShape": "bytecode-db"
+    },
+    {
+      "key": "base-delayed-weth",
+      "address": "0xd0D07924AdD740a87e41Ca8A0d4CBBf6b074EF71",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-delayed-weth-implementation"
+    },
+    {
+      "key": "base-delayed-weth-implementation",
+      "address": "0x437c42d7927fe396e54da837d6ac57756cd868e3",
+      "role": "implementation",
+      "storage": "base-delayed-weth"
+    },
+    {
+      "key": "base-dispute-game-factory",
+      "address": "0x43edB88C4B80fDD2AdFF2412A7BebF9dF42cB40e",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-dispute-game-factory-implementation"
+    },
+    {
+      "key": "base-dispute-game-factory-implementation",
+      "address": "0x94eab8f73fd83407d26c006d159923760d483029",
+      "role": "implementation",
+      "storage": "base-dispute-game-factory"
+    },
+    {
+      "key": "base-l1-cross-domain-messenger",
+      "address": "0x866E82a600A1414e583f7F13623F1aC5d58b0Afa",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "ResolvedDelegateProxy: it delegates every call to AddressManager.getAddress(\"OVM_L1CrossDomainMessenger\"), which names the L1CrossDomainMessenger implementation at the pinned block (extra read)."
+    },
+    {
+      "key": "base-l1-cross-domain-messenger-implementation",
+      "address": "0xb686f13aff1e427a1f993f29ab0f2e7383729fe0",
+      "role": "direct contract",
+      "storage": "base-l1-cross-domain-messenger",
+      "deploymentNote": "Not listed by address: AddressManager.getAddress(\"OVM_L1CrossDomainMessenger\") names it at the pinned block, and the listed L1CrossDomainMessenger ResolvedDelegateProxy delegates to it.",
+      "addressRead": {
+        "contract": "base-address-manager",
+        "method": "getAddress",
+        "args": [
+          "OVM_L1CrossDomainMessenger"
+        ]
+      }
+    },
+    {
+      "key": "base-l1-erc721-bridge",
+      "address": "0x608d94945A64503E642E6370Ec598e519a2C1E53",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-l1-erc721-bridge-implementation"
+    },
+    {
+      "key": "base-l1-erc721-bridge-implementation",
+      "address": "0x74f1ac50eb0be98853805d381c884f5f9abdecf9",
+      "role": "implementation",
+      "storage": "base-l1-erc721-bridge",
+      "sourceRegistry": "blockscout",
+      "blockscoutShape": "bytecode-db"
+    },
+    {
+      "key": "base-l1-standard-bridge",
+      "address": "0x3154Cf16ccdb4C6d922629664174b904d80F2C35",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-l1-standard-bridge-implementation",
+      "routingNote": "L1ChugSplashProxy: the implementation is kept in the EIP-1967 implementation slot."
+    },
+    {
+      "key": "base-l1-standard-bridge-implementation",
+      "address": "0x61525eaacddb97d9184afc205827e6a4fd0bf62a",
+      "role": "implementation",
+      "storage": "base-l1-standard-bridge"
+    },
+    {
+      "key": "base-nitro-validator",
+      "address": "0x47C1ab20fac92c789d9e5708D06641c79b03C460",
+      "role": "direct contract",
+      "storage": "self",
+      "sourceRegistry": "blockscout",
+      "blockscoutShape": "bytecode-db"
+    },
+    {
+      "key": "base-optimism-mintable-erc20-factory",
+      "address": "0x05cc379EBD9B30BbA19C6fA282AB29218EC61D84",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-optimism-mintable-erc20-factory-implementation"
+    },
+    {
+      "key": "base-optimism-mintable-erc20-factory-implementation",
+      "address": "0x8ee6fb13c6c9a7e401531168e196fbf8b05ceabb",
+      "role": "implementation",
+      "storage": "base-optimism-mintable-erc20-factory",
+      "sourceRegistry": "blockscout",
+      "blockscoutShape": "bytecode-db"
+    },
+    {
+      "key": "base-optimism-portal",
+      "address": "0x49048044D57e1C92A77f79988d21Fa8fAF74E97e",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-optimism-portal-implementation"
+    },
+    {
+      "key": "base-optimism-portal-implementation",
+      "address": "0x03863ab7f64b733cff85c8ff44a86601c568ca70",
+      "role": "implementation",
+      "storage": "base-optimism-portal"
+    },
+    {
+      "key": "base-p384-verifier",
+      "address": "0xe0aa6868e14300355001130C6DC29f2f4467D86c",
+      "role": "direct contract",
+      "storage": "self",
+      "sourceRegistry": "blockscout",
+      "blockscoutShape": "bytecode-db"
+    },
+    {
+      "key": "base-protocol-versions",
+      "address": "0x7480Afc8D99a5c645c247dB5A1e4a4f440e6e095",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-protocol-versions-implementation",
+      "sourceRegistry": "blockscout",
+      "blockscoutShape": "bytecode-db"
+    },
+    {
+      "key": "base-protocol-versions-implementation",
+      "address": "0xe01af68e2cb6c4335b17279393e0d60f6f0406f2",
+      "role": "implementation",
+      "storage": "base-protocol-versions",
+      "sourceRegistry": "blockscout",
+      "blockscoutShape": "bytecode-db"
+    },
+    {
+      "key": "base-proxy-admin",
+      "address": "0x0475cBCAebd9CE8AfA5025828d5b98DFb67E059E",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "base-risc-zero-set-verifier",
+      "address": "0x5005aBa3DFf7C940fcc1e48DccCAD611a80eEB85",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "base-risc-zero-verifier-router",
+      "address": "0x8EaB2D97Dfce405A1692a21b3ff3A172d593D319",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "base-system-config",
+      "address": "0x73a79Fab69143498Ed3712e519A88a918e1f4072",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-system-config-implementation"
+    },
+    {
+      "key": "base-system-config-implementation",
+      "address": "0x56ca4f4f5ba9b42d360b48429e8c4a60c5a0795d",
+      "role": "implementation",
+      "storage": "base-system-config"
+    },
+    {
+      "key": "base-system-dictator",
+      "address": "0x1fE3fdd1F0193Dd657C0a9AAC37314D6B479E557",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-system-dictator-implementation"
+    },
+    {
+      "key": "base-system-dictator-implementation",
+      "address": "0xb85fe401c98aa0d464c8f6bed4778ed61f2152b7",
+      "role": "implementation",
+      "storage": "base-system-dictator"
+    },
+    {
+      "key": "base-tee-prover-registry",
+      "address": "0x1af2A7E537DE2eE795DE5B8BfbB1Ad0DD513A5aA",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-tee-prover-registry-implementation"
+    },
+    {
+      "key": "base-tee-prover-registry-implementation",
+      "address": "0x1d8728cabc8bc022005dd08d02a749b8a32af440",
+      "role": "implementation",
+      "storage": "base-tee-prover-registry"
+    },
+    {
+      "key": "base-tee-verifier",
+      "address": "0x1FbA0C57b07Af804A9717e51dec9CC27FBC12228",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "base-zk-verifier",
+      "address": "0xB88D95bDf6972508942d184866890c1834219B75",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "base-superchain-config",
+      "address": "0xb535ff7f118260a952ce65e7ff41b1743de8ee6c",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "base-superchain-config-implementation",
+      "deploymentNote": "Not on the Base contracts page: SystemConfig.superchainConfig() names it at the pinned block (extra read). OptimismPortal2 and SystemConfig read its pause state.",
+      "addressRead": {
+        "contract": "base-system-config",
+        "abiKey": "base-system-config-implementation",
+        "method": "superchainConfig"
+      }
+    },
+    {
+      "key": "base-superchain-config-implementation",
+      "address": "0xc4ceeb264fa35a022e470acc3c6a522308f3ec02",
+      "role": "implementation",
+      "storage": "base-superchain-config"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "base-address-manager",
+      "method": "getAddress",
+      "args": [
+        "OVM_L1CrossDomainMessenger"
+      ],
+      "expectKey": "base-l1-cross-domain-messenger-implementation",
+      "note": "The L1CrossDomainMessenger ResolvedDelegateProxy delegates to this AddressManager entry"
+    },
+    {
+      "kind": "call",
+      "contract": "base-dispute-game-factory",
+      "abiKey": "base-dispute-game-factory-implementation",
+      "method": "gameImpls",
+      "args": [
+        621
+      ],
+      "expectKey": "base-aggregate-verifier",
+      "note": "DisputeGameFactory.gameImpls(621) names the AggregateVerifier template"
+    },
+    {
+      "kind": "call",
+      "contract": "base-optimism-portal",
+      "abiKey": "base-optimism-portal-implementation",
+      "method": "superchainConfig",
+      "expectKey": "base-superchain-config",
+      "note": "OptimismPortal2.superchainConfig() names the SuperchainConfig proxy"
+    }
+  ],
+  "notIncluded": [],
+  "limitations": [
+    "The version boundary is the 22 Ethereum mainnet addresses of the Base contracts page, the implementations their proxies name at the pinned block, and the SuperchainConfig proxy and implementation that SystemConfig and OptimismPortal2 read.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}

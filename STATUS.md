@@ -1,27 +1,10 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-# #65 Sablier Lockup
+# #74 Base Bridge: status (in progress, 2026-12-09)
 
-Ethereum mainnet block 26,392,435.
+Catalog build `base-bridge` is in `data/catalog` (36 contracts, 576 callables, snapshot block 26,392,435).
+`npm run manifest`, `npm run check` and `npm run verify` pass.
 
-The current checkpoint has 86 evidence-backed callable statuses. The local per-function checkpoint passed all four status checkers. Packaging and review in this repository are pending.
+Official list: https://docs.base.org/base-chain/network-information/base-contracts, "L1 Contract Addresses / Ethereum Mainnet"
+(22 addresses), read 2026-12-09 (markdown export 16,960 bytes, sha256 b25f067d…b348e).
 
-The canonical catalog, verified Solidity source, pinned deployment receipts, and report bindings for Sablier Lockup are packaged in this branch. The local Part 2 run validated the four audit statuses at each callable. Keep this draft open for the independent release review.
-=======
-# #69 UMA Optimistic Oracle V3
-
-Ethereum mainnet block 26,392,435.
-
-The current checkpoint has 26 evidence-backed callable statuses. The local per-function checkpoint passed all four status checkers. Packaging and review in this repository are pending.
-
-The canonical catalog, verified Solidity source, pinned deployment receipts, and report bindings for UMA Optimistic Oracle V3 are packaged in this branch. The local Part 2 run validated the four audit statuses at each callable. Keep this draft open for the independent release review.
->>>>>>> origin/protocol/69-uma-oov3
-=======
-# #70 Angle Transmuter
-
-Ethereum mainnet block 26,392,435.
-
-The current checkpoint has 112 evidence-backed callable statuses. The local per-function checkpoint passed all four status checkers. Packaging and review in this repository are pending.
-
-The canonical catalog, verified Solidity source, pinned deployment receipts, and report bindings for Angle Transmuter are packaged in this branch. The local Part 2 run validated the four audit statuses at each callable. Keep this draft open for the independent release review.
->>>>>>> origin/protocol/70-angletransmuter
+Open: the four-status evidence files (`data/supplements/full-version-base-bridge*.v1.json`) and the site check.
+See drafts/74-base-bridge/STATUS.md for the earlier draft work.
