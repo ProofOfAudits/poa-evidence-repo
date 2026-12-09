@@ -1,0 +1,113 @@
+{
+  "id": "usdt0",
+  "name": "USDT0",
+  "version": "USDT0 and IOTA Lockbox \u00b7 Ethereum OFT Adapter deployment",
+  "deploymentSource": "https://docs.usdt0.to/technical-documentation/deployments",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-usdt0-2026-12-08.json",
+  "reportSummary": "reports/usdt0-hexens-2024-11.summary.json",
+  "contracts": [
+    {
+      "key": "usdt0-oft-adapter",
+      "address": "0x6c96de32cea08842dcc4058c14d3aaad7fa41dee",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "OFT Adapter checked on Ethereum mainnet at block 26,392,435.",
+      "proxyOf": "usdt0-oft-adapter-implementation",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "usdt0-oft-adapter-proxy-admin",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "usdt0-oft-adapter-iota-lockbox",
+      "address": "0xaef027f94008430bf4fc27ffabb49ea6f1dd3414",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "OFT Adapter (IOTA Lockbox) checked on Ethereum mainnet at block 26,392,435.",
+      "proxyOf": "usdt0-oft-adapter-iota-lockbox-implementation",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "usdt0-oft-adapter-iota-lockbox-proxy-admin",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "usdt0-oft-adapter-implementation",
+      "address": "0xcd979b10a55fcdac23ec785ce3066c6ef8a479a4",
+      "role": "implementation",
+      "storage": "usdt0-oft-adapter",
+      "compilationTarget": "contracts/OAdapterUpgradeable.sol:OAdapterUpgradeable",
+      "deploymentNote": "OFT Adapter implementation checked on Ethereum mainnet at block 26,392,435."
+    },
+    {
+      "key": "usdt0-oft-adapter-iota-lockbox-implementation",
+      "address": "0x1ab288f49e18884b3a5358f4079ca0f40b891d99",
+      "role": "implementation",
+      "storage": "usdt0-oft-adapter-iota-lockbox",
+      "compilationTarget": "contracts/OAdapterUpgradeable.sol:OAdapterUpgradeable",
+      "deploymentNote": "OFT Adapter (IOTA Lockbox) implementation checked on Ethereum mainnet at block 26,392,435."
+    },
+    {
+      "key": "usdt0-oft-adapter-proxy-admin",
+      "address": "0x4de7096b2131e84fd6b2042ad8cd9b4e43f728fc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "OFT Adapter proxy admin checked on Ethereum mainnet at block 26,392,435."
+    },
+    {
+      "key": "usdt0-oft-adapter-iota-lockbox-proxy-admin",
+      "address": "0xa7d54c767364fff0e31199dd65f0a4243054ae52",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "OFT Adapter (IOTA Lockbox) proxy admin checked on Ethereum mainnet at block 26,392,435."
+    },
+    {
+      "key": "usdt0-owner-safe",
+      "address": "0x4dff9b5b0143e642a3f63a5bcf2d1c328e600bf8",
+      "role": "proxy class",
+      "storage": "self",
+      "compilationTarget": "contracts/proxies/SafeProxy.sol:SafeProxy",
+      "deploymentNote": "Pinned Safe used by both USDT0 adapter deployments.",
+      "proxyOf": "usdt0-owner-safe-singleton",
+      "proxyKind": "safe-singleton-slot0"
+    },
+    {
+      "key": "usdt0-owner-safe-singleton",
+      "address": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+      "role": "implementation",
+      "storage": "usdt0-owner-safe",
+      "compilationTarget": "contracts/Safe.sol:Safe",
+      "deploymentNote": "Pinned Safe singleton used by both USDT0 adapter deployments."
+    }
+  ],
+  "limitations": [
+    "Ethereum mainnet only, at block 26,392,435: the two USDT0 OFT adapters (main and IOTA Lockbox), their implementations and proxy administrators, and the Safe that owns both adapters with its singleton.",
+    "Each adapter proxy is bound to its implementation and proxy administrator through the pinned EIP-1967 slots; the Safe proxy is bound to its singleton through storage slot 0."
+  ],
+  "notIncluded": [
+    {
+      "item": "Tether USD token and LayerZero V2 endpoint",
+      "reason": "Public external contracts used by the adapters. Catalog scope is the USDT0 Ethereum adapters and their governance."
+    },
+    {
+      "item": "USDT0 deployments on the other networks of the deployments page (Arbitrum One, Berachain, Ink, Optimism, IOTA and others)",
+      "reason": "Not on Ethereum mainnet; the catalog is pinned to Ethereum block 26,392,435."
+    },
+    {
+      "item": "XAUT0 and USAT deployments listed on the same deployments page",
+      "reason": "Separate tokens with their own OFT contracts; this catalog covers USDT0 only."
+    }
+  ]
+}
