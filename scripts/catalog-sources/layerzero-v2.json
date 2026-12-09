@@ -1,0 +1,839 @@
+{
+ "id": "layerzero-v2",
+ "name": "LayerZero V2 (EndpointV2 stack)",
+ "version": "Ethereum EndpointV2, message libraries, workers and default DVNs at block 26,392,435",
+ "deploymentSource": "https://registry.npmjs.org/@layerzerolabs/lz-evm-sdk-v2/-/lz-evm-sdk-v2-3.1.21.tgz (package/deployments/ethereum-mainnet/, sha256 d2ea47aa0ca6b826da1b4b9f0db034f8ab7a521038888d4efb98b0202255ddf7, published 2026-11-04) and https://metadata.layerzero-api.com/v1/metadata/deployments (ethereum-mainnet, fetched 2026-12-09)",
+ "evidenceMode": "full",
+ "pinnedExtension": "pinned-state-layerzero-v2-2026-12-09.json",
+ "storeRuntime": "hash",
+ "reportBindingPath": "(?!)",
+ "reportSummary": "reports/layerzero-v2-zellic-2023-12.summary.json",
+ "contracts": [
+  {
+   "key": "layerzero-v2-endpoint",
+   "address": "0x1a44076050125825900e736c501f859c50fe728c",
+   "role": "direct contract",
+   "storage": "self",
+   "compilationTarget": "contracts/EndpointV2.sol:EndpointV2",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/EndpointV2.json (endpointV2 in the LayerZero metadata API, ethereum-mainnet)"
+  },
+  {
+   "key": "layerzero-v2-send-uln302",
+   "address": "0xbb2ea70c9e858123480642cf96acbcce1372dce1",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/SendUln302.json; registered on the endpoint (getRegisteredLibraries)"
+  },
+  {
+   "key": "layerzero-v2-receive-uln302",
+   "address": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/ReceiveUln302.json; registered on the endpoint (getRegisteredLibraries)"
+  },
+  {
+   "key": "layerzero-v2-read-lib1002",
+   "address": "0x74f55bc2a79a27a0bf1d1a35db5d0fc36b9fdb9d",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/ReadLib1002.json; registered on the endpoint (getRegisteredLibraries)"
+  },
+  {
+   "key": "layerzero-v2-blocked-message-lib",
+   "address": "0x1ccbf0db9c192d969de57e25b3ff09a25bb1d862",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/BlockedMessageLib.json; registered on the endpoint (getRegisteredLibraries)"
+  },
+  {
+   "key": "layerzero-v2-dead-dvn",
+   "address": "0x747c741496a507e4b404b50463e691a8d692f6ac",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/DeadDVN.json; named by default ULN configurations of 108 pathways"
+  },
+  {
+   "key": "layerzero-v2-treasury",
+   "address": "0x5ebb3f2feaa15271101a927869b3a56837e73056",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/Treasury.json; SendUln302.treasury() at the pinned block"
+  },
+  {
+   "key": "layerzero-v2-endpoint-view",
+   "address": "0x8fafc84caea1cef8475cb5cb344658d160c9ce0b",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "layerzero-v2-endpoint-view-implementation",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "layerzero-v2-default-proxy-admin",
+     "note": "EIP-1967 admin slot"
+    }
+   ],
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/EndpointV2View_Proxy.json"
+  },
+  {
+   "key": "layerzero-v2-endpoint-view-implementation",
+   "address": "0x175bfec21a4949c339d1b9b621ad325d9892888f",
+   "role": "implementation",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/EndpointV2View_Implementation.json"
+  },
+  {
+   "key": "layerzero-v2-default-proxy-admin",
+   "address": "0x87d8ee0bae7d352bc05c90b2d3fa3467d6c2357b",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/DefaultProxyAdmin.json; EIP-1967 admin of the EndpointV2View proxy"
+  },
+  {
+   "key": "layerzero-v2-executor",
+   "address": "0x173272739bd7aa6e4e214714048a9fe699453059",
+   "role": "direct contract",
+   "storage": "self",
+   "slotReads": [
+    {
+     "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+     "expect": "0x1ed8e51e8ab2a00b2805aecf2c6ac0bb6521eae0",
+     "note": "EIP-1967 implementation slot. The implementation 0x1ed8e51e\u2026 has no Sourcify or Blockscout verified source, so it is not in this build (notIncluded); only the proxy's own code is catalogued."
+    },
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "layerzero-v2-executor-proxy-admin",
+     "note": "EIP-1967 admin slot"
+    }
+   ],
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/Executor_Proxy.json (executor in the LayerZero metadata API); default executor of 179 send pathways"
+  },
+  {
+   "key": "layerzero-v2-executor-proxy-admin",
+   "address": "0xa36797ba947b378aefe5f726cd87766cd3c25ee3",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/ExecutorProxyAdmin.json; EIP-1967 admin of the Executor, LzExecutor and ReceiveUln302View proxies"
+  },
+  {
+   "key": "layerzero-v2-lz-executor",
+   "address": "0xbf2e102fb382d6ec52823c8f81a45e9caa951320",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "layerzero-v2-lz-executor-implementation",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "layerzero-v2-executor-proxy-admin",
+     "note": "EIP-1967 admin slot"
+    }
+   ],
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/LzExecutor_Proxy.json"
+  },
+  {
+   "key": "layerzero-v2-lz-executor-implementation",
+   "address": "0x0ab536262d4d44b0ec1fc7bf4e6dec4b4557ad21",
+   "role": "implementation",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/LzExecutor_Implementation.json"
+  },
+  {
+   "key": "layerzero-v2-price-feed",
+   "address": "0xc03f31fd86a9077785b7bcf6598ce3598fa91113",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "layerzero-v2-price-feed-implementation",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expect": "0x9bfac7947fc1b64aa9f12b24ecd519daecef3ba5",
+     "note": "EIP-1967 admin slot: PriceFeedProxyAdmin, not in this build (no verified source)"
+    }
+   ],
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/PriceFeed_Proxy.json; Executor.priceFeed() and every included DVN's priceFeed() at the pinned block"
+  },
+  {
+   "key": "layerzero-v2-price-feed-implementation",
+   "address": "0x319ae539b5ba554b09a46791cdb88b10e4d8f627",
+   "role": "implementation",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/PriceFeed_Implementation.json"
+  },
+  {
+   "key": "layerzero-v2-dvn",
+   "address": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+   "role": "deployment class",
+   "storage": "self",
+   "sameSource": [
+    {
+     "address": "0x380275805876ff19055ea900cdb2b46a94ecf20d"
+    },
+    {
+     "address": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5"
+    }
+   ],
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/DVN.json (LayerZero Labs DVN); also DVNHorizen.json and DVNNethermind.json. Named by default ULN configurations (54, 50 and 50 send/receive pathways)"
+  },
+  {
+   "key": "layerzero-v2-dvn-read-capable",
+   "address": "0xdb979d0a36af0525afa60fc265b1525505c55d79",
+   "role": "deployment class",
+   "storage": "self",
+   "sameSource": [
+    {
+     "address": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd"
+    },
+    {
+     "address": "0xf4064220871e3b94ca6ab3b0cee8e29178bf47de"
+    }
+   ],
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/(metadata API dvns: LayerZero Labs lzRead DVN). Same source as the Canary DVN 0xa4fe5a5b\u2026 (42 default pathways) and the Twinstake lzRead DVN 0xf4064220\u2026; 0xdb979d0a\u2026 and 0xf4064220\u2026 are the default lzRead DVNs of ReadLib1002 channel 4294967295"
+  },
+  {
+   "key": "layerzero-v2-verifier-network",
+   "address": "0xd56e4eab23cb81f43168f9f45211eb027b9ac7cc",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/DVNGCDA.json (Google Cloud DVN, VerifierNetwork); named by the default ULN configuration of eid 30112"
+  },
+  {
+   "key": "layerzero-v2-dvn-fee-lib",
+   "address": "0xb3e790273f0a89e53d2c20dd4dfe82aa00bbf91b",
+   "role": "deployment class",
+   "storage": "self",
+   "sameSource": [
+    {
+     "address": "0x9e930731cb4a6bf7ecc11f695a295c60bdd212eb"
+    },
+    {
+     "address": "0xa7b5189bca84cd304d8553977c7c614329750d99"
+    }
+   ],
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/DVNFeeLib.json; also DVNFeeLibHorizen.json and DVNFeeLibNethermind.json. workerFeeLib() of the three DVN deployments at the pinned block"
+  },
+  {
+   "key": "layerzero-v2-verifier-fee-lib",
+   "address": "0xdea04ef31c4b4fdf31cb58923f37869739280d49",
+   "role": "direct contract",
+   "storage": "self",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/DVNFeeLibGCDA.json; workerFeeLib() of the Google Cloud DVN at the pinned block"
+  },
+  {
+   "key": "layerzero-v2-receive-uln302-view",
+   "address": "0xcc0de82d7d520d8d5897d23cf961867bc16fd346",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "layerzero-v2-receive-uln302-view-implementation",
+   "slotReads": [
+    {
+     "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+     "expectKey": "layerzero-v2-executor-proxy-admin",
+     "note": "EIP-1967 admin slot"
+    }
+   ],
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/ReceiveUln302View_Proxy.json"
+  },
+  {
+   "key": "layerzero-v2-receive-uln302-view-implementation",
+   "address": "0x4a59d3e5994abd5705b63892e1cf2301720d321c",
+   "role": "implementation",
+   "storage": "self",
+   "sourceRegistry": "blockscout",
+   "deploymentNote": "@layerzerolabs/lz-evm-sdk-v2@3.1.21 package/deployments/ethereum-mainnet/ReceiveUln302View_Implementation.json; Sourcify has no match, Blockscout holds a full verification"
+  }
+ ],
+ "extraReads": [
+  {
+   "kind": "call",
+   "contract": "layerzero-v2-send-uln302",
+   "abiKey": "layerzero-v2-send-uln302",
+   "method": "treasury",
+   "expectKey": "layerzero-v2-treasury"
+  },
+  {
+   "kind": "call",
+   "contract": "layerzero-v2-dvn",
+   "abiKey": "layerzero-v2-dvn",
+   "method": "priceFeed",
+   "expectKey": "layerzero-v2-price-feed"
+  },
+  {
+   "kind": "call",
+   "contract": "layerzero-v2-dvn",
+   "abiKey": "layerzero-v2-dvn",
+   "method": "workerFeeLib",
+   "expectKey": "layerzero-v2-dvn-fee-lib"
+  },
+  {
+   "kind": "call",
+   "contract": "layerzero-v2-verifier-network",
+   "abiKey": "layerzero-v2-verifier-network",
+   "method": "workerFeeLib",
+   "expectKey": "layerzero-v2-verifier-fee-lib"
+  },
+  {
+   "kind": "call",
+   "contract": "layerzero-v2-lz-executor",
+   "abiKey": "layerzero-v2-lz-executor-implementation",
+   "method": "endpoint",
+   "expectKey": "layerzero-v2-endpoint"
+  }
+ ],
+ "notIncluded": [
+  {
+   "item": "AxelarDVNAdapter 0xce5b47fa5139fc5f3c8c5f4c278ad5f56a7b2016",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "AxelarDVNAdapterFeeLib, AxelarDVNAdapterFeeLib_Proxy 0xbec6f0034cb9055b68dc5f02873b45841ab56af7",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "AxelarDVNAdapterFeeLib_Implementation 0x69c3a3ab492933e029f9d4658bfe326bb4d4805f",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "CCIPDVNAdapter 0x771d10d0c86e26ea8d3b778ad4d31b30533b9cbf",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "CCIPDVNAdapterFeeLib, CCIPDVNAdapterFeeLib_Proxy 0x26bc65d3cc2f034f5277335ee607ea7e16e0e61e",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "CCIPDVNAdapterFeeLib_Implementation 0x1c3f273491759de2f5f143f302d6885d33c06eaf",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN01Node 0x58dff8622759ea75910a08dba5d060579271dcd7",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNABDB 0x7e65bdd15c8db8995f80abf0d6593b57dc8be437",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNAnimoca 0x395b14700812cccc38b8e64f0a06ce2045fe9ba3",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNBCW 0xe552485d02edd3067fe7fcbd4dd56bb1d3a998d2",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNBlockdaemon 0xb19a9370d404308040a9760678c8ca28affbbb76",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNBlockhunters 0x6e70fcdc42d3d63748b7d8883399dcb16bbb5c8c",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNBware 0x7a23612f07d81f16b26cf0b5a4c3eca0e8668df2",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNDelegate 0x87048402c32632b7c4d0a892d82bc1160e8b2393",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLib01Node 0x313328609a9c38459cae56625fff7f2ad6dcde3b",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibABDB 0xd841a741addcb6dea735d3b8c9faf96ba3f3d30d",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibAnimoca 0x539008c98b17803a273edf98aba2d4414ee3f4d7",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibBCW 0x5a4c666e9c7aa86fd4fbfdfbfd04646dcc45c6c5",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibBlockdaemon 0x1383981c78393b36f59c4f8f4f12f1b4eb249ebf",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibBlockhunters 0xdf30c9f6a70ce65a152c5bd09826525d7e97ba49",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibBware 0x19670df5e16bea2ba9b9e68b48c054c5baea06b8",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibDelegate 0xcced05c3667877b545285b25f19f794436a1c481",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibGitcoin 0x54dd79f5ce72b51fcbbcb170dd01e32034323565",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibLagrange 0xd074b6bbcbec2f2b4c4265de3d95e521f82bf669",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibLuganodes 0x21caf0bce846aaa78c9f23c5a4ec5988ecbf9988",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibMIM 0xd954bf7968ef68875c9100c9ec890f969504d120",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibNocturnal 0xe6cd8c2e46ef396df88048449e5b1c75172b40c3",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibNodesguru 0x021e401c2a1a60618c5e6353a40524971eba1e8d",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibOmnix 0x2ab5725f49217f324abf44bbdbcdf521f101ef2c",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibP2P 0x7a205ed4e3d7f9d0777594501705d8cd405c3b05",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibPlanetarium 0xa4281c1c88f0278ff696edeb517052153190fc9e",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibPops 0xabea0b6b9237b589e676dc16f6d74bf7612591f4",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibProxyAdmin 0x27168981aa1c0b6ce941babcf3579887ec25ddd3",
+   "reason": "DVNFeeLibProxyAdmin: not the EIP-1967 admin of any contract in this build (every included DVN fee lib is a non-proxy deployment)."
+  },
+  {
+   "item": "DVNFeeLibRead 0x37152ce735896d0ecac1b7797d5eca58c8f1c564",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibRepublic 0xb3ce0a5d132cd9bf965aba435e650c55edce0062",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibRestake 0xb4fa7f1c67e5ec99b556ec92cbddbcdd384106f2",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibShrapnel 0x33e5fcc13d7439cc62d54c41aa966197145b3cd7",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibStablelab 0xcd37ca043f8479064e10635020c65ffc005d36f6",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibStakingcabin 0x6304bafaf368861b2d8ae553986220d3acd611be",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibSuperduper 0x969a0bdd86a230345ad87a6a381de5ed9e6cda85",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibSwitchboard 0xa6f5ddbf0bd4d03334523465439d301080574742",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNFeeLibTapioca 0xabc9b1819cc4d9846550f928b985993cf6240439",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNGitcoin 0x38179d3bfa6ef1d69a8a7b0b671ba3d8836b2ae8",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNLagrange 0x95729ea44326f8add8a9b1d987279dbdc1dd3dff",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNLuganodes 0x58249a2ec05c1978bf21df1f5ec1847e42455cf4",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNMIM 0x0ae4e6a9a8b01ee22c6a49af22b674a4e033a23d",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNNocturnal 0x04584d612802a3a26b160e3f90341e6443ddb76a",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNNodesguru 0x9f45834f0c8042e36935781b944443e906886a87",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNOmnix 0xaf75bfd402f3d4ee84978179a6c87d16c4bd1724",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNP2P 0x06559ee34d85a88317bf0bfe307444116c631b67",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNPlanetarium 0x972ed7bd3d42d9c0bea3632992ebf7e97186ea4a",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNPops 0x94aafe0a92a8300f0a2100a7f3de47d6845747a9",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNRead 0x5d93bb673d001498e515617ade09904d71929334",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNRepublic 0xa1bc1b9af01a0ec78883aa5dc7decdce897e1e76",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNRestake 0xe4193136b92ba91402313e95347c8e9fad8d27d0",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNShrapnel 0xce97511db880571a7c31821eb026ef12fcac892e",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNStablelab 0x5fddd320a1e29bb466fa635661b125d51d976f92",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNStakingcabin 0xdeb742e71d57603d8f769ce36f4353468007fc02",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNSuperduper 0x92ef4381a03372985985e70fb15e9f081e2e8d14",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNSwitchboard 0x276e6b1138d2d49c0cda86658765d12ef84550c1",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVNTapioca 0xd24972c11f91c1bb9eaee97ec96bb9c33cf7af24",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "ExecutorFeeLib 0x4e9c57fd2bd0f47c43f2d62642c1b05894fb9ed0",
+   "reason": "ExecutorFeeLib, the Executor's workerFeeLib() at the pinned block: no Sourcify match and no Blockscout verified source, so the pipeline has no source to build."
+  },
+  {
+   "item": "Executor_Implementation 0xfe9ab78ed4f9f3dbb168d9f5e5213d78605c9805",
+   "reason": "Superseded Executor implementation: at the pinned block the Executor proxy's EIP-1967 implementation slot names 0x1ed8e51e8ab2a00b2805aecf2c6ac0bb6521eae0 (two providers), not this address."
+  },
+  {
+   "item": "MultiCall 0x5569796627e8d5d09ac260a0664b2be312ee0c2d",
+   "reason": "MultiCall: a generic batching utility no included contract calls; no Sourcify or Blockscout verified source."
+  },
+  {
+   "item": "PriceFeedProxyAdmin 0x9bfac7947fc1b64aa9f12b24ecd519daecef3ba5",
+   "reason": "PriceFeedProxyAdmin, the PriceFeed proxy's EIP-1967 admin: no Sourcify match and no Blockscout verified source (drafts/71-layerzero-v2/pricefeed-admin-source-gap.json)."
+  },
+  {
+   "item": "ReadLib1002View, ReadLib1002View_Proxy 0x60adff2adb728f7d3029e43dea8c212f31c2962c",
+   "reason": "ReadLib1002View proxy, a read-only helper: its implementation 0x3ef366d1\u2026 has no Sourcify or Blockscout verified source, so the proxy is left out with it (nothing in the build calls it)."
+  },
+  {
+   "item": "ReadLib1002ViewProxyAdmin 0x56651306b2fa0ef5ae7bcdd78aebf3133cf6ef5e",
+   "reason": "ReadLib1002ViewProxyAdmin: admin of the ReadLib1002View proxy only, left out with that proxy."
+  },
+  {
+   "item": "ReadLib1002View_Implementation 0x3ef366d1b8fd85459e8ec0e6d67b03f5e1ba6552",
+   "reason": "ReadLib1002View implementation: no Sourcify match and no Blockscout verified source."
+  },
+  {
+   "item": "ReceiveUln301 0x245b6e8ffe9ea5fc301e32d16f66bd4c2123eefc",
+   "reason": "ReceiveUln301: a message library for the LayerZero V1 Endpoint, not registered on EndpointV2; outside the EndpointV2 boundary."
+  },
+  {
+   "item": "ReceiveUln301View, ReceiveUln301View_Proxy 0x0330f95a5110e9f72fe0776a1291834ffeacb1e0",
+   "reason": "ReceiveUln301View proxy: view helper of the V1-Endpoint ReceiveUln301; outside the EndpointV2 boundary."
+  },
+  {
+   "item": "ReceiveUln301View_Implementation 0xe64ae0b202c3876b833a688ed50fdc8c1173e321",
+   "reason": "ReceiveUln301View implementation: view helper of the V1-Endpoint ReceiveUln301; outside the EndpointV2 boundary."
+  },
+  {
+   "item": "SendUln301 0xd231084bfb234c107d3ee2b22f97f3346fdaf705",
+   "reason": "SendUln301: a message library for the LayerZero V1 Endpoint (uln301), not registered on EndpointV2 (getRegisteredLibraries returns the four included libraries); outside the EndpointV2 boundary."
+  },
+  {
+   "item": "TreasuryFeeHandler 0xe20403867780129b9b5be8da9a84511b406fc6d2",
+   "reason": "TreasuryFeeHandler (contracts/uln/uln301): the LZ-token fee handler of the V1-Endpoint SendUln301; outside the EndpointV2 boundary."
+  },
+  {
+   "item": "DVN Gitcoin (metadata API dvns) 0x15fadad87913c3bb95f8f9f2e2b287e71ba7817d",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Zenrock (metadata API dvns, deprecated) 0xd42306df1a805d8053bc652ce0cd9f62bde80146",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Stargate (metadata API dvns, deprecated) 0x8fafae7dd957044088b3d0f67359c327c6200d18",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Omnicat (metadata API dvns, deprecated) 0xf10ea2c0d43bc4973cfbcc94ebafc39d1d4af118",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN BitGo (metadata API dvns, deprecated) 0xc9ca319f6da263910fd9b037ec3d817a814ef3d8",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN BitGo (metadata API dvns, deprecated) 0x05d78174b97cf2ec223ee578cd1f401ff792ca31",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Paxos (metadata API dvns) 0xb0b2ef168f52f6d1e42f461e11117295ef992daf",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Ubisoft (metadata API dvns, deprecated) 0xcc9da5b157ed87e24a9cf562e6a7c05d3c3decd3",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Ondo Staging (metadata API dvns) 0xf34d1b07c64c4f4d492ae3ddd0aab0658a2975eb",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Superform (metadata API dvns) 0x7518f30bd5867b5fa86702556245dead173afe46",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Animoca-Blockdaemon (metadata API dvns) 0x864b42dddc43a610e7506c163048c087f0b406ef",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Nocturnal Labs (metadata API dvns) 0x7c42f598d22e8711998bac7c3360a7b3a514863d",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN BCW Group (metadata API dvns) 0x3a283ed6bcce8d9dfb673fbfba6e644c9d02e9ab",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN AltLayer (metadata API dvns) 0x1e129c36bc3afc3f0d46a42c9d9cab7586bda94c",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Flowdesk (metadata API dvns) 0x2fdbb1e2419e13a7e043d07eaf412934b73ad7a8",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Ondo (metadata API dvns) 0x241c66a979125f230c239e79d103e0c2128c6618",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN USDT0 (metadata API dvns) 0x3b0531eb02ab4ad72e7a531180beef9493a00dd2",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Nansen (metadata API dvns) 0x3a4636e9ab975d28d3af808b4e1c9fd936374e30",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Mantle Bank (metadata API dvns) 0x868e6393aea25e8c7e58bc5d4c90a5237c573ff6",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Deutsche Telekom (metadata API dvns) 0x373a6e5c0c4e89e24819f00aa37ea370917aaff4",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Bera (metadata API dvns) 0xe2e558c85e00b4d7529433c1cc78ab678cf62538",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Frax (metadata API dvns) 0x38654142f5e672ae86a1b21523aafc765e6a1e08",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Horizen (metadata API dvns) 0x2f0ba3dbb93cf087e32c15aab46726fdb4fb24cf",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Zeeve (metadata API dvns) 0x02041731cb8cbae90838bb8632c359fc0c2b0775",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN WBTC Canary (metadata API dvns) 0x89ca15937e1033af26fe4c5e976216e8c8179408",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Nodit (metadata API dvns) 0x0cea5a94f8cd3330c4f84944bf4500f8dacd440c",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Curve (metadata API dvns) 0xcc35923c43893cc31f2815e216afd7efb60f1fb0",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Brale (metadata API dvns) 0x707f480a30fa724658640b65bc233a2a6180f887",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN StablecoinX (metadata API dvns) 0x394fe81886baf6e2d5bee37ffa24b07133c320c6",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Worldpay (metadata API dvns) 0x28abf64947496a34dcbd1e65983f445e0d6d6e09",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Fidelity Center for Applied Technology (metadata API dvns) 0xc61af5706b80ca941a0aab1c7b3d7a953e4dd8c4",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN EigenZero (metadata API dvns) 0x4184dd22692c8b50d8d7ee0d7b6028e45dbf8108",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Citrea (metadata API dvns) 0x3f965b507a3ab2dd945c1796c973b206af4e5fcb",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Mantle03 (metadata API dvns) 0x554833698ae0fb22ecc90b01222903fd62ca4b47",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Conflux (metadata API dvns) 0x53bc8c65bcc9850247b1586389d59744bd28fe6a",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Mantle01 (metadata API dvns) 0x7cc59b5062a8291804a21a2a793c6ce9ea2f0eb9",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Mantle02 (metadata API dvns, deprecated) 0x4d45727d2de5ffc811e6a161c3a7233a2ea2e0e7",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Mantle02 (metadata API dvns) 0xdd907f5af01a829cd65c99a132e8720d3e990d02",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Quantoz (metadata API dvns, deprecated) 0x2c97f92eb72dcb3cf1b13d8a14b9d599482fc90d",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Quantoz (metadata API dvns) 0x4066b6e7bfd761b579902e7e8d03f4feb9b9536e",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Mysten Labs (metadata API dvns) 0x3d68029e411b181fefa1a8ba60aaf27dbe68636c",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN MantleCross (metadata API dvns) 0x96a2894042dfec802a23b1ad02f0314ac24b6010",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN B-Harvest (metadata API dvns) 0x98b2e2aa4694680ed610d4f0a9bb78e8f7f1f200",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Predicate (metadata API dvns, deprecated) 0x006e1248be5e40b4a4e7099397719df7ab872de7",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Blockaid Bridge Sentinel (metadata API dvns) 0x6eb659ad218d42917e9184e9e562e5970651fcc9",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN FBTC New (metadata API dvns) 0x53af943a880b93eb53c8e39def519ae4dcaab0ef",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Bridge (metadata API dvns) 0x28deced567a4477e214e15780d345139d0186142",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Blockaid (metadata API dvns) 0xc9ec2e72e8265868beccee5c8696c981898eedf0",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN FurtherFP (metadata API dvns) 0xc81f832841b11ea2a3f20792fae897bb3420ba20",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Anchorage (metadata API dvns) 0x231a5c32e8792c327f4ecdc15aa3b6e82bc7f105",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN StakingCabin (metadata API dvns, deprecated) 0xcd0ca0619fc8db4d47b19a1f04105312952e5f6d",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Wyoming (metadata API dvns, deprecated) 0x6c70db9ce65fa37499c1f1a150a6440fc9c7273a",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN FBTC (metadata API dvns, deprecated) 0x45c09dc691b0ad798e10d38b97e9dfd917d4b680",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Polyhedra zkBridge (metadata API dvns, deprecated) 0x8ddf05f9a5c488b4973897e278b58895bf87cb24",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN LayerZero Labs Subsidized (metadata API dvns) 0xb8bd676678983d5c6d834a99bf12a902bcfe5eee",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN ApeDVN (metadata API dvns) 0xc3d74be06eedd78b540ee5df73bac13dc6ca338a",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Canary Sponsored (metadata API dvns) 0xf9d2c0915cac4c75b7ae359089333c8ac258e12c",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "DVN Canary Subsidized (metadata API dvns) 0x8bd47cbd47980cc6f3f8451fa7586548014b10db",
+   "reason": "Optional or third-party-operated DVN (or its fee library / adapter): no default send, receive or lzRead configuration of SendUln302, ReceiveUln302 or ReadLib1002 names it at the pinned block (getAppUlnConfig/getAppReadLibConfig of address(0) for all 188 mainnet eids and 12 read channels, two providers); OApps opt in per pathway."
+  },
+  {
+   "item": "(read from included contracts) 0x1ed8e51e8ab2a00b2805aecf2c6ac0bb6521eae0",
+   "reason": "Executor implementation behind 0x1732\u2026 at the pinned block (EIP-1967 slot, two providers): no Sourcify match and no Blockscout verified source, so the pipeline cannot build it. drafts/71-layerzero-v2/executor-publisher-source-proof.json shows the npm @layerzerolabs/protocol-v2-messagelib-evm-contracts 4.0.0 artifact equals the onchain runtime byte for byte; registering that source on Sourcify would close this gap but is a write outside GitHub and was not done."
+  },
+  {
+   "item": "(read from included contracts) 0x8fdc0d92647537694f5971b2ca495977a072d990",
+   "reason": "DVN fee library of the Canary DVN 0xa4fe5a5b\u2026 (workerFeeLib() at the pinned block): no Sourcify match and no Blockscout verified source."
+  },
+  {
+   "item": "(read from included contracts) 0x711d49fe2f96ee300c3025e6997872e62fdb7519",
+   "reason": "DVN fee library of the LayerZero Labs lzRead DVN 0xdb979d0a\u2026 (workerFeeLib()): no Sourcify match and no Blockscout verified source."
+  },
+  {
+   "item": "(read from included contracts) 0xe16561b56bdf003b785347d237905bae24f5f973",
+   "reason": "DVN fee library of the Twinstake lzRead DVN 0xf4064220\u2026 (workerFeeLib()): no Sourcify match and no Blockscout verified source."
+  },
+  {
+   "item": "0x000000000000000000000000000000000000dEaD (named as a required DVN by 43 default send and 43 receive configurations)",
+   "reason": "Not a contract (no code at the pinned block): a placeholder that blocks those pathways until configured."
+  },
+  {
+   "item": "The same contracts on other chains and the testnet/sandbox deployments of the metadata API",
+   "reason": "Ethereum mainnet only."
+  }
+ ],
+ "limitations": [
+  "The Executor proxy 0x1732\u2026 is catalogued with its own proxy code only: its implementation 0x1ed8e51e\u2026 has no Sourcify or Blockscout verified source (see notIncluded).",
+  "DVNs are included when a default ULN or lzRead configuration names them at the pinned block; OApp-specific DVN choices are not enumerated."
+ ]
+}

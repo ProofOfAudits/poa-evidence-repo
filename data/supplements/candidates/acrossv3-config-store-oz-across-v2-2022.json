@@ -1,0 +1,153 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "acrossv3-config-store-oz-across-v2-2022-c23987d030b0",
+    "report": {
+      "title": "UMA Across V2 Audit 2022",
+      "firmName": "OpenZeppelin",
+      "publishedAt": "2022-05-11",
+      "reportUri": "https://www.openzeppelin.com/news/uma-across-v2-audit"
+    },
+    "origin": {
+      "url": "https://www.openzeppelin.com/news/uma-across-v2-audit",
+      "publisher": "OpenZeppelin",
+      "fetchedAt": "2026-12-09T07:55:00Z",
+      "contentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+      "etag": null,
+      "contentType": "text/html",
+      "discoveredVia": "https://docs.across.to/introduction/audits"
+    },
+    "extraction": {
+      "method": "deterministic",
+      "modelOrToolVersion": "Beautiful Soup 4.15.0"
+    },
+    "publicationState": "candidate",
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/across-protocol/contracts-v2",
+      "reviewedCommit": "bf03255cbd1db3045cd2fbf1580f24081f46b43a",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "claims": [
+      {
+        "claimId": "multicaller-finding",
+        "kind": "included_contract",
+        "target": "@uma/core/contracts/common/implementation/MultiCaller.sol:MultiCaller",
+        "statement": "The finding identifies the MultiCaller contract and links its multicall declaration in UMAprotocol/protocol.",
+        "sourceLocation": {
+          "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+          "locator": "page:1;section:Notes & Additional Information",
+          "page": 1,
+          "quote": "The MultiCaller contract is inherited by the HubPool and SpokePool contracts. It provides the public multiCall function that facilitates calling multiple methods within the same contract with only a single call.",
+          "quoteSha256": "ff9db06b3e13aa34020debe0be9cebe8254e4b66df86a3041d6586b983c3d786"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "https://github.com/UMAprotocol/protocol/blob/5b37ea818a28479c01e458389a83c3e736306b17/packages/core/contracts/common/implementation/MultiCaller.sol#L9"
+      },
+      {
+        "claimId": "across-v2-reviewed-revision",
+        "kind": "reviewed_revision",
+        "target": "bf03255cbd1db3045cd2fbf1580f24081f46b43a",
+        "statement": "The report names this Across repository commit as the audited commit.",
+        "sourceLocation": {
+          "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+          "locator": "page:1;section:Scope",
+          "page": 1,
+          "quote": "The audited commit was bf03255cbd1db3045cd2fbf1580f24081f46b43a of the across-protocol/contracts-v2 repository.",
+          "quoteSha256": "19827ec1bf59028b99db363095b7331ea6f33276e9d0272337a4b7233d2b46ba"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      }
+    ],
+    "blockers": [
+      {
+        "gate": "G0",
+        "code": "publisher_unverified",
+        "detail": "The public report is held without a separate authenticated publisher attestation.",
+        "claimId": null
+      },
+      {
+        "gate": "G3",
+        "code": "compilation_not_reproducible",
+        "detail": "The report does not provide a reproducible reviewed build.",
+        "claimId": null
+      },
+      {
+        "gate": "G4",
+        "code": "deployed_code_unmatched",
+        "detail": "There is no report-level bytecode match. The supplemental comparison applies to the named Solidity file.",
+        "claimId": null
+      },
+      {
+        "gate": "G5",
+        "code": "exclusions_not_stated",
+        "detail": "The report does not enumerate every excluded dependency.",
+        "claimId": null
+      },
+      {
+        "gate": "G6",
+        "code": "firm_attestation_missing",
+        "detail": "No authenticated firm signature is held.",
+        "claimId": null
+      }
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "gate": "G0",
+        "code": "publisher_unverified",
+        "detail": "The public report is held without a separate authenticated publisher attestation.",
+        "claimId": null
+      },
+      {
+        "gate": "G3",
+        "code": "compilation_not_reproducible",
+        "detail": "The report does not provide a reproducible reviewed build.",
+        "claimId": null
+      },
+      {
+        "gate": "G4",
+        "code": "deployed_code_unmatched",
+        "detail": "There is no report-level bytecode match. The supplemental comparison applies to the named Solidity file.",
+        "claimId": null
+      },
+      {
+        "gate": "G5",
+        "code": "exclusions_not_stated",
+        "detail": "The report does not enumerate every excluded dependency.",
+        "claimId": null
+      },
+      {
+        "gate": "G6",
+        "code": "firm_attestation_missing",
+        "detail": "No authenticated firm signature is held.",
+        "claimId": null
+      }
+    ]
+  }
+}
