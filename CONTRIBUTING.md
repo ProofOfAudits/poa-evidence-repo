@@ -50,14 +50,24 @@ All of these, or it stays a draft:
 Use the skills in `ProofOfAudits/veersec` `.kiro/skills/` (`poa-add-protocol`, `poa-evidence-collector`): they give the
 search order for reports and the exact comparison rules.
 
-## 4. Merging and going live
+## 4. Handoff: who does what
+
+- **Builders (ChatGPT, Codex or any session)** do all evidence work in a draft PR, as in sections 1–3. When the PR meets
+  section 3, they tick the PR template checklist, mark it **Ready for review**, add the label `ready-for-kiro` and
+  comment `READY FOR KIRO`. Builders never merge.
+- **Kiro finalizes.** It re-runs every check independently, confirms 0 unchecked with the website's own status code,
+  confirms every earlier protocol is byte-identical, checks completeness against the official list, resolves conflicts
+  in the shared lists, merges, and confirms the protocol is live. If anything fails it comments exactly what and
+  removes the label; the builder fixes it and hands off again.
+
+## 5. Merging and going live
 
 1. Run `npm run manifest` after your last data change, so `release.json` lists every file.
 2. Merge the PR into `main` only when everything in step 3 is true. Merge one PR at a time; rebase on `main` first.
 3. The `main` workflow runs the checks again and uploads the release to MongoDB. The website shows the active release
    from MongoDB. No website deploy is needed.
 
-## 5. Never
+## 6. Never
 
 - Put secrets, database URIs, tokens or keys in any file. MongoDB credentials exist only as the repository secret.
 - Put internal notes here (steering files, task logs, owner questions). This repository is public.
