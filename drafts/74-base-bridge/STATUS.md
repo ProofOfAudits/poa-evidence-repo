@@ -24,9 +24,11 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 |---|---:|
 | Audited, same code | 168 |
 | Audited earlier version, code changed | 118 |
-| Audit found, code not confirmed | 0 |
+| Audit found, code not confirmed | 329 |
 | No report found yet | 145 |
-| Pending | 873 |
+| Pending | 544 |
+
+The [AggregateVerifier review check](aggregateverifier-unavailable-review-check.json) passed for 329 callables. Cantina explicitly scoped the file at `530f49a5`, and the full revision could not be retrieved from the public repository. Three other scoped revisions differ from the deployed defining code. Another 62 callables have a matching comparison at `26902ae0` in `base/contracts`; the report links that revision to `base/base`, so those callables remain pending while the scope is resolved.
 
 ## Live contract coverage
 
