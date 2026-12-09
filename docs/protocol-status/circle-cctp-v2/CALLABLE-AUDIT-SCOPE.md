@@ -4,7 +4,7 @@ Ethereum mainnet at block **26,392,435**. Each row records the defining file whe
 
 These observations are the evidence for the draft scope. The published four-status catalog and its verification gates are tracked in [STATUS.md](./STATUS.md).
 
-**119 listed callable entries**, including 0 with a defining-file report citation.
+**119 listed callable entries**, including four with same-code OpenZeppelin defining-file evidence and two legacy fallback entries with a different reviewed version.
 
 ## TokenMessengerV2
 
@@ -16,9 +16,9 @@ Delegated execution resolves to `0x555e272506c06e7e559d57418563742afe363ec8`. Th
 | --- | --- | --- | --- |
 | `admin()` | `0xf851a440` | `src/proxy/AdminUpgradableProxy.sol` | Reviewed file and commit citation still needed. |
 | `changeAdmin(address)` | `0x8f283970` | `src/proxy/AdminUpgradableProxy.sol` | Reviewed file and commit citation still needed. |
-| `fallback` | `fallback` | `lib/openzeppelin-contracts/contracts/proxy/Proxy.sol` | Reviewed file and commit citation still needed. |
+| `fallback` | `fallback` | `lib/openzeppelin-contracts/contracts/proxy/Proxy.sol` | OpenZeppelin v5.0 Audit, PDF page 7, Scope Phase 2. The defining source at `8fff87558944` differs. [Evidence](./openzeppelin-library-scope.json). |
 | `implementation()` | `0x5c60da1b` | `src/proxy/AdminUpgradableProxy.sol` | Reviewed file and commit citation still needed. |
-| `receive` | `receive` | `lib/openzeppelin-contracts/contracts/proxy/Proxy.sol` | Reviewed file and commit citation still needed. |
+| `receive` | `receive` | `lib/openzeppelin-contracts/contracts/proxy/Proxy.sol` | The reviewed v5 Proxy.sol versions omit the legacy receive entry point. A report citation for this callable remains open. |
 | `upgradeTo(address)` | `0x3659cfe6` | `src/proxy/AdminUpgradableProxy.sol` | Reviewed file and commit citation still needed. |
 | `upgradeToAndCall(address,bytes)` | `0x4f1ef286` | `src/proxy/AdminUpgradableProxy.sol` | Reviewed file and commit citation still needed. |
 
@@ -30,7 +30,7 @@ Delegated execution resolves to `0x5fb936acceadbe82e1474cbda0a44cf5a600210f`. Th
 
 | Callable signature | Selector | Defining file | Audit scope and code comparison |
 | --- | --- | --- | --- |
-| `fallback` | `fallback` | `node_modules/@openzeppelin/contracts/proxy/Proxy.sol` | Reviewed file and commit citation still needed. |
+| `fallback` | `fallback` | `node_modules/@openzeppelin/contracts/proxy/Proxy.sol` | OpenZeppelin v5.6 Audit, PDF page 6, Scope. Same normalized defining source at `68e4095c1de9`. [Evidence](./openzeppelin-library-scope.json). |
 
 ## MessageTransmitterV2
 
@@ -42,9 +42,9 @@ Delegated execution resolves to `0xa30c41865729c248067704d4db9f38385cbe1186`. Th
 | --- | --- | --- | --- |
 | `admin()` | `0xf851a440` | `src/proxy/AdminUpgradableProxy.sol` | Reviewed file and commit citation still needed. |
 | `changeAdmin(address)` | `0x8f283970` | `src/proxy/AdminUpgradableProxy.sol` | Reviewed file and commit citation still needed. |
-| `fallback` | `fallback` | `lib/openzeppelin-contracts/contracts/proxy/Proxy.sol` | Reviewed file and commit citation still needed. |
+| `fallback` | `fallback` | `lib/openzeppelin-contracts/contracts/proxy/Proxy.sol` | OpenZeppelin v5.0 Audit, PDF page 7, Scope Phase 2. The defining source at `8fff87558944` differs. [Evidence](./openzeppelin-library-scope.json). |
 | `implementation()` | `0x5c60da1b` | `src/proxy/AdminUpgradableProxy.sol` | Reviewed file and commit citation still needed. |
-| `receive` | `receive` | `lib/openzeppelin-contracts/contracts/proxy/Proxy.sol` | Reviewed file and commit citation still needed. |
+| `receive` | `receive` | `lib/openzeppelin-contracts/contracts/proxy/Proxy.sol` | The reviewed v5 Proxy.sol versions omit the legacy receive entry point. A report citation for this callable remains open. |
 | `upgradeTo(address)` | `0x3659cfe6` | `src/proxy/AdminUpgradableProxy.sol` | Reviewed file and commit citation still needed. |
 | `upgradeToAndCall(address,bytes)` | `0x4f1ef286` | `src/proxy/AdminUpgradableProxy.sol` | Reviewed file and commit citation still needed. |
 
@@ -142,12 +142,12 @@ Delegated execution resolves to `0xa30c41865729c248067704d4db9f38385cbe1186`. Th
 | `initialize(address)` | `0xc4d66de8` | `src/contracts/TokenMessengerWithFees.sol` | Reviewed file and commit citation still needed. |
 | `owner()` | `0x8da5cb5b` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | Reviewed file and commit citation still needed. |
 | `pendingOwner()` | `0xe30c3978` | `node_modules/@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol` | Reviewed file and commit citation still needed. |
-| `proxiableUUID()` | `0x52d1902d` | `node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `proxiableUUID()` | `0x52d1902d` | `node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol` | OpenZeppelin v5.6 Audit, PDF page 6, Scope. Same normalized defining source at `68e4095c1de9`. [Evidence](./openzeppelin-library-scope.json). |
 | `renounceOwnership()` | `0x715018a6` | `src/contracts/TokenMessengerWithFees.sol` | Reviewed file and commit citation still needed. |
 | `tokenMessenger()` | `0x46117830` | `src/contracts/TokenMessengerWithFees.sol` | Reviewed file and commit citation still needed. |
 | `transferOwnership(address)` | `0xf2fde38b` | `node_modules/@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol` | Reviewed file and commit citation still needed. |
-| `UPGRADE_INTERFACE_VERSION()` | `0xad3cb1cc` | `node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol` | Reviewed file and commit citation still needed. |
-| `upgradeToAndCall(address,bytes)` | `0x4f1ef286` | `node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `UPGRADE_INTERFACE_VERSION()` | `0xad3cb1cc` | `node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol` | OpenZeppelin v5.6 Audit, PDF page 6, Scope. Same normalized defining source at `68e4095c1de9`. [Evidence](./openzeppelin-library-scope.json). |
+| `upgradeToAndCall(address,bytes)` | `0x4f1ef286` | `node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol` | OpenZeppelin v5.6 Audit, PDF page 6, Scope. Same normalized defining source at `68e4095c1de9`. [Evidence](./openzeppelin-library-scope.json). |
 
 ## MessageTransmitterV2 eip1967Implementation
 

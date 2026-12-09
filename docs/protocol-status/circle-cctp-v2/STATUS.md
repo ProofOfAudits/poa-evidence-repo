@@ -32,10 +32,12 @@ The function catalog and active release are unchanged. No four-status classifica
 
 ## Audit scope for publication
 
-The audited-scope candidate set is pending. The pinned runtime inventory identifies deployment targets. A public report with a verifiable reviewed commit and file citation for the V2 Ethereum deployment is still required before selecting any callable entries.
+The pinned runtime inventory identifies deployment targets. Four inherited OpenZeppelin callables now have same-code file-level report evidence. Public reports with verifiable reviewed commits and file citations for Circle’s V2 contracts remain open.
 
 [Callable audit scope by contract, signature and selector](./CALLABLE-AUDIT-SCOPE.md).
 
 The [MessageV2 address identity check](./messagev2-address-identity.json) verifies that the address labeled MessageV2 in Circle’s registry runs AddressUtilsExternal. The compiler reproduced the pinned runtime exactly, and the deployed source matches Circle’s published AddressUtilsExternal.sol byte for byte. Its two actual callable signatures remain in the inventory under the registry label and compiled identity. A report citation for this file remains open.
 
 The [official source reconciliation](./official-source-reconciliation.json) compares the deployed defining files with tagged Circle releases. Six of the seven Circle source entries have byte-identical matches. The deployed TokenMessengerV2 implementation matches older release tags, including release-2025-06-26T195550. The checked sponsored-extension repo contains a fee messenger interface and test mock. The implementation is established by the separately rebuilt deployment bundle. The release references provide source provenance. A public CCTP V2 report with file scope and a reviewed revision remains the publication blocker.
+
+The [OpenZeppelin library scope receipt](./openzeppelin-library-scope.json) records all reports searched and the exact reviewed revisions. The v5.6 audit names Proxy.sol and UUPSUpgradeable.sol on PDF page 6. Both files match the deployed fee messenger files after normalization. The earlier legacy proxy source differs from the reviewed v5 file, and the reviewed versions omit the legacy receive entry point. The v5.0 audit names the non-upgradeable ownership contracts. The deployed upgradeable counterparts still need an exact-file citation.
