@@ -261,7 +261,7 @@
   },
   "Superfluid proxies use the EIP-1967 implementation slot; each proxy is bound to its implementation by the pinned slot read on two providers.",
   "SuperToken and pool proxies are classes: one verified sample per runtime with every instance enumerated and runtime-checked at the pinned block. Instance functions are counted once per class.",
-  "SuperfluidPoolDeployerLibrary and SlotsBitmapLibrary are linked into the GDA logic bytecode but Sourcify records no compilerSettings.libraries, so calls from the GDA into them are left unresolved; both libraries are catalogued as their own entries."
+  "SuperfluidPoolDeployerLibrary and SlotsBitmapLibrary are linked into the GDA logic runtime. Sourcify records the links as runtime transformation values (with link offsets), not in compilerSettings.libraries; the library entries are routed by those values, and the GDA call edges into them stay unresolved."
  ],
  "notIncluded": [
   {
@@ -572,17 +572,19 @@
   {
    "key": "superfluid-pool-deployer-library",
    "address": "0x658aace714e6307f89b7740e07aa0838416c9abd",
-   "role": "direct contract",
+   "role": "linked library",
    "storage": "superfluid-gda",
-   "routingNote": "External library SuperfluidPoolDeployerLibrary. The GDA logic runtime links this address (link offsets in its Sourcify runtime bytecode); Sourcify records no compilerSettings.libraries, so the call edge is not resolved by this build.",
+   "linkedByKey": "superfluid-gda-implementation",
+   "deploymentNote": "Library SuperfluidPoolDeployerLibrary, linked into the GDA logic runtime (Sourcify runtime transformationValues.libraries and linkReferences of 0x73ca5f12\u2026).",
    "compilationTarget": "project:/contracts/agreements/gdav1/SuperfluidPoolDeployerLibrary.sol:SuperfluidPoolDeployerLibrary"
   },
   {
    "key": "superfluid-slots-bitmap-library",
    "address": "0xf26967f92151487f8c6642199c3441b02398d19e",
-   "role": "direct contract",
+   "role": "linked library",
    "storage": "superfluid-gda",
-   "routingNote": "External library SlotsBitmapLibrary. The GDA logic runtime links this address (link offsets in its Sourcify runtime bytecode); Sourcify records no compilerSettings.libraries, so the call edge is not resolved by this build.",
+   "linkedByKey": "superfluid-gda-implementation",
+   "deploymentNote": "Library SlotsBitmapLibrary, linked into the GDA logic runtime (Sourcify runtime transformationValues.libraries and linkReferences of 0x73ca5f12\u2026).",
    "compilationTarget": "project:/contracts/libs/SlotsBitmapLibrary.sol:SlotsBitmapLibrary"
   },
   {
