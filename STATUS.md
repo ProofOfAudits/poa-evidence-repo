@@ -158,18 +158,49 @@ that the website Part 2 exports from current main and the draft overlay are byte
 existing rows. Both exports cover the released catalog. The Superfluid status-row export and four checkers
 remain blocked on canonical integration.
 
-## Progress (Kiro session, 2026-12-09)
+## Canonical build (Kiro, 2026-12-09) — supersedes the draft counts above
 
-Resume point for any later session:
+The draft rows above were per instance (7,548). The canonical catalog follows the pipeline's class model: each SuperToken
+and pool proxy runtime is one class (a verified sample, every instance enumerated and runtime-checked on two providers),
+so instance functions are counted once.
 
-- Catalog config `scripts/catalog-sources/superfluid.json` (45 entries, generated from the draft ledgers) and `superfluid` added to
-  `scripts/catalog-sources/index.json`. Proxies use the standard EIP-1967 slot; SuperToken and pool proxies are classes
-  (3 UUPSProxy runtime classes covering 15 tokens, 2 BeaconProxy classes covering 128 pools), so functions are counted once
-  per class (about 1,000 catalog callables, well under 10,000; no size stop needed).
-- `prepare-catalog-collection`, compile and `capture-catalog-state` pass: 563 reads agree on drpc and mevblocker
-  (`data/catalog/pinned-state-superfluid-2026-12-09.json`).
-- Left out (notIncluded): GLMx 0xcdcd482a… (unverifiable: Sourcify 404, Blockscout partial; no Sourcify submission allowed),
-  the 8 superseded implementations (7 GDA, 1 SuperTokenFactory) and the 11 libraries only they link.
-- Open: catalog build and verify, report bindings per defining file (reports downloaded and hashed; scope pages read:
-  PeckShield p5, Halborn p10, Trail of Bits p10, Sherlock 2026-01 p2, Sherlock 2026-05 p2, Scheduler review p2), supplements,
-  manifest/check/verify, site status check.
+- Build `data/catalog/superfluid-be6aecb50975e980.json`: **665 callables, 45 contracts**, config
+  `scripts/catalog-sources/superfluid.json`, pinned reads `data/catalog/pinned-state-superfluid-2026-12-09.json`
+  (563 reads agree on drpc and mevblocker).
+- Official list: `packages/metadata/networks.json` at superfluid-org/protocol-monorepo `efb215f3` (sha256 3c7fd19c…):
+  all 20 Ethereum addresses are included (registry pointers checked by prepare). Token list v5.48.0 SuperTokens and the
+  factory's 18 SuperTokenCreated tokens: 15 UUPSProxy tokens in 3 runtime classes, ETHx and SunoUSDCx as own entries,
+  GLMx left out (below). 128 GDA pools in 2 BeaconProxy classes (Blockscout full samples). Protocol contracts reached
+  through getters (implementations, pool beacon and logic, PoolAdminNFT, host forwarders, SimpleACL, yield backends,
+  current SuperToken logic, GDA linked libraries) are included.
+- notIncluded: GLMx 0xcdcd482a… (unverifiable: Sourcify 404, Blockscout partial, no verified twin; no Sourcify
+  submission made), 8 superseded implementations (7 GDA, 1 SuperTokenFactory), the 11 libraries only those link,
+  underlying ERC-20s, third-party DeFi contracts.
+
+| Status | Callables |
+| --- | ---: |
+| Audited, same code | 37 |
+| Audited earlier version, code changed | 435 |
+| Audit found, code not confirmed | 18 |
+| No report found yet | 175 |
+| Not checked | 0 |
+
+Evidence: `data/supplements/full-version-superfluid.v1.json` (8 reports, 50 bindings, 44 credit rulings) and
+`full-version-superfluid-audit-search.v1.json` (27 searches). Credit is given only where the report's scope section names
+the file, its contract or its repository, with page and quote, and the deployed file is compared with the reviewed commit:
+PeckShield 2021-01 (repository at e31d135, p5), Halborn 2022-02 (file list at 2fb0afd, p10), Trail of Bits 2023-12
+(GDA and SuperfluidPool contracts at 4ece1a3, p10), Sherlock 2026-01 (file list at d69e4b0, p2), Sherlock 2026-05
+(file list at cd60029, p2), OpenZeppelin 5.0 and 5.4 release audits for the v5 library files. "And their dependencies"
+(Trail of Bits) and finding locations are not treated as scope. FlowScheduler and VestingScheduler are in the 2022
+scheduler review's scope, but its commit 0b82188 is not public: Audit found, code not confirmed. Sherlock "Final Commit"
+values are recorded as cited only; comparisons use the audited commit.
+
+Checks: `npm run manifest`, `npm run check`, `npm run verify` pass (75 protocols, 91,358 callables). Site check with
+`explorerSummaries()`: same-code 37, earlier-version 435, not-compared 18, no-report 175, not-checked 0.
+
+Open for the finalizer:
+- The build used one local change to `build-function-catalog.mjs` (veersec): `librariesOf()` falls back to Sourcify's
+  `runtimeBytecode.transformationValues.libraries` (checked against `linkReferences`) when `compilerSettings.libraries` is
+  empty. Sourcify records the GDA's two library links only there. Without it the two linked libraries cannot be built
+  as `linked library` entries. The patch is ~15 lines and is not in veersec main; rebuilding this catalog needs it.
+- GLMx stays out until its source is verified by someone allowed to submit it.
