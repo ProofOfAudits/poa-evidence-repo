@@ -2,6 +2,14 @@
 
 Ethereum mainnet block 26,392,435.
 
+## Catalog build in progress (Kiro, 2026-12-09)
+
+A real catalog build now exists: `data/catalog/alchemixv2-*.json` (55 contracts, 841 callables, 34 defining files), config `scripts/catalog-sources/alchemixv2.json`, pinned state `data/catalog/pinned-state-alchemixv2-2026-12-09.json` (217 reads, drpc and mevblocker agree).
+Scope: the live addresses of the V2 docs VerifiedDeployments page, their implementations, and the contracts the debt systems call or name at the pinned block. Every other address of the official artifact lists is in the config `notIncluded` with a reason.
+Primary report: Code4rena 2022-05 contest report (reviewed contest repo commit 71abbe68). Runtime Verification's reviewed commit b5f67710 is private.
+
+Open: report bindings and audit-search supplements (`data/supplements/full-version-alchemixv2*.json`) are not written yet, so the site still shows these callables as not checked. Unverifiable contracts (no Sourcify or Blockscout source; Sourcify submission not allowed): the four disabled Static Aave adapters and their four wrappers, the FRAX Transmuter whitelist 0x7f50923e, and the two TransferAdapters.
+
 ## Callable evidence
 
 The [scope index](data/drafts/67/scope/README.md) covers 751 classified callable rows. Of these, 593 cite quoted report scope and 158 cite source and report-search receipts. The earlier 342-row checkpoint remains in `data/drafts/67/checkpoint.json`.
