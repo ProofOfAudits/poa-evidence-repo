@@ -2,6 +2,41 @@
 
 Ethereum mainnet block 26,392,435.
 
+## Final state (2026-12-09, Kiro)
+
+Catalog build `data/catalog/balancerv3-9525e82b12b7fc67.json`: 93 entries (67 direct contracts and 26 instance classes), 2,363 callables, 0 unchecked.
+
+Official list: Balancer's [balancer-deployments addresses/mainnet.json at b55dc2b8](https://github.com/balancer/balancer-deployments/blob/b55dc2b8a46bce8f27aed5a3b03f719f662f860a/addresses/mainnet.json). All 92 V3 entries are included, plus the shared V2 Authorizer that `Vault.getAuthorizer()` returns. The 190 V2 entries and pools from third-party factories are in `notIncluded` with reasons. The 26 instance classes enumerate 2,412 factory-created pools and oracles. Both providers (drpc and MEV Blocker) agree on every read, and every member matches its class sample outside immutables (`data/catalog/pinned-state-balancerv3-2026-12-09.json`, 5,105 reads).
+
+| Status | Callables | Defining files (path + deployed content) |
+| --- | ---: | ---: |
+| Audited, same code | 1,408 | 68 |
+| Audited earlier version, code changed | 763 | 56 |
+| Audit found, code not confirmed | 166 | 19 |
+| No report found yet | 26 | 3 |
+| Not checked | 0 | 0 |
+
+How each status was decided (`docs/protocol-status/balancerv3/tools/build.py`). Every credit quotes a scope section of the report (Project Scope, Project Overview, Project Targets, Scope, or Security Review Summary) with its page, names the reviewed commit, and compares the file at that commit with the deployed Sourcify file using git:
+- **Same code**: the file at a reviewed commit equals the deployed file. Equal means byte-identical, or different only in comments, whitespace, pragma, licence, or imports.
+- **Earlier version**: the file at the reviewed commit differs from the deployed file, and that commit is an ancestor of the first commit that has the deployed version.
+- **Code not confirmed** (164 callables): the deployed version is older than the only reviewed commit. Most of these are Certora fd1c3712, where the deployed file is an ancestor version: PoolHelperCommon, CowSwapFeeBurner, WrappedBalancerPoolToken, ProtocolFeeSweeper, the LBP v1/v2 files, and others. The rest are OpenZeppelin release files (Ownable and ERC20 v5.0.x) whose audited phase commit is not an ancestor of the release. No report reviewed the exact older version.
+- **Code not confirmed, inferred** (2 callables): WeightedLPOracle v1. Certora LP Oracles lists `WeightedLPOracleBase.sol`, a name that does not exist at d32067a7.
+- **No report found yet**: AggregatorRouter and AggregatorBatchRouter (added January 2025, removed from the monorepo by #1562 before fd1c3712), and the V2 copy `contracts/lib/openzeppelin/AccessControl.sol`. The searches are in `full-version-balancerv3-audit-search.v1.json`.
+
+Credits rejected from the draft: the Cantina competition finding location (CompositeLiquidityRouter), the Spearbit finding context (IRouterCommon), the Certora "Notes on PRs (1601 and 1607)" (StablePool), and Certora V2's Vault-only scope for AccessControl. Each is a finding note, not a scope section. CompositeLiquidityRouter is credited as an earlier version through Cantina's post-competition review, whose Security Review Summary states commit 73708b75. StablePool rows are credited by comparing against reviewed commits.
+
+Reports used (12, in `data/supplements/full-version-balancerv3.v1.json` with candidates in `data/supplements/candidates/balancerv3-*.json`):
+- Certora: January 2026, September 2024, Gyro (December 2024), Surge (January 2025), LP Oracles (August 2025), and ReCLAMM (June 2025 and April 2026).
+- Cantina: post-competition (December 2024).
+- OpenZeppelin: Contracts 5.0, 5.3, 5.4 and 5.6.
+- OpenZeppelin: Balancer V2 (March 2021), for the Authorizer.
+
+Checks: `npm run manifest`, `npm run check` and `npm run verify` pass. In the site check, `explorerSummaries()` gives balancerv3 the groups same-code 1408, earlier-version 763, not-compared 164, inferred 2, no-report 26, and not-checked 0.
+
+Capture tool: `capture-catalog-state.mjs` gained a resumable read cache. The website patch is `docs/protocol-status/balancerv3/capture-resumable.patch`. It was tested with a stub provider: an uncached run and a run killed twice and then resumed write the same capture (apart from `capturedAt`).
+
+Open: nothing for the catalog gate. For a later improvement, the 164 "code not confirmed" rows would move only if a report reviewed those exact older versions.
+
 ## Catalog scope analysis (2026-12-09)
 
 The draft scope index has 82,011 callable rows on 2,245 addresses. The live site has 89,322 functions across 73 protocols, so a catalog with one row per pool instance would almost double the site build. Measured from `data/drafts/61` (scope index joined with the `contracts` records of both function inventories):
