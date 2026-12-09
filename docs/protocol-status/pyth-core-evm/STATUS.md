@@ -56,3 +56,5 @@ The [dependency provenance receipt](./inherited-source-provenance.json) identifi
 The generated catalog contains six deployed contracts and 124 callable entries at Ethereum block 26,392,435. All 22 pinned reads agreed on two independent RPC providers. These reads tie both official registry entries to their live implementations and to the shared receiver.
 
 The scope supplement compares 98 entries to report-scoped historical source using reviewed file pins. CertiK evidence uses the listed revision whose exact file bytes match the published scope checksum. Twenty-six inherited entries still require file-specific audit status verification. The draft catalog is pending final status checkers and independent review.
+
+The inherited-file audit search checked the three Pyth EVM reports and relevant OpenZeppelin 4.x reports. All 26 rows passed the no-report checker. The targeted explorer export shows zero unchecked. The [reviewed-commit receipt](./reviewed-commit-roles.json) records the exact source quote and roles used in the two historical bindings. The remaining gates and independent review are pending.
