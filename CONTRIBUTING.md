@@ -33,6 +33,11 @@ All of these, or it stays a draft:
 
 - Every deployed contract of the protocol at the pinned block (Ethereum block **26,392,435**) is in the build,
   including proxies, their implementations, clones, facets and linked libraries. Missed contracts are found and added.
+- **Completeness:** the PR's `STATUS.md` names the protocol's **official deployment list** used (its docs page or the
+  deployments file in its own GitHub, with URL and commit or date) and lists every address on it at the pinned block
+  as either included or left out with a reason. Contracts the included code calls inside the same protocol (registries,
+  finders, stores, oracles, voting) are included, not left out. The protocol's display name says what it covers when
+  it is one product only (for example "UMA Optimistic Oracle V3 only").
 - Every callable function has exactly one of the four statuses (README). **Zero unchecked.** No "screening",
   "preliminary" or ABI-only labels.
 - Each status comes from the file that defines the function: the report is downloaded and hashed, the page and quoted
