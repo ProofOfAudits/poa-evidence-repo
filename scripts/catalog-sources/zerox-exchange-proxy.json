@@ -1,0 +1,1091 @@
+{
+  "id": "zerox-exchange-proxy",
+  "name": "0x Exchange Proxy",
+  "version": "Ethereum · Exchange Proxy, routed features, transformers and fixed dependencies",
+  "deploymentSource": "https://github.com/0xProject/protocol/blob/652d4226229c97895ae9350bbf276370ebb38c5e/packages/contract-addresses/addresses.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-zerox-exchange-proxy-2026-12-09.json",
+  "storeRuntime": "hash",
+  "reportSummary": "reports/zerox-exchange-proxy-consensys-2020-12.summary.json",
+  "reportBindingPath": "(?!)",
+  "deploymentDoc": {
+    "repo": "0xProject/protocol",
+    "commit": "652d4226229c97895ae9350bbf276370ebb38c5e",
+    "file": "packages/contract-addresses/addresses.json"
+  },
+  "contracts": [
+    {
+      "key": "zerox-exchange-proxy",
+      "address": "0xdef1c0ded9bec7f1a1670819833240f027b25eff",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/ZeroEx.sol:ZeroEx",
+      "routingNote": "ZeroEx fallback forwards each call to the implementation the SimpleFunctionRegistry storage names for its selector (getFunctionImplementation). Native entry points: fallback, receive and getFunctionImplementation.",
+      "deploymentDoc": {
+        "line": 12,
+        "label": "Official Ethereum deployment (exchangeProxy)"
+      }
+    },
+    {
+      "key": "zerox-uniswap-v3-feature-0e992c",
+      "address": "0x0e992c001e375785846eeb9cd69411b53f30f24b",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "contracts/src/features/UniswapV3Feature.sol:UniswapV3Feature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-transform-erc20-feature-0f5257",
+      "address": "0x0f52576ba4c2464f903d3f13786681b214657fba",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/home/merklejerk/code/0x-monorepo/contracts/zero-ex/contracts/src/features/TransformERC20Feature.sol:TransformERC20Feature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-meta-transactions-feature-1f01b6",
+      "address": "0x1f01b6f37f8b234e607c2981a02dff2e69dfbe36",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/home/merklejerk/code/0x-monorepo/contracts/zero-ex/contracts/src/features/MetaTransactionsFeature.sol:MetaTransactionsFeature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-native-orders-feature-1fcc3e",
+      "address": "0x1fcc3e6f76f7a96cd2b9d09f1d3c041ca1403c57",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/home/merklejerk/code/0x-protocol/contracts/zero-ex/contracts/src/features/NativeOrdersFeature.sol:NativeOrdersFeature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-meta-transactions-feature-v2-27a688",
+      "address": "0x27a688d1f6d2794d0580f04dfc0fcafd0a40c59d",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/home/user/Documents/git-repos/0x/protocol/contracts/zero-ex/contracts/src/features/MetaTransactionsFeatureV2.sol:MetaTransactionsFeatureV2",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-transform-erc20-feature-44a699",
+      "address": "0x44a6999ec971cfca458aff25a808f272f6d492a2",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/zero-ex/contracts/src/features/TransformERC20Feature.sol:TransformERC20Feature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-liquidity-provider-feature-497c3a",
+      "address": "0x497c3a9d5616a064ad8e077f386d9bae949a2149",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/features/LiquidityProviderFeature.sol:LiquidityProviderFeature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-erc721-orders-feature-4af649",
+      "address": "0x4af649ffde640ceb34b1afaba3e0bb8e9698cb01",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/zero-ex/contracts/src/features/nft_orders/ERC721OrdersFeature.sol:ERC721OrdersFeature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-otc-orders-feature-5ebac8",
+      "address": "0x5ebac8dbfbba22168471b0f914131d1976536a25",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/zero-ex/contracts/src/features/OtcOrdersFeature.sol:OtcOrdersFeature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-erc1155-orders-feature-6acab4",
+      "address": "0x6acab4c9c4e3a0c78435fdb5ad1719c95460a668",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/zero-ex/contracts/src/features/nft_orders/ERC1155OrdersFeature.sol:ERC1155OrdersFeature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-simple-function-registry-843c1a",
+      "address": "0x843c1ae003a7217a122e9e2a7336377ee51b660f",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/features/SimpleFunctionRegistry.sol:SimpleFunctionRegistry",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-batch-fill-native-orders-feature-8804de",
+      "address": "0x8804de48debe3e6a565b5bce1a6889103ca12314",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/zero-ex/contracts/src/features/BatchFillNativeOrdersFeature.sol:BatchFillNativeOrdersFeature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-fund-recovery-feature-b25444",
+      "address": "0xb25444c140f0f3dbb17c8c41b1f8f89e1d814d41",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/Users/noah0x/Documents/0x/protocol/contracts/zero-ex/contracts/src/features/FundRecoveryFeature.sol:FundRecoveryFeature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-token-spender-f25416",
+      "address": "0xf25416de839fcb835538a06ba27d69c517c5a871",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/features/TokenSpender.sol:TokenSpender",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-meta-transactions-feature-f2a9f3",
+      "address": "0xf2a9f3a29fc4c70d4518f1a46227e9b0a630cae2",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/home/merklejerk/code/0x-protocol/contracts/zero-ex/contracts/src/features/MetaTransactionsFeature.sol:MetaTransactionsFeature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-ownable-f87b6f",
+      "address": "0xf87b6f46b1b834b1542cb4523f6f760c206430b5",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/features/Ownable.sol:Ownable",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-uniswap-feature-f9b305",
+      "address": "0xf9b30557afcf76ea82c04015d80057fa2147dfa9",
+      "role": "selector-routed facet",
+      "storage": "zerox-exchange-proxy",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/features/UniswapFeature.sol:UniswapFeature",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "zerox-exchange-proxy",
+        "method": "getFunctionImplementation"
+      }
+    },
+    {
+      "key": "zerox-flash-wallet",
+      "address": "0x22f9dcf4647084d6c31b2765f6910cd85c178c18",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/external/FlashWallet.sol:FlashWallet",
+      "routingNote": "getTransformWallet() of the Exchange Proxy returns this wallet at the pinned block; its owner() is the Exchange Proxy.",
+      "deploymentDoc": {
+        "line": 14,
+        "label": "Official Ethereum deployment (exchangeProxyFlashWallet)"
+      }
+    },
+    {
+      "key": "zerox-transformer-deployer",
+      "address": "0x39dce47a67ad34344eab877eae3ef1fa2a1d50bb",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/home/merklejerk/code/0x-monorepo/contracts/zero-ex/contracts/src/external/TransformerDeployer.sol:TransformerDeployer",
+      "routingNote": "getTransformerDeployer() of the Exchange Proxy returns this deployer at the pinned block. TransformERC20 derives each transformer address from it and a deployment nonce.",
+      "deploymentDoc": {
+        "line": 13,
+        "label": "Official Ethereum deployment (exchangeProxyTransformerDeployer)"
+      }
+    },
+    {
+      "key": "zerox-liquidity-provider-sandbox",
+      "address": "0x407b4128e9ecad8769b2332312a9f655cb9f5f3a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/zero-ex/contracts/src/external/LiquidityProviderSandbox.sol:LiquidityProviderSandbox",
+      "routingNote": "Immutable sandbox of the routed LiquidityProviderFeature (and of the unverified MultiplexFeature); its owner() is the Exchange Proxy.",
+      "deploymentDoc": {
+        "line": 15,
+        "label": "Official Ethereum deployment (exchangeProxyLiquidityProviderSandbox)"
+      }
+    },
+    {
+      "key": "zerox-allowance-target",
+      "address": "0xf740b67da229f2f10bcbd38a7979992fcc71b8eb",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/external/AllowanceTarget.sol:AllowanceTarget",
+      "routingNote": "getAllowanceTarget() of the Exchange Proxy returns this contract; UniswapFeature embeds it as a constant."
+    },
+    {
+      "key": "zerox-fee-collector-controller",
+      "address": "0x795e7d412dd832f094291108fdf0298cb65bdab2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/external/FeeCollectorController.sol:FeeCollectorController",
+      "routingNote": "Immutable FEE_COLLECTOR_CONTROLLER of the routed NativeOrdersFeature."
+    },
+    {
+      "key": "zerox-exchange-proxy-governor",
+      "address": "0x618f9c67ce7bf1a50afa1e7e0238422601b0ff6e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/multisig/contracts/src/ZeroExGovernor.sol:ZeroExGovernor",
+      "routingNote": "owner() of the Exchange Proxy, the TransformerDeployer and the AllowanceTarget at the pinned block.",
+      "deploymentDoc": {
+        "line": 11,
+        "label": "Official Ethereum deployment (exchangeProxyGovernor)"
+      }
+    },
+    {
+      "key": "zerox-staking-proxy",
+      "address": "0xa26e80e7dea86279c6d778d702cc413e6cffa777",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/Users/amir/github/0xproject/0x-monorepo/contracts/staking/contracts/src/StakingProxy.sol:StakingProxy",
+      "routingNote": "Immutable STAKING of the routed NativeOrdersFeature and of the FeeCollectorController. Its fallback DELEGATECALLs the stakingContract named in storage slot 3.",
+      "deploymentDoc": {
+        "line": 8,
+        "label": "Official Ethereum deployment (stakingProxy)"
+      },
+      "slotReads": [
+        {
+          "slot": "0x3",
+          "expectKey": "zerox-staking",
+          "note": "MixinStorage.stakingContract: the implementation the proxy fallback DELEGATECALLs."
+        }
+      ]
+    },
+    {
+      "key": "zerox-zrx-vault",
+      "address": "0xba7f8b5fb1b19c1211c5d49550fcd149177a5eaf",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/Users/amir/github/0xproject/0x-monorepo/contracts/staking/contracts/src/ZrxVault.sol:ZrxVault",
+      "routingNote": "Constant ZRX vault of the Staking implementation; getZrxVault() through the staking proxy returns it at the pinned block.",
+      "deploymentDoc": {
+        "line": 6,
+        "label": "Official Ethereum deployment (zrxVault)"
+      }
+    },
+    {
+      "key": "zerox-erc20-proxy-v3",
+      "address": "0x95e6f48254609a6ee006f7d493c8e5fb97094cef",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "ERC20Proxy.sol:ERC20Proxy",
+      "routingNote": "zrxAssetProxy() of the ZrxVault returns this 0x v3 ERC20Proxy at the pinned block; the vault moves ZRX through it."
+    },
+    {
+      "key": "zerox-governor-legacy",
+      "address": "0x7d3455421bbc5ed534a83c88fd80387dc8271392",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "/Users/amir/github/0xproject/0x-monorepo/contracts/multisig/contracts/src/ZeroExGovernor.sol:ZeroExGovernor",
+      "routingNote": "owner() of the staking proxy and of the ZrxVault at the pinned block.",
+      "deploymentDoc": {
+        "line": 5,
+        "label": "Official Ethereum deployment (zeroExGovernor)"
+      }
+    },
+    {
+      "key": "zerox-staking",
+      "address": "0xc46e213cc97653a8ac24b005bc7e20badacb91b8",
+      "role": "direct contract",
+      "storage": "zerox-staking-proxy",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/staking/contracts/src/Staking.sol:Staking",
+      "routingNote": "stakingContract() of the staking proxy (storage slot 3) names this implementation at the pinned block; the proxy fallback DELEGATECALLs it."
+    },
+    {
+      "key": "zerox-transformer-1-weth",
+      "address": "0x68c0bb685099dc7cb5c5ce2b26185945b357383e",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/merklejerk/code/0x-monorepo/contracts/zero-ex/contracts/src/transformers/WethTransformer.sol:WethTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 1 (Deployed event, block 10791505). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-2-pay-taker",
+      "address": "0x49b9df2c58491764cf40cb052dd4243df63622c7",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/merklejerk/code/0x-monorepo/contracts/zero-ex/contracts/src/transformers/PayTakerTransformer.sol:PayTakerTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 2 (Deployed event, block 10791506). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-3-affiliate-fee",
+      "address": "0x4581b59a05ba373b9f67676f66bdb5fcd67e7567",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/merklejerk/code/0x-monorepo/contracts/zero-ex/contracts/src/transformers/AffiliateFeeTransformer.sol:AffiliateFeeTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 3 (Deployed event, block 10791510). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-4-fill-quote",
+      "address": "0xaaeb683b35a36876bd44aea6b704f58614889228",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/merklejerk/code/0x-monorepo/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 4 (Deployed event, block 10791512). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-5-fill-quote",
+      "address": "0xfbfb26935f15db6a319a43db5085245a6df1e408",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 5 (Deployed event, block 11182463). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-6-weth",
+      "address": "0xb2bc06a4efb20fc6553a69dbfa49b7be938034a7",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/WethTransformer.sol:WethTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 6 (Deployed event, block 11375529). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer.",
+      "deploymentDoc": {
+        "line": 18,
+        "label": "Official Ethereum deployment (transformers.wethTransformer)"
+      }
+    },
+    {
+      "key": "zerox-transformer-7-pay-taker",
+      "address": "0x4638a7ebe75b911b995d0ec73a81e4f85f41f24e",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/PayTakerTransformer.sol:PayTakerTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 7 (Deployed event, block 11375538). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-8-affiliate-fee",
+      "address": "0xda6d9fc5998f550a094585cf9171f0e8ee3ac59f",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/AffiliateFeeTransformer.sol:AffiliateFeeTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 8 (Deployed event, block 11375540). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-9-fill-quote",
+      "address": "0x74c35f17a19d4ee0ddd65cc21c671806913f9176",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 9 (Deployed event, block 11375553). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-10-fill-quote",
+      "address": "0xab6959d63bf6557d4bc2a0fc5265f5a6851e33f3",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 10 (Deployed event, block 11473177). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-11-fill-quote",
+      "address": "0x5ce5174d7442061135ea849970ffc7763920e0fd",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 11 (Deployed event, block 11506947). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-12-fill-quote",
+      "address": "0xfa6282736af206cb4cfc5cb786d82aecdf1186f9",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 12 (Deployed event, block 11779614). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-13-positive-slippage-fee",
+      "address": "0xa9416ce1dbde8d331210c07b5c253d94ee4cc3fd",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/PositiveSlippageFeeTransformer.sol:PositiveSlippageFeeTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 13 (Deployed event, block 11879175). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-14-fill-quote",
+      "address": "0x227e767a9b7517681d1cb6b846aa9e541484c7ab",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 14 (Deployed event, block 11916814). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-15-fill-quote",
+      "address": "0xb8e40acea68db2a7a2020a3eba2664ba4c3b3e3d",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 15 (Deployed event, block 12155455). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-16-fill-quote",
+      "address": "0x025b4124732b1bf90cdd574975a99a6215de4a55",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/jacob/projects/ethdev/0x/workspace-remote/workspace/0x-monorepo/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 16 (Deployed event, block 12366113). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-17-fill-quote",
+      "address": "0x2bbb4abc672bc92821c99c7204afe8f25bdbc9e1",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/jacob/projects/ethdev/0x/workspace-remote/workspace/0x-monorepo/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 17 (Deployed event, block 12373662). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-18-fill-quote",
+      "address": "0xd12a34076a4d9eac4cb82d87411d958641d0db9b",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/jacob/projects/ethdev/0x/workspace-remote/workspace/0x-monorepo/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 18 (Deployed event, block 12457062). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-19-fill-quote",
+      "address": "0x75665d9a15a5212db8668bc3eb46fe09df8335af",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 19 (Deployed event, block 12601792). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-20-fill-quote",
+      "address": "0x6dfdb2537683ce6101f9090a78197dd58c30bfac",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 20 (Deployed event, block 12653144). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-21-fill-quote",
+      "address": "0xb4fa284689c9784a60d840eb136bb16c5246191f",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/jacob/projects/ethdev/0x/workspace-remote/workspace/0x-monorepo/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 21 (Deployed event, block 12969073). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-22-fill-quote",
+      "address": "0xadbe39f2988a8be1c1120f05e28cc888b150c8a6",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 22 (Deployed event, block 14632759). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-23-fill-quote",
+      "address": "0xa651c18efcf50409f3d0f5cdbf615d3016b828c8",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/noah0x/Documents/0x/BancorV3/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 23 (Deployed event, block 14898140). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-24-fill-quote",
+      "address": "0x26b2d9ea76f24206805d17565a5e0efcf787e0ae",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/0xnoah/Documents/0x_Deployments/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 24 (Deployed event, block 14963887). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-25-fill-quote",
+      "address": "0xd75a9019a2a1782ea670e4f4a55f04b43514ed53",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/kyuc/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 25 (Deployed event, block 15225397). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-26-fill-quote",
+      "address": "0xd8e10b0689d0b2f28136777635caa4abd2bb9f04",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/0xnoah/Documents/0x_Deployments/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 26 (Deployed event, block 15798279). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-27-affiliate-fee",
+      "address": "0x8146cbbe327364b13d0699f2ced39c637f92501a",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/kyuc/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/AffiliateFeeTransformer.sol:AffiliateFeeTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 27 (Deployed event, block 15898051). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer.",
+      "deploymentDoc": {
+        "line": 20,
+        "label": "Official Ethereum deployment (transformers.affiliateFeeTransformer)"
+      }
+    },
+    {
+      "key": "zerox-transformer-28-pay-taker",
+      "address": "0xea500d073652336a58846ada15c25f2c6d2d241f",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/kyuc/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/PayTakerTransformer.sol:PayTakerTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 28 (Deployed event, block 15898053). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer.",
+      "deploymentDoc": {
+        "line": 19,
+        "label": "Official Ethereum deployment (transformers.payTakerTransformer)"
+      }
+    },
+    {
+      "key": "zerox-transformer-29-positive-slippage-fee",
+      "address": "0x818a4a855bfeb16c305cb65e8d4fb239a308bc48",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/kyuc/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/PositiveSlippageFeeTransformer.sol:PositiveSlippageFeeTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 29 (Deployed event, block 15898055). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer.",
+      "deploymentDoc": {
+        "line": 22,
+        "label": "Official Ethereum deployment (transformers.positiveSlippageFeeTransformer)"
+      }
+    },
+    {
+      "key": "zerox-transformer-30-fill-quote",
+      "address": "0xce579c963709cb30d6cb16aaf6af25edb739adfe",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/kevinliao/github/0x/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 30 (Deployed event, block 16722969). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-31-fill-quote",
+      "address": "0xd7a6ced9e0eaa8e5ad6e7335d25d46b6f456d4fd",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/kevinliao/github/0x/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 31 (Deployed event, block 16723003). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-32-fill-quote",
+      "address": "0x21c3bee93fad436dedd29f971dc4fdf82f3e3a3a",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/kyuc/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 32 (Deployed event, block 17048075). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer."
+    },
+    {
+      "key": "zerox-transformer-33-fill-quote",
+      "address": "0x2fd08c1f9fc8406c1d7e3a799a13883a7e7949f0",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/sav/Repos/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "routingNote": "Deployed by the TransformerDeployer with deployment nonce 33 (Deployed event, block 17935264). TransformERC20 has the flash wallet DELEGATECALL transform() at the nonce-derived address; die() is callable by the deployer.",
+      "deploymentDoc": {
+        "line": 21,
+        "label": "Official Ethereum deployment (transformers.fillQuoteTransformer)"
+      }
+    },
+    {
+      "key": "zerox-bridge-adapter-81c0ab",
+      "address": "0x81c0ab53a7352d2e97f682a37cba44e54647eefb",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/merklejerk/code/0x-monorepo/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 4; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-d4512c",
+      "address": "0xd4512c3cc547307aefd660a300a5f88087cddf6f",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 5, 9; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-05d78d",
+      "address": "0x05d78d03d1d0298bc48ea5d8637bc37b15bbe01c",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 10; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-d30c5e",
+      "address": "0xd30c5e98001fd7389199590381dd20bc01c8530f",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 11; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-a61cf0",
+      "address": "0xa61cf08ae23677986edca8388ff8dc8382bdfd06",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 12; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-d1a547",
+      "address": "0xd1a54774b2245a18abb6a19e100b00c8aa466516",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 14; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-c7d997",
+      "address": "0xc7d997a51e27d7eb71cc0dccd357068bb9b89320",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 15; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-0b0f84",
+      "address": "0x0b0f84dee8b4098e85d97a930052fea117a6eba2",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/jacob/projects/ethdev/0x/workspace-remote/workspace/0x-monorepo/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 16; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-e6d920",
+      "address": "0xe6d9207df11c55bce2f7a189ae95e3222d5484d3",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/jacob/projects/ethdev/0x/workspace-remote/workspace/0x-monorepo/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 17; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-8953c6",
+      "address": "0x8953c63d0858d286cc407cd6f8e26b9cbd02a511",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/jacob/projects/ethdev/0x/workspace-remote/workspace/0x-monorepo/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 18; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-357755",
+      "address": "0x3577552c1fb7a44ad76beeb7ab53251668a21f8d",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 19; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-8e5885",
+      "address": "0x8e5885eb79520bd559dafd1c9daea556e245c3e8",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 20; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-22b4fc",
+      "address": "0x22b4fc7f97a9619cacbb9b99b5238797b88bc17c",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/jacob/projects/ethdev/0x/workspace-remote/workspace/0x-monorepo/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 21; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-bridge-adapter-b55b95",
+      "address": "0xb55b95a7b4297c8f9f68aba68c51d3a70532d8f9",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/home/cluracan/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/bridges/BridgeAdapter.sol:BridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 22; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-ethereum-bridge-adapter-dc3821",
+      "address": "0xdc3821f9f54cf874a1dd722875e21780ea64a857",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/noah0x/Documents/0x/BancorV3/protocol/contracts/zero-ex/contracts/src/transformers/bridges/EthereumBridgeAdapter.sol:EthereumBridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 23; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-ethereum-bridge-adapter-83f05a",
+      "address": "0x83f05aa4b28750f7427e553772118357e6612b7a",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/0xnoah/Documents/0x_Deployments/protocol/contracts/zero-ex/contracts/src/transformers/bridges/EthereumBridgeAdapter.sol:EthereumBridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 24; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-ethereum-bridge-adapter-241569",
+      "address": "0x2415697d525d0d95f5b070f91059d4aee6138989",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/kyuc/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/bridges/EthereumBridgeAdapter.sol:EthereumBridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 25; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-ethereum-bridge-adapter-29f80c",
+      "address": "0x29f80c1f685e19ae1807063eda432f431ac623d0",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/0xnoah/Documents/0x_Deployments/protocol/contracts/zero-ex/contracts/src/transformers/bridges/EthereumBridgeAdapter.sol:EthereumBridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 26; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-ethereum-bridge-adapter-2d8d9e",
+      "address": "0x2d8d9e56527b9769a081998cd2ed609464631453",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/kyuc/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/bridges/EthereumBridgeAdapter.sol:EthereumBridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 32; the transformer DELEGATECALLs trade() inside the flash wallet."
+    },
+    {
+      "key": "zerox-ethereum-bridge-adapter-a2f1f3",
+      "address": "0xa2f1f3a93921299f071a002b77a5f3175492bc6a",
+      "role": "direct contract",
+      "storage": "zerox-flash-wallet",
+      "compilationTarget": "/Users/sav/Repos/protocol/contracts/zero-ex/contracts/src/transformers/bridges/EthereumBridgeAdapter.sol:EthereumBridgeAdapter",
+      "routingNote": "Immutable bridgeAdapter of FillQuoteTransformer nonce 33; the transformer DELEGATECALLs trade() inside the flash wallet."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "zerox-exchange-proxy",
+      "abiKey": "zerox-transform-erc20-feature-44a699",
+      "method": "getTransformWallet",
+      "expectKey": "zerox-flash-wallet"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-exchange-proxy",
+      "abiKey": "zerox-transform-erc20-feature-44a699",
+      "method": "getTransformerDeployer",
+      "expectKey": "zerox-transformer-deployer"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-exchange-proxy",
+      "abiKey": "zerox-ownable-f87b6f",
+      "method": "owner",
+      "expectKey": "zerox-exchange-proxy-governor"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-exchange-proxy",
+      "abiKey": "zerox-token-spender-f25416",
+      "method": "getAllowanceTarget",
+      "expectKey": "zerox-allowance-target"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-staking-proxy",
+      "abiKey": "zerox-staking",
+      "method": "getZrxVault",
+      "expectKey": "zerox-zrx-vault"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-zrx-vault",
+      "method": "zrxAssetProxy",
+      "expectKey": "zerox-erc20-proxy-v3"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-zrx-vault",
+      "method": "stakingProxyAddress",
+      "expectKey": "zerox-staking-proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-zrx-vault",
+      "method": "owner",
+      "expectKey": "zerox-governor-legacy"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-staking-proxy",
+      "method": "owner",
+      "expectKey": "zerox-governor-legacy"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-flash-wallet",
+      "method": "owner",
+      "expectKey": "zerox-exchange-proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-liquidity-provider-sandbox",
+      "method": "owner",
+      "expectKey": "zerox-exchange-proxy"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-deployer",
+      "method": "owner",
+      "expectKey": "zerox-exchange-proxy-governor"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-allowance-target",
+      "method": "owner",
+      "expectKey": "zerox-exchange-proxy-governor"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-4-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-81c0ab"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-5-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-d4512c"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-9-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-d4512c"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-10-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-05d78d"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-11-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-d30c5e"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-12-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-a61cf0"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-14-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-d1a547"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-15-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-c7d997"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-16-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-0b0f84"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-17-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-e6d920"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-18-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-8953c6"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-19-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-357755"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-20-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-8e5885"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-21-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-22b4fc"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-22-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-bridge-adapter-b55b95"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-23-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-ethereum-bridge-adapter-dc3821"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-24-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-ethereum-bridge-adapter-83f05a"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-25-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-ethereum-bridge-adapter-241569"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-26-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-ethereum-bridge-adapter-29f80c"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-30-fill-quote",
+      "method": "bridgeAdapter",
+      "expect": "0xDCa4ee0070b4aa44b30D8af22F3CBbb2cC859dAf",
+      "note": "Bridge adapter with no code at the pinned block."
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-31-fill-quote",
+      "method": "bridgeAdapter",
+      "expect": "0x250F7E628D90f155C5cC243aEAD75dd23b4e762a",
+      "note": "Bridge adapter without verified source (open item)."
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-32-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-ethereum-bridge-adapter-2d8d9e"
+    },
+    {
+      "kind": "call",
+      "contract": "zerox-transformer-33-fill-quote",
+      "method": "bridgeAdapter",
+      "expectKey": "zerox-ethereum-bridge-adapter-a2f1f3"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "OPEN: MultiplexFeature 0xc8c10815be32536685d12ce8305425163f0c6897 (8 selectors routed by getFunctionImplementation at the pinned block)",
+      "reason": "Open, not excluded. Sourcify answers 404 and Blockscout holds no verified source for this address, so the catalog pipeline has no registry source to compile. The draft holds an exact independent rebuild (data/drafts/68), but registering it with Sourcify is a write the owner has not approved. Its 8 routed callables stay open until a source registry verifies it."
+    },
+    {
+      "item": "OPEN: BridgeAdapter 0x250f7e628d90f155c5cc243aead75dd23b4e762a (bridgeAdapter() of FillQuoteTransformer nonce 31)",
+      "reason": "Open, not excluded. It has code at the pinned block and the included transformer nonce 31 DELEGATECALLs it, but Sourcify answers 404 and Blockscout holds no verified source. Verifying it would need a source-registry write, which is not approved."
+    },
+    {
+      "item": "BridgeAdapter 0xdca4ee0070b4aa44b30d8af22f3cbbb2cc859daf (bridgeAdapter() of FillQuoteTransformer nonce 30)",
+      "reason": "No code at the pinned block (eth_getCode returns 0x from drpc and MEV Blocker), so there is no callable code to catalog; a DELEGATECALL from transformer nonce 30 to it executes nothing."
+    },
+    {
+      "item": "ERC165Feature 0x781ee6683595f823208be6540a279f940e6af196",
+      "reason": "The registry names it for selector 0x01ffc9a7 (supportsInterface), but the verified facet only has supportInterface(bytes4) = 0x75e79be6 and no fallback, so the routed selector reverts at the proxy and at the facet (two-provider receipt data/drafts/68/followup/erc165-dispatch-receipt.json). No selector of this facet is callable through the Exchange Proxy."
+    },
+    {
+      "item": "Historical feature implementations in the SimpleFunctionRegistry rollback history",
+      "reason": "320 ProxyFunctionUpdated events reconcile to the 116 nonzero selectors read with getFunctionImplementation at the pinned block (data/drafts/68/closure/replay-verification.json). Older implementations are reachable only if the owner calls rollback(); they are not routed at the pinned block."
+    },
+    {
+      "item": "0x v3 Exchange 0x61935cbdd02287b511119ddb11aeb42f1593b7ef and its registered asset proxies: ERC721Proxy 0xefc70a1b18c432bdc64b596838b4d138f6bc6cad, ERC1155Proxy 0x7eefbd48fd63d441ec7435d024ec7c5131019add, MultiAssetProxy 0xef701d5389ae74503d633396c4d654eabedc9d78, StaticCallProxy 0x3517b88c19508c08650616019062b898ab65ed29, ERC20BridgeProxy 0x8ed95d1746bf1e4dab58d8ed4724f1ef95b20db0",
+      "reason": "Legacy 0x v3 product, outside this build by owner decision (2026-12-09), flagged for review. The superseded FillQuoteTransformer nonces 4, 5, 9, 10 and 11 (included) embed the v3 Exchange as a constant, and the v3 Exchange (code present, owner 0x7d3455…1392, protocolFeeCollector = the included staking proxy, protocolFeeMultiplier 0) routes asset data through getAssetProxy to these proxies. The v3 ERC20Proxy 0x95e6…ef is included because the ZrxVault and those transformers call it directly. No current v4 feature or official-list transformer calls the v3 Exchange."
+    },
+    {
+      "item": "erc20BridgeProxy 0x8ed95d1746bf1e4dab58d8ed4724f1ef95b20db0 (official list line 9)",
+      "reason": "Legacy 0x v3 asset proxy (owner decision 2026-12-09: the catalog stops at the v3 Exchange). No included v4 runtime holds this address as a constant or immutable, and no pinned getter of an included contract returns it. It is reachable only through the v3 Exchange: getAssetProxy(0xdc1600f3) of 0x61935cbdd02287b511119ddb11aeb42f1593b7ef returns it at the pinned block. The 0x audits page lists ERC20BridgeProxy as having no third-party audit."
+    },
+    {
+      "item": "staking 0x2a17c35ff147b32f13f19f2e311446eeb02503f3 (official list line 7)",
+      "reason": "Superseded Staking implementation. stakingContract() of the staking proxy (storage slot 3) returns 0xc46e213cc97653a8ac24b005bc7e20badacb91b8 at the pinned block, which is included; no included runtime embeds 0x2a17."
+    },
+    {
+      "item": "erc20BridgeSampler 0xd8c38704c9937ea3312de29f824b4ad3450a5e61 (official list line 10)",
+      "reason": "Off-chain quote sampler for the 0x API. No selector of the Exchange Proxy routes to it, no included runtime embeds it, and no pinned getter returns it."
+    },
+    {
+      "item": "zrxToken ZRXToken 0xe41d2489571d322189246dafa5ebde1f4699f498 (official list line 3)",
+      "reason": "The ZRX ERC-20 token, a separate token product that the included ZrxVault holds and moves (transfer and, through the included v3 ERC20Proxy, transferFrom). Flagged for review: its Sourcify source compiles only with solc 0.4.11, whose standard-JSON output has no compact AST (legacyAST only), so this catalog pipeline cannot index its functions."
+    },
+    {
+      "item": "zrxTreasury 0x0bb1810061c2f5b2088054ee184e6c79e1591101 (official list line 16)",
+      "reason": "Separate ZRX treasury governance contract. No included runtime embeds it and no pinned getter of the included contracts returns it; it is not an owner or authority of any included contract."
+    },
+    {
+      "item": "etherToken WETH9 0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 (official list line 4)",
+      "reason": "Canonical WETH9, not 0x code. Several included contracts embed it as an immutable; it is evaluated as an external contract (supplements/external-scope.v1.json, WETH9)."
+    },
+    {
+      "item": "FeeCollector instances of the FeeCollectorController",
+      "reason": "CREATE2 deployments whose address is derived from a caller-supplied staking pool id (prepareFeeCollectorToPayFees, getFeeCollector), so no fixed address is called. getProtocolFeeMultiplier() of the Exchange Proxy returns 0 at the pinned block. FeeCollector.sol is compiled into the included FeeCollectorController bundle."
+    },
+    {
+      "item": "Third-party targets: Uniswap V2 factory 0x5c69bee7..., SushiSwap factory 0xc0aee478..., Uniswap V3 factory 0x1f98431c..., liquidity providers, DEX pools and tokens",
+      "reason": "Not 0x code. Factories are immutables of routed features or of the unverified MultiplexFeature; every other target is a caller-supplied address."
+    }
+  ],
+  "limitations": [
+    "Selector routing: each routed feature is bound to the selectors getFunctionImplementation(bytes4) of the Exchange Proxy names for it at the pinned block (two providers). Selectors registered to historical implementations are not routed and are not included.",
+    "Transformers are reached by deployment nonce: all 33 TransformerDeployer deployments (nonces 1 to 33, deployer nonce() = 34) have code at the pinned block and are included. Bridge adapters are the immutable bridgeAdapter() of each FillQuoteTransformer.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}
