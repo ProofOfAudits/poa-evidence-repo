@@ -2,6 +2,36 @@
 
 Ethereum mainnet block 26,392,435.
 
+## Catalog scope analysis (2026-12-09)
+
+The draft scope index has 82,011 callable rows on 2,245 addresses. The live site has 89,322 functions across 73 protocols, so a catalog with one row per pool instance would almost double the site build. Measured from `data/drafts/61` (scope index joined with the `contracts` records of both function inventories):
+
+| Group | Addresses | Callable rows |
+| --- | ---: | ---: |
+| Official registry entries (92 V3 entries plus the shared V2 Authorizer) | 93 | 2,120 classified, plus 322 identified and awaiting status |
+| Factory-created pool and LP-oracle instances (not listed in the registry) | 2,152 | 79,891 |
+
+Of the 2,164 instance contract records, none has the same runtime bytecode as another: there are 2,164 distinct `runtimeSha256` values and 2,164 distinct verification artifacts. Every instance carries its own constructor immutables (tokens, weights, curve parameters, pause window). Listing instances in `notIncluded` as "identical runtime to <sample>" would therefore be false. The draft's one masked comparison (`closure/factory-class-result.json`, WeightedPoolFactory v2 child `0xfe1a…ad61` against `0xcdf0…acc2`) shows the real relation: 16,995 bytes each, equal after zeroing the 64 compiler-defined immutable ranges.
+
+The catalog pipeline already supports that relation. `capture-catalog-state.mjs` reads every member of an `instanceEnumerations` entry on two providers and assigns it to the `instance class` whose sample runtime equals the member's runtime outside the sample's immutable ranges (`compare: "outside-immutables"`). A member that matches no class fails the capture. `verify-function-catalog.mjs` recomputes the masked sample hash. Existing catalogs use it this way:
+
+- Pendle (12,012 functions, 396 contracts): one `instance class` entry per market, PT and YT code, each a verified sample, with every factory-created instance listed in the `pendle-markets` enumeration and matched outside immutables. Instances add no function rows.
+- Balancer V2: one `instance class` entry for WeightedPool v4 (sample `MockWeightedPool`), with instances counted from the factory's `PoolCreated` events.
+- Uniswap V3: one `instance class` entry for UniswapV3Pool with two sample pools.
+- Aave: reserve token proxies are proxy classes with their instances enumerated at the pinned block.
+
+### Proposed scope
+
+- Core contracts as their own entries: every V3 entry of the official registry (Vault, VaultExtension, VaultAdmin, the Routers, BatchRouter, BufferRouter, CompositeLiquidityRouters, Aggregator routers, ProtocolFeeControllers, hooks, helpers, fee burners and sweepers, VaultExplorer, the contract registry and every pool and LP-oracle factory), plus the shared V2 Authorizer that `Vault.getAuthorizer()` names.
+- One `instance class` entry per pool or LP-oracle factory. Its sample is the factory's official `Mock…` entry in the registry (already a verified, listed address). Its members are the factory's creation events, compared outside immutables on two providers.
+- `notIncluded`: the 190 V2 registry entries (another catalog's boundary), the 20 Vault registrations that the draft could not map to an official factory, and any instance whose masked runtime matches no class, each with its reason.
+
+Expected size: about 2,442 function rows (2,120 classified plus 322 awaiting status) on 93 entries, instead of 82,011. The 222 instances without Sourcify or Blockscout verification no longer need their own source: as class members they are matched by masked runtime against a verified sample, which is what the pipeline checks. If a member does not match, it goes in `notIncluded` with that reason. No Sourcify submission is needed for this scope.
+
+The instance rows in `data/drafts/61` stay as draft evidence; they are not published as catalog rows.
+
+## Earlier checkpoint
+
 The initial checkpoint had 7,695 evidence-backed callable statuses. Full deployment, instance, and selector reconciliation is in progress. The draft remains open until the zero-unchecked gate, repository verifiers, and independent review are complete.
 
 The callable checkpoint is under `data/drafts/61/`. `checkpoint.json` records the four status counts and evidence-file digests. `callables.ndjson` contains the per-function records. Evidence files with a `.gz` suffix are gzip-compressed JSON. This checkpoint has separate scope and release checks pending.
