@@ -20,6 +20,8 @@ The auditor’s V5 bridging report includes two phases reviewing the Across V3 c
 
 The OFT report cites OP_Adapter.sol for a documentation typo outside its defining-file scope list. Its base and reviewed commit have identical normalized statements for that file. The 30 OP Adapter callables retain their previous status. The receipt records the quote and the base-to-reviewed comparison.
 
+The website’s `explorerSummaries()` confirms 0 unchecked. The repository verification passed. The scope replay passed all four groups with the documented reviewed-commit, phase, and documentation-only decisions. The unadjusted no-report checker still flags the 30 OP Adapter rows. This draft preserves that result for independent review.
+
 The remaining 48 unconfirmed callables belong to the older SpokePool defining file and the SpokePoolVerifier. Priority remains establishing all relevant reviewed revisions for those deployments, including the private phases recorded below.
 
 ## Full official Ethereum deployment catalog
