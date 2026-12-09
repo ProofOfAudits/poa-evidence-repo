@@ -2,13 +2,33 @@
 
 Ethereum mainnet block 26,392,435.
 
-## Catalog build in progress (Kiro, 2026-12-09)
+## Catalog build (Kiro, 2026-12-09): complete, 0 not checked
 
-A real catalog build now exists: `data/catalog/alchemixv2-*.json` (55 contracts, 841 callables, 34 defining files), config `scripts/catalog-sources/alchemixv2.json`, pinned state `data/catalog/pinned-state-alchemixv2-2026-12-09.json` (217 reads, drpc and mevblocker agree).
-Scope: the live addresses of the V2 docs VerifiedDeployments page, their implementations, and the contracts the debt systems call or name at the pinned block. Every other address of the official artifact lists is in the config `notIncluded` with a reason.
-Primary report: Code4rena 2022-05 contest report (reviewed contest repo commit 71abbe68). Runtime Verification's reviewed commit b5f67710 is private.
+Build: `data/catalog/alchemixv2-cacaded33bbc351f.json` (55 contracts, 841 callables, 34 defining files), config `scripts/catalog-sources/alchemixv2.json`, pinned state `data/catalog/pinned-state-alchemixv2-2026-12-09.json` (217 reads; ethereum.drpc.org and rpc.mevblocker.io agree at block 26,392,435). Display name: "Alchemix V2 (alUSD and alETH debt systems)".
 
-Open: report bindings and audit-search supplements (`data/supplements/full-version-alchemixv2*.json`) are not written yet, so the site still shows these callables as not checked. Unverifiable contracts (no Sourcify or Blockscout source; Sourcify submission not allowed): the four disabled Static Aave adapters and their four wrappers, the FRAX Transmuter whitelist 0x7f50923e, and the two TransferAdapters.
+**Official deployment list:** the [V2 docs VerifiedDeployments page](https://alchemix-finance.gitbook.io/v2/verifieddeployments.md) (read 2026-12-09, sha256 `62af1706…492b`, 25 addresses), cross-checked with the [deployments](https://github.com/alchemix-finance/deployments/tree/cd0740cf897deda5e4afc63a835f660271a3d91b/mainnet) and [v2-contracts](https://github.com/alchemix-finance/v2-contracts/tree/2b4ebfa619c4f3dd6ee48098a81e70ddb3369e53/deployments/mainnet) artifacts.
+
+**Included:** the 22 docs addresses that are live (2 Alchemist proxies, 4 Transmuter proxies, 2 TransmuterBuffer proxies, 4 Yearn adapters, 7 whitelists, WETHGateway, the docs wstETH and rETH adapters), the implementations their EIP-1967 slots name, and every contract the debt systems call or name at the pinned block: alUSD and alETH tokens (`debtToken()`), the 18 source-verified adapters returned by `getYieldTokenParameters`, the five Alchemix Static Aave wrappers, the FRAX and frxETH Transmuters (`TransmuterBuffer.transmuter()`) with their implementations and the frxETH whitelist, the EthAssetManager and PoolAssetManager AMOs (`amos()` of the alETH buffer, called through `onERC20Received`), and both ProxyAdmins (EIP-1967 admin slots).
+
+**Left out (config `notIncluded`, each with its reason):** 11 V1 contracts; 5 historical V2 implementations no proxy names; periphery that calls into the debt systems (gateways, autoleverage, conduits, keepers, migrators); adapters no Alchemist registers; separate products (ALCX, gALCX, staking, gauge controllers, other AMOs, multisig); external tokens; and contracts **without verified source**, which stay open (Sourcify submission was not allowed in this pass):
+- the four disabled Static Aave adapters 0x10dea9d2…d3bf, 0x24002395…6df4, 0xb5e99961…18e9, 0x9b59f7fc…f5b and their wrappers 0xc5c0d3e2…8c75, 0xf350c6b7…2236, 0x59417c1b…097f, 0x400509d0…0f80 (exact rebuild in `data/drafts/67/closure/legacy-aave-source.json`);
+- the FRAX Transmuter whitelist 0x7f50923e…8f68 (Blockscout partial only);
+- the TransferAdapters 0x72a7cb4d…945a and 0xb4e7cc74…1b24;
+- RewardRouter, RewardCollectors, VaultMigrationTools and old Yearn adapters (not called by included code).
+
+**Reports:** Code4rena 2022-05 contest report (`https://code4rena.com/reports/2022-05-alchemix`, sha256 `3aa36f2d…3bd4`; scope = contest repository code-423n4/2022-05-alchemix, contracts-full; reviewed commit 71abbe68 from the finding links, de65c34c differs only in package.json) and Runtime Verification's Alchemix v2 audit (sha256 `5e1a3420…ba82`; scope lists AlchemistV2, AlchemicToken, TransmuterV2, TransmuterBuffer, WETHGateway, YearnTokenAdapter; reviewed commit b5f67710 is in a private repository). Evidence: `data/supplements/full-version-alchemixv2.v1.json` and `full-version-alchemixv2-audit-search.v1.json`.
+
+| Status | Callables | Files |
+| --- | ---: | --- |
+| Audited, same code | 175 | TransmuterBuffer, WETHGateway, YearnTokenAdapter (4 docs adapters), Whitelist (8), EthAssetManager, docs WstETHAdapterV1 and RETHAdapterV1 (flattened: contract body identical) |
+| Audited earlier version, code changed | 39 | VesperAdapterV1 (inherits MutexLock instead of Mutex), v2-foundry RETHAdapterV1 (Uniswap swap path), Multicall (3 copies) |
+| Audit found, code not confirmed | 150 | AlchemistV2, TransmuterV2 (3 implementations), flattened YearnTokenAdapter: the contest copy differs, and Runtime Verification's private commit cannot be compared |
+| No report found yet | 477 | OpenZeppelin 3.x/4.x files and inlined copies, AAVETokenAdapter, StaticAToken, WstETHAdapter, FraxEthAdapter, apxETHAdapter, PoolAssetManager, AlToken, AlEth |
+| Not checked | 0 | |
+
+Checks: `npm run manifest`, `npm run check`, `npm run verify` pass; the site check (`explorerSummaries()`) shows not-checked 0 for alchemixv2.
+
+Open: the unverifiable contracts above; CertiK's May 2021 V1 assessment is listed on CertiK Skynet but its PDF could not be retrieved, so AlToken and AlEth stay "No report found yet". The draft files under `data/drafts/67` are earlier working evidence; the catalog build above supersedes their counts.
 
 ## Callable evidence
 
