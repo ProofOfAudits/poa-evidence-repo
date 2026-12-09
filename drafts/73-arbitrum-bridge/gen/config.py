@@ -92,7 +92,7 @@ NOT = [
 ]
 cfg = dict(id=PID, name='Arbitrum Bridge', version='Arbitrum One Ethereum-side (L1) rollup, bridge, fraud-proof and token bridge contracts at block 26,392,435',
            deploymentSource=DOCS, evidenceMode='full', pinnedExtension='pinned-state-arbitrum-bridge-2026-12-09.json', storeRuntime='hash',
-           reportSummary='reports/arbitrum-bridge-trailofbits-2024-12.summary.json', reportBindingPath='(?!)', catalogReportContracts=[],
+           reportSummary='reports/arbitrum-bridge-trailofbits-2024-10.summary.json', reportBindingPath='(?!)', catalogReportContracts=[],
            contracts=C, notIncluded=NOT,
            limitations=['The rollup proxy has two implementations: calls from its EIP-1967 admin (the UpgradeExecutor) reach RollupAdminLogic, every other caller reaches RollupUserLogic. Both are catalogued; the secondary implementation slot read at the pinned block binds RollupUserLogic to the rollup.',
                         'The eight validator wallets are TransparentUpgradeableProxy instances of the ValidatorWalletCreator template, each with its own ProxyAdmin; one sample wallet and one sample ProxyAdmin are catalogued and the other seven of each are checked for the same runtime.',
