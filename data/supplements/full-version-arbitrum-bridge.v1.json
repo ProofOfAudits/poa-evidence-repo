@@ -434,6 +434,46 @@
    "textKind": "pdftotext",
    "textExtractor": "pypdf 7.3.1",
    "note": "The review covered commit eaa9d60 and focused on its new executeCall function (page 5)."
+  },
+  {
+   "id": "fv-arbitrum-bridge-code4rena-2024-05",
+   "protocolId": "arbitrum-bridge",
+   "firm": "Code4rena",
+   "title": "Arbitrum BoLD (Findings & Analysis Report)",
+   "dateLabel": "June 17, 2024 · report date (contest May 10 – May 27, 2024)",
+   "url": "https://docs.arbitrum.io/audit-reports/2024_06_17_code4rena_security_audit_arbos30_nitro_upgrade.pdf",
+   "sha256": "e366c671e0adef57fea2235762ddc74c5969d9440b76886ec77177ca2e2beb49",
+   "reviewedCommit": "fa413646bb4776c114234bcde97bab901f3653e0",
+   "gates": {
+    "SCHEMA": "passed",
+    "INVARIANT": "passed",
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "passed",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "passed",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "candidatePath": "/evidence/supplements/candidates/arbitrum-bridge-code4rena-2024-05.json",
+   "citedCommits": [
+    {
+     "sha": "fa413646bb4776c114234bcde97bab901f3653e0",
+     "repo": "code-423n4/2024-05-arbitrum-foundation",
+     "citation": {
+      "documentSha256": "e366c671e0adef57fea2235762ddc74c5969d9440b76886ec77177ca2e2beb49",
+      "locator": "page:4;section:Scope",
+      "page": 4,
+      "quote": "The code under review can be found within the C4 Arbitrum BoLD repository, and is composed of 14 interfaces and 27 logic contracts written in the Solidity programming language and includes 3,603 lines of Solidity code.",
+      "quoteSha256": "7a3b97d5dc2ddda2396fe586b85cce5b5ae0786ef92ad0a7ef47aa2fb7511c66",
+      "section": "Scope"
+     }
+    }
+   ],
+   "textKind": "pdftotext",
+   "textExtractor": "pypdf 7.3.1",
+   "note": "The report (page 4) puts the code under review in the C4 Arbitrum BoLD repository, code-423n4/2024-05-arbitrum-foundation. Its scope.txt at fa413646 (sha256 bd9f94443fb7, linked from the README 'Files in scope' section, README sha256 d238f4c9bb19) lists 39 files. fa413646 is the last README change before the contest opened on May 10, 2024; src/ is unchanged from there to the repository head f6d314dc. The README also says that issues whose root cause exists in nitro-contracts@77ee9de are out of scope, and that One Step Proof contracts are out of scope."
   }
  ],
  "bindings": [
@@ -2008,6 +2048,461 @@
     }
    },
    "note": "The report reviewed commit eaa9d60, focusing on its executeCall function (page 5); the deployed UpgradeExecutor.sol is identical to the file at that commit."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-consensys-2022-06",
+   "sourcePath": "src/rollup/RollupUserLogic.sol",
+   "file": "contracts/src/",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+    "locator": "page:2;section:Scope",
+    "page": 2,
+    "quote": "Our review focused on the files in contracts/src of github/OffchainLabs/Nitro @ ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0.",
+    "quoteSha256": "74c3b1f41aca8fd0132dcc667bf01d89533497c4545dd9557579b33aae875254",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-rollup-user-logic"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0",
+    "repo": "OffchainLabs/nitro",
+    "repoPath": "contracts/src/rollup/RollupUserLogic.sol",
+    "deployedSha256": "342cdb3eb7f4f63de5db11795e5b1b9e4917e3f025031c1972bc67078a87618a",
+    "reviewedSha256": "fda834737d822c1caed0c475f6e420d1928a94949de32b4cda39228df1eb8ab4",
+    "changedLines": 1009,
+    "statements": {
+     "state": "differs",
+     "changed": 359
+    }
+   }
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-code4rena-2024-05",
+   "sourcePath": "src/rollup/RollupUserLogic.sol",
+   "file": "RollupUserLogic.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "e366c671e0adef57fea2235762ddc74c5969d9440b76886ec77177ca2e2beb49",
+    "locator": "page:4;section:Scope",
+    "page": 4,
+    "quote": "The code under review can be found within the C4 Arbitrum BoLD repository, and is composed of 14 interfaces and 27 logic contracts written in the Solidity programming language and includes 3,603 lines of Solidity code.",
+    "quoteSha256": "7a3b97d5dc2ddda2396fe586b85cce5b5ae0786ef92ad0a7ef47aa2fb7511c66",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-rollup-user-logic"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "fa413646bb4776c114234bcde97bab901f3653e0",
+    "repo": "code-423n4/2024-05-arbitrum-foundation",
+    "repoPath": "src/rollup/RollupUserLogic.sol",
+    "deployedSha256": "342cdb3eb7f4f63de5db11795e5b1b9e4917e3f025031c1972bc67078a87618a",
+    "reviewedSha256": "0ab6d9c7b0c468d3719e7c0144cd34e5b4582af0a88fe245a7f3d7f7ea9fed31",
+    "changedLines": 174,
+    "statements": {
+     "state": "differs",
+     "changed": 57
+    }
+   },
+   "note": "The report's Scope section puts the code under review in the C4 Arbitrum BoLD repository; its scope.txt at fa413646 lists src/rollup/RollupUserLogic.sol (line 39). The README excludes issues whose root cause exists in nitro-contracts@77ee9de."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-consensys-2022-06",
+   "sourcePath": "src/osp/OneStepProofEntry.sol",
+   "file": "contracts/src/",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+    "locator": "page:2;section:Scope",
+    "page": 2,
+    "quote": "Our review focused on the files in contracts/src of github/OffchainLabs/Nitro @ ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0.",
+    "quoteSha256": "74c3b1f41aca8fd0132dcc667bf01d89533497c4545dd9557579b33aae875254",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-one-step-proof-entry"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0",
+    "repo": "OffchainLabs/nitro",
+    "repoPath": "contracts/src/osp/OneStepProofEntry.sol",
+    "deployedSha256": "9140795e4848cf63d0d71f3604d6f9f6b6018a3581590958c1444ac55a21b093",
+    "reviewedSha256": "f877a64e2c903bcd52f580e0cc034c99db9f6ff14349ae1df94a036e68164cab",
+    "changedLines": 149,
+    "statements": {
+     "state": "differs",
+     "changed": 62
+    }
+   }
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-consensys-2022-06",
+   "sourcePath": "src/osp/OneStepProver0.sol",
+   "file": "contracts/src/",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+    "locator": "page:2;section:Scope",
+    "page": 2,
+    "quote": "Our review focused on the files in contracts/src of github/OffchainLabs/Nitro @ ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0.",
+    "quoteSha256": "74c3b1f41aca8fd0132dcc667bf01d89533497c4545dd9557579b33aae875254",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-one-step-prover-0"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0",
+    "repo": "OffchainLabs/nitro",
+    "repoPath": "contracts/src/osp/OneStepProver0.sol",
+    "deployedSha256": "faed51ae51e9891e1190f0945eb8ffd9c7a0daff7c9b00469aba92a541313ab5",
+    "reviewedSha256": "95c895bf396b4abe529e86e2a1fe8d6c50c17e32025763460acc0ef7f3a0c790",
+    "changedLines": 221,
+    "statements": {
+     "state": "differs",
+     "changed": 114
+    }
+   }
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-consensys-2022-06",
+   "sourcePath": "src/osp/OneStepProverMemory.sol",
+   "file": "contracts/src/",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+    "locator": "page:2;section:Scope",
+    "page": 2,
+    "quote": "Our review focused on the files in contracts/src of github/OffchainLabs/Nitro @ ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0.",
+    "quoteSha256": "74c3b1f41aca8fd0132dcc667bf01d89533497c4545dd9557579b33aae875254",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-one-step-prover-memory"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0",
+    "repo": "OffchainLabs/nitro",
+    "repoPath": "contracts/src/osp/OneStepProverMemory.sol",
+    "deployedSha256": "110e26d0c1c4f62efc1313c7270f4cb1cc04ebbd842cf9907233a395f8a0e5cd",
+    "reviewedSha256": "7f32db409d99933f80f47216f58a94ddef86481577f36aae985b6daeb7622026",
+    "changedLines": 77,
+    "statements": {
+     "state": "differs",
+     "changed": 34
+    }
+   }
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-consensys-2022-06",
+   "sourcePath": "src/osp/OneStepProverHostIo.sol",
+   "file": "contracts/src/",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+    "locator": "page:2;section:Scope",
+    "page": 2,
+    "quote": "Our review focused on the files in contracts/src of github/OffchainLabs/Nitro @ ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0.",
+    "quoteSha256": "74c3b1f41aca8fd0132dcc667bf01d89533497c4545dd9557579b33aae875254",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-one-step-prover-host-io"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0",
+    "repo": "OffchainLabs/nitro",
+    "repoPath": "contracts/src/osp/OneStepProverHostIo.sol",
+    "deployedSha256": "f90712641c56729ce6de102a2179a8b2e53816cd4e578be69a281f0dad37b37f",
+    "reviewedSha256": "396110949d7b4a6d0ba5eb9fd52d26f38d3563e03ace36e601924ba4bd459b8b",
+    "changedLines": 377,
+    "statements": {
+     "state": "differs",
+     "changed": 210
+    }
+   }
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-consensys-2022-06",
+   "sourcePath": "src/bridge/Bridge.sol",
+   "file": "contracts/src/",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+    "locator": "page:2;section:Scope",
+    "page": 2,
+    "quote": "Our review focused on the files in contracts/src of github/OffchainLabs/Nitro @ ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0.",
+    "quoteSha256": "74c3b1f41aca8fd0132dcc667bf01d89533497c4545dd9557579b33aae875254",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-bridge-implementation"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0",
+    "repo": "OffchainLabs/nitro",
+    "repoPath": "contracts/src/bridge/Bridge.sol",
+    "deployedSha256": "c27a3d54fde3e2a6009d9a4cdc2d869646fa37d8930ba4268153413476b7953f",
+    "reviewedSha256": "49b7234958f8b47c90a6d89a17209604495caf753efb888d5ef8d4659c8aadfe",
+    "changedLines": 160,
+    "statements": {
+     "state": "differs",
+     "changed": 92
+    }
+   }
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-trailofbits-2022-10",
+   "sourcePath": "src/osp/OneStepProverMath.sol",
+   "file": "nitro/",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "c316d96ec5dd350a9d69434c27b14267ea36d7c9a77436886c5912b1cc2bdeb1",
+    "locator": "page:10;section:Project Targets",
+    "page": 10,
+    "quote": "nitro/contracts Repository https://github.com/OffchainLabs/nitro Version cc7bd52a5ba27087a86161073f272d1f79fefa0b",
+    "quoteSha256": "e510c55322b570451e156b9577d04f955fdb2b90fc16fa64f08efeece8d79506",
+    "section": "Project Targets"
+   },
+   "contractIds": [
+    "arbitrum-one-step-prover-math"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "cc7bd52a5ba27087a86161073f272d1f79fefa0b",
+    "repo": "OffchainLabs/nitro",
+    "repoPath": "contracts/src/osp/OneStepProverMath.sol",
+    "deployedSha256": "0b12341bc0b72565f70693d7caa444d69ae64a840f79f17e1fc4dc17267d97d7",
+    "reviewedSha256": "6885916d9bed7eb0381b8a5829ff0976f73a7d5c35f09468305ee2925c83e6aa",
+    "changedLines": 40,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The text differs only in comments, whitespace or licence lines; the code statements are identical."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-code4rena-2024-05",
+   "sourcePath": "src/rollup/RollupProxy.sol",
+   "file": "RollupProxy.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "e366c671e0adef57fea2235762ddc74c5969d9440b76886ec77177ca2e2beb49",
+    "locator": "page:4;section:Scope",
+    "page": 4,
+    "quote": "The code under review can be found within the C4 Arbitrum BoLD repository, and is composed of 14 interfaces and 27 logic contracts written in the Solidity programming language and includes 3,603 lines of Solidity code.",
+    "quoteSha256": "7a3b97d5dc2ddda2396fe586b85cce5b5ae0786ef92ad0a7ef47aa2fb7511c66",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-rollup"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "fa413646bb4776c114234bcde97bab901f3653e0",
+    "repo": "code-423n4/2024-05-arbitrum-foundation",
+    "repoPath": "src/rollup/RollupProxy.sol",
+    "deployedSha256": "ef44aa0f5a71a1adf35ed215faa827728766fdd483bac38095ec0c8fcd8755b3",
+    "reviewedSha256": "b176f1a49a4bb852794d6f4622bee5b2480d17f6b44afa89538d7ef9760f1590",
+    "changedLines": 18,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "The report's Scope section puts the code under review in the C4 Arbitrum BoLD repository; its scope.txt at fa413646 lists src/rollup/RollupProxy.sol (line 38). The text differs only in comments, whitespace or licence lines; the code statements are identical. The README excludes issues whose root cause exists in nitro-contracts@77ee9de."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-consensys-2022-06",
+   "sourcePath": "src/bridge/Inbox.sol",
+   "file": "contracts/src/",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+    "locator": "page:2;section:Scope",
+    "page": 2,
+    "quote": "Our review focused on the files in contracts/src of github/OffchainLabs/Nitro @ ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0.",
+    "quoteSha256": "74c3b1f41aca8fd0132dcc667bf01d89533497c4545dd9557579b33aae875254",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-delayed-inbox-implementation"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0",
+    "repo": "OffchainLabs/nitro",
+    "repoPath": "contracts/src/bridge/Inbox.sol",
+    "deployedSha256": "811818cff3a2047aa64992508977f557b5a97a5ffff1f65994527255ab921fa9",
+    "reviewedSha256": "b8775fe762fa135c08fe8ca19054fed9112fa21e52b1e01a1dbcdcebb7f15373",
+    "changedLines": 596,
+    "statements": {
+     "state": "differs",
+     "changed": 141
+    }
+   }
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-consensys-2022-06",
+   "sourcePath": "src/bridge/SequencerInbox.sol",
+   "file": "contracts/src/",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+    "locator": "page:2;section:Scope",
+    "page": 2,
+    "quote": "Our review focused on the files in contracts/src of github/OffchainLabs/Nitro @ ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0.",
+    "quoteSha256": "74c3b1f41aca8fd0132dcc667bf01d89533497c4545dd9557579b33aae875254",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-sequencer-inbox-implementation"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0",
+    "repo": "OffchainLabs/nitro",
+    "repoPath": "contracts/src/bridge/SequencerInbox.sol",
+    "deployedSha256": "821e0806eff712a90e42e536f9e393832226e4bcdfaf7fb9b7f89ed6295193ba",
+    "reviewedSha256": "c6017d0f8c45b14432f58cd8807f12ec6052de10be225c7ccc230bfe5b5dcfb7",
+    "changedLines": 955,
+    "statements": {
+     "state": "differs",
+     "changed": 460
+    }
+   }
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-code4rena-2024-05",
+   "sourcePath": "src/bridge/SequencerInbox.sol",
+   "file": "SequencerInbox.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "e366c671e0adef57fea2235762ddc74c5969d9440b76886ec77177ca2e2beb49",
+    "locator": "page:4;section:Scope",
+    "page": 4,
+    "quote": "The code under review can be found within the C4 Arbitrum BoLD repository, and is composed of 14 interfaces and 27 logic contracts written in the Solidity programming language and includes 3,603 lines of Solidity code.",
+    "quoteSha256": "7a3b97d5dc2ddda2396fe586b85cce5b5ae0786ef92ad0a7ef47aa2fb7511c66",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-sequencer-inbox-implementation"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "fa413646bb4776c114234bcde97bab901f3653e0",
+    "repo": "code-423n4/2024-05-arbitrum-foundation",
+    "repoPath": "src/bridge/SequencerInbox.sol",
+    "deployedSha256": "821e0806eff712a90e42e536f9e393832226e4bcdfaf7fb9b7f89ed6295193ba",
+    "reviewedSha256": "a37e1a26a88cbfa8f5e23a6b46f0a877442b4bc725988d9990633b7083d81e1d",
+    "changedLines": 409,
+    "statements": {
+     "state": "differs",
+     "changed": 30
+    }
+   },
+   "note": "The report's Scope section puts the code under review in the C4 Arbitrum BoLD repository; its scope.txt at fa413646 lists src/bridge/SequencerInbox.sol (line 15). The README excludes issues whose root cause exists in nitro-contracts@77ee9de."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-consensys-2022-06",
+   "sourcePath": "src/rollup/RollupCore.sol",
+   "file": "contracts/src/",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+    "locator": "page:2;section:Scope",
+    "page": 2,
+    "quote": "Our review focused on the files in contracts/src of github/OffchainLabs/Nitro @ ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0.",
+    "quoteSha256": "74c3b1f41aca8fd0132dcc667bf01d89533497c4545dd9557579b33aae875254",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-rollup-admin-logic",
+    "arbitrum-rollup-user-logic"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0",
+    "repo": "OffchainLabs/nitro",
+    "repoPath": "contracts/src/rollup/RollupCore.sol",
+    "deployedSha256": "c2a0abca6d7033a82cb416998d6c423073beb8c3299036e3c323ec8694b861f9",
+    "reviewedSha256": "4f4098223d611274dd0e5151bafe9a9cae21442e3e1e716bb0bad9d4b072ccc4",
+    "changedLines": 943,
+    "statements": {
+     "state": "differs",
+     "changed": 384
+    }
+   }
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "reportId": "fv-arbitrum-bridge-code4rena-2024-05",
+   "sourcePath": "src/rollup/RollupCore.sol",
+   "file": "RollupCore.sol",
+   "pathBasis": "exact-path",
+   "basis": "scope-folder",
+   "citation": {
+    "documentSha256": "e366c671e0adef57fea2235762ddc74c5969d9440b76886ec77177ca2e2beb49",
+    "locator": "page:4;section:Scope",
+    "page": 4,
+    "quote": "The code under review can be found within the C4 Arbitrum BoLD repository, and is composed of 14 interfaces and 27 logic contracts written in the Solidity programming language and includes 3,603 lines of Solidity code.",
+    "quoteSha256": "7a3b97d5dc2ddda2396fe586b85cce5b5ae0786ef92ad0a7ef47aa2fb7511c66",
+    "section": "Scope"
+   },
+   "contractIds": [
+    "arbitrum-rollup-admin-logic",
+    "arbitrum-rollup-user-logic"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "fa413646bb4776c114234bcde97bab901f3653e0",
+    "repo": "code-423n4/2024-05-arbitrum-foundation",
+    "repoPath": "src/rollup/RollupCore.sol",
+    "deployedSha256": "c2a0abca6d7033a82cb416998d6c423073beb8c3299036e3c323ec8694b861f9",
+    "reviewedSha256": "fca010fd98930a744d705a06e347ab065d63799071d299216ceb0b4e379f765b",
+    "changedLines": 159,
+    "statements": {
+     "state": "differs",
+     "changed": 34
+    }
+   },
+   "note": "The report's Scope section puts the code under review in the C4 Arbitrum BoLD repository; its scope.txt at fa413646 lists src/rollup/RollupCore.sol (line 35). The README excludes issues whose root cause exists in nitro-contracts@77ee9de."
   }
  ],
  "creditRulings": [
@@ -2175,6 +2670,291 @@
    "ruling": "weak",
    "reason": "earlier-version",
    "note": "The report reviewed src/FeeRouter/ParentToChildRewardRouter.sol at b390734d; the deployed file differs (10 changed lines, 5 changed statements). The deployed router (fund-distribution-contracts fd8b88f1, July 2024, a descendant of the reviewed commit) switches to SafeERC20 safeApprove."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/rollup/RollupUserLogic.sol",
+   "contractIds": [
+    "arbitrum-rollup-user-logic"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). This file's code did not change in that range (bold 6b42a38f contracts/src/rollup/RollupUserLogic.sol and acb2fd27 are identical except imports once comments, whitespace and pragma are removed), so the reviewed changes did not touch it. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+   "sourcePath": "src/rollup/RollupUserLogic.sol",
+   "contractIds": [
+    "arbitrum-rollup-user-logic"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed contracts/src/rollup/RollupUserLogic.sol at ae5c3ba6 (scope: the files in contracts/src); the deployed file differs (1009 changed lines, 359 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "e366c671e0adef57fea2235762ddc74c5969d9440b76886ec77177ca2e2beb49",
+   "sourcePath": "src/rollup/RollupUserLogic.sol",
+   "contractIds": [
+    "arbitrum-rollup-user-logic"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The contest reviewed src/rollup/RollupUserLogic.sol at code-423n4/2024-05-arbitrum-foundation fa413646; the deployed file differs (174 changed lines, 57 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/osp/OneStepProofEntry.sol",
+   "contractIds": [
+    "arbitrum-one-step-proof-entry"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). This file's code did not change in that range (bold 6b42a38f contracts/src/osp/OneStepProofEntry.sol and acb2fd27 are identical once comments, whitespace and pragma are removed), so the reviewed changes did not touch it. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+   "sourcePath": "src/osp/OneStepProofEntry.sol",
+   "contractIds": [
+    "arbitrum-one-step-proof-entry"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed contracts/src/osp/OneStepProofEntry.sol at ae5c3ba6 (scope: the files in contracts/src); the deployed file differs (149 changed lines, 62 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/osp/OneStepProver0.sol",
+   "contractIds": [
+    "arbitrum-one-step-prover-0"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). This file's code did not change in that range (bold 6b42a38f contracts/src/osp/OneStepProver0.sol and acb2fd27 are identical once comments, whitespace and pragma are removed), so the reviewed changes did not touch it. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+   "sourcePath": "src/osp/OneStepProver0.sol",
+   "contractIds": [
+    "arbitrum-one-step-prover-0"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed contracts/src/osp/OneStepProver0.sol at ae5c3ba6 (scope: the files in contracts/src); the deployed file differs (221 changed lines, 114 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/osp/OneStepProverMemory.sol",
+   "contractIds": [
+    "arbitrum-one-step-prover-memory"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). This file's code did not change in that range (bold 6b42a38f contracts/src/osp/OneStepProverMemory.sol and acb2fd27 are identical once comments, whitespace and pragma are removed), so the reviewed changes did not touch it. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+   "sourcePath": "src/osp/OneStepProverMemory.sol",
+   "contractIds": [
+    "arbitrum-one-step-prover-memory"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed contracts/src/osp/OneStepProverMemory.sol at ae5c3ba6 (scope: the files in contracts/src); the deployed file differs (77 changed lines, 34 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/osp/OneStepProverHostIo.sol",
+   "contractIds": [
+    "arbitrum-one-step-prover-host-io"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). This file's code did not change in that range (bold 6b42a38f contracts/src/osp/OneStepProverHostIo.sol and acb2fd27 are identical once comments, whitespace and pragma are removed), so the reviewed changes did not touch it. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+   "sourcePath": "src/osp/OneStepProverHostIo.sol",
+   "contractIds": [
+    "arbitrum-one-step-prover-host-io"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed contracts/src/osp/OneStepProverHostIo.sol at ae5c3ba6 (scope: the files in contracts/src); the deployed file differs (377 changed lines, 210 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/bridge/Bridge.sol",
+   "contractIds": [
+    "arbitrum-bridge-implementation"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). This file's code did not change in that range (bold 6b42a38f contracts/src/bridge/Bridge.sol and acb2fd27 are identical except imports once comments, whitespace and pragma are removed), so the reviewed changes did not touch it. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+   "sourcePath": "src/bridge/Bridge.sol",
+   "contractIds": [
+    "arbitrum-bridge-implementation"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed contracts/src/bridge/Bridge.sol at ae5c3ba6 (scope: the files in contracts/src); the deployed file differs (160 changed lines, 92 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/osp/OneStepProverMath.sol",
+   "contractIds": [
+    "arbitrum-one-step-prover-math"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). This file's code did not change in that range (bold 6b42a38f contracts/src/osp/OneStepProverMath.sol and acb2fd27 are identical once comments, whitespace and pragma are removed), so the reviewed changes did not touch it. A diff-only review does not credit the whole file. The same code is credited by Trail of Bits' October 2022 Nitro assessment (nitro/contracts at cc7bd52a), a full-scope review of a normalized-identical version."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/rollup/RollupProxy.sol",
+   "contractIds": [
+    "arbitrum-rollup"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). This file's code did not change in that range (bold 6b42a38f contracts/src/rollup/RollupProxy.sol and acb2fd27 are identical once comments, whitespace and pragma are removed), so the reviewed changes did not touch it. A diff-only review does not credit the whole file. The same code is credited by the Code4rena Arbitrum BoLD contest, whose scope.txt lists the file, at a normalized-identical version."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/libraries/DoubleLogicUUPSUpgradeable.sol",
+   "contractIds": [
+    "arbitrum-rollup-admin-logic"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). This file's code did not change in that range (bold 6b42a38f contracts/src/libraries/DoubleLogicUUPSUpgradeable.sol and acb2fd27 are identical once comments, whitespace and pragma are removed), so the reviewed changes did not touch it. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/bridge/AbsInbox.sol",
+   "contractIds": [
+    "arbitrum-delayed-inbox-implementation"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). The reviewed changes touched this file (32 normalized statements differ between bold 6b42a38f contracts/src/bridge/AbsInbox.sol and acb2fd27), but only the changed lines were reviewed, and no full-scope review covers an identical or normalized-identical version of the whole file. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/bridge/AbsOutbox.sol",
+   "contractIds": [
+    "arbitrum-outbox-implementation"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). The reviewed changes touched this file (10 normalized statements differ between bold 6b42a38f contracts/src/bridge/AbsOutbox.sol and acb2fd27), but only the changed lines were reviewed, and no full-scope review covers an identical or normalized-identical version of the whole file. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/bridge/Inbox.sol",
+   "contractIds": [
+    "arbitrum-delayed-inbox-implementation"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). The reviewed changes touched this file (7 normalized statements differ between bold 6b42a38f contracts/src/bridge/Inbox.sol and acb2fd27), but only the changed lines were reviewed, and no full-scope review covers an identical or normalized-identical version of the whole file. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+   "sourcePath": "src/bridge/Inbox.sol",
+   "contractIds": [
+    "arbitrum-delayed-inbox-implementation"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed contracts/src/bridge/Inbox.sol at ae5c3ba6 (scope: the files in contracts/src); the deployed file differs (596 changed lines, 141 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/bridge/SequencerInbox.sol",
+   "contractIds": [
+    "arbitrum-sequencer-inbox-implementation"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). The reviewed changes touched this file (24 normalized statements differ between bold 6b42a38f contracts/src/bridge/SequencerInbox.sol and acb2fd27), but only the changed lines were reviewed, and no full-scope review covers an identical or normalized-identical version of the whole file. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+   "sourcePath": "src/bridge/SequencerInbox.sol",
+   "contractIds": [
+    "arbitrum-sequencer-inbox-implementation"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed contracts/src/bridge/SequencerInbox.sol at ae5c3ba6 (scope: the files in contracts/src); the deployed file differs (955 changed lines, 460 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "e366c671e0adef57fea2235762ddc74c5969d9440b76886ec77177ca2e2beb49",
+   "sourcePath": "src/bridge/SequencerInbox.sol",
+   "contractIds": [
+    "arbitrum-sequencer-inbox-implementation"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The contest reviewed src/bridge/SequencerInbox.sol at code-423n4/2024-05-arbitrum-foundation fa413646; the deployed file differs (409 changed lines, 30 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/rollup/AbsRollupEventInbox.sol",
+   "contractIds": [
+    "arbitrum-rollup-event-inbox-implementation"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). The reviewed changes touched this file (13 normalized statements differ between bold 6b42a38f contracts/src/rollup/AbsRollupEventInbox.sol and acb2fd27), but only the changed lines were reviewed, and no full-scope review covers an identical or normalized-identical version of the whole file. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "ce67f507cf97051e21bd5d005aebc988d4dfc20a084a3b875096669732334175",
+   "sourcePath": "src/rollup/RollupCore.sol",
+   "contractIds": [
+    "arbitrum-rollup-admin-logic",
+    "arbitrum-rollup-user-logic"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Trail of Bits reviewed only the changes to the BoLD contracts between bold 6b42a38f and nitro-contracts acb2fd27 (page 7). The reviewed changes touched this file (4 normalized statements differ between bold 6b42a38f contracts/src/rollup/RollupCore.sol and acb2fd27), but only the changed lines were reviewed, and no full-scope review covers an identical or normalized-identical version of the whole file. A diff-only review does not credit the whole file. The file's status comes from its full-scope reviews."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "bec48ff434929d85ad8412c729294b6453e4b7f22731079f857449872e810ee9",
+   "sourcePath": "src/rollup/RollupCore.sol",
+   "contractIds": [
+    "arbitrum-rollup-admin-logic",
+    "arbitrum-rollup-user-logic"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The report reviewed contracts/src/rollup/RollupCore.sol at ae5c3ba6 (scope: the files in contracts/src); the deployed file differs (943 changed lines, 384 changed statements)."
+  },
+  {
+   "protocolId": "arbitrum-bridge",
+   "documentSha256": "e366c671e0adef57fea2235762ddc74c5969d9440b76886ec77177ca2e2beb49",
+   "sourcePath": "src/rollup/RollupCore.sol",
+   "contractIds": [
+    "arbitrum-rollup-admin-logic",
+    "arbitrum-rollup-user-logic"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "The contest reviewed src/rollup/RollupCore.sol at code-423n4/2024-05-arbitrum-foundation fa413646; the deployed file differs (159 changed lines, 34 changed statements)."
   }
  ]
 }
