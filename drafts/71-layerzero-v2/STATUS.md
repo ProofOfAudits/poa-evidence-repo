@@ -53,6 +53,6 @@ The isolated [unavailable-reviewed-code check](unavailable-reviewed-code-check.j
 The full explorer export and per-protocol release gates remain open.
 
 
-[OtterSec and Paladin scope comparisons](layerzero-audit-review-comparisons.json) record 172 additional same-code rows that passed the isolated repository gate. OtterSec identifies its reviewed revision in the Scope section. The [PriceFeed earlier-version check](pricefeed-earlier-version-check.json) passed for its 23 defining callables. Exact OpenZeppelin 4.9 source matches support [18 Ownable](ownable-version-line-check.json) and [20 DVN library](dvn-library-version-line-check.json) no-report rows under the version-line rule.
+[OtterSec and Paladin scope comparisons](layerzero-audit-review-comparisons.json) record all 224 same-code rows that passed the isolated repository gate. OtterSec identifies its reviewed revision in the Scope section. The [PriceFeed earlier-version check](pricefeed-earlier-version-check.json) passed for its 23 defining callables. Exact OpenZeppelin 4.9 source matches support [18 Ownable](ownable-version-line-check.json) and [20 DVN library](dvn-library-version-line-check.json) no-report rows under the version-line rule.
 
-All 395 mapped callables now have status candidates. The catalog completeness gate remains open because the pinned Executor implementation still lacks a matching verified source bundle.
+All 395 mapped callables now have one status and a passing isolated check. The [lzRead unavailable-source check](lzread-unavailable-reviewed-code-check.json) passed for the 23 lzRead callables with inaccessible reviewed revisions. The catalog completeness gate remains open because the pinned Executor implementation still lacks a matching verified source bundle.
