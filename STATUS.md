@@ -23,3 +23,9 @@ Sourcify now reports exact creation and runtime matches for all 16 previously ou
 ## Native clone catalog reconciliation
 
 The native catalog verifier accepted a candidate with all 15,234 callable rows at 564 addresses. The 503 minimal proxies account for 14,174 rows. Each clone points to the template that its pinned runtime encodes, while the Solidity definition comes from the verified template bundle. The [reconciliation receipt](data/drafts/64/closure/native-catalog-reconciliation.json) records the split by template and the preserved baseline. The website export needs the native scope supplement before any of these rows can pass the release status gate.
+
+## Native audit status export
+
+The scratch website candidate classifies all 15,234 Superform callables with zero unchecked and preserves 50,666 earlier export rows exactly. It records one same-code row, 14,624 earlier-version rows, and 609 no-report rows. All four checks pass when Superform is included in the existing file-by-file library phase rule. The stock earlier-version check flags nine rows because it compares their OpenZeppelin files at commits of phases that did not name those files. [Canonical replay and stock differences](data/drafts/64/closure/native-status/latest-statuses.json)
+
+The candidate supplements and reports' source citations are in [native status evidence](data/drafts/64/closure/native-status/). The stock phase-policy difference, the historical Cantina artifact replay, canonical release integration, and independent approval remain review items.
