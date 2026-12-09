@@ -36,11 +36,17 @@ Done:
 1. Scope measured and proposed (above). The branch is merged with `origin/main`. `STATUS.md` kept this protocol's text; `release.json` took `main`'s copy and must be regenerated with `npm run manifest` after the build.
 2. Pipeline support confirmed: `instance class` with `instanceEnumerations` (`list.static`, `compare: "outside-immutables"`) in `capture-catalog-state.mjs`. Member instances add no function rows.
 
+3. Factory creation events scanned (`data/drafts/61/closure/factory-creation-events.json`). 26 factories created 2,412 contracts: 2,368 `PoolCreated` pools, 43 LP oracles and 1 wrapped BPT. Every factory's registry `Mock…` entry is among its own creations.
+4. `scripts/catalog-sources/balancerv3.json` committed. It has 93 entries: 67 direct contracts and 26 instance classes, each sampled by its registry `Mock…` entry, with one static-list enumeration per factory compared outside immutables. 92 entries are Sourcify exact matches. VaultExplorer v2 `0xfc29…5832` is not on Sourcify (HTTP 404) and uses Blockscout's full verification.
+5. Prepare and compile passed for all 93 entries. A local `$W/col` collection exists, but it is not committed.
+
+In progress:
+1. Capture: two-provider reads of all entries and of the 2,412 class members. It is slow, about 3,800 requests.
+
 Not started:
-1. `scripts/catalog-sources/balancerv3.json`: 92 V3 registry entries and the shared Authorizer as `direct contract` entries, and each `Mock…` pool or LP-oracle entry as an `instance class` sample with one static-list enumeration per factory. The static list should hold the factory's creation events (`PoolCreated(address indexed pool)` for pool factories) from its deployment block to block 26,392,435, read on two providers.
-2. Prepare, compile, capture and build, then verify.
-3. Supplements: convert the per-defining-file evidence in `data/drafts/61/scope/audit-scope-proofs.json` and `deployment/official-mainnet-defining-file-bindings.json` into `data/supplements/full-version-balancerv3.v1.json` bindings (schema `poa-scope-supplement-v1`). Then add the audit-search file and report candidates.
-4. The 33 version-order rows. The website status code has no later-version rule. The true-negative checker admits only nexusmutual, mellow and veda (`tnlib.py` `PROTOCOL_LATER_VERSION_PROTOCOLS`). The reviewed commit `fd1c3712` holds a later version than the deployed code, so "Audited earlier version, code changed" would not describe these rows correctly. The planned status is a binding with `codeMatch.state: "source-differs"` and no weak ruling. This shows as "Audit found, code not confirmed", with a note that the deployed file matches an ancestor of the reviewed commit. The rows move only if the owner admits Balancer V3 to the later-version rule.
+1. Build and verify.
+2. Supplements: convert the per-defining-file evidence in `data/drafts/61/scope/audit-scope-proofs.json` and `deployment/official-mainnet-defining-file-bindings.json` into `data/supplements/full-version-balancerv3.v1.json` bindings (schema `poa-scope-supplement-v1`). Then add the audit-search file and report candidates.
+3. The 33 version-order rows. The website status code has no later-version rule. The true-negative checker admits only nexusmutual, mellow and veda (`tnlib.py` `PROTOCOL_LATER_VERSION_PROTOCOLS`). The reviewed commit `fd1c3712` holds a later version than the deployed code, so "Audited earlier version, code changed" would not describe these rows correctly. The planned status is a binding with `codeMatch.state: "source-differs"` and no weak ruling. This shows as "Audit found, code not confirmed", with a note that the deployed file matches an ancestor of the reviewed commit. The rows move only if the owner admits Balancer V3 to the later-version rule.
 
 ## Earlier checkpoint
 
