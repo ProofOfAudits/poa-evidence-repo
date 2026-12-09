@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-12-08T00:00:00Z",
+  "reports": [
+    {
+      "id": "fv-uniswapx-v2-cantina",
+      "protocolId": "uniswapx-v2",
+      "candidatePath": "/evidence/catalog/reports/uniswapx-v2-cantina-2024-05-87d1f428e7246178.json",
+      "citedCommits": [
+        {
+          "sha": "abd7a0b080148fc42ef7c86536d14de714eec4c7",
+          "repo": "Uniswap/UniswapX",
+          "citation": {
+            "documentSha256": "cce45eeb112984b42b1268104a9d143dda17700ac7d99dc5f40997658a2df2c4",
+            "locator": "page:4;section:Summary",
+            "page": 4,
+            "quote": "From Mar 12th to Mar 21st the Cantina team conducted a review of UniswapX on commit hash abd7a0b0.",
+            "quoteSha256": "d75182d1b4a118ccc3a2fce8e8fc4211c5efcdb548b45ba01967dd6f174db89d",
+            "section": "Summary"
+          }
+        }
+      ],
+      "firm": "Cantina",
+      "title": "UniswapX Security Review",
+      "dateLabel": "May 8, 2024 \u00b7 report date",
+      "url": "https://raw.githubusercontent.com/Uniswap/UniswapX/eb7ce077036258b9510b42ad37aa920cf3aaf308/audit/v2/spearbit.pdf",
+      "sha256": "cce45eeb112984b42b1268104a9d143dda17700ac7d99dc5f40997658a2df2c4",
+      "reviewedCommit": "abd7a0b080148fc42ef7c86536d14de714eec4c7",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "passed",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "uniswapx-v2",
+      "reportId": "fv-uniswapx-v2-cantina",
+      "sourcePath": "src/base/ProtocolFees.sol",
+      "file": "ProtocolFees.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "cce45eeb112984b42b1268104a9d143dda17700ac7d99dc5f40997658a2df2c4",
+        "locator": "page:5;section:File reference",
+        "page": 5,
+        "quote": "Context: ProtocolFees.sol#L81-L84",
+        "quoteSha256": "beb1a5683a584335c83f37674fad2b84a5bf05f617a8fed3ad1df294ba105493",
+        "section": "File reference"
+      },
+      "contractIds": [
+        "uniswapx-v2-reactor"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "abd7a0b080148fc42ef7c86536d14de714eec4c7",
+        "repo": "Uniswap/UniswapX",
+        "repoPath": "src/base/ProtocolFees.sol",
+        "deployedSha256": "bc62a120f173659e492198d23c31688f36e0abc632f802e79fedd52528fd3bb9",
+        "reviewedSha256": "1393d1532e7b5d8577a7924b9db009182b5b2a5d84cd683515899abc92464f2c",
+        "changedLines": 33,
+        "statements": {
+          "state": "differs",
+          "changed": 21
+        }
+      }
+    },
+    {
+      "protocolId": "uniswapx-v2",
+      "reportId": "fv-uniswapx-v2-cantina",
+      "sourcePath": "src/reactors/BaseReactor.sol",
+      "file": "BaseReactor.sol",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "cce45eeb112984b42b1268104a9d143dda17700ac7d99dc5f40997658a2df2c4",
+        "locator": "page:6;section:File reference",
+        "page": 6,
+        "quote": "Context: BaseReactor.sol#L102-L103, ResolvedOrderLib.sol#L18-L20, V2DutchOrderReactor.sol#L76",
+        "quoteSha256": "11f7a6495dea68eb11e70cfacc13112157c79509b9de4b68b31043386bbc9195",
+        "section": "File reference"
+      },
+      "contractIds": [
+        "uniswapx-v2-reactor"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "abd7a0b080148fc42ef7c86536d14de714eec4c7",
+        "repo": "Uniswap/UniswapX",
+        "repoPath": "src/reactors/BaseReactor.sol",
+        "deployedSha256": "a1a728929b5314526f0049606d2f17e9c8d1e2f19f56ffb8c59d5a68a4758e46",
+        "reviewedSha256": "3a9cb6574f0aa111be48cd667a1e88db1a867a50476bb98f76f8f3e714a76ed9",
+        "changedLines": 18,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "uniswapx-v2",
+      "documentSha256": "cce45eeb112984b42b1268104a9d143dda17700ac7d99dc5f40997658a2df2c4",
+      "sourcePath": "src/base/ProtocolFees.sol",
+      "contractIds": [
+        "uniswapx-v2-reactor"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report cites the defining file at the initial reviewed commit. The defining file in the deployed v2.0.0 source differs after normalization."
+    },
+    {
+      "protocolId": "uniswapx-v2",
+      "documentSha256": "cce45eeb112984b42b1268104a9d143dda17700ac7d99dc5f40997658a2df2c4",
+      "sourcePath": "src/reactors/BaseReactor.sol",
+      "contractIds": [
+        "uniswapx-v2-reactor"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The report cites the defining file at the initial reviewed commit. The defining file in the deployed v2.0.0 source differs after normalization."
+    }
+  ]
+}
