@@ -12,23 +12,25 @@ The 5,079 counterfactual BeaconProxy deployments are represented by one proxy cl
 
 | Website audit status | Callables |
 | --- | ---: |
-| Audited, same code | 36 |
-| Audited earlier version, code changed | 359 |
+| Audited, same code | 38 |
+| Audited earlier version, code changed | 357 |
 | Audit found, code not confirmed | 102 |
 | No report found yet | 874 |
 | Unchecked | 0 |
 
-The [audit scope supplement](../../supplements/full-version-acrossv3.v1.json) records defining-file bindings. The [audit-search supplement](../../supplements/full-version-acrossv3-audit-search.v1.json) records the corpus for the no-report rows. The full branch passed `npm run manifest`, `npm run check`, and `npm run verify`. The website's scoped export, the no-report checker and the code-not-confirmed checker passed for the complete Across build.
+The [audit scope supplement](../../supplements/full-version-acrossv3.v1.json) records defining-file bindings. The [audit-search supplement](../../supplements/full-version-acrossv3-audit-search.v1.json) records the corpus for the no-report rows. The full branch passed `npm run manifest`, `npm run check`, and `npm run verify`. The website’s `explorerSummaries()` and scoped export agree on the totals. The full export comparison found all 89,322 existing callable rows identical. The [validation receipt](review/final-validation.json) records the four scope-check results.
 
 The four MultiCaller rows use the 2022 auditor-linked UMA dependency as their cited comparison. The audited Across lockfile fixes the dependency to that exact file. One deployed copy equals it, and three periphery copies differ. The [file-specific review decision](review/config-store-multicaller.json) explains why those rows retain the source-supported status and why the default commit-role table rejects the linked revision.
 
 Three current OpenZeppelin HTML reports and the re-fetched 2022 report have new artifact hashes. The [reviewed-role receipt](review/final-reviewed-role-proofs.json) connects each fresh hash to the report-stated reviewed commit or the finding-linked file. The local checker replay loads those records and uses the existing per-file library-phase rule. Published checker data remains on the website revision noted in the validation receipt.
 
+The Ethereum Adapter’s two rows have identical normalized Solidity statements at the 2022 auditor-cited PR #73 revision. GitHub’s changed-file list and comparison to the PR base confirm that the additional review covers the adapter. The [review phase receipt](review/ethereum-adapter-review-phases.json) also records that neither PR #73 nor #119 changes the LP token factory source. Its earlier-version comparison stays tied to the original scope.
+
 The SpokePool audit-found rows cite the report's individually named PR phases. These phase links lack immutable reviewed revisions. The earlier main diff in the same report belongs to a separate audit phase. The defining-file receipts preserve that boundary.
 
-## Expanded catalog build — Configuration Store and SpokePool Periphery
+## Historical checkpoint — Configuration Store and SpokePool Periphery
 
-The [current catalog build](../../catalog/acrossv3-2255c8f89ac915d4.json) contains six Ethereum contracts and 77 callable definitions. It includes the Configuration Store, all three SpokePoolPeriphery addresses listed by the broadcast, legacy, and Hardhat registries, and two SwapProxy children discovered through the pinned `swapProxy()` getter.
+The historical checkpoint covered six Ethereum contracts and 77 callable definitions. It includes the Configuration Store, all three SpokePoolPeriphery addresses listed by the broadcast, legacy, and Hardhat registries, and two SwapProxy children discovered through the pinned `swapProxy()` getter.
 
 | Catalog status | Callables |
 | --- | ---: |
@@ -42,11 +44,11 @@ All three peripheries define `eip712Domain()` in copies of the same OpenZeppelin
 
 The website checker passed all 70 no-report rows and the three EIP712 comparisons with its default configuration. The three periphery MultiCaller comparisons and the Configuration Store MultiCaller comparison require the file-specific UMA revision classification documented below. A local replay with that proposed role passed all four MultiCaller comparisons. The full website export matched all 66,657 prior protocol rows byte-for-byte. See the [validation receipt](review/periphery-validation.json).
 
-DRPC and MEV Blocker agreed on all 22 catalog capture reads. The [dependency receipt](review/periphery-fixed-dependencies.json) records both providers' agreement on the three SwapProxy targets, Permit2, and the broadcast deployment’s Multicall3 address. The Hardhat SwapProxy compiles byte-for-byte from its Sourcify-verified parent source with the pinned Permit2 immutable. Its standalone source qualification remains open. Its three callables are tracked in the receipt.
+DRPC and MEV Blocker agreed on all 22 catalog capture reads. The [dependency receipt](review/periphery-fixed-dependencies.json) records both providers' agreement on the three SwapProxy targets, Permit2, and the broadcast deployment’s Multicall3 address. The Hardhat SwapProxy compiles byte-for-byte from its Sourcify-verified parent source with the pinned Permit2 immutable. The later full catalog includes its three callables using the verified parent-source replay.
 
-Four of the 77 official addresses are in this build. The other 73 official addresses, the remaining runtime-selected dependencies, the reviewed-revision classification, and independent review are required for the full protocol release.
+This checkpoint covered four official addresses. The full catalog above adds the other 73.
 
-## First catalog build — Across V3 Configuration Store only
+## Historical checkpoint — Across V3 Configuration Store only
 
 The build covers all eight callables at [AcrossConfigStore `0x3b03509645713718b78951126e0a6de6f10043f5`](https://github.com/across-protocol/contracts/blob/d0725ea001ca119a529065c22134298ec353941c/deployments/mainnet/AcrossConfigStore.json). The official broadcast list and Hardhat artifact agree on the address and deployment block. The compiled ABI and source spans come from Sourcify’s exact match and checksum-pinned Solidity 0.8.13. DRPC and MEV Blocker agree on the pinned block hash, runtime, and both empty EIP-1967 slots. The local compiler replay reproduced all 3,971 runtime bytes. The verified bundle has no linked libraries or fixed protocol calls to additional deployed contracts. Its inherited multicall can dispatch within the same address.
 
@@ -66,7 +68,7 @@ The [search supplement](../../supplements/full-version-acrossv3-audit-search.v1.
 - The native no-report checker passed all 7 applicable rows. The earlier-version and code-not-confirmed checkers had 0 applicable rows. The default same-code checker still rejects the missing reviewed role for MultiCaller. A local rerun of the native checks passed the source, report-link and role predicates with the proposed file-specific role loaded. The [validation receipt](review/config-store-validation.json) records both outcomes.
 - The catalog-level report array is empty because the scope credit is attached through the exact-path supplement. This run used local empty-report handling in the website generator. The generated catalog was checked by the evidence repository’s verifier.
 
-The remaining 76 distinct official addresses in the [deployment ledger](deployments/official-mainnet.json) belong to the deferred bridge, adapter, token, periphery, and factory scope. The bridge-wide dependency, factory proxy verification, phase-specific report checks, and independent review remain open. The PR remains a draft.
+This was the first of 77 official addresses in the [deployment ledger](deployments/official-mainnet.json).
 
 ## Official deployment coverage
 
@@ -76,15 +78,15 @@ MEV Blocker and Blast agreed on live pinned runtime for two official SpokePoolPe
 
 The receipt also records supplemental routed addresses, including fixed proxy targets and Safe components, 31 cross-checked HubPool adapter routes, 16 cross-checked LP-token routes and the factory instance inventory.
 
-## Direct source and report-phase review
+## Historical source registry and report-phase review
 
 The [source verification receipt](review/source-verification.json) ties the factory, beacon proxy, beacon logic, fixed dispatcher and SpokePool implementation to accepted Sourcify sources and pinned runtime hashes. Full Blockscout verification and local compiler replay also resolved direct source for three LP tokens, matching 23 callable definitions per address to their prior identical-runtime witness.
 
-The factory bundle contains the BeaconProxy class. Its reproduced runtime matches the 5,079 pinned instances, and dual-provider implementation-slot coverage is now 5,079 of 5,079. The standalone source gate remains open. The three sampled proxies have Sourcify misses and Blockscout runtime observations without full verification. A follow-up sampled 24 members spaced across factory creation order and found zero accepted registry sources. The [registry sample](review/factory-proxy-registry-sample.json) preserves the queried responses. The fixed dispatcher source covers the defining source of 35,553 draft rows. The 5,079 fallback rows use the factory-embedded proxy source. All 40,632 historical direct-registry flags remain in the scope index.
+The factory bundle contains the BeaconProxy class. Its reproduced runtime matches the 5,079 pinned instances, and dual-provider implementation-slot coverage is now 5,079 of 5,079. The three sampled proxies had Sourcify misses and Blockscout runtime observations without full verification. A follow-up sampled 24 members spaced across factory creation order and found zero accepted registry sources. The [registry sample](review/factory-proxy-registry-sample.json) preserves the queried responses. The fixed dispatcher source covers the defining source of 35,553 draft rows. The 5,079 fallback rows use the factory-embedded proxy source. All 40,632 historical direct-registry flags remain in the scope index.
 
 The [report-phase receipt](review/report-phase-review.json) records the hashed OpenZeppelin reports, scope quotes and public PR lookups. The 2024 V3 report names private PRs #1 and #29, both with public API 404s. The V3 and Oval report names public PRs #514 and #515, whose current PR heads are recorded as leads. The reports do not tie these four phases to immutable reviewed snapshots. 155 of the 156 phase-linked rows conflict with the current document-wide predicate because it picks up the separately reviewed V3 diff. The 2022 V2 report explicitly names the reviewed snapshots for PRs #73 and #119. Their scoped role records are retained for canonical review.
 
-The draft remains open for runtime-selected dependency coverage, standalone proxy verification, phase-aware canonical checks and independent review.
+The full catalog uses the verified parent source and exact runtime replay for the factory class and third SwapProxy child. Direct public registry entries for those child contracts are absent.
 
 ## Historical draft validation
 
