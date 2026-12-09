@@ -1,0 +1,153 @@
+{
+ "candidate": {
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "full-versions-2026-12-09-base-bridge-cantina",
+  "origin": {
+   "url": "https://raw.githubusercontent.com/base/contracts/b6f43e6ac7029ccddf9b61d533b0476bd55bede4/audits/cantina_coinbase_multiproof_mar2026.pdf",
+   "publisher": "Base (base/contracts)",
+   "fetchedAt": "2026-12-09T00:00:00Z",
+   "contentSha256": "310f9542c30cef0abd36a847d9e3cb575a53ab0a2c611ad9b05f51b6cb52c031",
+   "etag": null,
+   "contentType": "application/pdf",
+   "discoveredVia": "https://github.com/base/contracts/blob/b6f43e6ac7029ccddf9b61d533b0476bd55bede4/audits/README.md"
+  },
+  "report": {
+   "title": "Coinbase Multiproof Security Review",
+   "firmName": "Cantina",
+   "publishedAt": "2026-03-31",
+   "reportUri": "https://raw.githubusercontent.com/base/contracts/b6f43e6ac7029ccddf9b61d533b0476bd55bede4/audits/cantina_coinbase_multiproof_mar2026.pdf"
+  },
+  "reviewedCode": {
+   "repositoryUrl": "https://github.com/base/contracts",
+   "reviewedCommit": "b6c4689b8f814bf23fb915ac1d68a537d707ae4e",
+   "recheckCommit": null,
+   "chainId": null,
+   "deploymentAddress": null
+  },
+  "claims": [
+   {
+    "claimId": "reviewed-revision",
+    "kind": "reviewed_revision",
+    "target": "b6c4689b8f814bf23fb915ac1d68a537d707ae4e",
+    "statement": "The report states the review was conducted on base/contracts commit b6c4689b (full hash from the base/contracts audits README; GitHub resolves it as an immutable commit).",
+    "sourceLocation": {
+     "documentSha256": "310f9542c30cef0abd36a847d9e3cb575a53ab0a2c611ad9b05f51b6cb52c031",
+     "locator": "page:4;section:Security Review Summary",
+     "page": 4,
+     "quote": "FromMar17thtoMar23rdtheCantinateamconductedareviewofcontractsoncommithashb6c4689b.",
+     "quoteSha256": "22ee6a830e635a360ae7ad12dd6ce6cf45249941c78fc7aa806b0aaf122f6a3a",
+     "section": "Security Review Summary"
+    },
+    "evidenceLevel": "ai_extracted",
+    "notes": "pypdf 7.1.1 drops the spaces of this line."
+   },
+   {
+    "claimId": "scope-files",
+    "kind": "scope_statement",
+    "target": "src/multiproof/AggregateVerifier.sol, src/multiproof/Verifier.sol, src/multiproof/tee/NitroEnclaveVerifier.sol, src/multiproof/tee/TEEProverRegistry.sol, src/multiproof/tee/TEEVerifier.sol",
+    "statement": "The scope tree lists five files under src/multiproof.",
+    "sourceLocation": {
+     "documentSha256": "310f9542c30cef0abd36a847d9e3cb575a53ab0a2c611ad9b05f51b6cb52c031",
+     "locator": "page:4;section:Scope",
+     "page": 4,
+     "quote": "Thesecurityreviewhadthefollowingcomponentsinscopeforcontractsoncommithashb6c4689b:",
+     "quoteSha256": "8ccc3d246801e1d881ef9b415dc2c92b7b094eb2f059e9164628f7a6e31f0f1f",
+     "section": "Scope"
+    },
+    "evidenceLevel": "ai_extracted",
+    "notes": "The tree that follows the quoted line names AggregateVerifier.sol, Verifier.sol, tee/NitroEnclaveVerifier.sol, tee/TEEProverRegistry.sol and tee/TEEVerifier.sol."
+   }
+  ],
+  "codeLinkage": {
+   "status": "unlinked",
+   "sourceBundleSha256": null,
+   "compiler": null,
+   "matchQuality": null,
+   "transformations": [],
+   "verifier": null
+  },
+  "blockers": [
+   {
+    "code": "compilation_not_reproducible",
+    "gate": "G3",
+    "detail": "The report does not provide a complete deterministic build of the reviewed revision.",
+    "claimId": null
+   },
+   {
+    "code": "deployed_code_unmatched",
+    "gate": "G4",
+    "detail": "A deployment bytecode comparison for a build directly produced from the report revision has not been established.",
+    "claimId": null
+   },
+   {
+    "code": "firm_attestation_missing",
+    "gate": "G6",
+    "detail": "No cryptographic firm attestation was available with the report.",
+    "claimId": null
+   },
+   {
+    "code": "publisher_unverified",
+    "gate": "G0",
+    "detail": "The report was obtained from the Base (base/contracts) audits folder on GitHub.",
+    "claimId": null
+   }
+  ],
+  "extraction": {
+   "method": "mixed",
+   "modelOrToolVersion": "pypdf 7.1.1 text extraction and POA evidence collector"
+  },
+  "publicationState": "candidate"
+ },
+ "draft": false,
+ "dateMeaning": "March 31, 2026 · report date",
+ "dateCitation": {
+  "documentSha256": "310f9542c30cef0abd36a847d9e3cb575a53ab0a2c611ad9b05f51b6cb52c031",
+  "locator": "page:1;section:Cover",
+  "page": 1,
+  "quote": "March31,2026",
+  "quoteSha256": "399cf8ac1ec512178b3187799afdad8d76881d9eda97a1a47477531ce9af68b3",
+  "section": "Cover"
+ },
+ "validation": {
+  "valid": true,
+  "errors": [],
+  "gates": {
+   "SCHEMA": "passed",
+   "INVARIANT": "passed",
+   "G0": "blocked",
+   "G1": "passed",
+   "G2": "passed",
+   "G3": "blocked",
+   "G4": "blocked",
+   "G5": "passed",
+   "G6": "blocked",
+   "G7": "not_applicable"
+  },
+  "blockers": [
+   {
+    "code": "compilation_not_reproducible",
+    "gate": "G3",
+    "detail": "The report does not provide a complete deterministic build of the reviewed revision.",
+    "claimId": null
+   },
+   {
+    "code": "deployed_code_unmatched",
+    "gate": "G4",
+    "detail": "A deployment bytecode comparison for a build directly produced from the report revision has not been established.",
+    "claimId": null
+   },
+   {
+    "code": "firm_attestation_missing",
+    "gate": "G6",
+    "detail": "No cryptographic firm attestation was available with the report.",
+    "claimId": null
+   },
+   {
+    "code": "publisher_unverified",
+    "gate": "G0",
+    "detail": "The report was obtained from the Base (base/contracts) audits folder on GitHub.",
+    "claimId": null
+   }
+  ]
+ }
+}
