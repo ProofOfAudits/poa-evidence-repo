@@ -16,7 +16,7 @@ Raw check output: `four-new-data/` (`report-hashes.json`, `cite-results.json`, `
 4. "No report" sample (10+ files per protocol) against the protocol's audit pages / audits folders, the 51 Optimism
    security reviews, the 51 Arbitrum audit reports page, the OpenZeppelin audits folder and a Code4rena/Sherlock search.
 5. Catalog: `eth_getCode` at block 26,392,435 (drpc) for 8 contracts per protocol (32/32 runtime hashes match); every
-   EIP-1967 implementation slot (43/43 match, one re-read on mevblocker after a drpc rate limit); official lists
+   EIP-1967 implementation slot (44/44 match, one re-read on mevblocker after a drpc rate limit); official lists
    compared with catalog addresses + `notIncluded`.
 
 ## Common results
@@ -24,7 +24,7 @@ Raw check output: `four-new-data/` (`report-hashes.json`, `cite-results.json`, `
 - Reports: 38/39 sha256 match. `fv-alchemixv2-code4rena` (code4rena.com HTML page) hashes differently now: re-rendered page, quotes still present.
 - Quotes: all found on the recorded page. Only extractor differences (ligatures `ﬀ`/`ﬁ`, ConsenSys 2022-06 drops the `f` of "files").
 - Hashes: every `reviewedSha256` and `deployedSha256` reproduced. No binding marked `source-identical` differs under my normalizer.
-- On-chain: 32/32 sampled runtime hashes and 43/43 proxy implementation slots match the catalog.
+- On-chain: 32/32 sampled runtime hashes and 44/44 proxy implementation slots match the catalog.
 - Official lists: Base 22/22, Superfluid networks.json 20/20, Arbitrum One L1 column 18/18 (+ L1 WETH in notIncluded),
   Alchemix docs 22/25 in the catalog and 3 historical implementations in notIncluded (0xf547…acfb, 0xad2a…0298, 0x4370…948f).
 
