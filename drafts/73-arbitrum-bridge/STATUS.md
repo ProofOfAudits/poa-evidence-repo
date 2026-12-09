@@ -2,6 +2,29 @@
 
 Snapshot: Ethereum mainnet block 26,392,435.
 
+## Checkpoint 2026-12-09 (Kiro): real catalog build in progress
+
+Done:
+- Official list: https://docs.arbitrum.io/arbitrum-essentials/reference/contract-addresses, Arbitrum One column of the
+  Ethereum (L1) tables, read 2026-12-09; page source OffchainLabs/arbitrum-docs
+  `content/partials/_reference-arbitrum-contract-addresses-partial.mdx` at d02a3fc67acf4c3c1f49b0fa028672b25e1a47f9
+  (2026-11-27, sha256 05974fb1...). L1Teleporter from OffchainLabs/l1-l3-teleport-contracts `deployments/mainnet.json` at cac2385f.
+- Config `scripts/catalog-sources/arbitrum-bridge.json`: 43 entries (every L1 address on the list except WETH9, their
+  implementations and proxy admins, the rollup's second implementation RollupUserLogic, UpgradeExecutor, rollup event inbox,
+  validator wallet creator, loser stake escrow, L1Teleporter, the validator wallet template, 8 validator wallets and their
+  8 ProxyAdmins as sameCode classes). `notIncluded`: WETH9, Reader4844 (unverified Yul, no Sourcify or Blockscout source),
+  batch poster manager Safe, the L2-only forwarders, L2 contracts, Nova/Sepolia, DAO governance.
+- UpgradeExecutor implementation 0x3d74... uses Blockscout full verification (Sourcify 404), recompiled to the onchain runtime.
+- Sources prepared, compiled, two-provider capture passed (174 reads, drpc + mevblocker),
+  `pinned-state-arbitrum-bridge-2026-12-09.json` and source bundles committed. Build: 610 callables, 93 defining groups;
+  `verify-function-catalog.mjs` passed locally with the id added.
+- All 51 reports on https://docs.arbitrum.io/audit-reports downloaded and hashed (local only, not committed).
+
+Open (next session can resume from `drafts/73-arbitrum-bridge/gen/`):
+- Statuses: 0 of 610 callables have a status yet (all unchecked). Report scope reading and source comparisons are in progress.
+- The catalog build file, report summary and index/manifest entries are not committed yet (the report summary needs the
+  chosen primary report first).
+
 The inventory records 541 callable definitions across 37 code addresses. The report receipts cover 15 definitions whose deployed defining file or flattened contract body matches a reviewed revision.
 
 Complete the audit scope bindings for the Ethereum gateway, Nitro bridge, dual-route rollup, and L1 Teleporter.
