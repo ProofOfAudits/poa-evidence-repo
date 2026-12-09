@@ -1,0 +1,185 @@
+{
+ "candidate": {
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "full-versions-2026-12-09-polygon-pos-bridge-chainsecurity",
+  "origin": {
+   "url": "https://raw.githubusercontent.com/maticnetwork/pos-portal/d17f6d8a8f61d0b3f67b4e7ad05aa0e2841ee6f2/audits/ChainSecurity_Polygon_PoS_Portal_audit.pdf",
+   "publisher": "Polygon (maticnetwork/pos-portal)",
+   "fetchedAt": "2026-12-09T00:00:00Z",
+   "contentSha256": "6d0d25d1d3b65c8a8b765f9d28cc40631bda383e03706c833a293ebd9d1e3fb3",
+   "etag": null,
+   "contentType": "application/pdf",
+   "discoveredVia": "https://docs.polygon.technology/tools/security/reports"
+  },
+  "report": {
+   "title": "Code Assessment of the PoS Portal Smart Contracts",
+   "firmName": "ChainSecurity",
+   "publishedAt": "2023-04-18",
+   "reportUri": "https://raw.githubusercontent.com/maticnetwork/pos-portal/d17f6d8a8f61d0b3f67b4e7ad05aa0e2841ee6f2/audits/ChainSecurity_Polygon_PoS_Portal_audit.pdf"
+  },
+  "reviewedCode": {
+   "repositoryUrl": "https://github.com/maticnetwork/pos-portal",
+   "reviewedCommit": "ece4e54546a4e075f3a03b2699bc6bd92a5bc065",
+   "recheckCommit": null,
+   "chainId": null,
+   "deploymentAddress": null
+  },
+  "claims": [
+   {
+    "claimId": "reviewed-revision-v1",
+    "kind": "reviewed_revision",
+    "target": "41d45f7eff5b298941a2547afa0073a6c36b2b9c",
+    "statement": "The report lists this commit as the initial PoS Portal version received on 13 February 2023.",
+    "sourceLocation": {
+     "documentSha256": "6d0d25d1d3b65c8a8b765f9d28cc40631bda383e03706c833a293ebd9d1e3fb3",
+     "locator": "page:5;section:Scope",
+     "page": 5,
+     "quote": "41d45f7eff5b298941a2547afa0073a6c36b2b9c",
+     "quoteSha256": "9aff4a7ef64f560fe06c20c8eb04ca0a414edcb9d35dc759092f9b2162138ab3",
+     "section": "Scope"
+    },
+    "evidenceLevel": "ai_extracted",
+    "notes": null
+   },
+   {
+    "claimId": "reviewed-revision-v2",
+    "kind": "reviewed_revision",
+    "target": "ece4e54546a4e075f3a03b2699bc6bd92a5bc065",
+    "statement": "The report lists this commit as the PoS Portal version received on 17 April 2023 after the intermediate report.",
+    "sourceLocation": {
+     "documentSha256": "6d0d25d1d3b65c8a8b765f9d28cc40631bda383e03706c833a293ebd9d1e3fb3",
+     "locator": "page:5;section:Scope",
+     "page": 5,
+     "quote": "ece4e54546a4e075f3a03b2699bc6bd92a5bc065",
+     "quoteSha256": "1102fa5cf56444a78fe6b73ead798656ff56b96f5b16577cbd3f9e679e973a37",
+     "section": "Scope"
+    },
+    "evidenceLevel": "ai_extracted",
+    "notes": "The extracted text wraps the last two hex digits onto the next line."
+   },
+   {
+    "claimId": "scope-repository",
+    "kind": "scope_statement",
+    "target": "maticnetwork/pos-portal contracts/",
+    "statement": "The assessment covered the source files of the PoS Portal repository; files outside /contracts, test files and Dummy contracts are excluded.",
+    "sourceLocation": {
+     "documentSha256": "6d0d25d1d3b65c8a8b765f9d28cc40631bda383e03706c833a293ebd9d1e3fb3",
+     "locator": "page:5;section:Scope",
+     "page": 5,
+     "quote": "The assessment was performed on the source code files inside the respective repository based on the documentation files.",
+     "quoteSha256": "f369dd20f768cf6a674ce30a6753085133ce70f791b21bebfef79d95e469fbc2",
+     "section": "Scope"
+    },
+    "evidenceLevel": "ai_extracted",
+    "notes": null
+   },
+   {
+    "claimId": "scope-exclusion",
+    "kind": "scope_exclusion",
+    "target": "StateSender, StateReceiver, RootChain.sol",
+    "statement": "The report excludes Polygon system contracts from scope.",
+    "sourceLocation": {
+     "documentSha256": "6d0d25d1d3b65c8a8b765f9d28cc40631bda383e03706c833a293ebd9d1e3fb3",
+     "locator": "page:5;section:Excluded from scope",
+     "page": 5,
+     "quote": "Notably system contracts of Polygon, the StateSender, StateReceiver and CheckpointManager(RootChain.sol) are not in scope of this review.",
+     "quoteSha256": "831db4e44326dcdc0a07fddbcb2eeabffd84b7b570b1d27d664fb8201f0b1dfa",
+     "section": "Excluded from scope"
+    },
+    "evidenceLevel": "ai_extracted",
+    "notes": null
+   }
+  ],
+  "codeLinkage": {
+   "status": "unlinked",
+   "sourceBundleSha256": null,
+   "compiler": null,
+   "matchQuality": null,
+   "transformations": [],
+   "verifier": null
+  },
+  "blockers": [
+   {
+    "code": "compilation_not_reproducible",
+    "gate": "G3",
+    "detail": "The report does not provide a complete deterministic build of the reviewed revision.",
+    "claimId": null
+   },
+   {
+    "code": "deployed_code_unmatched",
+    "gate": "G4",
+    "detail": "A deployment bytecode comparison for a build directly produced from the report revision has not been established.",
+    "claimId": null
+   },
+   {
+    "code": "firm_attestation_missing",
+    "gate": "G6",
+    "detail": "No cryptographic firm attestation was available with the report.",
+    "claimId": null
+   },
+   {
+    "code": "publisher_unverified",
+    "gate": "G0",
+    "detail": "The report was obtained from the Polygon (maticnetwork/pos-portal) audit folder on GitHub.",
+    "claimId": null
+   }
+  ],
+  "extraction": {
+   "method": "mixed",
+   "modelOrToolVersion": "pypdf 7.3.1 text extraction and POA evidence collector"
+  },
+  "publicationState": "candidate"
+ },
+ "draft": false,
+ "dateMeaning": "April 18, 2023 · report date",
+ "dateCitation": {
+  "documentSha256": "6d0d25d1d3b65c8a8b765f9d28cc40631bda383e03706c833a293ebd9d1e3fb3",
+  "locator": "page:1;section:Cover",
+  "page": 1,
+  "quote": "April 18, 2023",
+  "quoteSha256": "de583030215629b03cf3d882ccfe94304b865110d92b50f9f978af20c90824d5",
+  "section": "Cover"
+ },
+ "validation": {
+  "valid": true,
+  "errors": [],
+  "gates": {
+   "SCHEMA": "passed",
+   "INVARIANT": "passed",
+   "G0": "blocked",
+   "G1": "passed",
+   "G2": "passed",
+   "G3": "blocked",
+   "G4": "blocked",
+   "G5": "passed",
+   "G6": "blocked",
+   "G7": "not_applicable"
+  },
+  "blockers": [
+   {
+    "code": "compilation_not_reproducible",
+    "gate": "G3",
+    "detail": "The report does not provide a complete deterministic build of the reviewed revision.",
+    "claimId": null
+   },
+   {
+    "code": "deployed_code_unmatched",
+    "gate": "G4",
+    "detail": "A deployment bytecode comparison for a build directly produced from the report revision has not been established.",
+    "claimId": null
+   },
+   {
+    "code": "firm_attestation_missing",
+    "gate": "G6",
+    "detail": "No cryptographic firm attestation was available with the report.",
+    "claimId": null
+   },
+   {
+    "code": "publisher_unverified",
+    "gate": "G0",
+    "detail": "The report was obtained from the Polygon (maticnetwork/pos-portal) audit folder on GitHub.",
+    "claimId": null
+   }
+  ]
+ }
+}

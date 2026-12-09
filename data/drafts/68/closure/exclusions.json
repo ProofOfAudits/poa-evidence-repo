@@ -1,0 +1,37 @@
+{
+  "chainId": 1,
+  "block": 26392435,
+  "entries": [
+    {
+      "address": "0xdef1c0ded9bec7f1a1670819833240f027b25eff",
+      "selector": "0x01ffc9a7",
+      "implementationAddress": "0x781ee6683595f823208be6540a279f940e6af196",
+      "registrySignature": "supportsInterface(bytes4)",
+      "compiledTargetSignature": "supportInterface(bytes4)",
+      "compiledTargetSelector": "0x75e79be6",
+      "disposition": "explicit-noncallable-exclusion",
+      "reason": "ZeroEx forwards calldata unchanged. The verified facet contains no entry or fallback for 0x01ffc9a7. Both pinned RPCs returned an empty revert at the proxy and the facet for 0x01ffc9a7. The direct facet call for 0x75e79be6 returns true for the ERC-165 interface ID and the proxy registry reports zero for that selector.",
+      "receipts": [
+        "../followup/erc165-dispatch-receipt.json",
+        "../followup/defining-source-receipt.json"
+      ],
+      "proof": {
+        "facetMethodIdentifiers": {
+          "FEATURE_NAME()": "6ae4b4f7",
+          "FEATURE_VERSION()": "031b905c",
+          "supportInterface(bytes4)": "75e79be6"
+        },
+        "facetLinearizedBases": [
+          "ERC165Feature",
+          "FixinCommon",
+          "IFeature"
+        ],
+        "facetFallbackAndReceive": [],
+        "facetRuntimeSha256": "67e9b4dead6ec1049d701847688f088109c2af8c4360e9a1b0cbd85b06eacf21",
+        "proxyDispatch": "ZeroEx.fallback DELEGATECALL forwards original calldata",
+        "pinnedObservations": "pinned-replay-raw.json.gz",
+        "rebuiltRuntimeReceipt": "../followup/defining-source-receipt.json"
+      }
+    }
+  ]
+}

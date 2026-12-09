@@ -1,0 +1,272 @@
+{
+  "id": "angletransmuter",
+  "name": "Angle Transmuter",
+  "version": "Ethereum \u00b7 EURA and USDA diamonds",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-angletransmuter-2026-12-08.json",
+  "deploymentSource": "https://github.com/AngleProtocol/angle-transmuter/blob/2fa74b73a3f5aa921e619e55744d73228cd2fe71/README.md#deployment-addresses-",
+  "contracts": [
+    {
+      "key": "angletransmuter-eura",
+      "address": "0x00253582b2a3fe112feec532221d9708c64cefab",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/transmuter/DiamondProxy.sol:DiamondProxy",
+      "slotReads": [
+        {
+          "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+          "expect": "0x5d34839a3d4051f630d36e26698d53c58dd39072",
+          "note": "Metadata target for explorers. The verified fallback resolves calls through diamond facet routing."
+        }
+      ],
+      "deploymentDoc": {
+        "line": 72,
+        "label": "Official Ethereum deployment"
+      }
+    },
+    {
+      "key": "angletransmuter-eura-setters-governor",
+      "address": "0x49c7b39a2e01869d39548f232f9b1586da8ef9c2",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-eura",
+      "compilationTarget": "contracts/transmuter/facets/SettersGovernor.sol:SettersGovernor",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-eura",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-eura-diamond-cut",
+      "address": "0x53b7d70013dec21a97f216e80eefcf45f25c2900",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-eura",
+      "compilationTarget": "contracts/transmuter/facets/DiamondCut.sol:DiamondCut",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-eura",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-eura-diamond-loupe",
+      "address": "0x65ddeedf8e68f26d787b678e28af13fde0249967",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-eura",
+      "compilationTarget": "contracts/transmuter/facets/DiamondLoupe.sol:DiamondLoupe",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-eura",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-eura-reward-handler",
+      "address": "0x770756e43b9ac742538850003791def3020211f3",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-eura",
+      "compilationTarget": "contracts/transmuter/facets/RewardHandler.sol:RewardHandler",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-eura",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-eura-getters",
+      "address": "0x99fe8557a8f322525262720c52b7d57c56924012",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-eura",
+      "compilationTarget": "contracts/transmuter/facets/Getters.sol:Getters",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-eura",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-eura-redeemer",
+      "address": "0xa09735efbcff6e76e6efff82a9ad996a85cd0725",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-eura",
+      "compilationTarget": "contracts/transmuter/facets/Redeemer.sol:Redeemer",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-eura",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-eura-swapper",
+      "address": "0xd838bf7fb3b420ac93a7d9f5b40230f78b33536f",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-eura",
+      "compilationTarget": "contracts/transmuter/facets/Swapper.sol:Swapper",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-eura",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-eura-setters-guardian",
+      "address": "0xdda8f002925a0dfb151c0eacb48d7136ce6a999f",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-eura",
+      "compilationTarget": "contracts/transmuter/facets/SettersGuardian.sol:SettersGuardian",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-eura",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-eura-diamond-etherscan",
+      "address": "0xfa94cd9d711de75695693c877beca5473462cf12",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-eura",
+      "compilationTarget": "contracts/transmuter/facets/DiamondEtherscan.sol:DiamondEtherscan",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-eura",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-usda",
+      "address": "0x222222fd79264bbe280b4986f6fefbc3524d0137",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/transmuter/DiamondProxy.sol:DiamondProxy",
+      "slotReads": [
+        {
+          "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+          "expect": "0xfc21c913acddb38b742e7e4ad29beef01b013381",
+          "note": "Metadata target for explorers. The verified fallback resolves calls through diamond facet routing."
+        }
+      ],
+      "deploymentDoc": {
+        "line": 73,
+        "label": "Official Ethereum deployment"
+      }
+    },
+    {
+      "key": "angletransmuter-usda-setters-governor",
+      "address": "0x49c7b39a2e01869d39548f232f9b1586da8ef9c2",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-usda",
+      "compilationTarget": "contracts/transmuter/facets/SettersGovernor.sol:SettersGovernor",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-usda",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-usda-diamond-cut",
+      "address": "0x53b7d70013dec21a97f216e80eefcf45f25c2900",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-usda",
+      "compilationTarget": "contracts/transmuter/facets/DiamondCut.sol:DiamondCut",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-usda",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-usda-diamond-loupe",
+      "address": "0x65ddeedf8e68f26d787b678e28af13fde0249967",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-usda",
+      "compilationTarget": "contracts/transmuter/facets/DiamondLoupe.sol:DiamondLoupe",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-usda",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-usda-reward-handler",
+      "address": "0x770756e43b9ac742538850003791def3020211f3",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-usda",
+      "compilationTarget": "contracts/transmuter/facets/RewardHandler.sol:RewardHandler",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-usda",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-usda-getters",
+      "address": "0x99fe8557a8f322525262720c52b7d57c56924012",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-usda",
+      "compilationTarget": "contracts/transmuter/facets/Getters.sol:Getters",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-usda",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-usda-redeemer",
+      "address": "0xa09735efbcff6e76e6efff82a9ad996a85cd0725",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-usda",
+      "compilationTarget": "contracts/transmuter/facets/Redeemer.sol:Redeemer",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-usda",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-usda-swapper",
+      "address": "0xd838bf7fb3b420ac93a7d9f5b40230f78b33536f",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-usda",
+      "compilationTarget": "contracts/transmuter/facets/Swapper.sol:Swapper",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-usda",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-usda-setters-guardian",
+      "address": "0xdda8f002925a0dfb151c0eacb48d7136ce6a999f",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-usda",
+      "compilationTarget": "contracts/transmuter/facets/SettersGuardian.sol:SettersGuardian",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-usda",
+        "method": "facetAddress"
+      }
+    },
+    {
+      "key": "angletransmuter-usda-diamond-etherscan",
+      "address": "0xfa94cd9d711de75695693c877beca5473462cf12",
+      "role": "selector-routed facet",
+      "storage": "angletransmuter-usda",
+      "compilationTarget": "contracts/transmuter/facets/DiamondEtherscan.sol:DiamondEtherscan",
+      "routedBy": {
+        "kind": "selector-getter",
+        "contract": "angletransmuter-usda",
+        "method": "facetAddress"
+      }
+    }
+  ],
+  "reportSummary": "reports/angletransmuter-code4rena-2023-06.summary.json",
+  "reportBindingPath": "(?!)",
+  "limitations": [
+    "Both diamonds are separately represented because their storage addresses differ. The pinned EIP-1967 slots hold dummy metadata implementations. Callable dispatch uses the on-chain facet registry."
+  ],
+  "deploymentDoc": {
+    "repo": "AngleProtocol/angle-transmuter",
+    "commit": "2fa74b73a3f5aa921e619e55744d73228cd2fe71",
+    "file": "README.md"
+  }
+}

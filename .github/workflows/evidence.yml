@@ -1,6 +1,7 @@
 # Every pull request: the catalog checks and the release check must pass before merge.
 # Every push to main: the same checks, then the release is uploaded to MongoDB (insert-only, every document read
-# back and re-hashed), marked active, then the website rebuild is requested (secret VERCEL_DEPLOY_HOOK). Needs the
+# back and re-hashed) and marked active. The website is NOT rebuilt on merge: Kiro merges a batch, then runs this
+# workflow by hand with rebuild=true, which calls the Vercel deploy hook once (secret VERCEL_DEPLOY_HOOK). Needs the
 # repository secret MONGODB_URI (a user that can write only proof_evidence_documents
 # and proof_evidence_releases in veersec_docs on poa-research); without it the upload step is skipped.
 name: Evidence checks and MongoDB upload
@@ -9,7 +10,19 @@ on:
   pull_request:
   push:
     branches: [main]
+    # Upload and rebuild only when the evidence or its scripts change, not for docs.
+    paths:
+      - "data/**"
+      - "release.json"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: "Rebuild the website from the active release (one Vercel build)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -57,8 +70,8 @@ jobs:
       - name: Upload, read back, mark the release active
         if: steps.gate.outputs.run == 'true'
         run: npm run upload
-      - name: Rebuild the website from the active release
-        if: steps.gate.outputs.run == 'true'
+      - name: Rebuild the website from the active release (manual runs with rebuild=true only)
+        if: steps.gate.outputs.run == 'true' && github.event_name == 'workflow_dispatch' && inputs.rebuild
         env:
           VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
