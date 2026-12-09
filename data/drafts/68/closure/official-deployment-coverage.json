@@ -1,0 +1,527 @@
+{
+  "chainId": 1,
+  "block": 26392435,
+  "blockHash": "0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053c4a68180b635415222a54",
+  "officialDeploymentList": {
+    "url": "https://github.com/0xProject/protocol/blob/652d4226229c97895ae9350bbf276370ebb38c5e/packages/contract-addresses/addresses.json",
+    "commit": "652d4226229c97895ae9350bbf276370ebb38c5e",
+    "sha256": "9139d1f356cfaf011389c97fe4cff57fc17a50d500fa2f4510328a3ee7838713"
+  },
+  "historicalDeploymentList": {
+    "url": "https://github.com/0xProject/protocol/blob/6e926af41cd93ebd8686163f5ac34759b4ff1446/packages/contract-addresses/addresses.json",
+    "commit": "6e926af41cd93ebd8686163f5ac34759b4ff1446",
+    "sha256": "7604afc2c46ead591920aec33ef82e8f05f966d773f0ee8841d381986046a205"
+  },
+  "runtimeEvidence": "pinned-replay-raw.json.gz",
+  "officialAddressCounts": {
+    "outside-inventory": 8,
+    "in-scope-pending": 10,
+    "included": 1
+  },
+  "officialAddresses": [
+    {
+      "key": "zrxToken",
+      "address": "0xe41d2489571d322189246dafa5ebde1f4699f498",
+      "disposition": "outside-inventory",
+      "reason": "ZRX token product. This registry entry is distinct from the Exchange Proxy surface and its fixed in-protocol call targets identified here.",
+      "runtimeBytes": 2946,
+      "runtimeSha256": "d2bee6e7704049047c72210dcbc9cb6a4d433eeddad59fcdda66b2479522f35e",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0xe41d2489571d322189246dafa5ebde1f4699f498?fields=all",
+        "responseSha256": "b520b49ba80247673dccf2b11e6c803c8767d8217c869ed2b957331ee057aaf4",
+        "runtimeMatch": "match",
+        "compilationTarget": "ZRXToken.sol:ZRXToken",
+        "compilerVersion": "0.4.11+commit.68ef5810",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0xe41d2489571d322189246dafa5ebde1f4699f498"
+    },
+    {
+      "key": "etherToken",
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "disposition": "outside-inventory",
+      "reason": "External WETH9 deployment used by the protocol. Recorded as a dependency boundary.",
+      "runtimeBytes": 3124,
+      "runtimeSha256": "5566bf50796faf93c9b6f6adacd3b32c70bfe16b48ffc59db6cd144cbdc89739",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2?fields=all",
+        "responseSha256": "c1565968c9dc78155ad1ddbf274e7c008ec5ddd4d89fffc6fba4884f336979b1",
+        "runtimeMatch": "match",
+        "compilationTarget": "WETH9.sol:WETH9",
+        "compilerVersion": "0.4.19+commit.c4cbbb05",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+    },
+    {
+      "key": "zeroExGovernor",
+      "address": "0x7d3455421bbc5ed534a83c88fd80387dc8271392",
+      "disposition": "outside-inventory",
+      "reason": "Separate legacy governor address. The pinned Exchange Proxy owner is exchangeProxyGovernor.",
+      "runtimeBytes": 11335,
+      "runtimeSha256": "22123b6c9299dbc1af247141b45270c82a442b643cd363070d109f4ef6b56ec1",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x7d3455421bbc5ed534a83c88fd80387dc8271392?fields=all",
+        "responseSha256": "fc687503918d97018f4934afa2efb885449edeb9350d5cee896f6ad81201cea0",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/amir/github/0xproject/0x-monorepo/contracts/multisig/contracts/src/ZeroExGovernor.sol:ZeroExGovernor",
+        "compilerVersion": "0.5.12+commit.7709ece9",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x7d3455421bbc5ed534a83c88fd80387dc8271392"
+    },
+    {
+      "key": "zrxVault",
+      "address": "0xba7f8b5fb1b19c1211c5d49550fcd149177a5eaf",
+      "disposition": "outside-inventory",
+      "reason": "Legacy ZRX staking custody contract. Its reachability through the in-scope staking dependency is still open.",
+      "runtimeBytes": 5988,
+      "runtimeSha256": "3902668d642b0527b7af4ea8f8f36df1c4fd9e7994d0b1179a02fb21d1afa027",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0xba7f8b5fb1b19c1211c5d49550fcd149177a5eaf?fields=all",
+        "responseSha256": "f39715b96dc364acb3e79774b72930f4ff97caa399179f27f68b1ea2ebc654ef",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/amir/github/0xproject/0x-monorepo/contracts/staking/contracts/src/ZrxVault.sol:ZrxVault",
+        "compilerVersion": "0.5.12+commit.7709ece9",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0xba7f8b5fb1b19c1211c5d49550fcd149177a5eaf"
+    },
+    {
+      "key": "staking",
+      "address": "0x2a17c35ff147b32f13f19f2e311446eeb02503f3",
+      "disposition": "outside-inventory",
+      "reason": "The standalone legacy Staking address. The pinned staking proxy uses a different implementation, recorded below.",
+      "runtimeBytes": 22188,
+      "runtimeSha256": "f689d09654f1278906f7db86bf7c7f55a0478cff5dc5103727a03bf6fbcd697e",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x2a17c35ff147b32f13f19f2e311446eeb02503f3?fields=all",
+        "responseSha256": "559385c152081e4f16cc83d86cb49fd4aa987fdd22e84f7cb598db68c0b265f8",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/amir/github/0xproject/0x-monorepo/contracts/staking/contracts/src/Staking.sol:Staking",
+        "compilerVersion": "0.5.12+commit.7709ece9",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x2a17c35ff147b32f13f19f2e311446eeb02503f3"
+    },
+    {
+      "key": "stakingProxy",
+      "address": "0xa26e80e7dea86279c6d778d702cc413e6cffa777",
+      "disposition": "in-scope-pending",
+      "reason": "Live in-protocol dependency. Native Orders fee collection names this staking proxy, and the pinned getter resolves its implementation.",
+      "runtimeBytes": 5932,
+      "runtimeSha256": "5a4183fe8892b97540168d859d2f96741b79cc5c7b979b1de25aac41e30ce5c0",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0xa26e80e7dea86279c6d778d702cc413e6cffa777?fields=all",
+        "responseSha256": "2951a79a5e0df3cd26584e88e983c5fc6b826f0757ff895a12a8b65855f56184",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/amir/github/0xproject/0x-monorepo/contracts/staking/contracts/src/StakingProxy.sol:StakingProxy",
+        "compilerVersion": "0.5.12+commit.7709ece9",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0xa26e80e7dea86279c6d778d702cc413e6cffa777"
+    },
+    {
+      "key": "erc20BridgeProxy",
+      "address": "0x8ed95d1746bf1e4dab58d8ed4724f1ef95b20db0",
+      "disposition": "outside-inventory",
+      "reason": "Legacy v3 ERC-20 bridge asset proxy. The v4 transformer and bridge-adapter dependency closure remains open.",
+      "runtimeBytes": 5219,
+      "runtimeSha256": "1d48882e1229970328651bec54674994d69e4b07a6938dcc34f22712fb5856e9",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x8ed95d1746bf1e4dab58d8ed4724f1ef95b20db0?fields=all",
+        "responseSha256": "325a09581b1f0d960c62a64e00501af133216877e61d3756705fff6741369065",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/amir/github/0xproject/0x-monorepo/contracts/asset-proxy/contracts/src/ERC20BridgeProxy.sol:ERC20BridgeProxy",
+        "compilerVersion": "0.5.12+commit.7709ece9",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x8ed95d1746bf1e4dab58d8ed4724f1ef95b20db0"
+    },
+    {
+      "key": "erc20BridgeSampler",
+      "address": "0xd8c38704c9937ea3312de29f824b4ad3450a5e61",
+      "disposition": "outside-inventory",
+      "reason": "Separate quote-sampling contract. It has no route in the pinned Exchange Proxy registry.",
+      "runtimeBytes": 13678,
+      "runtimeSha256": "fc6fb82c825cf24eb2acee1c35a7f1efc2944560c3546e905caf39dd9eb401b5",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0xd8c38704c9937ea3312de29f824b4ad3450a5e61?fields=all",
+        "responseSha256": "d6f6720a7e442a7b9f360b30e6f747d6649667a87e6b3704e996033b52f826bb",
+        "runtimeMatch": "match",
+        "compilationTarget": "ERC20BridgeSampler.sol:ERC20BridgeSampler",
+        "compilerVersion": "0.5.17+commit.d19bba13",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0xd8c38704c9937ea3312de29f824b4ad3450a5e61"
+    },
+    {
+      "key": "exchangeProxyGovernor",
+      "address": "0x618f9c67ce7bf1a50afa1e7e0238422601b0ff6e",
+      "disposition": "in-scope-pending",
+      "reason": "The pinned owner() route returns this governor address. Its own callable inventory needs status evidence.",
+      "runtimeBytes": 11335,
+      "runtimeSha256": "d61c39519b6767b81c7bf6977a96aeda8e9bd2516f24d2fe20e9e87f50572c85",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x618f9c67ce7bf1a50afa1e7e0238422601b0ff6e?fields=all",
+        "responseSha256": "0138274a3d74804666b8a3347bf06c8d87055f0018e0be09118f6bc121ad1166",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/multisig/contracts/src/ZeroExGovernor.sol:ZeroExGovernor",
+        "compilerVersion": "0.5.17+commit.d19bba13",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x618f9c67ce7bf1a50afa1e7e0238422601b0ff6e"
+    },
+    {
+      "key": "exchangeProxy",
+      "address": "0xdef1c0ded9bec7f1a1670819833240f027b25eff",
+      "disposition": "included",
+      "reason": "118 classified native and selector-routed callables are in ../callables.ndjson.",
+      "runtimeBytes": 1229,
+      "runtimeSha256": "d42864ddb13d60ff6efb2181810ed03dbe0ea65a453ec894b2a232e6abe2e981",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0xdef1c0ded9bec7f1a1670819833240f027b25eff?fields=all",
+        "responseSha256": "2eb3054b99a238f2086d28a357a1559e27bd0d6daea95fc39212d01d2928553c",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/ZeroEx.sol:ZeroEx",
+        "compilerVersion": "0.6.8+commit.0bbfe453",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0xdef1c0ded9bec7f1a1670819833240f027b25eff"
+    },
+    {
+      "key": "exchangeProxyTransformerDeployer",
+      "address": "0x39dce47a67ad34344eab877eae3ef1fa2a1d50bb",
+      "disposition": "in-scope-pending",
+      "reason": "The pinned getTransformerDeployer() route returns this deployer. Its own callable inventory needs status evidence.",
+      "runtimeBytes": 4030,
+      "runtimeSha256": "53bdfb775e8b65802c56b97e8f4064bda0b6cec461a99db536be965c895b9f9e",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x39dce47a67ad34344eab877eae3ef1fa2a1d50bb?fields=all",
+        "responseSha256": "a68d4647a2c9a9f8c37d3c1f1a6a8384a27770617ebdfe93abb3298a37386c26",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/home/merklejerk/code/0x-monorepo/contracts/zero-ex/contracts/src/external/TransformerDeployer.sol:TransformerDeployer",
+        "compilerVersion": "0.6.12+commit.27d51765",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x39dce47a67ad34344eab877eae3ef1fa2a1d50bb"
+    },
+    {
+      "key": "exchangeProxyFlashWallet",
+      "address": "0x22f9dcf4647084d6c31b2765f6910cd85c178c18",
+      "disposition": "in-scope-pending",
+      "reason": "The pinned getTransformWallet() route returns this wallet. Its own callable inventory needs status evidence.",
+      "runtimeBytes": 3435,
+      "runtimeSha256": "f838a506a82110261762430b1e832f7a8409b18c03276e429dd0040de46386ea",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x22f9dcf4647084d6c31b2765f6910cd85c178c18?fields=all",
+        "responseSha256": "05b9a6b98c6815124088c51df4abb1e6beeecdc89c38b58294bc8c38b0ce7e02",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/external/FlashWallet.sol:FlashWallet",
+        "compilerVersion": "0.6.10+commit.00c0fcaf",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x22f9dcf4647084d6c31b2765f6910cd85c178c18"
+    },
+    {
+      "key": "exchangeProxyLiquidityProviderSandbox",
+      "address": "0x407b4128e9ecad8769b2332312a9f655cb9f5f3a",
+      "disposition": "in-scope-pending",
+      "reason": "A pinned routed facet embeds and calls this sandbox. Its own callable inventory needs status evidence.",
+      "runtimeBytes": 1917,
+      "runtimeSha256": "bc10e18585f5b101e22428c30ff724668a0465266317722c71eeb25245f674b7",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x407b4128e9ecad8769b2332312a9f655cb9f5f3a?fields=all",
+        "responseSha256": "4cd8d4bb58d05b2ba95efb473e4a7f2e8a2d6a6e419a933fe65ac8c535c2bc67",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/michaelzhu/protocol/contracts/zero-ex/contracts/src/external/LiquidityProviderSandbox.sol:LiquidityProviderSandbox",
+        "compilerVersion": "0.6.12+commit.27d51765",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x407b4128e9ecad8769b2332312a9f655cb9f5f3a"
+    },
+    {
+      "key": "zrxTreasury",
+      "address": "0x0bb1810061c2f5b2088054ee184e6c79e1591101",
+      "disposition": "outside-inventory",
+      "reason": "Separate treasury deployment. The Exchange Proxy registry and owner getter do not route to it.",
+      "runtimeBytes": 8761,
+      "runtimeSha256": "1c3cd3d53589584e89239ad87a75b540f53527d89a425df00815cf3169f1df1a",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x0bb1810061c2f5b2088054ee184e6c79e1591101?fields=all",
+        "responseSha256": "50eb6d4687d2dc1418cad662d74aea00506be759d2c8750a238bb0497c6accae",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/michaelzhu/protocol/contracts/treasury/contracts/src/ZrxTreasury.sol:ZrxTreasury",
+        "compilerVersion": "0.6.12+commit.27d51765",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x0bb1810061c2f5b2088054ee184e6c79e1591101"
+    },
+    {
+      "key": "transformers.wethTransformer",
+      "address": "0xb2bc06a4efb20fc6553a69dbfa49b7be938034a7",
+      "disposition": "in-scope-pending",
+      "reason": "Official Exchange Proxy transformer. Exchange Proxy uses a configured wallet and nonce-derived transformer addresses. This receipt verifies deployment and source. Per-address dispatch and callable scope need reconciliation.",
+      "runtimeBytes": 2439,
+      "runtimeSha256": "e3fe4d5180ebaec82713e70802372a42e6553ee2ca3167e153b81cdd1f692930",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0xb2bc06a4efb20fc6553a69dbfa49b7be938034a7?fields=all",
+        "responseSha256": "ca5562657a947ae604eaf15bcf60ddabae0697f9267dd545011fae1a2a90ed8d",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/transformers/WethTransformer.sol:WethTransformer",
+        "compilerVersion": "0.6.12+commit.27d51765",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0xb2bc06a4efb20fc6553a69dbfa49b7be938034a7"
+    },
+    {
+      "key": "transformers.payTakerTransformer",
+      "address": "0xea500d073652336a58846ada15c25f2c6d2d241f",
+      "disposition": "in-scope-pending",
+      "reason": "Official Exchange Proxy transformer. Exchange Proxy uses a configured wallet and nonce-derived transformer addresses. This receipt verifies deployment and source. Per-address dispatch and callable scope need reconciliation.",
+      "runtimeBytes": 3399,
+      "runtimeSha256": "e7b6c29412aeae137e73e525a685db03a9e9d9d5587371ff28adf6b3c9e941ac",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0xea500d073652336a58846ada15c25f2c6d2d241f?fields=all",
+        "responseSha256": "82f0e2804850b65f29da469c302b0db7ed3d0f1f222540209cd7750432ea7233",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/kyuc/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/PayTakerTransformer.sol:PayTakerTransformer",
+        "compilerVersion": "0.6.12+commit.27d51765",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0xea500d073652336a58846ada15c25f2c6d2d241f"
+    },
+    {
+      "key": "transformers.affiliateFeeTransformer",
+      "address": "0x8146cbbe327364b13d0699f2ced39c637f92501a",
+      "disposition": "in-scope-pending",
+      "reason": "Official Exchange Proxy transformer. Exchange Proxy uses a configured wallet and nonce-derived transformer addresses. This receipt verifies deployment and source. Per-address dispatch and callable scope need reconciliation.",
+      "runtimeBytes": 3176,
+      "runtimeSha256": "1c2a3055f5b412ac437a24d5994e2d6fe46fb2228962aed2c6d68f5eced6a557",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x8146cbbe327364b13d0699f2ced39c637f92501a?fields=all",
+        "responseSha256": "420cd27957e6e6505e68bb0b5f9d9179871cacc19795028b188698a5d7dd06c7",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/kyuc/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/AffiliateFeeTransformer.sol:AffiliateFeeTransformer",
+        "compilerVersion": "0.6.12+commit.27d51765",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x8146cbbe327364b13d0699f2ced39c637f92501a"
+    },
+    {
+      "key": "transformers.fillQuoteTransformer",
+      "address": "0x2fd08c1f9fc8406c1d7e3a799a13883a7e7949f0",
+      "disposition": "in-scope-pending",
+      "reason": "Official Exchange Proxy transformer. Exchange Proxy uses a configured wallet and nonce-derived transformer addresses. This receipt verifies deployment and source. Per-address dispatch and callable scope need reconciliation.",
+      "runtimeBytes": 11118,
+      "runtimeSha256": "6776d2e6507158acd36aa146fc24efebb80e71a1e10d7a9b732bd654d49896cd",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x2fd08c1f9fc8406c1d7e3a799a13883a7e7949f0?fields=all",
+        "responseSha256": "7126ec2c4376eb456c45892e26f252859e68b2a7116ea1cc1bff08699bc3e311",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/sav/Repos/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+        "compilerVersion": "0.6.12+commit.27d51765",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x2fd08c1f9fc8406c1d7e3a799a13883a7e7949f0"
+    },
+    {
+      "key": "transformers.positiveSlippageFeeTransformer",
+      "address": "0x818a4a855bfeb16c305cb65e8d4fb239a308bc48",
+      "disposition": "in-scope-pending",
+      "reason": "Official Exchange Proxy transformer. Exchange Proxy uses a configured wallet and nonce-derived transformer addresses. This receipt verifies deployment and source. Per-address dispatch and callable scope need reconciliation.",
+      "runtimeBytes": 2866,
+      "runtimeSha256": "bc48aa2da171178eeb0cc51569df36cea75baac453b3c4bba7089fe6799c15f0",
+      "source": {
+        "url": "https://sourcify.dev/server/v2/contract/1/0x818a4a855bfeb16c305cb65e8d4fb239a308bc48?fields=all",
+        "responseSha256": "b209e082907091e67f0a9ded8db20a45596a0ee2a30a8bc58de137bebd4ee8e2",
+        "runtimeMatch": "exact_match",
+        "compilationTarget": "/Users/kyuc/code/0x/protocol/contracts/zero-ex/contracts/src/transformers/PositiveSlippageFeeTransformer.sol:PositiveSlippageFeeTransformer",
+        "compilerVersion": "0.6.12+commit.27d51765",
+        "declaredLinkedLibraries": {}
+      },
+      "pinnedRead": "runtime:0x818a4a855bfeb16c305cb65e8d4fb239a308bc48"
+    }
+  ],
+  "historicalAddressChange": {
+    "key": "transformers.fillQuoteTransformer",
+    "address": "0xd8e10b0689d0b2f28136777635caa4abd2bb9f04",
+    "reason": "Superseded in the official registry. Both revisions still have pinned code. Whether the older nonce remains reachable through the wallet is open.",
+    "runtimeBytes": 11043,
+    "runtimeSha256": "a5a4668201f86c853eed331cfd8e722f20cae9613fa34bcf0a1b116daa216e31",
+    "source": {
+      "url": "https://sourcify.dev/server/v2/contract/1/0xd8e10b0689d0b2f28136777635caa4abd2bb9f04?fields=all",
+      "responseSha256": "b53afba17b947f2879734a81bb92ddd4ec1cb2eacf2cc16faea2d85b753aac4a",
+      "runtimeMatch": "exact_match",
+      "compilationTarget": "/Users/0xnoah/Documents/0x_Deployments/protocol/contracts/zero-ex/contracts/src/transformers/FillQuoteTransformer.sol:FillQuoteTransformer",
+      "compilerVersion": "0.6.12+commit.27d51765",
+      "declaredLinkedLibraries": {}
+    },
+    "pinnedRead": "runtime:0xd8e10b0689d0b2f28136777635caa4abd2bb9f04"
+  },
+  "fixedDependencyEvidence": "fixed-dependency-receipt.json.gz",
+  "fixedDependencies": [
+    {
+      "role": "transformWallet",
+      "address": "0x22f9dcf4647084d6c31b2765f6910cd85c178c18",
+      "runtimeSha256": "f838a506a82110261762430b1e832f7a8409b18c03276e429dd0040de46386ea",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0x22f9dcf4647084d6c31b2765f6910cd85c178c18?fields=all",
+      "sourceResponseSha256": "febae7d798a87e08de27dc25787901d054bd3615977a0c2ca0c89c0188a66857",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/external/FlashWallet.sol:FlashWallet",
+      "runtimeMatch": "exact_match",
+      "disposition": "in-scope-pending",
+      "listedInOfficialRegistry": true,
+      "pinnedRead": "transformWalletRuntime"
+    },
+    {
+      "role": "transformerDeployer",
+      "address": "0x39dce47a67ad34344eab877eae3ef1fa2a1d50bb",
+      "runtimeSha256": "53bdfb775e8b65802c56b97e8f4064bda0b6cec461a99db536be965c895b9f9e",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0x39dce47a67ad34344eab877eae3ef1fa2a1d50bb?fields=all",
+      "sourceResponseSha256": "d51ead6af31bda6f4f8e8f446b6892e3d6ba23053b68892a782515019698d8eb",
+      "compilationTarget": "/home/merklejerk/code/0x-monorepo/contracts/zero-ex/contracts/src/external/TransformerDeployer.sol:TransformerDeployer",
+      "runtimeMatch": "exact_match",
+      "disposition": "in-scope-pending",
+      "listedInOfficialRegistry": true,
+      "pinnedRead": "transformerDeployerRuntime"
+    },
+    {
+      "role": "allowanceTarget",
+      "address": "0xf740b67da229f2f10bcbd38a7979992fcc71b8eb",
+      "runtimeSha256": "378ff77c601c5a0d30d58292ce3b1c561ef69a61b85c555f2c9ed985d72caf7b",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0xf740b67da229f2f10bcbd38a7979992fcc71b8eb?fields=all",
+      "sourceResponseSha256": "50e95f96b380170649bc7d914855e6902b71202a66374fa1af118ed9d13ba6b0",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/external/AllowanceTarget.sol:AllowanceTarget",
+      "runtimeMatch": "exact_match",
+      "disposition": "in-scope-pending",
+      "listedInOfficialRegistry": false,
+      "pinnedRead": "allowanceTargetRuntime"
+    },
+    {
+      "role": "owner",
+      "address": "0x618f9c67ce7bf1a50afa1e7e0238422601b0ff6e",
+      "runtimeSha256": "d61c39519b6767b81c7bf6977a96aeda8e9bd2516f24d2fe20e9e87f50572c85",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0x618f9c67ce7bf1a50afa1e7e0238422601b0ff6e?fields=all",
+      "sourceResponseSha256": "ff11794b069bd998fec60bc569194bc944b713dfd3e4a7a266d474e22b520b6d",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/multisig/contracts/src/ZeroExGovernor.sol:ZeroExGovernor",
+      "runtimeMatch": "exact_match",
+      "disposition": "in-scope-pending",
+      "listedInOfficialRegistry": true,
+      "pinnedRead": "ownerRuntime"
+    },
+    {
+      "role": "liquidityProviderSandbox",
+      "address": "0x407b4128e9ecad8769b2332312a9f655cb9f5f3a",
+      "runtimeSha256": "bc10e18585f5b101e22428c30ff724668a0465266317722c71eeb25245f674b7",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0x407b4128e9ecad8769b2332312a9f655cb9f5f3a?fields=all",
+      "sourceResponseSha256": "4a4549ee11a9e070bd9136e0ea377c4307345ecaed11d50015abda174c9ea8cf",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/zero-ex/contracts/src/external/LiquidityProviderSandbox.sol:LiquidityProviderSandbox",
+      "runtimeMatch": "exact_match",
+      "disposition": "in-scope-pending",
+      "listedInOfficialRegistry": true,
+      "pinnedRead": "liquidityProviderSandboxRuntime"
+    },
+    {
+      "role": "uniswapV3Factory",
+      "address": "0x1f98431c8ad98523631ae4a59f267346ea31f984",
+      "runtimeSha256": "fd5e0ec0633afeb92b2f6b6cac36e13a9732bd1914f8158a78f127d51d54a572",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0x1f98431c8ad98523631ae4a59f267346ea31f984?fields=all",
+      "sourceResponseSha256": "a23a91cdea21bc8ebfc65e0bdf09d5f5bc93f8cb981451c8b4161329942e6d3e",
+      "compilationTarget": "contracts/UniswapV3Factory.sol:UniswapV3Factory",
+      "runtimeMatch": "match",
+      "disposition": "external-dependency",
+      "listedInOfficialRegistry": false,
+      "pinnedRead": "uniswapV3FactoryRuntime"
+    },
+    {
+      "role": "weth",
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "runtimeSha256": "5566bf50796faf93c9b6f6adacd3b32c70bfe16b48ffc59db6cd144cbdc89739",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2?fields=all",
+      "sourceResponseSha256": "74726be02dde0901c8785152c43bb7a4ecaff17c34a9f0acb3fb5122606873e8",
+      "compilationTarget": "WETH9.sol:WETH9",
+      "runtimeMatch": "match",
+      "disposition": "external-dependency",
+      "listedInOfficialRegistry": true,
+      "pinnedRead": "wethRuntime"
+    },
+    {
+      "role": "uniswapV2AllowanceTarget",
+      "address": "0xf740b67da229f2f10bcbd38a7979992fcc71b8eb",
+      "runtimeSha256": "378ff77c601c5a0d30d58292ce3b1c561ef69a61b85c555f2c9ed985d72caf7b",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0xf740b67da229f2f10bcbd38a7979992fcc71b8eb?fields=all",
+      "sourceResponseSha256": "50e95f96b380170649bc7d914855e6902b71202a66374fa1af118ed9d13ba6b0",
+      "compilationTarget": "/home/cluracan/code/0x-monorepo/contracts/zero-ex/contracts/src/external/AllowanceTarget.sol:AllowanceTarget",
+      "runtimeMatch": "exact_match",
+      "disposition": "in-scope-pending",
+      "listedInOfficialRegistry": false,
+      "pinnedRead": "uniswapV2AllowanceTargetRuntime"
+    },
+    {
+      "role": "nativeFeeCollectorController",
+      "address": "0x795e7d412dd832f094291108fdf0298cb65bdab2",
+      "runtimeSha256": "15afd8c56f1812625c80228b0386d6984929654e79d6be5de1ffa12c32d384cc",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0x795e7d412dd832f094291108fdf0298cb65bdab2?fields=all",
+      "sourceResponseSha256": "e191299200922f9f86ea0789affa6650ba77ff435810e0bb868af2fb80e39cd3",
+      "compilationTarget": "/home/cluracan/code/0x-protocol/contracts/zero-ex/contracts/src/external/FeeCollectorController.sol:FeeCollectorController",
+      "runtimeMatch": "exact_match",
+      "disposition": "in-scope-pending",
+      "listedInOfficialRegistry": false,
+      "pinnedRead": "nativeFeeCollectorControllerRuntime"
+    },
+    {
+      "role": "nativeStaking",
+      "address": "0xa26e80e7dea86279c6d778d702cc413e6cffa777",
+      "runtimeSha256": "5a4183fe8892b97540168d859d2f96741b79cc5c7b979b1de25aac41e30ce5c0",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0xa26e80e7dea86279c6d778d702cc413e6cffa777?fields=all",
+      "sourceResponseSha256": "c00b036a7f3a6cb7c6f38a0d1a7c685322943fff8cf6458066abbd253be0891a",
+      "compilationTarget": "/Users/amir/github/0xproject/0x-monorepo/contracts/staking/contracts/src/StakingProxy.sol:StakingProxy",
+      "runtimeMatch": "exact_match",
+      "disposition": "in-scope-pending",
+      "listedInOfficialRegistry": true,
+      "pinnedRead": "nativeStakingRuntime"
+    },
+    {
+      "role": "nativeStakingImplementation",
+      "address": "0xc46e213cc97653a8ac24b005bc7e20badacb91b8",
+      "runtimeSha256": "43d5965c2327d44ad277cb12334ee49972f5f7f03edea30f6bb240662ea71997",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0xc46e213cc97653a8ac24b005bc7e20badacb91b8?fields=all",
+      "sourceResponseSha256": "702a371cfdac6943b7e39a878561489ac02d4626c8be835ca4ccdeb64119369f",
+      "compilationTarget": "/Users/michaelzhu/protocol/contracts/staking/contracts/src/Staking.sol:Staking",
+      "runtimeMatch": "exact_match",
+      "disposition": "in-scope-pending",
+      "listedInOfficialRegistry": false,
+      "pinnedRead": "nativeStakingImplementationRuntime"
+    },
+    {
+      "role": "uniswapV2Factory",
+      "address": "0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f",
+      "runtimeSha256": "3abc53f12a9cb8ae37ebfada9efc261c1ab4c2759d161e341a49bf67df3f8321",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0x5c69bee701ef814a2b6a3edd4b1652cb9cc5aa6f?fields=all",
+      "sourceResponseSha256": "f6977c547feab61b66ff49d3512cd77fe71183835229941e5e9a606c7fa83882",
+      "compilationTarget": "UniswapV2Factory.sol:UniswapV2Factory",
+      "runtimeMatch": "match",
+      "disposition": "external-dependency",
+      "listedInOfficialRegistry": false,
+      "pinnedRead": "uniswapV2FactoryRuntime"
+    },
+    {
+      "role": "sushiswapV2Factory",
+      "address": "0xc0aee478e3658e2610c5f7a4a2e1777ce9e4f2ac",
+      "runtimeSha256": "ac64b67a48884da66006b81bf9f3c9507b8faf085eee24bbe5a79396b080e15c",
+      "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0xc0aee478e3658e2610c5f7a4a2e1777ce9e4f2ac?fields=all",
+      "sourceResponseSha256": "23d52618db471e91518afe7ef725eb29f7e139651f994c674efec001622eaa49",
+      "compilationTarget": "browser/SushiSwapFactory.sol:UniswapV2Factory",
+      "runtimeMatch": "exact_match",
+      "disposition": "external-dependency",
+      "listedInOfficialRegistry": false,
+      "pinnedRead": "sushiswapV2FactoryRuntime"
+    }
+  ],
+  "feeCollectorDocumentation": "https://github.com/0xProject/protocol/blob/2c8e51e36ccbafa39f7c9003f4087710665acb02/docs/architecture/fee_collectors.rst",
+  "openCoverage": [
+    "Expand the canonical build to in-protocol dependencies, including the fixed allowance target, fee collector controller and staking implementation.",
+    "Resolve and classify deployed fee collectors, linked or cloned contracts and transformer dispatch by deployment nonce.",
+    "Resolve remaining source-registry provenance and run the four canonical status checks on the complete export."
+  ]
+}

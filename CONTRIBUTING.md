@@ -33,6 +33,11 @@ All of these, or it stays a draft:
 
 - Every deployed contract of the protocol at the pinned block (Ethereum block **26,392,435**) is in the build,
   including proxies, their implementations, clones, facets and linked libraries. Missed contracts are found and added.
+- **Completeness:** the PR's `STATUS.md` names the protocol's **official deployment list** used (its docs page or the
+  deployments file in its own GitHub, with URL and commit or date) and lists every address on it at the pinned block
+  as either included or left out with a reason. Contracts the included code calls inside the same protocol (registries,
+  finders, stores, oracles, voting) are included, not left out. The protocol's display name says what it covers when
+  it is one product only (for example "UMA Optimistic Oracle V3 only").
 - Every callable function has exactly one of the four statuses (README). **Zero unchecked.** No "screening",
   "preliminary" or ABI-only labels.
 - Each status comes from the file that defines the function: the report is downloaded and hashed, the page and quoted
@@ -45,14 +50,28 @@ All of these, or it stays a draft:
 Use the skills in `ProofOfAudits/veersec` `.kiro/skills/` (`poa-add-protocol`, `poa-evidence-collector`): they give the
 search order for reports and the exact comparison rules.
 
-## 4. Merging and going live
+## 4. Handoff: who does what
+
+- **Builders (ChatGPT, Codex or any session)** do all evidence work in a draft PR, as in sections 1–3. When the PR meets
+  section 3, they tick the PR template checklist, mark it **Ready for review**, add the label `ready-for-kiro` and
+  comment `READY FOR KIRO`. Builders never merge.
+- **Kiro finalizes.** It re-runs every check independently, confirms 0 unchecked with the website's own status code,
+  confirms every earlier protocol is byte-identical, checks completeness against the official list, resolves conflicts
+  in the shared lists, merges, and confirms the protocol is live. If anything fails it comments exactly what and
+  removes the label; the builder fixes it and hands off again.
+
+## 5. Merging and going live
 
 1. Run `npm run manifest` after your last data change, so `release.json` lists every file.
 2. Merge the PR into `main` only when everything in step 3 is true. Merge one PR at a time; rebase on `main` first.
-3. The `main` workflow runs the checks again and uploads the release to MongoDB. The website shows the active release
-   from MongoDB. No website deploy is needed.
+3. The `main` workflow runs the checks again, uploads the release to MongoDB and marks it active. Merging does **not**
+   rebuild the website.
+4. The website shows a release only after a rebuild: its build reads the active release from MongoDB. Kiro merges a
+   batch of protocols, then runs this workflow once by hand (Actions, "Evidence checks and MongoDB upload", Run
+   workflow, `rebuild` ticked). That calls the Vercel deploy hook for one build of about 20 minutes. Kiro confirms the
+   protocols are live afterwards.
 
-## 5. Never
+## 6. Never
 
 - Put secrets, database URIs, tokens or keys in any file. MongoDB credentials exist only as the repository secret.
 - Put internal notes here (steering files, task logs, owner questions). This repository is public.

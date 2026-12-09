@@ -1,0 +1,471 @@
+{
+  "id": "polygon-pos-bridge",
+  "name": "Polygon PoS Bridge",
+  "version": "Ethereum-side PoS Portal and Plasma bridge contracts at block 26,392,435",
+  "deploymentSource": "https://github.com/maticnetwork/static/blob/b0c46fbd1827a4ed6bfa04b77d085a5e4b2275bf/network/mainnet/v1/index.json",
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "maticnetwork/static",
+    "commit": "b0c46fbd1827a4ed6bfa04b77d085a5e4b2275bf",
+    "file": "network/mainnet/v1/index.json",
+    "sha256": "ceacafcea202b48da812c50945a617e964cb72a795b05fa482b61ef2a8ac974b"
+  },
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-polygon-pos-bridge-2026-12-09.json",
+  "storeRuntime": "hash",
+  "reportSummary": "reports/polygon-pos-bridge-chainsecurity-2023-04.summary.json",
+  "reportBindingPath": "(?!)",
+  "catalogReportContracts": [],
+  "contracts": [
+    {
+      "key": "polygon-root-chain-manager",
+      "address": "0xa0c68c638235ee32657e8f720a23cec1bfc77c77",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-root-chain-manager-implementation",
+      "deployments": {
+        "pointer": "/Main/POSContracts/RootChainManagerProxy"
+      }
+    },
+    {
+      "key": "polygon-root-chain-manager-implementation",
+      "address": "0xf0235dca8fb0d3999685724dcbb9dd00c5d62dfa",
+      "role": "implementation",
+      "storage": "polygon-root-chain-manager",
+      "deployments": {
+        "pointer": "/Main/POSContracts/RootChainManager"
+      }
+    },
+    {
+      "key": "polygon-erc20-predicate",
+      "address": "0x40ec5b33f54e0e8a33a975908c5ba1c14e5bbbdf",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-erc20-predicate-implementation",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0x8ae85d849167ff996c04040c44924fd364217285e4cad818292c7ac37c0a345b"
+        ]
+      },
+      "deployments": {
+        "pointer": "/Main/POSContracts/ERC20PredicateProxy"
+      }
+    },
+    {
+      "key": "polygon-erc20-predicate-implementation",
+      "address": "0x1f4c1e0afbeb5b5b86d7722549274434b29884f6",
+      "role": "implementation",
+      "storage": "polygon-erc20-predicate",
+      "deployments": {
+        "pointer": "/Main/POSContracts/ERC20Predicate"
+      }
+    },
+    {
+      "key": "polygon-erc721-predicate",
+      "address": "0xe6f45376f64e1f568bd1404c155e5ffd2f80f7ad",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-erc721-predicate-implementation",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0x73ad2146b3d3a286642c794379d750360a2d53a3459a11b3e5d6cc900f55f44a"
+        ]
+      },
+      "deployments": {
+        "pointer": "/Main/POSContracts/ERC721PredicateProxy"
+      }
+    },
+    {
+      "key": "polygon-erc721-predicate-implementation",
+      "address": "0x02bc987f54b54bf18ca6e20a13e57508ec561072",
+      "role": "implementation",
+      "storage": "polygon-erc721-predicate",
+      "deployments": {
+        "pointer": "/Main/POSContracts/ERC721Predicate"
+      }
+    },
+    {
+      "key": "polygon-erc1155-predicate",
+      "address": "0x0b9020d4e32990d67559b1317c7bf0c15d6eb88f",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-erc1155-predicate-implementation",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0x973bb64086f173ec8099b7ed3d43da984f4a332e4417a08bc6a286e6402b0586"
+        ]
+      },
+      "deployments": {
+        "pointer": "/Main/POSContracts/ERC1155PredicateProxy"
+      }
+    },
+    {
+      "key": "polygon-erc1155-predicate-implementation",
+      "address": "0xcfa65db73cb45d458d0a98006d3d558b5e1f021d",
+      "role": "implementation",
+      "storage": "polygon-erc1155-predicate",
+      "deployments": {
+        "pointer": "/Main/POSContracts/ERC1155Predicate"
+      }
+    },
+    {
+      "key": "polygon-mintable-erc20-predicate",
+      "address": "0x9923263fa127b3d1484cfd649df8f1831c2a74e4",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-mintable-erc20-predicate-implementation",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0x5ffef61af1560b9aefc0e42aaa0f9464854ab113ab7b8bfab271be94cdb1d053"
+        ]
+      },
+      "deployments": {
+        "pointer": "/Main/POSContracts/MintableERC20PredicateProxy"
+      }
+    },
+    {
+      "key": "polygon-mintable-erc20-predicate-implementation",
+      "address": "0x94d40724d6aa4ab313065006e4ba8ca448dcdfae",
+      "role": "implementation",
+      "storage": "polygon-mintable-erc20-predicate",
+      "deployments": {
+        "pointer": "/Main/POSContracts/MintableERC20Predicate"
+      }
+    },
+    {
+      "key": "polygon-mintable-erc721-predicate",
+      "address": "0x932532aa4c0174b8453839a6e44ee09cc615f2b7",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-mintable-erc721-predicate-implementation",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0xd4392723c111fcb98b073fe55873efb447bcd23cd3e49ec9ea2581930cd01ddc"
+        ]
+      },
+      "deployments": {
+        "pointer": "/Main/POSContracts/MintableERC721PredicateProxy"
+      }
+    },
+    {
+      "key": "polygon-mintable-erc721-predicate-implementation",
+      "address": "0xba31389292f7edfc7b60b937b97014b4c354689b",
+      "role": "implementation",
+      "storage": "polygon-mintable-erc721-predicate",
+      "deployments": {
+        "pointer": "/Main/POSContracts/MintableERC721Predicate"
+      }
+    },
+    {
+      "key": "polygon-mintable-erc1155-predicate",
+      "address": "0x2d641867411650cd05db93b59964536b1ed5b1b7",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-mintable-erc1155-predicate-implementation",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0xb62883a28321b19a93c6657bfb8ea4cec51ed05c3ab26ecec680fa0c7efb31b9"
+        ]
+      },
+      "deployments": {
+        "pointer": "/Main/POSContracts/MintableERC1155PredicateProxy"
+      }
+    },
+    {
+      "key": "polygon-mintable-erc1155-predicate-implementation",
+      "address": "0xfd47e7d657b07b071c3362bbce908a70895ee747",
+      "role": "implementation",
+      "storage": "polygon-mintable-erc1155-predicate",
+      "deployments": {
+        "pointer": "/Main/POSContracts/MintableERC1155Predicate"
+      }
+    },
+    {
+      "key": "polygon-ether-predicate",
+      "address": "0x8484ef722627bf18ca5ae6bcf031c23e6e922b30",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-ether-predicate-implementation",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0xa234e09165f88967a714e2a476288e4c6d88b4b69fe7c300a03190b858990bfc"
+        ]
+      },
+      "deployments": {
+        "pointer": "/Main/POSContracts/EtherPredicateProxy"
+      }
+    },
+    {
+      "key": "polygon-ether-predicate-implementation",
+      "address": "0xeb185ed8f664d105903ef434e5becd214a8ac874",
+      "role": "implementation",
+      "storage": "polygon-ether-predicate",
+      "deployments": {
+        "pointer": "/Main/POSContracts/EtherPredicate"
+      }
+    },
+    {
+      "key": "polygon-chain-exit-erc1155-predicate",
+      "address": "0xdb2382413bcb9c2f1b6b62b52238558266361d68",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-chain-exit-erc1155-predicate-implementation",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0x316d3b16328ca1dbcc5aeb9caf982584129f3ad000dc7219dd7dd6727f72fe93"
+        ]
+      },
+      "deploymentNote": "Not on the static list. RootChainManager.typeToPredicate(keccak256(\"ChainExitERC1155\")) names this proxy at the pinned block (two providers)."
+    },
+    {
+      "key": "polygon-chain-exit-erc1155-predicate-implementation",
+      "address": "0xf17461c73d32f7545adfdd478a6ec5a382f5a58f",
+      "role": "implementation",
+      "storage": "polygon-chain-exit-erc1155-predicate",
+      "deploymentNote": "The implementation() of the ChainExitERC1155Predicate proxy at the pinned block (two providers)."
+    },
+    {
+      "key": "polygon-state-sender",
+      "address": "0x28e4f3a7f651294b9564800b2d01f35189a5bfbe",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/Main/Contracts/StateSender"
+      },
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "stateSenderAddress"
+      }
+    },
+    {
+      "key": "polygon-root-chain",
+      "address": "0x86e4dc95c7fbdbf52e33d563bbdb00823894c287",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-root-chain-implementation",
+      "deployments": {
+        "pointer": "/Main/Contracts/RootChainProxy"
+      },
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "checkpointManagerAddress"
+      }
+    },
+    {
+      "key": "polygon-root-chain-implementation",
+      "address": "0x536c55cfe4892e581806e10b38dfe8083551bd03",
+      "role": "implementation",
+      "storage": "polygon-root-chain",
+      "deployments": {
+        "pointer": "/Main/Contracts/RootChain"
+      }
+    },
+    {
+      "key": "polygon-registry",
+      "address": "0x33a02e6cc863d393d6bf231b697b82f6e499ca71",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/Main/Contracts/Registry"
+      }
+    },
+    {
+      "key": "polygon-deposit-manager",
+      "address": "0x401f6c983ea34274ec46f84d70b31c151321188b",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-deposit-manager-implementation",
+      "deployments": {
+        "pointer": "/Main/Contracts/DepositManagerProxy"
+      }
+    },
+    {
+      "key": "polygon-deposit-manager-implementation",
+      "address": "0xb00aa68b87256e2f22058fb2ba3246eec54a44fc",
+      "role": "implementation",
+      "storage": "polygon-deposit-manager",
+      "deployments": {
+        "pointer": "/Main/Contracts/DepositManager"
+      }
+    },
+    {
+      "key": "polygon-withdraw-manager",
+      "address": "0x2a88696e0ffa76baa1338f2c74497cc013495922",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "polygon-withdraw-manager-implementation",
+      "deployments": {
+        "pointer": "/Main/Contracts/WithdrawManagerProxy"
+      }
+    },
+    {
+      "key": "polygon-withdraw-manager-implementation",
+      "address": "0x6f8a42cf6f3ce657b66a9d5849f1251de7a35168",
+      "role": "implementation",
+      "storage": "polygon-withdraw-manager",
+      "deployments": {
+        "pointer": "/Main/Contracts/WithdrawManager"
+      }
+    },
+    {
+      "key": "polygon-plasma-erc20-predicate",
+      "address": "0x4eea1780c06709d7fa0bcaa6d0f1ab29673586c0",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/Main/Contracts/ERC20Predicate"
+      }
+    },
+    {
+      "key": "polygon-plasma-erc721-predicate",
+      "address": "0x36c2503d53c6948331144b85d1e74a3b96731d1b",
+      "role": "direct contract",
+      "storage": "self",
+      "deployments": {
+        "pointer": "/Main/Contracts/ERC721Predicate"
+      }
+    },
+    {
+      "key": "polygon-erc20-mint-burn-predicate",
+      "address": "0x436f5ba0dcf22f991475fc7a6de75daae2f40cb5",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not on the static list. RootChainManager.typeToPredicate(0x8185d89dd0aa709ad35ccf5302aabe9c6a9a71411e103761c544a4c79120a684) names this PolygonERC20MintBurnPredicate at the pinned block (two providers); registered with RegisterPredicate on the RootChainManager proxy.",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0x8185d89dd0aa709ad35ccf5302aabe9c6a9a71411e103761c544a4c79120a684"
+        ]
+      }
+    },
+    {
+      "key": "polygon-erc20-escrow-predicate",
+      "address": "0x21ada4d8a799c4b0adf100eb597a6f1321bcd3e4",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not on the static list. RootChainManager.typeToPredicate(0xf31e64458ac6f99868fc9058d9cb7c7b8cd6eb6d37a0c8b46ca686b36ad60514) names this ERC20EscrowPredicate at the pinned block (two providers); registered with RegisterPredicate on the RootChainManager proxy.",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0xf31e64458ac6f99868fc9058d9cb7c7b8cd6eb6d37a0c8b46ca686b36ad60514"
+        ]
+      }
+    },
+    {
+      "key": "polygon-custom-predicate",
+      "address": "0x10ebe6ec94922f1c213e4c363c3bb66d4a9e9d35",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Not on the static list. RootChainManager.typeToPredicate(0xd2cb9bec761762794c5f1aac30cd08c4b162e1c154230a5c97134039a182238b) names this CustomPredicate at the pinned block (two providers); registered with RegisterPredicate on the RootChainManager proxy.",
+      "addressRead": {
+        "contract": "polygon-root-chain-manager",
+        "abiKey": "polygon-root-chain-manager-implementation",
+        "method": "typeToPredicate",
+        "args": [
+          "0xd2cb9bec761762794c5f1aac30cd08c4b162e1c154230a5c97134039a182238b"
+        ]
+      }
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "polygon-registry",
+      "method": "getDepositManagerAddress",
+      "expectKey": "polygon-deposit-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "polygon-registry",
+      "method": "getWithdrawManagerAddress",
+      "expectKey": "polygon-withdraw-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "polygon-registry",
+      "method": "erc20Predicate",
+      "expectKey": "polygon-plasma-erc20-predicate"
+    },
+    {
+      "kind": "call",
+      "contract": "polygon-registry",
+      "method": "erc721Predicate",
+      "expectKey": "polygon-plasma-erc721-predicate"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Aavegotchi diamond 0x1906fd9c4ac440561f7197da0a4bd2e88df5fa70 and its five facets (0xcab99e5f\u2026, 0x708e4e00\u2026, 0xf478fade\u2026, 0xb7fd49c7\u2026, 0xb81c3263\u2026)",
+      "reason": "Registered with RootChainManager as the predicate for token type 0x79828ff8\u2026 at the pinned block, but the diamond and its BridgeFacet have no verified source on Sourcify or Blockscout. The exact rebuilds from aavegotchi/aavegotchi-contracts are recorded in drafts/75-polygon-bridge/verified-aavegotchi-source-rebuilds.json; a catalog build needs a registry source, and submitting one to Sourcify is a write outside GitHub that this build does not make."
+    },
+    {
+      "item": "Plasma exit helpers ExitNFT 0xDF74156420Bd57ab387B195ed81EcA36F9fABAca, PriorityQueue 0x61AdDcD534Bdc1721c91740Cf711dBEcE936053e and EventsHub (proxy 0x6dF5CB08\u2026, implementation 0x06727776\u2026)",
+      "reason": "Listed in the static file under Main.Contracts but outside the bridge contract set of this build (RootChainManager, predicates, StateSender, RootChain, DepositManager, WithdrawManager, Registry and their proxies)."
+    },
+    {
+      "item": "Staking and governance (StakeManager and proxy, ValidatorShare, ValidatorShareFactory, StakingInfo, StakingNFT, Governance and proxy, Timelock 0xCaf0aa76\u2026)",
+      "reason": "Polygon PoS staking and governance, not the bridge. The Timelock is RootChainProxy.owner() at the pinned block."
+    },
+    {
+      "item": "Tokens and token programs (MaticToken, TestToken, RootERC721, MaticWeth, POL PolygonEcosystemToken, PolygonMigration and proxy, DefaultEmissionManager and proxy, EIP1559Burn, NewBurnTunnel)",
+      "reason": "Token and emission contracts, not bridge contracts."
+    },
+    {
+      "item": "FxPortal contracts (FxRoot and tunnels, FxERC20/721/1155 root tokens)",
+      "reason": "The separate Fx-Portal messaging bridge, listed under Main.FxPortalContracts."
+    },
+    {
+      "item": "POSContracts test and helper entries: DummyStateSender 0x53E0bca3\u2026, DummyERC20/721/MintableERC721/ERC1155 tokens, GasSwapper 0x4CcD4CbD\u2026, SafeERC20 0xeFfdCB49\u2026 (Sourcify target Address.sol:Address)",
+      "reason": "Test deployments, a gas-swap helper outside the bridge path, and a standalone library deployment that no bridge contract links (Address has only internal functions)."
+    }
+  ],
+  "limitations": [
+    "The bridge proxies keep their implementation in their own storage and expose implementation(); each proxy is bound to its implementation by a two-provider implementation() read at the pinned block.",
+    "ChainExitERC1155Predicate and three custom predicates are not on the static list; each is bound by RootChainManager.typeToPredicate at the pinned block.",
+    {
+      "computed": "not-included"
+    }
+  ]
+}
