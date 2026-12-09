@@ -19,3 +19,7 @@ All 15,234 callable rows of the reconciled inventory have scope evidence. A fres
 ## Direct source verification closed
 
 Sourcify now reports exact creation and runtime matches for all 16 previously outstanding addresses, covering 363 callable rows. Each returned runtime was hashed and checked against the retained pinned runtime. The [direct source receipts](data/drafts/64/closure/sourcify-direct-match.json) supersede the negative registry probes above. The callable audit statuses are unchanged. Canonical catalog integration, status gates and independent review are still pending.
+
+## Native clone catalog reconciliation
+
+The native catalog verifier accepted a candidate with all 15,234 callable rows at 564 addresses. The 503 minimal proxies account for 14,174 rows. Each clone points to the template that its pinned runtime encodes, while the Solidity definition comes from the verified template bundle. The [reconciliation receipt](data/drafts/64/closure/native-catalog-reconciliation.json) records the split by template and the preserved baseline. The website export needs the native scope supplement before any of these rows can pass the release status gate.
