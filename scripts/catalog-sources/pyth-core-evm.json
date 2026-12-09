@@ -1,0 +1,82 @@
+{
+  "id": "pyth-core-evm",
+  "name": "Pyth Core Ethereum EVM",
+  "version": "Ethereum price-feed deployments and shared receiver at block 26,392,435",
+  "deploymentSource": "https://github.com/pyth-network/pyth-crosschain/blob/e75a2ec6291a656db0b1bfc30a8cc0257a33c8a0/contract_manager/src/store/contracts/EvmPriceFeedContracts.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-pyth-core-evm-2026-12-09.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "pyth-pricefeed-a",
+      "address": "0x4305FB66699C3B2702D4d05CF36551390A4c69C6",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "pyth-pricefeed-a-implementation"
+    },
+    {
+      "key": "pyth-pricefeed-b",
+      "address": "0x14b9932cc9AC8Ee03301665a8644A753f46D8552",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "pyth-pricefeed-b-implementation"
+    },
+    {
+      "key": "pyth-guardian-receiver",
+      "address": "0x3a2DD09B4739D905183D503d594c8FB3e3D41820",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/core/upgradeable/OpenfortUpgradeableProxy.sol:OpenfortUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "pyth-guardian-receiver-implementation"
+    },
+    {
+      "key": "pyth-pricefeed-a-implementation",
+      "address": "0x3f38404a2e3cb949bcdfa19a5c3bdf3fe375feb0",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/pyth/PythUpgradable.sol:PythUpgradable",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "pyth-pricefeed-b-implementation",
+      "address": "0xe15357fb7ab31e091583b9c4b4135bb2f176f38e",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/pyth/PythUpgradable.sol:PythUpgradable",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "pyth-guardian-receiver-implementation",
+      "address": "0x8d289cdd60e7f73f352f42c8524a06ef1ad746f8",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "contracts/wormhole-receiver/ReceiverImplementationHalf.sol:ReceiverImplementationHalf",
+      "sourceRegistry": "blockscout"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "pyth-pricefeed-a",
+      "abiKey": "pyth-pricefeed-a-implementation",
+      "method": "wormhole",
+      "expectKey": "pyth-guardian-receiver"
+    },
+    {
+      "kind": "call",
+      "contract": "pyth-pricefeed-b",
+      "abiKey": "pyth-pricefeed-b-implementation",
+      "method": "wormhole",
+      "expectKey": "pyth-guardian-receiver"
+    }
+  ],
+  "limitations": [
+    "The two price-feed deployments share one receiver. Each proxy is bound to its active implementation through the pinned EIP-1967 slot."
+  ]
+}
