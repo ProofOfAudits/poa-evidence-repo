@@ -1,0 +1,119 @@
+{
+  "id": "circle-cctp-v2",
+  "name": "Circle CCTP V2",
+  "version": "CCTP V2 on Ethereum (TokenMessengerV2, TokenMessengerWithFees with its FeeManager, MessageTransmitterV2, TokenMinterV2, MessageV2) at block 26,392,435",
+  "deploymentSource": "https://developers.circle.com/cctp/references/contract-addresses (Mainnet contract addresses, Ethereum domain 0; page read 2026-12-08, sha256 7f036b0f5175352354d5e95d09bc81572bd1cbb11ada9a0217b989f2cd9c8b34), cross-checked with https://github.com/circlefin/evm-cctp-contracts/tree/a92a2b4e7e6ef99bf0b05dca71780f5ec190e729",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-circle-cctp-v2-2026-12-09.json",
+  "storeRuntime": "hash",
+  "reportSummary": "reports/circle-cctp-v2-chainsecurity-2025-03.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "cctp-token-messenger-v2",
+      "address": "0x28b5a0e9C621a5BadaA536219b3a228C8168cf5d",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "src/proxy/AdminUpgradableProxy.sol:AdminUpgradableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cctp-token-messenger-v2-implementation",
+      "deploymentNote": "Listed as TokenMessengerV2, Ethereum domain 0, on the Circle developer docs CCTP contract addresses page (Mainnet contract addresses). AdminUpgradableProxy; its EIP-1967 implementation slot names the TokenMessengerV2 implementation at the pinned block (two providers)."
+    },
+    {
+      "key": "cctp-token-messenger-with-fees",
+      "address": "0x71f54F818671cD0D7ea140Da213e5C8b5C92a408",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cctp-token-messenger-with-fees-implementation",
+      "deploymentNote": "Listed as TokenMessengerWithFees, Ethereum domain 0, on the Circle developer docs CCTP contract addresses page (Mainnet contract addresses). OpenZeppelin ERC1967Proxy; its EIP-1967 implementation slot names the TokenMessengerWithFees implementation at the pinned block (two providers)."
+    },
+    {
+      "key": "cctp-message-transmitter-v2",
+      "address": "0x81D40F21F12A8F0E3252Bccb954D722d4c464B64",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "src/proxy/AdminUpgradableProxy.sol:AdminUpgradableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cctp-message-transmitter-v2-implementation",
+      "deploymentNote": "Listed as MessageTransmitterV2, Ethereum domain 0, on the Circle developer docs CCTP contract addresses page (Mainnet contract addresses). AdminUpgradableProxy; TokenMessengerV2.localMessageTransmitter() names it."
+    },
+    {
+      "key": "cctp-token-minter-v2",
+      "address": "0xfd78EE919681417d192449715b2594ab58f5D002",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/v2/TokenMinterV2.sol:TokenMinterV2",
+      "deploymentNote": "Listed as TokenMinterV2, Ethereum domain 0, on the Circle developer docs CCTP contract addresses page (Mainnet contract addresses). TokenMessengerV2.localMinter() names it. Not a proxy."
+    },
+    {
+      "key": "cctp-message-v2",
+      "address": "0xec546b6B005471ECf012e5aF77FBeC07e0FD8f78",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/messages/v2/AddressUtilsExternal.sol:AddressUtilsExternal",
+      "deploymentNote": "Listed as MessageV2, Ethereum domain 0, on the Circle developer docs CCTP contract addresses page (Mainnet contract addresses). The verified source at this address is src/messages/v2/AddressUtilsExternal.sol (Sourcify exact_match); the MessageV2 library itself is internal and compiled into the other contracts."
+    },
+    {
+      "key": "cctp-token-messenger-v2-implementation",
+      "address": "0x555e272506c06e7e559d57418563742afe363ec8",
+      "role": "implementation",
+      "storage": "cctp-token-messenger-v2",
+      "compilationTarget": "src/v2/TokenMessengerV2.sol:TokenMessengerV2",
+      "deploymentNote": "EIP-1967 implementation of TokenMessengerV2 0x28b5a0e9…cf5d at the pinned block."
+    },
+    {
+      "key": "cctp-token-messenger-with-fees-implementation",
+      "address": "0x5fb936acceadbe82e1474cbda0a44cf5a600210f",
+      "role": "implementation",
+      "storage": "cctp-token-messenger-with-fees",
+      "compilationTarget": "src/contracts/TokenMessengerWithFees.sol:TokenMessengerWithFees",
+      "deploymentNote": "EIP-1967 implementation of TokenMessengerWithFees 0x71f54F81…a408 at the pinned block."
+    },
+    {
+      "key": "cctp-message-transmitter-v2-implementation",
+      "address": "0xa30c41865729c248067704d4db9f38385cbe1186",
+      "role": "implementation",
+      "storage": "cctp-message-transmitter-v2",
+      "compilationTarget": "src/v2/MessageTransmitterV2.sol:MessageTransmitterV2",
+      "deploymentNote": "EIP-1967 implementation of MessageTransmitterV2 0x81D40F21…4B64 at the pinned block."
+    },
+    {
+      "key": "cctp-fee-manager",
+      "address": "0x88e0fee76fe71f467009dfddcfa759ddc6b1a575",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cctp-fee-manager-implementation",
+      "deploymentNote": "Not on the Circle address page: TokenMessengerWithFees.feeManager() names it at the pinned block (two providers). OpenZeppelin ERC1967Proxy of FeeManager (circlefin/fee-orchestrator-contracts release-2026-10-19T222918)."
+    },
+    {
+      "key": "cctp-fee-manager-implementation",
+      "address": "0x3efbd12c6be0f0603f144b86097922230af89157",
+      "role": "implementation",
+      "storage": "cctp-fee-manager",
+      "compilationTarget": "src/contracts/FeeManager.sol:FeeManager",
+      "deploymentNote": "EIP-1967 implementation of the FeeManager proxy 0x88e0fee7…a575 at the pinned block."
+    }
+  ],
+  "extraReads": [
+    { "kind": "call", "contract": "cctp-token-messenger-v2", "abiKey": "cctp-token-messenger-v2-implementation", "method": "localMessageTransmitter", "expectKey": "cctp-message-transmitter-v2", "note": "TokenMessengerV2.localMessageTransmitter() names MessageTransmitterV2" },
+    { "kind": "call", "contract": "cctp-token-messenger-v2", "abiKey": "cctp-token-messenger-v2-implementation", "method": "localMinter", "expectKey": "cctp-token-minter-v2", "note": "TokenMessengerV2.localMinter() names TokenMinterV2" },
+    { "kind": "call", "contract": "cctp-token-minter-v2", "abiKey": "cctp-token-minter-v2", "method": "localTokenMessenger", "expectKey": "cctp-token-messenger-v2", "note": "TokenMinterV2.localTokenMessenger() names TokenMessengerV2" },
+    { "kind": "call", "contract": "cctp-token-messenger-with-fees", "abiKey": "cctp-token-messenger-with-fees-implementation", "method": "tokenMessenger", "expectKey": "cctp-token-messenger-v2", "note": "TokenMessengerWithFees.tokenMessenger() names TokenMessengerV2" },
+    { "kind": "call", "contract": "cctp-token-messenger-with-fees", "abiKey": "cctp-token-messenger-with-fees-implementation", "method": "feeManager", "expectKey": "cctp-fee-manager", "note": "TokenMessengerWithFees.feeManager() names the FeeManager proxy" }
+  ],
+  "notIncluded": [
+    { "item": "FeeTaker proxy 0xf992efcb5fa2ed7cb48310d9dd8cb4ce5fb7ddc9 and its EIP-1967 implementation 0xca4c8d4ec3e5f3eeb5083a8533030e8a12c38de7 (FeeManager.feeTaker() names the proxy at the pinned block)", "reason": "No verified source: Sourcify answers 404 for both addresses; Blockscout holds only a partial verification of the proxy (ERC1967Proxy) and no source for the implementation; circlefin/fee-orchestrator-contracts publishes only the IFeeTaker interface. Its callables cannot be inventoried from verified source, so this item stays open." },
+    { "item": "USDC 0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48 (TokenMinterV2 local token, FeeManager.usdcBlacklist())", "reason": "The USDC token is a separate Circle product; calls into it are external calls." },
+    { "item": "FeeManager.feeCollectionAddress() 0x171546b665904adb7647429939614b5d6a254a6e", "reason": "No runtime code at the pinned block (an account, not a contract)." },
+    { "item": "Proxy admin accounts of TokenMessengerV2 (0xa820a620…bc49) and MessageTransmitterV2 (0xb7569e9e…2258)", "reason": "No runtime code at the pinned block (accounts, not contracts)." },
+    { "item": "CCTP V1 contracts and the CCTP V2 deployments on other chains and testnets", "reason": "Earlier product version and other networks; this build is CCTP V2 on Ethereum mainnet." }
+  ],
+  "limitations": [
+    "The version boundary is the five Ethereum mainnet addresses of Circle's CCTP V2 contract addresses page, their EIP-1967 implementations, and the FeeManager (proxy and implementation) that TokenMessengerWithFees calls.",
+    { "computed": "not-included" }
+  ]
+}
