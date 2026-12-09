@@ -4,7 +4,7 @@ Ethereum mainnet at block **26,392,435**. Each row records the defining file whe
 
 These observations are the evidence for the draft scope. The published four-status catalog and its verification gates are tracked in [STATUS.md](./STATUS.md).
 
-**119 listed callable entries**, including four with same-code OpenZeppelin defining-file evidence and two legacy fallback entries with a different reviewed version.
+**155 listed callable entries**, including eight with same-code OpenZeppelin defining-file evidence and two legacy fallback entries with a different reviewed version.
 
 ## TokenMessengerV2
 
@@ -186,3 +186,53 @@ Delegated execution resolves to `0xa30c41865729c248067704d4db9f38385cbe1186`. Th
 | `updateRescuer(address)` | `0x2ab60045` | `src/roles/Rescuable.sol` | Reviewed file and commit citation still needed. |
 | `usedNonces(bytes32)` | `0xfeb61724` | `src/v2/BaseMessageTransmitter.sol` | Reviewed file and commit citation still needed. |
 | `version()` | `0x54fd4d50` | `src/v2/BaseMessageTransmitter.sol` | Reviewed file and commit citation still needed. |
+
+## FeeManager
+
+`0x88e0fee76fe71f467009dfddcfa759ddc6b1a575`
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `fallback` | `fallback` | `node_modules/@openzeppelin/contracts/proxy/Proxy.sol` | OpenZeppelin v5.6 Audit, PDF page 6, Scope. Same normalized defining source at `68e4095c1de9`. [Evidence](./openzeppelin-library-scope.json). |
+
+## FeeManager implementation
+
+`0x3efbd12c6be0f0603f144b86097922230af89157`
+
+| Callable signature | Selector | Defining file | Audit scope and code comparison |
+| --- | --- | --- | --- |
+| `DEFAULT_ADMIN_ROLE()` | `0xa217fddf` | `node_modules/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `UPGRADE_INTERFACE_VERSION()` | `0xad3cb1cc` | `node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol` | OpenZeppelin v5.6 Audit, PDF page 6, Scope. Same normalized defining source at `68e4095c1de9`. [Evidence](./openzeppelin-library-scope.json). |
+| `acceptOwnership()` | `0x79ba5097` | `node_modules/@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `collectFeesWithQuote(bytes32,(string,string[],bool)[],(((string,bytes32,uint256)[],uint256,address,uint256,bytes),address))` | `0xb5c137fb` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `collectFeesWithQuote(bytes32,(string,string[],bool)[],(bytes,address))` | `0x3a41c08a` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `decodeQuote(bytes)` | `0xcb4affc1` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `feeCollectionAddress()` | `0x377c50d4` | `src/access/WithFeeCollectionAddress.sol` | Reviewed file and commit citation still needed. |
+| `feeTaker()` | `0x749f1044` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `getQuoteItem(((string,bytes32,uint256)[],uint256,address,uint256,bytes),string)` | `0x039b4205` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `getQuoteItem(bytes,string)` | `0x1781d81a` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `getQuoteTotal(((string,bytes32,uint256)[],uint256,address,uint256,bytes))` | `0xff0b4948` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `getQuoteTotal(bytes)` | `0x5c4c70d9` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `getRoleAdmin(bytes32)` | `0x248a9ca3` | `node_modules/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `grantRole(bytes32,address)` | `0x2f2ff15d` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `hasRole(bytes32,address)` | `0x91d14854` | `node_modules/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `initialize(address)` | `0xc4d66de8` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `isDenylisted(address)` | `0xe877a526` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `isTrustedQuoteSigner(address)` | `0x873dcffd` | `src/access/WithTrustedQuoteSigners.sol` | Reviewed file and commit citation still needed. |
+| `owner()` | `0x8da5cb5b` | `node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `pause()` | `0x8456cb59` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `paused()` | `0x5c975abb` | `node_modules/@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `pendingOwner()` | `0xe30c3978` | `node_modules/@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `proxiableUUID()` | `0x52d1902d` | `node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol` | OpenZeppelin v5.6 Audit, PDF page 6, Scope. Same normalized defining source at `68e4095c1de9`. [Evidence](./openzeppelin-library-scope.json). |
+| `renounceOwnership()` | `0x715018a6` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `renounceRole(bytes32,address)` | `0x36568abe` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `revokeRole(bytes32,address)` | `0xd547741f` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `setFeeCollectionAddress(address)` | `0xb8cc76fb` | `src/access/WithFeeCollectionAddress.sol` | Reviewed file and commit citation still needed. |
+| `setTrustedQuoteSigner(address,bool)` | `0x50cbb666` | `src/access/WithTrustedQuoteSigners.sol` | Reviewed file and commit citation still needed. |
+| `sumFees(((string,bytes32,uint256)[],uint256,address,uint256,bytes),string[])` | `0x8bec544e` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `sumFees(bytes,string[])` | `0x4210feac` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `supportsInterface(bytes4)` | `0x01ffc9a7` | `node_modules/@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `transferOwnership(address)` | `0xf2fde38b` | `node_modules/@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol` | Reviewed file and commit citation still needed. |
+| `unpause()` | `0x3f4ba83a` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
+| `upgradeToAndCall(address,bytes)` | `0x4f1ef286` | `node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol` | OpenZeppelin v5.6 Audit, PDF page 6, Scope. Same normalized defining source at `68e4095c1de9`. [Evidence](./openzeppelin-library-scope.json). |
+| `usdcBlacklist()` | `0xf832618a` | `src/contracts/FeeManager.sol` | Reviewed file and commit citation still needed. |
