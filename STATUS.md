@@ -40,11 +40,10 @@ Done:
 4. `scripts/catalog-sources/balancerv3.json` committed. It has 93 entries: 67 direct contracts and 26 instance classes, each sampled by its registry `Mock…` entry, with one static-list enumeration per factory compared outside immutables. 92 entries are Sourcify exact matches. VaultExplorer v2 `0xfc29…5832` is not on Sourcify (HTTP 404) and uses Blockscout's full verification.
 5. Prepare and compile passed for all 93 entries. A local `$W/col` collection exists, but it is not committed.
 
-Blocked:
-1. Capture (`capture-catalog-state.mjs --only balancerv3`) needs 3,841 two-provider reads. Three runs reached 3,183, 2,913 (with `--batch 3 --concurrency 6`) and 0 of 3,841. The first two stopped at the 30-minute limit of one sandbox command, and the third failed with drpc HTTP 400 at `--batch 10`. Changing `--concurrency` did not change the rate, so the providers' rate limits are the bottleneck. The script keeps no partial results, and the sandbox ends background processes when a command returns. Ways forward:
-   - run the capture on a machine without the 30-minute limit (about 40 to 45 minutes);
-   - add a resumable response cache to `capture-catalog-state.mjs`, which is a website-repo change;
-   - use the factory-event instance class (`instances.factory` plus `factoryCheck: "isPoolFromFactory"`, as in Balancer V2). Its eth_getLogs scan is cached and resumable, but it does not compare each member's runtime, so it is a weaker claim than the one above.
+6. Capture done (2026-12-09) with a resumable read cache added to `capture-catalog-state.mjs` (website patch, see the PR comment). Three runs of under 23 minutes: 5,105 reads, drpc and MEV Blocker agree, and all 2,412 enumerated members match their class outside immutables (`data/catalog/pinned-state-balancerv3-2026-12-09.json`).
+7. Build `data/catalog/balancerv3-9525e82b12b7fc67.json`: 2,363 callable entries, 6,082 source nodes. Primary report: Certora, January 2026 (`data/catalog/reports/balancerv3-certora-2026-01.summary.json`). `verify-function-catalog`, `npm run manifest` and `npm run check` pass. All 2,363 callables are unchecked until the supplements land.
+
+Resume here: write `data/supplements/full-version-balancerv3.v1.json` (bindings per defining file) and the audit-search file.
 
 Not started (after capture):
 1. Build and verify.
