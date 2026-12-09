@@ -27,8 +27,8 @@ Release requirements pending: full audit-status coverage, zero unchecked, all fo
 | Audited, same code | 59 |
 | Audited earlier version, code changed | 124 |
 | Audit found, code not confirmed | 0 |
-| No report found yet | 266 |
-| Pending | 92 |
+| No report found yet | 276 |
+| Pending | 82 |
 
 ## Live contract coverage
 
@@ -58,4 +58,6 @@ The [isolated earlier-version check](edge-earlier-version-check.json) passed for
 
 The [isolated gateway and inbox earlier-version check](gateway-inbox-earlier-version-check.json) passed for 92 more callables. It verified the ConsenSys gateway scope against the cited revision and the scoped Nitro AbsInbox review against the immutable PR #100 audit head and base.
 
-The [isolated library version-line check](pinned-library-version-line-check.json) passed for 62 additional callables after matching their pinned defining sources to upstream OpenZeppelin release tags and checking the held report corpus. Ten transparent proxy callables remain open because a held audit names the defining file.
+The [isolated library version-line check](pinned-library-version-line-check.json) passed for 62 additional callables after matching their pinned defining sources to upstream OpenZeppelin release tags and checking the held report corpus. A later OpenZeppelin audit names the transparent proxy file used by ten more callables. The [isolated later-version check](pinned-proxy-later-version-check.json) passed all ten after release ancestry and the audit-stated revision established that the audit reviewed changed code. The run enabled Arbitrum for the existing later-version rule as described by the protocol intake skill.
+
+The [RollupCore review boundary](rollupcore-review-boundary.json) records the competing audit leads for the 82 remaining rows. The October audit scopes a diff whose stated baseline did not resolve. The December audit scopes PR #262, whose public head matches the pinned file, but does not state an immutable reviewed commit. The official PR base-to-head difference in this defining file is imports-only after normalization. The release gate remains open.
