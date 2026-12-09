@@ -93,13 +93,21 @@
     }
   ],
   "limitations": [
-    "Candidate inventory of the listed Ethereum deployments at block 26,392,435.",
-    "Audit scope and dependency coverage are pending."
+    "Ethereum mainnet only, at block 26,392,435: the two USDT0 OFT adapters (main and IOTA Lockbox), their implementations and proxy administrators, and the Safe that owns both adapters with its singleton.",
+    "Each adapter proxy is bound to its implementation and proxy administrator through the pinned EIP-1967 slots; the Safe proxy is bound to its singleton through storage slot 0."
   ],
   "notIncluded": [
     {
       "item": "Tether USD token and LayerZero V2 endpoint",
       "reason": "Public external contracts used by the adapters. Catalog scope is the USDT0 Ethereum adapters and their governance."
+    },
+    {
+      "item": "USDT0 deployments on the other networks of the deployments page (Arbitrum One, Berachain, Ink, Optimism, IOTA and others)",
+      "reason": "Not on Ethereum mainnet; the catalog is pinned to Ethereum block 26,392,435."
+    },
+    {
+      "item": "XAUT0 and USAT deployments listed on the same deployments page",
+      "reason": "Separate tokens with their own OFT contracts; this catalog covers USDT0 only."
     }
   ]
 }
