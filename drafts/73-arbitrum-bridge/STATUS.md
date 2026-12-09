@@ -1,86 +1,104 @@
-# 73 Arbitrum Bridge
+# 73 Arbitrum Bridge (Ethereum L1 side of Arbitrum One)
 
-Snapshot: Ethereum mainnet block 26,392,435.
+Snapshot: Ethereum mainnet block 26,392,435. Protocol id `arbitrum-bridge`. Status 2026-12-09 (Kiro): build complete,
+every callable has one of the four statuses, 0 unchecked, `npm run manifest`, `check` and `verify` pass, site check passes.
 
-## Checkpoint 2026-12-09 (Kiro): real catalog build in progress
+The earlier draft files in this folder (inventory.json, status-candidates.csv and the *-check.json files) are the
+superseded first pass (409 and later 541 callables). The release build is in `data/catalog` and `data/supplements`.
+The generator scripts used for the build are in `gen/`.
 
-Done:
-- Official list: https://docs.arbitrum.io/arbitrum-essentials/reference/contract-addresses, Arbitrum One column of the
-  Ethereum (L1) tables, read 2026-12-09; page source OffchainLabs/arbitrum-docs
-  `content/partials/_reference-arbitrum-contract-addresses-partial.mdx` at d02a3fc67acf4c3c1f49b0fa028672b25e1a47f9
-  (2026-11-27, sha256 05974fb1...). L1Teleporter from OffchainLabs/l1-l3-teleport-contracts `deployments/mainnet.json` at cac2385f.
-- Config `scripts/catalog-sources/arbitrum-bridge.json`: 43 entries (every L1 address on the list except WETH9, their
-  implementations and proxy admins, the rollup's second implementation RollupUserLogic, UpgradeExecutor, rollup event inbox,
-  validator wallet creator, loser stake escrow, L1Teleporter, the validator wallet template, 8 validator wallets and their
-  8 ProxyAdmins as sameCode classes). `notIncluded`: WETH9, Reader4844 (unverified Yul, no Sourcify or Blockscout source),
-  batch poster manager Safe, the L2-only forwarders, L2 contracts, Nova/Sepolia, DAO governance.
-- UpgradeExecutor implementation 0x3d74... uses Blockscout full verification (Sourcify 404), recompiled to the onchain runtime.
-- Sources prepared, compiled, two-provider capture passed (174 reads, drpc + mevblocker),
-  `pinned-state-arbitrum-bridge-2026-12-09.json` and source bundles committed. Build: 610 callables, 93 defining groups;
-  `verify-function-catalog.mjs` passed locally with the id added.
-- All 51 reports on https://docs.arbitrum.io/audit-reports downloaded and hashed (local only, not committed).
+## Official deployment list
 
-Open (next session can resume from `drafts/73-arbitrum-bridge/gen/`):
-- Statuses: 0 of 610 callables have a status yet (all unchecked). Report scope reading and source comparisons are in progress.
-- The catalog build file, report summary and index/manifest entries are not committed yet (the report summary needs the
-  chosen primary report first).
+- https://docs.arbitrum.io/arbitrum-essentials/reference/contract-addresses, read 2026-12-09: the Arbitrum One column of
+  the tables deployed on Ethereum (L1): core, cross-chain messaging, fraud proof and token bridge contracts. The page
+  source is OffchainLabs/arbitrum-docs `content/partials/_reference-arbitrum-contract-addresses-partial.mdx` at
+  d02a3fc67acf4c3c1f49b0fa028672b25e1a47f9 (committed 2026-11-27, sha256 05974fb1167dc98e1a31d55524fd6b50a06cff7520557baa8f3f38f79ab04776).
+- L1Teleporter: OffchainLabs/l1-l3-teleport-contracts `deployments/mainnet.json` at cac2385fb4f12debf66e1bd8d98ec1ec3b9be8d6.
 
-The inventory records 541 callable definitions across 37 code addresses. The report receipts cover 15 definitions whose deployed defining file or flattened contract body matches a reviewed revision.
+## Contracts (config `scripts/catalog-sources/arbitrum-bridge.json`)
 
-Complete the audit scope bindings for the Ethereum gateway, Nitro bridge, dual-route rollup, and L1 Teleporter.
+43 catalog contracts, plus 14 addresses checked as sameCode instances (57 addresses):
 
-All 16 reviewed gateway file comparisons were checked against the source hashes in the ConsenSys scope appendix.
+- Listed on the docs page (19 of 20 Arbitrum One L1 addresses): Rollup, Sequencer Inbox, CoreProxyAdmin, Delayed Inbox,
+  Bridge, Outbox, both Classic Outboxes, ChallengeManager, OneStepProver0, OneStepProverMemory, OneStepProverMath,
+  OneStepProverHostIo, OneStepProofEntry, L1 Gateway Router, L1 ERC20 Gateway, L1 Arb-Custom Gateway, L1 Weth Gateway,
+  L1 Proxy Admin. Each proxy has its EIP-1967 implementation and an admin slot read.
+- The rollup is a two-implementation proxy: the admin (UpgradeExecutor) reaches RollupAdminLogic, every other caller
+  reaches RollupUserLogic (secondary slot read at the pinned block). Both are catalogued.
+- Found from the rollup at the pinned block: UpgradeExecutor proxy, implementation (Blockscout full verification,
+  Sourcify 404) and its ProxyAdmin; RollupEventInbox proxy and implementation; ValidatorWalletCreator, its ValidatorWallet
+  template, the 8 validator wallets (one sample, 7 sameCode) and their 8 ProxyAdmins (one sample, 7 sameCode);
+  loserStakeEscrow (ParentToChildRewardRouter). L1Teleporter.
+- `notIncluded` (with reasons in the config):
+  - L1 Weth (WETH9): not an Arbitrum contract.
+  - Reader4844 0x15b25e3fb8419da4848a6f193bb9b43519d0d4ca: no verified source (Sourcify no match, Blockscout none; it is compiled from Yul).
+    It was not submitted anywhere (Sourcify submissions are not allowed).
+  - Batch poster manager 0xd0fda6925f502a3a94986dfe7c92fe19ebbd679b: a Safe multisig.
+  - L2ForwarderFactory and L2Forwarder implementation: L2 contracts, no code on Ethereum.
+  - L2 contracts, Nova and Sepolia columns, Arbitrum DAO governance contracts.
+- Capture: 174 reads agree between ethereum.drpc.org and rpc.mevblocker.io (`pinned-state-arbitrum-bridge-2026-12-09.json`).
 
-The reconciliation adds the bridge and rollup administration routes, the active challenge manager, rollup event inbox, validator wallet creator, and stake escrow. UpgradeExecutor recompiled to exactly the pinned runtime. Factory-created instances and further dependency routes still need reconciliation.
+## Statuses (610 callables, 93 defining files)
 
-Two providers and matching verified sources confirmed the proof entry, four prover contracts and the validator wallet template. This adds 28 callable definitions to the inventory.
-
-[Callable audit scope](callable-audit-scope.csv) lists 541 mapped definitions. 15 match reviewed defining code, 110 differ from a cited revision selected for comparison, 0 have a cited scope with unavailable reviewed code, and 416 have scope verification open. A comparison with one reviewed revision records a finding for that revision. The protocol release status checks are pending.
-
-The Trail of Bits BoLD and Delay Buffer report names EdgeChallengeManager on PDF page 11 and its reviewed commit on page 6. The deployed file differs from this reviewed revision. The comparison covers all 32 callable rows defined there. Its final scope status depends on checking the other applicable reviewed versions.
-
-Release requirements pending: full audit-status coverage, zero unchecked, all four status checks, and second review.
-
-## Four-status classification
-
-[Status candidates by callable](status-candidates.csv) records the current candidate labels and the evidence for each row. [Report scan findings](status-review-findings.json) records the held document hashes and the pages that name defining files. Candidates still need the published catalog checks and independent review. A blank candidate means the evidence does not yet support a label.
-
-| Candidate status | Callables |
+| Status | Callables |
 |---|---:|
-| Audited, same code | 59 |
-| Audited earlier version, code changed | 124 |
-| Audit found, code not confirmed | 0 |
-| No report found yet | 276 |
-| Pending | 82 |
+| Audited, same code | 304 |
+| Audited earlier version, code changed | 62 |
+| Audit found, code not confirmed | 86 |
+| No report found yet | 158 |
+| Unchecked | 0 |
 
-## Live contract coverage
+Reports: all 51 reports on https://docs.arbitrum.io/audit-reports were downloaded and their scope sections read. The
+nitro-contracts repository has no audits folder. 11 reports credit files (`data/supplements/full-version-arbitrum-bridge.v1.json`):
 
-The validator wallet factory has eight matching WalletCreated events before the pinned block. All eight wallet addresses and eight distinct event admin addresses are outside the draft inventory. The validator wallet implementation template is already present. The runtime receipts identify verified code and any unavailable read separately. [On-chain route and event receipts](live-contract-coverage.json).
+- ConsenSys Diligence, Arbitrum Smart Contracts (November 2021), commit d730bc40, appendix file list: Whitelist.sol and
+  Cloneable.sol same code; Classic Outbox.sol and OldOutbox.sol earlier version (Nitro migration functions added later);
+  the token bridge gateways earlier version.
+- Trail of Bits, Governance & Token Bridge (January 2023), token-bridge-contracts b30dfcda: L1ArbitrumExtendedGateway
+  (custom, ERC20), L1ArbitrumGateway, L1CustomGateway, L1ERC20Gateway, GatewayRouter, TokenGateway same code;
+  L1WethGateway and the WETH gateway's L1ArbitrumExtendedGateway earlier version.
+- Trail of Bits, Nitro 2 of 2 (October 2022), nitro contracts cc7bd52a: ValidatorWallet, ValidatorWalletCreator same code.
+- ConsenSys Diligence, Nitro Smart Contracts (2022), nitro contracts/src at ae5c3ba6: UUPSNotUpgradeable same code
+  (comments only differ); RollupAdminLogic earlier version.
+- Trail of Bits, Nitro Contracts with BoLD (October 30, 2024), nitro-contracts acb2fd27, a diff review of the changes from
+  bold 6b42a38f: AbsInbox, AbsOutbox, Bridge, Inbox, SequencerInbox, DoubleLogicUUPSUpgradeable, RollupProxy,
+  AbsRollupEventInbox, the five one-step-proof contracts, RollupCore and RollupUserLogic (imports only differ) same code.
+  Each credited file was checked to differ between bold 6b42a38f and acb2fd27. This is the catalog report.
+- Trail of Bits, BoLD Fixes (December 26, 2024): pull requests without commits. PR #230 (AbsBridge), #262
+  (EdgeChallengeManager) and #270 (RollupAdminLogic) are credited without a comparison, so those three files are
+  "Audit found, code not confirmed" (AbsBridge also carries an Arbitrum One call blacklist that is in no public commit).
+- Trail of Bits, BoLD and Delay Buffer (May 2024): EdgeChallengeManager.sol finding target, earlier version.
+- L1GatewayRouter: "Audit found, code not confirmed". The ToB 2023 commit b30dfcda adds `_outboundTransferChecks` that the
+  deployed router (162e9134, October 2022) lacks, and neither commit is an ancestor of the other, so an "earlier version"
+  label would not be true.
+- Trail of Bits, L1-L3 Teleporter (March 2024), 6a764526: L2ForwarderPredictor same code, L1Teleporter earlier version.
+- ChainSecurity, Fund Distribution (March 2024), 61f4f603 and Trail of Bits, BoLD and DAC Rewards (August 2024), b390734d:
+  DistributionInterval same code (licence line only), ParentToChildRewardRouter earlier version.
+- Trail of Bits, Upgrade Executor (July 2025), eaa9d607: UpgradeExecutor.sol same code.
 
-## Defining-source status checks
+Checked and not credited:
+- Code4rena BoLD (June 2024): the PDF names files only in finding links at code-423n4 6f861c85. Every catalog defining
+  file it links differs from the deployed file, so the report would only add earlier-version credits to files that
+  already have a status from a later review.
+- Trail of Bits ArbOS 50/51 (nitro-contracts 58828970) and Nitro External DA (940373b6): their scope is the ArbOS 50
+  payload and ResourceConstraintManager, and the external DA changes. They match some deployed files only because those
+  files did not change, so they are not credited.
+- Reward distributor reports: they cover RewardDistributor, not the deployed router.
 
-The [held-report naming check](no-report-naming-check.json) passed for 204 no-report candidates in the original draft inventory.
+No report found yet (158): OpenZeppelin dependency files (OZ 3.4, 4.4–4.9 proxies, ProxyAdmin, Ownable, Pausable,
+AccessControl, UUPSUpgradeable). No held report reviews these versions. The 4.9 release audit lists only the files
+changed in 4.9 (its TransparentUpgradeableProxy is a later line than the deployed ones). The per-file search is in
+`full-version-arbitrum-bridge-audit-search.v1.json`.
 
-The [new callable evidence](new-live-callable-status-evidence.json) records 120 definitions with matching pinned runtime and compiler-derived source attribution.
+## Checks
 
-| Status candidate for the new callables | Count |
-|---|---:|
-| Audited, same code | 120 |
-| Audited earlier version, code changed | 0 |
-| Audit found, code not confirmed | 0 |
-| No report found yet | 0 |
-| Pending | 0 |
+- `npm run manifest`, `npm run check`, `npm run verify`: pass (75 protocol builds).
+- Site check: `explorerSummaries()` for arbitrum-bridge gives same-code 304, earlier-version 62, not-compared 86,
+  no-report 158, not-checked 0.
+- Not run: the veersec Part 2 checkers (tp_gate / check_same_code / commit-roles). The new report documents are not in
+  commit-roles.v1.json yet. Every quote was checked on its cited page of the held PDF text, every reviewed commit is a
+  Project Targets / Scope commit, and every same-code file was compared at that commit.
 
-The isolated [true-positive scope gate](same-code-scope-gate.json) passed for 120 callable rows.
+## Open
 
-The isolated [pinned library scope gate](pinned-library-same-code-check.json) passed for 44 additional rows in the original inventory. Their defining OpenZeppelin files are byte-identical to the vendored sources in the ChainSecurity Comet review.
-
-The full explorer export and per-protocol release gates remain open.
-
-The [isolated earlier-version check](edge-earlier-version-check.json) passed for all 32 EdgeChallengeManager callables. It compared their defining source to the version named by Trail of Bits and checked the held reports for other scope leads.
-
-The [isolated gateway and inbox earlier-version check](gateway-inbox-earlier-version-check.json) passed for 92 more callables. It verified the ConsenSys gateway scope against the cited revision and the scoped Nitro AbsInbox review against the immutable PR #100 audit head and base.
-
-The [isolated library version-line check](pinned-library-version-line-check.json) passed for 62 additional callables after matching their pinned defining sources to upstream OpenZeppelin release tags and checking the held report corpus. A later OpenZeppelin audit names the transparent proxy file used by ten more callables. The [isolated later-version check](pinned-proxy-later-version-check.json) passed all ten after release ancestry and the audit-stated revision established that the audit reviewed changed code. The run enabled Arbitrum for the existing later-version rule as described by the protocol intake skill.
-
-The [RollupCore review boundary](rollupcore-review-boundary.json) records the competing audit leads for the 82 remaining rows. The October audit scopes a diff whose stated baseline did not resolve. The December audit scopes PR #262, whose public head matches the pinned file, but does not state an immutable reviewed commit. The official PR base-to-head difference in this defining file is imports-only after normalization. The release gate remains open.
+- Second review (CONTRIBUTING step 3).
