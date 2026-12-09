@@ -58,3 +58,7 @@ The generated catalog contains six deployed contracts and 124 callable entries a
 The scope supplement compares 98 entries to report-scoped historical source using reviewed file pins. CertiK evidence uses the listed revision whose exact file bytes match the published scope checksum. Twenty-six inherited entries still require file-specific audit status verification. The draft catalog is pending final status checkers and independent review.
 
 The inherited-file audit search checked the three Pyth EVM reports and relevant OpenZeppelin 4.x reports. All 26 rows passed the no-report checker. The targeted explorer export shows zero unchecked. The [reviewed-commit receipt](./reviewed-commit-roles.json) records the exact source quote and roles used in the two historical bindings. The remaining gates and independent review are pending.
+
+## Release verification
+
+The full explorer export preserves all 50,666 earlier rows exactly. Pyth has three same-code, 95 earlier-version, and 26 no-report entries, with zero unchecked. All four status checkers and independent review passed. The [release receipt](./release-checks.json) includes the April 2022 Pyth2Wormhole exclusion. Its early Ethereum scope does not contain the inherited files at issue.
