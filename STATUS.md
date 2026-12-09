@@ -157,3 +157,19 @@ The [preservation check](data/drafts/66/provenance/release-readiness.json) recon
 that the website Part 2 exports from current main and the draft overlay are byte-identical across all 50,631
 existing rows. Both exports cover the released catalog. The Superfluid status-row export and four checkers
 remain blocked on canonical integration.
+
+## Progress (Kiro session, 2026-12-09)
+
+Resume point for any later session:
+
+- Catalog config `scripts/catalog-sources/superfluid.json` (45 entries, generated from the draft ledgers) and `superfluid` added to
+  `scripts/catalog-sources/index.json`. Proxies use the standard EIP-1967 slot; SuperToken and pool proxies are classes
+  (3 UUPSProxy runtime classes covering 15 tokens, 2 BeaconProxy classes covering 128 pools), so functions are counted once
+  per class (about 1,000 catalog callables, well under 10,000; no size stop needed).
+- `prepare-catalog-collection`, compile and `capture-catalog-state` pass: 563 reads agree on drpc and mevblocker
+  (`data/catalog/pinned-state-superfluid-2026-12-09.json`).
+- Left out (notIncluded): GLMx 0xcdcd482a… (unverifiable: Sourcify 404, Blockscout partial; no Sourcify submission allowed),
+  the 8 superseded implementations (7 GDA, 1 SuperTokenFactory) and the 11 libraries only they link.
+- Open: catalog build and verify, report bindings per defining file (reports downloaded and hashed; scope pages read:
+  PeckShield p5, Halborn p10, Trail of Bits p10, Sherlock 2026-01 p2, Sherlock 2026-05 p2, Scheduler review p2), supplements,
+  manifest/check/verify, site status check.

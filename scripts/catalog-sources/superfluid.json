@@ -1,0 +1,772 @@
+{
+ "id": "superfluid",
+ "name": "Superfluid",
+ "version": "V1 \u00b7 Ethereum \u00b7 protocol contracts, SuperTokens and GDA pools at block 26,392,435",
+ "deploymentSource": "https://github.com/superfluid-org/protocol-monorepo/blob/efb215f3d2c1dc73bf77d181ff95def19fe9335f/packages/metadata/networks.json",
+ "evidenceMode": "full",
+ "pinnedExtension": "pinned-state-superfluid-2026-12-09.json",
+ "storeRuntime": "hash",
+ "libraryInternalSelfCalls": true,
+ "reportSummary": "reports/superfluid-trailofbits-2023-12.summary.json",
+ "reportBindingPath": "(?!)",
+ "deploymentRegistry": {
+  "kind": "json-pointer",
+  "repo": "superfluid-org/protocol-monorepo",
+  "commit": "efb215f3d2c1dc73bf77d181ff95def19fe9335f",
+  "file": "packages/metadata/networks.json",
+  "sha256": "3c7fd19cec5df231b294c4588da12fb21236e9e1245fa579db044c4800360f3f"
+ },
+ "extraReads": [
+  {
+   "kind": "call",
+   "contract": "superfluid-supertokenfactory",
+   "abiKey": "superfluid-supertokenfactory-implementation",
+   "method": "getSuperTokenLogic",
+   "expectKey": "superfluid-supertoken-logic-current"
+  },
+  {
+   "kind": "call",
+   "contract": "superfluid-supertokenfactory",
+   "abiKey": "superfluid-supertokenfactory-implementation",
+   "method": "POOL_ADMIN_NFT_LOGIC",
+   "expectKey": "superfluid-pool-admin-nft-implementation"
+  },
+  {
+   "kind": "call",
+   "contract": "superfluid-gda",
+   "abiKey": "superfluid-gda-implementation",
+   "method": "superfluidPoolBeacon",
+   "expectKey": "superfluid-pool-beacon"
+  },
+  {
+   "kind": "call",
+   "contract": "superfluid-pool-beacon",
+   "abiKey": "superfluid-pool-beacon",
+   "method": "implementation",
+   "expectKey": "superfluid-pool-implementation"
+  },
+  {
+   "kind": "call",
+   "contract": "superfluid-host",
+   "abiKey": "superfluid-host-implementation",
+   "method": "getGovernance",
+   "expectKey": "superfluid-governance"
+  },
+  {
+   "kind": "call",
+   "contract": "superfluid-host",
+   "abiKey": "superfluid-host-implementation",
+   "method": "getERC2771Forwarder",
+   "expectKey": "superfluid-erc2771-forwarder"
+  },
+  {
+   "kind": "call",
+   "contract": "superfluid-host",
+   "abiKey": "superfluid-host-implementation",
+   "method": "SIMPLE_FORWARDER",
+   "expectKey": "superfluid-simple-forwarder"
+  },
+  {
+   "kind": "call",
+   "contract": "superfluid-supertoken-proxy-0816",
+   "abiKey": "superfluid-supertoken-implementation",
+   "method": "getYieldBackend",
+   "expectKey": "superfluid-usdcx-yield-backend"
+  },
+  {
+   "kind": "call",
+   "contract": "superfluid-eth-x",
+   "abiKey": "superfluid-supertoken-implementation",
+   "method": "getYieldBackend",
+   "expectKey": "superfluid-ethx-yield-backend"
+  },
+  {
+   "kind": "call",
+   "contract": "superfluid-supertoken-implementation",
+   "abiKey": "superfluid-supertoken-implementation",
+   "method": "POOL_ADMIN_NFT",
+   "expectKey": "superfluid-pool-admin-nft"
+  }
+ ],
+ "instanceEnumerations": [
+  {
+   "id": "supertoken-uups-proxies",
+   "note": "SuperToken UUPSProxy instances created by the SuperTokenFactory (SuperTokenCreated and CustomSuperTokenCreated events, genesis to the pinned block, reconciled on two archive providers) whose runtime is one of the three verified UUPSProxy builds. ETHx, SunoUSDCx and GLMx have other runtimes and are listed separately.",
+   "list": {
+    "static": [
+     "0x1ba8603da702602a8657980e825a6daa03dee93a",
+     "0x4f228bf911ed67730e4b51b1f82ac291b49053ee",
+     "0xd70408b34ed121722631d647d37c4e6641ec363d",
+     "0x3fa59ea0eee311782c5a5062da1fabd1a70e1d6d",
+     "0x479347dfd0be56f2a5f7bb1506bfd7ab24d4ba26",
+     "0x8f6f22a962899ade3c46627df45d4a05622cebf2",
+     "0x9a839e70598ef31567006140334908bf507d2cfa",
+     "0xd27dd3deec7eb1f1f48d9eb66f4a548c8cc04889",
+     "0x3d352a3db6b0509d3aa8a1f97e8731a36798309a",
+     "0x4400739e153af87fb50a9734300725651d96e076",
+     "0x7367ab6df2af082f04298196167f37f1e1629d1e",
+     "0xccae82e3fef132ed091a4d5f48d3f3e1b31a8790",
+     "0x2db017cb7cbfc0846b8bec8a863e28a9913a0a1f",
+     "0x5000a4b01c0cfa41850a2f42819e570dec8cd121",
+     "0x5ca039dd9ff82c4550087674ee118d9fcb5f7c8a"
+    ],
+    "source": "https://github.com/ProofOfAudits/poa-evidence-repo/blob/protocol/66-superfluid/data/drafts/66/provenance/deployment-scope.json"
+   },
+   "compare": "exact",
+   "storeRuntime": "hash"
+  },
+  {
+   "id": "gda-pools",
+   "note": "Every SuperfluidPool BeaconProxy the GDA created (PoolCreated events, genesis to the pinned block, reconciled on two archive providers).",
+   "list": {
+    "static": [
+     "0x00483e8f340e28990e76aadb22ddda0e677710fc",
+     "0x009aa74cda9f77cb0631b9fffc492ae7377e8dcd",
+     "0x0317f8c836baf48e7fcf53a2f82563f65f7a76bf",
+     "0x0324d5bdb428af7c807f04251a74e0388302d2b0",
+     "0x048f5b9bcca08b7d368fdaeac2d9d200eae4f6d8",
+     "0x05895e3ae699ce8bac931934157bdb6eb0ef8c32",
+     "0x066c44afdde9bc235d141187e621a0213d0dc3dc",
+     "0x0b08be5994537521dd9c7ca1ec39dc4b98cdcc41",
+     "0x0becab6cd55e79ba433df8e65dab445aed3df68e",
+     "0x0df23d0299a5ec003f6f55887ec063b4ed0adcf9",
+     "0x0e863553706975c4fcd6d5b53f209cab10793d93",
+     "0x10760aed46e73fc2249115d70308730885673c03",
+     "0x107ee8cdc8660e1865a5d66ca453ff9c2d4cbfb2",
+     "0x1223518b4d719a0fb8c7e99bdfe36a05bcd0af1b",
+     "0x13de8e9a68bd6651fdf62cb47b9af91d4d5fb742",
+     "0x169bca9dc53f9620e7f6df698c68a84eb6b768b7",
+     "0x17ce646e85d658e785d94f8d47933319bf6e3b07",
+     "0x1a17a1682b5deb0e310988539a4bd9dbb2caf2c0",
+     "0x1ce3b394e1dfb4dc05fdbbee3ea084a63f69e3ba",
+     "0x1d3dc3d4b4c712e7e31c87a1ad42c32dca6daab9",
+     "0x2352ae02dccde050703e3bff7f9d7cc2fea3fc96",
+     "0x27d7b46753e05b55900fa6bcbc601081a9c6d73f",
+     "0x2b534bc88aa81619c2e3c3cf57fc1039bad75707",
+     "0x2b7b140af5aa972bc2b2783f434702ffbe886e5a",
+     "0x2c55cf63578381d2bb407e4c3135f663a9eff773",
+     "0x2eae1055aaa40a70268895b3a21429ffc38139df",
+     "0x2eddfae75c652afc9a1790dae7118ac8e49d5070",
+     "0x2f1790375ba3b806bf8da139178fc0e620eedfed",
+     "0x2fd9fc449510cacb78a1a71f45b47540a65797f9",
+     "0x3027029b26a9a221cae43d926f0059d8adda66b0",
+     "0x30f589376d7260e8852b290e587599c230952585",
+     "0x316d936b45f42ce42b5dfcf54f9faebebec92d16",
+     "0x319260b08694638f3d4618a65de33a86319fe9ef",
+     "0x3537db17b64c8d1f16f5e062a16e459a945f9baa",
+     "0x36f2bedd391a77c7af8f8101679539ff4f5c3235",
+     "0x372f7f4e98a22da4451e30a2e6c873df8c50ea28",
+     "0x381bd333308d855f66f86f16a5bf6dc29e4effe7",
+     "0x3c10f32e7be27a7ed5013262f6c0849585ba615b",
+     "0x3ccbf605cf909b12abad2c073fdd84abfc38a692",
+     "0x3e8d0e5727c8cd8a2df1415f0babc0d2f92f7bdf",
+     "0x4081b103ce283ce6a92214f93b96dac4a2926fd7",
+     "0x429c67448117ee59e99489e58f1fb4d618ff23e7",
+     "0x47c618b25ecc6cc99d80c45a8582d690cc9df68f",
+     "0x482399eff804b0931cdb50fe4bfaaab98b816cfe",
+     "0x4908d93149c0c28801960b9648858b1676721cd2",
+     "0x4d4eba33de91a4a5ff18cc00c01b850874dbcff6",
+     "0x4d8ab0399dab120c7fded3fd97bf11549969c4dd",
+     "0x57d0b0d0d0bd2d4423c01a8c811af68344a62607",
+     "0x57d8ba87b1b9e0fd41bb9eec1d64edb3a0fa9554",
+     "0x5d300081ec6126b4c1b972cf932920ca9a8c330b",
+     "0x638a1a718da03cfa0c6308f336fb0bb3b7bb9979",
+     "0x6427f7aea53ad66996dcb023021210ab56836ab8",
+     "0x662012cfd34097a8db0b5ba88c7621ad79545ba1",
+     "0x6981320c087f7f7f4dac443593a628e57586b0a3",
+     "0x6b967e719092a161dc348881f695208f506831f7",
+     "0x6c8f0a1b91d8130e291c33ae3ad7df5c106c2267",
+     "0x6dfc23b7d9c1a711ee82ea32cacbf14968b87356",
+     "0x70ffaa6aa2f6afdf12a556c474b0fbfeea220242",
+     "0x713022929231a383a83140d46542281384e87fc8",
+     "0x71badb6ed65aa0448eea32276e1f8ead3a23ba81",
+     "0x76e56ce5bea82139084276711cf4a2d79c44cc54",
+     "0x77cd2313102a6ea93ea6d1a6735da2bfc154bddc",
+     "0x7d688ada98aeae5c55169749f1f55802509dde38",
+     "0x7fd58807c5065e7cd4d044324d5192e31ae7fcd5",
+     "0x84b9c173386440bf8e0643cb130dd4be8f9a7c76",
+     "0x852e2e5b2f4f3a84d95d94cbfef93d387f7e6f2e",
+     "0x86c4ad307b89f982ab2ae762e7be312c976af0b9",
+     "0x86fb9a5bde333038215ccd4b77fa13a2d9e52391",
+     "0x87d4939ac517b677653b83de10bd967700e21b5e",
+     "0x89b128e26a6c900dd5b21a86bc08bce37a8d4446",
+     "0x8a4b6ed85c925dd2df6da797e3bb8461d1fbb59e",
+     "0x8b31cfd86d093a1bd59957979bf6135e48c58b05",
+     "0x8cbf8844f6f62db59cf8cc753bb00d1b93c4dd0c",
+     "0x9522dc1f0d78ce838f94686bb2787f9cec722502",
+     "0x96cc5d9cc1150c822743af9f88c442978746416f",
+     "0x9830da32a978861977ab7246c90f7487c78e0df6",
+     "0x99236f4820dbd400e111a5d24886ea14dec086c9",
+     "0x99c8d5b1b0da3717a275f61b07d328bed5d40312",
+     "0x9f4784423a934827a36457ca64352a26af70c064",
+     "0xa154a85ecd6f56f79cd04bdff3e1cadb67db8311",
+     "0xa81e6c29a8d5941b3fcd026752925910c566cf33",
+     "0xa83862349499e403226e41a6c90887da76a7eca7",
+     "0xaac93c18f3fa4a230be9da2b348f64b3761ff150",
+     "0xab5644496ecc08483385b4f0c7b114efa4c51ea3",
+     "0xacf9a741bd2a2ca490aec6436c931c3f8c533be9",
+     "0xaf57885136b097020928e2fab123d43f04a2edff",
+     "0xafff790d8bb3bbfddee86084dd8f80931041df22",
+     "0xb1a6df2a1e236dd6237eb073c0bb5d720a0b1435",
+     "0xb1c0700fd557ba26665c9b607a55f7548533c740",
+     "0xb253ef32d5b9a7f6f5c7f5b309c9cc24042c4d60",
+     "0xb35fa0ae5f3b0537efcc3bd58ebb6572c9ca394b",
+     "0xb6876678f89dab097f2e7aa08f46d6b08188ef8b",
+     "0xb74736e266bb7948893972edc57d05622941ed90",
+     "0xb9868f2d1028aece3cb7178f635327a84749ee6b",
+     "0xbc1d0d3d964d7c5cc60f5471df6b5d9ea361aa6d",
+     "0xbe48a13476fdf0e196e17b388f1bb881bf9a2b07",
+     "0xbfbc960ad05ece8841beb662e5b5459b60cc0cbb",
+     "0xc249a72aebb9b123aeacbaddc9a71e802d8de2e5",
+     "0xc394f549768bcb72ff6a165995e880828abde5d1",
+     "0xc4a5d828b6b69f0a3a1af5aa9f185eb880d5a369",
+     "0xc619811485e05df24d0cc237bf2712d84b263160",
+     "0xc6257cd8dfeb58c8a04284dc5e22660d76c4bf97",
+     "0xd1980fac15661d0890aa67aae8c54e84707ddca3",
+     "0xda6187bf072c2d573dfde98ba3f2fc0c70538cbb",
+     "0xda902b195dcd514c9163f07bf32a9e529d8a4feb",
+     "0xde145f0b54b2c50109a57150763c1f289e85dc7c",
+     "0xde230939b8b5778137bc1fa034b0b842ceba7c36",
+     "0xe05b2a7bfb55f5911a1185da228041b513d786bb",
+     "0xe0e4a6e3815339365eab86be5675ddf41385026b",
+     "0xe11e03f8aa30a24eb4d346cdefd02b5b6d6914da",
+     "0xe3a1acf7c7cb5f88ea4ffdc325fb33bc6aba79bc",
+     "0xe413ab5b58093d81a15241857729704834db7355",
+     "0xe5e05d869362ece9c92cf2ea64d75c6a7ed79981",
+     "0xe6be1630c02e1b4c8acad1b64fd077a2115fccd2",
+     "0xe8323a20b3212ebb6fd9096a2326c61e6a9846cf",
+     "0xe9500296bfd155c8df7ce93b1793ebb17dcab432",
+     "0xee9c32e86e147ce2325c4629eb88cbc56ce8f563",
+     "0xef8db1a836aa0ddc45bb03bb8af897ee9b609ebb",
+     "0xf000a100b0ebaa7ce61d9bfd3c4845c3f4da922e",
+     "0xf315d754a3a95355c7830508d66a405b901d26b7",
+     "0xf603be5ec781efd8b682bca70b58e067abfe6af2",
+     "0xf65f553042805d6b24b1f6ba13f11cd5ad3eabd4",
+     "0xf71a6fba9c445532a814cdac2eb9cef7f358a6fa",
+     "0xf9c82f018cd938923dc50141a98c4a6086cefe75",
+     "0xfac01f16835fad3d9a16c4291f28ed6a8640ad01",
+     "0xfc6ace50b5e99b4b52208e085524c8f035115cb7",
+     "0xfedf505b46968b43257c56f89b0c5f68f1ba1005",
+     "0xff818f54db436fb3b33255637d4910aaf2240db3"
+    ],
+    "source": "https://github.com/ProofOfAudits/poa-evidence-repo/blob/protocol/66-superfluid/data/drafts/66/provenance/deployment-scope.json"
+   },
+   "compare": "exact",
+   "storeRuntime": "hash"
+  }
+ ],
+ "limitations": [
+  {
+   "computed": "not-included"
+  },
+  "Superfluid proxies use the EIP-1967 implementation slot; each proxy is bound to its implementation by the pinned slot read on two providers.",
+  "SuperToken and pool proxies are classes: one verified sample per runtime with every instance enumerated and runtime-checked at the pinned block. Instance functions are counted once per class.",
+  "SuperfluidPoolDeployerLibrary and SlotsBitmapLibrary are linked into the GDA logic bytecode but Sourcify records no compilerSettings.libraries, so calls from the GDA into them are left unresolved; both libraries are catalogued as their own entries."
+ ],
+ "notIncluded": [
+  {
+   "item": "GLMx SuperToken proxy 0xcdcd482a4e3ac03d1e3927e291397b23f103f445",
+   "reason": "Unverifiable: Sourcify answers 404 and Blockscout holds only a partial verification with no verified runtime twin. Its 541-byte proxy runtime differs from every verified SuperToken proxy build. It DELEGATECALLs to the SuperToken logic 0xdbd0cf77\u2026, which is included. Sourcify submission was not allowed for this build."
+  },
+  {
+   "item": "Historical implementations no longer routed by any proxy: GDA logic 0xf8e8ddfc64b83905913881ff8197f034f54f3fd7, 0x35aed9e37fc7b8030d4b643139bfe63f15d12ead, 0x7f64b0d694e1c506cab5b20a4d73551d926f08b9, 0xd5529d1f9bd3aee2efe7a5d6c2330541d2030879, 0xf10e526e33f3f377e5b11d62e091fe3f4162a3d0, 0x9da054d80de6fcf920d4e22346ccf20aafdc83b5, 0x25456ab28afc368c39e5274af59c4028e85718bf; SuperTokenFactory logic 0xa90e28d1d0eb9ff67018dbdd315ea3e7d28783e1",
+   "reason": "Superseded implementations. Each still has runtime at the pinned block, but no proxy slot, beacon or getter of the protocol names it; calls to the live protocol never reach them."
+  },
+  {
+   "item": "Libraries linked only by the historical GDA logic: SuperfluidPoolDeployerLibrary 0x225d6616\u2026, 0x614af783\u2026, 0x6345aa6c\u2026, 0x67270eb3\u2026, 0x7ecd98cd\u2026, 0xc3af2ddb\u2026, 0xddc77ec3\u2026; SlotsBitmapLibrary 0x3acf197e\u2026, 0x4e212ee9\u2026, 0x5faf863c\u2026, 0xc970a1fe\u2026",
+   "reason": "Linked only by the superseded GDA implementations above. 0x614af783\u2026 and 0x7ecd98cd\u2026 are also unverifiable (Sourcify 404, Blockscout partial)."
+  },
+  {
+   "item": "Underlying ERC-20s of the listed SuperTokens (USDC, DAI, FUND, REVV, SWIV, PSP, ANT, BITCOIN, USDS, WOETH, WOUSD)",
+   "reason": "External tokens of other issuers; the SuperToken wrappers are included."
+  },
+  {
+   "item": "Third-party DeFi contracts the yield backends call (Aave V3 pool, Spark savings vault)",
+   "reason": "Other protocols' contracts."
+  }
+ ],
+ "contracts": [
+  {
+   "key": "superfluid-host",
+   "address": "0x4E583d9390082B65Bef884b629DFA426114CED6d",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "superfluid-host-implementation",
+   "deployments": {
+    "pointer": "/11/contractsV1/host"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.host; Superfluid host proxy.",
+   "compilationTarget": "project:/contracts/upgradability/UUPSProxy.sol:UUPSProxy"
+  },
+  {
+   "key": "superfluid-cfa",
+   "address": "0x2844c1BBdA121E9E43105630b9C8310e5c72744b",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "superfluid-cfa-implementation",
+   "deployments": {
+    "pointer": "/11/contractsV1/cfaV1"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.cfaV1; ConstantFlowAgreementV1 proxy.",
+   "compilationTarget": "project:/contracts/upgradability/UUPSProxy.sol:UUPSProxy"
+  },
+  {
+   "key": "superfluid-ida",
+   "address": "0xbCF9cfA8Da20B591790dF27DE65C1254Bf91563d",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "superfluid-ida-implementation",
+   "deployments": {
+    "pointer": "/11/contractsV1/idaV1"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.idaV1; InstantDistributionAgreementV1 proxy.",
+   "compilationTarget": "project:/contracts/upgradability/UUPSProxy.sol:UUPSProxy"
+  },
+  {
+   "key": "superfluid-gda",
+   "address": "0xAAdBB3Eee3Bd080f5353d86DdF1916aCA3fAC842",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "superfluid-gda-implementation",
+   "deployments": {
+    "pointer": "/11/contractsV1/gdaV1"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.gdaV1; GeneralDistributionAgreementV1 proxy.",
+   "compilationTarget": "/contracts/upgradability/UUPSProxy.sol:UUPSProxy"
+  },
+  {
+   "key": "superfluid-supertokenfactory",
+   "address": "0x0422689cc4087b6B7280e0a7e7F655200ec86Ae1",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "superfluid-supertokenfactory-implementation",
+   "deployments": {
+    "pointer": "/11/contractsV1/superTokenFactory"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.superTokenFactory; SuperTokenFactory proxy.",
+   "compilationTarget": "project:/contracts/upgradability/UUPSProxy.sol:UUPSProxy"
+  },
+  {
+   "key": "superfluid-governance",
+   "address": "0xe2E14e2C4518cB06c32Cd0818B4C01f53E1Ba653",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "superfluid-governance-implementation",
+   "deployments": {
+    "pointer": "/11/contractsV1/governance"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.governance; SuperfluidGovernanceII proxy.",
+   "compilationTarget": "project:/contracts/gov/SuperfluidGovernanceII.sol:SuperfluidGovernanceIIProxy"
+  },
+  {
+   "key": "superfluid-host-implementation",
+   "address": "0x85fe79b998509b77bf10a8bd4001d58475d29386",
+   "role": "implementation",
+   "storage": "superfluid-host",
+   "deploymentNote": "Superfluid host logic named by the EIP-1967 implementation slot of the host proxy at the pinned block.",
+   "compilationTarget": "project:/contracts/superfluid/Superfluid.sol:Superfluid"
+  },
+  {
+   "key": "superfluid-cfa-implementation",
+   "address": "0xc3069bde869912e3d9b965f35d7764fc92bcce67",
+   "role": "implementation",
+   "storage": "superfluid-cfa",
+   "deploymentNote": "ConstantFlowAgreementV1 logic named by the EIP-1967 implementation slot of the cfa proxy at the pinned block.",
+   "compilationTarget": "project:/contracts/agreements/ConstantFlowAgreementV1.sol:ConstantFlowAgreementV1"
+  },
+  {
+   "key": "superfluid-ida-implementation",
+   "address": "0x9d63e77e8f0e6397722da58aab34cee2709b0fd3",
+   "role": "implementation",
+   "storage": "superfluid-ida",
+   "deploymentNote": "InstantDistributionAgreementV1 logic named by the EIP-1967 implementation slot of the ida proxy at the pinned block.",
+   "compilationTarget": "project:/contracts/agreements/InstantDistributionAgreementV1.sol:InstantDistributionAgreementV1"
+  },
+  {
+   "key": "superfluid-gda-implementation",
+   "address": "0x73ca5f121dfa9d0ec36e9ed7ce66fed187ec312b",
+   "role": "implementation",
+   "storage": "superfluid-gda",
+   "deploymentNote": "GeneralDistributionAgreementV1 logic named by the EIP-1967 implementation slot of the gda proxy at the pinned block.",
+   "compilationTarget": "project:/contracts/agreements/gdav1/GeneralDistributionAgreementV1.sol:GeneralDistributionAgreementV1"
+  },
+  {
+   "key": "superfluid-supertokenfactory-implementation",
+   "address": "0x5a2362c459006836de9ef9de8c3a0180a2f6ed42",
+   "role": "implementation",
+   "storage": "superfluid-supertokenfactory",
+   "deploymentNote": "SuperTokenFactory logic named by the EIP-1967 implementation slot of the supertokenfactory proxy at the pinned block.",
+   "compilationTarget": "project:/contracts/superfluid/SuperTokenFactory.sol:SuperTokenFactory"
+  },
+  {
+   "key": "superfluid-governance-implementation",
+   "address": "0x835e58065fb76cd51e6fdd156a7c2240194dc27c",
+   "role": "implementation",
+   "storage": "superfluid-governance",
+   "deploymentNote": "SuperfluidGovernanceII logic named by the EIP-1967 implementation slot of the governance proxy at the pinned block.",
+   "compilationTarget": "project:/contracts/gov/SuperfluidGovernanceII.sol:SuperfluidGovernanceII"
+  },
+  {
+   "key": "superfluid-pool-admin-nft",
+   "address": "0x0043d7c85c8b96a49a72a92c0b48cdc4720437d7",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "superfluid-pool-admin-nft-implementation",
+   "deploymentNote": "PoolAdminNFT proxy: POOL_ADMIN_NFT() of the SuperToken logic and of every listed SuperToken at the pinned block.",
+   "compilationTarget": "project:/contracts/upgradability/UUPSProxy.sol:UUPSProxy"
+  },
+  {
+   "key": "superfluid-pool-admin-nft-implementation",
+   "address": "0xe75eafe86c2be20d8d0c4ccd520a8231c13cb53f",
+   "role": "implementation",
+   "storage": "superfluid-pool-admin-nft",
+   "deploymentNote": "PoolAdminNFT logic: POOL_ADMIN_NFT_LOGIC() of the SuperTokenFactory logic and the EIP-1967 slot of the PoolAdminNFT proxy.",
+   "compilationTarget": "project:/contracts/agreements/gdav1/PoolAdminNFT.sol:PoolAdminNFT"
+  },
+  {
+   "key": "superfluid-supertoken-implementation",
+   "address": "0xdbd0cf7716508818b78d76d05c65aeb01ee7be07",
+   "role": "implementation",
+   "storage": "Per-token SuperToken proxy storage",
+   "deploymentNote": "SuperToken logic named by the EIP-1967 implementation slot of every listed SuperToken proxy (USDCx, DAIx, ETHx and the others) at the pinned block.",
+   "compilationTarget": "project:/contracts/superfluid/SuperToken.sol:SuperToken"
+  },
+  {
+   "key": "superfluid-eth-x",
+   "address": "0xC22BeA0Be9872d8B7B3933CEc70Ece4D53A900da",
+   "role": "proxy surface",
+   "storage": "self",
+   "proxyKind": "eip1967",
+   "proxyOf": "superfluid-supertoken-implementation",
+   "deployments": {
+    "pointer": "/11/nativeTokenWrapper"
+   },
+   "deploymentNote": "networks.json eth-mainnet nativeTokenWrapper (ETHx, SETHProxy); also in tokenlist.superfluid.org/superfluid.tokenlist.json v5.48.0 (6 Oct 2026, sha256 3084ac87ab998aae\u2026).",
+   "compilationTarget": "project:/contracts/tokens/SETH.sol:SETHProxy"
+  },
+  {
+   "key": "superfluid-supertoken-logic-current",
+   "address": "0x22b06d3ead2d720a2a86c3fabe424cddbbeba5fa",
+   "role": "direct contract",
+   "storage": "Per-token proxy storage (FullUpgradableSuperTokenProxy instances)",
+   "routingNote": "SuperTokenFactory.getSuperTokenLogic() at the pinned block. FullUpgradableSuperTokenProxy instances (SunoUSDCx) DELEGATECALL to the factory-reported logic; no proxy EIP-1967 slot names it.",
+   "deploymentNote": "Current SuperToken logic of the SuperTokenFactory (getSuperTokenLogic and _SUPER_TOKEN_LOGIC, two-provider extraReads).",
+   "compilationTarget": "project:/contracts/superfluid/SuperToken.sol:SuperToken"
+  },
+  {
+   "key": "superfluid-full-upgradable-supertoken-proxy",
+   "address": "0x357f63db7c18c99051f9507532f426c2a070975a",
+   "role": "direct contract",
+   "storage": "self",
+   "routingNote": "FullUpgradableSuperTokenProxy: each call DELEGATECALLs to the logic SuperTokenFactory.getSuperTokenLogic() returns (superfluid-supertoken-logic-current at the pinned block).",
+   "deploymentNote": "SunoUSDCx, created by the SuperTokenFactory (SuperTokenCreated events, genesis to the pinned block).",
+   "compilationTarget": "contracts/superfluid/FullUpgradeableSuperTokenProxy.sol:FullUpgradableSuperTokenProxy"
+  },
+  {
+   "key": "superfluid-supertoken-proxy-0816",
+   "address": "0x1ba8603da702602a8657980e825a6daa03dee93a",
+   "role": "proxy class",
+   "storage": "Per-token SuperToken storage",
+   "proxyOf": "superfluid-supertoken-implementation",
+   "proxyKind": "eip1967",
+   "implementations": [
+    "superfluid-supertoken-implementation"
+   ],
+   "instances": {
+    "enumeration": "supertoken-uups-proxies"
+   },
+   "sampleNote": "Runtime variant of the SuperToken UUPSProxy: Solidity 0.8.16 UUPSProxy build; sample USDCx (tokenlist.superfluid.org/superfluid.tokenlist.json v5.48.0 (6 Oct 2026, sha256 3084ac87ab998aae\u2026)). Each instance has this exact runtime and its EIP-1967 slot names the SuperToken logic.",
+   "compilationTarget": "/contracts/upgradability/UUPSProxy.sol:UUPSProxy"
+  },
+  {
+   "key": "superfluid-supertoken-proxy-0819",
+   "address": "0x3fa59ea0eee311782c5a5062da1fabd1a70e1d6d",
+   "role": "proxy class",
+   "storage": "Per-token SuperToken storage",
+   "proxyOf": "superfluid-supertoken-implementation",
+   "proxyKind": "eip1967",
+   "implementations": [
+    "superfluid-supertoken-implementation"
+   ],
+   "instances": {
+    "enumeration": "supertoken-uups-proxies"
+   },
+   "sampleNote": "Runtime variant of the SuperToken UUPSProxy: Solidity 0.8.19 UUPSProxy build; sample REVVx (tokenlist.superfluid.org/superfluid.tokenlist.json v5.48.0 (6 Oct 2026, sha256 3084ac87ab998aae\u2026)). Each instance has this exact runtime and its EIP-1967 slot names the SuperToken logic.",
+   "compilationTarget": "project:/contracts/upgradability/UUPSProxy.sol:UUPSProxy"
+  },
+  {
+   "key": "superfluid-supertoken-proxy-0826",
+   "address": "0x3d352a3db6b0509d3aa8a1f97e8731a36798309a",
+   "role": "proxy class",
+   "storage": "Per-token SuperToken storage",
+   "proxyOf": "superfluid-supertoken-implementation",
+   "proxyKind": "eip1967",
+   "implementations": [
+    "superfluid-supertoken-implementation"
+   ],
+   "instances": {
+    "enumeration": "supertoken-uups-proxies"
+   },
+   "sampleNote": "Runtime variant of the SuperToken UUPSProxy: Solidity 0.8.26 UUPSProxy build; sample PSPx (tokenlist.superfluid.org/superfluid.tokenlist.json v5.48.0 (6 Oct 2026, sha256 3084ac87ab998aae\u2026)). Each instance has this exact runtime and its EIP-1967 slot names the SuperToken logic.",
+   "compilationTarget": "/contracts/upgradability/UUPSProxy.sol:UUPSProxy"
+  },
+  {
+   "key": "superfluid-pool-beacon",
+   "address": "0xd48317ccdac2ca3fd5e3c58c32da3a7c517937b6",
+   "role": "direct contract",
+   "storage": "self",
+   "routingNote": "SuperfluidUpgradeableBeacon: GDA superfluidPoolBeacon() at the pinned block; implementation() names the SuperfluidPool logic.",
+   "compilationTarget": "project:/contracts/upgradability/SuperfluidUpgradeableBeacon.sol:SuperfluidUpgradeableBeacon"
+  },
+  {
+   "key": "superfluid-pool-implementation",
+   "address": "0xc02d95c3df22639a3920cd6079991ae80ebfbb42",
+   "role": "implementation",
+   "storage": "Per-pool BeaconProxy storage",
+   "deploymentNote": "SuperfluidPool logic: implementation() of the pool beacon at the pinned block.",
+   "compilationTarget": "project:/contracts/agreements/gdav1/SuperfluidPool.sol:SuperfluidPool"
+  },
+  {
+   "key": "superfluid-pool-proxy-a",
+   "address": "0x009aa74cda9f77cb0631b9fffc492ae7377e8dcd",
+   "role": "proxy class",
+   "storage": "Per-pool BeaconProxy storage",
+   "proxyOf": "superfluid-pool-implementation",
+   "proxyKind": "eip1967-beacon",
+   "beacon": "superfluid-pool-beacon",
+   "implementations": [
+    "superfluid-pool-implementation"
+   ],
+   "instances": {
+    "enumeration": "gda-pools"
+   },
+   "sourceRegistry": "blockscout",
+   "compilationTarget": "@openzeppelin-v5/contracts/proxy/beacon/BeaconProxy.sol:BeaconProxy",
+   "sampleNote": "SuperfluidPool BeaconProxy runtime variant A (runtime sha256 ea66663d\u2026, beacon immutable). Sourcify has no match; Blockscout holds the sample as fully verified. Pools are created by the GDA (PoolCreated events, genesis to the pinned block)."
+  },
+  {
+   "key": "superfluid-pool-proxy-b",
+   "address": "0xfedf505b46968b43257c56f89b0c5f68f1ba1005",
+   "role": "proxy class",
+   "storage": "Per-pool BeaconProxy storage",
+   "proxyOf": "superfluid-pool-implementation",
+   "proxyKind": "eip1967-beacon",
+   "beacon": "superfluid-pool-beacon",
+   "implementations": [
+    "superfluid-pool-implementation"
+   ],
+   "instances": {
+    "enumeration": "gda-pools"
+   },
+   "sourceRegistry": "blockscout",
+   "compilationTarget": "@openzeppelin-v5/contracts/proxy/beacon/BeaconProxy.sol:BeaconProxy",
+   "sampleNote": "SuperfluidPool BeaconProxy runtime variant B (runtime sha256 502d5d54\u2026, beacon immutable). Sourcify has no match; Blockscout holds the sample as fully verified. Pools are created by the GDA (PoolCreated events, genesis to the pinned block)."
+  },
+  {
+   "key": "superfluid-pool-deployer-library",
+   "address": "0x658aace714e6307f89b7740e07aa0838416c9abd",
+   "role": "direct contract",
+   "storage": "superfluid-gda",
+   "routingNote": "External library SuperfluidPoolDeployerLibrary. The GDA logic runtime links this address (link offsets in its Sourcify runtime bytecode); Sourcify records no compilerSettings.libraries, so the call edge is not resolved by this build.",
+   "compilationTarget": "project:/contracts/agreements/gdav1/SuperfluidPoolDeployerLibrary.sol:SuperfluidPoolDeployerLibrary"
+  },
+  {
+   "key": "superfluid-slots-bitmap-library",
+   "address": "0xf26967f92151487f8c6642199c3441b02398d19e",
+   "role": "direct contract",
+   "storage": "superfluid-gda",
+   "routingNote": "External library SlotsBitmapLibrary. The GDA logic runtime links this address (link offsets in its Sourcify runtime bytecode); Sourcify records no compilerSettings.libraries, so the call edge is not resolved by this build.",
+   "compilationTarget": "project:/contracts/libs/SlotsBitmapLibrary.sol:SlotsBitmapLibrary"
+  },
+  {
+   "key": "superfluid-erc2771-forwarder",
+   "address": "0x7b9b7804dbcf7e6d0d0760f915617d31e54f8c6d",
+   "role": "direct contract",
+   "storage": "self",
+   "routingNote": "getERC2771Forwarder() of the host at the pinned block.",
+   "compilationTarget": "project:/contracts/utils/ERC2771Forwarder.sol:ERC2771Forwarder"
+  },
+  {
+   "key": "superfluid-simple-forwarder",
+   "address": "0x848497975f5757aa1a48e13bbf46d330e62b19a7",
+   "role": "direct contract",
+   "storage": "self",
+   "routingNote": "SIMPLE_FORWARDER() of the host at the pinned block.",
+   "compilationTarget": "project:/contracts/utils/SimpleForwarder.sol:SimpleForwarder"
+  },
+  {
+   "key": "superfluid-simple-acl",
+   "address": "0xaeaca63a4034d287658584bb4a8bdb7a03729a18",
+   "role": "direct contract",
+   "storage": "self",
+   "routingNote": "SimpleACL immutable of the host logic at the pinned block.",
+   "compilationTarget": "project:/contracts/utils/SimpleACL.sol:SimpleACL"
+  },
+  {
+   "key": "superfluid-usdcx-yield-backend",
+   "address": "0x818fbe37ecfee8b981dd1a2bb2c292eebe0ab21e",
+   "role": "direct contract",
+   "storage": "Called from USDCx (SuperToken) storage",
+   "routingNote": "getYieldBackend() of USDCx at the pinned block.",
+   "compilationTarget": "packages/ethereum-contracts/contracts/superfluid/SparkYieldBackend.sol:SparkYieldBackend"
+  },
+  {
+   "key": "superfluid-ethx-yield-backend",
+   "address": "0x48acf0fbc6a8b38bc8b70b7c02a90c66858649ea",
+   "role": "direct contract",
+   "storage": "Called from ETHx (SuperToken) storage",
+   "routingNote": "getYieldBackend() of ETHx at the pinned block.",
+   "compilationTarget": "packages/ethereum-contracts/contracts/superfluid/AaveETHYieldBackend.sol:AaveETHYieldBackend"
+  },
+  {
+   "key": "superfluid-resolver",
+   "address": "0xeE4cD028f5fdaAdeA99f8fc38e8bA8A57c90Be53",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/resolver"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.resolver.",
+   "compilationTarget": "project:/contracts/utils/Resolver.sol:Resolver"
+  },
+  {
+   "key": "superfluid-cfa-forwarder",
+   "address": "0xcfA132E353cB4E398080B9700609bb008eceB125",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/cfaV1Forwarder"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.cfaV1Forwarder.",
+   "compilationTarget": "project:/contracts/utils/CFAv1Forwarder.sol:CFAv1Forwarder"
+  },
+  {
+   "key": "superfluid-gda-forwarder",
+   "address": "0x6DA13Bde224A05a288748d857b9e7DDEffd1dE08",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/gdaV1Forwarder"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.gdaV1Forwarder.",
+   "compilationTarget": "project:/contracts/utils/GDAv1Forwarder.sol:GDAv1Forwarder"
+  },
+  {
+   "key": "superfluid-loader",
+   "address": "0xcb05535bd212eCFC4B7b9db81d6C2C768b726776",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/superfluidLoader"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.superfluidLoader.",
+   "compilationTarget": "project:/contracts/utils/SuperfluidLoader.sol:SuperfluidLoader"
+  },
+  {
+   "key": "superfluid-toga",
+   "address": "0x8B5a2CF69a56d7F8Fa027edcA23594cdDF544dDc",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/toga"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.toga.",
+   "compilationTarget": "project:/contracts/utils/TOGA.sol:TOGA"
+  },
+  {
+   "key": "superfluid-batch-liquidator",
+   "address": "0x42B709822F18595443c308c1BE5E63CbFEf06481",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/batchLiquidator"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.batchLiquidator.",
+   "compilationTarget": "project:/contracts/utils/BatchLiquidator.sol:BatchLiquidator"
+  },
+  {
+   "key": "superfluid-flow-scheduler",
+   "address": "0xAA0cD305eD020137E302CeCede7b18c0A05aCCDA",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/flowScheduler"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.flowScheduler.",
+   "compilationTarget": "contracts/FlowScheduler.sol:FlowScheduler"
+  },
+  {
+   "key": "superfluid-vesting-scheduler",
+   "address": "0x39D5cBBa9adEBc25085a3918d36D5325546C001B",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/vestingScheduler"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.vestingScheduler.",
+   "compilationTarget": "contracts/VestingScheduler.sol:VestingScheduler"
+  },
+  {
+   "key": "superfluid-vesting-scheduler-v3",
+   "address": "0xbeEDf563D41dcb3e1b7e0B0f7a86685Fd73Ce84C",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/vestingSchedulerV3"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.vestingSchedulerV3.",
+   "compilationTarget": "contracts/VestingSchedulerV3.sol:VestingSchedulerV3"
+  },
+  {
+   "key": "superfluid-autowrap-manager",
+   "address": "0x30aE282CF477E2eF28B14d0125aCEAd57Fe1d7a1",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/autowrap/manager"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.autowrap.manager.",
+   "compilationTarget": "contracts/Manager.sol:Manager"
+  },
+  {
+   "key": "superfluid-autowrap-wrap-strategy",
+   "address": "0x1D65c6d3AD39d454Ea8F682c49aE7744706eA96d",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/autowrap/wrapStrategy"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.autowrap.wrapStrategy.",
+   "compilationTarget": "contracts/strategies/WrapStrategy.sol:WrapStrategy"
+  },
+  {
+   "key": "superfluid-macro-forwarder",
+   "address": "0xFD0268E33111565dE546af2675351A4b1587F89F",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/macroForwarder"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.macroForwarder.",
+   "compilationTarget": "project:/contracts/utils/MacroForwarder.sol:MacroForwarder"
+  },
+  {
+   "key": "superfluid-clear-macro-forwarder-permit2",
+   "address": "0xC1EaB73855155D4e021f7EB4f866996Bac2fe25e",
+   "role": "direct contract",
+   "storage": "self",
+   "deployments": {
+    "pointer": "/11/contractsV1/clearMacroForwarderV1WithPermit2"
+   },
+   "deploymentNote": "networks.json eth-mainnet contractsV1.clearMacroForwarderV1WithPermit2.",
+   "compilationTarget": "packages/ethereum-contracts/contracts/utils/ClearMacroForwarderV1WithPermit2.sol:ClearMacroForwarderV1WithPermit2"
+  }
+ ]
+}
