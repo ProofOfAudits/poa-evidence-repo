@@ -1,6 +1,6 @@
 {
   "id": "acrossv3",
-  "name": "Across V3 Configuration Store only",
+  "name": "Across V3 Configuration Store and SpokePool Periphery",
   "version": "Ethereum mainnet",
   "deploymentSource": "https://github.com/across-protocol/contracts/blob/d0725ea001ca119a529065c22134298ec353941c/broadcast/deployed-addresses.json",
   "evidenceMode": "full",
@@ -10,7 +10,11 @@
     "repo": "across-protocol/contracts",
     "commit": "d0725ea001ca119a529065c22134298ec353941c",
     "file": "broadcast/deployed-addresses.json",
-    "sha256": "b822997dc803c17499f8cd5cef6bbf4a52af18b7f86fbcff05b4771c6318360f"
+    "files": {
+      "broadcast/deployed-addresses.json": "b822997dc803c17499f8cd5cef6bbf4a52af18b7f86fbcff05b4771c6318360f",
+      "deployments/legacy-addresses.json": "f82a9c8d17408df115e7701a0297029f08a0d49a221b80e0a56bff28fe442ca3",
+      "deployments/mainnet/SpokePoolPeriphery.json": "6a398644309b8df6d1050ce1434687bc19dd0cf7f7c28de7cb85303f9f5a6af3"
+    }
   },
   "contracts": [
     {
@@ -22,6 +26,63 @@
       "deployments": {
         "pointer": "/chains/1/contracts/AcrossConfigStore/address"
       }
+    },
+    {
+      "key": "acrossv3-periphery-broadcast",
+      "address": "0x97ccdbea4632140639ad5ea9b944aa034eb15fd4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/periphery/SpokePoolPeriphery.sol:SpokePoolPeriphery",
+      "deployments": {
+        "file": "broadcast/deployed-addresses.json",
+        "pointer": "/chains/1/contracts/SpokePoolPeriphery/address"
+      }
+    },
+    {
+      "key": "acrossv3-periphery-legacy",
+      "address": "0x767e4c20f521a829de4ffc40c25176676878147f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/SpokePoolPeriphery.sol:SpokePoolPeriphery",
+      "deployments": {
+        "file": "deployments/legacy-addresses.json",
+        "pointer": "/1/SpokePoolPeriphery/address"
+      }
+    },
+    {
+      "key": "acrossv3-periphery-hardhat",
+      "address": "0x89415a82d909a7238d69094c3dd1dcc1acbda85c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/SpokePoolPeriphery.sol:SpokePoolPeriphery",
+      "deployments": {
+        "file": "deployments/mainnet/SpokePoolPeriphery.json",
+        "pointer": "/address"
+      }
+    },
+    {
+      "key": "acrossv3-swap-proxy-broadcast",
+      "address": "0x1d1735bcf925d10b600279ce720da2673c2274c5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/SpokePoolPeriphery.sol:SwapProxy",
+      "addressRead": {
+        "contract": "acrossv3-periphery-broadcast",
+        "method": "swapProxy"
+      },
+      "deploymentNote": "Created by the SpokePoolPeriphery constructor. Its swapProxy getter names this deployment at the catalog block."
+    },
+    {
+      "key": "acrossv3-swap-proxy-legacy",
+      "address": "0x5f66be37a25b0eed89c2c66d69d934dd63ae1981",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/SpokePoolPeriphery.sol:SwapProxy",
+      "addressRead": {
+        "contract": "acrossv3-periphery-legacy",
+        "method": "swapProxy"
+      },
+      "deploymentNote": "Created by the SpokePoolPeriphery constructor. Its swapProxy getter names this deployment at the catalog block."
     }
   ],
   "limitations": [
@@ -31,8 +92,19 @@
   ],
   "notIncluded": [
     {
-      "item": "Bridge, adapters, token and factory deployments",
-      "reason": "This build covers the Ethereum configuration store only. See the Across V3 deployment ledger for the rest of the protocol."
+      "item": "Bridge core, adapters, token and factory deployments",
+      "reason": "The deployment ledger tracks the rest of the protocol."
+    },
+    {
+      "item": "Hardhat periphery SwapProxy child",
+      "reason": "Both pinned providers confirm the child runtime. Sourcify has no match, and Blockscout has no full verification for the address."
+    }
+  ],
+  "supersedes": [
+    {
+      "buildId": "34e4377347af4c0aa193453007408257be7659c0f72541cd1be031eeee7943d0",
+      "dataUrl": "/evidence/catalog/acrossv3-34e4377347af4c0a.json",
+      "reason": "Add three official Ethereum SpokePoolPeriphery deployments and two of their created SwapProxy contracts."
     }
   ]
 }

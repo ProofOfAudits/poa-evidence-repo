@@ -4,6 +4,26 @@ Pinned block **26,392,435**, hash `0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053
 
 The [draft scope index](scope/README.md) now contains **42,137** classified rows, including 40,632 rows across 5,079 factory instances and 49 rows from the periphery supplement. 5,675 rows link to quoted report scope in that historical draft snapshot. The earlier [checkpoint](checkpoint.json) records the first 1,437 individually classified rows and their evidence-file digests.
 
+## Expanded catalog build — Configuration Store and SpokePool Periphery
+
+The [current catalog build](../../catalog/acrossv3-2255c8f89ac915d4.json) contains six Ethereum contracts and 77 callable definitions. It includes the Configuration Store, all three SpokePoolPeriphery addresses listed by the broadcast, legacy, and Hardhat registries, and two SwapProxy children discovered through the pinned `swapProxy()` getter.
+
+| Catalog status | Callables |
+| --- | ---: |
+| Audited, same code | 1 |
+| Audited earlier version, code changed | 6 |
+| Audit found, code not confirmed | 0 |
+| No report found yet | 70 |
+| Unchecked | 0 |
+
+All three peripheries define `eip712Domain()` in copies of the same OpenZeppelin 4.9 file. The [scope supplement](../../supplements/full-version-acrossv3.v1.json) binds the file to page 6 of the Contracts 4.9 Release Audit. Each copy differs from the reviewed revision. The three periphery `multicall(bytes[])` definitions share the same newer UMA file, which differs from the dependency named in the 2022 review. The [file comparisons](review/periphery-source-comparisons.json) record the deployed and reviewed hashes for all six callables.
+
+The website checker passed all 70 no-report rows and the three EIP712 comparisons with its default configuration. The three periphery MultiCaller comparisons and the Configuration Store MultiCaller comparison require the file-specific UMA revision classification documented below. A local replay with that proposed role passed all four MultiCaller comparisons. The full website export matched all 66,657 prior protocol rows byte-for-byte. See the [validation receipt](review/periphery-validation.json).
+
+DRPC and MEV Blocker agreed on all 22 catalog capture reads. The [dependency receipt](review/periphery-fixed-dependencies.json) records both providers' agreement on the three SwapProxy targets, Permit2, and the broadcast deployment’s Multicall3 address. The Hardhat SwapProxy compiles byte-for-byte from its Sourcify-verified parent source with the pinned Permit2 immutable. Its standalone source qualification remains open. Its three callables are tracked in the receipt.
+
+Four of the 77 official addresses are in this build. The other 73 official addresses, the remaining runtime-selected dependencies, the reviewed-revision classification, and independent review are required for the full protocol release.
+
 ## First catalog build — Across V3 Configuration Store only
 
 The build covers all eight callables at [AcrossConfigStore `0x3b03509645713718b78951126e0a6de6f10043f5`](https://github.com/across-protocol/contracts/blob/d0725ea001ca119a529065c22134298ec353941c/deployments/mainnet/AcrossConfigStore.json). The official broadcast list and Hardhat artifact agree on the address and deployment block. The compiled ABI and source spans come from Sourcify’s exact match and checksum-pinned Solidity 0.8.13. DRPC and MEV Blocker agree on the pinned block hash, runtime, and both empty EIP-1967 slots. The local compiler replay reproduced all 3,971 runtime bytes. The verified bundle has no linked libraries or fixed protocol calls to additional deployed contracts. Its inherited multicall can dispatch within the same address.
@@ -38,7 +58,7 @@ The receipt also records supplemental routed addresses, including fixed proxy ta
 
 The [source verification receipt](review/source-verification.json) ties the factory, beacon proxy, beacon logic, fixed dispatcher and SpokePool implementation to accepted Sourcify sources and pinned runtime hashes. Full Blockscout verification and local compiler replay also resolved direct source for three LP tokens, matching 23 callable definitions per address to their prior identical-runtime witness.
 
-The factory bundle contains the BeaconProxy class. Its reproduced runtime matches the 5,079 pinned instances, and dual-provider implementation-slot coverage is now 5,079 of 5,079. The standalone source gate remains open. The three sampled proxies have Sourcify misses and Blockscout runtime observations without full verification. The fixed dispatcher source covers the defining source of 35,553 draft rows. The 5,079 fallback rows use the factory-embedded proxy source. All 40,632 historical direct-registry flags remain in the scope index.
+The factory bundle contains the BeaconProxy class. Its reproduced runtime matches the 5,079 pinned instances, and dual-provider implementation-slot coverage is now 5,079 of 5,079. The standalone source gate remains open. The three sampled proxies have Sourcify misses and Blockscout runtime observations without full verification. A follow-up sampled 24 members spaced across factory creation order and found zero accepted registry sources. The [registry sample](review/factory-proxy-registry-sample.json) preserves the queried responses. The fixed dispatcher source covers the defining source of 35,553 draft rows. The 5,079 fallback rows use the factory-embedded proxy source. All 40,632 historical direct-registry flags remain in the scope index.
 
 The [report-phase receipt](review/report-phase-review.json) records the hashed OpenZeppelin reports, scope quotes and public PR lookups. The 2024 V3 report names private PRs #1 and #29, both with public API 404s. The V3 and Oval report names public PRs #514 and #515, whose current PR heads are recorded as leads. The reports do not tie these four phases to immutable reviewed snapshots. 155 of the 156 phase-linked rows conflict with the current document-wide predicate because it picks up the separately reviewed V3 diff. The 2022 V2 report explicitly names the reviewed snapshots for PRs #73 and #119. Their scoped role records are retained for canonical review.
 

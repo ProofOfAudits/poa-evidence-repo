@@ -1,6 +1,6 @@
 {
   "schemaVersion": "poa-scope-supplement-v1",
-  "generatedAt": "2026-12-09T07:55:00Z",
+  "generatedAt": "2026-12-09T00:00:00Z",
   "reports": [
     {
       "id": "acrossv3-config-store-oz-across-v2-2022",
@@ -48,6 +48,28 @@
         "G7": "not_applicable"
       },
       "candidatePath": "/evidence/supplements/candidates/acrossv3-config-store-oz-across-v2-2022.json"
+    },
+    {
+      "id": "acrossv3-periphery-oz-49",
+      "protocolId": "acrossv3",
+      "firm": "OpenZeppelin",
+      "title": "Contracts 4.9 Release Audit",
+      "dateLabel": "9 May 2023 · report date",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/efaa6f78ab1dde05416246e801c0baaf4f900d49/audits/2023-05-v4.9.pdf",
+      "sha256": "4f8b69776d177055e290ead605131cebd6178830191bc258c5c5102daa4e56f5",
+      "reviewedCommit": "91df66c4a9dfd0425ff923cbeb3a20155f1355ea",
+      "candidatePath": "/evidence/supplements/candidates/ext-oz-v4-9.json",
+      "gates": {
+        "G0": "passed",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "reviewedVersion": "OpenZeppelin Contracts 4.9 (91df66c4)"
     }
   ],
   "bindings": [
@@ -85,6 +107,302 @@
         }
       },
       "note": "The report links the numbered MultiCaller declaration and guard. The Across audited commit bf03255cbd1db3045cd2fbf1580f24081f46b43a locks @uma/core 2.24.1. Its integrity-verified package source, the finding’s linked revision and the deployed Sourcify source are byte-identical."
+    },
+    {
+      "protocolId": "acrossv3",
+      "sourcePath": "contracts/external/uma/core/contracts/common/implementation/MultiCaller.sol",
+      "file": "MultiCaller.sol",
+      "reportId": "acrossv3-config-store-oz-across-v2-2022",
+      "citation": {
+        "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+        "locator": "page:1;section:Notes & Additional Information",
+        "page": 1,
+        "quote": "The MultiCaller contract is inherited by the HubPool and SpokePool contracts. It provides the public multiCall function that facilitates calling multiple methods within the same contract with only a single call.",
+        "quoteSha256": "ff9db06b3e13aa34020debe0be9cebe8254e4b66df86a3041d6586b983c3d786"
+      },
+      "basis": "contract-named",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "acrossv3-periphery-broadcast"
+      ],
+      "contracts": [
+        "MultiCaller"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "5b37ea818a28479c01e458389a83c3e736306b17",
+        "repo": "UMAprotocol/protocol",
+        "repoPath": "packages/core/contracts/common/implementation/MultiCaller.sol",
+        "deployedSha256": "9945b7b76b9b5e4b6131fdd7e519312a68af1a21dcdf9032bd6777b19acbeb5b",
+        "reviewedSha256": "04357035df4820915cdb16246f38c58505bc9291cd8df0a5174cb6202ad97006",
+        "changedLines": 9,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "The May 2022 audit links the reviewed UMA dependency directly. This deployed vendored copy changes the multicall declaration and guard. The exact reviewed dependency is established by the Across audited lockfile."
+    },
+    {
+      "protocolId": "acrossv3",
+      "sourcePath": "node_modules/@openzeppelin/contracts-v4/utils/cryptography/EIP712.sol",
+      "file": "EIP712.sol",
+      "reportId": "acrossv3-periphery-oz-49",
+      "citation": {
+        "documentSha256": "4f8b69776d177055e290ead605131cebd6178830191bc258c5c5102daa4e56f5",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "EIP712.sol",
+        "quoteSha256": "d6a089da5d3309ca2d90a2a4bac47b3544aaf61961174da4b24a62e5fb64ecc4"
+      },
+      "basis": "scope-list",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "acrossv3-periphery-broadcast"
+      ],
+      "contracts": [
+        "EIP712"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "91df66c4a9dfd0425ff923cbeb3a20155f1355ea",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/utils/cryptography/EIP712.sol",
+        "deployedSha256": "6403cb83154d37ce7030e1b94f07766a6dd20835c4a691bcff87870810df15e2",
+        "reviewedSha256": "7ed53770d2d61a89750e9e06850918ef1c6c46ab473e5091209f72cc871c2b98",
+        "changedLines": 10,
+        "statements": {
+          "state": "differs",
+          "changed": 4
+        }
+      },
+      "note": "OpenZeppelin lists EIP712.sol under the full-file scope at 91df66c4 on page 6. This copy is byte-identical to v4.9.0 and differs from the reviewed file."
+    },
+    {
+      "protocolId": "acrossv3",
+      "sourcePath": "contracts/external/uma/core/contracts/common/implementation/MultiCaller.sol",
+      "file": "MultiCaller.sol",
+      "reportId": "acrossv3-config-store-oz-across-v2-2022",
+      "citation": {
+        "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+        "locator": "page:1;section:Notes & Additional Information",
+        "page": 1,
+        "quote": "The MultiCaller contract is inherited by the HubPool and SpokePool contracts. It provides the public multiCall function that facilitates calling multiple methods within the same contract with only a single call.",
+        "quoteSha256": "ff9db06b3e13aa34020debe0be9cebe8254e4b66df86a3041d6586b983c3d786"
+      },
+      "basis": "contract-named",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "acrossv3-periphery-legacy"
+      ],
+      "contracts": [
+        "MultiCaller"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "5b37ea818a28479c01e458389a83c3e736306b17",
+        "repo": "UMAprotocol/protocol",
+        "repoPath": "packages/core/contracts/common/implementation/MultiCaller.sol",
+        "deployedSha256": "9945b7b76b9b5e4b6131fdd7e519312a68af1a21dcdf9032bd6777b19acbeb5b",
+        "reviewedSha256": "04357035df4820915cdb16246f38c58505bc9291cd8df0a5174cb6202ad97006",
+        "changedLines": 9,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "The May 2022 audit links the reviewed UMA dependency directly. This deployed vendored copy changes the multicall declaration and guard. The exact reviewed dependency is established by the Across audited lockfile."
+    },
+    {
+      "protocolId": "acrossv3",
+      "sourcePath": "node_modules/@openzeppelin/contracts-v4/utils/cryptography/EIP712.sol",
+      "file": "EIP712.sol",
+      "reportId": "acrossv3-periphery-oz-49",
+      "citation": {
+        "documentSha256": "4f8b69776d177055e290ead605131cebd6178830191bc258c5c5102daa4e56f5",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "EIP712.sol",
+        "quoteSha256": "d6a089da5d3309ca2d90a2a4bac47b3544aaf61961174da4b24a62e5fb64ecc4"
+      },
+      "basis": "scope-list",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "acrossv3-periphery-legacy"
+      ],
+      "contracts": [
+        "EIP712"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "91df66c4a9dfd0425ff923cbeb3a20155f1355ea",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/utils/cryptography/EIP712.sol",
+        "deployedSha256": "6403cb83154d37ce7030e1b94f07766a6dd20835c4a691bcff87870810df15e2",
+        "reviewedSha256": "7ed53770d2d61a89750e9e06850918ef1c6c46ab473e5091209f72cc871c2b98",
+        "changedLines": 10,
+        "statements": {
+          "state": "differs",
+          "changed": 4
+        }
+      },
+      "note": "OpenZeppelin lists EIP712.sol under the full-file scope at 91df66c4 on page 6. This copy is byte-identical to v4.9.0 and differs from the reviewed file."
+    },
+    {
+      "protocolId": "acrossv3",
+      "sourcePath": "@openzeppelin/contracts/utils/cryptography/EIP712.sol",
+      "file": "EIP712.sol",
+      "reportId": "acrossv3-periphery-oz-49",
+      "citation": {
+        "documentSha256": "4f8b69776d177055e290ead605131cebd6178830191bc258c5c5102daa4e56f5",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "EIP712.sol",
+        "quoteSha256": "d6a089da5d3309ca2d90a2a4bac47b3544aaf61961174da4b24a62e5fb64ecc4"
+      },
+      "basis": "scope-list",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "acrossv3-periphery-hardhat"
+      ],
+      "contracts": [
+        "EIP712"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "91df66c4a9dfd0425ff923cbeb3a20155f1355ea",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/utils/cryptography/EIP712.sol",
+        "deployedSha256": "6403cb83154d37ce7030e1b94f07766a6dd20835c4a691bcff87870810df15e2",
+        "reviewedSha256": "7ed53770d2d61a89750e9e06850918ef1c6c46ab473e5091209f72cc871c2b98",
+        "changedLines": 10,
+        "statements": {
+          "state": "differs",
+          "changed": 4
+        }
+      },
+      "note": "OpenZeppelin lists EIP712.sol under the full-file scope at 91df66c4 on page 6. This copy is byte-identical to v4.9.0 and differs from the reviewed file."
+    },
+    {
+      "protocolId": "acrossv3",
+      "sourcePath": "@uma/core/contracts/common/implementation/MultiCaller.sol",
+      "file": "MultiCaller.sol",
+      "reportId": "acrossv3-config-store-oz-across-v2-2022",
+      "citation": {
+        "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+        "locator": "page:1;section:Notes & Additional Information",
+        "page": 1,
+        "quote": "The MultiCaller contract is inherited by the HubPool and SpokePool contracts. It provides the public multiCall function that facilitates calling multiple methods within the same contract with only a single call.",
+        "quoteSha256": "ff9db06b3e13aa34020debe0be9cebe8254e4b66df86a3041d6586b983c3d786"
+      },
+      "basis": "contract-named",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "acrossv3-periphery-hardhat"
+      ],
+      "contracts": [
+        "MultiCaller"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "5b37ea818a28479c01e458389a83c3e736306b17",
+        "repo": "UMAprotocol/protocol",
+        "repoPath": "packages/core/contracts/common/implementation/MultiCaller.sol",
+        "deployedSha256": "9945b7b76b9b5e4b6131fdd7e519312a68af1a21dcdf9032bd6777b19acbeb5b",
+        "reviewedSha256": "04357035df4820915cdb16246f38c58505bc9291cd8df0a5174cb6202ad97006",
+        "changedLines": 9,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "The May 2022 audit links the reviewed UMA dependency directly. This deployed vendored copy changes the multicall declaration and guard. The exact reviewed dependency is established by the Across audited lockfile."
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "acrossv3",
+      "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+      "sourcePath": "contracts/external/uma/core/contracts/common/implementation/MultiCaller.sol",
+      "contractIds": [
+        "acrossv3-periphery-broadcast"
+      ],
+      "contracts": [
+        "MultiCaller"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The May 2022 audit links the reviewed UMA dependency directly. This deployed vendored copy changes the multicall declaration and guard. The exact reviewed dependency is established by the Across audited lockfile."
+    },
+    {
+      "protocolId": "acrossv3",
+      "documentSha256": "4f8b69776d177055e290ead605131cebd6178830191bc258c5c5102daa4e56f5",
+      "sourcePath": "node_modules/@openzeppelin/contracts-v4/utils/cryptography/EIP712.sol",
+      "contractIds": [
+        "acrossv3-periphery-broadcast"
+      ],
+      "contracts": [
+        "EIP712"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "OpenZeppelin lists EIP712.sol under the full-file scope at 91df66c4 on page 6. This copy is byte-identical to v4.9.0 and differs from the reviewed file."
+    },
+    {
+      "protocolId": "acrossv3",
+      "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+      "sourcePath": "contracts/external/uma/core/contracts/common/implementation/MultiCaller.sol",
+      "contractIds": [
+        "acrossv3-periphery-legacy"
+      ],
+      "contracts": [
+        "MultiCaller"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The May 2022 audit links the reviewed UMA dependency directly. This deployed vendored copy changes the multicall declaration and guard. The exact reviewed dependency is established by the Across audited lockfile."
+    },
+    {
+      "protocolId": "acrossv3",
+      "documentSha256": "4f8b69776d177055e290ead605131cebd6178830191bc258c5c5102daa4e56f5",
+      "sourcePath": "node_modules/@openzeppelin/contracts-v4/utils/cryptography/EIP712.sol",
+      "contractIds": [
+        "acrossv3-periphery-legacy"
+      ],
+      "contracts": [
+        "EIP712"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "OpenZeppelin lists EIP712.sol under the full-file scope at 91df66c4 on page 6. This copy is byte-identical to v4.9.0 and differs from the reviewed file."
+    },
+    {
+      "protocolId": "acrossv3",
+      "documentSha256": "4f8b69776d177055e290ead605131cebd6178830191bc258c5c5102daa4e56f5",
+      "sourcePath": "@openzeppelin/contracts/utils/cryptography/EIP712.sol",
+      "contractIds": [
+        "acrossv3-periphery-hardhat"
+      ],
+      "contracts": [
+        "EIP712"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "OpenZeppelin lists EIP712.sol under the full-file scope at 91df66c4 on page 6. This copy is byte-identical to v4.9.0 and differs from the reviewed file."
+    },
+    {
+      "protocolId": "acrossv3",
+      "documentSha256": "c23987d030b0a234a8cb6edcd4510491562d01f2bd49e884c55c2423bfef189d",
+      "sourcePath": "@uma/core/contracts/common/implementation/MultiCaller.sol",
+      "contractIds": [
+        "acrossv3-periphery-hardhat"
+      ],
+      "contracts": [
+        "MultiCaller"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The May 2022 audit links the reviewed UMA dependency directly. This deployed vendored copy changes the multicall declaration and guard. The exact reviewed dependency is established by the Across audited lockfile."
     }
   ]
 }
