@@ -1133,7 +1133,7 @@
    "contracts": [
     "OptimismPortal2"
    ],
-   "note": "The report states no reviewed commit: it covered the changes of pull requests #250, #378, #399 and #405 of base/contracts, so the deployed file cannot be compared with a reviewed revision."
+   "note": "The report states no reviewed commit: it covered the changes of pull requests #250, #378, #399 and #405 of base/contracts, so the deployed file cannot be compared with a reviewed revision. Lead, not used for the status (owner rule 5): Base's audits README (base/contracts@b6f43e6ac702 audits/README.md) gives commit 385f21a41f277d287db92fffe88dca41299162ea for this report; the deployed OptimismPortal2.sol differs (6 normalized statements) from the file at base/contracts@385f21a41f27. The report itself states no commit."
   },
   {
    "protocolId": "base-bridge",
@@ -1400,7 +1400,7 @@
    "contracts": [
     "SystemConfig"
    ],
-   "note": "The report states no reviewed commit: it covered the changes of pull requests #250, #378, #399 and #405 of base/contracts, so the deployed file cannot be compared with a reviewed revision."
+   "note": "The report states no reviewed commit: it covered the changes of pull requests #250, #378, #399 and #405 of base/contracts, so the deployed file cannot be compared with a reviewed revision. Lead, not used for the status (owner rule 5): Base's audits README (base/contracts@b6f43e6ac702 audits/README.md) gives commit 385f21a41f277d287db92fffe88dca41299162ea for this report; the deployed SystemConfig.sol is byte-identical to the file at base/contracts@385f21a41f27. The report itself states no commit."
   },
   {
    "protocolId": "base-bridge",
@@ -1527,7 +1527,7 @@
    "contracts": [
     "AggregateVerifier"
    ],
-   "note": "The report states that contracts was reviewed at commit 530f49a5, which neither base/contracts nor base/base publishes (GitHub answers \"No commit found\"). The report pairs the second hash 26902ae0 with another repository, so it is not used as the contracts revision."
+   "note": "The report states that contracts was reviewed at commit 530f49a5, which neither base/contracts nor base/base publishes (GitHub answers \"No commit found\"). The report pairs the second hash 26902ae0 with another repository, so it is not used as the contracts revision. Lead, not used for the status (owner rule 5): the deployed AggregateVerifier.sol is byte-identical to base/contracts@26902ae0f9a0 src/L1/proofs/AggregateVerifier.sol, and Base's audits README (base/contracts@b6f43e6ac702 audits/README.md) links this report to base/contracts/tree/26902ae0f9a0805719aa5a83ea11e034b64e4f01; the report itself pairs 26902ae0 with base, not with contracts."
   },
   {
    "protocolId": "base-bridge",
@@ -1654,7 +1654,7 @@
    "contracts": [
     "DisputeGameFactory"
    ],
-   "note": "The report states no reviewed commit: it covered the changes of pull requests #250, #378, #399 and #405 of base/contracts, so the deployed file cannot be compared with a reviewed revision."
+   "note": "The report states no reviewed commit: it covered the changes of pull requests #250, #378, #399 and #405 of base/contracts, so the deployed file cannot be compared with a reviewed revision. Lead, not used for the status (owner rule 5): Base's audits README (base/contracts@b6f43e6ac702 audits/README.md) gives commit 385f21a41f277d287db92fffe88dca41299162ea for this report; the deployed DisputeGameFactory.sol is byte-identical to the file at base/contracts@385f21a41f27. The report itself states no commit."
   },
   {
    "protocolId": "base-bridge",
@@ -1781,7 +1781,7 @@
    "contracts": [
     "TEEProverRegistry"
    ],
-   "note": "The report states no reviewed commit: it covered the changes of pull requests #250, #378, #399 and #405 of base/contracts, so the deployed file cannot be compared with a reviewed revision."
+   "note": "The report states no reviewed commit: it covered the changes of pull requests #250, #378, #399 and #405 of base/contracts, so the deployed file cannot be compared with a reviewed revision. Lead, not used for the status (owner rule 5): Base's audits README (base/contracts@b6f43e6ac702 audits/README.md) gives commit 385f21a41f277d287db92fffe88dca41299162ea for this report; the deployed TEEProverRegistry.sol is byte-identical to the file at base/contracts@385f21a41f27. The report itself states no commit."
   },
   {
    "protocolId": "base-bridge",
@@ -2793,6 +2793,41 @@
     }
    },
    "note": "The deployed file is compared with OpenZeppelin/openzeppelin-contracts@b027c3541c03 contracts/access/Ownable.sol: 3 normalized statements differ."
+  },
+  {
+   "protocolId": "base-bridge",
+   "sourcePath": "src/SuperchainConfig.sol",
+   "file": "ProxyAdminOwnedBase.sol",
+   "reportId": "base-bridge-u22",
+   "citation": {
+    "documentSha256": "ffc237eaa97a13e678542e7eec52757a216452a70f5ff078788301eef05d8643",
+    "locator": "page:5;section:Scope",
+    "page": 5,
+    "quote": "├── ProxyAdminOwnedBase.sol",
+    "quoteSha256": "6d89e18d69ea1905d0b7f31e7ab8d044086d0b7bcbb871e689b3db5fe4708db9"
+   },
+   "basis": "scope-list",
+   "pathBasis": "file-name-only",
+   "contractIds": [
+    "base-superchain-config-implementation"
+   ],
+   "contracts": [
+    "ProxyAdminOwnedBase"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+    "repo": "ethereum-optimism/optimism",
+    "repoPath": "packages/contracts-bedrock/src/universal/ProxyAdminOwnedBase.sol",
+    "deployedSha256": "adb2272ad72ea380363f1dbb782fa828ab2db83ed736fa512f71103f73adecc3",
+    "reviewedSha256": "1cd103e70adfe34b05eafedfa2f8669f98f9cb109cccaea5ed0161f2445de24f",
+    "changedLines": 429,
+    "statements": {
+     "state": "identical",
+     "changed": 0
+    }
+   },
+   "note": "Flattened deployed source: the ProxyAdminOwnedBase contract body is compared with the ProxyAdminOwnedBase contract of ethereum-optimism/optimism@a0938e6c8ab1 packages/contracts-bedrock/src/universal/ProxyAdminOwnedBase.sol; the normalized code is identical (the contract body is byte-identical). The report names ProxyAdminOwnedBase.sol at packages/contracts-bedrock/src/universal/ProxyAdminOwnedBase.sol; the deployed contract is inlined in src/SuperchainConfig.sol."
   }
  ],
  "creditRulings": [
