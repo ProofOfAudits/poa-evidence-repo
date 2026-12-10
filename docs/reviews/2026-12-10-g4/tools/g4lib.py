@@ -176,3 +176,19 @@ def descent_verdict(repo, commit, rp, dep, pages=5):
         if t is not None and rv is not None and fvlib.compare(rv, t)["state"] == "identical":
             return "descends-equivalent", c, x
     return "no-descent", c, None
+
+
+def git_blob_sha1(text):
+    b = text.encode("utf-8")
+    return hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
+
+
+def blob_commit(repo, path, blob, pages=5):
+    """Oldest commit in the path history (default branch) whose file is the git blob `blob`."""
+    hit = None
+    for c in path_commits(repo, path, None, pages):
+        t = fetch(repo, c, path)
+        # Consensys lists plain SHA-1 file hashes; accept a git blob hash too.
+        if t is not None and blob in (git_blob_sha1(t), hashlib.sha1(t.encode("utf-8")).hexdigest()):
+            hit = c
+    return hit

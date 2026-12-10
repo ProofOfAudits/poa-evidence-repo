@@ -319,6 +319,232 @@ def seaport_v16():
             "(GitHub answers 404 for it there), so the deployed version cannot be shown to descend from the reviewed commit.")
 
 
+# ============================================================================================== pooltogetherv5
+def pooltogetherv5():
+    pid = "pooltogetherv5"
+    d = doc("scope-pooltogetherv5-booster.v1.json")
+    rep = d["reports"][0]
+    q = "The code under review can be found within the C4 PoolTogether V5: Part Deux repository , and is composed of 17 smart contracts written in the Solidity programming language and includes 1,001 lines of Solidity code."
+    c = cit(rep["sha256"], 1, q, "Scope")
+    check_quote(c)
+    for b in d["bindings"]:
+        name = os.path.basename(b["sourcePath"])
+        recite(pid, b, c, "C4 PoolTogether V5: Part Deux repository/",
+               f"the report's Scope section names the C4 PoolTogether V5: Part Deux repository (code-423n4/2023-08-pooltogether); its README scope table at 219c0a58 lists "
+               f"./pt-v5-vault-boost/src/{name} at GenerationSoftware/pt-v5-vault-boost 9d640051.")
+
+
+CAND = os.path.join(SUP, "candidates")
+
+
+def new_report(d, pid, rid, firm, title, date, url, sha, commit, repo, commit_cit, discovered, note, private=True):
+    """Add a report record (and its candidate file, modelled on an existing candidate) unless held already."""
+    for r in d["reports"]:
+        if r["id"] == rid:
+            return r
+    tmpl = json.load(open(os.path.join(CAND, "layerzero-v2-paladin-lzread-diff.json")))
+    c = copy.deepcopy(tmpl)
+    k = c["candidate"]
+    k["ingestionId"] = f"review-2026-12-10-g4-{rid}"
+    k["origin"].update({"url": url, "fetchedAt": "2026-12-10T00:00:00Z", "contentSha256": sha, "discoveredVia": discovered})
+    k["report"].update({"title": title, "firmName": firm, "publishedAt": date, "reportUri": url})
+    k["reviewedCode"].update({"repositoryUrl": f"https://github.com/{repo}", "reviewedCommit": commit})
+    k["claims"] = [{"claimId": "reviewed-revision", "kind": "reviewed_revision", "target": commit,
+                    "statement": f"The report lists this revision of {repo} for the assessment" + (" (a private repository)." if private else "."),
+                    "sourceLocation": commit_cit, "evidenceLevel": "ai_extracted", "notes": None}]
+    for b in k.get("blockers", []):
+        if "claimId" in b:
+            b["claimId"] = "reviewed-revision"
+    cp = f"{pid}-{rid}.json"
+    with open(os.path.join(CAND, cp), "w") as f:
+        json.dump(c, f, indent=2)
+        f.write("\n")
+    TOUCHED.add("candidates/" + cp)
+    base = copy.deepcopy(next(r for r in d["reports"] if r.get("candidatePath")))
+    r = {"id": rid, "protocolId": pid, "firm": firm, "title": title, "dateLabel": f"{date} · report date", "url": url, "sha256": sha,
+         "reviewedCommit": commit, "candidatePath": f"/evidence/supplements/candidates/{cp}", "gates": base["gates"],
+         "reviewedVersion": None, "textKind": "pdftotext", "textExtractor": "pypdf 7.3.1 page text",
+         "citedCommits": [{"sha": commit, "repo": repo, "citation": commit_cit}], "note": note}
+    d["reports"].append(r)
+    return r
+
+
+# ============================================================================================== layerzero-v2
+def layerzero_v2():
+    pid = "layerzero-v2"
+    d = doc("full-version-layerzero-v2.v1.json")
+    pal = next(r for r in d["reports"] if r["id"] == "lz-paladin-lzread-diff")
+    for b in [b for b in d["bindings"] if b["reportId"] == pal["id"]]:
+        sp = b["sourcePath"]
+        other = "Zellic's EndpointV2 assessment (scope list page 9, same code at 2d4d177d) still covers the whole file" if sp.endswith(("DVN.sol", "MultiSig.sol")) else \
+                "the full-scope review that names it is Zellic's LZ Read assessment (October 2024, scope page 9) of the private LayerZero-Labs/monorepo"
+        withdraw(d, pid, pal["sha256"], sp, b.get("contractIds"),
+                 f"{RULE[1]}: Paladin's lzRead Differential Audit is a diff review: its Scope (page 5) is 'All files under packages/layerzero-v2/evm/ compared between 80d5418 and main', "
+                 f"and its Summary is a 'Security review of code differences'. A diff-only review does not credit the whole file as same code; {other}.",
+                 1, "same code (Paladin lzRead diff) -> " + ("same code (Zellic EndpointV2)" if sp.endswith(("DVN.sol", "MultiSig.sol")) else "code not confirmed (Zellic LZ Read, private monorepo commit)"))
+    # Full-scope fallback for the two read-library files.
+    zsha = "6081b97f3df5540892a0bf0567a444241e7690f7a00c0c6e8c31c88a9b45e0e4"
+    ccit = cit(zsha, 9, "Versions monorepo: e88bb176ead2f631dcab411bc631212389deb294 monorepo: 56cc7e7ecbc5beb469d6b494e0c5e44de348e5ab", "2.3. Scope")
+    check_quote(ccit)
+    url = "https://raw.githubusercontent.com/LayerZero-Labs/Audits/28b9ea2124b64a969b6f2b2238e16417c3e389fd/audits/Endpoint%20V2%20-%20EVM/lzRead%20MessageLib%20and%20DVN/lzRead-Zellic-25OCT2024.pdf"
+    rep = new_report(d, pid, "lz-zellic-lzread-2024", "Zellic", "LZ Read Smart Contract Security Assessment", "2024-10-25", url, zsha,
+                     "56cc7e7ecbc5beb469d6b494e0c5e44de348e5ab", "LayerZero-Labs/monorepo", ccit,
+                     "https://github.com/LayerZero-Labs/Audits/tree/28b9ea2124b64a969b6f2b2238e16417c3e389fd",
+                     "Added in review 2026-12-10 g4 as the full-scope fallback of Paladin's lzRead diff review (rule 1). The report lists two revisions of the private "
+                     "LayerZero-Labs/monorepo (GitHub answers 404); the later one, 56cc7e7e, is recorded.")
+    for sp, name in (("contracts/uln/readlib/ReadLib1002.sol", "messagelib/contracts/uln/readlib/ReadLib1002.sol"),
+                     ("contracts/uln/readlib/ReadLibBase.sol", "messagelib/contracts/uln/readlib/ReadLibBase.sol")):
+        old = next(b for b in d["bindings"] if b["reportId"] == pal["id"] and b["sourcePath"] == sp)
+        c = cit(zsha, 9, name, "2.3. Scope")
+        check_quote(c)
+        d["bindings"].append({"protocolId": pid, "sourcePath": sp, "file": os.path.basename(sp), "reportId": rep["id"], "citation": c, "basis": "scope-list",
+                              "pathBasis": "exact-path", "contractIds": old["contractIds"], **({"contracts": old["contracts"]} if old.get("contracts") else {}),
+                              "note": (f"{RULE[1]}: full-scope fallback for Paladin's lzRead diff review. Zellic's LZ Read assessment lists {name} in its Scope (page 9) at revisions "
+                                       "e88bb176 and 56cc7e7e of the private LayerZero-Labs/monorepo repository; GitHub answers 404 for it, so the deployed file could not be compared "
+                                       "with the reviewed file: Audit found, code not confirmed.")})
+    # Rule 3: Level K's per-file notes (pages 18, 20) are not a scope section; the Introduction (page 2) states the scope.
+    lk = next(r for r in d["reports"] if r["id"] == "lz-levelk-oz-2-0")
+    q = "The Zeppelin team asked us to review and audit all of the smart contracts contained in their widely used OpenZeppelin library in order to prepare it for the OpenZeppelin v2.0 release. The audited code is located in the OpenZeppelin/openzeppelin-solidity repository. The version used for this report is commit dac5bccf803696d9d98d269b8c27c7aac5fa1c5c."
+    c = cit(lk["sha256"], 2, q, "Introduction (audit scope)")
+    check_quote(c)
+    for b in [b for b in d["bindings"] if b["reportId"] == lk["id"]]:
+        recite(pid, b, c, "OpenZeppelin library (openzeppelin-solidity)/",
+               "the report's Introduction (page 2) puts all of the smart contracts of the OpenZeppelin library at dac5bccf in scope, which includes "
+               f"{b['codeMatch']['repoPath']} (the v2.0 path of this file).")
+    ALT_PATH[(pid, "@openzeppelin/contracts/access/Ownable.sol")] = "contracts/access/Ownable.sol"
+    ALT_PATH[(pid, "@openzeppelin/contracts/security/Pausable.sol")] = "contracts/security/Pausable.sol"
+
+
+# ============================================================================================== superformv1
+def superformv1():
+    pid = "superformv1"
+    d = doc("full-version-superformv1.v1.json")
+    per = next(r for r in d["reports"] if r["id"] == "superformv1-persoon")
+    fri = next(r for r in d["reports"] if r["id"] == "superformv1-friese")
+    qp = ("The reviewed code was stored in the following repositories: https://github.com/superform-xyz/superform- core/tree/2fa594b01e6c970200672a9b79018c11084032e6/src "
+          "https://github.com/superform-xyz/ERC1155A/tree/2974a1c2d27885daaae51f822352733b38f61bd1/src")
+    cp = cit(per["sha256"], 1, qp, "Scope")
+    check_quote(cp)
+    cf = cit(fri["sha256"], 4, "Everything in the src folder except vendor is in scope.", "2 Scope of the Audit")
+    check_quote(cf)
+    for b in d["bindings"]:
+        if b["reportId"] == per["id"] and b["citation"]["page"] != 1:
+            recite(pid, b, cp, "src/", "the report's Scope (page 1) names the src folders of superform-core at 2fa594b0 and ERC1155A at 2974a1c2, which hold this file. "
+                   f"The cited page {b['citation']['page']} is a finding.")
+        elif b["reportId"] == fri["id"] and b["citation"]["page"] != 4:
+            recite(pid, b, cf, "src/", "the report's Scope of the Audit (page 4) puts everything in the src folder except vendor in scope, which holds this file. "
+                   f"The cited page {b['citation']['page']} is a finding.")
+    for b in d["bindings"]:
+        if b["sourcePath"] == "aERC20.sol" and b.get("codeMatch"):
+            vnf(pid, "aERC20.sol", [b["codeMatch"]["reviewedCommit"]],
+                "the deployed aERC20.sol is a flattened file (it inlines the OpenZeppelin files it imports), so no commit of " + b["codeMatch"]["repo"] +
+                " holds it (the closest version of src/aERC20.sol in superform-xyz/ERC1155A differs in 178 normalized statements) and it cannot be shown to descend from the reviewed commit.")
+
+
+# ============================================================================================== polygon-pos-bridge
+def polygon_pos_bridge():
+    pid = "polygon-pos-bridge"
+    d = doc("full-version-polygon-pos-bridge.v1.json")
+    for b in d["bindings"]:
+        m = b.get("codeMatch") or {}
+        if m.get("reviewedCommit", "") and m["reviewedCommit"].startswith("dac5bccf") and "/" not in b["sourcePath"]:
+            vnf(pid, b["sourcePath"], [m["reviewedCommit"]],
+                f"the deployed {b['sourcePath']} is a flattened file (it inlines {m['repoPath'].split('/')[-1]} and the other files it uses), so no commit of OpenZeppelin "
+                "openzeppelin-contracts holds it and it cannot be shown to descend from the reviewed commit dac5bccf.")
+
+
+def full_scope_rebind(d, pid, old, rep, c, file, basis, repo, commit, rp, why):
+    """New full-scope binding replacing a withdrawn diff-only credit; earlier version only with descent (rule 2)."""
+    cids = old["contractIds"]
+    dep = one_deployed(cids[0], old["sourcePath"])
+    m = cm(dep, repo, commit, rp)
+    assert m is not None, (old["sourcePath"], commit)
+    b = {"protocolId": pid, "sourcePath": old["sourcePath"], "file": file, "reportId": rep["id"], "citation": c, "basis": basis, "pathBasis": "exact-path",
+         "contractIds": cids, **({"contracts": old["contracts"]} if old.get("contracts") else {}), "codeMatch": m}
+    if same(m):
+        b["note"] = f"{RULE[1]}: full-scope fallback for a diff-only review. {why} The deployed file has the same code as the file at {commit[:8]} ({stmt(m)})."
+        status = "same code"
+    else:
+        v = descent_verdict(repo, commit, rp, dep)
+        if v[0] in ("descends", "descends-equivalent"):
+            b["note"] = (f"{RULE[1]}: full-scope fallback for a diff-only review. {why} The deployed file differs from the file at {commit[:8]} ({stmt(m)}); "
+                         f"its version ({v[1][:8]}) descends from {commit[:8]}" + (f" (the reviewed file is held unchanged by the main-line ancestor {v[2][:8]})" if v[2] else "") + ".")
+            d.setdefault("creditRulings", []).append(ruling(pid, rep["sha256"], old["sourcePath"], "weak",
+                f"{RULE[1]}: the full-scope review covered {rp} at {commit[:8]}; the deployed file is a later version ({stmt(m)}) descending from it.", "earlier-version", cids))
+            status = "earlier version"
+        else:
+            b["note"] = (f"{RULE[1]}: full-scope fallback for a diff-only review. {why} The deployed file differs from the file at {commit[:8]} ({stmt(m)}). {RULE[2]}: "
+                         f"its version ({(v[1] or '?')[:8]}) does not descend from {commit[:8]} and no ancestor of it holds the reviewed file, so it cannot be shown to be a later "
+                         "version of the reviewed code: Audit found, code not confirmed.")
+            status = "code not confirmed"
+    d["bindings"].append(b)
+    return status
+
+
+# ============================================================================================== circle-cctp-v2
+def circle_cctp_v2():
+    pid = "circle-cctp-v2"
+    d = doc("full-version-circle-cctp-v2.v1.json")
+    cs = next(r for r in d["reports"] if r["id"] == "fv-circle-cctp-v2-chainsecurity-2025-03")
+    R, A = "circlefin/evm-cctp-contracts", "40111601620071988e94e39274c8f48d6f406d6d"
+    v1sha = "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94"
+    ccit = cit(v1sha, 5, "3 06 Dec 2022 40111601620071988e94e39274c8f48d6f406d6d Version 3", "2.1 Scope")
+    check_quote(ccit)
+    v1 = new_report(d, pid, "fv-circle-cctp-v2-chainsecurity-cctp-v1-2022", "ChainSecurity", "Code Assessment of the Circle EVM Bridge (CCTP V1) Smart Contracts", "2022-12-06",
+                    "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/CCTP/ChainSecurity_Circle_Circle_EVM_Bridge_audit.pdf", v1sha, A, R, ccit,
+                    "https://www.chainsecurity.com/security-audit/circle-cctp (web search 2026-12-10)",
+                    "Added in review 2026-12-10 g4 as the full-scope review that the CCTP V2 assessment calls the 'previously audited commit' (rule 1). The scope table lists three "
+                    "versions; the last, 40111601 (6 Dec 2022), is public in circlefin/evm-cctp-contracts and is recorded.", private=False)
+    v1c = cit(v1sha, 5, "The smart contracts inside src folder were in the scope of this code assessment.", "2.1 Scope")
+    check_quote(v1c)
+    for old in [b for b in d["bindings"] if b["reportId"] == cs["id"] and "only diff with previously audited commit" in b["citation"]["quote"]]:
+        sp = old["sourcePath"]
+        st = full_scope_rebind(d, pid, old, v1, v1c, "src/", "scope-folder", R, A, old["codeMatch"]["repoPath"],
+                               "ChainSecurity's CCTP V1 assessment (Circle EVM Bridge, December 2022) put the smart contracts inside the src folder in scope (2.1 Scope, page 5) at 40111601.")
+        withdraw(d, pid, cs["sha256"], sp, old["contractIds"],
+                 f"{RULE[1]}: the CCTP V2 assessment's scope list (2.1 Scope, page 5) marks {os.path.basename(sp)} '(only diff with previously audited commit)'. A diff-only review does not "
+                 "credit the whole file as same code; the file falls back to the CCTP V1 assessment (src folder at 40111601).",
+                 1, f"same code (CCTP V2 diff-only entry) -> {st} (ChainSecurity CCTP V1, 40111601)")
+    oz56 = next(r for r in d["reports"] if r["id"] == "fv-circle-cctp-v2-openzeppelin-v5-6")
+    oz50 = add_oz50_report(d, pid)
+    C = "8fff875589443c607ac4ef2d201a6d8bec5a43c8"
+    for old in [b for b in d["bindings"] if b["reportId"] == oz56["id"]]:
+        sp, name = old["sourcePath"], os.path.basename(old["sourcePath"])
+        c = cit(oz50["sha256"], 7, name, "Scope Phase 2")
+        check_quote(c)
+        st = full_scope_rebind(d, pid, old, oz50, c, name, "scope-list", OZ, C, old["codeMatch"]["repoPath"],
+                               f"The OpenZeppelin Contracts 5.0 audit lists {name} in Phase 2 (page 7) at 8fff875; Contracts 5.1 reviewed only changes to other files, and 5.3 and 5.6 are diff audits.")
+        withdraw(d, pid, oz56["sha256"], sp, old["contractIds"],
+                 f"{RULE[6]}: the OpenZeppelin Contracts v5.6 audit is 'a diff audit of the OpenZeppelin Contracts library between release v5.4.0 at commit c64a1ed' and v5.6.0-rc.1 "
+                 "(Scope, page 5). A library diff audit follows rule 1 and does not credit the whole file; the file falls back to the Contracts 5.0 audit, Phase 2 (8fff875).",
+                 6, f"same code (OZ 5.6 diff) -> {st} (OZ 5.0 Phase 2)")
+
+
+# ============================================================================================== stargate-v2
+def stargate_v2():
+    pid = "stargate-v2"
+    d = doc("full-version-stargate-v2.v1.json")
+    sp = "src/messaging/CreditMessagingMintableBurnable.sol"
+    zp = next(r for r in d["reports"] if r["id"] == "stargate-v2-zellic-credit-messaging")
+    unh = next(r for r in d["reports"] if r["id"] == "stargate-v2-unh-iol-credit-messaging")
+    zb = next(b for b in d["bindings"] if b["reportId"] == zp["id"] and b["sourcePath"] == sp)
+    ub = next(b for b in d["bindings"] if b["reportId"] == unh["id"] and b["sourcePath"] == sp)
+    withdraw(d, pid, zp["sha256"], sp, zb.get("contractIds"),
+             f"{RULE[1]}: the Zellic Patch Review's Scope (page 5) sets the target as 'Only changes between 1d37fcc...c2c9c7f'. A diff-only review does not credit the whole file as same code; "
+             "the file falls back to its full-scope review, UNH-IOL's assessment, whose Scope (page 5) lists CreditMessagingMintableBurnable.sol at c2c9c7fb.",
+             1, "same code (Zellic patch diff) -> same code (UNH-IOL full-scope review at c2c9c7fb)")
+    m = cm(one_deployed(ub["contractIds"][0], sp), zb["codeMatch"]["repo"], "c2c9c7fb0a3867b590257fea6ee13ad87a24ed56", zb["codeMatch"]["repoPath"])
+    assert same(m)
+    ub["codeMatch"] = m
+    ub["note"] = ((ub.get("note") or "") + " " if ub.get("note") else "") + (
+        f"{RULE[1]}: this full-scope review replaces the Zellic Patch Review (a diff-only review) as the same-code evidence. UNH-IOL's Scope (page 5) lists "
+        "packages/stg-evm-v2/src/messaging/CreditMessagingMintableBurnable.sol in stargate-protocol/stargate-v2 at f123e95d, 7c50c9b2 and c2c9c7fb; the deployed file is identical to the file at c2c9c7fb.")
+    # OZ 4.9 'EIP712.sol' binding on Stargate's own LPToken.sol: the deployed file is not an OpenZeppelin file, so no version of it is in OpenZeppelin history.
+    vnf(pid, "LPToken.sol", ["91df66c4a9dfd0425ff923cbeb3a20155f1355ea"],
+        "the deployed LPToken.sol is Stargate's own file, so no commit of OpenZeppelin/openzeppelin-contracts holds it and it cannot be shown to descend from the reviewed commit 91df66c4. "
+        "(OtterSec's binding of the same file at fecfeb2e is unaffected.)")
+
+
 GROUP = "resolv llamapay swell pooltogetherv5 sablierlockup uma-oov3 angletransmuter entrypoint-v08 uniswapx-v2 pyth-core-evm stargate-v2 superformv1 usdt0 layerzero-v2 circle-cctp-v2 seaport-v16 polygon-pos-bridge zerox-exchange-proxy silo".split()
 MANUAL = []  # rule-2 results that need a manual decision
 
@@ -340,6 +566,23 @@ def supp_files(pid):
 RULE2_OVERRIDE = {}
 # The repository moved the files after the review; the deployed version is searched at the later path too.
 ALT_PREFIX = {"pyth-core-evm": ["target_chains/ethereum/contracts/"]}  # (pid, sourcePath, reviewedCommit) -> (verdict, note) decided by hand
+# The repository was continued under another name with the full history (0x-monorepo -> 0xProject/protocol).
+ALT_REPO = {"zerox-exchange-proxy": ["0xProject/protocol"]}
+# The library moved the file after the reviewed release: (pid, sourcePath) -> later repo path.
+ALT_PATH = {}
+# version-not-found cases checked by hand (closest version in the history differs): key -> rule-2 note.
+VNF_DECIDED = {}
+
+
+def vnf(pid, sp, commits, note):
+    for c in commits:
+        VNF_DECIDED[(pid, sp, c)] = note
+
+
+vnf("zerox-exchange-proxy", "/Users/michaelzhu/protocol/contracts/staking/contracts/src/Staking.sol",
+    ["b8e01d7be535196a3145a431291183ecfbb333c6", "d21f978deff1be9321837c0d202ff188d94cb28c"],
+    "no commit of contracts/staking/contracts/src/Staking.sol in 0xProject/0x-monorepo (77 commits) or its continuation 0xProject/protocol (78 commits) holds the deployed code "
+    "(the closest, 74a2c3a1, differs in 13 normalized statements), so the deployed version is not in public history and cannot be shown to descend from the reviewed commit.")
 
 
 def rule2_pass(pids):
@@ -356,7 +599,18 @@ def rule2_pass(pids):
                         and (not r.get("contractIds") or not b.get("contractIds") or set(r["contractIds"]) & set(b["contractIds"]))]
                 if not weak:
                     continue
-                m = b["codeMatch"]
+                m = dict(b["codeMatch"])
+                if not m.get("reviewedCommit"):
+                    # The report names no commit but lists the reviewed file's git blob SHA-1 (e.g. Consensys 0x v3):
+                    # the reviewed commit is a commit of the path history holding that blob.
+                    import re as _re
+                    h = _re.findall(r"\b[0-9a-f]{40}\b", b["citation"]["quote"])
+                    rc = blob_commit(m["repo"], m["repoPath"], h[0]) if h else None
+                    if not rc:
+                        no_descent(d, pid, b, f"the report names no commit and the reviewed file (git blob {h[0][:12] if h else '?'}) is not found in the history of {m['repo']}:{m['repoPath']}, "
+                                              "so the deployed version cannot be shown to descend from the reviewed code.")
+                        continue
+                    m["reviewedCommit"] = rc
                 key = (pid, sp, m["reviewedCommit"])
                 if key in RULE2_OVERRIDE:
                     v, note = RULE2_OVERRIDE[key]
@@ -375,6 +629,21 @@ def rule2_pass(pids):
                             c2 = find_version(x, m["repo"], pre + sp, None, pages=10)
                             if c2 and descends(m["repo"], m["reviewedCommit"], c2):
                                 verdicts[h] = ("descends", c2, None)
+                if (pid, sp) in ALT_PATH:
+                    for h, x in deps.items():
+                        if verdicts[h][0] == "version-not-found":
+                            c2 = find_version(x, m["repo"], ALT_PATH[(pid, sp)], None, pages=10)
+                            if c2 and descends(m["repo"], m["reviewedCommit"], c2):
+                                verdicts[h] = ("descends", c2, None)
+                for repo2 in ALT_REPO.get(pid, []):
+                    for h, x in deps.items():
+                        if verdicts[h][0] == "version-not-found":
+                            c2 = find_version(x, repo2, m["repoPath"], None, pages=10)
+                            if c2 and descends(repo2, m["reviewedCommit"], c2):
+                                verdicts[h] = ("descends", c2, None)
+                if {v[0] for v in verdicts.values()} == {"version-not-found"} and key in VNF_DECIDED:
+                    no_descent(d, pid, b, VNF_DECIDED[key])
+                    continue
                 vs = {v[0] for v in verdicts.values()}
                 if vs <= {"descends", "descends-equivalent"}:
                     continue
@@ -388,7 +657,8 @@ def rule2_pass(pids):
                     MANUAL.append({"protocolId": pid, "file": f, "sourcePath": sp, "repo": m["repo"], "reviewedCommit": m["reviewedCommit"], "repoPath": m["repoPath"], "verdicts": sorted(vs), "contractIds": len(cids)})
 
 
-PROTOCOLS = [llamapay, sablierlockup, uma_oov3, entrypoint_v08, uniswapx_v2, angletransmuter, seaport_v16]
+PROTOCOLS = [llamapay, sablierlockup, uma_oov3, entrypoint_v08, uniswapx_v2, angletransmuter, seaport_v16, pooltogetherv5, stargate_v2, layerzero_v2, superformv1,
+             polygon_pos_bridge, circle_cctp_v2]
 
 if __name__ == "__main__":
     only = sys.argv[1:]

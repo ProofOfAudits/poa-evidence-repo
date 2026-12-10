@@ -15,3 +15,11 @@ zerox-exchange-proxy silo.
 - 2026-12-10 checkpoint 3: done llamapay, sablierlockup, uma-oov3, entrypoint-v08, uniswapx-v2, angletransmuter,
   pyth-core-evm (no change), seaport-v16. Tools in tools/ (apply.py from a clean main; rule2_pass runs the rule-2 descent
   check on every earlier-version credit). Next: swell, resolv, pooltogetherv5, usdt0, layerzero-v2, cctp, stargate, polygon, zerox, superform, silo.
+- 2026-12-10 checkpoint 4 (new session; the earlier sandbox was reset): done stargate-v2, layerzero-v2, superformv1,
+  polygon-pos-bridge, circle-cctp-v2, zerox-exchange-proxy (rule 2), resolv (no change), and the rule-2 pass on all 19.
+  Rule-2 pass now also resolves reports that name a file SHA-1 instead of a commit (Consensys 0x v3), a continued
+  repository (0x-monorepo -> 0xProject/protocol), moved library paths (OZ v2.0 -> v4) and hand-checked
+  version-not-found cases (flattened files). Two reports added as full-scope fallbacks: Zellic LZ Read (Oct 2024) and
+  ChainSecurity CCTP V1 (Dec 2022), with candidate files. Next: swell, usdt0, silo scope checks, pooltogetherv5 rest,
+  "No report" samples, site check, CSV, PR. Run: `python3 tools/apply.py` from the workspace (EV=./ev, main copy in
+  ./main/ev for `bl.py`), site export with `tools/siteexport.sh <ev> <out.json>`.
