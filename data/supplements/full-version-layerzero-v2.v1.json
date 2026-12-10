@@ -324,6 +324,47 @@
      }
     }
    ]
+  },
+  {
+   "id": "lz-zellic-lzread-2024",
+   "protocolId": "layerzero-v2",
+   "firm": "Zellic",
+   "title": "LZ Read Smart Contract Security Assessment",
+   "dateLabel": "2024-10-25 · report date",
+   "url": "https://raw.githubusercontent.com/LayerZero-Labs/Audits/28b9ea2124b64a969b6f2b2238e16417c3e389fd/audits/Endpoint%20V2%20-%20EVM/lzRead%20MessageLib%20and%20DVN/lzRead-Zellic-25OCT2024.pdf",
+   "sha256": "6081b97f3df5540892a0bf0567a444241e7690f7a00c0c6e8c31c88a9b45e0e4",
+   "reviewedCommit": "56cc7e7ecbc5beb469d6b494e0c5e44de348e5ab",
+   "candidatePath": "/evidence/supplements/candidates/layerzero-v2-lz-zellic-lzread-2024.json",
+   "gates": {
+    "SCHEMA": "passed",
+    "INVARIANT": "passed",
+    "G0": "blocked",
+    "G1": "passed",
+    "G2": "passed",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "passed",
+    "G6": "blocked",
+    "G7": "not_applicable"
+   },
+   "reviewedVersion": null,
+   "textKind": "pdftotext",
+   "textExtractor": "pypdf 7.3.1 page text",
+   "citedCommits": [
+    {
+     "sha": "56cc7e7ecbc5beb469d6b494e0c5e44de348e5ab",
+     "repo": "LayerZero-Labs/monorepo",
+     "citation": {
+      "documentSha256": "6081b97f3df5540892a0bf0567a444241e7690f7a00c0c6e8c31c88a9b45e0e4",
+      "locator": "page:9;section:2.3. Scope",
+      "page": 9,
+      "quote": "Versions monorepo: e88bb176ead2f631dcab411bc631212389deb294 monorepo: 56cc7e7ecbc5beb469d6b494e0c5e44de348e5ab",
+      "quoteSha256": "7bc4b39ebfd819fb1375deeafaa725cf71d270c8d02edf037cd2a121e46d7de1",
+      "section": "2.3. Scope"
+     }
+    }
+   ],
+   "note": "Added in review 2026-12-10 g4 as the full-scope fallback of Paladin's lzRead diff review (rule 1). The report lists two revisions of the private LayerZero-Labs/monorepo (GitHub answers 404); the later one, 56cc7e7e, is recorded."
   }
  ],
  "bindings": [
@@ -1326,16 +1367,17 @@
   {
    "protocolId": "layerzero-v2",
    "sourcePath": "@openzeppelin/contracts/access/Ownable.sol",
-   "file": "Ownable.sol",
+   "file": "OpenZeppelin library (openzeppelin-solidity)/",
    "reportId": "lz-levelk-oz-2-0",
    "citation": {
     "documentSha256": "77fd9b78c458eba19bde1f4bfa5a2a0437d65596b3365740860ab0071c2a4c03",
-    "locator": "page:20",
-    "page": 20,
-    "quote": "Ownable.sol",
-    "quoteSha256": "fc05e9931ad36c1c76afec41f2729f8e3212939a917d8a5a875ed549fc6a033c"
+    "locator": "page:2;section:Introduction (audit scope)",
+    "page": 2,
+    "quote": "The Zeppelin team asked us to review and audit all of the smart contracts contained in their widely used OpenZeppelin library in order to prepare it for the OpenZeppelin v2.0 release. The audited code is located in the OpenZeppelin/openzeppelin-solidity repository. The version used for this report is commit dac5bccf803696d9d98d269b8c27c7aac5fa1c5c.",
+    "quoteSha256": "98237c08e781185843236725c788b77cc8bcfaf2cff141c28e61bbe25c091344",
+    "section": "Introduction (audit scope)"
    },
-   "basis": "renamed-file",
+   "basis": "scope-folder",
    "pathBasis": "exact-path",
    "contractIds": [
     "layerzero-v2-dvn-fee-lib",
@@ -1362,21 +1404,22 @@
      "changed": 28
     }
    },
-   "note": "The deployed file is OpenZeppelin Contracts 4.9 access/Ownable.sol (byte-identical to the v4.9.0 to v4.9.6 tags); the v2.0 audit reviewed its predecessor contracts/ownership/Ownable.sol (Solidity 0.4.24). No OpenZeppelin release audit names the 4.9 file."
+   "note": "Rule 3 (scope only from a scope section, owner-approved 2026-12-09): the report's Introduction (page 2) puts all of the smart contracts of the OpenZeppelin library at dac5bccf in scope, which includes contracts/ownership/Ownable.sol (the v2.0 path of this file). The earlier citation ('Ownable.sol') was a finding's file reference, which is not a scope section. The deployed file is OpenZeppelin Contracts 4.9 access/Ownable.sol (byte-identical to the v4.9.0 to v4.9.6 tags); the v2.0 audit reviewed its predecessor contracts/ownership/Ownable.sol (Solidity 0.4.24). No OpenZeppelin release audit names the 4.9 file."
   },
   {
    "protocolId": "layerzero-v2",
    "sourcePath": "@openzeppelin/contracts/security/Pausable.sol",
-   "file": "Pausable.sol",
+   "file": "OpenZeppelin library (openzeppelin-solidity)/",
    "reportId": "lz-levelk-oz-2-0",
    "citation": {
     "documentSha256": "77fd9b78c458eba19bde1f4bfa5a2a0437d65596b3365740860ab0071c2a4c03",
-    "locator": "page:18",
-    "page": 18,
-    "quote": "Pausable.sol",
-    "quoteSha256": "f9a031d0aa2ddfb8b465f5587300094a22d12d58ff95eace727a8bf69590c469"
+    "locator": "page:2;section:Introduction (audit scope)",
+    "page": 2,
+    "quote": "The Zeppelin team asked us to review and audit all of the smart contracts contained in their widely used OpenZeppelin library in order to prepare it for the OpenZeppelin v2.0 release. The audited code is located in the OpenZeppelin/openzeppelin-solidity repository. The version used for this report is commit dac5bccf803696d9d98d269b8c27c7aac5fa1c5c.",
+    "quoteSha256": "98237c08e781185843236725c788b77cc8bcfaf2cff141c28e61bbe25c091344",
+    "section": "Introduction (audit scope)"
    },
-   "basis": "renamed-file",
+   "basis": "scope-folder",
    "pathBasis": "exact-path",
    "contractIds": [
     "layerzero-v2-dvn",
@@ -1399,7 +1442,125 @@
      "changed": 25
     }
    },
-   "note": "The deployed file is OpenZeppelin Contracts 4.9 security/Pausable.sol (byte-identical to the v4.9.0 to v4.9.6 tags); the v2.0 audit reviewed its predecessor contracts/lifecycle/Pausable.sol (Solidity 0.4.24). No OpenZeppelin release audit names the 4.9 file."
+   "note": "Rule 3 (scope only from a scope section, owner-approved 2026-12-09): the report's Introduction (page 2) puts all of the smart contracts of the OpenZeppelin library at dac5bccf in scope, which includes contracts/lifecycle/Pausable.sol (the v2.0 path of this file). The earlier citation ('Pausable.sol') was a finding's file reference, which is not a scope section. The deployed file is OpenZeppelin Contracts 4.9 security/Pausable.sol (byte-identical to the v4.9.0 to v4.9.6 tags); the v2.0 audit reviewed its predecessor contracts/lifecycle/Pausable.sol (Solidity 0.4.24). No OpenZeppelin release audit names the 4.9 file."
+  },
+  {
+   "protocolId": "layerzero-v2",
+   "sourcePath": "contracts/uln/dvn/DVN.sol",
+   "file": "DVN.sol",
+   "reportId": "lz-zellic-endpointv2",
+   "citation": {
+    "documentSha256": "54ad4e4b6b1e5a330bf4c017c9b1b86393364225e076f55fb5c746ec4005b454",
+    "locator": "page:9;section:Scope",
+    "page": 9,
+    "section": "Scope",
+    "quote": "messagelib/contracts/uln/dvn/DVN.sol",
+    "quoteSha256": "119255b61fd2bb33004abf06006c1dc0a69cc93b45640c5f7e8cefc6e4d9cfbc"
+   },
+   "basis": "scope-list",
+   "pathBasis": "exact-path",
+   "contractIds": [
+    "layerzero-v2-dvn-read-capable"
+   ],
+   "contracts": [
+    "DVN"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "2d4d177d017d525bfe11892a98f2c511155d2160",
+    "repo": "LayerZero-Labs/LayerZero-v2",
+    "repoPath": "packages/layerzero-v2/evm/messagelib/contracts/uln/dvn/DVN.sol",
+    "deployedSha256": "88a6085504ac06ba195cd7c09062e8cb8671346a04d4e3ed0c9c34cc5b69b354",
+    "reviewedSha256": "910eb1bc60355c588ca477850a83e8fafbe7f325e4b89a501f0862369a8a1711",
+    "changedLines": 48,
+    "statements": {
+     "state": "differs",
+     "changed": 21
+    }
+   },
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. Zellic's EndpointV2 assessment lists messagelib/contracts/uln/dvn/DVN.sol in its Scope (page 9); its final review covered all changes up to 2d4d177d. The deployed file differs from the file at 2d4d177d (21 normalized statements differ); its version (943ce4a2) descends from 2d4d177d."
+  },
+  {
+   "protocolId": "layerzero-v2",
+   "sourcePath": "contracts/uln/dvn/MultiSig.sol",
+   "file": "MultiSig.sol",
+   "reportId": "lz-zellic-endpointv2",
+   "citation": {
+    "documentSha256": "54ad4e4b6b1e5a330bf4c017c9b1b86393364225e076f55fb5c746ec4005b454",
+    "locator": "page:9;section:Scope",
+    "page": 9,
+    "section": "Scope",
+    "quote": "messagelib/contracts/uln/dvn/MultiSig.sol",
+    "quoteSha256": "13c5603cedb1b8ef602807d28530a8cf135639dc6d8695be04aa04f267531ae7"
+   },
+   "basis": "scope-list",
+   "pathBasis": "exact-path",
+   "contractIds": [
+    "layerzero-v2-dvn-read-capable"
+   ],
+   "contracts": [
+    "MultiSig"
+   ],
+   "codeMatch": {
+    "state": "source-differs",
+    "reviewedCommit": "2d4d177d017d525bfe11892a98f2c511155d2160",
+    "repo": "LayerZero-Labs/LayerZero-v2",
+    "repoPath": "packages/layerzero-v2/evm/messagelib/contracts/uln/dvn/MultiSig.sol",
+    "deployedSha256": "07ba07b901b884d357207193c28a35b4cd798e23e850b7132b7e0487b87244a5",
+    "reviewedSha256": "5569093af328047424ca01b4e2773a16c7a264fd0154ab2cc4abc4dc125242d6",
+    "changedLines": 71,
+    "statements": {
+     "state": "differs",
+     "changed": 59
+    }
+   },
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. Zellic's EndpointV2 assessment lists messagelib/contracts/uln/dvn/MultiSig.sol in its Scope (page 9); its final review covered all changes up to 2d4d177d. The deployed file differs from the file at 2d4d177d (59 normalized statements differ); its version (943ce4a2) descends from 2d4d177d."
+  },
+  {
+   "protocolId": "layerzero-v2",
+   "sourcePath": "contracts/uln/readlib/ReadLib1002.sol",
+   "file": "ReadLib1002.sol",
+   "reportId": "lz-zellic-lzread-2024",
+   "citation": {
+    "documentSha256": "6081b97f3df5540892a0bf0567a444241e7690f7a00c0c6e8c31c88a9b45e0e4",
+    "locator": "page:9;section:2.3. Scope",
+    "page": 9,
+    "quote": "messagelib/contracts/uln/readlib/ReadLib1002.sol",
+    "quoteSha256": "cb2b4f9982bb1181f566dc838c60195890b31ac34d08cf0861da9311cda24b51",
+    "section": "2.3. Scope"
+   },
+   "basis": "scope-list",
+   "pathBasis": "exact-path",
+   "contractIds": [
+    "layerzero-v2-read-lib1002"
+   ],
+   "contracts": [
+    "ReadLib1002"
+   ],
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for Paladin's lzRead diff review. Zellic's LZ Read assessment lists messagelib/contracts/uln/readlib/ReadLib1002.sol in its Scope (page 9) at revisions e88bb176 and 56cc7e7e of the private LayerZero-Labs/monorepo repository; GitHub answers 404 for it, so the deployed file could not be compared with the reviewed file: Audit found, code not confirmed."
+  },
+  {
+   "protocolId": "layerzero-v2",
+   "sourcePath": "contracts/uln/readlib/ReadLibBase.sol",
+   "file": "ReadLibBase.sol",
+   "reportId": "lz-zellic-lzread-2024",
+   "citation": {
+    "documentSha256": "6081b97f3df5540892a0bf0567a444241e7690f7a00c0c6e8c31c88a9b45e0e4",
+    "locator": "page:9;section:2.3. Scope",
+    "page": 9,
+    "quote": "messagelib/contracts/uln/readlib/ReadLibBase.sol",
+    "quoteSha256": "e302e9034aaec5241557ff3a1c53df74e4328cb3c765d821bc37cfd5c3b41349",
+    "section": "2.3. Scope"
+   },
+   "basis": "scope-list",
+   "pathBasis": "exact-path",
+   "contractIds": [
+    "layerzero-v2-read-lib1002"
+   ],
+   "contracts": [
+    "ReadLibBase"
+   ],
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for Paladin's lzRead diff review. Zellic's LZ Read assessment lists messagelib/contracts/uln/readlib/ReadLibBase.sol in its Scope (page 9) at revisions e88bb176 and 56cc7e7e of the private LayerZero-Labs/monorepo repository; GitHub answers 404 for it, so the deployed file could not be compared with the reviewed file: Audit found, code not confirmed."
   }
  ],
  "creditRulings": [
@@ -1438,6 +1599,68 @@
    "ruling": "weak",
    "reason": "earlier-version",
    "note": "The report reviewed the OpenZeppelin v2.0 predecessor of this file; the deployed 4.9 code differs."
+  },
+  {
+   "protocolId": "layerzero-v2",
+   "documentSha256": "40be3b9dc80e5bc3a342047ed4cbb206c207bece4790b2c7d8aee872fcb0e9eb",
+   "sourcePath": "contracts/uln/readlib/ReadLib1002.sol",
+   "contractIds": [
+    "layerzero-v2-read-lib1002"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Paladin's lzRead Differential Audit is a diff review: its Scope (page 5) is 'All files under packages/layerzero-v2/evm/ compared between 80d5418 and main', and its Summary is a 'Security review of code differences'. A diff-only review does not credit the whole file as same code; the full-scope review that names it is Zellic's LZ Read assessment (October 2024, scope page 9) of the private LayerZero-Labs/monorepo."
+  },
+  {
+   "protocolId": "layerzero-v2",
+   "documentSha256": "40be3b9dc80e5bc3a342047ed4cbb206c207bece4790b2c7d8aee872fcb0e9eb",
+   "sourcePath": "contracts/uln/readlib/ReadLibBase.sol",
+   "contractIds": [
+    "layerzero-v2-read-lib1002"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Paladin's lzRead Differential Audit is a diff review: its Scope (page 5) is 'All files under packages/layerzero-v2/evm/ compared between 80d5418 and main', and its Summary is a 'Security review of code differences'. A diff-only review does not credit the whole file as same code; the full-scope review that names it is Zellic's LZ Read assessment (October 2024, scope page 9) of the private LayerZero-Labs/monorepo."
+  },
+  {
+   "protocolId": "layerzero-v2",
+   "documentSha256": "54ad4e4b6b1e5a330bf4c017c9b1b86393364225e076f55fb5c746ec4005b454",
+   "sourcePath": "contracts/uln/dvn/DVN.sol",
+   "contractIds": [
+    "layerzero-v2-dvn-read-capable"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the full-scope review covered packages/layerzero-v2/evm/messagelib/contracts/uln/dvn/DVN.sol at 2d4d177d; the deployed file is a later version (21 normalized statements differ) descending from it."
+  },
+  {
+   "protocolId": "layerzero-v2",
+   "documentSha256": "40be3b9dc80e5bc3a342047ed4cbb206c207bece4790b2c7d8aee872fcb0e9eb",
+   "sourcePath": "contracts/uln/dvn/DVN.sol",
+   "contractIds": [
+    "layerzero-v2-dvn-read-capable"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Paladin's lzRead Differential Audit is a diff review: its Scope (page 5) is 'All files under packages/layerzero-v2/evm/ compared between 80d5418 and main', and its Summary is a 'Security review of code differences'. A diff-only review does not credit the whole file as same code; the file falls back to Zellic's EndpointV2 assessment, whose Scope (page 9) lists it at 2d4d177d."
+  },
+  {
+   "protocolId": "layerzero-v2",
+   "documentSha256": "54ad4e4b6b1e5a330bf4c017c9b1b86393364225e076f55fb5c746ec4005b454",
+   "sourcePath": "contracts/uln/dvn/MultiSig.sol",
+   "contractIds": [
+    "layerzero-v2-dvn-read-capable"
+   ],
+   "ruling": "weak",
+   "reason": "earlier-version",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the full-scope review covered packages/layerzero-v2/evm/messagelib/contracts/uln/dvn/MultiSig.sol at 2d4d177d; the deployed file is a later version (59 normalized statements differ) descending from it."
+  },
+  {
+   "protocolId": "layerzero-v2",
+   "documentSha256": "40be3b9dc80e5bc3a342047ed4cbb206c207bece4790b2c7d8aee872fcb0e9eb",
+   "sourcePath": "contracts/uln/dvn/MultiSig.sol",
+   "contractIds": [
+    "layerzero-v2-dvn-read-capable"
+   ],
+   "ruling": "withdrawn",
+   "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Paladin's lzRead Differential Audit is a diff review: its Scope (page 5) is 'All files under packages/layerzero-v2/evm/ compared between 80d5418 and main', and its Summary is a 'Security review of code differences'. A diff-only review does not credit the whole file as same code; the file falls back to Zellic's EndpointV2 assessment, whose Scope (page 9) lists it at 2d4d177d."
   }
  ]
 }

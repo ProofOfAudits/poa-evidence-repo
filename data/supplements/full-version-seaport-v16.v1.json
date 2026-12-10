@@ -64,7 +64,7 @@
           "changed": 19
         }
       },
-      "note": "Seaport 1.6 changed the file after the v1.2 contest; the normalized statements differ."
+      "note": "Seaport 1.6 changed the file after the v1.2 contest; the normalized statements differ. Rule 2 (earlier version needs descent, owner-approved 2026-12-09): the deployed Seaport 1.6 file is not in the history of ProjectOpenSea/seaport (searched at contracts/lib, src/lib and src/core/lib); its code is in the separate repository ProjectOpenSea/seaport-core at 7ca0a993, whose history starts with 'move to src folder' (2023-05-12) and does not contain the reviewed commit 5de7302b (GitHub answers 404 for it there), so the deployed version cannot be shown to descend from the reviewed commit. Audit found, code not confirmed."
     },
     {
       "protocolId": "seaport-v16",
@@ -100,7 +100,7 @@
           "changed": 106
         }
       },
-      "note": "Seaport 1.6 rewrote the guard (transient storage support) after the v1.2 contest; the normalized statements differ."
+      "note": "Seaport 1.6 rewrote the guard (transient storage support) after the v1.2 contest; the normalized statements differ. Rule 2 (earlier version needs descent, owner-approved 2026-12-09): the deployed Seaport 1.6 file is not in the history of ProjectOpenSea/seaport (searched at contracts/lib, src/lib and src/core/lib); its code is in the separate repository ProjectOpenSea/seaport-core at 1a0a4758, whose history starts with 'move to src folder' (2023-05-12) and does not contain the reviewed commit 5de7302b (GitHub answers 404 for it there), so the deployed version cannot be shown to descend from the reviewed commit. Audit found, code not confirmed."
     },
     {
       "protocolId": "seaport-v16",
@@ -172,51 +172,8 @@
           "changed": 1
         }
       },
-      "note": "The deployed file is the Seaport 1.1 source (identical to tag 1.1, 821a049c). It differs from the reviewed v1.2 file by one statement: the reviewed file reverts with InvalidERC721TransferAmount(item.amount), the deployed one with InvalidERC721TransferAmount(). The contest assumed only Seaport v1.2 as a channel."
+      "note": "The deployed file is the Seaport 1.1 source (identical to tag 1.1, 821a049c). It differs from the reviewed v1.2 file by one statement: the reviewed file reverts with InvalidERC721TransferAmount(item.amount), the deployed one with InvalidERC721TransferAmount(). The contest assumed only Seaport v1.2 as a channel. Rule 2 (earlier version needs descent, owner-approved 2026-12-09): the deployed file's code is found in ProjectOpenSea/seaport at 53826635, which does not descend from the reviewed commit 5de7302b (GitHub compare: behind), and no ancestor of it holds the reviewed file, so the deployed version cannot be shown to be a later version of the reviewed code. Audit found, code not confirmed."
     }
   ],
-  "creditRulings": [
-    {
-      "protocolId": "seaport-v16",
-      "documentSha256": "ff812e4e9b291af250863b98745fb47c2d29838ec2c3ecf014af5f25680bf80e",
-      "sourcePath": "src/lib/Consideration.sol",
-      "contractIds": [
-        "seaport-v16"
-      ],
-      "contracts": [
-        "Consideration"
-      ],
-      "ruling": "weak",
-      "reason": "earlier-version",
-      "note": "The deployed file differs from the file at the contest's reviewed commit 5de7302b (19 normalized statements)."
-    },
-    {
-      "protocolId": "seaport-v16",
-      "documentSha256": "ff812e4e9b291af250863b98745fb47c2d29838ec2c3ecf014af5f25680bf80e",
-      "sourcePath": "src/lib/ReentrancyGuard.sol",
-      "contractIds": [
-        "seaport-v16"
-      ],
-      "contracts": [
-        "ReentrancyGuard"
-      ],
-      "ruling": "weak",
-      "reason": "earlier-version",
-      "note": "The deployed file differs from the file at the contest's reviewed commit 5de7302b (106 normalized statements)."
-    },
-    {
-      "protocolId": "seaport-v16",
-      "documentSha256": "ff812e4e9b291af250863b98745fb47c2d29838ec2c3ecf014af5f25680bf80e",
-      "sourcePath": "contracts/conduit/Conduit.sol",
-      "contractIds": [
-        "seaport-conduit"
-      ],
-      "contracts": [
-        "Conduit"
-      ],
-      "ruling": "weak",
-      "reason": "earlier-version",
-      "note": "The deployed file differs from the file at the contest's reviewed commit 5de7302b (1 normalized statements)."
-    }
-  ]
+  "creditRulings": []
 }

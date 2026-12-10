@@ -79,6 +79,69 @@
       "reviewedVersion": "v5.6.0-rc.1 at commit 68e4095 (diff audit from v5.4.0)",
       "textKind": "pdftotext",
       "textExtractor": "pypdf"
+    },
+    {
+      "id": "fv-circle-cctp-v2-chainsecurity-cctp-v1-2022",
+      "protocolId": "circle-cctp-v2",
+      "firm": "ChainSecurity",
+      "title": "Code Assessment of the Circle EVM Bridge (CCTP V1) Smart Contracts",
+      "dateLabel": "2022-12-06 · report date",
+      "url": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/CCTP/ChainSecurity_Circle_Circle_EVM_Bridge_audit.pdf",
+      "sha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+      "reviewedCommit": "40111601620071988e94e39274c8f48d6f406d6d",
+      "candidatePath": "/evidence/supplements/candidates/circle-cctp-v2-fv-circle-cctp-v2-chainsecurity-cctp-v1-2022.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "reviewedVersion": null,
+      "textKind": "pdftotext",
+      "textExtractor": "pypdf 7.3.1 page text",
+      "citedCommits": [
+        {
+          "sha": "40111601620071988e94e39274c8f48d6f406d6d",
+          "repo": "circlefin/evm-cctp-contracts",
+          "citation": {
+            "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+            "locator": "page:5;section:2.1 Scope",
+            "page": 5,
+            "quote": "3 06 Dec 2022 40111601620071988e94e39274c8f48d6f406d6d Version 3",
+            "quoteSha256": "f685a5b982931f3d1fa545679a3f00c732877815babcb4b0c23c96a3cc5e1216",
+            "section": "2.1 Scope"
+          }
+        }
+      ],
+      "note": "Added in review 2026-12-10 g4 as the full-scope review that the CCTP V2 assessment calls the 'previously audited commit' (rule 1). The scope table lists three versions; the last, 40111601 (6 Dec 2022), is public in circlefin/evm-cctp-contracts and is recorded."
+    },
+    {
+      "id": "fv-circle-cctp-v2-oz-v5-0",
+      "protocolId": "circle-cctp-v2",
+      "firm": "OpenZeppelin",
+      "title": "Contracts 5.0 Release Audit",
+      "dateLabel": "3 October 2023 · report date",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/49b5ab9509722e9f60e2ca27d36db73c104b431d/audits/2023-10-v5.0.pdf",
+      "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "reviewedCommit": null,
+      "candidatePath": "/evidence/supplements/candidates/ext-oz-v5-0.json",
+      "gates": {
+        "G0": "passed",
+        "G1": "passed",
+        "G2": "blocked",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "reviewedVersion": "OpenZeppelin Contracts audit, Scope Phase 1 (5.0 to 4.9 changes) at 99a4cfc (diff from v4.9.0); Scope Phase 1 at 99a4cfc; Scope Phase 2 at 8fff875; Scope Phase 3 (5.0 to 4.9 changes) at b027c35 (diff from v4.9.0); Scope Phase 3 at b027c35; Scope Phase 4 (5.0 to 4.9 changes) at b5a3e69 (diff from v4.9.0); Scope Phase 4 at b5a3e69; Scope Phase 5 (5.0 to 4.9 changes) at adbb8c9 (diff from v4.9.0); Scope Phase 5 at adbb8c9"
     }
   ],
   "bindings": [
@@ -686,7 +749,488 @@
         }
       },
       "note": "The OpenZeppelin Contracts v5.6 audit (diff audit, v5.4.0 to v5.6.0-rc.1 at commit 68e4095) lists this file under contracts/proxy. The deployed file is byte-identical to the file at 68e4095c1de9."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "sourcePath": "src/roles/Attestable.sol",
+      "file": "src/",
+      "reportId": "fv-circle-cctp-v2-chainsecurity-cctp-v1-2022",
+      "citation": {
+        "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+        "locator": "page:5;section:2.1 Scope",
+        "page": 5,
+        "quote": "The smart contracts inside src folder were in the scope of this code assessment.",
+        "quoteSha256": "033f6a5957e620a8fc4bc745874bec42e1caf5aa80d182166ef5d9c68571d7d6",
+        "section": "2.1 Scope"
+      },
+      "basis": "scope-folder",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation"
+      ],
+      "contracts": [
+        "Attestable"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "40111601620071988e94e39274c8f48d6f406d6d",
+        "repo": "circlefin/evm-cctp-contracts",
+        "repoPath": "src/roles/Attestable.sol",
+        "deployedSha256": "2e97e082a853d86cbd6796136b8ade2f383a2245acb41dcade4b04c9a54f6c65",
+        "reviewedSha256": "233fbea612350112de6f1e9b2657a037122cb9134b1d5c39568c076050cd7396",
+        "changedLines": 122,
+        "statements": {
+          "state": "differs",
+          "changed": 30
+        }
+      },
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. ChainSecurity's CCTP V1 assessment (Circle EVM Bridge, December 2022) put the smart contracts inside the src folder in scope (2.1 Scope, page 5) at 40111601. The deployed file differs from the file at 40111601 (30 normalized statements differ); its version (6c405f1f) descends from 40111601."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "sourcePath": "src/roles/Ownable.sol",
+      "file": "src/",
+      "reportId": "fv-circle-cctp-v2-chainsecurity-cctp-v1-2022",
+      "citation": {
+        "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+        "locator": "page:5;section:2.1 Scope",
+        "page": 5,
+        "quote": "The smart contracts inside src folder were in the scope of this code assessment.",
+        "quoteSha256": "033f6a5957e620a8fc4bc745874bec42e1caf5aa80d182166ef5d9c68571d7d6",
+        "section": "2.1 Scope"
+      },
+      "basis": "scope-folder",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation",
+        "cctp-token-messenger-v2-implementation",
+        "cctp-token-minter-v2"
+      ],
+      "contracts": [
+        "Ownable"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "40111601620071988e94e39274c8f48d6f406d6d",
+        "repo": "circlefin/evm-cctp-contracts",
+        "repoPath": "src/roles/Ownable.sol",
+        "deployedSha256": "360bb6855548425902964527a04dfab8e1c87b3722c0241296bc6aa4c86226a6",
+        "reviewedSha256": "ad4590faa19d4888560317ef1bcbf18d4454d5c82aac6f32e624b1049d9edfe4",
+        "changedLines": 21,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. ChainSecurity's CCTP V1 assessment (Circle EVM Bridge, December 2022) put the smart contracts inside the src folder in scope (2.1 Scope, page 5) at 40111601. The deployed file has the same code as the file at 40111601 (same code)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "sourcePath": "src/roles/Ownable2Step.sol",
+      "file": "src/",
+      "reportId": "fv-circle-cctp-v2-chainsecurity-cctp-v1-2022",
+      "citation": {
+        "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+        "locator": "page:5;section:2.1 Scope",
+        "page": 5,
+        "quote": "The smart contracts inside src folder were in the scope of this code assessment.",
+        "quoteSha256": "033f6a5957e620a8fc4bc745874bec42e1caf5aa80d182166ef5d9c68571d7d6",
+        "section": "2.1 Scope"
+      },
+      "basis": "scope-folder",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation",
+        "cctp-token-messenger-v2-implementation",
+        "cctp-token-minter-v2"
+      ],
+      "contracts": [
+        "Ownable2Step"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "40111601620071988e94e39274c8f48d6f406d6d",
+        "repo": "circlefin/evm-cctp-contracts",
+        "repoPath": "src/roles/Ownable2Step.sol",
+        "deployedSha256": "c93fbe6d3e97a6eceb4c90d59b091718e65d20e94eadf4dabd00cd031b6703f8",
+        "reviewedSha256": "08d129112abe6d2ca821845511db5ce9a950a1f5e965b98bdf9ad76da1d809cc",
+        "changedLines": 21,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. ChainSecurity's CCTP V1 assessment (Circle EVM Bridge, December 2022) put the smart contracts inside the src folder in scope (2.1 Scope, page 5) at 40111601. The deployed file has the same code as the file at 40111601 (same code)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "sourcePath": "src/roles/Pausable.sol",
+      "file": "src/",
+      "reportId": "fv-circle-cctp-v2-chainsecurity-cctp-v1-2022",
+      "citation": {
+        "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+        "locator": "page:5;section:2.1 Scope",
+        "page": 5,
+        "quote": "The smart contracts inside src folder were in the scope of this code assessment.",
+        "quoteSha256": "033f6a5957e620a8fc4bc745874bec42e1caf5aa80d182166ef5d9c68571d7d6",
+        "section": "2.1 Scope"
+      },
+      "basis": "scope-folder",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation",
+        "cctp-token-minter-v2"
+      ],
+      "contracts": [
+        "Pausable"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "40111601620071988e94e39274c8f48d6f406d6d",
+        "repo": "circlefin/evm-cctp-contracts",
+        "repoPath": "src/roles/Pausable.sol",
+        "deployedSha256": "01304cbe1eb52c1568b68fc9fdc427e3b82fa7a4d85df418e3a187225759cbe8",
+        "reviewedSha256": "e8930849275dc60ff7fead0d453af6fa18f67aa8b8d00d73298dae6bc867e1b3",
+        "changedLines": 40,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. ChainSecurity's CCTP V1 assessment (Circle EVM Bridge, December 2022) put the smart contracts inside the src folder in scope (2.1 Scope, page 5) at 40111601. The deployed file differs from the file at 40111601 (3 normalized statements differ); its version (40a2e35a) descends from 40111601."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "sourcePath": "src/roles/Rescuable.sol",
+      "file": "src/",
+      "reportId": "fv-circle-cctp-v2-chainsecurity-cctp-v1-2022",
+      "citation": {
+        "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+        "locator": "page:5;section:2.1 Scope",
+        "page": 5,
+        "quote": "The smart contracts inside src folder were in the scope of this code assessment.",
+        "quoteSha256": "033f6a5957e620a8fc4bc745874bec42e1caf5aa80d182166ef5d9c68571d7d6",
+        "section": "2.1 Scope"
+      },
+      "basis": "scope-folder",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation",
+        "cctp-token-messenger-v2-implementation",
+        "cctp-token-minter-v2"
+      ],
+      "contracts": [
+        "Rescuable"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "40111601620071988e94e39274c8f48d6f406d6d",
+        "repo": "circlefin/evm-cctp-contracts",
+        "repoPath": "src/roles/Rescuable.sol",
+        "deployedSha256": "4efbae25b7485ceb8e59192335632736e24f5a0304edef44f33a02b39db3e350",
+        "reviewedSha256": "c8c7c4a18a32dfa6b0dd61ecb33e8e2c0e1950ebf7d646ee423ebb56075ca27c",
+        "changedLines": 40,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. ChainSecurity's CCTP V1 assessment (Circle EVM Bridge, December 2022) put the smart contracts inside the src folder in scope (2.1 Scope, page 5) at 40111601. The deployed file differs from the file at 40111601 (3 normalized statements differ); its version (40a2e35a) descends from 40111601."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "sourcePath": "src/roles/TokenController.sol",
+      "file": "src/",
+      "reportId": "fv-circle-cctp-v2-chainsecurity-cctp-v1-2022",
+      "citation": {
+        "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+        "locator": "page:5;section:2.1 Scope",
+        "page": 5,
+        "quote": "The smart contracts inside src folder were in the scope of this code assessment.",
+        "quoteSha256": "033f6a5957e620a8fc4bc745874bec42e1caf5aa80d182166ef5d9c68571d7d6",
+        "section": "2.1 Scope"
+      },
+      "basis": "scope-folder",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "cctp-token-minter-v2"
+      ],
+      "contracts": [
+        "TokenController"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "40111601620071988e94e39274c8f48d6f406d6d",
+        "repo": "circlefin/evm-cctp-contracts",
+        "repoPath": "src/roles/TokenController.sol",
+        "deployedSha256": "452ac158a26fcf170b5b7ff2fed2f75e4bb33116ffabe3cc1189599dd9c36dc9",
+        "reviewedSha256": "f7d24c94352427518d796ac41a08dc12400bb2a98e0fa7c4333755b00797442e",
+        "changedLines": 41,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. ChainSecurity's CCTP V1 assessment (Circle EVM Bridge, December 2022) put the smart contracts inside the src folder in scope (2.1 Scope, page 5) at 40111601. The deployed file has the same code as the file at 40111601 (same code)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "sourcePath": "src/TokenMinter.sol",
+      "file": "src/",
+      "reportId": "fv-circle-cctp-v2-chainsecurity-cctp-v1-2022",
+      "citation": {
+        "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+        "locator": "page:5;section:2.1 Scope",
+        "page": 5,
+        "quote": "The smart contracts inside src folder were in the scope of this code assessment.",
+        "quoteSha256": "033f6a5957e620a8fc4bc745874bec42e1caf5aa80d182166ef5d9c68571d7d6",
+        "section": "2.1 Scope"
+      },
+      "basis": "scope-folder",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "cctp-token-minter-v2"
+      ],
+      "contracts": [
+        "TokenMinter"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "40111601620071988e94e39274c8f48d6f406d6d",
+        "repo": "circlefin/evm-cctp-contracts",
+        "repoPath": "src/TokenMinter.sol",
+        "deployedSha256": "bbf0fbe9d585ec80b89943a0546f1c0d696f8afeec525f04098d064089e672ce",
+        "reviewedSha256": "132203a87a0868b30a3a2b45f1455eb9130904e350a7954736435d7a019aa5a1",
+        "changedLines": 21,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. ChainSecurity's CCTP V1 assessment (Circle EVM Bridge, December 2022) put the smart contracts inside the src folder in scope (2.1 Scope, page 5) at 40111601. The deployed file has the same code as the file at 40111601 (same code)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "sourcePath": "node_modules/@openzeppelin/contracts/proxy/Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "fv-circle-cctp-v2-oz-v5-0",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope Phase 2",
+        "page": 7,
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861",
+        "section": "Scope Phase 2"
+      },
+      "basis": "scope-list",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "cctp-fee-manager",
+        "cctp-token-messenger-with-fees"
+      ],
+      "contracts": [
+        "Proxy"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "fa8aae37b2939371fcbce48b814c0d5c7e57e3e267f348459f29941937746c98",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 27,
+        "statements": {
+          "state": "differs",
+          "changed": 9
+        }
+      },
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. The OpenZeppelin Contracts 5.0 audit lists Proxy.sol in Phase 2 (page 7) at 8fff875; Contracts 5.1 reviewed only changes to other files, and 5.3 and 5.6 are diff audits. The deployed file differs from the file at 8fff8755 (9 normalized statements differ); its version (8631702b) descends from 8fff8755 (the reviewed file is held unchanged by the main-line ancestor 00cbf5a2)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "sourcePath": "node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+      "file": "UUPSUpgradeable.sol",
+      "reportId": "fv-circle-cctp-v2-oz-v5-0",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope Phase 2",
+        "page": 7,
+        "quote": "UUPSUpgradeable.sol",
+        "quoteSha256": "ac8af97fe7a49b6d2dbb9860db761eb38dd17cfd879d6c5271a351ec17f521d6",
+        "section": "Scope Phase 2"
+      },
+      "basis": "scope-list",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "cctp-fee-manager-implementation",
+        "cctp-token-messenger-with-fees-implementation"
+      ],
+      "contracts": [
+        "UUPSUpgradeable"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/utils/UUPSUpgradeable.sol",
+        "deployedSha256": "b5af3bfd79a32c6da2d09b0be38d9b63dcd0d159a1a4a0198431fd00acc1fd52",
+        "reviewedSha256": "62e4f6c4b206e8351d99667342e5854f9998bd531a3fcc242798268d0e8c9295",
+        "changedLines": 62,
+        "statements": {
+          "state": "differs",
+          "changed": 22
+        }
+      },
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): full-scope fallback for a diff-only review. The OpenZeppelin Contracts 5.0 audit lists UUPSUpgradeable.sol in Phase 2 (page 7) at 8fff875; Contracts 5.1 reviewed only changes to other files, and 5.3 and 5.6 are diff audits. The deployed file differs from the file at 8fff8755 (22 normalized statements differ). Rule 2 (earlier version needs descent, owner-approved 2026-12-09): its version (8631702b) does not descend from 8fff8755 and no ancestor of it holds the reviewed file, so it cannot be shown to be a later version of the reviewed code: Audit found, code not confirmed."
     }
   ],
-  "creditRulings": []
+  "creditRulings": [
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+      "sourcePath": "src/roles/Attestable.sol",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the full-scope review covered src/roles/Attestable.sol at 40111601; the deployed file is a later version (30 normalized statements differ) descending from it."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "6fe58bd8970eafc17d3ccd21a098372de250a42714ff8fcbf33fdc84f2164b56",
+      "sourcePath": "src/roles/Attestable.sol",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation"
+      ],
+      "ruling": "withdrawn",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the CCTP V2 assessment's scope list (2.1 Scope, page 5) marks Attestable.sol '(only diff with previously audited commit)'. A diff-only review does not credit the whole file as same code; the file falls back to the CCTP V1 assessment (src folder at 40111601)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "6fe58bd8970eafc17d3ccd21a098372de250a42714ff8fcbf33fdc84f2164b56",
+      "sourcePath": "src/roles/Ownable.sol",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation",
+        "cctp-token-messenger-v2-implementation",
+        "cctp-token-minter-v2"
+      ],
+      "ruling": "withdrawn",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the CCTP V2 assessment's scope list (2.1 Scope, page 5) marks Ownable.sol '(only diff with previously audited commit)'. A diff-only review does not credit the whole file as same code; the file falls back to the CCTP V1 assessment (src folder at 40111601)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "6fe58bd8970eafc17d3ccd21a098372de250a42714ff8fcbf33fdc84f2164b56",
+      "sourcePath": "src/roles/Ownable2Step.sol",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation",
+        "cctp-token-messenger-v2-implementation",
+        "cctp-token-minter-v2"
+      ],
+      "ruling": "withdrawn",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the CCTP V2 assessment's scope list (2.1 Scope, page 5) marks Ownable2Step.sol '(only diff with previously audited commit)'. A diff-only review does not credit the whole file as same code; the file falls back to the CCTP V1 assessment (src folder at 40111601)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+      "sourcePath": "src/roles/Pausable.sol",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation",
+        "cctp-token-minter-v2"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the full-scope review covered src/roles/Pausable.sol at 40111601; the deployed file is a later version (3 normalized statements differ) descending from it."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "6fe58bd8970eafc17d3ccd21a098372de250a42714ff8fcbf33fdc84f2164b56",
+      "sourcePath": "src/roles/Pausable.sol",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation",
+        "cctp-token-minter-v2"
+      ],
+      "ruling": "withdrawn",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the CCTP V2 assessment's scope list (2.1 Scope, page 5) marks Pausable.sol '(only diff with previously audited commit)'. A diff-only review does not credit the whole file as same code; the file falls back to the CCTP V1 assessment (src folder at 40111601)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "93ca61efe889e2e78cbd565041c6de0ff08780d309129bc3ec51af8b67009b94",
+      "sourcePath": "src/roles/Rescuable.sol",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation",
+        "cctp-token-messenger-v2-implementation",
+        "cctp-token-minter-v2"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the full-scope review covered src/roles/Rescuable.sol at 40111601; the deployed file is a later version (3 normalized statements differ) descending from it."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "6fe58bd8970eafc17d3ccd21a098372de250a42714ff8fcbf33fdc84f2164b56",
+      "sourcePath": "src/roles/Rescuable.sol",
+      "contractIds": [
+        "cctp-message-transmitter-v2-implementation",
+        "cctp-token-messenger-v2-implementation",
+        "cctp-token-minter-v2"
+      ],
+      "ruling": "withdrawn",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the CCTP V2 assessment's scope list (2.1 Scope, page 5) marks Rescuable.sol '(only diff with previously audited commit)'. A diff-only review does not credit the whole file as same code; the file falls back to the CCTP V1 assessment (src folder at 40111601)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "6fe58bd8970eafc17d3ccd21a098372de250a42714ff8fcbf33fdc84f2164b56",
+      "sourcePath": "src/roles/TokenController.sol",
+      "contractIds": [
+        "cctp-token-minter-v2"
+      ],
+      "ruling": "withdrawn",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the CCTP V2 assessment's scope list (2.1 Scope, page 5) marks TokenController.sol '(only diff with previously audited commit)'. A diff-only review does not credit the whole file as same code; the file falls back to the CCTP V1 assessment (src folder at 40111601)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "6fe58bd8970eafc17d3ccd21a098372de250a42714ff8fcbf33fdc84f2164b56",
+      "sourcePath": "src/TokenMinter.sol",
+      "contractIds": [
+        "cctp-token-minter-v2"
+      ],
+      "ruling": "withdrawn",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the CCTP V2 assessment's scope list (2.1 Scope, page 5) marks TokenMinter.sol '(only diff with previously audited commit)'. A diff-only review does not credit the whole file as same code; the file falls back to the CCTP V1 assessment (src folder at 40111601)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "cctp-fee-manager",
+        "cctp-token-messenger-with-fees"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): the full-scope review covered contracts/proxy/Proxy.sol at 8fff8755; the deployed file is a later version (9 normalized statements differ) descending from it."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "15249a5439c42a2e4805d742bbc462a61ddfe579c6dbf18abb4f543505f8e80b",
+      "sourcePath": "node_modules/@openzeppelin/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "cctp-fee-manager",
+        "cctp-token-messenger-with-fees"
+      ],
+      "ruling": "withdrawn",
+      "note": "Rule 6 (library diff audits, owner-approved 2026-12-09): the OpenZeppelin Contracts v5.6 audit is 'a diff audit of the OpenZeppelin Contracts library between release v5.4.0 at commit c64a1ed' and v5.6.0-rc.1 (Scope, page 5). A library diff audit follows rule 1 and does not credit the whole file; the file falls back to the Contracts 5.0 audit, Phase 2 (8fff875)."
+    },
+    {
+      "protocolId": "circle-cctp-v2",
+      "documentSha256": "15249a5439c42a2e4805d742bbc462a61ddfe579c6dbf18abb4f543505f8e80b",
+      "sourcePath": "node_modules/@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+      "contractIds": [
+        "cctp-fee-manager-implementation",
+        "cctp-token-messenger-with-fees-implementation"
+      ],
+      "ruling": "withdrawn",
+      "note": "Rule 6 (library diff audits, owner-approved 2026-12-09): the OpenZeppelin Contracts v5.6 audit is 'a diff audit of the OpenZeppelin Contracts library between release v5.4.0 at commit c64a1ed' and v5.6.0-rc.1 (Scope, page 5). A library diff audit follows rule 1 and does not credit the whole file; the file falls back to the Contracts 5.0 audit, Phase 2 (8fff875)."
+    }
+  ]
 }

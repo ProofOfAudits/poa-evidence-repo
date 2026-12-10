@@ -1,0 +1,43 @@
+import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { it } from "vitest";
+import { buildStatusMap, explorerSummaries } from "@/app/explorer/functions/statusMap";
+import { evidenceGroup } from "@/components/explorer/functions/statusTypes";
+import { functionEvidence, loadCatalogs } from "@/lib/site/evidence/callEvidence";
+
+const FOCUS = (process.env.ZZ_FOCUS ?? "").split(",");
+
+it("dump", () => {
+  const out = process.env.ZZ_OUT!;
+  const hashes: Record<string, string> = {};
+  const focus: Record<string, unknown[]> = {};
+  for (const cat of loadCatalogs()) {
+    const map = buildStatusMap(cat.id);
+    hashes[cat.id] = createHash("sha256").update(JSON.stringify(map)).digest("hex");
+    if (!FOCUS.includes(cat.id)) continue;
+    focus[cat.id] = cat.functions.map((f) => {
+      const entry = map!.functions[f.id];
+      const ev = functionEvidence(cat.id, f.id)!;
+      return {
+        id: f.id,
+        contractId: f.contractId,
+        signature: (f as { signature?: string }).signature ?? null,
+        sourcePath: ev.sourcePath,
+        group: evidenceGroup(entry),
+        note: ev.note,
+        sources: ev.sources.map((s) =>
+          s.kind !== "scope"
+            ? { kind: s.kind, firm: s.report.firm, title: s.report.title, sha: s.report.sha256 }
+            : {
+                kind: s.kind, origin: s.origin, basis: s.basis, effect: s.effect ?? null, firm: s.report.firm, title: s.report.title, sha: s.report.sha256,
+                rc: s.report.reviewedCommit, file: s.file, page: s.citation?.page ?? null, quote: s.citation?.quote ?? null,
+                weak: s.weak?.reason ?? null, cm: s.codeMatch?.state ?? null, st: s.codeMatch?.statements?.state ?? null,
+                repo: s.codeMatch?.repo ?? null, commit: s.codeMatch?.reviewedCommit ?? null, rp: s.codeMatch?.repoPath ?? null, chg: s.codeMatch?.statements?.changed ?? null,
+              },
+        ),
+      };
+    });
+  }
+  const sums = explorerSummaries().protocols.filter((p) => FOCUS.includes(p.id)).map((p) => ({ id: p.id, groups: p.groups }));
+  writeFileSync(out, JSON.stringify({ hashes, focus, sums }, null, 1));
+}, 1_700_000);
