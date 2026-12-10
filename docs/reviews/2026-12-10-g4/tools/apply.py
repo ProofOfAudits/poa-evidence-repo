@@ -374,14 +374,22 @@ def layerzero_v2():
     pid = "layerzero-v2"
     d = doc("full-version-layerzero-v2.v1.json")
     pal = next(r for r in d["reports"] if r["id"] == "lz-paladin-lzread-diff")
+    zep = next(r for r in d["reports"] if r["id"] == "lz-zellic-endpointv2")
     for b in [b for b in d["bindings"] if b["reportId"] == pal["id"]]:
         sp = b["sourcePath"]
-        other = "Zellic's EndpointV2 assessment (scope list page 9, same code at 2d4d177d) still covers the whole file" if sp.endswith(("DVN.sol", "MultiSig.sol")) else \
+        dvn = sp.endswith(("DVN.sol", "MultiSig.sol"))
+        other = "the file falls back to Zellic's EndpointV2 assessment, whose Scope (page 9) lists it at 2d4d177d" if dvn else \
                 "the full-scope review that names it is Zellic's LZ Read assessment (October 2024, scope page 9) of the private LayerZero-Labs/monorepo"
+        st = "code not confirmed (Zellic LZ Read, private monorepo commit)"
+        if dvn:
+            zb = next(x for x in d["bindings"] if x["reportId"] == zep["id"] and x["sourcePath"] == sp)
+            st = full_scope_rebind(d, pid, b, zep, copy.deepcopy(zb["citation"]), zb["file"], zb["basis"], zb["codeMatch"]["repo"], zb["codeMatch"]["reviewedCommit"],
+                                   zb["codeMatch"]["repoPath"], f"Zellic's EndpointV2 assessment lists {zb['citation']['quote']} in its Scope (page 9); its final review covered all changes up to 2d4d177d.")
+            st += " (Zellic EndpointV2, 2d4d177d)"
         withdraw(d, pid, pal["sha256"], sp, b.get("contractIds"),
                  f"{RULE[1]}: Paladin's lzRead Differential Audit is a diff review: its Scope (page 5) is 'All files under packages/layerzero-v2/evm/ compared between 80d5418 and main', "
                  f"and its Summary is a 'Security review of code differences'. A diff-only review does not credit the whole file as same code; {other}.",
-                 1, "same code (Paladin lzRead diff) -> " + ("same code (Zellic EndpointV2)" if sp.endswith(("DVN.sol", "MultiSig.sol")) else "code not confirmed (Zellic LZ Read, private monorepo commit)"))
+                 1, "same code (Paladin lzRead diff) -> " + st)
     # Full-scope fallback for the two read-library files.
     zsha = "6081b97f3df5540892a0bf0567a444241e7690f7a00c0c6e8c31c88a9b45e0e4"
     ccit = cit(zsha, 9, "Versions monorepo: e88bb176ead2f631dcab411bc631212389deb294 monorepo: 56cc7e7ecbc5beb469d6b494e0c5e44de348e5ab", "2.3. Scope")
@@ -518,6 +526,152 @@ def circle_cctp_v2():
                  f"{RULE[6]}: the OpenZeppelin Contracts v5.6 audit is 'a diff audit of the OpenZeppelin Contracts library between release v5.4.0 at commit c64a1ed' and v5.6.0-rc.1 "
                  "(Scope, page 5). A library diff audit follows rule 1 and does not credit the whole file; the file falls back to the Contracts 5.0 audit, Phase 2 (8fff875).",
                  6, f"same code (OZ 5.6 diff) -> {st} (OZ 5.0 Phase 2)")
+
+
+# ============================================================================================== usdt0
+def usdt0():
+    pid = "usdt0"
+    d = doc("full-version-usdt0.v1.json")
+    # Rule 3: Hexens cites finding contexts; its Scope (page 5) names pull request #934, which adds every one of these files.
+    hx = next(r for r in d["reports"] if r["id"] == "fv-usdt0-hexens")
+    hscope = next(b for b in d["bindings"] if b["reportId"] == hx["id"] and b["basis"] == "scope-folder")
+    for b in d["bindings"]:
+        if b["reportId"] == hx["id"] and b is not hscope:
+            recite(pid, b, copy.deepcopy(hscope["citation"]), hscope["file"],
+                   "the report's Scope (page 5) names LayerZero-Labs/devtools pull request #934 (fixes at b509b39f); the pull request adds this file whole "
+                   "(GitHub pull request files: status 'added'), so the review of the pull request covers the whole file.")
+    # Rule 4: Ackee's 'with all imports (recursively)' covers only the files the listed contracts import directly at eb93dbb.
+    ak = next(r for r in d["reports"] if r["id"] == "fv-usdt0-safe-ackee-1-4-0")
+    q = ("The audit has been performed on the commit eb93dbb, and the scope was the following contracts with all imports (recursively): • SafeL2.sol • proxies/SafeProxyFactory.sol "
+         "• handler/CompatibilityFallbackHandler.sol • libraries/MultiSendCallOnly.sol • libraries/SignMessageLib.sol")
+    c = cit(ak["sha256"], 9, q, "3. Executive Summary (scope)")
+    check_quote(c)
+    DIRECT = {"contracts/Safe.sol": "SafeL2.sol, CompatibilityFallbackHandler.sol and SignMessageLib.sol import ./Safe.sol / ../Safe.sol",
+              "contracts/proxies/SafeProxy.sol": "proxies/SafeProxyFactory.sol imports ./SafeProxy.sol"}
+    eig = load("full-version-eigenlayer.v1.json")
+    nm_src = next(r for r in eig["reports"] if r["id"] == "fv-eigenlayer-safe-nethermind-v1-3-0")
+    nm = None
+    for b in [b for b in d["bindings"] if b["reportId"] == ak["id"]]:
+        sp = b["sourcePath"]
+        if sp in DIRECT:
+            if b["citation"]["page"] != 9 or b["citation"]["quote"] != q:
+                recite(pid, b, c, "SafeL2.sol, SafeProxyFactory.sol and their direct imports/", f"the report's scope (Executive Summary, page 9) lists contracts 'with all imports'; {DIRECT[sp]} at eb93dbb, a direct import (rule 4).")
+            else:
+                b["note"] = f"{RULE[4]}: {DIRECT[sp]} at eb93dbb, a direct import of a listed contract. " + (b.get("note") or "")
+            continue
+        withdraw(d, pid, ak["sha256"], sp, b["contractIds"],
+                 f"{RULE[4]}: Ackee's scope (page 9) lists SafeL2.sol, proxies/SafeProxyFactory.sol, handler/CompatibilityFallbackHandler.sol, libraries/MultiSendCallOnly.sol and "
+                 f"libraries/SignMessageLib.sol 'with all imports (recursively)'. At eb93dbb none of them imports {sp} directly (it is imported through Safe.sol), so it is not in scope."
+                 + (" The earlier citation (page 27, 'Target: FallbackManager.sol') is a finding, not a scope section (rule 3)." if sp.endswith("FallbackManager.sol") else ""),
+                 "4" + ("+3" if sp.endswith("FallbackManager.sol") else ""), "Ackee credit withdrawn (not a direct import); fallback: Nethermind NM-0993")
+        # Full-scope reviews that name the file, held for other protocols: Nethermind NM-0993 (Safe v1.3.0 line), then Certora Safe v1.5.0.
+        src = None
+        for fname, rid, newid, why in (("full-version-eigenlayer.v1.json", "fv-eigenlayer-safe-nethermind-v1-3-0", "fv-usdt0-safe-nethermind-v1-3-0",
+                                        "Nethermind's Safe Smart Account review (NM-0993) lists {sp} in its Audited Files (page 4) at 767ef36b."),
+                                       ("full-version-acrossv3.v1.json", "acrossv3-held-b16606521360", "fv-usdt0-safe-certora-v1-5-0",
+                                        "Certora's Safe v1.5.0 assessment lists {sp} in its scope at 834e798a.")):
+            other = load(fname)
+            ob = next((x for x in other["bindings"] if x["reportId"] == rid and x["sourcePath"] == sp and (x.get("codeMatch") or {}).get("reviewedCommit")), None)
+            if ob:
+                src = (other, rid, newid, why.format(sp=sp), ob)
+                break
+        if not src:
+            add_search("full-version-usdt0-audit-search.v1.json", pid, sp, b["contractIds"],
+                       f"{os.path.basename(sp)} (Safe 1.4.1): Ackee's Safe 1.4.0 audit covers it only through the recursive imports of its listed contracts, which rule 4 (owner-approved "
+                       "2026-12-09) does not accept. Searched 2026-12-10: the audit reports in safe-global/safe-smart-account docs/ (1.0.0 to 1.5.0, library contracts 1.4.1) and the "
+                       "Safe reports held for other protocols (Certora and Nethermind v1.3.0, Certora v1.5.0); none names it in a scope list. {n} report held.",
+                       search_reports(d, {ak["sha256"]}))
+            LOG[-1]["change"] = "Ackee credit withdrawn (not a direct import) -> no report"
+            continue
+        other, rid, newid, why, ob = src
+        rep = next((r for r in d["reports"] if r["id"] == newid), None)
+        if rep is None:
+            rep = copy.deepcopy(next(r for r in other["reports"] if r["id"] == rid))
+            rep["id"], rep["protocolId"] = newid, pid
+            d["reports"].append(rep)
+        st = full_scope_rebind(d, pid, b, rep, copy.deepcopy(ob["citation"]), sp, ob.get("basis") or "scope-list", ob["codeMatch"]["repo"], ob["codeMatch"]["reviewedCommit"],
+                               ob["codeMatch"]["repoPath"], why)
+        LOG[-1]["change"] = f"Ackee credit withdrawn (not a direct import) -> {st} ({rep['firm']} {rep['title'][:40]})"
+    # Rule 5: SafeProxy is credited at the fix-review commit cb4b2b1; check it did not change after eb93dbb.
+    for b in d["bindings"]:
+        if b["reportId"] == ak["id"] and b["sourcePath"] == "contracts/proxies/SafeProxy.sol":
+            m = b["codeMatch"]
+            a, z = fetch(m["repo"], ak["reviewedCommit"], m["repoPath"]), fetch(m["repo"], m["reviewedCommit"], m["repoPath"])
+            assert a == z, "SafeProxy changed between eb93dbb and cb4b2b1"
+
+
+def rule5_fallback(d, pid, b, rep, initial, why):
+    """Rule 5: the final (fix-check) commit does not count for this file; compare with the initial reviewed commit."""
+    m0 = b["codeMatch"]
+    dep = one_deployed(b["contractIds"][0], b["sourcePath"])
+    m = cm(dep, m0["repo"], initial, m0["repoPath"])
+    assert m is not None and not same(m), (b["sourcePath"], initial)
+    b["codeMatch"] = m
+    v = descent_verdict(m0["repo"], initial, m0["repoPath"], dep)
+    head = (f"{RULE[5]}: {why} so the final commit {m0['reviewedCommit'][:8]} does not count as reviewed for this file. The deployed file equals {m0['reviewedCommit'][:8]} and differs "
+            f"from the initial reviewed commit {initial[:8]} ({stmt(m)}).")
+    if v[0] in ("descends", "descends-equivalent"):
+        b["note"] = head + f" Its version ({v[1][:8]}) descends from {initial[:8]}: Audited earlier version."
+        d.setdefault("creditRulings", []).append(ruling(pid, rep["sha256"], b["sourcePath"], "weak",
+            f"{RULE[5]}: the report reviewed {m0['repoPath']} at {initial[:8]}; the deployed file is a later version ({stmt(m)}) descending from it.", "earlier-version", b["contractIds"]))
+        return "earlier version"
+    b["note"] = head + f" {RULE[2]}: its version does not descend from {initial[:8]}: Audit found, code not confirmed."
+    return "code not confirmed"
+
+
+# ============================================================================================== silo
+def silo():
+    pid = "silo"
+    d = doc("full-version-silo.v1.json")
+    reps = {r["id"]: r for r in d["reports"]}
+    by = lambda pre: next(r for r in d["reports"] if r["sha256"].startswith(pre))
+    R = "silo-finance/silo-contracts-v2"
+    full = lambda s: ghapi(f"repos/{R}/commits/{s}")["sha"]
+    # Rule 6: OpenZeppelin 5.1 Phase 1 is a diff review of files changed since 5.0.
+    oz51 = by("b616df3485")
+    for b in [b for b in d["bindings"] if b["reportId"] == oz51["id"]]:
+        withdraw(d, pid, oz51["sha256"], b["sourcePath"], b["contractIds"],
+                 f"{RULE[6]}: the OpenZeppelin Contracts 5.1 audit lists {os.path.basename(b['sourcePath'])} under Phase 1, whose scope 'was limited to the changes introduced in some "
+                 "contracts that were previously audited for the v5.0.0 release' (page 5). A library diff audit does not credit the whole file; the file falls back to the Contracts 5.0 "
+                 "audit, Phase 3 (b027c35), already bound here.", 6, "same code (OZ 5.1 Phase 1 diff) -> OZ 5.0 Phase 3 binding")
+    # Rule 3: Nonces.sol is named only in a typographical-errors note (N-53, page 68); no scope list of the Contracts 5.0 audit names it.
+    oz50 = by("681c82a547")
+    nb = next(b for b in d["bindings"] if b["reportId"] == oz50["id"] and b["sourcePath"].endswith("utils/Nonces.sol"))
+    withdraw(d, pid, oz50["sha256"], nb["sourcePath"], nb["contractIds"],
+             f"{RULE[3]}: the Contracts 5.0 audit names Nonces.sol only in N-53 'Typographical Errors - Phase 5' (page 68) and in the release overview; none of its five scope lists "
+             "(pages 6 to 9) names Nonces.sol, so it is not in scope.", 3, "earlier version -> no report (named only in a typographical-errors note)")
+    add_search("full-version-silo-audit-search.v1.json", pid, nb["sourcePath"], nb["contractIds"],
+               "Nonces.sol (OpenZeppelin Contracts 5.x): the OpenZeppelin Contracts 5.0 audit names it only in N-53 'Typographical Errors - Phase 5' (page 68) and in the release overview, "
+               "not in any of its five scope lists (rule 3, owner-approved 2026-12-09). The Contracts 5.1, 5.3 and 5.6 audits (diff audits of the files changed since the previous release) "
+               "do not list it either. Searched 2026-12-10: the OpenZeppelin audits held in data/supplements. {n} report held.", search_reports(d, {oz50["sha256"]}))
+    # Rule 3: Cantina's Dynamic Kink Model credit cited a finding's diff; the Security Review Summary (page 4) names the reviewed repository.
+    can = by("d2eb6ecfc8")
+    c = cit(can["sha256"], 4, "From Sep 23rd to Sep 30th the Cantina team conducted a review of silo-contracts-v2 on commit hash 499f0ce6.", "2 Security Review Summary")
+    check_quote(c)
+    for b in [b for b in d["bindings"] if b["reportId"] == can["id"]]:
+        recite(pid, b, c, "silo-contracts-v2 repository/", "the report's Security Review Summary (page 4), its only statement of what was reviewed, names silo-contracts-v2 at 499f0ce6, which holds this file.")
+    # Rule 1: Enigma Dark's Silo V3 review covers the commit range d1827be...80ab80d; Silo.sol, SiloConfig.sol and SiloIncentivesControllerFactory.sol are
+    # listed as 'Modified files (existing files with changes)' (page 3), i.e. reviewed as a diff.
+    en = by("e2237e6331")
+    for b in [b for b in d["bindings"] if b["reportId"] == en["id"] and same(b.get("codeMatch"))]:
+        withdraw(d, pid, en["sha256"], b["sourcePath"], b["contractIds"],
+                 f"{RULE[1]}: Enigma Dark's Silo V3 review covers the commit range d1827be...80ab80d (page 2) and lists {os.path.basename(b['sourcePath'])} under 'Modified files (existing "
+                 "files with changes)' (Scope, page 3), so it reviewed the changes to this file, not the whole file. A diff-only review does not credit the whole file as same code.",
+                 1, "Enigma V3 same-code credit withdrawn (modified file, diff review)")
+    # Rule 5: same code at a final commit whose changes after the initial commit are not fixes of the report's findings.
+    R5 = [("37d20919a9", "f77309ddd7", ["silo-core/contracts/Silo.sol", "silo-core/contracts/SiloFactory.sol", "silo-core/contracts/SiloLens.sol", "silo-core/contracts/lib/SiloLensLib.sol"],
+           "between the initial commit f77309dd and the final commit 2ad3aec6 the file changed in release commits (#1761 'expose decimals offset for share tokens', #1783 'silo ID for v3', "
+           "#1764/#1785 licences, 'silo lens getVersions', #1796 'linter fixes'), none of which the report names as the fix of a finding,"),
+          ("c11b018fae", "f77309ddd7", ["silo-core/contracts/lib/SiloLensLib.sol"],
+           "between the initial commit f77309dd and the final commit 39d5d6e4 the file changed in 64073961 ('silo lens getVersions', release 4.0.0), which the report names as the fix of no finding,"),
+          ("24d55a6a48", "8b56c53", ["silo-core/contracts/interestRateModel/InterestRateModelV2Factory.sol"],
+           "between the initial commit 8b56c53 and the latest commit 3db357d the file changed in #1192 ('InterestRateModelV2Factory reorg protection'), which the report does not name as the fix of any finding,")]
+    for pre, ini, paths, why in R5:
+        rep = by(pre)
+        I = full(ini)
+        for b in [b for b in d["bindings"] if b["reportId"] == rep["id"] and same(b.get("codeMatch")) and b["codeMatch"]["repoPath"] in paths]:
+            st = rule5_fallback(d, pid, b, rep, I, why)
+            log(pid, b["sourcePath"], b["contractIds"], 5, f"same code at the final commit -> {st} (compared with the initial commit {I[:8]})")
 
 
 # ============================================================================================== stargate-v2
@@ -658,7 +812,7 @@ def rule2_pass(pids):
 
 
 PROTOCOLS = [llamapay, sablierlockup, uma_oov3, entrypoint_v08, uniswapx_v2, angletransmuter, seaport_v16, pooltogetherv5, stargate_v2, layerzero_v2, superformv1,
-             polygon_pos_bridge, circle_cctp_v2]
+             polygon_pos_bridge, circle_cctp_v2, usdt0, silo]
 
 if __name__ == "__main__":
     only = sys.argv[1:]
