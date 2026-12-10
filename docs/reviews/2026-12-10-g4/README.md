@@ -12,3 +12,6 @@ zerox-exchange-proxy silo.
 - Branch `review/2026-12-10-g4`, based on main 77e4765 (release 83fc5fa0).
 - Step 1 done: site export of main (veersec main 724497b8) for the 19 protocols, all credit-giving reports (68)
   downloaded and text-extracted. Next: per-protocol review of scope sections and bindings.
+- 2026-12-10 checkpoint 2: tools in `tools/` (apply.py applies all corrections from a clean main; g4lib.py helpers;
+  rule2.py descent check of every earlier-version credit). Done so far: llamapay, sablierlockup. Next: the rest in
+  apply.py PROTOCOLS order.
