@@ -114,8 +114,16 @@ pooltogetherv5, stargate-v2, superformv1, zerox-exchange-proxy (chain 1), silo, 
 uma-oov3 (OptimisticOracleV3 entry), entrypoint-v08, angletransmuter, llamapay. seaport-v16, uniswapx-v2 and
 polygon-pos-bridge leave only addresses that `notIncluded` names by category (earlier Seaport releases, Permit2 and
 V1/V3 reactors, Polygon staking, tokens and FxPortal). sablierlockup: the one extra address is the comptroller passed
-to the constructor. Not fully checked: resolv, swell, usdt0, circle-cctp-v2 and layerzero-v2, whose sources are
-multi-chain docs pages or APIs that the script does not split by chain.
+to the constructor. Checked by hand per chain section (`tools/rows.py`): resolv, usdt0 and circle-cctp-v2 (every
+Ethereum row is in the catalog or in `notIncluded`); layerzero-v2 (every version-2 Ethereum entry of the LayerZero
+metadata API is in the catalog; version 0/1 entries are LayerZero V1).
+
+**Missed contract: swell.** The configured source (a Pendle README) names only swETH. Swell's swETH system also has a
+RepricingOracle: proxy `0x289d600447A74B952AD16F0BD53b8eaAac2d2D71` (Sourcify: TransparentUpgradeableProxy,
+implementation `0x3334C0D1FdcD972A6Dd1Cc0D79E9A602805A25F7` RepricingOracle), the only REPRICER and one of two BOT role
+members of the AccessControlManager at block 26,392,435 (`getRoleMember`, ethereum.drpc.org). Cyfrin's audit scope lists
+contracts/implementations/RepricingOracle.sol. Adding it needs a catalog rebuild, which this review may not do; it is
+left for a swell catalog PR.
 
 ## Open points for the owner (not decided by the rules)
 
