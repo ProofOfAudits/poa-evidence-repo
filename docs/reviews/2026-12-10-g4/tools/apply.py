@@ -442,23 +442,14 @@ def superformv1():
         elif b["reportId"] == fri["id"] and b["citation"]["page"] != 4:
             recite(pid, b, cf, "src/", "the report's Scope of the Audit (page 4) puts everything in the src folder except vendor in scope, which holds this file. "
                    f"The cited page {b['citation']['page']} is a finding.")
-    for b in d["bindings"]:
-        if b["sourcePath"] == "aERC20.sol" and b.get("codeMatch"):
-            vnf(pid, "aERC20.sol", [b["codeMatch"]["reviewedCommit"]],
-                "the deployed aERC20.sol is a flattened file (it inlines the OpenZeppelin files it imports), so no commit of " + b["codeMatch"]["repo"] +
-                " holds it (the closest version of src/aERC20.sol in superform-xyz/ERC1155A differs in 178 normalized statements) and it cannot be shown to descend from the reviewed commit.")
+    # aERC20.sol is a flattened file: rule2_pass checks the reviewed declaration's history (aERC20, ERC20).
 
 
 # ============================================================================================== polygon-pos-bridge
 def polygon_pos_bridge():
     pid = "polygon-pos-bridge"
-    d = doc("full-version-polygon-pos-bridge.v1.json")
-    for b in d["bindings"]:
-        m = b.get("codeMatch") or {}
-        if m.get("reviewedCommit", "") and m["reviewedCommit"].startswith("dac5bccf") and "/" not in b["sourcePath"]:
-            vnf(pid, b["sourcePath"], [m["reviewedCommit"]],
-                f"the deployed {b['sourcePath']} is a flattened file (it inlines {m['repoPath'].split('/')[-1]} and the other files it uses), so no commit of OpenZeppelin "
-                "openzeppelin-contracts holds it and it cannot be shown to descend from the reviewed commit dac5bccf.")
+    doc("full-version-polygon-pos-bridge.v1.json")
+    # Flattened files bound to OpenZeppelin v2.0 Ownable: rule2_pass checks the Ownable declaration's history.
 
 
 def full_scope_rebind(d, pid, old, rep, c, file, basis, repo, commit, rp, why):
@@ -693,10 +684,7 @@ def stargate_v2():
     ub["note"] = ((ub.get("note") or "") + " " if ub.get("note") else "") + (
         f"{RULE[1]}: this full-scope review replaces the Zellic Patch Review (a diff-only review) as the same-code evidence. UNH-IOL's Scope (page 5) lists "
         "packages/stg-evm-v2/src/messaging/CreditMessagingMintableBurnable.sol in stargate-protocol/stargate-v2 at f123e95d, 7c50c9b2 and c2c9c7fb; the deployed file is identical to the file at c2c9c7fb.")
-    # OZ 4.9 'EIP712.sol' binding on Stargate's own LPToken.sol: the deployed file is not an OpenZeppelin file, so no version of it is in OpenZeppelin history.
-    vnf(pid, "LPToken.sol", ["91df66c4a9dfd0425ff923cbeb3a20155f1355ea"],
-        "the deployed LPToken.sol is Stargate's own file, so no commit of OpenZeppelin/openzeppelin-contracts holds it and it cannot be shown to descend from the reviewed commit 91df66c4. "
-        "(OtterSec's binding of the same file at fecfeb2e is unaffected.)")
+    # OZ 4.9 'EIP712.sol' binding on the flattened LPToken.sol: rule2_pass checks the EIP712 declaration's history.
 
 
 GROUP = "resolv llamapay swell pooltogetherv5 sablierlockup uma-oov3 angletransmuter entrypoint-v08 uniswapx-v2 pyth-core-evm stargate-v2 superformv1 usdt0 layerzero-v2 circle-cctp-v2 seaport-v16 polygon-pos-bridge zerox-exchange-proxy silo".split()
@@ -726,6 +714,7 @@ ALT_REPO = {"zerox-exchange-proxy": ["0xProject/protocol"]}
 ALT_PATH = {}
 # version-not-found cases checked by hand (closest version in the history differs): key -> rule-2 note.
 VNF_DECIDED = {}
+DECL_NOTES = []  # flattened files whose reviewed declaration was found in a descending commit
 
 
 def vnf(pid, sp, commits, note):
@@ -795,6 +784,26 @@ def rule2_pass(pids):
                             c2 = find_version(x, repo2, m["repoPath"], None, pages=10)
                             if c2 and descends(repo2, m["reviewedCommit"], c2):
                                 verdicts[h] = ("descends", c2, None)
+                # Flattened deployed files: look for the reviewed declaration (contract named after the reviewed file) in the history.
+                name = os.path.basename(m["repoPath"] or "")[:-4]
+                for h, x in deps.items():
+                    if verdicts[h][0] == "version-not-found" and name:
+                        v, want = decl_version(x, name, m["repo"], m["repoPath"])
+                        if v and descends(m["repo"], m["reviewedCommit"], v):
+                            verdicts[h] = ("descends", v, None)
+                            DECL_NOTES.append((pid, sp, name, v))
+                        elif v:
+                            rvd = extract_decl(fetch(m["repo"], m["reviewedCommit"], m["repoPath"]), name)
+                            eq = next((y for y in path_commits(m["repo"], m["repoPath"], v, 5)
+                                       if rvd and extract_decl(fetch(m["repo"], y, m["repoPath"]), name) is not None
+                                       and fvlib.compare(rvd, extract_decl(fetch(m["repo"], y, m["repoPath"]), name))["state"] == "identical"), None)
+                            verdicts[h] = ("descends-equivalent", v, eq) if eq else ("no-descent-decl", v, None)
+                if {v[0] for v in verdicts.values()} == {"no-descent-decl"}:
+                    v = next(iter(verdicts.values()))
+                    no_descent(d, pid, b, f"the deployed {sp} is a flattened file; its {name} declaration equals {name} in {m['repo']} at {v[1][:8]}, which does not descend from the "
+                                          f"reviewed commit {m['reviewedCommit'][:8]} (GitHub compare: {compare_status(m['repo'], m['reviewedCommit'], v[1])}), and no ancestor of it holds "
+                                          "the reviewed declaration, so the deployed version cannot be shown to be a later version of the reviewed code.")
+                    continue
                 if {v[0] for v in verdicts.values()} == {"version-not-found"} and key in VNF_DECIDED:
                     no_descent(d, pid, b, VNF_DECIDED[key])
                     continue

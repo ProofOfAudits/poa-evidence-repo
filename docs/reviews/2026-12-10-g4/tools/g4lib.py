@@ -192,3 +192,33 @@ def blob_commit(repo, path, blob, pages=5):
         if t is not None and blob in (git_blob_sha1(t), hashlib.sha1(t.encode("utf-8")).hexdigest()):
             hit = c
     return hit
+
+
+def extract_decl(text, name):
+    """The source of `contract|library|interface name { ... }` in text (brace-matched), or None."""
+    if text is None:
+        return None
+    m = re.search(r"\b(?:abstract\s+)?(?:contract|library|interface)\s+" + re.escape(name) + r"\b[^{]*\{", text)
+    if not m:
+        return None
+    i, depth = m.end(), 1
+    while i < len(text) and depth:
+        ch = text[i]
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+        i += 1
+    return text[m.start():i]
+
+
+def decl_version(dep_text, name, repo, path, pages=10):
+    """Newest commit in the path history whose declaration `name` has the same normalized code as in dep_text."""
+    want = extract_decl(dep_text, name)
+    if want is None:
+        return None, None
+    for c in path_commits(repo, path, None, pages):
+        got = extract_decl(fetch(repo, c, path), name)
+        if got is not None and fvlib.compare(got, want)["state"] in ("identical", "imports-only"):
+            return c, want
+    return None, want
