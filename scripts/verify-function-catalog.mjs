@@ -51,6 +51,7 @@ for (const file of (await readdir(dir)).filter((f) => /^pinned-state-.+\.json$/.
     for (const q of ext.request) {
       const at = { eth_getCode: q.params?.[1], eth_getStorageAt: q.params?.[2], eth_call: q.params?.[1], eth_getBlockByNumber: q.params?.[0] }[q.method];
       if (q.method in { eth_getCode: 1, eth_getStorageAt: 1, eth_call: 1, eth_getBlockByNumber: 1 }) assert.equal(at, own.snapshotBlock, `${file}: request ${q.id} (${q.method}) is not at ${own.snapshotBlock}`);
+      if (q.method === 'eth_getLogs') assert.ok(Number(BigInt(q.params[0].toBlock)) <= Number(BigInt(own.snapshotBlock)), `${file}: request ${q.id} (eth_getLogs) reads past ${own.snapshotBlock}`);
     }
     const blockRead = ext.labels.findIndex((l) => l.kind === 'block');
     assert.equal(rpc.get(ext.request[blockRead]?.id)?.result?.hash, own.snapshotHash, `${file}: block read hash differs from protocolBlocks`);
@@ -402,6 +403,39 @@ for (const protocol of index.protocols) {
     const source = await read(target.sourceUri.replace('/evidence/catalog/', ''));
     const value = String(new Interface(source.abi).decodeFunctionResult(query.label.method, query.response.result)[0]);
     assert.equal(catalog.version, query.label.to ? config.versionTemplate.replace('{value}', value) : catalog.id === 'lido' ? `stETH core · revision ${value}` : `${value} · StrategyManager`);
+  }
+  // Upgrade records (capture extraReads kind upgrade-event): a successful receipt whose log of the proxy names the catalog
+  // implementation, and the proxy's Upgraded logs over contiguous windows from the previous catalog block to this block:
+  // exactly one, in that transaction. Both providers agree on every response (checked above for every extension).
+  const upgrades = new Map();
+  for (const set of catalogSets.filter((s) => s.file.startsWith(`pinned-state-${catalog.id}-`))) for (const [i, label] of set.labels.entries()) {
+    if (!['upgrade-receipt', 'upgrade-log'].includes(label.kind)) continue;
+    const request = set.request[i]; const result = set.rpc.get(request.id)?.result;
+    const proxy = catalog.contracts.find((c) => c.id === label.contract); const implementation = catalog.contracts.find((c) => c.id === label.expectKey);
+    assert.ok(proxy && implementation, `${catalog.id}: ${label.kind} names ${label.contract} / ${label.expectKey}, which is not in the catalog`);
+    assert.equal(implementation.storageAddress, proxy.address, `${label.contract}: upgrade record is not about the proxy of ${label.expectKey}`);
+    const names = (log) => log.address.toLowerCase() === proxy.address && log.topics[0] === label.topic0 && word(log.topics[1]) === implementation.address;
+    if (label.kind === 'upgrade-receipt') {
+      assert.equal(request.method, 'eth_getTransactionReceipt'); assert.deepEqual(request.params, [label.tx]);
+      assert.ok(result.status === '0x1' && result.transactionHash === label.tx && Number(BigInt(result.blockNumber)) === label.block, `${label.tx}: upgrade receipt is not a successful transaction in block ${label.block}`);
+      assert.ok(result.logs.some(names), `${label.tx}: receipt has no ${label.event} log of ${label.contract} naming ${label.expectKey}`);
+      upgrades.set(`${label.contract} ${label.event}`, { ...upgrades.get(`${label.contract} ${label.event}`), label, receipt: true, windows: upgrades.get(`${label.contract} ${label.event}`)?.windows ?? [] });
+    } else {
+      const to = Number(BigInt(request.params[0].toBlock));
+      assert.equal(request.method, 'eth_getLogs'); assert.deepEqual(request.params[0].topics, [label.topic0]);
+      assert.equal(request.params[0].address.toLowerCase(), proxy.address, `${label.contract}: upgrade-log window address`);
+      assert.ok(Number(BigInt(request.params[0].fromBlock)) === label.fromBlock && to === label.toBlock, `${label.contract}: upgrade-log window range`);
+      const entry = upgrades.get(`${label.contract} ${label.event}`) ?? { label, windows: [] };
+      entry.windows.push({ from: label.fromBlock, to, logs: result }); upgrades.set(`${label.contract} ${label.event}`, entry);
+    }
+  }
+  for (const [name, entry] of upgrades) {
+    assert.ok(entry.receipt && entry.windows.length, `${catalog.id}: ${name}: upgrade record needs the receipt and log windows`);
+    entry.windows.sort((a, b) => a.from - b.from);
+    entry.windows.forEach((w, n) => n && assert.equal(w.from, entry.windows[n - 1].to + 1, `${name}: upgrade-log windows are not contiguous`));
+    assert.equal(entry.windows.at(-1).to, snapshotBlock, `${name}: upgrade-log windows end at ${entry.windows.at(-1).to}, not at the catalog block ${snapshotBlock}`);
+    const logs = entry.windows.flatMap((w) => w.logs);
+    assert.ok(logs.length === 1 && logs[0].transactionHash === entry.label.tx && Number(BigInt(logs[0].blockNumber)) === entry.label.block, `${name}: expected exactly one log, in ${entry.label.tx}, found ${logs.length}`);
   }
   // PoolAddressesProvider getters and reserve-token implementation slots (Aave, and the Aave V3 fork Spark) name the
   // catalog contracts. An extension's reads belong to the protocol it is named for (pinned-state-<id>-<date>.json).
