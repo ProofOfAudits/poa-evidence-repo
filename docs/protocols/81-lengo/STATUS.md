@@ -129,3 +129,21 @@ PYTHONPATH=<pypdf 7.1.1> FV_CLONE_DIR=<clones> PART2_SCRATCH=<scratch> \
 ```
 
 The PDFs are read from `<pdf dir>/<sha256>.pdf` (the Kann report and the OpenZeppelin 5.x release audits).
+
+## Guardian read (backs the guardian notIncluded reason)
+
+```
+eth_getCode(0x9178B573219C55586BbAf51Ecb24ACfb27BB7681, 0x81269a1) read on 2026-12-11 about 10:00 UTC, right after the Lengo capture
+(head was 0x81269e7 on rpc.mainnet.chain.robinhood.com and 0x81269eb on robinhood-rpc.publicnode.com), same batch also read
+eth_getBlockByNumber(0x81269a1) = 0x7a8f37280c700a68489e6272ac06ee8190af6899f06731c06f8c82dba5dec658 on both.
+https://rpc.mainnet.chain.robinhood.com  -> 0xef010069007702764179f14f51cdce752f4f775d74e139
+https://robinhood-rpc.publicnode.com     -> 0xef010069007702764179f14f51cdce752f4f775d74e139
+(latest on both: the same value)
+EIP-7702 delegation designator (0xef0100 || address): an EOA delegating to 0x69007702764179f14F51cdce752f4f775d74E139
+(Sourcify chain 4663: match, verifiedAt 2026-08-11T21:12:38Z). Sourcify holds no match for the guardian address itself.
+A repeat of the pinned read on publicnode a minute later answered "Archive requests require a personal token" (state pruned).
+```
+
+## Partial parameter mitigation
+
+Lengo's AUDIT_SCOPE.md (section 4, wealthy-org/Lengo@951669d) records that USDe `maxStaleness` was set to 7,200 s through the 48-hour timelock at block 134,711,702 (before the pin), per Kann Audits M-01. The M-01 code in the immutable v1 market is unchanged, so the finding is still present in the code; this parameter change only narrows its effect.
