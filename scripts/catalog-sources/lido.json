@@ -10,7 +10,8 @@
   },
   "deploymentSource": "https://github.com/lidofinance/docs/blob/69250e35511deb5c552ffe35654f2189e757890a/docs/deployed-contracts/index.md",
   "evidenceMode": "full",
-  "pinnedExtension": "pinned-state-lido-2026-11-21.json",
+  "pinnedExtension": "pinned-state-lido-2026-12-11.json",
+  "snapshotBlock": 26606129,
   "librariesLinkedByAny": true,
   "deploymentDoc": {
     "repo": "lidofinance/docs",
@@ -1623,25 +1624,25 @@
     },
     {
       "key": "cmv2-curatedmodule-implementation-active",
-      "address": "0x959fc67fe53c8a6c7a1aed73430aa07a36ed9337",
+      "address": "0x02befd784c6c382a021774472563671ae23980c0",
       "role": "implementation",
       "storage": "cmv2-curatedmodule",
       "compilationTarget": "src/CuratedModule.sol:CuratedModule",
       "deploymentDoc": {
-        "line": 275
-      }
+        "line": 276
+      },
+      "deploymentNote": "The CuratedModule proxy names this implementation since the Upgraded event in tx 0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261 (block 26,506,947). The pinned docs commit 69250e35 still lists it as \"[proposed]\" (docs main removed the marker on 2026-11-27)."
     },
     {
-      "key": "cmv2-curatedmodule-implementation-proposed",
-      "address": "0x02befd784c6c382a021774472563671ae23980c0",
+      "key": "cmv2-curatedmodule-implementation-previous",
+      "address": "0x959fc67fe53c8a6c7a1aed73430aa07a36ed9337",
       "role": "direct contract",
-      "deploymentState": "proposed",
       "storage": "self",
       "compilationTarget": "src/CuratedModule.sol:CuratedModule",
       "deploymentDoc": {
-        "line": 276
+        "line": 275
       },
-      "routingNote": "Proposed CuratedModule implementation (docs: \"[proposed]\"); at the pinned block the CuratedModule proxy still names 0x959fc67f...."
+      "routingNote": "Previous CuratedModule implementation (docs commit 69250e35: \"[proposed to be replaced]\"). The CuratedModule proxy named it until the Upgraded event in tx 0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261 (block 26,506,947) and names 0x02befd78... since; it is not routed at the pinned block."
     },
     {
       "key": "cmv2-metaregistry",
@@ -1840,25 +1841,25 @@
     },
     {
       "key": "cmv2-curateddepositallocator-active",
+      "address": "0x691e8ba3dbf3e2e33a8c5641b15d4d24f3837f37",
+      "role": "linked library",
+      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
+      "compilationTarget": "src/lib/allocator/CuratedDepositAllocator.sol:CuratedDepositAllocator",
+      "deploymentDoc": {
+        "line": 306
+      },
+      "deploymentNote": "Linked by the CuratedModule implementation 0x02befd78..., which the CuratedModule proxy names since tx 0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261 (block 26,506,947). The pinned docs commit 69250e35 still lists it as \"[proposed]\" (docs main removed the marker on 2026-11-27)."
+    },
+    {
+      "key": "cmv2-curateddepositallocator-previous",
       "address": "0xa4fcd4dda0e4a847142e3592c97c77d8b9b3cf5f",
       "role": "linked library",
       "storage": "Caller's storage (DELEGATECALL from the linking contract)",
       "compilationTarget": "src/lib/allocator/CuratedDepositAllocator.sol:CuratedDepositAllocator",
       "deploymentDoc": {
         "line": 305
-      }
-    },
-    {
-      "key": "cmv2-curateddepositallocator-proposed",
-      "address": "0x691e8ba3dbf3e2e33a8c5641b15d4d24f3837f37",
-      "role": "linked library",
-      "deploymentState": "proposed",
-      "storage": "Caller's storage (DELEGATECALL from the linking contract)",
-      "compilationTarget": "src/lib/allocator/CuratedDepositAllocator.sol:CuratedDepositAllocator",
-      "deploymentDoc": {
-        "line": 306
       },
-      "routingNote": "Proposed CuratedDepositAllocator (docs: \"[proposed]\"), linked by the proposed CuratedModule implementation 0x02befd78...."
+      "routingNote": "Previous CuratedDepositAllocator (docs commit 69250e35: \"[proposed to be replaced]\"), linked by the previous CuratedModule implementation 0x959fc67f..., which the CuratedModule proxy no longer names (Upgraded event in tx 0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261, block 26,506,947)."
     },
     {
       "key": "withdrawal-queue-erc721-implementation",
@@ -2060,6 +2061,16 @@
   ],
   "extraReads": [
     {
+      "kind": "upgrade-event",
+      "contract": "cmv2-curatedmodule",
+      "event": "Upgraded(address)",
+      "expectKey": "cmv2-curatedmodule-implementation-active",
+      "tx": "0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261",
+      "block": 26506947,
+      "fromBlock": 26392435,
+      "note": "The CuratedModule proxy was upgraded from 0x959fc67f... to 0x02befd78... after the earlier Lido block 26,392,435 (issue ProofOfAudits/veersec#174)."
+    },
+    {
       "kind": "call",
       "contract": "staking-vault-beacon",
       "method": "implementation",
@@ -2118,6 +2129,11 @@
     }
   ],
   "supersedes": [
+    {
+      "buildId": "41dc8d0e72b1b0db7117c6afa6f5436b9509970fc873f7f82f9678393c9bf2ef",
+      "dataUrl": "/evidence/catalog/lido-41dc8d0e72b1b0db.json",
+      "reason": "Full Lido V4 build at block 26,392,435; superseded by the build at block 26,606,129 after the CuratedModule proxy 0xda5f930c... was upgraded from 0x959fc67f... to 0x02befd78... (Upgraded event in tx 0x7dc0be52b99a08b164af88e01dba740f79114ee29fc6c04ea5f03a11b17ff261, block 26,506,947), kept for history"
+    },
     {
       "buildId": "75a076233415bd45347e5e53876f113b8e7ecba87dc890ca501841da5a28e8fb",
       "dataUrl": "/evidence/catalog/lido-75a076233415bd45.json",
