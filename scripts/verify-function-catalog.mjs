@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { eip1167Callable, eip1167Reads, eip1167Target } from './catalog-eip1167.mjs';
+import { CHAINS, ETHEREUM_CHAIN_ID } from './catalog-chains.mjs';
 import { FunctionFragment, Interface, keccak256 } from 'ethers';
 
 // Usage: node scripts/verify-function-catalog.mjs [--dir <catalogDir>] (default public/evidence/catalog).
@@ -26,12 +27,14 @@ assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
 assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['aave', 'aavev2', 'aavev4', 'acrossv3', 'alchemixv2', 'angletransmuter', 'arbitrum-bridge', 'balancer', 'balancerv3', 'base-bridge', 'circle-cctp-v2', 'compound', 'compoundv2', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'entrypoint-v08', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'origin', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierlockup', 'safe', 'seaport-v16', 'silo', 'sky', 'spark', 'ssv', 'stader', 'stargate-v2', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'veda', 'wbeth', 'zerox-exchange-proxy']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
-// Pinned reads: the base file, then extension files (pinned-state-<id>-<date>.json) whose base is the same block.
-const pinnedSets = [{ file: 'pinned-state.json', labels: pinned.labels, request: pinned.request, rpc: responses(pinned) }];
+// Pinned reads: the base file, then extension files (pinned-state-<id>-<date>.json) whose base is the same block. An
+// extension of another chain (base.chainId) is on that chain's pinned block in scripts/catalog-chains.mjs.
+const pinnedSets = [{ file: 'pinned-state.json', chainId: ETHEREUM_CHAIN_ID, labels: pinned.labels, request: pinned.request, rpc: responses(pinned) }];
 for (const file of (await readdir(dir)).filter((f) => /^pinned-state-.+\.json$/.test(f)).sort()) {
   const ext = await read(file);
   assert.ok(manifest.files[file], `${file}: pinned-state extension is not in the manifest`);
-  assert.equal(ext.base?.blockHash, manifest.snapshotHash, `${file}: base block hash differs from the manifest snapshot`);
+  const chainId = ext.base?.chainId ?? ETHEREUM_CHAIN_ID;
+  if (chainId === ETHEREUM_CHAIN_ID) assert.equal(ext.base?.blockHash, manifest.snapshotHash, `${file}: base block hash differs from the manifest snapshot`);
   const rpc = responses(ext);
   // Two providers or nothing: every primary response needs a cross-check response from the second endpoint.
   assert.ok(Array.isArray(ext.crossCheckResponse) && ext.crossCheckResponse.length > 0, `${file}: pinned-state extension has no cross-check response`);
@@ -41,11 +44,27 @@ for (const file of (await readdir(dir)).filter((f) => /^pinned-state-.+\.json$/.
     assert.ok(rpc.has(cross.id), `${file}: cross-check response ${cross.id} has no primary response`);
     assert.deepEqual(cross.result, rpc.get(cross.id).result, `${file}: request ${cross.id} differs between ${ext.endpoint} and ${ext.crossCheckEndpoint}`);
   }
-  pinnedSets.push({ file, labels: ext.labels, request: ext.request, rpc, endpoint: ext.endpoint, crossCheckEndpoint: ext.crossCheckEndpoint, cross: new Map(ext.crossCheckResponse.map((r) => [r.id, r])) });
+  if (chainId !== ETHEREUM_CHAIN_ID) {
+    // Another chain: its registered pinned block, and the chain and block reads of both providers name it.
+    const block = CHAINS[chainId]?.block;
+    assert.ok(block?.hash, `${file}: chain ${chainId} has no pinned block in scripts/catalog-chains.mjs`);
+    assert.equal(ext.base.blockHash, block.hash, `${file}: base block hash differs from the chain ${chainId} pin`);
+    assert.equal(ext.base.block, block.number, `${file}: base block differs from the chain ${chainId} pin`);
+    const cross = new Map(ext.crossCheckResponse.map((r) => [r.id, r]));
+    for (const [kind, expected] of [['chain', '0x' + chainId.toString(16)], ['block', block.hash]]) {
+      const i = ext.labels.findIndex((l) => l.kind === kind);
+      assert.ok(i >= 0, `${file}: no ${kind} read`);
+      const id = ext.request[i].id;
+      for (const r of [rpc.get(id), cross.get(id)]) assert.equal(kind === 'chain' ? r?.result : r?.result?.hash, expected, `${file}: ${kind} read differs from the chain ${chainId} pin`);
+    }
+  }
+  pinnedSets.push({ file, chainId, labels: ext.labels, request: ext.request, rpc, endpoint: ext.endpoint, crossCheckEndpoint: ext.crossCheckEndpoint, cross: new Map(ext.crossCheckResponse.map((r) => [r.id, r])) });
 }
+// The sets of the catalog being checked: its own chain's (set per catalog below).
+let catalogSets = pinnedSets;
 /** The pinned response of the first label (base, then extensions) that matches, or null. */
 const pinnedRead = (match) => {
-  for (const set of pinnedSets) {
+  for (const set of catalogSets) {
     const i = set.labels.findIndex(match);
     if (i >= 0) return { label: set.labels[i], response: set.rpc.get(set.request?.[i]?.id ?? i) ?? null };
   }
@@ -56,7 +75,6 @@ const externalCalls = JSON.parse(await readFile(path.join(evidenceRoot, 'supplem
 const word = (hex) => '0x' + String(hex).slice(-40).toLowerCase();
 const EIP1967_IMPLEMENTATION_SLOT = '0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
 const EIP1967_BEACON_SLOT = '0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50';
-const snapshotBlock = Number(BigInt(manifest.snapshotBlock));
 let functions = 0; let nodes = 0; let bindings = 0;
 for (const protocol of index.protocols) {
   const catalog = await read(path.basename(protocol.dataUrl));
@@ -64,10 +82,21 @@ for (const protocol of index.protocols) {
   assert.equal(protocol.primaryRuntimeHash, catalog.contracts[0].runtimeHash);
   assert.equal(digest(JSON.stringify({ ...catalog, buildId: '' })), catalog.buildId, 'Snapshot content drifted');
   assert.equal(catalog.functions.length, protocol.functionCount); assert.equal(catalog.contracts.length, protocol.contractCount);
-  assert.equal(catalog.snapshotHash, manifest.snapshotHash); assert.ok(catalog.version && catalog.buildId.length === 64);
+  // A catalog without chainId is Ethereum's, at the manifest block; another chain's is at its block in catalog-chains.mjs.
+  if (catalog.chainId !== undefined) assert.ok(catalog.chainId !== ETHEREUM_CHAIN_ID && CHAINS[catalog.chainId]?.block?.hash, `${catalog.id}: chainId ${catalog.chainId} is not a registered chain with a pinned block (omitted for Ethereum)`);
+  const catalogChain = catalog.chainId ?? ETHEREUM_CHAIN_ID;
+  assert.equal(protocol.chainId, catalog.chainId, `${catalog.id}: index chainId differs from the catalog`);
+  const pin = catalogChain === ETHEREUM_CHAIN_ID ? { number: manifest.snapshotBlock, hash: manifest.snapshotHash } : CHAINS[catalogChain].block;
+  const snapshotBlock = Number(BigInt(pin.number));
+  catalogSets = pinnedSets.filter((s) => s.chainId === catalogChain);
+  assert.equal(catalog.snapshotHash, pin.hash); assert.ok(catalog.version && catalog.buildId.length === 64);
+  assert.equal(catalog.snapshotBlock, snapshotBlock, `${catalog.id}: snapshot block differs from the chain ${catalogChain} pin`);
+  for (const c of catalog.contracts) if (c.chainId !== undefined) assert.equal(c.chainId, catalogChain, `${catalog.id}: ${c.id} chainId differs from the catalog chain`);
   assert.equal(new Set(catalog.functions.map((f) => f.id)).size, catalog.functions.length, 'Duplicate callable ID');
   const cloneReads = eip1167Reads(pinnedSets, catalog.id, manifest.snapshotBlock);
   const clones = catalog.contracts.filter((c) => c.routing?.kind === 'eip1167-proxy');
+  // EIP-1167 captures are read at the Ethereum base block.
+  if (clones.length || catalog.contracts.some((c) => c.eip1167Instances)) assert.equal(catalogChain, ETHEREUM_CHAIN_ID, `${catalog.id}: EIP-1167 clone checks are Ethereum-only`);
   const contractsById = new Map(catalog.contracts.map((c) => [c.id, c]));
   const functionsById = new Map(catalog.functions.map((f) => [f.id, f]));
   assert.deepEqual(clones.map((c) => c.address).sort(), [...cloneReads.keys()].sort(), `${catalog.id}: EIP-1167 catalog addresses differ from pinned captures`);
@@ -128,6 +157,7 @@ for (const protocol of index.protocols) {
       assert.equal(id, address, `${id}: EIP-1167 ID must be its address`);
       assert.equal(contract.storageAddress, address, `${id}: EIP-1167 storage must be its address`);
       assert.equal(contract.chainId, 1, `${id}: EIP-1167 chain ID`);
+      assert.equal(catalog.chainId, undefined, `${id}: EIP-1167 catalog is not Ethereum`);
       assert.equal(contract.registryMatch, null, `${id}: EIP-1167 source registry match belongs to the implementation`);
       assert.equal(contract.sourceVerification, undefined, `${id}: EIP-1167 source verification belongs to the implementation`);
       assert.ok(manifest.files[contract.sourceUri.replace('/evidence/catalog/', '')], `${id}: EIP-1167 template source is missing from the manifest`);
@@ -168,7 +198,7 @@ for (const protocol of index.protocols) {
     }
     if (contract.onchain) {
       assert.equal(contract.onchain.block, snapshotBlock, `${contract.id}: onchain block ${contract.onchain.block} is not the pinned block ${snapshotBlock}`);
-      assert.equal(String(contract.onchain.blockHash).toLowerCase(), manifest.snapshotHash.toLowerCase(), `${contract.id}: onchain block hash differs from the manifest snapshot`);
+      assert.equal(String(contract.onchain.blockHash).toLowerCase(), pin.hash.toLowerCase(), `${contract.id}: onchain block hash differs from the pinned block`);
       assert.ok(contract.onchain.reads.length > 0, `${contract.id}: onchain has no reads`);
       assert.equal(contract.onchain.runtimeHash, contract.runtimeHash, `${contract.id}: onchain runtime hash differs`);
       for (const r of contract.onchain.reads) assert.equal(r.runtimeHash, contract.runtimeHash, `${contract.id}: runtime hash read from ${r.endpoint} differs`);

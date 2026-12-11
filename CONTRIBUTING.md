@@ -33,6 +33,8 @@ All of these, or it stays a draft:
 
 - Every deployed contract of the protocol at the pinned block (Ethereum block **26,392,435**) is in the build,
   including proxies, their implementations, clones, facets and linked libraries. Missed contracts are found and added.
+  For a protocol on another chain (config `chainId`), the pinned block is that chain's block in
+  `scripts/catalog-chains.mjs`.
 - **Completeness:** the PR's `STATUS.md` names the protocol's **official deployment list** used (its docs page or the
   deployments file in its own GitHub, with URL and commit or date) and lists every address on it at the pinned block
   as either included or left out with a reason. Contracts the included code calls inside the same protocol (registries,
