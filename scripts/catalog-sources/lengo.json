@@ -1,0 +1,217 @@
+{
+  "id": "lengo",
+  "name": "Lengo",
+  "version": "v1 \u00b7 Robinhood Chain",
+  "chainId": 4663,
+  "deploymentSource": "https://github.com/wealthy-org/Lengo/blob/951669d7fb7fa2218a8bcb5773e9924e4f9957aa/contracts/AUDIT_SCOPE.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-lengo-2026-12-11.json",
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "wealthy-org/Lengo",
+    "commit": "951669d7fb7fa2218a8bcb5773e9924e4f9957aa",
+    "files": {
+      "contracts/deployments/4663.json": "5d892115d2bd3d1e0ef2e9d37e9c0a55c3973a1f0313f3b258f1300e5767f419",
+      "contracts/deployments/4663-markets.json": "1b05e5dfe6a4ee406e0dc09b5cdcc4b94ed70940c3b15f5e286649aafbaa5c95"
+    },
+    "url": "https://github.com/wealthy-org/Lengo/tree/951669d7fb7fa2218a8bcb5773e9924e4f9957aa/contracts/deployments"
+  },
+  "deploymentDoc": {
+    "repo": "wealthy-org/Lengo",
+    "commit": "951669d7fb7fa2218a8bcb5773e9924e4f9957aa",
+    "file": "contracts/AUDIT_SCOPE.md",
+    "url": "https://github.com/wealthy-org/Lengo/blob/951669d7fb7fa2218a8bcb5773e9924e4f9957aa/contracts/AUDIT_SCOPE.md"
+  },
+  "reportBindingPath": "(?!)",
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "lengo-oracle",
+      "method": "owner",
+      "expectKey": "lengo-timelock",
+      "note": "ChainlinkOracle.owner() names the 48h TimelockController (contracts/AUDIT_SCOPE.md section 3)"
+    },
+    {
+      "kind": "call",
+      "contract": "lengo-market",
+      "method": "oracle",
+      "expectKey": "lengo-oracle",
+      "note": "WETH/USDG LengoMarket.oracle() names the ChainlinkOracle"
+    },
+    {
+      "kind": "call",
+      "contract": "lengo-market",
+      "method": "oracle",
+      "at": "0x75ae697448233142Ca295262b25B55e65856352E",
+      "expectKey": "lengo-oracle",
+      "note": "cbBTC/USDG LengoMarket.oracle() names the ChainlinkOracle"
+    },
+    {
+      "kind": "call",
+      "contract": "lengo-market",
+      "method": "oracle",
+      "at": "0xC11B5cEd0A906aF856937ea64aBEeEfF04ACfAd3",
+      "expectKey": "lengo-oracle",
+      "note": "WBTC/USDG LengoMarket.oracle() names the ChainlinkOracle"
+    },
+    {
+      "kind": "call",
+      "contract": "lengo-market",
+      "method": "oracle",
+      "at": "0x781435104117c5583c6D175784007Ca171d47f30",
+      "expectKey": "lengo-oracle",
+      "note": "USDe/USDG LengoMarket.oracle() names the ChainlinkOracle"
+    },
+    {
+      "kind": "call",
+      "contract": "lengo-market",
+      "method": "oracle",
+      "at": "0x7D81A78F6a52264E0064764b2b1250385E5e193A",
+      "expectKey": "lengo-oracle",
+      "note": "NVDA/USDG LengoMarket.oracle() names the ChainlinkOracle"
+    },
+    {
+      "kind": "call",
+      "contract": "lengo-market",
+      "method": "oracle",
+      "at": "0xa4CaCae0e5221d6B5a2B1630f7F6f36e6b9eF99a",
+      "expectKey": "lengo-oracle",
+      "note": "TSLA/USDG LengoMarket.oracle() names the ChainlinkOracle"
+    },
+    {
+      "kind": "call",
+      "contract": "lengo-market",
+      "method": "oracle",
+      "at": "0xDF97819e82A634ff82689c282067b74D574467A3",
+      "expectKey": "lengo-oracle",
+      "note": "AAPL/USDG LengoMarket.oracle() names the ChainlinkOracle"
+    }
+  ],
+  "contracts": [
+    {
+      "key": "lengo-oracle",
+      "address": "0xAc892397986B84ff42894739F05fE884D1D4c6da",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/ChainlinkOracle.sol:ChainlinkOracle",
+      "deployments": [
+        {
+          "file": "contracts/deployments/4663.json",
+          "pointer": "/oracle"
+        },
+        {
+          "file": "contracts/deployments/4663-markets.json",
+          "pointer": "/oracle"
+        }
+      ]
+    },
+    {
+      "key": "lengo-timelock",
+      "address": "0x5C0B61b5419edF0b79E35B4A6D8ADbBfab20493A",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol:TimelockController",
+      "deploymentDoc": {
+        "line": 40,
+        "label": "TimelockController (48h)"
+      }
+    },
+    {
+      "key": "lengo-market",
+      "address": "0x8f1CDFEa078D84d0a2f974c658f71CF4B54c5900",
+      "role": "deployment class",
+      "storage": "self",
+      "compilationTarget": "src/LengoMarket.sol:LengoMarket",
+      "deployments": [
+        {
+          "file": "contracts/deployments/4663-markets.json",
+          "pointer": "/markets/WETH"
+        },
+        {
+          "file": "contracts/deployments/4663.json",
+          "pointer": "/market"
+        }
+      ],
+      "sameSource": [
+        {
+          "address": "0x75ae697448233142Ca295262b25B55e65856352E",
+          "note": "cbBTC/USDG market",
+          "deployments": {
+            "file": "contracts/deployments/4663-markets.json",
+            "pointer": "/markets/cbBTC"
+          }
+        },
+        {
+          "address": "0xC11B5cEd0A906aF856937ea64aBEeEfF04ACfAd3",
+          "note": "WBTC/USDG market",
+          "deployments": {
+            "file": "contracts/deployments/4663-markets.json",
+            "pointer": "/markets/WBTC"
+          }
+        },
+        {
+          "address": "0x781435104117c5583c6D175784007Ca171d47f30",
+          "note": "USDe/USDG market",
+          "deployments": {
+            "file": "contracts/deployments/4663-markets.json",
+            "pointer": "/markets/USDe"
+          }
+        },
+        {
+          "address": "0x7D81A78F6a52264E0064764b2b1250385E5e193A",
+          "note": "NVDA/USDG market",
+          "deployments": {
+            "file": "contracts/deployments/4663-markets.json",
+            "pointer": "/markets/NVDA"
+          }
+        },
+        {
+          "address": "0xa4CaCae0e5221d6B5a2B1630f7F6f36e6b9eF99a",
+          "note": "TSLA/USDG market",
+          "deployments": {
+            "file": "contracts/deployments/4663-markets.json",
+            "pointer": "/markets/TSLA"
+          }
+        },
+        {
+          "address": "0xDF97819e82A634ff82689c282067b74D574467A3",
+          "note": "AAPL/USDG market",
+          "deployments": {
+            "file": "contracts/deployments/4663-markets.json",
+            "pointer": "/markets/AAPL"
+          }
+        }
+      ]
+    }
+  ],
+  "reportSummary": "reports/lengo-kann-2026-12-09.summary.json",
+  "limitations": [
+    "Kann Audits' report of 9 December 2026 states the deployed contracts are immutable and its fixes apply only to a future v2 deployment, so the 9 reported findings (2 medium, 5 low, 2 informational) are present in these live contracts.",
+    "Robinhood Chain state was read at the pinned block from two independent public providers that keep only recent state (not archive nodes); the reads cannot be repeated later without an archive provider.",
+    {
+      "computed": "not-included"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "chainlinkEthUsd 0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9 (contracts/deployments/4663.json)",
+      "address": "0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9",
+      "reason": "Chainlink EACAggregatorProxy, an external price feed the oracle reads, not Lengo code."
+    },
+    {
+      "item": "collateral 0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73 (contracts/deployments/4663.json)",
+      "address": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+      "reason": "The WETH token, an external asset, not Lengo code."
+    },
+    {
+      "item": "debtAsset 0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168 (contracts/deployments/4663.json, contracts/deployments/4663-markets.json)",
+      "address": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+      "reason": "The USDG token, an external asset, not Lengo code."
+    },
+    {
+      "item": "guardian 0x9178B573219C55586BbAf51Ecb24ACfb27BB7681 (contracts/deployments/4663.json)",
+      "address": "0x9178B573219C55586BbAf51Ecb24ACfb27BB7681",
+      "reason": "The markets' guardian role account, not Lengo code: Sourcify holds no verified code for it, and at the pinned block both providers return an EIP-7702 delegation designator for it (an externally owned account; recorded in docs/protocols/81-lengo/STATUS.md)."
+    }
+  ]
+}

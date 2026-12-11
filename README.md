@@ -11,7 +11,7 @@ reports say about the file it lives in. Everything is pinned to one block and ev
 | `data/callees/`, `data/demos/`, `data/solana/` | Recorded call evidence, the signed demo checks and the Solana programs. |
 | `data/supplements/` | Scope bindings: the report's SHA-256, page and quoted scope line for each file. |
 | `release.json` | The release: sha256 and size of every file under `data/`. Its `releaseId` is what the site shows. |
-| `scripts/` | The checks (`verify-function-catalog.mjs`), the release and upload script (`evidence-sync.mjs`) and the per-protocol source configs. |
+| `scripts/` | The checks (`verify-function-catalog.mjs`), the release and upload script (`evidence-sync.mjs`) and the per-protocol source configs. The pinned block is Ethereum 26,392,435, or for a protocol on another chain that chain's block in `scripts/catalog-chains.mjs`. |
 
 ## Check it yourself
 
