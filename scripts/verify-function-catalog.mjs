@@ -88,6 +88,12 @@ for (const protocol of index.protocols) {
   assert.equal(protocol.primaryRuntimeHash, catalog.contracts[0].runtimeHash);
   assert.equal(digest(JSON.stringify({ ...catalog, buildId: '' })), catalog.buildId, 'Snapshot content drifted');
   assert.equal(catalog.functions.length, protocol.functionCount); assert.equal(catalog.contracts.length, protocol.contractCount);
+  // Superseded builds are no longer checked against pinned reads; they must still match their recorded buildId.
+  for (const old of protocol.supersedes ?? []) {
+    const earlier = await read(path.basename(old.dataUrl));
+    assert.equal(earlier.buildId, old.buildId, `${old.dataUrl}: buildId differs from the supersedes entry`);
+    assert.equal(digest(JSON.stringify({ ...earlier, buildId: '' })), earlier.buildId, `${old.dataUrl}: superseded build content drifted`);
+  }
   const block = blockOf(catalog.id);
   const snapshotBlock = Number(BigInt(block.snapshotBlock));
   assert.equal(catalog.snapshotHash, block.snapshotHash); assert.equal(catalog.snapshotBlock, snapshotBlock, `${catalog.id}: snapshotBlock differs from its block`); assert.ok(catalog.version && catalog.buildId.length === 64);
@@ -429,9 +435,21 @@ for (const protocol of index.protocols) {
       entry.windows.push({ from: label.fromBlock, to, logs: result }); upgrades.set(`${label.contract} ${label.event}`, entry);
     }
   }
+  // A catalog at its own block (protocolBlocks) replaces an earlier build, so it must carry the upgrade record, and the log
+  // windows must start at the block of the build it supersedes (the first entry of its supersedes list).
+  const previousBuild = protocolBlocks[catalog.id] ? protocol.supersedes?.[0] : undefined;
+  const previousBlock = previousBuild ? (await read(path.basename(previousBuild.dataUrl))).snapshotBlock : undefined;
+  if (protocolBlocks[catalog.id]) {
+    assert.ok(previousBlock, `${catalog.id}: a catalog in protocolBlocks must name the build it supersedes`);
+    assert.ok(upgrades.size > 0, `${catalog.id}: a catalog in protocolBlocks needs an upgrade record (upgrade-receipt and upgrade-log reads)`);
+  }
   for (const [name, entry] of upgrades) {
     assert.ok(entry.receipt && entry.windows.length, `${catalog.id}: ${name}: upgrade record needs the receipt and log windows`);
     entry.windows.sort((a, b) => a.from - b.from);
+    if (previousBlock !== undefined) {
+      assert.equal(entry.windows[0].from, previousBlock, `${name}: upgrade-log windows start at ${entry.windows[0].from}, not at the superseded build block ${previousBlock}`);
+      assert.ok(entry.label.block > previousBlock && entry.label.block <= snapshotBlock, `${name}: upgrade block ${entry.label.block} is not after ${previousBlock} and up to ${snapshotBlock}`);
+    }
     entry.windows.forEach((w, n) => n && assert.equal(w.from, entry.windows[n - 1].to + 1, `${name}: upgrade-log windows are not contiguous`));
     assert.equal(entry.windows.at(-1).to, snapshotBlock, `${name}: upgrade-log windows end at ${entry.windows.at(-1).to}, not at the catalog block ${snapshotBlock}`);
     const logs = entry.windows.flatMap((w) => w.logs);

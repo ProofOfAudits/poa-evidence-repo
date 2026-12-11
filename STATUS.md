@@ -198,6 +198,21 @@ are in `docs/changes/2026-12-11-lido-curatedmodule/`.
   the source-identical bindings of the CuratedModule implementations.
 - 0 Lido functions are "not checked": each of the 4,335 is in one of the five groups listed under "Changed rows".
 
+## Function ids and claim ids
+
+- Function ids under `cmv2-curatedmodule-implementation-active` and `cmv2-curateddepositallocator-active` now name the
+  new code (`0x02befd78`, `0x691e8ba3`), where on `main` they named `0x959fc67f` and `0xa4fcd4dd`. An external reference
+  to such an id stored before this change must be read against the old build `lido-41dc8d0e...`, or mapped to the
+  `-previous` key. This follows the owner's key renaming (`-proposed` to `-active`); the owner is asked to confirm it.
+- In `data/supplements/candidates/lido-fv-mb-cmv2-topup.json` the claims `lido-fv-mb-cmv2-topup-10` and `-11` swap
+  targets (TopUpAllocationLib.sol and CuratedDepositAllocator.sol) because of the generator's ordering. Nothing in this
+  repository refers to these claim ids. Consumers outside this repository must not rely on them across this change.
+- The generator side (veersec) and its consumers were not checked against `manifest.protocolBlocks`. Merging uploads
+  the release and marks it active, so the veersec change, or a check that its readers accept a Lido block different
+  from the manifest block, should come first.
+- This `STATUS.md` replaces the file of `main`, which holds unresolved conflict markers and the blurbs of #65, #69 and
+  #70. Those texts stay in their PRs, as `CONTRIBUTING.md` asks for one status per PR.
+
 ## Reviewer point: MixBytes diff scope (base 31e9f1f4)
 
 The MixBytes "Lido CMv2 Top-Up Control" report (`MixBytes Lido CMv2 Top-Up Control Security Audit Report 11-2026.pdf`,
@@ -230,11 +245,16 @@ this document has role `reviewed` (rule `audited-version`, page 3 quote) and `7b
   existing protocol and a block different from the manifest block.
 - Pinned-state extension files: an extension's base hash must be the manifest hash or the `protocolBlocks` hash of the
   protocol in its file name; then its request blocks and block read must equal that block. A catalog is checked only
-  against the pinned sets at its own block. The old Lido extension (`pinned-state-lido-2026-11-21.json`) stays verified
-  at 26,392,435 and is not used for the new catalog.
+  against the pinned sets at its own block. The old Lido catalog (`lido-41dc8d0e...`) is no longer in `index.protocols`,
+  so nothing is verified against the old extension (`pinned-state-lido-2026-11-21.json`) any more. Both are protected
+  by their manifest and `release.json` hashes, and the verifier now also checks that every build listed under
+  `supersedes` still matches its recorded `buildId` and content digest. The reads of the old extension are not
+  re-checked semantically.
 - New check of `upgrade-event` reads: the receipt has status 1 and the recorded block, the log windows are contiguous
   up to the catalog block, and they hold exactly one `Upgraded` log in the named transaction that names the catalog's
-  implementation.
+  implementation. The first window must start at the block of the build named first under `supersedes`
+  (26,392,435 for Lido), and the upgrade block must lie after that block and up to the catalog block. A catalog listed
+  in `protocolBlocks` must carry this record; for other catalogs the record is checked when present.
 - Every other protocol is verified exactly as before. The generator side (capture `--block`, `--endpoint`,
   `--cross-check-endpoint`, per-protocol block in `build-function-catalog.mjs`) is a separate veersec change, not in
   this repository.
