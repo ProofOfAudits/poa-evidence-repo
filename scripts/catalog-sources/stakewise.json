@@ -183,6 +183,86 @@
       "role": "direct contract",
       "storage": "self",
       "compilationTarget": "contracts/vaults/ethereum/EthVaultFactory.sol:EthVaultFactory"
+    },
+    {
+      "key": "sw-proxy-ethvault",
+      "address": "0x9dbd6adc62501498fde816004e790d253b5ac188",
+      "role": "proxy surface",
+      "proxyKind": "eip1967",
+      "storage": "self",
+      "proxyOf": "sw-impl-ethvault",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy"
+    },
+    {
+      "key": "sw-impl-ethvault",
+      "address": "0xba0b5ba961b108bff8d761a256e9763a4fccff23",
+      "role": "implementation",
+      "storage": "sw-proxy-ethvault",
+      "compilationTarget": "contracts/vaults/ethereum/EthVault.sol:EthVault"
+    },
+    {
+      "key": "sw-proxy-etherc20vault",
+      "address": "0xea6db44b0d7e20f72f2b4b3deaaa9e710e718bd9",
+      "role": "proxy surface",
+      "proxyKind": "eip1967",
+      "storage": "self",
+      "proxyOf": "sw-impl-etherc20vault",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy"
+    },
+    {
+      "key": "sw-impl-etherc20vault",
+      "address": "0x8ee00c149299dd1b051a7ca9cc2a7a1d706773de",
+      "role": "implementation",
+      "storage": "sw-proxy-etherc20vault",
+      "compilationTarget": "contracts/vaults/ethereum/EthErc20Vault.sol:EthErc20Vault"
+    },
+    {
+      "key": "sw-proxy-ethprivvault",
+      "address": "0x91804d6d10f2bd4e03338f40dee01cf294085cd1",
+      "role": "proxy surface",
+      "proxyKind": "eip1967",
+      "storage": "self",
+      "proxyOf": "sw-impl-ethprivvault",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy"
+    },
+    {
+      "key": "sw-impl-ethprivvault",
+      "address": "0xb53a6c402b0d4fb6c7aa59b7d8fbd2e884fbf3bc",
+      "role": "implementation",
+      "storage": "sw-proxy-ethprivvault",
+      "compilationTarget": "contracts/vaults/ethereum/EthPrivVault.sol:EthPrivVault"
+    },
+    {
+      "key": "sw-proxy-ethpriverc20vault",
+      "address": "0xdd7de0cbb422ae28ee3a519f1add9eed32fc2273",
+      "role": "proxy surface",
+      "proxyKind": "eip1967",
+      "storage": "self",
+      "proxyOf": "sw-impl-ethpriverc20vault",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy"
+    },
+    {
+      "key": "sw-impl-ethpriverc20vault",
+      "address": "0x8638068a8c0440595cb5a29d245c6ec79d54a09c",
+      "role": "implementation",
+      "storage": "sw-proxy-ethpriverc20vault",
+      "compilationTarget": "contracts/vaults/ethereum/EthPrivErc20Vault.sol:EthPrivErc20Vault"
+    },
+    {
+      "key": "sw-proxy-ethfoxvault",
+      "address": "0x4fef9d741011476750a243ac70b9789a63dd47df",
+      "role": "proxy surface",
+      "proxyKind": "eip1967",
+      "storage": "self",
+      "proxyOf": "sw-impl-ethfoxvault",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy"
+    },
+    {
+      "key": "sw-impl-ethfoxvault",
+      "address": "0xaeae7d602b537b2065f3da05dcce754fb23a968d",
+      "role": "implementation",
+      "storage": "sw-proxy-ethfoxvault",
+      "compilationTarget": "contracts/vaults/ethereum/custom/EthFoxVault.sol:EthFoxVault"
     }
   ],
   "extraReads": [
@@ -200,6 +280,7 @@
     }
   ],
   "limitations": [
-    "Ethereum osETH issuance, Keeper, shared MEV escrow, vault and deposit-data registries. Includes 12 factories, two curator contracts and ConsolidationsChecker. Individual vaults and implementations, NodesManager, ValidatorsChecker, MerkleDistributor, OsTokenRedeemer and legacy pool contracts are outside this build."
+    "Ethereum osETH issuance, Keeper, shared MEV escrow, vault and deposit-data registries. Includes 12 factories, two curator contracts and ConsolidationsChecker. Individual vaults and implementations, NodesManager, ValidatorsChecker, MerkleDistributor, OsTokenRedeemer and legacy pool contracts are outside this build.",
+    "Five named vault proxies are mapped to their implementations at the pinned block. Other vaults require individual routing evidence."
   ]
 }

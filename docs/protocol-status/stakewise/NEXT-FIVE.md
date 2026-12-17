@@ -1,6 +1,6 @@
 # Next five StakeWise vaults
 
-Five Ethereum vaults are ready for function-level scope review. The selection covers public ETH vaults with and without an ERC-20 share token, private vaults with the same two models, and the named FoxVault. Each candidate has a verified proxy runtime and a distinct implementation with an exact Sourcify match and no unresolved compiler library links.
+Five Ethereum vaults have been added to the catalog with pinned proxy routing and function-level evidence. The selection covers public ETH vaults with and without an ERC-20 share token, private vaults with the same two models, and the named FoxVault. Each candidate has a verified proxy runtime and a distinct implementation with an exact Sourcify match and no unresolved compiler library links.
 
 | Vault | Ethereum proxy | Implementation ABI entries |
 | --- | --- | ---: |
@@ -16,4 +16,4 @@ The four standard vault files differ from the June 2024 Sigma Prime revision `91
 
 Two additional reports narrow the comparison work. EthErc20Vault and EthPrivVault match the files at `eb90843`, and Consensys Diligence mentions both in the unused-imports finding on page 28. The scope appendix omits both vault implementations. EthVault matches at the same revision and still needs a scope citation. EthPrivErc20Vault matches the September 2024 Sigma Prime revision `dc5f9d8`. Page 4 limits that review to PR 97 changes, so confirm the covered lines before applying any credit.
 
-All four catalog status checks are pending for these 251 ABI entries. The 193 entries in the existing StakeWise catalog retain their previously verified results.
+All four catalog status checkers passed. The five implementations contribute 251 ABI entries and their proxy shells contribute ten fallback and receive entries. The 261 new entries comprise 179 same-code and 82 earlier-version rows. The 193 previous StakeWise rows match the prior export. The function inventory gives the defining source and report citation for each entry. [Function evidence](functions.csv)
