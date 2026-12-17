@@ -12,7 +12,7 @@ This batch covers five distinct deployments at Ethereum block 26,392,435. The ba
 
 ## Results
 
-Each callable has exactly one status. The two versions of EntryPoint have separate mainnet addresses. This batch adds v0.7 alongside the existing v0.8. Sablier Flow and Sablier Lockup are also separate products.
+The [function inventory](functions.csv) lists all 200 signatures, their status, source location and links to the supporting evidence. The two versions of EntryPoint have separate mainnet addresses. This batch adds v0.7 alongside the existing v0.8. Sablier Flow and Sablier Lockup are also separate products.
 
 | Product | Contracts or classes | Callable | Same code | Earlier version | Code unconfirmed | No report found yet | Unchecked |
 |---|---:|---:|---:|---:|---:|---:|---:|
