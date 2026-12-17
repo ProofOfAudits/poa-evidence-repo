@@ -1,0 +1,32 @@
+{
+  "id": "cap-stcusd",
+  "name": "CAP \u00b7 stcUSD yield vault",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://docs.cap.app/developers/addresses.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-cap-stcusd-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/cap-stcusd.summary.json",
+  "contracts": [
+    {
+      "key": "cap-stc",
+      "address": "0x88887be419578051ff9f4eb6c858a951921d8888",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cap-stc-impl"
+    },
+    {
+      "key": "cap-stc-impl",
+      "address": "0x42c0e0ef7c2f35de073f4d6f9c0e4483429c3d31",
+      "role": "implementation",
+      "storage": "cap-stc",
+      "compilationTarget": "contracts/token/StakedCap.sol:StakedCap"
+    }
+  ],
+  "limitations": [
+    "Core yield vault. The governance token, cUSD minting vault, and lending infrastructure have separate evidence boundaries."
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "reports": [
+    {
+      "id": "fv-cap-stcusd",
+      "protocolId": "cap-stcusd",
+      "firm": "CAP Security Cartel",
+      "title": "CAP Audit Report",
+      "dateLabel": "2025-06-23",
+      "url": "https://raw.githubusercontent.com/cap-labs-dev/cap-audits/996b94bd3cee2096b284cc49d8be9c20475a76b5/2025-06-23-Spearbit.pdf",
+      "sha256": "d9e7f441540162eb5aa2b1eb519d70172561165faba44733fe4be57d0f6f6040",
+      "reviewedCommit": "ad1f8d772585e3c4ba3d308f7ae72d113554978e",
+      "citedCommits": [
+        {
+          "sha": "ad1f8d772585e3c4ba3d308f7ae72d113554978e",
+          "citation": {
+            "documentSha256": "d9e7f441540162eb5aa2b1eb519d70172561165faba44733fe4be57d0f6f6040",
+            "locator": "page:3;section:Scope",
+            "page": 3,
+            "quote": "ad1f8d7",
+            "quoteSha256": "96ca6b68f0f31bf83d6341fc9d79dc5c749d21b823887d3cba2d52b7ffc46f99"
+          },
+          "repo": "cap-labs-dev/cap-contracts"
+        }
+      ],
+      "candidatePath": "/evidence/catalog/reports/cap-stcusd-d9e7f441540162eb.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    },
+    {
+      "firm": "OpenZeppelin",
+      "title": "Contracts 5.0 Release Audit",
+      "dateLabel": "3 October 2023 \u00b7 report date",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/49b5ab9509722e9f60e2ca27d36db73c104b431d/audits/2023-10-v5.0.pdf",
+      "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "reviewedCommit": null,
+      "reviewedVersion": "OpenZeppelin/openzeppelin-contracts: Scope Phase 1 at 99a4cfc; Scope Phase 2 at 8fff875; Scope Phase 3 at b027c35; Scope Phase 5 at adbb8c9 (build_library_audits.SCOPES); each binding compares the file at the phase that names it.",
+      "id": "fv-cap-stcusd-oz50",
+      "protocolId": "cap-stcusd",
+      "candidatePath": "/evidence/supplements/candidates/infinifi-oz-v5-0.json",
+      "gates": {
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "blocked",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "textExtractor": "pypdf via part2lib.Docs (quotes checked whitespace-collapsed against the cited page)"
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+      "file": "ERC20.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "ERC20.sol",
+        "quoteSha256": "6b30f721735ff646dfcba6c108b4ea7ebc365609d885fc9339fb4eaaf1c30d62"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "note": "The release audit names the base library file. Review of the distinct upgradeable-package source is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/token/StakedCap.sol",
+      "file": "StakedCap.sol",
+      "reportId": "fv-cap-stcusd",
+      "citation": {
+        "documentSha256": "d9e7f441540162eb5aa2b1eb519d70172561165faba44733fe4be57d0f6f6040",
+        "locator": "page:14;section:Scope",
+        "page": 14,
+        "quote": "The StakedCap contract",
+        "quoteSha256": "6dc388d46106558a61eabb1f9f0123ab88239a04806e2f479377ba8acc59b3ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "ad1f8d772585e3c4ba3d308f7ae72d113554978e",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/token/StakedCap.sol",
+        "deployedSha256": "b5787c5af5d4e0f857432f52d5401fb96180bf63ae14bce0d177b46142cb28e6",
+        "reviewedSha256": "7560c8299d43070ee66b10c11adb1be1313041f2e1539581040a418973d51600",
+        "changedLines": 49,
+        "statements": {
+          "state": "differs",
+          "changed": 19
+        }
+      },
+      "note": "contracts/token/StakedCap.sol differs after normalization at the recorded review revision ad1f8d7725."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol",
+      "file": "ERC20Permit.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "ERC20Permit.sol",
+        "quoteSha256": "abeaaa848dea100f87eed94887b132f88ef1d6b2161ccfe5045e246144824b2c"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "note": "The release audit names the base library file. Review of the distinct upgradeable-package source is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol",
+      "file": "EIP712.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "EIP712.sol",
+        "quoteSha256": "d6a089da5d3309ca2d90a2a4bac47b3544aaf61961174da4b24a62e5fb64ecc4"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "note": "The release audit names the base library file. Review of the distinct upgradeable-package source is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "@openzeppelin/contracts/proxy/Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-stc"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "5f5081378d4bc82b814b0d64990b7f7b9c69697593b73a3341f4a269940ba540",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 17,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "contracts/proxy/Proxy.sol differs after normalization at the recorded review revision 8fff875589."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+      "file": "UUPSUpgradeable.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "UUPSUpgradeable.sol",
+        "quoteSha256": "ac8af97fe7a49b6d2dbb9860db761eb38dd17cfd879d6c5271a351ec17f521d6"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/utils/UUPSUpgradeable.sol",
+        "deployedSha256": "2d07bcf9728190a5c807cf68defc3f3c52aa098d04770d44af37f30abade38d5",
+        "reviewedSha256": "62e4f6c4b206e8351d99667342e5854f9998bd531a3fcc242798268d0e8c9295",
+        "changedLines": 70,
+        "statements": {
+          "state": "differs",
+          "changed": 33
+        }
+      },
+      "note": "contracts/proxy/utils/UUPSUpgradeable.sol differs after normalization at the recorded review revision 8fff875589."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC4626Upgradeable.sol",
+      "file": "ERC4626.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "ERC4626.sol",
+        "quoteSha256": "9a3264e8917dc157d361d959023139c0bc3eb93d1900c248c3c635e4efcba67f"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "note": "The OpenZeppelin 5.0 report names the base library file. Review of the separate deployed upgradeable-package file is unconfirmed."
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "ruling": "weak",
+      "reason": "inferred",
+      "note": "The release audit names the base library file. Review of the distinct upgradeable-package source is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "d9e7f441540162eb5aa2b1eb519d70172561165faba44733fe4be57d0f6f6040",
+      "sourcePath": "contracts/token/StakedCap.sol",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "contracts/token/StakedCap.sol differs after normalization at the recorded review revision ad1f8d7725."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "ruling": "weak",
+      "reason": "inferred",
+      "note": "The release audit names the base library file. Review of the distinct upgradeable-package source is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "ruling": "weak",
+      "reason": "inferred",
+      "note": "The release audit names the base library file. Review of the distinct upgradeable-package source is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "@openzeppelin/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "cap-stc"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "contracts/proxy/Proxy.sol differs after normalization at the recorded review revision 8fff875589."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "contracts/proxy/utils/UUPSUpgradeable.sol differs after normalization at the recorded review revision 8fff875589."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC4626Upgradeable.sol",
+      "contractIds": [
+        "cap-stc-impl"
+      ],
+      "ruling": "weak",
+      "reason": "inferred",
+      "note": "The OpenZeppelin 5.0 report names the base library file. Review of the separate deployed upgradeable-package file is unconfirmed."
+    }
+  ]
+}

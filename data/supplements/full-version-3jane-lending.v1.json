@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "reports": [
+    {
+      "id": "fv-3jane-lending",
+      "protocolId": "3jane-lending",
+      "firm": "Electisec",
+      "title": "3Jane Moneymarket Smart Contract Security Assessment",
+      "dateLabel": "2025-10-18",
+      "url": "https://raw.githubusercontent.com/3jane-protocol/audits/1a852c43fb6047a71fc772b23a09152dce9c5618/electisec-audit.pdf",
+      "sha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+      "reviewedCommit": "bcfbebfac56f0e8d1497efde6524eeb3e4d553ea",
+      "citedCommits": [
+        {
+          "sha": "bcfbebfac56f0e8d1497efde6524eeb3e4d553ea",
+          "citation": {
+            "documentSha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+            "locator": "page:5;section:Scope",
+            "page": 5,
+            "quote": "bcfbebfac56f0e8d1497efde6524eeb3e4d553ea",
+            "quoteSha256": "d829f6575d7363cb9f8c8a8bb93b4fc9316039848424b0c7344a4eb422d6b0d2"
+          },
+          "repo": "3jane-protocol/moneymarket-contracts"
+        }
+      ],
+      "candidatePath": "/evidence/catalog/reports/3jane-lending-75ed1fb3aebe6032.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    },
+    {
+      "firm": "OpenZeppelin",
+      "title": "Contracts 5.0 Release Audit",
+      "dateLabel": "3 October 2023 \u00b7 report date",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/49b5ab9509722e9f60e2ca27d36db73c104b431d/audits/2023-10-v5.0.pdf",
+      "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "reviewedCommit": null,
+      "reviewedVersion": "OpenZeppelin/openzeppelin-contracts: Scope Phase 1 at 99a4cfc; Scope Phase 2 at 8fff875; Scope Phase 3 at b027c35; Scope Phase 5 at adbb8c9 (build_library_audits.SCOPES); each binding compares the file at the phase that names it.",
+      "id": "fv-3jane-lending-oz50",
+      "protocolId": "3jane-lending",
+      "candidatePath": "/evidence/supplements/candidates/infinifi-oz-v5-0.json",
+      "gates": {
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "blocked",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "textExtractor": "pypdf via part2lib.Docs (quotes checked whitespace-collapsed against the cited page)"
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/Morpho.sol",
+      "file": "Morpho.sol",
+      "reportId": "fv-3jane-lending",
+      "citation": {
+        "documentSha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "Morpho.sol",
+        "quoteSha256": "4de77c5f548cf239faf27e2892a76c073e226acaef0b0ae9b0fc6d33381fae3c"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "jane-lending-impl"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "bcfbebfac56f0e8d1497efde6524eeb3e4d553ea",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/Morpho.sol",
+        "deployedSha256": "973ec700b4d432eb9c3915176cb61bf18f680bd22a76955a08d7bf5563d95e13",
+        "reviewedSha256": "5aa41f43d88a7d87565ce7b2da5cce506116709c877ed3bd3da1ea320bea315f",
+        "changedLines": 14,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/MorphoCredit.sol",
+      "file": "MorphoCredit.sol",
+      "reportId": "fv-3jane-lending",
+      "citation": {
+        "documentSha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "MorphoCredit.sol",
+        "quoteSha256": "937b97d3ac271f435a6cc5fac09dba90f1db2e454e44c17473581597c0191532"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "jane-lending-impl"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "bcfbebfac56f0e8d1497efde6524eeb3e4d553ea",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/MorphoCredit.sol",
+        "deployedSha256": "4972e92d345ff18338b8edff731f6b916f3a713ffd3f078ed6e4a724e37a1770",
+        "reviewedSha256": "0fec1ccf29601d6c11dd900f9ced6c5137c8a89ed28c042ef55f038b45c67396",
+        "changedLines": 52,
+        "statements": {
+          "state": "differs",
+          "changed": 31
+        }
+      },
+      "note": "src/MorphoCredit.sol differs after normalization at the recorded review revision bcfbebfac5."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "lib/openzeppelin/contracts/proxy/Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "fv-3jane-lending-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "jane-lending"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "5f5081378d4bc82b814b0d64990b7f7b9c69697593b73a3341f4a269940ba540",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 17,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "contracts/proxy/Proxy.sol differs after normalization at the recorded review revision 8fff875589."
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+      "sourcePath": "src/MorphoCredit.sol",
+      "contractIds": [
+        "jane-lending-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "src/MorphoCredit.sol differs after normalization at the recorded review revision bcfbebfac5."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "jane-lending"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "contracts/proxy/Proxy.sol differs after normalization at the recorded review revision 8fff875589."
+    }
+  ]
+}

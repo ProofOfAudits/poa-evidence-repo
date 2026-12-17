@@ -1,0 +1,32 @@
+{
+  "id": "cian-yield-layer",
+  "name": "CIAN \u00b7 stETH Yield Layer vault",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://docs.cian.app/yieldlayer/for-builders-developer-documentation/yield-layer-contracts.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-cian-yield-layer-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/cian-yield-layer.summary.json",
+  "contracts": [
+    {
+      "key": "cian",
+      "address": "0xb13aa2d0345b0439b064f26b82d8dcf3f508775d",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cian-impl"
+    },
+    {
+      "key": "cian-impl",
+      "address": "0xa1dc0b6a02ab091580dc57bdd5fe8a9e577e0842",
+      "role": "implementation",
+      "storage": "cian",
+      "compilationTarget": "contracts/main/vault/VaultYieldETH.sol:VaultYieldETH"
+    }
+  ],
+  "limitations": [
+    "Ethereum stETH vault only. The strategy adapters, managers and other vaults are separate deployments."
+  ]
+}

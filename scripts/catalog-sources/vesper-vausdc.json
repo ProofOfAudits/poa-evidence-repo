@@ -1,0 +1,32 @@
+{
+  "id": "vesper-vausdc",
+  "name": "Vesper \u00b7 vaUSDC vault",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://github.com/vesperfi/vesper-pools/blob/master/deployments/mainnet/vausdc/VPool_Proxy.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-vesper-vausdc-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/vesper-vausdc.summary.json",
+  "contracts": [
+    {
+      "key": "vesper-proxy",
+      "address": "0xa8b607aa09b6a2e306f93e74c282fb13f6a80452",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.7/openzeppelin/proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "vesper-impl"
+    },
+    {
+      "key": "vesper-impl",
+      "address": "0x3ceddef5cbe54674fcbe1b4368a68b8d6a20fc46",
+      "role": "implementation",
+      "storage": "vesper-proxy",
+      "compilationTarget": "contracts/pool/VPool.sol:VPool"
+    }
+  ],
+  "limitations": [
+    "Ethereum vaUSDC pool only. Strategies, pool accounting, and other pools are separate deployments."
+  ]
+}
