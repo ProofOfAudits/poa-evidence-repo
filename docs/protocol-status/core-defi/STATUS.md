@@ -1,5 +1,7 @@
 # Five core Ethereum DeFi deployments
 
+The [deployment expansion](DEPLOYMENT-EXPANSION.md) adds the census across all five protocols and updates the current CAP and Vesper coverage. The table below describes the initial batch.
+
 This batch adds 289 callable entries from five distinct DefiLlama protocols. Each build starts at the deployed, user-facing product address and includes its proxy and implementation. CAP appears once in this batch through stcUSD. Its governance-token build in PR #52 was separate supporting evidence.
 
 | Core deployment | Proxy | Same code | Earlier version | Code not confirmed | No report found yet | Entries |

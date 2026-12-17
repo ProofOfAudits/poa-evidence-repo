@@ -12,11 +12,36 @@
     {
       "key": "vesper-proxy",
       "address": "0xa8b607aa09b6a2e306f93e74c282fb13f6a80452",
-      "role": "proxy surface",
+      "role": "proxy class",
       "storage": "self",
       "compilationTarget": "solc_0.7/openzeppelin/proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
       "proxyKind": "eip1967",
-      "proxyOf": "vesper-impl"
+      "proxyOf": "vesper-impl",
+      "implementations": [
+        "vesper-impl"
+      ],
+      "sameCode": [
+        {
+          "address": "0x0538c8bac84e95a9df8ac10aad17dbe81b9e36ee",
+          "implementation": "vesper-impl",
+          "name": "vaDAI"
+        },
+        {
+          "address": "0xc14900dfb1aa54e7674e1ecf9ce02b3b35157ba5",
+          "implementation": "vesper-impl",
+          "name": "vaFRAX"
+        },
+        {
+          "address": "0xef4f4604106de23cdadfeae08fcc34602cb475c1",
+          "implementation": "vesper-impl",
+          "name": "vaLINK"
+        },
+        {
+          "address": "0x01e1d41c1159b745298724c5fd3eaff3da1c6efd",
+          "implementation": "vesper-impl",
+          "name": "vaWBTC"
+        }
+      ]
     },
     {
       "key": "vesper-impl",
@@ -27,6 +52,6 @@
     }
   ],
   "limitations": [
-    "Ethereum vaUSDC pool only. Strategies, pool accounting, and other pools are separate deployments."
+    "Five Ethereum pools with the same proxy runtime and implementation: vaUSDC, vaDAI, vaFRAX, vaLINK and vaWBTC. Pool strategies, accounting contracts and other pools require separate evidence."
   ]
 }

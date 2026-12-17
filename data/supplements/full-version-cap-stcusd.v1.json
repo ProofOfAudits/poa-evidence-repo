@@ -60,6 +60,42 @@
         "G7": "not_applicable"
       },
       "textExtractor": "pypdf via part2lib.Docs (quotes checked whitespace-collapsed against the cited page)"
+    },
+    {
+      "id": "fv-cap-cusd-sherlock",
+      "protocolId": "cap-stcusd",
+      "firm": "Sherlock",
+      "title": "Cap Security Review",
+      "dateLabel": "2025-07",
+      "url": "https://raw.githubusercontent.com/cap-labs-dev/cap-audits/996b94bd3cee2096b284cc49d8be9c20475a76b5/2025-09-03-Sherlock.pdf",
+      "sha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+      "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+      "citedCommits": [
+        {
+          "sha": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+          "citation": {
+            "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+            "locator": "page:2;section:Scope",
+            "page": 2,
+            "quote": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+            "quoteSha256": "3fca8d20f2f30649cb286968eb7223edec8b806016d725fe2b13d617fe59f41c"
+          },
+          "repo": "cap-labs-dev/cap-contracts"
+        }
+      ],
+      "candidatePath": "/evidence/catalog/reports/cap-cusd-sherlock-230402af1dc59246.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
     }
   ],
   "bindings": [
@@ -234,6 +270,560 @@
         "cap-stc-impl"
       ],
       "note": "The OpenZeppelin 5.0 report names the base library file. Review of the separate deployed upgradeable-package file is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/lendingPool/Lender.sol",
+      "file": "Lender.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "contracts/lendingPool/Lender.sol",
+        "quoteSha256": "0985fc61402ca4c6b43460077780495e327d9f8fd0a8777cd7968544b4c91069"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-lender-impl"
+      ],
+      "note": "Compared the defining source with the report revision 0a57fbfdba.",
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/lendingPool/Lender.sol",
+        "deployedSha256": "ba6aadbcb4c702908e4d175d51c3725fa2933e92c392d2f1076f0a4868626453",
+        "reviewedSha256": "6d043bad8b0f4f39a2fb6dfc8903768479da76e9d027ee78ec9184e2ba5bf9b8",
+        "changedLines": 18,
+        "statements": {
+          "state": "differs",
+          "changed": 8
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/vault/Vault.sol",
+      "file": "Vault.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/vault/Vault.sol",
+        "quoteSha256": "45176327bb7fb4c95cf0ec3a74e1a45b22b9a2e9a0eda0b61c8129686df80b54"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "note": "Compared the defining source with the report revision 0a57fbfdba.",
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/vault/Vault.sol",
+        "deployedSha256": "92e1009f8db5a70b3461e66468ed1c04cab6478f013e27851d2dcde679a94b49",
+        "reviewedSha256": "a51ebc4b36bcc54f090f5265648353c33bfa8211aea6290cf7b606b93ee26ff5",
+        "changedLines": 69,
+        "statements": {
+          "state": "differs",
+          "changed": 43
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+      "file": "ERC20.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "ERC20.sol",
+        "quoteSha256": "6b30f721735ff646dfcba6c108b4ea7ebc365609d885fc9339fb4eaaf1c30d62"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "note": "The report names the standard base file. Review of the separate upgradeable package file is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/vault/FractionalReserve.sol",
+      "file": "FractionalReserve.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/vault/FractionalReserve.sol",
+        "quoteSha256": "bc12f9d50501e73dd0928026bad380f84f834aa4e0807d899045eeb5115801a0"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "note": "Compared the defining source with the report revision 0a57fbfdba.",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/vault/FractionalReserve.sol",
+        "deployedSha256": "95e7d8b9f80f6b41ce09df792883be25f4e5f21f28e44c92cfe9b33523a376d8",
+        "reviewedSha256": "95e7d8b9f80f6b41ce09df792883be25f4e5f21f28e44c92cfe9b33523a376d8",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/vault/Minter.sol",
+      "file": "Minter.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/vault/Minter.sol",
+        "quoteSha256": "da70d264f1fc809987b8a973400a70eeb517994ca39a5e74951aded23f999b00"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "note": "Compared the defining source with the report revision 0a57fbfdba.",
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/vault/Minter.sol",
+        "deployedSha256": "230dc72cca4d7d97bfab292e4830854b3c591ec2838eca2b0c3143023963db1e",
+        "reviewedSha256": "c2c2a5e32ddbac5d2a815c52723c08b48c434906a0ea6d623995bf01bffaa69f",
+        "changedLines": 74,
+        "statements": {
+          "state": "differs",
+          "changed": 36
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol",
+      "file": "ERC20Permit.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "ERC20Permit.sol",
+        "quoteSha256": "abeaaa848dea100f87eed94887b132f88ef1d6b2161ccfe5045e246144824b2c"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "note": "The report names the standard base file. Review of the separate upgradeable package file is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol",
+      "file": "EIP712.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "EIP712.sol",
+        "quoteSha256": "d6a089da5d3309ca2d90a2a4bac47b3544aaf61961174da4b24a62e5fb64ecc4"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "note": "The report names the standard base file. Review of the separate upgradeable package file is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "ERC1967Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-cusd",
+        "cap-lender"
+      ],
+      "note": "Compared the defining source with the report revision 8fff875589.",
+      "contracts": [
+        "Proxy"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "2411c9f5598ade81b395c04d6c0163546082fb84cac09ed9b55f6cf1a6fa8d45",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 4,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/token/CapToken.sol",
+      "file": "CapToken.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/token/CapToken.sol",
+        "quoteSha256": "7e7687e1951cd11251961fe3c7532a62a3021dc86d4a77229f96de7b7928f385"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "note": "Compared the defining source with the report revision 0a57fbfdba.",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/token/CapToken.sol",
+        "deployedSha256": "2047e1a79a8d93242f773c4088a830204f735454d44cf3ab576f78a37d9ce7f5",
+        "reviewedSha256": "2047e1a79a8d93242f773c4088a830204f735454d44cf3ab576f78a37d9ce7f5",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol",
+      "file": "Pausable.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:8;section:Scope",
+        "page": 8,
+        "quote": "Pausable.sol",
+        "quoteSha256": "f9a031d0aa2ddfb8b465f5587300094a22d12d58ff95eace727a8bf69590c469"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "note": "The report names the standard base file. Review of the separate upgradeable package file is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+      "file": "UUPSUpgradeable.sol",
+      "reportId": "fv-cap-stcusd-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "UUPSUpgradeable.sol",
+        "quoteSha256": "ac8af97fe7a49b6d2dbb9860db761eb38dd17cfd879d6c5271a351ec17f521d6"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-cusd-impl",
+        "cap-lender-impl"
+      ],
+      "note": "Compared the defining source with the report revision 8fff875589.",
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/utils/UUPSUpgradeable.sol",
+        "deployedSha256": "2d07bcf9728190a5c807cf68defc3f3c52aa098d04770d44af37f30abade38d5",
+        "reviewedSha256": "62e4f6c4b206e8351d99667342e5854f9998bd531a3fcc242798268d0e8c9295",
+        "changedLines": 70,
+        "statements": {
+          "state": "differs",
+          "changed": 33
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/lendingPool/libraries/ValidationLogic.sol",
+      "file": "ValidationLogic.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "contracts/lendingPool/libraries/ValidationLogic.sol",
+        "quoteSha256": "78ea9e1096f075af711e2db6e968d99c09908ac49ba4645027ed0a3217528714"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-validation-logic"
+      ],
+      "note": "Compared the defining source with the report revision 0a57fbfdba.",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/lendingPool/libraries/ValidationLogic.sol",
+        "deployedSha256": "f656780a12a8a6f69efa6f4fa4452fcf625a5c40a26804cf4cee4f85ceb48a26",
+        "reviewedSha256": "f656780a12a8a6f69efa6f4fa4452fcf625a5c40a26804cf4cee4f85ceb48a26",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/vault/libraries/VaultLogic.sol",
+      "file": "VaultLogic.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/vault/libraries/VaultLogic.sol",
+        "quoteSha256": "569e7bccf165abf3017b5748004e23dc281ed2b3f42786db7cab4d3927020499"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-vault-logic"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/vault/libraries/VaultLogic.sol",
+        "deployedSha256": "4d78293b720abb0543db6caddd53501f006994413476e36796b15b0f64f0fffc",
+        "reviewedSha256": "4d78293b720abb0543db6caddd53501f006994413476e36796b15b0f64f0fffc",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/vault/libraries/MinterLogic.sol",
+      "file": "MinterLogic.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/vault/libraries/MinterLogic.sol",
+        "quoteSha256": "00e77a34f8ac4ae103ca83a464fd36c2a661e577ff572f64d0bf34cdda49a34c"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-minter-logic"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/vault/libraries/MinterLogic.sol",
+        "deployedSha256": "d561e348216c2fc44c68a7e81948b2c3515f33d0eae6949f42ff12cd4c1d68df",
+        "reviewedSha256": "20365c21e0df68e2cb372b933f31cf7cfd10e0f95c041014691b8296a726ab3f",
+        "changedLines": 4,
+        "statements": {
+          "state": "differs",
+          "changed": 4
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/vault/libraries/FractionalReserveLogic.sol",
+      "file": "FractionalReserveLogic.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/vault/libraries/FractionalReserveLogic.sol",
+        "quoteSha256": "9115f9d17e0ed1efffa1e465a4265eb62753daa3fa7941ebeba200ed202b2006"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-fractional-reserve-logic"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/vault/libraries/FractionalReserveLogic.sol",
+        "deployedSha256": "125dac4c3f341e7bcd7993a1dcabbb49ceaf7463b42028d9e87026736513714b",
+        "reviewedSha256": "257f2a5be1801667d832738b29285d4d76df560171f9930eada9a94913f5ef51",
+        "changedLines": 19,
+        "statements": {
+          "state": "differs",
+          "changed": 16
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/lendingPool/libraries/ViewLogic.sol",
+      "file": "ViewLogic.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "contracts/lendingPool/libraries/ViewLogic.sol",
+        "quoteSha256": "78d701ee62beb0759db7730854946f5dcd0510ad95f671d0cc9fdbfdc75ac810"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-view-logic"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/lendingPool/libraries/ViewLogic.sol",
+        "deployedSha256": "f04fbd39aeaaa1fa815fdfd3f7a65125eefa328d51df3bbf4bacacd544952a1f",
+        "reviewedSha256": "f04fbd39aeaaa1fa815fdfd3f7a65125eefa328d51df3bbf4bacacd544952a1f",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/lendingPool/libraries/BorrowLogic.sol",
+      "file": "BorrowLogic.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "contracts/lendingPool/libraries/BorrowLogic.sol",
+        "quoteSha256": "66d3f0cff4049a2b8137893b0859a6fc5bd88452a5b7a9542041978f10613e6d"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-borrow-logic"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/lendingPool/libraries/BorrowLogic.sol",
+        "deployedSha256": "91510e2dd1f89844414efdd4016d8319dc8296397760b5447cb8b3269d937453",
+        "reviewedSha256": "256690dd3d1fd008cc39324fbebdc58918757b80e4c832a91f3925b996a5d028",
+        "changedLines": 7,
+        "statements": {
+          "state": "differs",
+          "changed": 2
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/lendingPool/libraries/ReserveLogic.sol",
+      "file": "ReserveLogic.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "contracts/lendingPool/libraries/ReserveLogic.sol",
+        "quoteSha256": "50bed0ea2120579b1e0c1b9d8f6d8aa92a72fb1c50a75af8c7adf8ebf776cbb0"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-reserve-logic"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/lendingPool/libraries/ReserveLogic.sol",
+        "deployedSha256": "2906c7e73e732a1fd498151882ea991a8d02457df9f6cea6bc77ddf5968f4298",
+        "reviewedSha256": "e44053b2381de0ce7bda14839d143945dd34fffd1ea01badf462ed85d4b60c49",
+        "changedLines": 13,
+        "statements": {
+          "state": "differs",
+          "changed": 5
+        }
+      }
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "sourcePath": "contracts/lendingPool/libraries/LiquidationLogic.sol",
+      "file": "LiquidationLogic.sol",
+      "reportId": "fv-cap-cusd-sherlock",
+      "citation": {
+        "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "contracts/lendingPool/libraries/LiquidationLogic.sol",
+        "quoteSha256": "d4c438671a4020d80ee921a904ceb37599eaea0aeabb8556d5a2a34e1bed2461"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "cap-liquidation-logic"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0a57fbfdba7f54e516b5ed412548b7e415f3739d",
+        "repo": "cap-labs-dev/cap-contracts",
+        "repoPath": "contracts/lendingPool/libraries/LiquidationLogic.sol",
+        "deployedSha256": "3ce41c019743e45f956cf22442080128bc4feba303b7249995569fd8723e3b99",
+        "reviewedSha256": "6e6f55a0202af0f3089cb0ba3bdae19a96d04ff275357b2de9e702ba5d437157",
+        "changedLines": 18,
+        "statements": {
+          "state": "differs",
+          "changed": 12
+        }
+      }
     }
   ],
   "creditRulings": [
@@ -313,6 +903,107 @@
       "ruling": "weak",
       "reason": "inferred",
       "note": "The OpenZeppelin 5.0 report names the base library file. Review of the separate deployed upgradeable-package file is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+      "sourcePath": "contracts/lendingPool/Lender.sol",
+      "contractIds": [
+        "cap-lender-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Compared the defining source with the report revision 0a57fbfdba."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+      "sourcePath": "contracts/vault/Vault.sol",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Compared the defining source with the report revision 0a57fbfdba."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "ruling": "weak",
+      "reason": "inferred",
+      "note": "The report names the standard base file. Review of the separate upgradeable package file is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "230402af1dc59246a042cbfa7e57933e3a61228ca63ea3459e56f50c202c08f0",
+      "sourcePath": "contracts/vault/Minter.sol",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Compared the defining source with the report revision 0a57fbfdba."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "ruling": "weak",
+      "reason": "inferred",
+      "note": "The report names the standard base file. Review of the separate upgradeable package file is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "ruling": "weak",
+      "reason": "inferred",
+      "note": "The report names the standard base file. Review of the separate upgradeable package file is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "ERC1967Proxy.sol",
+      "contractIds": [
+        "cap-cusd",
+        "cap-lender"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Compared the defining source with the report revision 8fff875589."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol",
+      "contractIds": [
+        "cap-cusd-impl"
+      ],
+      "ruling": "weak",
+      "reason": "inferred",
+      "note": "The report names the standard base file. Review of the separate upgradeable package file is unconfirmed."
+    },
+    {
+      "protocolId": "cap-stcusd",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+      "contractIds": [
+        "cap-cusd-impl",
+        "cap-lender-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Compared the defining source with the report revision 8fff875589."
     }
   ]
 }
