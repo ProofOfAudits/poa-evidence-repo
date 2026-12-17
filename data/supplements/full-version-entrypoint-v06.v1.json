@@ -143,6 +143,99 @@
           "changed": 16
         }
       }
+    },
+    {
+      "protocolId": "entrypoint-v06",
+      "sourcePath": "contracts/samples/SimpleAccountFactory.sol",
+      "file": "SimpleAccountFactory.sol",
+      "reportId": "fv-entrypoint-v06",
+      "citation": {
+        "documentSha256": "78c717f97e9a129c836d17992117a02eecd5b3b4a46010cd4234ceadf6f7f379",
+        "locator": "page:5;section:Scope",
+        "page": 5,
+        "quote": "SimpleAccountFactory.sol",
+        "quoteSha256": "569b094be31f86bc9db2c98d9c89349a507130ec6b0fbc33f240eed37fcedaf1"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "entrypoint-v06-factory"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "f3b5f795515ad8a7a7bf447575d6554854b820da",
+        "repo": "eth-infinitism/account-abstraction",
+        "repoPath": "contracts/samples/SimpleAccountFactory.sol",
+        "deployedSha256": "6713c55d9e369d207d8c0af82b8d3349e96c1477cbfed898a3748461d2070375",
+        "reviewedSha256": "6713c55d9e369d207d8c0af82b8d3349e96c1477cbfed898a3748461d2070375",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "entrypoint-v06",
+      "sourcePath": "contracts/samples/SimpleAccount.sol",
+      "file": "SimpleAccount.sol",
+      "reportId": "fv-entrypoint-v06",
+      "citation": {
+        "documentSha256": "78c717f97e9a129c836d17992117a02eecd5b3b4a46010cd4234ceadf6f7f379",
+        "locator": "page:5;section:Scope",
+        "page": 5,
+        "quote": "SimpleAccount.sol",
+        "quoteSha256": "f273db8ca2ebc13f80c11474bcc5b2243fb10cc94d9fcd1f7ef43a35256a45a4"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "entrypoint-v06-account"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "f3b5f795515ad8a7a7bf447575d6554854b820da",
+        "repo": "eth-infinitism/account-abstraction",
+        "repoPath": "contracts/samples/SimpleAccount.sol",
+        "deployedSha256": "c49d34baca7058dd3dbef0347080959b1d6249600e8d705f2b585ac864222d60",
+        "reviewedSha256": "8ecd8f8bdb2beceba51d5a5303ef89c5f9723e6f25a37937c69a6f11e917ee32",
+        "changedLines": 19,
+        "statements": {
+          "state": "differs",
+          "changed": 11
+        }
+      }
+    },
+    {
+      "protocolId": "entrypoint-v06",
+      "sourcePath": "contracts/core/BaseAccount.sol",
+      "file": "BaseAccount.sol",
+      "reportId": "fv-entrypoint-v06",
+      "citation": {
+        "documentSha256": "78c717f97e9a129c836d17992117a02eecd5b3b4a46010cd4234ceadf6f7f379",
+        "locator": "page:5;section:Scope",
+        "page": 5,
+        "quote": "BaseAccount.sol",
+        "quoteSha256": "abf26e31a987169183c194c41a091028c0d2fdb7669395247c1ea881f18fe8d7"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "entrypoint-v06-account"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "f3b5f795515ad8a7a7bf447575d6554854b820da",
+        "repo": "eth-infinitism/account-abstraction",
+        "repoPath": "contracts/core/BaseAccount.sol",
+        "deployedSha256": "4014b2c8e815c9a8403ba0b3dccca991e760789b7f81e9b3c156dac9dc6bbc5d",
+        "reviewedSha256": "d3336783a14bc82d00da61fca0668909bca953c7820201c6e4c45b73eeffef27",
+        "changedLines": 37,
+        "statements": {
+          "state": "differs",
+          "changed": 11
+        }
+      }
     }
   ],
   "creditRulings": [
@@ -156,6 +249,28 @@
       "ruling": "weak",
       "reason": "earlier-version",
       "note": "EntryPoint.sol differs from both reviewed revisions. The deployed file adds nonce management and reentrancy protection after f3b5f795515a."
+    },
+    {
+      "protocolId": "entrypoint-v06",
+      "documentSha256": "78c717f97e9a129c836d17992117a02eecd5b3b4a46010cd4234ceadf6f7f379",
+      "sourcePath": "contracts/samples/SimpleAccount.sol",
+      "contractIds": [
+        "entrypoint-v06-account"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "SimpleAccount.sol differs from both reviewed revisions. Nonce handling changed after the fix review at f3b5f795515a."
+    },
+    {
+      "protocolId": "entrypoint-v06",
+      "documentSha256": "78c717f97e9a129c836d17992117a02eecd5b3b4a46010cd4234ceadf6f7f379",
+      "sourcePath": "contracts/core/BaseAccount.sol",
+      "contractIds": [
+        "entrypoint-v06-account"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "BaseAccount.sol differs from both reviewed revisions. Nonce handling changed after the fix review at f3b5f795515a."
     }
   ]
 }

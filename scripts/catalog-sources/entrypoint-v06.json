@@ -1,7 +1,7 @@
 {
   "id": "entrypoint-v06",
   "name": "ERC-4337 EntryPoint v0.6",
-  "version": "Ethereum v0.6.0 \u00b7 EntryPoint and SenderCreator",
+  "version": "Ethereum v0.6.0 \u00b7 EntryPoint core and SimpleAccount reference contracts",
   "deploymentSource": "https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.6.0",
   "evidenceMode": "full",
   "pinnedExtension": "pinned-state-entrypoint-v06-2026-12-17.json",
@@ -23,10 +23,43 @@
       "storage": "self",
       "compilationTarget": "contracts/core/SenderCreator.sol:SenderCreator",
       "deploymentNote": "Created by EntryPoint at nonce 1 and held as its immutable SenderCreator."
+    },
+    {
+      "key": "entrypoint-v06-factory",
+      "address": "0x9406cc6185a346906296840746125a0e44976454",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/samples/SimpleAccountFactory.sol:SimpleAccountFactory"
+    },
+    {
+      "key": "entrypoint-v06-account",
+      "address": "0x8abb13360b87be5eeb1b98647a016add927a136c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/samples/SimpleAccount.sol:SimpleAccount",
+      "addressRead": {
+        "contract": "entrypoint-v06-factory",
+        "method": "accountImplementation"
+      },
+      "deploymentNote": "Initial implementation created by SimpleAccountFactory. Individual ERC1967 wallet proxies can upgrade independently."
     }
   ],
-  "extraReads": [],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "entrypoint-v06-account",
+      "method": "entryPoint",
+      "expectKey": "entrypoint-v06-core"
+    }
+  ],
   "limitations": [
-    "EntryPoint core only. User accounts, paymasters, factories and off-chain simulation helpers are outside the core."
+    "Includes EntryPoint, SenderCreator, SimpleAccountFactory and the initial SimpleAccount implementation. Individual user wallet proxies, subsequent upgrades, third-party factories, paymasters and off-chain tools are outside this deployment inventory."
+  ],
+  "supersedes": [
+    {
+      "buildId": "1e7769cfab35fa62cb283f4fe9ae1471cd74565eecbab6d504c837220bbcca33",
+      "dataUrl": "/evidence/catalog/entrypoint-v06-1e7769cfab35fa62.json",
+      "version": "Ethereum v0.6.0 \u00b7 EntryPoint and SenderCreator"
+    }
   ]
 }
