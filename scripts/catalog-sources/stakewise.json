@@ -1,0 +1,100 @@
+{
+  "id": "stakewise",
+  "name": "StakeWise V3 \u00b7 osETH, Keeper and vault registries",
+  "version": "Ethereum \u00b7 osETH core",
+  "deploymentSource": "https://github.com/stakewise/v3-core/blob/513fa34fe17e001c0c20e33d3e99feffb01d5d09/deployments/mainnet.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-stakewise-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/stakewise.summary.json",
+  "contracts": [
+    {
+      "key": "sw-vaultsregistry",
+      "address": "0x3a0008a588772446f6e656133c2d5029cc4fc20e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/VaultsRegistry.sol:VaultsRegistry"
+    },
+    {
+      "key": "sw-keeper",
+      "address": "0x6b5815467da09daa7dc83db21c9239d98bb487b5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/keeper/Keeper.sol:Keeper"
+    },
+    {
+      "key": "sw-depositdataregistry",
+      "address": "0x75ab6ddce07556639333d3df1eaa684f5735223e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/validators/DepositDataRegistry.sol:DepositDataRegistry"
+    },
+    {
+      "key": "sw-sharedmevescrow",
+      "address": "0x48319f97e5da1233c21c48b80097c0fb7a20ff86",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/mev/SharedMevEscrow.sol:SharedMevEscrow"
+    },
+    {
+      "key": "sw-ostoken",
+      "address": "0xf1c9acdc66974dfb6decb12aa385b9cd01190e38",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/osToken/OsToken.sol:OsToken"
+    },
+    {
+      "key": "sw-ostokenconfig",
+      "address": "0x287d1e2a8de183a8bf8f2b09fa1340fbd766eb59",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/tokens/OsTokenConfig.sol:OsTokenConfig"
+    },
+    {
+      "key": "sw-ostokenflashloans",
+      "address": "0xebe12d858e55ddc5fc5a8153dc3e117824fbf5d2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/tokens/OsTokenFlashLoans.sol:OsTokenFlashLoans"
+    },
+    {
+      "key": "sw-ostokenvaultcontroller",
+      "address": "0x2a261e60fb14586b474c208b1b7ac6d0f5000306",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/osToken/OsTokenVaultController.sol:OsTokenVaultController"
+    },
+    {
+      "key": "sw-ostokenvaultescrow",
+      "address": "0x09e84205df7c68907e619d07afd90143c5763605",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/tokens/EthOsTokenVaultEscrow.sol:EthOsTokenVaultEscrow"
+    },
+    {
+      "key": "sw-pricefeed",
+      "address": "0x8023518b2192fb5384dadc596765b3dd1cdfe471",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/osToken/PriceFeed.sol:PriceFeed"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "sw-pricefeed",
+      "method": "osTokenVaultController",
+      "expectKey": "sw-ostokenvaultcontroller"
+    },
+    {
+      "kind": "call",
+      "contract": "sw-ostokenvaultcontroller",
+      "method": "keeper",
+      "expectKey": "sw-keeper"
+    }
+  ],
+  "limitations": [
+    "Ethereum osETH issuance, Keeper, shared MEV escrow, vault and deposit-data registries. Individual staking vaults, vault factories, operator tools, curators, reward distribution and legacy pool contracts are separate deployments."
+  ]
+}
