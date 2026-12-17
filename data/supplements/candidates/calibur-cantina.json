@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "full-versions-2026-12-17-calibur-cantina",
+  "origin": {
+    "url": "https://raw.githubusercontent.com/Uniswap/calibur/3f16977e8846256ffce234e99f27d8a47c8e772e/audits/Cantina_audit.pdf",
+    "publisher": "Uniswap",
+    "fetchedAt": "2026-12-17T07:07:47Z",
+    "contentSha256": "89e79f3ef99ded01ae4526532b94278fcb8d36cf8876b3ac7f45ed4f46f961c8",
+    "etag": null,
+    "contentType": "application/pdf",
+    "discoveredVia": "https://raw.githubusercontent.com/Uniswap/calibur/3f16977e8846256ffce234e99f27d8a47c8e772e/audits/Cantina_audit.pdf"
+  },
+  "report": {
+    "title": "Minimal Delegation Security Review",
+    "firmName": "Cantina",
+    "publishedAt": "2025-05-10",
+    "reportUri": "https://raw.githubusercontent.com/Uniswap/calibur/3f16977e8846256ffce234e99f27d8a47c8e772e/audits/Cantina_audit.pdf"
+  },
+  "reviewedCode": {
+    "repositoryUrl": "https://github.com/Uniswap/calibur",
+    "reviewedCommit": "732247c5e3146b9340cb29e0f2b8f9e2f1df67a4",
+    "recheckCommit": null,
+    "chainId": null,
+    "deploymentAddress": null
+  },
+  "claims": [
+    {
+      "claimId": "review-732247c",
+      "kind": "reviewed_revision",
+      "target": "732247c5e3146b9340cb29e0f2b8f9e2f1df67a4",
+      "statement": "The report identifies 732247c5 for Uniswap/calibur.",
+      "sourceLocation": {
+        "documentSha256": "89e79f3ef99ded01ae4526532b94278fcb8d36cf8876b3ac7f45ed4f46f961c8",
+        "locator": "page:4;section:Review summary and finding context",
+        "page": 4,
+        "quote": "the Cantina team conducted a review of minimal-delegation on commit hash 732247c5",
+        "quoteSha256": "b404ea6fe533ac71bf0d4ba8bdc3d9b231452fe04bbcfc80b4a7a7d1b20b5d2c"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "The review reference is not a deployment attestation."
+    },
+    {
+      "claimId": "scope-MinimalDelegation",
+      "kind": "included_contract",
+      "target": "MinimalDelegation.sol:MinimalDelegation",
+      "statement": "The report names MinimalDelegation.sol.",
+      "sourceLocation": {
+        "documentSha256": "89e79f3ef99ded01ae4526532b94278fcb8d36cf8876b3ac7f45ed4f46f961c8",
+        "locator": "page:5;section:Review summary and finding context",
+        "page": 5,
+        "quote": "MinimalDelegation.sol",
+        "quoteSha256": "e0b2520b5808f1f188484d691b4bff9da4427f3744d5db1a5741b6ab075e360e"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "File-level reference only."
+    },
+    {
+      "claimId": "scope-ERC7914",
+      "kind": "included_contract",
+      "target": "ERC7914.sol:ERC7914",
+      "statement": "The report names ERC7914.sol.",
+      "sourceLocation": {
+        "documentSha256": "89e79f3ef99ded01ae4526532b94278fcb8d36cf8876b3ac7f45ed4f46f961c8",
+        "locator": "page:6;section:Review summary and finding context",
+        "page": 6,
+        "quote": "ERC7914.sol",
+        "quoteSha256": "62e8a6328e9f0a8a9ef40b202c32802bf762e594a8725138deadf4e649daa392"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "File-level reference only."
+    },
+    {
+      "claimId": "scope-ERC7821",
+      "kind": "included_contract",
+      "target": "ERC7821.sol:ERC7821",
+      "statement": "The report names ERC7821.sol.",
+      "sourceLocation": {
+        "documentSha256": "89e79f3ef99ded01ae4526532b94278fcb8d36cf8876b3ac7f45ed4f46f961c8",
+        "locator": "page:8;section:Review summary and finding context",
+        "page": 8,
+        "quote": "ERC7821.sol",
+        "quoteSha256": "4678cfde904eba65d0093fa053b99a23452ff4ba70c017f4dde00433146aa3db"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "File-level reference only."
+    }
+  ],
+  "codeLinkage": {
+    "status": "unlinked",
+    "sourceBundleSha256": null,
+    "compiler": null,
+    "matchQuality": null,
+    "transformations": [],
+    "verifier": null
+  },
+  "blockers": [
+    {
+      "code": "publisher_unverified",
+      "gate": "G0",
+      "detail": "The protocol hosts the report. Auditor authentication remains open.",
+      "claimId": null
+    },
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+      "claimId": null
+    },
+    {
+      "code": "exclusions_not_stated",
+      "gate": "G5",
+      "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature accompanies this candidate.",
+      "claimId": null
+    }
+  ],
+  "extraction": {
+    "method": "mixed",
+    "modelOrToolVersion": "poa-evidence-collector with pypdf 7.1.1"
+  },
+  "publicationState": "candidate"
+}

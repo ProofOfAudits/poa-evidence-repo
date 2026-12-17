@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "full-versions-2026-12-17-calibur-solady-spearbit",
+  "origin": {
+    "url": "https://raw.githubusercontent.com/Vectorized/solady/017c8fcfb811e944408787e1b983f545039630da/audits/cantina-spearbit-coinbase-solady-report.pdf",
+    "publisher": "Vectorized",
+    "fetchedAt": "2026-12-17T07:23:27Z",
+    "contentSha256": "ab563d85b6a29ef5c4af2a0c6e1c9dcf92ff904e66eca4204e8c1a6edd3779af",
+    "etag": null,
+    "contentType": "application/pdf",
+    "discoveredVia": "https://raw.githubusercontent.com/Vectorized/solady/017c8fcfb811e944408787e1b983f545039630da/audits/cantina-spearbit-coinbase-solady-report.pdf"
+  },
+  "report": {
+    "title": "Coinbase Solady Security Review",
+    "firmName": "Spearbit",
+    "publishedAt": "2025-01-22",
+    "reportUri": "https://raw.githubusercontent.com/Vectorized/solady/017c8fcfb811e944408787e1b983f545039630da/audits/cantina-spearbit-coinbase-solady-report.pdf"
+  },
+  "reviewedCode": {
+    "repositoryUrl": "https://github.com/Vectorized/solady",
+    "reviewedCommit": "4c895b961d45c53a49ed500cfc76868b7ee1328b",
+    "recheckCommit": null,
+    "chainId": null,
+    "deploymentAddress": null
+  },
+  "claims": [
+    {
+      "claimId": "review-4c895b9",
+      "kind": "reviewed_revision",
+      "target": "4c895b961d45c53a49ed500cfc76868b7ee1328b",
+      "statement": "The report identifies 4c895b96 for Vectorized/solady.",
+      "sourceLocation": {
+        "documentSha256": "ab563d85b6a29ef5c4af2a0c6e1c9dcf92ff904e66eca4204e8c1a6edd3779af",
+        "locator": "page:5;section:Review summary and finding context",
+        "page": 5,
+        "quote": "Repository solady Commit 4c895b96",
+        "quoteSha256": "c029f140ab7dad1f286644e048c6552880516addfa792917c66144da79fef34f"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "The review reference is not a deployment attestation."
+    },
+    {
+      "claimId": "scope-Receiver",
+      "kind": "included_contract",
+      "target": "Receiver.sol:Receiver",
+      "statement": "The report names Receiver.sol.",
+      "sourceLocation": {
+        "documentSha256": "ab563d85b6a29ef5c4af2a0c6e1c9dcf92ff904e66eca4204e8c1a6edd3779af",
+        "locator": "page:41;section:Review summary and finding context",
+        "page": 41,
+        "quote": "Context: Receiver.sol#L46-L47",
+        "quoteSha256": "d5761aa46bd30cf75e699463a5fa59ef7a0c10b295b12133de3be210df44aa33"
+      },
+      "evidenceLevel": "ai_extracted",
+      "notes": "File-level reference only."
+    }
+  ],
+  "codeLinkage": {
+    "status": "unlinked",
+    "sourceBundleSha256": null,
+    "compiler": null,
+    "matchQuality": null,
+    "transformations": [],
+    "verifier": null
+  },
+  "blockers": [
+    {
+      "code": "publisher_unverified",
+      "gate": "G0",
+      "detail": "The protocol hosts the report. Auditor authentication remains open.",
+      "claimId": null
+    },
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+      "claimId": null
+    },
+    {
+      "code": "exclusions_not_stated",
+      "gate": "G5",
+      "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature accompanies this candidate.",
+      "claimId": null
+    }
+  ],
+  "extraction": {
+    "method": "mixed",
+    "modelOrToolVersion": "poa-evidence-collector with pypdf 7.1.1"
+  },
+  "publicationState": "candidate"
+}

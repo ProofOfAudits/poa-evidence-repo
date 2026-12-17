@@ -1,3 +1,4 @@
+import { walletClass } from './catalog-splits-wallets.mjs';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -23,7 +24,7 @@ const manifest = await read('manifest.json');
 for (const [file, expected] of Object.entries(manifest.files)) assert.equal(digest(await readFile(path.join(dir, file))), expected, file);
 const index = await read('index.json');
 assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
-assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['aave', 'aavev2', 'aavev4', 'acrossv3', 'alchemixv2', 'angletransmuter', 'arbitrum-bridge', 'balancer', 'balancerv3', 'base-bridge', 'circle-cctp-v2', 'compound', 'compoundv2', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'entrypoint-v08', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'origin', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierlockup', 'safe', 'seaport-v16', 'silo', 'sky', 'spark', 'ssv', 'stader', 'stargate-v2', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'veda', 'wbeth', 'zerox-exchange-proxy']);
+assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['aave', 'aavev2', 'aavev4', 'acrossv3', 'alchemixv2', 'angletransmuter', 'aqua', 'arbitrum-bridge', 'balancer', 'balancerv3', 'base-bridge', 'calibur', 'circle-cctp-v2', 'compound', 'compoundv2', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'entrypoint-v07', 'entrypoint-v08', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'origin', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierflow', 'sablierlockup', 'safe', 'seaport-v16', 'silo', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stargate-v2', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'veda', 'wbeth', 'zerox-exchange-proxy']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
 // Pinned reads: the base file, then extension files (pinned-state-<id>-<date>.json) whose base is the same block.
@@ -82,6 +83,17 @@ for (const protocol of index.protocols) {
     if (catalog.id === 'superformv1') assert.equal(clones.length, 503, 'superformv1: pinned EIP-1167 inventory must contain 503 clones');
     assert.equal(contractsById.size, catalog.contracts.length, `${catalog.id}: duplicate contract ID`);
     assert.equal(new Set(catalog.contracts.map((c) => c.address)).size, catalog.contracts.length, `${catalog.id}: duplicate deployment address`);
+  }
+  if (catalog.id === 'splitsv1') {
+    const config = JSON.parse(await readFile(path.join(frontend, 'scripts/catalog-sources/splitsv1.json'), 'utf8')).walletClass;
+    assert.ok(manifest.files[config.file]);
+    const factory = contractsById.get('splits-main');
+    const bundle = await read(factory.sourceUri.replace('/evidence/catalog/', ''));
+    const expected = walletClass(factory, contractsById.get('splits-wallet'), bundle, config, await read(config.file));
+    assert.deepEqual(contractsById.get(expected.contract.id), expected.contract);
+    assert.deepEqual(functionsById.get(expected.callable.id), expected.callable);
+    assert.deepEqual(catalog.nodes[expected.node.id], expected.node);
+    assert.deepEqual(await read(expected.contract.sourceUri.replace('/evidence/catalog/', '')), expected.preserved);
   }
   const implementationOf = (proxy) => catalog.contracts.find((c) => c.id !== proxy.id && ((c.role === 'implementation' && c.storageAddress === proxy.address) || (c.routing?.kind === 'implementation' && c.routing.proxies.some((p) => p.address.toLowerCase() === proxy.address))));
   // EIP-1167 clones recorded as instances of their template class (eip1167Instances; Tokemak): each member's runtime is
