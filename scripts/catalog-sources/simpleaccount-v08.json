@@ -1,0 +1,42 @@
+{
+  "id": "simpleaccount-v08",
+  "name": "ERC-4337 SimpleAccount and Simple7702Account",
+  "version": "v0.8.0 \u00b7 Ethereum",
+  "deploymentSource": "https://github.com/eth-infinitism/account-abstraction/tree/4cbc06072cdc19fd60f285c5997f4f7f57a588de/deployments/ethereum",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-simpleaccount-v08-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/entrypoint-v08-spearbit-2025-03.summary.json",
+  "contracts": [
+    {
+      "key": "wallet-7702",
+      "address": "0x4cd241e8d1510e30b2076397afc7508ae59c66c9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/accounts/Simple7702Account.sol:Simple7702Account"
+    },
+    {
+      "key": "wallet-account",
+      "address": "0x28426d752372d68d34340bd94390950dce3c9ec3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/accounts/SimpleAccount.sol:SimpleAccount",
+      "addressRead": {
+        "contract": "wallet-factory",
+        "method": "accountImplementation"
+      }
+    },
+    {
+      "key": "wallet-factory",
+      "address": "0x13e9ed32155810fdbd067d4522c492d6f68e5944",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/accounts/SimpleAccountFactory.sol:SimpleAccountFactory"
+    }
+  ],
+  "extraReads": [],
+  "limitations": [
+    "Reference wallet contracts only. EntryPoint and SenderCreator are in entrypoint-v08. Individual wallet proxies can upgrade separately."
+  ]
+}
