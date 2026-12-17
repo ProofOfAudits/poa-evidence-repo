@@ -1,0 +1,32 @@
+{
+  "id": "entrypoint-v06",
+  "name": "ERC-4337 EntryPoint v0.6",
+  "version": "Ethereum v0.6.0 \u00b7 EntryPoint and SenderCreator",
+  "deploymentSource": "https://github.com/eth-infinitism/account-abstraction/releases/tag/v0.6.0",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-entrypoint-v06-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/entrypoint-v06.summary.json",
+  "contracts": [
+    {
+      "key": "entrypoint-v06-core",
+      "address": "0x5ff137d4b0fdcd49dca30c7cf57e578a026d2789",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/EntryPoint.sol:EntryPoint"
+    },
+    {
+      "key": "entrypoint-v06-sender",
+      "address": "0x7fc98430eaedbb6070b35b39d798725049088348",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/SenderCreator.sol:SenderCreator",
+      "deploymentNote": "Created by EntryPoint at nonce 1 and held as its immutable SenderCreator."
+    }
+  ],
+  "extraReads": [],
+  "limitations": [
+    "EntryPoint core only. User accounts, paymasters, factories and off-chain simulation helpers are outside the core."
+  ]
+}
