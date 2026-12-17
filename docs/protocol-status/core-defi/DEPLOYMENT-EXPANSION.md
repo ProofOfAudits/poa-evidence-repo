@@ -1,5 +1,7 @@
 # Expanded deployment coverage
 
+The [public source lookup](IMPLEMENTATION-SOURCES.md) adds verified source links, ABI inventories and a newer live check on nine priority deployments.
+
 The registry census covers 261 distinct addresses across the five protocols. dRPC and either MEV Blocker or Tenderly agreed on code and the standard implementation and beacon slots at Ethereum block 26,392,435. The first provider is dRPC throughout. The second is recorded per row. The 98 resolved implementation runtimes separately agree between dRPC and Tenderly. A blank implementation column means the reads found no EIP-1967 route. Some addresses may use other routing mechanisms.
 
 | Protocol | Listed addresses | With code | With implementation route |
