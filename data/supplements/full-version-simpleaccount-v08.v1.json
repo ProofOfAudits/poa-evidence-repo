@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "reports": [
+    {
+      "id": "fv-simpleaccount-v08-spearbit",
+      "protocolId": "simpleaccount-v08",
+      "candidatePath": "/evidence/catalog/reports/entrypoint-v08-spearbit-2025-03-4623ee6a88715a72.json",
+      "citedCommits": [
+        {
+          "sha": "ed8a5c79b50361b2f1742ee9efecd45f494df597",
+          "repo": "eth-infinitism/account-abstraction",
+          "citation": {
+            "documentSha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+            "locator": "page:6;section:Executive Summary",
+            "page": 6,
+            "quote": "ed8a5c79, 0b018104, 62a7f8b3",
+            "quoteSha256": "5573fbf1ce41609de8eb50151d80fff00a0bf098995bce58c2a6ac08ea47f57e",
+            "section": "Executive Summary"
+          }
+        },
+        {
+          "sha": "57f9a8d7b352d9e18d217513ad4592d36ee9ce11",
+          "repo": "eth-infinitism/account-abstraction",
+          "citation": {
+            "documentSha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+            "locator": "page:6;section:Executive Summary",
+            "page": 6,
+            "quote": "The Cantina Managed team reviewed Ethereum Foundation’s account-abstraction, ERCS/erc-4337.md and ERCS/erc-7562.md on the commit hashes 57f9a8d7, 25f2b667 and 609c02dc respectively",
+            "quoteSha256": "5efbbe559c8e599f1fe3b478e385cd09410dc7738db27192e11a6c9ac62e368d",
+            "section": "Executive Summary"
+          }
+        }
+      ],
+      "firm": "Spearbit",
+      "title": "Account Abstraction Security Review",
+      "dateLabel": "March 25, 2025 · report date",
+      "url": "https://raw.githubusercontent.com/eth-infinitism/account-abstraction/1c6b669d0eea734e09a87e095ba15e076151718a/audits/SpearBit%20Account%20Abstraction%20Security%20Review%20-%20Mar%202025.pdf",
+      "sha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+      "reviewedCommit": "57f9a8d7b352d9e18d217513ad4592d36ee9ce11",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "passed",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    },
+    {
+      "firm": "OpenZeppelin",
+      "title": "Contracts 5.0 Release Audit",
+      "dateLabel": "3 October 2023 · report date",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/49b5ab9509722e9f60e2ca27d36db73c104b431d/audits/2023-10-v5.0.pdf",
+      "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "reviewedCommit": null,
+      "reviewedVersion": "OpenZeppelin/openzeppelin-contracts: Scope Phase 1 at 99a4cfc; Scope Phase 2 at 8fff875; Scope Phase 3 at b027c35; Scope Phase 5 at adbb8c9 (build_library_audits.SCOPES); each binding compares the file at the phase that names it.",
+      "id": "fv-simpleaccount-v08-oz50",
+      "protocolId": "simpleaccount-v08",
+      "candidatePath": "/evidence/supplements/candidates/infinifi-oz-v5-0.json",
+      "gates": {
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "blocked",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "textExtractor": "pypdf via part2lib.Docs (quotes checked whitespace-collapsed against the cited page)"
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "simpleaccount-v08",
+      "sourcePath": "contracts/accounts/SimpleAccountFactory.sol",
+      "file": "account-abstraction repository/",
+      "reportId": "fv-simpleaccount-v08-spearbit",
+      "citation": {
+        "documentSha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+        "locator": "page:6;section:4 Executive Summary (Summary)",
+        "page": 6,
+        "quote": "Repository account-abstraction, ERCs Commit ed8a5c79, 0b018104, 62a7f8b3",
+        "quoteSha256": "7b9ccaa2bab7493abdd00b70d5fe45c9ef8311376f59206951b25717f32e76a6",
+        "section": "4 Executive Summary (Summary)"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-folder",
+      "contractIds": [
+        "wallet-factory"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "ed8a5c79b50361b2f1742ee9efecd45f494df597",
+        "repo": "eth-infinitism/account-abstraction",
+        "repoPath": "contracts/accounts/SimpleAccountFactory.sol",
+        "deployedSha256": "a0ad6d668a18f44a54139d6d504284ee144f1ec37eb82470517b172d711aa97e",
+        "reviewedSha256": "106bcf35e3aa78c00d7a2b219a27fe20a2d88ddd9025c7a8d99f90fc74f80f4a",
+        "changedLines": 4,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The Summary names the account-abstraction repository. Compare the initial scope at ed8a5c79. The later fixes do not establish whole-file review of intervening changes."
+    },
+    {
+      "protocolId": "simpleaccount-v08",
+      "sourcePath": "contracts/accounts/SimpleAccount.sol",
+      "file": "account-abstraction repository/",
+      "reportId": "fv-simpleaccount-v08-spearbit",
+      "citation": {
+        "documentSha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+        "locator": "page:6;section:4 Executive Summary (Summary)",
+        "page": 6,
+        "quote": "Repository account-abstraction, ERCs Commit ed8a5c79, 0b018104, 62a7f8b3",
+        "quoteSha256": "7b9ccaa2bab7493abdd00b70d5fe45c9ef8311376f59206951b25717f32e76a6",
+        "section": "4 Executive Summary (Summary)"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-folder",
+      "contractIds": [
+        "wallet-account"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "ed8a5c79b50361b2f1742ee9efecd45f494df597",
+        "repo": "eth-infinitism/account-abstraction",
+        "repoPath": "contracts/accounts/SimpleAccount.sol",
+        "deployedSha256": "df4b2d422790ae358b10c1359d2f2c164ae8f60d0af8b568c6d5020d54ef0eba",
+        "reviewedSha256": "ed0ab2bcc976d478666f3c4fea492d33456992ee26e5b119b946aaf7b4375f08",
+        "changedLines": 6,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The Summary names the account-abstraction repository. Compare the initial scope at ed8a5c79. The later fixes do not establish whole-file review of intervening changes."
+    },
+    {
+      "protocolId": "simpleaccount-v08",
+      "sourcePath": "contracts/accounts/Simple7702Account.sol",
+      "file": "account-abstraction repository/",
+      "reportId": "fv-simpleaccount-v08-spearbit",
+      "citation": {
+        "documentSha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+        "locator": "page:6;section:4 Executive Summary (Summary)",
+        "page": 6,
+        "quote": "Repository account-abstraction, ERCs Commit ed8a5c79, 0b018104, 62a7f8b3",
+        "quoteSha256": "7b9ccaa2bab7493abdd00b70d5fe45c9ef8311376f59206951b25717f32e76a6",
+        "section": "4 Executive Summary (Summary)"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-folder",
+      "contractIds": [
+        "wallet-7702"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "ed8a5c79b50361b2f1742ee9efecd45f494df597",
+        "repo": "eth-infinitism/account-abstraction",
+        "repoPath": "contracts/accounts/Simple7702Account.sol",
+        "deployedSha256": "56de695ae1e1b9891e8f072e405df62b9be50f7f8a60d3ee8eb6d7e3bde860d3",
+        "reviewedSha256": "73818db8a56c865013a8e49be5b66ad034f5a3dbb5c2d9ff5550b6d512207100",
+        "changedLines": 10,
+        "statements": {
+          "state": "differs",
+          "changed": 6
+        }
+      },
+      "note": "The Summary names the account-abstraction repository. Compare the initial scope at ed8a5c79. The later fixes do not establish whole-file review of intervening changes."
+    },
+    {
+      "protocolId": "simpleaccount-v08",
+      "sourcePath": "contracts/core/BaseAccount.sol",
+      "file": "account-abstraction repository/",
+      "reportId": "fv-simpleaccount-v08-spearbit",
+      "citation": {
+        "documentSha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+        "locator": "page:6;section:4 Executive Summary (Summary)",
+        "page": 6,
+        "quote": "Repository account-abstraction, ERCs Commit ed8a5c79, 0b018104, 62a7f8b3",
+        "quoteSha256": "7b9ccaa2bab7493abdd00b70d5fe45c9ef8311376f59206951b25717f32e76a6",
+        "section": "4 Executive Summary (Summary)"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-folder",
+      "contractIds": [
+        "wallet-7702",
+        "wallet-account"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "ed8a5c79b50361b2f1742ee9efecd45f494df597",
+        "repo": "eth-infinitism/account-abstraction",
+        "repoPath": "contracts/core/BaseAccount.sol",
+        "deployedSha256": "d1cdb2bc26b1acc1c6217cba0060f0608d51267526f736f6bbbd14e49d2c655f",
+        "reviewedSha256": "76cb72ce5617a1a7146aafde413c2799a5ff049752219f8db1691febb9455ebd",
+        "changedLines": 13,
+        "statements": {
+          "state": "differs",
+          "changed": 7
+        }
+      },
+      "note": "The Summary names the account-abstraction repository. Compare the initial scope at ed8a5c79. The later fixes do not establish whole-file review of intervening changes."
+    },
+    {
+      "protocolId": "simpleaccount-v08",
+      "sourcePath": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+      "file": "ERC1155Holder.sol",
+      "reportId": "fv-simpleaccount-v08-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "page": 6,
+        "quote": "ERC1155Holder.sol",
+        "quoteSha256": "0431cb2798a48d025275a013a05b211dc54d10eeabf3909d0385f4065e0a59f8",
+        "locator": "page:6;section:Scope"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "wallet-7702"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "99a4cfca17279b77ae945b30cf9f7e87b21bf6f8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/token/ERC1155/utils/ERC1155Holder.sol",
+        "deployedSha256": "8e2baa224856aa31b2b8706b2a9eb9c43694a04cfd02cb7886aba2f88014b1dd",
+        "reviewedSha256": "ab6423f484895f7aedba2e8e10d7b2786ba26a3dc25a3f864b2f8d02ccf5876f",
+        "changedLines": 20,
+        "statements": {
+          "state": "differs",
+          "changed": 12
+        }
+      }
+    },
+    {
+      "protocolId": "simpleaccount-v08",
+      "sourcePath": "contracts/accounts/callback/TokenCallbackHandler.sol",
+      "file": "account-abstraction repository/",
+      "reportId": "fv-simpleaccount-v08-spearbit",
+      "citation": {
+        "documentSha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+        "locator": "page:6;section:4 Executive Summary (Summary)",
+        "page": 6,
+        "quote": "Repository account-abstraction, ERCs Commit ed8a5c79, 0b018104, 62a7f8b3",
+        "quoteSha256": "7b9ccaa2bab7493abdd00b70d5fe45c9ef8311376f59206951b25717f32e76a6",
+        "section": "4 Executive Summary (Summary)"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-folder",
+      "contractIds": [
+        "wallet-account"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "ed8a5c79b50361b2f1742ee9efecd45f494df597",
+        "repo": "eth-infinitism/account-abstraction",
+        "repoPath": "contracts/accounts/callback/TokenCallbackHandler.sol",
+        "deployedSha256": "9f9bca3f4998012350e1f896ce3256f87a05a2581a7cee8d9a2152b211a2efcc",
+        "reviewedSha256": "a24d8f1872e42ccc89624808631855bea86bf36e8bc695ce8a273bd20d1a7507",
+        "changedLines": 4,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The Summary names the account-abstraction repository. Compare the initial scope at ed8a5c79. The later fixes do not establish whole-file review of intervening changes."
+    },
+    {
+      "protocolId": "simpleaccount-v08",
+      "sourcePath": "@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol",
+      "file": "ERC721Holder.sol",
+      "reportId": "fv-simpleaccount-v08-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "page": 8,
+        "quote": "ERC721Holder.sol",
+        "quoteSha256": "20855fe5ed3e4747b1d2dceb9d9746e17cbad3b43e0079fb499bc2a07b895114",
+        "locator": "page:8;section:Scope"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "wallet-7702"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/token/ERC721/utils/ERC721Holder.sol",
+        "deployedSha256": "fa1e231eedfd128232d8f34e9599165fb302c9dee5e58ef009f3b99f7e5d930d",
+        "reviewedSha256": "81f7c9e2a957aa599b334bc3bfdccc4ae0b60d67477bad64738c16b9fd0059e0",
+        "changedLines": 7,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "simpleaccount-v08",
+      "sourcePath": "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+      "file": "UUPSUpgradeable.sol",
+      "reportId": "fv-simpleaccount-v08-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "page": 7,
+        "quote": "UUPSUpgradeable.sol",
+        "quoteSha256": "ac8af97fe7a49b6d2dbb9860db761eb38dd17cfd879d6c5271a351ec17f521d6",
+        "locator": "page:7;section:Scope"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "wallet-account"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/utils/UUPSUpgradeable.sol",
+        "deployedSha256": "09c7406cf8c50d31b77089a6860ad026cd65d48ed5b696e6cad905c4aff008d6",
+        "reviewedSha256": "62e4f6c4b206e8351d99667342e5854f9998bd531a3fcc242798268d0e8c9295",
+        "changedLines": 59,
+        "statements": {
+          "state": "differs",
+          "changed": 20
+        }
+      }
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "simpleaccount-v08",
+      "documentSha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+      "sourcePath": "contracts/accounts/Simple7702Account.sol",
+      "contractIds": [
+        "wallet-7702"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Simple7702Account.sol differs from the reviewed file at eth-infinitism/account-abstraction revision ed8a5c79b5 after normalization."
+    },
+    {
+      "protocolId": "simpleaccount-v08",
+      "documentSha256": "47e6cf7c536320575b97d51064305a40004f5824740a96e2b117b12f8cdbf558",
+      "sourcePath": "contracts/core/BaseAccount.sol",
+      "contractIds": [
+        "wallet-7702",
+        "wallet-account"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "BaseAccount.sol differs from the reviewed file at eth-infinitism/account-abstraction revision ed8a5c79b5 after normalization."
+    },
+    {
+      "protocolId": "simpleaccount-v08",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+      "contractIds": [
+        "wallet-7702"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "ERC1155Holder.sol differs from the reviewed file at OpenZeppelin/openzeppelin-contracts revision 99a4cfca17 after normalization."
+    },
+    {
+      "protocolId": "simpleaccount-v08",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+      "contractIds": [
+        "wallet-account"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "UUPSUpgradeable.sol differs from the reviewed file at OpenZeppelin/openzeppelin-contracts revision 8fff875589 after normalization."
+    }
+  ]
+}

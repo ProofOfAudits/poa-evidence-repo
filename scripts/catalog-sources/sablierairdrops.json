@@ -1,0 +1,83 @@
+{
+  "id": "sablierairdrops",
+  "name": "Sablier Airdrops factories",
+  "version": "v3.0 \u00b7 Ethereum",
+  "deploymentSource": "https://github.com/sablier-labs/sdk/blob/a50297525394a41e0d261c6bbae5db179b42412d/deployments/airdrops/v3.0/broadcasts/mainnet.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-sablierairdrops-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/sablierairdrops.summary.json",
+  "contracts": [
+    {
+      "key": "airdrops-execute",
+      "address": "0x75ca3677966737e70649336ee8f9be57ac9f74ba",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierFactoryMerkleExecute.sol:SablierFactoryMerkleExecute"
+    },
+    {
+      "key": "airdrops-instant",
+      "address": "0xb2855845067e126207de2155ad1c8ad5c495cb3f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierFactoryMerkleInstant.sol:SablierFactoryMerkleInstant"
+    },
+    {
+      "key": "airdrops-ll",
+      "address": "0x3210e9b8ed75f9e2db00ef17167c775e658c2221",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierFactoryMerkleLL.sol:SablierFactoryMerkleLL"
+    },
+    {
+      "key": "airdrops-lt",
+      "address": "0x239bd5431ada12f09ca95d0a5d4388a5644268e9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierFactoryMerkleLT.sol:SablierFactoryMerkleLT"
+    },
+    {
+      "key": "airdrops-vca",
+      "address": "0xe60df8e04ce1616a06db8ad11ce71c05ddcb5d88",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierFactoryMerkleVCA.sol:SablierFactoryMerkleVCA"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "airdrops-execute",
+      "method": "comptroller",
+      "expect": "0x0000008ABbFf7a84a2fE09f9A9b74D3BC2072399"
+    },
+    {
+      "kind": "call",
+      "contract": "airdrops-instant",
+      "method": "comptroller",
+      "expect": "0x0000008ABbFf7a84a2fE09f9A9b74D3BC2072399"
+    },
+    {
+      "kind": "call",
+      "contract": "airdrops-ll",
+      "method": "comptroller",
+      "expect": "0x0000008ABbFf7a84a2fE09f9A9b74D3BC2072399"
+    },
+    {
+      "kind": "call",
+      "contract": "airdrops-lt",
+      "method": "comptroller",
+      "expect": "0x0000008ABbFf7a84a2fE09f9A9b74D3BC2072399"
+    },
+    {
+      "kind": "call",
+      "contract": "airdrops-vca",
+      "method": "comptroller",
+      "expect": "0x0000008ABbFf7a84a2fE09f9A9b74D3BC2072399"
+    }
+  ],
+  "limitations": [
+    "All five factory deployments. Separate user-created campaigns are outside this factory inventory. The shared comptroller is cataloged in Sablier Flow."
+  ]
+}

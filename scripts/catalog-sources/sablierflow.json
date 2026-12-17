@@ -1,0 +1,64 @@
+{
+  "id": "sablierflow",
+  "name": "Sablier Flow",
+  "version": "v3.0 \u00b7 Ethereum",
+  "deploymentSource": "https://github.com/sablier-labs/sdk/blob/a50297525394a41e0d261c6bbae5db179b42412d/deployments/flow/v3.0/broadcasts/mainnet.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-sablierflow-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/sablierflow.summary.json",
+  "contracts": [
+    {
+      "key": "flow-core",
+      "address": "0x844344cd871b28221d725ece9630e8bde4e3a181",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierFlow.sol:SablierFlow"
+    },
+    {
+      "key": "flow-descriptor",
+      "address": "0x24be13897ee1f83367661b6ba616a72523fc55c9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/FlowNFTDescriptor.sol:FlowNFTDescriptor"
+    },
+    {
+      "key": "flow-comptroller-proxy",
+      "address": "0x0000008abbff7a84a2fe09f9a9b74d3bc2072399",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "flow-comptroller-impl",
+      "deploymentNote": "The Flow comptroller getter selects this shared fee controller.",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "flow-comptroller-impl",
+      "address": "0xfc50d0e77fa046fcd0661e78c808732943b62256",
+      "role": "implementation",
+      "storage": "flow-comptroller-proxy",
+      "compilationTarget": "src/SablierComptroller.sol:SablierComptroller",
+      "deploymentNote": "EIP-1967 implementation at the pinned block.",
+      "sourceRegistry": "blockscout"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "flow-core",
+      "method": "nftDescriptor",
+      "expectKey": "flow-descriptor"
+    },
+    {
+      "kind": "call",
+      "contract": "flow-core",
+      "method": "comptroller",
+      "expectKey": "flow-comptroller-proxy"
+    }
+  ],
+  "limitations": [
+    "Flow v3.0 with its shared fee controller. External tokens and the price feed are separate deployments."
+  ]
+}

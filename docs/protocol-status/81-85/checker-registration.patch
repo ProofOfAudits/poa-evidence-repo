@@ -1,0 +1,30 @@
+--- a/docs/evidence/true-negatives-2026-12-03/tnlib.py
++++ b/docs/evidence/true-negatives-2026-12-03/tnlib.py
+@@ -714,5 +714,5 @@
+ # ../ten-protocols-2026-12-03/build_library_audits_ten.py NEW_PROTOCOLS; not
+ # imported, because that module sets build_library_audits' round globals). TN.library_later_version applies to these only.
+-LATER_VERSION_PROTOCOLS = ("ssv", "obol", "uniswapv3", "uniswapv2", "liquidcollective", "meth", "m0", "cooler", "liquityv1", "stader", "nexusmutual", "compoundv2", "aavev2", "origin", "reserve", "defisaver", "mellow", "veda", "lagoon", "wbeth", "falcon", "re", "theo", "aavev4", "fxprotocol", "frankencoin", "inversefirm", "infinifi", "resolv")
++LATER_VERSION_PROTOCOLS = ("ssv", "obol", "uniswapv3", "uniswapv2", "liquidcollective", "meth", "m0", "cooler", "liquityv1", "stader", "nexusmutual", "compoundv2", "aavev2", "origin", "reserve", "defisaver", "mellow", "veda", "lagoon", "wbeth", "falcon", "re", "theo", "aavev4", "fxprotocol", "frankencoin", "inversefirm", "infinifi", "resolv", "sablierflow", "aqua", "splitsv1", "calibur", "entrypoint-v07")
+ # 2026-12-05 (nexusmutual): TN.protocol_later_version, the later-version rule for a protocol's own files, applies to these only.
+ PROTOCOL_LATER_VERSION_PROTOCOLS = ("nexusmutual", "mellow", "veda")
+--- a/docs/evidence/true-negatives-2026-12-03/check_no_report.py
++++ b/docs/evidence/true-negatives-2026-12-03/check_no_report.py
+@@ -96,5 +96,5 @@
+             # name the same basename in the canonical repository at canonical commits.
+             audit = tnlib.audit_line(doc)
+-            if f["protocolId"] in {"re", "theo"} and audit is not None:
++            if f["protocolId"] in {"re", "theo", "sablierflow"} and audit is not None:
+                 source_repo, _ = tnlib.LIBA.lib_of(f["sourcePath"])
+                 reviewed_repo = tnlib.LIBA.AUDITS[audit[0]]["repo"]
+--- a/docs/evidence/commit-roles-2026-11-30/build_commit_roles.py
++++ b/docs/evidence/commit-roles-2026-11-30/build_commit_roles.py
+@@ -36,4 +36,9 @@
+ # Every entry is a pair the text decides but no rule reads (a table header far from the row, a footnote, a letter-spaced page).
+ OVERRIDES = {
++    ('323f70c4', 'f9c14e2'): {'role': 'reviewed', 'page': 4, 'quote': 'The Cantina Managed team reviewed Sablier’s EVM monorepo holistically on commit hash f9c14e2f', 'why': 'The report explicitly confirms a review of this revision.'},
++    ('2f715385', 'af53fc3'): {'role': 'reviewed', 'page': 5, 'quote': 'Additionally commits af53fc3 on Aqua and f6631a0 on SwapVM were reviewed', 'why': 'The report explicitly confirms a review of this revision.'},
++    ('2f715385', 'f6631a0'): {'role': 'reviewed', 'page': 5, 'quote': 'Additionally commits af53fc3 on Aqua and f6631a0 on SwapVM were reviewed', 'why': 'The report explicitly confirms a review of this revision.'},
++    ('2f715385', 'b2daef8'): {'role': 'reviewed', 'page': 5, 'quote': 'The final SwapVM commit reviewed for the engagement was b2daef8.', 'why': 'The report explicitly confirms a review of this revision.'},
++    ('a758d19d', 'eb909d9'): {'role': 'reviewed', 'page': 4, 'quote': 'The following source code was reviewed during the audit: Repository Commit Github eb909d91fb4b5b94123e36f0b927b9997c67653 a', 'why': 'The audit identifies this revision in the Source Code table. The linked repository is unavailable.'},
+     # Veda 0xMacro source tables (2026-12-06). Each phase labels its reviewed commit before its file/digest rows.
+     ("07564e7c", "649c020"): {"role": "reviewed", "page": 6,
