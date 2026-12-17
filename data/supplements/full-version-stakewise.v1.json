@@ -26,6 +26,42 @@
       "textExtractor": "pypdf via part2lib.Docs (quotes checked whitespace-collapsed against the cited page)"
     },
     {
+      "id": "fv-stakewise-2025-09",
+      "protocolId": "stakewise",
+      "firm": "ABDK",
+      "title": "Stakewise v3-core",
+      "dateLabel": "2025-09-02",
+      "url": "https://raw.githubusercontent.com/stakewise/v3-core/513fa34fe17e001c0c20e33d3e99feffb01d5d09/audits/2025-09-ABDK.pdf",
+      "sha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
+      "reviewedCommit": "ad3ee575724fbe5aea90b36e0d027c65a32adec2",
+      "citedCommits": [
+        {
+          "sha": "ad3ee575724fbe5aea90b36e0d027c65a32adec2",
+          "repo": "stakewise/v3-core",
+          "citation": {
+            "documentSha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
+            "locator": "page:14;section:Review revision",
+            "page": 14,
+            "quote": "Original Code",
+            "quoteSha256": "721148953334cc56305d3e0b4b6bff327d241fec09ba15bb4e339f04537780bd"
+          }
+        }
+      ],
+      "candidatePath": "/evidence/catalog/reports/stakewise-2025-09-dd49745da8959ec6.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    },
+    {
       "id": "fv-stakewise-2024-06",
       "protocolId": "stakewise",
       "firm": "Sigma Prime",
@@ -62,28 +98,28 @@
       }
     },
     {
-      "id": "fv-stakewise-2025-09",
+      "id": "fv-stakewise-2026-04",
       "protocolId": "stakewise",
-      "firm": "ABDK",
-      "title": "Stakewise v3-core",
-      "dateLabel": "2025-09-02",
-      "url": "https://raw.githubusercontent.com/stakewise/v3-core/513fa34fe17e001c0c20e33d3e99feffb01d5d09/audits/2025-09-ABDK.pdf",
-      "sha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
-      "reviewedCommit": "ad3ee575724fbe5aea90b36e0d027c65a32adec2",
+      "firm": "Statemind",
+      "title": "StakeWise Core V3",
+      "dateLabel": "2026-04-20",
+      "url": "https://raw.githubusercontent.com/stakewise/v3-core/513fa34fe17e001c0c20e33d3e99feffb01d5d09/audits/2026-04-Statemind.pdf",
+      "sha256": "8e8f3b455fd796d48d1c5c23cfd4a8029b230112cf0fe9a5b80bd99efa5b4bce",
+      "reviewedCommit": "2eed9b3b2a3e30961febe6189f5e549de0ea56f4",
       "citedCommits": [
         {
-          "sha": "ad3ee575724fbe5aea90b36e0d027c65a32adec2",
+          "sha": "2eed9b3b2a3e30961febe6189f5e549de0ea56f4",
           "repo": "stakewise/v3-core",
           "citation": {
-            "documentSha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
-            "locator": "page:14;section:Review revision",
-            "page": 14,
-            "quote": "Original Code",
-            "quoteSha256": "721148953334cc56305d3e0b4b6bff327d241fec09ba15bb4e339f04537780bd"
+            "documentSha256": "8e8f3b455fd796d48d1c5c23cfd4a8029b230112cf0fe9a5b80bd99efa5b4bce",
+            "locator": "page:4;section:Review revision",
+            "page": 4,
+            "quote": "2eed9b3b2a3e30961febe6189f5e549de0ea56f4",
+            "quoteSha256": "eeca5e4980175947f844d4957cd8000b2811a7fdd3790d402f7072bc90297b0a"
           }
         }
       ],
-      "candidatePath": "/evidence/catalog/reports/stakewise-2025-09-dd49745da8959ec6.json",
+      "candidatePath": "/evidence/catalog/reports/stakewise-2026-04-8e8f3b455fd796d4.json",
       "gates": {
         "SCHEMA": "passed",
         "INVARIANT": "passed",
@@ -99,6 +135,37 @@
     }
   ],
   "bindings": [
+    {
+      "protocolId": "stakewise",
+      "sourcePath": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable2Step.sol",
+      "file": "Ownable2Step.sol",
+      "reportId": "fv-stakewise-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Ownable2Step.sol",
+        "quoteSha256": "42db8268160ac77b4f2712d695ccf30b8cd0c593c6b7fc612a61af34e437636e"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "sw-curatorsregistry"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/access/Ownable2Step.sol",
+        "deployedSha256": "c75345d7b9feef17ae29f2a800ca2f65f8021cf80436a41d6ec00f57f5180f36",
+        "reviewedSha256": "55aa3a613af75cb4a90de16022483c4874dcbb63ab6d1ea7bc299af750b34bbb",
+        "changedLines": 12,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
     {
       "protocolId": "stakewise",
       "sourcePath": "@openzeppelin/contracts/access/Ownable2Step.sol",
@@ -134,6 +201,38 @@
           "changed": 0
         }
       }
+    },
+    {
+      "protocolId": "stakewise",
+      "sourcePath": "contracts/curators/CuratorsRegistry.sol",
+      "file": "CuratorsRegistry.sol",
+      "reportId": "fv-stakewise-2025-09",
+      "citation": {
+        "documentSha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
+        "locator": "page:14;section:Scope",
+        "page": 14,
+        "quote": "CuratorsRegistry.sol",
+        "quoteSha256": "7d464624e56398b4dff4479f45cddb05080c9ecb96c79b46d4fdd8f94d23e0a6"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "sw-curatorsregistry"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "ad3ee575724fbe5aea90b36e0d027c65a32adec2",
+        "repo": "stakewise/v3-core",
+        "repoPath": "contracts/curators/CuratorsRegistry.sol",
+        "deployedSha256": "a62da7ff5511af5a15ce380cd8ed482f8d13e0708837b5c8593535a7bf13bf38",
+        "reviewedSha256": "08f4fda20ba62fa473e375b965c56a472dc0653f4e7c6ebed7eefdc8c0ec9d23",
+        "changedLines": 12,
+        "statements": {
+          "state": "differs",
+          "changed": 12
+        }
+      },
+      "note": "The Original Code hyperlink on page 14 identifies the reviewed tree. The comparison ignores imports and does not establish dependency identity."
     },
     {
       "protocolId": "stakewise",
@@ -389,6 +488,142 @@
     },
     {
       "protocolId": "stakewise",
+      "sourcePath": "contracts/misc/RewardSplitterFactory.sol",
+      "file": "RewardSplitterFactory.sol",
+      "reportId": "fv-stakewise-2025-09",
+      "citation": {
+        "documentSha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
+        "locator": "page:14;section:Scope",
+        "page": 14,
+        "quote": "RewardSplitterFactory.sol",
+        "quoteSha256": "4647195c0bcd2137b6c2f4463f58c9a11b5e12307b16ca64351811198afc2991"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "sw-rewardsplitterfactory"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "ad3ee575724fbe5aea90b36e0d027c65a32adec2",
+        "repo": "stakewise/v3-core",
+        "repoPath": "contracts/misc/RewardSplitterFactory.sol",
+        "deployedSha256": "704ef87828f67cbfd1daa1c423defdee4a169ec2d1e0eda208dc9734bf778def",
+        "reviewedSha256": "704ef87828f67cbfd1daa1c423defdee4a169ec2d1e0eda208dc9734bf778def",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The Original Code hyperlink on page 14 identifies the reviewed tree. The comparison ignores imports and does not establish dependency identity."
+    },
+    {
+      "protocolId": "stakewise",
+      "sourcePath": "contracts/vaults/SubVaultsRegistryFactory.sol",
+      "file": "SubVaultsRegistryFactory.sol",
+      "reportId": "fv-stakewise-2026-04",
+      "citation": {
+        "documentSha256": "8e8f3b455fd796d48d1c5c23cfd4a8029b230112cf0fe9a5b80bd99efa5b4bce",
+        "locator": "page:5;section:Scope",
+        "page": 5,
+        "quote": "SubVaultsRegistryFactory.sol",
+        "quoteSha256": "d940a34dbc9dc97b037dc86a7db8642e279d933e7ad48915ccc6bb8b89d82ece"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "sw-subvaultsregistryfactory"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "2eed9b3b2a3e30961febe6189f5e549de0ea56f4",
+        "repo": "stakewise/v3-core",
+        "repoPath": "contracts/vaults/SubVaultsRegistryFactory.sol",
+        "deployedSha256": "c224a17372698086627a08e609449d3dee797cd44a8780adb88530227dae87cd",
+        "reviewedSha256": "c224a17372698086627a08e609449d3dee797cd44a8780adb88530227dae87cd",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Project log page 4 identifies the initial commit. Page 5 lists the factory. No reassessment revision is used."
+    },
+    {
+      "protocolId": "stakewise",
+      "sourcePath": "contracts/vaults/ethereum/EthVaultFactory.sol",
+      "file": "EthVaultFactory.sol",
+      "reportId": "fv-stakewise-2025-09",
+      "citation": {
+        "documentSha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
+        "locator": "page:16;section:Scope",
+        "page": 16,
+        "quote": "EthVaultFactory.sol",
+        "quoteSha256": "6d34381dbcbb468662817614f90f80bce8228f49a032d878e24316f6b4bfd6e1"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "sw-blocklisterc20vaultfactory",
+        "sw-blocklistvaultfactory",
+        "sw-erc20vaultfactory",
+        "sw-priverc20vaultfactory",
+        "sw-privvaultfactory",
+        "sw-vaultfactory"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "ad3ee575724fbe5aea90b36e0d027c65a32adec2",
+        "repo": "stakewise/v3-core",
+        "repoPath": "contracts/vaults/ethereum/EthVaultFactory.sol",
+        "deployedSha256": "8f5e09d2d3e871177d7fdec8bbf73816fce10d43f03fc6eb6c29d633286d1705",
+        "reviewedSha256": "8f5e09d2d3e871177d7fdec8bbf73816fce10d43f03fc6eb6c29d633286d1705",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The Original Code hyperlink on page 14 identifies the reviewed tree. The comparison ignores imports and does not establish dependency identity."
+    },
+    {
+      "protocolId": "stakewise",
+      "sourcePath": "contracts/vaults/ethereum/EthMetaVaultFactory.sol",
+      "file": "EthMetaVaultFactory.sol",
+      "reportId": "fv-stakewise-2026-04",
+      "citation": {
+        "documentSha256": "8e8f3b455fd796d48d1c5c23cfd4a8029b230112cf0fe9a5b80bd99efa5b4bce",
+        "locator": "page:5;section:Scope",
+        "page": 5,
+        "quote": "EthMetaVaultFactory.sol",
+        "quoteSha256": "46ee096b30bf29fdbded81d3dc7744fbd6405d86d3b9d1e5fcbc3d9a8aba6881"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "sw-erc20metavaultfactory",
+        "sw-metavaultfactory",
+        "sw-priverc20metavaultfactory",
+        "sw-privmetavaultfactory"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "2eed9b3b2a3e30961febe6189f5e549de0ea56f4",
+        "repo": "stakewise/v3-core",
+        "repoPath": "contracts/vaults/ethereum/EthMetaVaultFactory.sol",
+        "deployedSha256": "35128a06daf0c835bc52bae55f39a90f395369de2b6169cc1c295d591e31b4c5",
+        "reviewedSha256": "35128a06daf0c835bc52bae55f39a90f395369de2b6169cc1c295d591e31b4c5",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Project log page 4 identifies the initial commit. Page 5 lists the factory. No reassessment revision is used."
+    },
+    {
+      "protocolId": "stakewise",
       "sourcePath": "contracts/osToken/PriceFeed.sol",
       "file": "v3-core repository/",
       "reportId": "fv-stakewise-2024-06",
@@ -479,6 +714,37 @@
         "statements": {
           "state": "differs",
           "changed": 36
+        }
+      }
+    },
+    {
+      "protocolId": "stakewise",
+      "sourcePath": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "file": "EIP712.sol",
+      "reportId": "fv-stakewise-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "EIP712.sol",
+        "quoteSha256": "d6a089da5d3309ca2d90a2a4bac47b3544aaf61961174da4b24a62e5fb64ecc4"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "sw-consolidationschecker"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/utils/cryptography/EIP712.sol",
+        "deployedSha256": "75b837fe3868fd4217cc5e9a6ca89055b7277dc7a41b01db0fe6253ebe6aa95d",
+        "reviewedSha256": "4972885c2553247e7dec183c3e159e89fb4ac5bac4257f9871282edc40a69c59",
+        "changedLines": 20,
+        "statements": {
+          "state": "differs",
+          "changed": 4
         }
       }
     },
@@ -580,6 +846,38 @@
     },
     {
       "protocolId": "stakewise",
+      "sourcePath": "contracts/curators/BalancedCurator.sol",
+      "file": "BalancedCurator.sol",
+      "reportId": "fv-stakewise-2025-09",
+      "citation": {
+        "documentSha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
+        "locator": "page:14;section:Scope",
+        "page": 14,
+        "quote": "BalancedCurator.sol",
+        "quoteSha256": "3f9e3749fd4dc724408b9c5337bc7e0d467c5316a4583c681abd7b1e066f59f8"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "sw-balancedcurator"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "ad3ee575724fbe5aea90b36e0d027c65a32adec2",
+        "repo": "stakewise/v3-core",
+        "repoPath": "contracts/curators/BalancedCurator.sol",
+        "deployedSha256": "0a4ea7a08c485836c7326b3a10dc603971d6d5a499af203eb6731b0bacdab386",
+        "reviewedSha256": "da2c67c8a2c81c0874258460cf24acb4b650815552e3abead62898cbef429e35",
+        "changedLines": 131,
+        "statements": {
+          "state": "differs",
+          "changed": 101
+        }
+      },
+      "note": "The Original Code hyperlink on page 14 identifies the reviewed tree. The comparison ignores imports and does not establish dependency identity."
+    },
+    {
+      "protocolId": "stakewise",
       "sourcePath": "contracts/vaults/ethereum/mev/SharedMevEscrow.sol",
       "file": "v3-core repository/",
       "reportId": "fv-stakewise-2024-06",
@@ -644,6 +942,38 @@
     },
     {
       "protocolId": "stakewise",
+      "sourcePath": "contracts/validators/ConsolidationsChecker.sol",
+      "file": "ConsolidationsChecker.sol",
+      "reportId": "fv-stakewise-2025-09",
+      "citation": {
+        "documentSha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
+        "locator": "page:14;section:Scope",
+        "page": 14,
+        "quote": "ConsolidationsChecker.sol",
+        "quoteSha256": "f3a9cf9b49317f3a933ae026ee1f1e54d28a5d0dea46e2ecd5ddae12033a267e"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "sw-consolidationschecker"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "ad3ee575724fbe5aea90b36e0d027c65a32adec2",
+        "repo": "stakewise/v3-core",
+        "repoPath": "contracts/validators/ConsolidationsChecker.sol",
+        "deployedSha256": "a5344ee44706c1c4d0898a808078ccf1b67466187a9a788d7f06a4fc48418bfc",
+        "reviewedSha256": "ad26b4a7046da60ef21b1c2eeb48c218a838d61789c2639e1fde0b7dc34a8743",
+        "changedLines": 14,
+        "statements": {
+          "state": "differs",
+          "changed": 8
+        }
+      },
+      "note": "The Original Code hyperlink on page 14 identifies the reviewed tree. The comparison ignores imports and does not establish dependency identity."
+    },
+    {
+      "protocolId": "stakewise",
       "sourcePath": "contracts/base/Multicall.sol",
       "file": "v3-core repository/",
       "reportId": "fv-stakewise-2024-06",
@@ -674,6 +1004,37 @@
         }
       },
       "note": "Page 4 limits the review to files at 919b273 and excludes third-party dependencies. The all-contracts asset on page 20 applies here to first-party contracts at that revision only."
+    },
+    {
+      "protocolId": "stakewise",
+      "sourcePath": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+      "file": "Ownable.sol",
+      "reportId": "fv-stakewise-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Ownable.sol",
+        "quoteSha256": "fc05e9931ad36c1c76afec41f2729f8e3212939a917d8a5a875ed549fc6a033c"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "sw-curatorsregistry"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/access/Ownable.sol",
+        "deployedSha256": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81",
+        "reviewedSha256": "0f8e68c7935f6bcfd6ff301f558d97c08bf547d2a072b5d993c08992cb900fc9",
+        "changedLines": 7,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      }
     },
     {
       "protocolId": "stakewise",
@@ -747,6 +1108,17 @@
   "creditRulings": [
     {
       "protocolId": "stakewise",
+      "documentSha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
+      "sourcePath": "contracts/curators/CuratorsRegistry.sol",
+      "contractIds": [
+        "sw-curatorsregistry"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "CuratorsRegistry.sol differs from the reviewed file at stakewise/v3-core revision ad3ee57572 after normalization."
+    },
+    {
+      "protocolId": "stakewise",
       "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
       "sourcePath": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
       "contractIds": [
@@ -781,6 +1153,17 @@
     {
       "protocolId": "stakewise",
       "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/cryptography/EIP712.sol",
+      "contractIds": [
+        "sw-consolidationschecker"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "EIP712.sol differs from the reviewed file at OpenZeppelin/openzeppelin-contracts revision 8fff875589 after normalization."
+    },
+    {
+      "protocolId": "stakewise",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
       "sourcePath": "@openzeppelin/contracts/utils/cryptography/EIP712.sol",
       "contractIds": [
         "sw-keeper",
@@ -789,6 +1172,39 @@
       "ruling": "weak",
       "reason": "earlier-version",
       "note": "EIP712.sol differs from the reviewed file at OpenZeppelin/openzeppelin-contracts revision 8fff875589 after normalization."
+    },
+    {
+      "protocolId": "stakewise",
+      "documentSha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
+      "sourcePath": "contracts/curators/BalancedCurator.sol",
+      "contractIds": [
+        "sw-balancedcurator"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "BalancedCurator.sol differs from the reviewed file at stakewise/v3-core revision ad3ee57572 after normalization."
+    },
+    {
+      "protocolId": "stakewise",
+      "documentSha256": "dd49745da8959ec63c4b43153bdba8d51f529f807ccbb03c867f632255cf0ef8",
+      "sourcePath": "contracts/validators/ConsolidationsChecker.sol",
+      "contractIds": [
+        "sw-consolidationschecker"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "ConsolidationsChecker.sol differs from the reviewed file at stakewise/v3-core revision ad3ee57572 after normalization."
+    },
+    {
+      "protocolId": "stakewise",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+      "contractIds": [
+        "sw-curatorsregistry"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "Ownable.sol differs from the reviewed file at OpenZeppelin/openzeppelin-contracts revision b027c3541c after normalization."
     },
     {
       "protocolId": "stakewise",

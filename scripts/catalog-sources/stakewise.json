@@ -1,6 +1,6 @@
 {
   "id": "stakewise",
-  "name": "StakeWise V3 \u00b7 osETH, Keeper and vault registries",
+  "name": "StakeWise V3 \u00b7 osETH, Keeper, registries and factories",
   "version": "Ethereum \u00b7 osETH core",
   "deploymentSource": "https://github.com/stakewise/v3-core/blob/513fa34fe17e001c0c20e33d3e99feffb01d5d09/deployments/mainnet.json",
   "evidenceMode": "full",
@@ -78,6 +78,111 @@
       "role": "direct contract",
       "storage": "self",
       "compilationTarget": "contracts/osToken/PriceFeed.sol:PriceFeed"
+    },
+    {
+      "key": "sw-balancedcurator",
+      "address": "0xe01351f866c118fbd04d222f9262a470f1d44d90",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/curators/BalancedCurator.sol:BalancedCurator"
+    },
+    {
+      "key": "sw-blocklisterc20vaultfactory",
+      "address": "0x39c6eef5f955bcc280966504bc5c82f2394fa368",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/EthVaultFactory.sol:EthVaultFactory"
+    },
+    {
+      "key": "sw-blocklistvaultfactory",
+      "address": "0x608d8ca6916b96edf63dd429e62fe1366ae6f3b5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/EthVaultFactory.sol:EthVaultFactory"
+    },
+    {
+      "key": "sw-consolidationschecker",
+      "address": "0x033e5bae5bdc459cbb7d388b41a9d62020be810f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/validators/ConsolidationsChecker.sol:ConsolidationsChecker"
+    },
+    {
+      "key": "sw-curatorsregistry",
+      "address": "0xa23f7c8d25f4503ca4ced84d9cc2428e8745933c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/curators/CuratorsRegistry.sol:CuratorsRegistry"
+    },
+    {
+      "key": "sw-erc20metavaultfactory",
+      "address": "0xcd191dfdf52ae7aa2b1ad7b4a6a9d4d4ffb837b5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/EthMetaVaultFactory.sol:EthMetaVaultFactory"
+    },
+    {
+      "key": "sw-erc20vaultfactory",
+      "address": "0x97795da27138bd8d79204d37f3a2e80fa4d30488",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/EthVaultFactory.sol:EthVaultFactory"
+    },
+    {
+      "key": "sw-metavaultfactory",
+      "address": "0xe51ee4200510498d5964627b25fe7d4685cb858c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/EthMetaVaultFactory.sol:EthMetaVaultFactory"
+    },
+    {
+      "key": "sw-priverc20metavaultfactory",
+      "address": "0x8f347eb308707dc1fa1accf3ea889cf554b6b8a5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/EthMetaVaultFactory.sol:EthMetaVaultFactory"
+    },
+    {
+      "key": "sw-priverc20vaultfactory",
+      "address": "0x1831834dc4bf88b9d9183015e1285b105ec2fdc9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/EthVaultFactory.sol:EthVaultFactory"
+    },
+    {
+      "key": "sw-privmetavaultfactory",
+      "address": "0x42427acff6ddc93f73fcb53d1a03aa26a292ba1a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/EthMetaVaultFactory.sol:EthMetaVaultFactory"
+    },
+    {
+      "key": "sw-privvaultfactory",
+      "address": "0x4c958642f1cd735f13aed02a4fb015153eddf8fd",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/EthVaultFactory.sol:EthVaultFactory"
+    },
+    {
+      "key": "sw-rewardsplitterfactory",
+      "address": "0xd12df8543e0522ccbf12d231e822b7264c634775",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/misc/RewardSplitterFactory.sol:RewardSplitterFactory"
+    },
+    {
+      "key": "sw-subvaultsregistryfactory",
+      "address": "0xbb3aa7f8d85db3e39ad859d8e4f295e0e8bdd647",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/SubVaultsRegistryFactory.sol:SubVaultsRegistryFactory"
+    },
+    {
+      "key": "sw-vaultfactory",
+      "address": "0x7a8cbbf690084e43de778173cfacf7313c9122dd",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/vaults/ethereum/EthVaultFactory.sol:EthVaultFactory"
     }
   ],
   "extraReads": [
@@ -95,6 +200,6 @@
     }
   ],
   "limitations": [
-    "Ethereum osETH issuance, Keeper, shared MEV escrow, vault and deposit-data registries. Individual staking vaults, vault factories, operator tools, curators, reward distribution and legacy pool contracts are separate deployments."
+    "Ethereum osETH issuance, Keeper, shared MEV escrow, vault and deposit-data registries. Includes 12 factories, two curator contracts and ConsolidationsChecker. Individual vaults and implementations, NodesManager, ValidatorsChecker, MerkleDistributor, OsTokenRedeemer and legacy pool contracts are outside this build."
   ]
 }
