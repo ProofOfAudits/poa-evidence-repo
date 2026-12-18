@@ -37,6 +37,42 @@
         "G6": "blocked",
         "G7": "not_applicable"
       }
+    },
+    {
+      "id": "fv-stake-priority-trust",
+      "protocolId": "stakedotlink-link",
+      "firm": "Trust Security",
+      "title": "LinkPool September Upgrade Security Review",
+      "dateLabel": "2023-09-27",
+      "url": "https://raw.githubusercontent.com/stakedotlink/contracts/fea9c3db03524dd1777db1ef9ec6e0e718058a8d/audits/%5B2023-10-01%5D%20Trust%20Security%20-%20Priority%20Pool%20%26%20LINK%20Staking%20v0.2%20Report.pdf",
+      "sha256": "b4819ae0ebd68d5e5611ba0c794c2f5a90ebb2b5ff249eecb4deb8d6c72097a1",
+      "reviewedCommit": "38ee0792f6b0590dc5bc88eac352f7f7ec2f6dbe",
+      "citedCommits": [
+        {
+          "sha": "38ee0792f6b0590dc5bc88eac352f7f7ec2f6dbe",
+          "citation": {
+            "documentSha256": "b4819ae0ebd68d5e5611ba0c794c2f5a90ebb2b5ff249eecb4deb8d6c72097a1",
+            "locator": "page:5;section:Scope",
+            "page": 5,
+            "quote": "38ee0792f6b0590dc5bc88eac352f7f7ec2f6dbe",
+            "quoteSha256": "f3a03daf5f8bf6b356418c2071a5dab97fe0213cb53e96d5b0cd13611a931a61"
+          },
+          "repo": "stakedotlink/contracts"
+        }
+      ],
+      "candidatePath": "/evidence/catalog/reports/stake-priority-trust-b4819ae0ebd68d5e.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
     }
   ],
   "bindings": [
@@ -135,6 +171,25 @@
         }
       },
       "note": "contracts/core/StakingPool.sol differs after normalization at the recorded review revision ce765656fd."
+    },
+    {
+      "protocolId": "stakedotlink-link",
+      "sourcePath": "contracts/core/priorityPool/PriorityPool.sol",
+      "file": "PriorityPool.sol",
+      "reportId": "fv-stake-priority-trust",
+      "citation": {
+        "documentSha256": "b4819ae0ebd68d5e5611ba0c794c2f5a90ebb2b5ff249eecb4deb8d6c72097a1",
+        "locator": "page:5;section:Scope",
+        "page": 5,
+        "quote": "PriorityPool.sol",
+        "quoteSha256": "ed19e9c70c6a177f9b20c91335424ea96cb910b5862c2a370c4a2c6fb6d155d3"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "add-priority-impl"
+      ],
+      "note": "Trust Security names PriorityPool.sol. The stated reviewed revision did not resolve in the public repository."
     }
   ],
   "creditRulings": [
@@ -170,6 +225,17 @@
       "ruling": "weak",
       "reason": "earlier-version",
       "note": "contracts/core/StakingPool.sol differs after normalization at the recorded review revision ce765656fd."
+    },
+    {
+      "protocolId": "stakedotlink-link",
+      "documentSha256": "b4819ae0ebd68d5e5611ba0c794c2f5a90ebb2b5ff249eecb4deb8d6c72097a1",
+      "sourcePath": "contracts/core/priorityPool/PriorityPool.sol",
+      "contractIds": [
+        "add-priority-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Trust Security names PriorityPool.sol. The stated reviewed revision did not resolve in the public repository."
     }
   ]
 }

@@ -17,7 +17,9 @@ The registry census covers 261 distinct addresses across the five protocols. dRP
 
 CIAN and CAP use the Ethereum sections of the official address tables. 3Jane uses the Core Protocol and LCC Ethereum sections. stake.link uses the mainnet registry, including its dependencies and administrative entries. Vesper uses the production and orbit pool API inputs used by its DefiLlama adapter, plus each pool's listed strategies. Registry membership alone makes no claim about product ownership or audit scope.
 
-## Catalog expansion
+## First catalog expansion
+
+The [next seven deployments](ADDED-IMPLEMENTATIONS.md) bring the current function count to 857. The table below records this earlier stage.
 
 CAP now includes cUSD and Lender, each with its proxy and implementation, plus eight linked libraries. The compiler's library source paths were checked against the verified bytecode link references and the linked addresses encoded in the runtime. Some library calls operate on caller storage and have no standalone ABI entry. The matcher resolves those edges to their deployed libraries so they can appear in the function evidence.
 
@@ -35,4 +37,4 @@ All four status checkers passed for the 395 entries. The 289 existing function-e
 
 The census is broader than the catalog. Deployment routing and runtime hashes are available across all five, and the discovered addresses beyond the catalog need their own source and report evidence. Whole-build audit coverage remains unproven.
 
-[Expanded function inventory](functions.csv) · [Newer Ethereum verification receipt](expansion-live-check.json)
+[Current function inventory](functions.csv) · [Newer Ethereum verification receipt](expansion-live-check.json)

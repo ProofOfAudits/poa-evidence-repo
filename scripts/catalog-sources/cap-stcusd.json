@@ -28,11 +28,22 @@
     {
       "key": "cap-cusd",
       "address": "0xcccc62962d17b8914c62d74ffb843d73b2a3cccc",
-      "role": "proxy surface",
+      "role": "proxy class",
       "storage": "self",
       "compilationTarget": "ERC1967Proxy.sol:ERC1967Proxy",
       "proxyKind": "eip1967",
-      "proxyOf": "cap-cusd-impl"
+      "proxyOf": "cap-cusd-impl",
+      "implementations": [
+        "cap-cusd-impl",
+        "add-debt-impl"
+      ],
+      "sameCode": [
+        {
+          "address": "0xfa8c6d0b95d9191b5a1d51c868da2bdfd6c04ff9",
+          "implementation": "add-debt-impl",
+          "name": "Debt USDC"
+        }
+      ]
     },
     {
       "key": "cap-cusd-impl",
@@ -120,10 +131,17 @@
       "storage": "cap-lender",
       "compilationTarget": "contracts/lendingPool/libraries/ValidationLogic.sol:ValidationLogic",
       "linkedByKey": "cap-borrow-logic"
+    },
+    {
+      "key": "add-debt-impl",
+      "address": "0xaf2084df1ff172b1d39a94680c9b8bd42b55e20c",
+      "role": "implementation",
+      "storage": "0xfa8c6d0b95d9191b5a1d51c868da2bdfd6c04ff9",
+      "compilationTarget": "contracts/lendingPool/tokens/DebtToken.sol:DebtToken"
     }
   ],
   "limitations": [
-    "Ethereum cUSD and stcUSD vaults, Lender and their linked libraries. Other products, custody and oracle dependencies, and other chains require separate evidence."
+    "Ethereum cUSD, stcUSD, Lender, Debt USDC and linked libraries. Other products, custody, oracle dependencies and other chains require separate evidence."
   ],
   "libraryInternalSelfCalls": true
 }

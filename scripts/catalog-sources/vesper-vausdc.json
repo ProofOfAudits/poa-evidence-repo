@@ -49,9 +49,41 @@
       "role": "implementation",
       "storage": "vesper-proxy",
       "compilationTarget": "contracts/pool/VPool.sol:VPool"
+    },
+    {
+      "key": "add-vaeth",
+      "address": "0xd1c117319b3595fbc39b471ab1fd485629eb05f2",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.7/openzeppelin/proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-vaeth-impl"
+    },
+    {
+      "key": "add-vaeth-impl",
+      "address": "0xf296b1113cc49ae4c6890e7b5dd3bed780407487",
+      "role": "implementation",
+      "storage": "add-vaeth",
+      "compilationTarget": "contracts/pool/VETH.sol:VETH"
+    },
+    {
+      "key": "add-vasteth",
+      "address": "0x4dbe3f01abe271d3e65432c74851625a8c30aa7b",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-vasteth-impl"
+    },
+    {
+      "key": "add-vasteth-impl",
+      "address": "0xd948ba1b50c474199db204ef128ba413c49fd9b8",
+      "role": "implementation",
+      "storage": "add-vasteth",
+      "compilationTarget": "vesper-pools/contracts/pool/VPool.sol:VPool"
     }
   ],
   "limitations": [
-    "Five Ethereum pools with the same proxy runtime and implementation: vaUSDC, vaDAI, vaFRAX, vaLINK and vaWBTC. Pool strategies, accounting contracts and other pools require separate evidence."
+    "Seven Ethereum vaults: vaUSDC, vaDAI, vaFRAX, vaLINK, vaWBTC, vaETH and vaSTETH. Strategy and accountant deployments are separate."
   ]
 }

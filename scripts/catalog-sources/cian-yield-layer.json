@@ -24,9 +24,57 @@
       "role": "implementation",
       "storage": "cian",
       "compilationTarget": "contracts/main/vault/VaultYieldETH.sol:VaultYieldETH"
+    },
+    {
+      "key": "add-rseth",
+      "address": "0xd87a19ff681ae98bf10d2220d1ae3fbd374ade4e",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-rseth-impl"
+    },
+    {
+      "key": "add-rseth-impl",
+      "address": "0x90639665f88fb7a8258608fcc6d5e2bf8d5dfc01",
+      "role": "implementation",
+      "storage": "add-rseth",
+      "compilationTarget": "contracts/main/VaultYieldRSETH.sol:VaultYieldRSETH"
+    },
+    {
+      "key": "add-btclst",
+      "address": "0x6c77bde03952bbcb923815d90a73a7ed7ec895d1",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-btclst-impl"
+    },
+    {
+      "key": "add-btclst-impl",
+      "address": "0xa994911ee05de3c183533b2dd68ceeb7490de97c",
+      "role": "implementation",
+      "storage": "add-btclst",
+      "compilationTarget": "contracts/main/Vault.sol:Vault"
+    },
+    {
+      "key": "add-unibtc",
+      "address": "0xcc7e6de27ddf225e24e8652f62101dab4656e20a",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-unibtc-impl"
+    },
+    {
+      "key": "add-unibtc-impl",
+      "address": "0xa47f02f475ca9032975da63aebc600f1b1cddd8f",
+      "role": "implementation",
+      "storage": "add-unibtc",
+      "compilationTarget": "contracts/main/vault/Vault.sol:Vault"
     }
   ],
   "limitations": [
-    "Ethereum stETH vault only. The strategy adapters, managers and other vaults are separate deployments."
+    "Four Ethereum Yield Layer vaults: stETH, rsETH, BTCLST and uniBTC. Other vaults, managers and strategies require separate evidence."
   ]
 }

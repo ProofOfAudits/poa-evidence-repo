@@ -2,7 +2,9 @@
 
 Public lookup covered all 98 implementation addresses in the [deployment census](implementation-census.csv). Sourcify supplied 91 verified records whose on-chain runtime matched the pinned hash. Blockscout supplied one additional fully verified record with the same runtime hash. Six addresses still lack a qualifying source record from those two registries.
 
-| Protocol | Implementations outside the catalog | Matched public source | ABI entries on those implementations |
+The table records the discovery results before the [seven deployments were added](ADDED-IMPLEMENTATIONS.md). The registry CSV marks their current coverage.
+
+| Protocol | Implementations outside the catalog at discovery | Matched public source | ABI entries on those implementations |
 | --- | ---: | ---: | ---: |
 | CAP | 11 | 11 | 166 |
 | 3Jane | 6 | 6 | 179 |
@@ -11,24 +13,24 @@ Public lookup covered all 98 implementation addresses in the [deployment census]
 | Vesper | 16 | 16 | 671 |
 | **Total** | **91** | **85** | **3,246** |
 
-The ABI count is per verified implementation address. Shared signatures can appear at multiple addresses. These entries still need a catalog build, routing coverage and file-level review. The existing 395 status rows remain the checked batch. [Registry results](implementation-source-coverage.csv) · [Discovered ABI entries](discovered-implementation-abi.csv)
+The ABI count is per verified implementation address. Shared signatures can appear at multiple addresses. The current release includes seven of the 85 matched implementations. The remaining 78 require catalog and report-scope review. [Registry results](implementation-source-coverage.csv) · [Discovered ABI entries](discovered-implementation-abi.csv)
 
 ## Nine priority deployments
 
 Two Ethereum providers agreed on the proxy runtime, implementation slot and implementation runtime for all nine at block 26,651,865. Each agreed with its earlier pinned evidence. [Live receipt with full addresses and source registry links](implementation-shortlist-live.json)
 
-| Protocol | Product | Implementation ABI entries |
-| --- | --- | ---: |
-| CAP | Debt USDC | 16 |
-| 3Jane | USD3 | 40 |
-| 3Jane | sUSD3 | 36 |
-| CIAN | rsETH Yield Layer vault | 82 |
-| CIAN | BTCLST Yield Layer vault | 76 |
-| CIAN | uniBTC Yield Layer vault | 75 |
-| stake.link | LINK Priority Pool | 51 |
-| Vesper | vaETH | 72 |
-| Vesper | vaSTETH | 67 |
-| **Total** | | **515** |
+| Protocol | Product | Implementation ABI entries | Catalog coverage |
+| --- | --- | ---: | --- |
+| CAP | Debt USDC | 16 | Catalogued |
+| 3Jane | USD3 | 40 | Pending |
+| 3Jane | sUSD3 | 36 | Pending |
+| CIAN | rsETH Yield Layer vault | 82 | Catalogued |
+| CIAN | BTCLST Yield Layer vault | 76 | Catalogued |
+| CIAN | uniBTC Yield Layer vault | 75 | Catalogued |
+| stake.link | LINK Priority Pool | 51 | Catalogued |
+| Vesper | vaETH | 72 | Catalogued |
+| Vesper | vaSTETH | 67 | Catalogued |
+| **Total** | | **515** | |
 
 ## Report leads
 
