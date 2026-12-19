@@ -2,7 +2,11 @@
 
 **Draft only.** The [348 records](incidents.csv) follow the order of the [original Ethereum queue](https://github.com/ProofOfAudits/poa-evidence-repo/blob/352d7bb6d1678be3c3525751d956ca5fcf707935/drafts/ethereum-incident-review/incidents.csv), excluding Hedgey. There are 317 distinct labels, including aliases, products and repeat incidents. Three builds cover six addresses with 121 callable functions. No release is requested.
 
-## Review progress
+## Continuation for the other 345 records
+
+The [deployment and compilation pass](continuation/README.md) tracks all 345 records in [queue order](continuation/remaining.csv). Its isolated catalog contains 14 additional product builds across eight records. They are separate from the three earlier builds in the release candidate. These are partial deployment snapshots. See the continuation for boundaries and unconfirmed attribution.
+
+## Initial report review
 
 | Stage | Incident records |
 |---|---:|
@@ -15,7 +19,7 @@
 | No verified audit link in the sources checked | 155 |
 | Total | 348 |
 
-Each record appears at its most advanced stage. The 345 without a build include repeated incidents and projects with unresolved Ethereum attribution. A missing link does not establish that a project was unaudited. The feed's language also needs checking. Yearn yETH reports cover Vyper and Flex lists both Vyper and Solidity.
+Each record appears at its most advanced stage. The initial 345 without a build include repeated incidents and projects with unresolved Ethereum attribution. A missing link does not establish that a project was unaudited. The feed's language also needs checking. Yearn yETH reports cover Vyper and Flex lists both Vyper and Solidity.
 
 The 60 scope rows cover 48 distinct PDFs across 44 records, including the three builds. The full inventory has 470 distinct PDF hashes. Before crediting a firm, establish the incident's Ethereum contract and historical implementation, compare the reviewed files and revision against that source, then check dates, exclusions and any limits on remediation review. A published review after an incident cannot establish earlier coverage by itself. For example, [Cork’s current page](https://docs.cork.tech/smart-contracts/audits) describes later Phoenix versions and leaves the V1 question open.
 
