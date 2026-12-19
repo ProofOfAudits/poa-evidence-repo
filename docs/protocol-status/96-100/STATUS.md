@@ -135,3 +135,35 @@ verified source in the current census. Fresh registry checks did not return veri
 The release has not been activated. [PR #54 deployment verification](../core-defi/remaining-implementation-verification.json) ·
 [Registry recheck](../../../data/drafts/96-100/integration/status-evidence/release-stack-unverified-source-check.json) ·
 [Checker checkpoint](../../../data/drafts/96-100/integration/status-evidence/status-checkpoint.json)
+
+## Follow-up on main
+
+[PR #53](https://github.com/ProofOfAudits/poa-evidence-repo/pull/53) and
+[PR #54](https://github.com/ProofOfAudits/poa-evidence-repo/pull/54) merged into the release stack. Main at
+`9d4269acd84ab58a4c2ef699e4e15cd426c7ac3f` still indexes 100 builds. This draft prepares the 104-build,
+105,602-callable candidate against that head. It leaves the other 99 published catalog payloads byte-for-byte
+identical and retains all 1,021 published stake.link callable rows. The 34 ixETH adapter entries in #54 retain
+the same exported statuses as the preceding draft.
+
+The wider CIAN replay found 30 earlier-version rows whose defining source was OpenZeppelin's `Proxy.sol`.
+The checker compared them against later audit phases which scoped other files. Page 7 of the OpenZeppelin
+5.0 audit names `Proxy.sol` under Phase 2 at `8fff875589443c607ac4ef2d201a6d8bec5a43c8`.
+The [checker patch](../core-defi/cian-library-phase.patch) applies the existing library-phase selection rule to
+CIAN. All 30 rows passed the replay with their existing earlier-version status.
+
+The [checker summary](./status-rerun.json) covers 3,902 callable rows including CIAN, with zero unchecked
+rows. Same code passed 200, earlier version passed 545, code unconfirmed passed 1,935, and no report found
+passed 1,222. These totals combine the initial full run and the CIAN replay after applying the phase rule.
+
+Four CIAN implementations still need source that reproduces their Ethereum runtime at block 26,392,435.
+
+| Deployment | Implementation |
+| --- | --- |
+| uniBTC Pendle strategy | `0x2f215028f80d4e070b8b2b12528ac6887d62a4c8` |
+| FBTC vault | `0x616a41f3631738e5d868653cd7d569ae830cf942` |
+| FBTC Aave V3 strategy | `0x93d3d4c4549346738223a329194394dac81aca62` |
+| ezETH Aave V3 strategy | `0xa657da7ccfcc97b572b67c4c01c88e79cd93f7a5` |
+
+Two Ethereum providers returned identical pinned runtime bytes for the four addresses. The public contract
+registries did not provide verified source for those runtimes. The candidate remains a draft pending source
+verification and a separate review.

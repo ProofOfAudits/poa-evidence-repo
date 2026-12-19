@@ -1,0 +1,169 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "pr53-pr53-stake-cyfrin-withdrawals",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/stakedotlink/contracts/fea9c3db03524dd1777db1ef9ec6e0e718058a8d/audits/%5B2024-09-17%5D%20Cyfrin%20-%20LINK%20Staking%20Withdrawals.pdf",
+      "publisher": "Cyfrin",
+      "fetchedAt": "2026-12-17T15:33:48Z",
+      "contentSha256": "fa2d9657f3ab10b1d8fdea0c7338b7ad08134a3d721d26f13c2130983b7f1c8b",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/stakedotlink/contracts/fea9c3db03524dd1777db1ef9ec6e0e718058a8d/audits/%5B2024-09-17%5D%20Cyfrin%20-%20LINK%20Staking%20Withdrawals.pdf"
+    },
+    "report": {
+      "title": "Stake.Link Withdrawals",
+      "firmName": "Cyfrin",
+      "publishedAt": "2024-09-17",
+      "reportUri": "https://raw.githubusercontent.com/stakedotlink/contracts/fea9c3db03524dd1777db1ef9ec6e0e718058a8d/audits/%5B2024-09-17%5D%20Cyfrin%20-%20LINK%20Staking%20Withdrawals.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/stakedotlink/contracts",
+      "reviewedCommit": "aa0efea6a93ce7ba357cf9ce3f1c2666596eb25c",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "scope-WithdrawalPool",
+        "kind": "included_contract",
+        "target": "WithdrawalPool.sol:WithdrawalPool",
+        "statement": "The report names WithdrawalPool.sol.",
+        "sourceLocation": {
+          "documentSha256": "fa2d9657f3ab10b1d8fdea0c7338b7ad08134a3d721d26f13c2130983b7f1c8b",
+          "page": 4,
+          "locator": "page:4;section:Scope",
+          "quote": "core/priorityPool/WithdrawalPool.sol",
+          "quoteSha256": "5f4d6f1bdf39b2ffeedfbfdf6e9e350416df2666c9cc06ef011c517b1d9911a1"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      },
+      {
+        "claimId": "scope-FundFlowController",
+        "kind": "included_contract",
+        "target": "FundFlowController.sol:FundFlowController",
+        "statement": "The report names FundFlowController.sol.",
+        "sourceLocation": {
+          "documentSha256": "fa2d9657f3ab10b1d8fdea0c7338b7ad08134a3d721d26f13c2130983b7f1c8b",
+          "page": 4,
+          "locator": "page:4;section:Scope",
+          "quote": "linkStaking/FundFlowController.sol",
+          "quoteSha256": "0adaddaaea1160c633782975e84238455e500adde3d9ddd3ec7d60b359cede0a"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      },
+      {
+        "claimId": "review-aa0efea",
+        "kind": "reviewed_revision",
+        "target": "aa0efea6a93ce7ba357cf9ce3f1c2666596eb25c",
+        "statement": "The report identifies the review revision.",
+        "sourceLocation": {
+          "documentSha256": "fa2d9657f3ab10b1d8fdea0c7338b7ad08134a3d721d26f13c2130983b7f1c8b",
+          "page": 5,
+          "locator": "page:5;section:Reviewed revision",
+          "quote": "aa0efea6a93c",
+          "quoteSha256": "09363170557d060110b3db50cbbbc7e19f7b12ab281de3b613ffb23f38cf2500"
+        },
+        "evidenceLevel": "ai_extracted"
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "poa-evidence-collector with pypdf 7.1.1"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "validator": "poa-evidence-collector validate_candidate.py"
+  },
+  "draft": false
+}
