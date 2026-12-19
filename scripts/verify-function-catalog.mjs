@@ -48,7 +48,7 @@ for (const file of (await readdir(dir)).filter((f) => /^pinned-state-.+\.json$/.
 const pinnedRead = (match) => {
   for (const set of pinnedSets) {
     const i = set.labels.findIndex(match);
-    if (i >= 0) return { label: set.labels[i], response: set.rpc.get(set.request?.[i]?.id ?? i) ?? null };
+    if (i >= 0) return { label: set.labels[i], request: set.request?.[i], response: set.rpc.get(set.request?.[i]?.id ?? i) ?? null };
   }
   return null;
 };
@@ -376,7 +376,38 @@ for (const protocol of index.protocols) {
         assert.equal(word(query.response.result), contract.address, `${f.signature}: wrong active facet`);
       }
     }
-    if (!['selector-routed facet', 'extension delegate'].includes(contract.role)) assert.equal(actual.length, declared.length, `${contract.id}: callable ABI inventory incomplete`);
+    if (contract.role === 'extension delegate') {
+      const config = JSON.parse(await readFile(path.join(frontend, `scripts/catalog-sources/${catalog.id}.json`), 'utf8'));
+      const entry = config.contracts.find((candidate) => candidate.key === contract.id);
+      if (entry?.routedBy?.kind === 'fallback-delegate') {
+        const routes = [entry.addressRead, ...(config.extraReads ?? []).filter((route) => route.kind === 'call' && route.expectKey === contract.id && route.method === entry.addressRead.method)];
+        assert.equal(routes[0].contract, entry.routedBy.contract, `${contract.id}: configured routing proxy differs`);
+        const expected = new Set();
+        for (const route of routes) {
+          const proxy = catalog.contracts.find((candidate) => candidate.id === route.contract);
+          const implementation = catalog.contracts.find((candidate) => candidate.id === route.abiKey);
+          assert.equal(proxy.routing?.implementation?.contractId, implementation.id, `${proxy.id}: fallback router implementation differs`);
+          const proxySource = await read(proxy.sourceUri.replace('/evidence/catalog/', ''));
+          const implementationSource = await read(implementation.sourceUri.replace('/evidence/catalog/', ''));
+          assert.ok(implementationSource.abi.some((fragment) => fragment.type === 'fallback'), `${implementation.id}: missing fallback`);
+          const getter = new Interface(implementationSource.abi).encodeFunctionData(route.method);
+          const query = pinnedRead((label) => label.contract === proxy.id && label.method === route.method
+            && ((label.kind === 'address-read' && label.key === contract.id) || (label.kind === 'call' && label.expectKey === contract.id)));
+          assert.equal(query?.request?.method, 'eth_call', `${proxy.id}: missing pinned fallback target call`);
+          assert.equal(query.request.params[0].to.toLowerCase(), proxy.address);
+          assert.equal(query.request.params[0].data, getter);
+          assert.equal(word(query.response?.result), contract.address, `${proxy.id}: wrong pinned fallback target`);
+          const handled = new Set([...proxySource.abi, ...implementationSource.abi].filter((fragment) => fragment.type === 'function').map((fragment) => FunctionFragment.from(fragment).selector));
+          for (const fragment of declared.filter((item) => item.type === 'function')) {
+            const selector = FunctionFragment.from(fragment).selector;
+            if (!handled.has(selector)) expected.add(selector);
+          }
+        }
+        assert.deepEqual(new Set(actual.map((fn) => fn.selector)), expected, `${contract.id}: incomplete fallback ABI inventory`);
+      }
+    } else if (contract.role !== 'selector-routed facet') {
+      assert.equal(actual.length, declared.length, `${contract.id}: callable ABI inventory incomplete`);
+    }
   }
   if (['lido', 'eigenlayer'].includes(catalog.id)) {
     // A read labelled with its target contract (`to`, newer captures) is decoded with its own ABI (`abiKey`) and checked

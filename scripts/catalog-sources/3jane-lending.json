@@ -1,6 +1,6 @@
 {
   "id": "3jane-lending",
-  "name": "3Jane \u00b7 MorphoCredit lending",
+  "name": "3Jane \u00b7 MorphoCredit, USD3 and sUSD3",
   "version": "Ethereum mainnet",
   "deploymentSource": "https://docs.3jane.xyz/developers/addresses.md",
   "evidenceMode": "full",
@@ -24,9 +24,67 @@
       "role": "implementation",
       "storage": "jane-lending",
       "compilationTarget": "src/MorphoCredit.sol:MorphoCredit"
+    },
+    {
+      "key": "add-usd3",
+      "address": "0x056b269eb1f75477a8666ae8c7fe01b64dd55ecc",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-usd3-impl"
+    },
+    {
+      "key": "add-usd3-impl",
+      "address": "0xd1f1c3f485063712873285bf4ef25ab068f13893",
+      "role": "implementation",
+      "storage": "add-usd3",
+      "compilationTarget": "src/usd3/USD3.sol:USD3"
+    },
+    {
+      "key": "add-susd3",
+      "address": "0xf689555121e529ff0463e191f9bd9d1e496164a7",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-susd3-impl"
+    },
+    {
+      "key": "add-susd3-impl",
+      "address": "0x6093d95f6c102163d19f5681e7d84997060bbaed",
+      "role": "implementation",
+      "storage": "add-susd3",
+      "compilationTarget": "src/usd3/sUSD3.sol:sUSD3"
+    },
+    {
+      "key": "add-yearn-strategy",
+      "address": "0xd377919fa87120584b21279a491f82d5265a139c",
+      "role": "extension delegate",
+      "storage": "add-susd3",
+      "compilationTarget": "TokenizedStrategy.sol:TokenizedStrategy",
+      "routedBy": {
+        "kind": "fallback-delegate",
+        "contract": "add-susd3"
+      },
+      "addressRead": {
+        "contract": "add-susd3",
+        "abiKey": "add-susd3-impl",
+        "method": "tokenizedStrategyAddress"
+      },
+      "deploymentNote": "Both vaults forward selectors missing from their own implementations. Every Yearn selector reachable through USD3 is also reachable through sUSD3. The selector receipt records the vault-specific routing."
     }
   ],
   "limitations": [
-    "Core Ethereum money market. USD3, sUSD3, credit-line modules and separate strategy deployments are outside this build."
+    "Ethereum MorphoCredit, USD3, sUSD3 and their shared Yearn fallback implementation. Credit-line modules and other strategies require separate evidence."
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "add-usd3",
+      "abiKey": "add-usd3-impl",
+      "method": "tokenizedStrategyAddress",
+      "expectKey": "add-yearn-strategy"
+    }
   ]
 }
