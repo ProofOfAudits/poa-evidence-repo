@@ -1,0 +1,74 @@
+{
+  "id": "wormhole-portal",
+  "name": "Wormhole Portal",
+  "version": "Ethereum mainnet",
+  "evidenceMode": "full",
+  "deploymentSource": "https://wormhole.com/docs/reference/contract-addresses/",
+  "pinnedExtension": "pinned-state-wormhole-portal-2026-12-19.json",
+  "storeRuntime": "hash",
+  "snapshot": {
+    "number": "0x196e4f7",
+    "hash": "0x2ec802f11f198e22320bc7397de86c0fae23b59c6e8036428d78db0164b4f481"
+  },
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "wormhole-portal-347e8fa585",
+      "address": "0x3ee18B2214AFF97000D974cf647E7C347E8fa585",
+      "compilationTarget": "/home/hhofstadt/Dev/certus/wormhole/ethereum/contracts/bridge/TokenBridge.sol:TokenBridge",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "wormhole-portal-6e1fd8841e"
+    },
+    {
+      "key": "wormhole-portal-6e1fd8841e",
+      "address": "0x381752f5458282d317d12C30D2Bd4D6E1FD8841e",
+      "compilationTarget": "/contracts/bridge/BridgeImplementation.sol:BridgeImplementation",
+      "role": "implementation",
+      "storage": "wormhole-portal-347e8fa585"
+    },
+    {
+      "key": "wormhole-portal-ef1464288b",
+      "address": "0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B",
+      "compilationTarget": "/home/name/Desktop/jump/wormhole/ethereum/contracts/Wormhole.sol:Wormhole",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "wormhole-portal-4e34cba9d0"
+    },
+    {
+      "key": "wormhole-portal-4e34cba9d0",
+      "address": "0x3c3d457f1522D3540AB3325Aa5f1864E34cBA9D0",
+      "compilationTarget": "/contracts/Implementation.sol:Implementation",
+      "role": "implementation",
+      "storage": "wormhole-portal-ef1464288b"
+    },
+    {
+      "key": "wormhole-portal-ef93554ee6",
+      "address": "0x0fD04a68d3c3A692d6Fa30384D1A87Ef93554eE6",
+      "compilationTarget": "TokenImplementation.sol:TokenImplementation",
+      "role": "direct contract",
+      "storage": "self"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "wormhole-portal-347e8fa585",
+      "abiKey": "wormhole-portal-6e1fd8841e",
+      "method": "wormhole",
+      "expectKey": "wormhole-portal-ef1464288b"
+    },
+    {
+      "kind": "call",
+      "contract": "wormhole-portal-347e8fa585",
+      "abiKey": "wormhole-portal-6e1fd8841e",
+      "method": "tokenImplementation",
+      "expectKey": "wormhole-portal-ef93554ee6"
+    }
+  ],
+  "limitations": [
+    "The inventory covers the Ethereum deployment addresses and resolved source routes listed in the release evidence."
+  ]
+}
