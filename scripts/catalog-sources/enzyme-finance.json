@@ -1,10 +1,10 @@
 {
   "id": "enzyme-finance",
-  "name": "Enzyme Finance \u00b7 Blue vault core",
+  "name": "Enzyme Finance \u00b7 Blue vault system",
   "version": "Ethereum mainnet \u00b7 Sulu v4",
   "evidenceMode": "full",
-  "deploymentSource": "https://github.com/enzymefinance/protocol/blob/7200e4d3cb76603af2e52aca97f15088853af532/tests/utils/core/deployment/V4ReleaseContracts.sol",
-  "pinnedExtension": "pinned-state-enzyme-finance-2026-12-19.json",
+  "deploymentSource": "https://github.com/enzymefinance/sdk/blob/579431b8dc6c13f39e99d97d9921f8f399c2ef4f/packages/environment/src/deployments/ethereum.ts",
+  "pinnedExtension": "pinned-state-enzyme-finance-expansion-2026-12-19.json",
   "reportBindingPath": "(?!)",
   "contracts": [
     {
@@ -53,6 +53,948 @@
         "contract": "enzyme-fund-deployer",
         "method": "getVaultLib"
       }
+    },
+    {
+      "key": "enzyme-deployment-1ca3409f",
+      "address": "0x0AAcb782205dde9eFf4862ACe9849DcE1ca3409f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/external-positions/ExternalPositionFactory.sol:ExternalPositionFactory"
+    },
+    {
+      "key": "enzyme-deployment-53f5b2b9",
+      "address": "0x7c728cd0CfA92401E01A4849a01b57EE53F5b2b9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/off-chain/fund-value-calculator/FundValueCalculatorRouter.sol:FundValueCalculatorRouter"
+    },
+    {
+      "key": "enzyme-deployment-fe0c7a7a",
+      "address": "0x5611dF74A77EfD198De5Fc7f83A482DcFE0c7A7A",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/global-config/GlobalConfigProxy.sol:GlobalConfigProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "enzyme-deployment-349a3fb3"
+    },
+    {
+      "key": "enzyme-deployment-373995e0",
+      "address": "0xB7460593BD222E24a2bF4393aa6416bD373995E0",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/protocol-fee-reserve/ProtocolFeeReserveProxy.sol:ProtocolFeeReserveProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "enzyme-deployment-d0b9fea9"
+    },
+    {
+      "key": "enzyme-deployment-9159407b",
+      "address": "0x6FfD6fC068E7b365AF18dA4fdC39D3289159407B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/uint-list-registry/UintListRegistry.sol:UintListRegistry"
+    },
+    {
+      "key": "enzyme-deployment-b0827cf4",
+      "address": "0x1e3dA40f999Cf47091F869EbAc477d84b0827Cf4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/ExternalPositionManager.sol:ExternalPositionManager"
+    },
+    {
+      "key": "enzyme-deployment-615eefc4",
+      "address": "0xAf0DFFAC1CE85c3fCe4c2BF50073251F615EefC4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/fee-manager/FeeManager.sol:FeeManager"
+    },
+    {
+      "key": "enzyme-deployment-3fec633e",
+      "address": "0x31329024f1a3E4a4B3336E0b1DfA74CC3FEc633e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/IntegrationManager.sol:IntegrationManager"
+    },
+    {
+      "key": "enzyme-deployment-c7aed7bd",
+      "address": "0xADF5A8DB090627b153Ef0c5726ccfdc1c7aED7bd",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/PolicyManager.sol:PolicyManager"
+    },
+    {
+      "key": "enzyme-deployment-2bad7bf1",
+      "address": "0x490e64E0690b4aa481Fb02255aED3d052Bad7BF1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/off-chain/FundValueCalculator.sol:FundValueCalculator"
+    },
+    {
+      "key": "enzyme-deployment-24ded3a8",
+      "address": "0x846bbe1925047023651de7EC289f329c24ded3a8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/gas-relayer/GasRelayPaymasterFactory.sol:GasRelayPaymasterFactory"
+    },
+    {
+      "key": "enzyme-deployment-dbc2cd13",
+      "address": "0xe97980f1D43C4CD4F1EeF0277a2DeA7ddBc2Cd13",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/protocol-fees/ProtocolFeeTracker.sol:ProtocolFeeTracker"
+    },
+    {
+      "key": "enzyme-deployment-e262a327",
+      "address": "0xD7B0610dB501b15Bfb9B7DDad8b3869de262a327",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/value-interpreter/ValueInterpreter.sol:ValueInterpreter"
+    },
+    {
+      "key": "enzyme-deployment-bd695206",
+      "address": "0x9579f735d0C93B5eef064Fe312CA3509BD695206",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/primitives/UsdEthSimulatedAggregator.sol:UsdEthSimulatedAggregator"
+    },
+    {
+      "key": "enzyme-deployment-ccfc5ef3",
+      "address": "0xb3402eb0d45c63594699DF3E5caC9116Ccfc5eF3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/aave-debt/AaveDebtPositionLib.sol:AaveDebtPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-19d7d5a8",
+      "address": "0xf6d47bdEe7760067557B047cE4AdCba819d7D5A8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/aave-debt/AaveDebtPositionParser.sol:AaveDebtPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-bf3dd6a6",
+      "address": "0xE9cFe0f99b8a01Fd80F110Da4d8F08f6bF3DD6A6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/AavePriceFeed.sol:AavePriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-a2cb8a4c",
+      "address": "0xECe6B376af7C9273cebaf6528565c47Ea2Cb8a4C",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/AaveV2Adapter.sol:AaveV2Adapter"
+    },
+    {
+      "key": "enzyme-deployment-d8b54d69",
+      "address": "0x26Cd328f2bdFe13A99b7e2FC19BbdCB4d8B54D69",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/address-list-registry/address-list-owners/AaveV2ATokenListOwner.sol:AaveV2ATokenListOwner"
+    },
+    {
+      "key": "enzyme-deployment-9e256707",
+      "address": "0x9cfb64D91Ce4eB821fF8EdC1C2fdA2E89E256707",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/AaveV3Adapter.sol:AaveV3Adapter"
+    },
+    {
+      "key": "enzyme-deployment-7281ebb0",
+      "address": "0xCFe249a7AE4619980eeA1A2d83a26a5E7281EbB0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/address-list-registry/address-list-owners/AaveV3ATokenListOwner.sol:AaveV3ATokenListOwner"
+    },
+    {
+      "key": "enzyme-deployment-7810004a",
+      "address": "0xD6e8B30214eF909421EB1d20E5B281777810004A",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/utils/0.8.19/dispatcher-owned-beacon/DispatcherOwnedBeaconFactory.sol:DispatcherOwnedBeaconFactory"
+    },
+    {
+      "key": "enzyme-deployment-a9ec9f0d",
+      "address": "0x8Aa6F11fEF40Eb24c2f77de538F40aC8a9Ec9f0d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/smart-accounts/aave-v3-flash-loan-asset-manager/AaveV3FlashLoanAssetManagerLib.sol:AaveV3FlashLoanAssetManagerLib"
+    },
+    {
+      "key": "enzyme-deployment-bfa24d9f",
+      "address": "0xE57c868F97E8c1DEAF24DC72b89D886EBFa24D9f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/alice/AlicePositionLib.sol:AlicePositionLib"
+    },
+    {
+      "key": "enzyme-deployment-66c6dac0",
+      "address": "0xFF60eB4b559d63bEbA1738281B63704266C6dAc0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/alice/AlicePositionParser.sol:AlicePositionParser"
+    },
+    {
+      "key": "enzyme-deployment-c843d74d",
+      "address": "0xa2868B1B0fc224b105C7Be46D31AeeC0C843d74d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/alice-v2/AliceV2PositionLib.sol:AliceV2PositionLib"
+    },
+    {
+      "key": "enzyme-deployment-1515f33b",
+      "address": "0xEF3b80e70bb1874174a022BD616bbec71515F33b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/alice-v2/AliceV2PositionParser.sol:AliceV2PositionParser"
+    },
+    {
+      "key": "enzyme-deployment-9a07fc37",
+      "address": "0x2f0E55830a173d845A886FD574F01a039A07Fc37",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/asset-managers/AllowedAdapterIncomingAssetsPolicy.sol:AllowedAdapterIncomingAssetsPolicy"
+    },
+    {
+      "key": "enzyme-deployment-4384d144",
+      "address": "0xA4507d51c5270Ff91229b76300FF90774384d144",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/asset-managers/AllowedAdaptersPerManagerPolicy.sol:AllowedAdaptersPerManagerPolicy"
+    },
+    {
+      "key": "enzyme-deployment-2d63a6c0",
+      "address": "0x720ef97bF835699FCF07591952cD2B132D63a6C0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/asset-managers/AllowedAdaptersPolicy.sol:AllowedAdaptersPolicy"
+    },
+    {
+      "key": "enzyme-deployment-fc9f54ee",
+      "address": "0x823ca839DA344DA59D517b84ce3baB9FFc9f54eE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/current-shareholders/AllowedAssetsForRedemptionPolicy.sol:AllowedAssetsForRedemptionPolicy"
+    },
+    {
+      "key": "enzyme-deployment-a0440ee1",
+      "address": "0xA66BAAa0cCb6468C5A2cB61f5D672C7bA0440Ee1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/new-shareholders/AllowedDepositRecipientsPolicy.sol:AllowedDepositRecipientsPolicy"
+    },
+    {
+      "key": "enzyme-deployment-d3db54ab",
+      "address": "0x47fB78995D945D501f6f9bAd343d7Ce7d3dB54AB",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/asset-managers/AllowedExternalPositionTypesPerManagerPolicy.sol:AllowedExternalPositionTypesPerManagerPolicy"
+    },
+    {
+      "key": "enzyme-deployment-fdfa756f",
+      "address": "0x9e076e7d35a3b881Ab9e3DA958431630FdFa756F",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/asset-managers/AllowedExternalPositionTypesPolicy.sol:AllowedExternalPositionTypesPolicy"
+    },
+    {
+      "key": "enzyme-deployment-a0562433",
+      "address": "0xEd4AA74490843E7ad64B445eF18CecE8A0562433",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/current-shareholders/AllowedRedeemersForSpecificAssetsPolicy.sol:AllowedRedeemersForSpecificAssetsPolicy"
+    },
+    {
+      "key": "enzyme-deployment-a2a7505a",
+      "address": "0xebE37e43bC6b3AacfE318d6906fc80C4a2a7505A",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/new-shareholders/AllowedSharesTransferRecipientsPolicy.sol:AllowedSharesTransferRecipientsPolicy"
+    },
+    {
+      "key": "enzyme-deployment-52d545a9",
+      "address": "0x73CB96137cb5455E77275A6aB3411d0d52d545A9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/arbitrary-loan/ArbitraryLoanPositionLib.sol:ArbitraryLoanPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-4fa1d1af",
+      "address": "0xE959C0eeF487f7eE098aD10998d9dfCF4fa1d1aF",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/arbitrary-loan/ArbitraryLoanPositionParser.sol:ArbitraryLoanPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-e7caab34",
+      "address": "0x7F2A48122BBd3ffba33Ed9D1f5cFAbEdE7Caab34",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/arbitrary-loan/modules/ArbitraryLoanTotalNominalDeltaOracleModule.sol:ArbitraryLoanTotalNominalDeltaOracleModule"
+    },
+    {
+      "key": "enzyme-deployment-3800ad94",
+      "address": "0xC6e54fb0f526D3516224a5E09BD435323800ad94",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/ArrakisV2Adapter.sol:ArrakisV2Adapter"
+    },
+    {
+      "key": "enzyme-deployment-8d3042c7",
+      "address": "0xffF8D5C955D9d71f3A09E166521e12e28d3042c7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/ArrakisV2PriceFeed.sol:ArrakisV2PriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-c40cc5ab",
+      "address": "0xFa3D84D841C55bb9175b0a6f215E2300c40CC5Ab",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/off-chain/AssetValueCalculator.sol:AssetValueCalculator"
+    },
+    {
+      "key": "enzyme-deployment-a1acd248",
+      "address": "0x901cC21Db61DEA32e112e06ae0164dE3a1acD248",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/BebopBlendAdapter.sol:BebopBlendAdapter"
+    },
+    {
+      "key": "enzyme-deployment-b9fcd30a",
+      "address": "0x92829C41115311cA43D5c9f722f0E9e7b9fcd30a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/primitives/ChainlinkLikeWstethPriceFeed.sol:ChainlinkLikeWstethPriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-3043c5bc",
+      "address": "0xa8f6033cE40FaB29C228f32Ef44d38cB3043c5Bc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/primitives/ChainlinkLikeYnEthPriceFeed.sol:ChainlinkLikeYnEthPriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-b6b8743d",
+      "address": "0x6ce8095a692afF6698c3Aa8593BE3976B6b8743D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/CompoundAdapter.sol:CompoundAdapter"
+    },
+    {
+      "key": "enzyme-deployment-f9314ee9",
+      "address": "0xc8e0c169dAE4cdfD2F51E7494D2B5459F9314ee9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/compound-debt/CompoundDebtPositionLib.sol:CompoundDebtPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-b36b4afb",
+      "address": "0x8BFbd013020c4D26D043183eff600ea3b36B4afb",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/compound-debt/CompoundDebtPositionParser.sol:CompoundDebtPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-d0e62bbe",
+      "address": "0x6254e0538Abbb668eaC89d5e5BEe27a9D0E62bBE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/CompoundPriceFeed.sol:CompoundPriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-4c341fd4",
+      "address": "0xa9E085B1CA8ECd1dd5BF4c1B5feD3BE84C341Fd4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/address-list-registry/address-list-owners/CompoundV3CTokenListOwner.sol:CompoundV3CTokenListOwner"
+    },
+    {
+      "key": "enzyme-deployment-aa0ac98e",
+      "address": "0xFaA9B9Cc98503F51A54F6038DfdD0E43AA0Ac98e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/CompoundV3Adapter.sol:CompoundV3Adapter"
+    },
+    {
+      "key": "enzyme-deployment-4f982c07",
+      "address": "0x8F1E6f61323Bf64A47fFbfCa99e9e2Bd4f982c07",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/primitives/factories/ConvertedQuoteAggregatorFactory.sol:ConvertedQuoteAggregatorFactory"
+    },
+    {
+      "key": "enzyme-deployment-e8a033e1",
+      "address": "0x12Fa6805a1ff2d21318Dcbcf677712Bde8a033E1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/convex-voting/ConvexVotingPositionLib.sol:ConvexVotingPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-012bca20",
+      "address": "0x4619b0394f09Ef964407deDCe4ca19AD012BCa20",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/convex-voting/ConvexVotingPositionParser.sol:ConvexVotingPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-5ee71312",
+      "address": "0x3A49D5aEC385Ac1bDe99F305316b945C5Ee71312",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/asset-managers/CumulativeSlippageTolerancePolicy.sol:CumulativeSlippageTolerancePolicy"
+    },
+    {
+      "key": "enzyme-deployment-3671b8de",
+      "address": "0xC9c14a99cCF467EA1ff2e19584A5FaBA3671B8de",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/CurveExchangeAdapter.sol:CurveExchangeAdapter"
+    },
+    {
+      "key": "enzyme-deployment-abe101f2",
+      "address": "0x83E249d603459D2A926EE85d8ba8d0AeABe101F2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/CurveLiquidityAaveAdapter.sol:CurveLiquidityAaveAdapter"
+    },
+    {
+      "key": "enzyme-deployment-d7b4f633",
+      "address": "0xEa0a896ddE31CFcB53A96ac767119B69D7B4f633",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/CurveLiquidityAdapter.sol:CurveLiquidityAdapter"
+    },
+    {
+      "key": "enzyme-deployment-86481c44",
+      "address": "0x87Db8e815f9BDE3b5b686e3E892FAF0E86481c44",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/CurveLiquiditySethAdapter.sol:CurveLiquiditySethAdapter"
+    },
+    {
+      "key": "enzyme-deployment-ab4ce663",
+      "address": "0x1453E5a5C029cdd91f584c603818baf2ab4CE663",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/CurveLiquidityStethAdapter.sol:CurveLiquidityStethAdapter"
+    },
+    {
+      "key": "enzyme-deployment-06ed013e",
+      "address": "0x7e6130e497035a34A08E0F18B7A9B0fa06ed013E",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/CurvePriceFeed.sol:CurvePriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-6bf05eec",
+      "address": "0x65BbAD6545B7ac9C30Fb0f07e64e25106Bf05eEc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/peripheral/DepositWrapper.sol:DepositWrapper"
+    },
+    {
+      "key": "enzyme-deployment-a9e50386",
+      "address": "0x5E216f370e3555FEb9A0575A57AdA732A9e50386",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/asset-managers/DisallowedAdapterIncomingAssetsPolicy.sol:DisallowedAdapterIncomingAssetsPolicy"
+    },
+    {
+      "key": "enzyme-deployment-2643ed9d",
+      "address": "0xCDEc5BBECC6d2C004D5378A63a3c484c2643eD9d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/fee-manager/fees/EntranceRateBurnFee.sol:EntranceRateBurnFee"
+    },
+    {
+      "key": "enzyme-deployment-8f3e3c19",
+      "address": "0xFb8DF7D5e320020Cd8047226b81cf6d68F3E3C19",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/fee-manager/fees/EntranceRateDirectFee.sol:EntranceRateDirectFee"
+    },
+    {
+      "key": "enzyme-deployment-7d54f707",
+      "address": "0x64Fa106DD89F21d6e687EEbE9384637F7d54f707",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/ERC4626Adapter.sol:ERC4626Adapter"
+    },
+    {
+      "key": "enzyme-deployment-ef3886bb",
+      "address": "0x66aA5b2FdFB453F8A27f9BD1d9124947Ef3886BB",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/ERC4626PriceFeed.sol:ERC4626PriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-f70e4f11",
+      "address": "0x00f64bd22A69f429632E1469c9c812e9F70e4F11",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/primitives/factories/ERC4626RateAggregatorFactory.sol:ERC4626RateAggregatorFactory"
+    },
+    {
+      "key": "enzyme-deployment-5e26774b",
+      "address": "0x31103dB5639AD1d5351B83409fDf7E575e26774b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/EtherFiEthPriceFeed.sol:EtherFiEthPriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-e994364a",
+      "address": "0x06b13918E988D1314dA1a9dA4C0cdE5fe994364a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/fee-manager/fees/ExitRateBurnFee.sol:ExitRateBurnFee"
+    },
+    {
+      "key": "enzyme-deployment-27f73fbe",
+      "address": "0x3a09d11C20AA1aD38C77B4f426901d3427f73fBE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/fee-manager/fees/ExitRateDirectFee.sol:ExitRateDirectFee"
+    },
+    {
+      "key": "enzyme-deployment-67f42486",
+      "address": "0x478335491E1fB798c64a9E95CA43d3D967F42486",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/FiduPriceFeed.sol:FiduPriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-84f63625",
+      "address": "0x131c220c18874e32ABbe945eb8AA998B84f63625",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/gas-relayer/GasRelayPaymasterLib.sol:GasRelayPaymasterLib"
+    },
+    {
+      "key": "enzyme-deployment-25b3290d",
+      "address": "0x73b9C40530311b49B526f230D01Bdf5725B3290d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/shares-wrappers/gated-redemption-queue/GatedRedemptionQueueSharesWrapperFactory.sol:GatedRedemptionQueueSharesWrapperFactory"
+    },
+    {
+      "key": "enzyme-deployment-4cb61357",
+      "address": "0xBb8401CbDd96174762Ae451039595D934CB61357",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/shares-wrappers/gated-redemption-queue/GatedRedemptionQueueSharesWrapperLib.sol:GatedRedemptionQueueSharesWrapperLib"
+    },
+    {
+      "key": "enzyme-deployment-349a3fb3",
+      "address": "0x6682E70860d48a039F52DaCCdA917250349a3fB3",
+      "role": "implementation",
+      "storage": "enzyme-deployment-fe0c7a7a",
+      "compilationTarget": "contracts/persistent/global-config/GlobalConfigLib.sol:GlobalConfigLib"
+    },
+    {
+      "key": "enzyme-deployment-954090a2",
+      "address": "0x266c98eF7C16c791a27Dc60E8877e8e3954090A2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/kiln-staking/KilnStakingPositionLib.sol:KilnStakingPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-6a6aecc2",
+      "address": "0xFa9a7f8f30c9BC741BE5959af8Cd48636A6aecC2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/kiln-staking/KilnStakingPositionParser.sol:KilnStakingPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-cadcdeae",
+      "address": "0xa511ecEa62F360E983829e408Fc753ADcADcdEAE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/lido-withdrawals/LidoWithdrawalsPositionLib.sol:LidoWithdrawalsPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-22c07f28",
+      "address": "0x501083bE98eBb2d75bE75459aCcc5C5922C07F28",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/lido-withdrawals/LidoWithdrawalsPositionParser.sol:LidoWithdrawalsPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-ff0542b9",
+      "address": "0xFaF2c3DB614E9d38fE05EDc634848BE7Ff0542B9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/fee-manager/fees/ManagementFee.sol:ManagementFee"
+    },
+    {
+      "key": "enzyme-deployment-65501a3d",
+      "address": "0x0edbb060A8f00F5967eECFC87c8559fA65501A3D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/arbitrary-value-oracles/manual-value/ManualValueOracleFactory.sol:ManualValueOracleFactory"
+    },
+    {
+      "key": "enzyme-deployment-c5f6bf3d",
+      "address": "0xB35623A479383b87da32fdDe8dBe83FaC5f6bf3D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/maple-liquidity/MapleLiquidityPositionLib.sol:MapleLiquidityPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-7b0aad10",
+      "address": "0x31915278772A2bC68cBFb7Effe1209677b0Aad10",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/maple-liquidity/MapleLiquidityPositionParser.sol:MapleLiquidityPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-2aabfad0",
+      "address": "0x58C0a2A546b3903fA68a53e34EE0C8A02AABFAD0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/current-shareholders/MinAssetBalancesPostRedemptionPolicy.sol:MinAssetBalancesPostRedemptionPolicy"
+    },
+    {
+      "key": "enzyme-deployment-db5be30c",
+      "address": "0xebdadFC929c357d12281118828AeA556db5be30C",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/new-shareholders/MinMaxInvestmentPolicy.sol:MinMaxInvestmentPolicy"
+    },
+    {
+      "key": "enzyme-deployment-ea2d4929",
+      "address": "0xbC9dA8eddE80ffb1294852d23EE1b385Ea2d4929",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/fee-manager/fees/MinSharesSupplyFee.sol:MinSharesSupplyFee"
+    },
+    {
+      "key": "enzyme-deployment-f48ff810",
+      "address": "0xd84123F688601133d478949277BE8065f48Ff810",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/morpho-blue/MorphoBluePositionLib.sol:MorphoBluePositionLib"
+    },
+    {
+      "key": "enzyme-deployment-7d4f9167",
+      "address": "0xfDf34798B21774523Be370490b8730807d4f9167",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/morpho-blue/MorphoBluePositionParser.sol:MorphoBluePositionParser"
+    },
+    {
+      "key": "enzyme-deployment-80edbdc1",
+      "address": "0xc2838842606dDB70122d8F7a45b07eFA80eDbDC1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/myso-v3/MysoV3OptionWritingPositionLib.sol:MysoV3OptionWritingPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-43622625",
+      "address": "0x053D4e9c2EF908024eeebf4C6ceEfCD143622625",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/myso-v3/MysoV3OptionWritingPositionParser.sol:MysoV3OptionWritingPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-520b8b25",
+      "address": "0x96ef0f7c10505460fA39C57a037a5EC2520b8B25",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/current-shareholders/NoDepegOnRedeemSharesForSpecificAssetsPolicy.sol:NoDepegOnRedeemSharesForSpecificAssetsPolicy"
+    },
+    {
+      "key": "enzyme-deployment-077900de",
+      "address": "0x73436d870dA10281Aa3872b1eC48451e077900DE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/notional-v2/NotionalV2PositionLib.sol:NotionalV2PositionLib"
+    },
+    {
+      "key": "enzyme-deployment-e4f5b166",
+      "address": "0x59053fC5ee387321ea4aB415d1160e49E4f5B166",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/notional-v2/NotionalV2PositionParser.sol:NotionalV2PositionParser"
+    },
+    {
+      "key": "enzyme-deployment-18745677",
+      "address": "0x6C62b8F7b2fd1c60fFD3Afc1A2B15d4318745677",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/OneInchV5Adapter.sol:OneInchV5Adapter"
+    },
+    {
+      "key": "enzyme-deployment-d6a2838d",
+      "address": "0x966eC191ED9e026Cb6f7e22BB2A284bad6A2838d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/asset-managers/OnlyRemoveDustExternalPositionPolicy.sol:OnlyRemoveDustExternalPositionPolicy"
+    },
+    {
+      "key": "enzyme-deployment-1530292b",
+      "address": "0x747bEAEe139FbA4a89fA71bEBB5F21231530292B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/policy-manager/policies/asset-managers/OnlyUntrackDustOrPricelessAssetsPolicy.sol:OnlyUntrackDustOrPricelessAssetsPolicy"
+    },
+    {
+      "key": "enzyme-deployment-e31c8bb3",
+      "address": "0x86533352BDd201c89f184f7ebbFeBea3E31c8Bb3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/PeggedDerivativesPriceFeed.sol:PeggedDerivativesPriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-766da0c3",
+      "address": "0xfeDC73464Dfd156d30F6524654a5d56E766DA0c3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/fee-manager/fees/PerformanceFee.sol:PerformanceFee"
+    },
+    {
+      "key": "enzyme-deployment-91205610",
+      "address": "0xe77Ba2e88Aae1543839eC6Ee0A0f847391205610",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/PendleV2Adapter.sol:PendleV2Adapter"
+    },
+    {
+      "key": "enzyme-deployment-14ccb51c",
+      "address": "0xA0ed89af63367Ddc8e1dd6b992F20D1214cCB51C",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/protocol-fee-reserve/ProtocolFeeReserveLib.sol:ProtocolFeeReserveLib"
+    },
+    {
+      "key": "enzyme-deployment-a7df911b",
+      "address": "0x0883BA10F44217B97bDE11900e197738a7dF911B",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/smart-accounts/share-price-throttled-asset-manager/SharePriceThrottledAssetManagerFactory.sol:SharePriceThrottledAssetManagerFactory"
+    },
+    {
+      "key": "enzyme-deployment-5c60c935",
+      "address": "0xFdE8c198BeF60D026332a671F64c34D65C60C935",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/smart-accounts/share-price-throttled-asset-manager/SharePriceThrottledAssetManagerLib.sol:SharePriceThrottledAssetManagerLib"
+    },
+    {
+      "key": "enzyme-deployment-5701e511",
+      "address": "0xfc8ed755c52782fA1A4bA9193B566E775701E511",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/shares-splitter/SharesSplitterFactory.sol:SharesSplitterFactory"
+    },
+    {
+      "key": "enzyme-deployment-a297d56a",
+      "address": "0xfE84D5209054254389C9D6a754B821f3a297D56a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/single-asset-redemption-queue/SingleAssetRedemptionQueueFactory.sol:SingleAssetRedemptionQueueFactory"
+    },
+    {
+      "key": "enzyme-deployment-05367968",
+      "address": "0x0012B7C26b8C081a29A61cD52526cF6305367968",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/single-asset-redemption-queue/SingleAssetRedemptionQueueLib.sol:SingleAssetRedemptionQueueLib"
+    },
+    {
+      "key": "enzyme-deployment-e7b36eaa",
+      "address": "0xd5004C5D3017862839e83981b110f27EE7B36EAa",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/primitives/SmarDexUsdnNativeRateUsdAggregator.sol:SmarDexUsdnNativeRateUsdAggregator"
+    },
+    {
+      "key": "enzyme-deployment-c45f555a",
+      "address": "0x877f7a1C58AE061CBe6A207FD0379571c45F555A",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/primitives/factories/SolvBtcYieldTokenRateUsdAggregatorFactory.sol:SolvBtcYieldTokenRateUsdAggregatorFactory"
+    },
+    {
+      "key": "enzyme-deployment-89448b6b",
+      "address": "0x0E7D828f9F9A3Ce152D39f21F2e2D0fF89448b6b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/solv-v2-bond-buyer/SolvV2BondBuyerPositionLib.sol:SolvV2BondBuyerPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-134dc19c",
+      "address": "0xA2Ed786215d6F4DA95338ee7abB84f28134dc19c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/solv-v2-bond-buyer/SolvV2BondBuyerPositionParser.sol:SolvV2BondBuyerPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-0abb8991",
+      "address": "0x31c30bAcb054f5dB7f5bC96850b488440AbB8991",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/solv-v2-bond-issuer/SolvV2BondIssuerPositionLib.sol:SolvV2BondIssuerPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-a924f8c2",
+      "address": "0xC4B599043a5479398eb8Af387b1E36D9A924F8C2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/solv-v2-bond-issuer/SolvV2BondIssuerPositionParser.sol:SolvV2BondIssuerPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-19aaf016",
+      "address": "0x9938B14A25a4910531d5cBdf3c41510b19aaF016",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/StaderSDPriceFeed.sol:StaderSDPriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-3544001c",
+      "address": "0x7F1B68d5Ed183CdA6788A66520506eAF3544001C",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/StaderStakingAdapter.sol:StaderStakingAdapter"
+    },
+    {
+      "key": "enzyme-deployment-408201a4",
+      "address": "0x5Cf43F5f8c1648Db23948e3814d0099c408201a4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/stader-withdrawals/StaderWithdrawalsPositionLib.sol:StaderWithdrawalsPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-7e6dd902",
+      "address": "0xaeFE3260dCBCfaA2A4b927A6494057837E6dD902",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/stader-withdrawals/StaderWithdrawalsPositionParser.sol:StaderWithdrawalsPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-e67d08cf",
+      "address": "0x95eA76c3a4Eb77e5f70AD55776430f45e67d08cf",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/stakewise-v3-staking/StakeWiseV3StakingPositionLib.sol:StakeWiseV3StakingPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-54e3ae0e",
+      "address": "0x0aa852B87d5134Df6B7233dBD2B8274D54E3aE0E",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/stakewise-v3-staking/StakeWiseV3StakingPositionParser.sol:StakeWiseV3StakingPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-063b068e",
+      "address": "0x50bAe03333Dd8495263c9049091a8925063b068E",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/SwellStakingAdapter.sol:SwellStakingAdapter"
+    },
+    {
+      "key": "enzyme-deployment-2a9a7848",
+      "address": "0x6fFf66d55698A601e91989c44349Da8a2A9A7848",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/the-graph-delegation/TheGraphDelegationPositionLib.sol:TheGraphDelegationPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-90dc677e",
+      "address": "0x2226D7687109d6B6A0882f8EEF2b4A4c90dc677E",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/the-graph-delegation/TheGraphDelegationPositionParser.sol:TheGraphDelegationPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-368a79a8",
+      "address": "0x5a1c0E89133C4Cd844A8B345370565f1368A79A8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/ThreeOneThirdAdapter.sol:ThreeOneThirdAdapter"
+    },
+    {
+      "key": "enzyme-deployment-7259217f",
+      "address": "0xe0309Fa2412B811a0BD40A73297093707259217f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/TransferAssetsAdapter.sol:TransferAssetsAdapter"
+    },
+    {
+      "key": "enzyme-deployment-cb38dca3",
+      "address": "0x268001925c06B9BeEEeE6F15C8340DB0Cb38DCa3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/UniswapV2LiquidityAdapter.sol:UniswapV2LiquidityAdapter"
+    },
+    {
+      "key": "enzyme-deployment-8351e3b0",
+      "address": "0xdbc1162eA1aB770f0BA5Fb494e0010e68351e3b0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/UniswapV2PoolPriceFeed.sol:UniswapV2PoolPriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-cfab2793",
+      "address": "0xeD6A08E05cB4260388dc7CC60Bc5fEFcCfab2793",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/UniswapV3Adapter.sol:UniswapV3Adapter"
+    },
+    {
+      "key": "enzyme-deployment-25092c26",
+      "address": "0x20A2D4765bE139475C34DB7B7d856DCF25092C26",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/uniswap-v3-liquidity/UniswapV3LiquidityPositionLib.sol:UniswapV3LiquidityPositionLib"
+    },
+    {
+      "key": "enzyme-deployment-51c49d6c",
+      "address": "0x23805FED4b73a7b77c28f2823733736951C49d6C",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/uniswap-v3-liquidity/UniswapV3LiquidityPositionParser.sol:UniswapV3LiquidityPositionParser"
+    },
+    {
+      "key": "enzyme-deployment-0f96a118",
+      "address": "0xCFAB4FCBFE059d5C1840D9dc285a9BFA0F96A118",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/peripheral/UnpermissionedActionsWrapper.sol:UnpermissionedActionsWrapper"
+    },
+    {
+      "key": "enzyme-deployment-4f9c9311",
+      "address": "0x50Da4957032c8fC5F94eC8D5EC8bFcE84f9C9311",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/WstethPriceFeed.sol:WstethPriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-730fc34a",
+      "address": "0x7eA777F9F6ecBf4d03Dc5323d3F057B0730Fc34a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/YearnVaultV2Adapter.sol:YearnVaultV2Adapter"
+    },
+    {
+      "key": "enzyme-deployment-5c54a324",
+      "address": "0x3982e1CC26b99310747Df54f445063745C54A324",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/derivatives/feeds/YearnVaultV2PriceFeed.sol:YearnVaultV2PriceFeed"
+    },
+    {
+      "key": "enzyme-deployment-4601b2f4",
+      "address": "0x49aFFBE9326F2A5E5bF91dD77152a7B04601b2f4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/ZeroExV4Adapter.sol:ZeroExV4Adapter"
+    },
+    {
+      "key": "enzyme-deployment-d0b9fea9",
+      "address": "0xD4623987Fa4FBf039fcb752014b62114D0b9FeA9",
+      "role": "implementation",
+      "storage": "enzyme-deployment-373995e0",
+      "compilationTarget": "contracts/persistent/protocol-fee-reserve/ProtocolFeeReserveLib.sol:ProtocolFeeReserveLib"
     }
   ],
   "extraReads": [
@@ -88,6 +1030,11 @@
     }
   ],
   "limitations": [
-    "This inventory covers the persistent Dispatcher and address-list registry, the active v4 FundDeployer, and the two logic contracts it identifies. Independently deployed fund proxies and extensions are outside this inventory."
-  ]
+    "The inventory includes deployed Sulu registry entries with reproducible Solidity source and verified routes. Individually deployed fund proxies and third-party integrations have separate deployment inventories."
+  ],
+  "snapshot": {
+    "number": "0x196e29e",
+    "hash": "0x22f0f2cc12fa8162a7403385219c0190971d8db27a29563513031646bcfe727f"
+  },
+  "storeRuntime": "hash"
 }

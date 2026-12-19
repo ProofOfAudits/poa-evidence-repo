@@ -1,10 +1,10 @@
 {
   "id": "saturn-usdat",
-  "name": "Saturn USDat",
-  "version": "Ethereum mainnet · block 26,392,435",
+  "name": "Saturn USDat and staking",
+  "version": "Ethereum mainnet \u00b7 USDat, staking and governance",
   "deploymentSource": "https://github.com/saturn-organization/saturn-dollar/blob/d66431da702f9ef54d548a74e98544c275c48f03/README.md",
   "evidenceMode": "full",
-  "pinnedExtension": "pinned-state-saturn-usdat-2026-12-17.json",
+  "pinnedExtension": "pinned-state-saturn-usdat-expansion-2026-12-19.json",
   "storeRuntime": "hash",
   "contracts": [
     {
@@ -43,10 +43,141 @@
       "role": "direct contract",
       "storage": "self",
       "compilationTarget": "contracts/common/SaturnTimelock.sol:SaturnTimelock"
+    },
+    {
+      "key": "saturn-deployment-e5bd2df7",
+      "address": "0xD166337499E176bbC38a1FBd113Ab144e5bd2Df7",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "saturn-deployment-3c0f4e0a"
+    },
+    {
+      "key": "saturn-deployment-57923d2e",
+      "address": "0x4Bc9FEC04F0F95e9b42a3EF18F3C96fB57923D2e",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "saturn-deployment-f1373f23"
+    },
+    {
+      "key": "saturn-deployment-05a871bf",
+      "address": "0x5f7eCD0D045c393da6cb6c933c671AC305A871BF",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/StrcPriceOracle.sol:StrcPriceOracle"
+    },
+    {
+      "key": "saturn-deployment-758882e2",
+      "address": "0x72934CD27C70F69C55371EE5C744b27A758882E2",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "saturn-deployment-54c4544d"
+    },
+    {
+      "key": "saturn-deployment-54c4544d",
+      "address": "0xfe039E12c510da47190a920c1b9F539854c4544D",
+      "role": "implementation",
+      "storage": "saturn-deployment-758882e2",
+      "compilationTarget": "src/STRN.sol:STRN"
+    },
+    {
+      "key": "saturn-deployment-889f7ca3",
+      "address": "0xce54d6ECA75D35796C369dAE90F50814889f7Ca3",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin"
+    },
+    {
+      "key": "saturn-deployment-c0eb6096",
+      "address": "0xEb3d647Ab9334e2F9d4e1D929bDAa0bDC0eB6096",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "saturn-deployment-e6f03a65"
+    },
+    {
+      "key": "saturn-deployment-e6f03a65",
+      "address": "0x5F158Cc30C657E403D449f8c6dFEf86ce6f03A65",
+      "role": "implementation",
+      "storage": "saturn-deployment-c0eb6096",
+      "compilationTarget": "src/StakedSTRN.sol:StakedSTRN"
+    },
+    {
+      "key": "saturn-deployment-4adf0802",
+      "address": "0x58D5276119259351e1450b956A1D14c64ADF0802",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin"
+    },
+    {
+      "key": "saturn-deployment-56cc7a47",
+      "address": "0x5756699Ee0EB8247A334671E2b17228256cC7A47",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/v2/libraries/STRConTradeExecutionLogic.sol:STRConTradeExecutionLogic"
+    },
+    {
+      "key": "saturn-deployment-2b2702de",
+      "address": "0x8201ff053Bb7C96c10Fb9611934C14142B2702dE",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/v2/modules/STRCon/STRConPriceOracle.sol:STRConPriceOracle"
+    },
+    {
+      "key": "saturn-deployment-6d1105c9",
+      "address": "0xa2Cf4B9410cEbcDCeb3cFf772aC0219F6D1105C9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/v2/modules/MirrorSTRC/STRCMirrorModule.sol:STRCMirrorModule"
+    },
+    {
+      "key": "saturn-deployment-049b1ecf",
+      "address": "0x3C0f0b502aa7C2ed85620f7f52B8eFb8049b1ECf",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/v2/modules/STRCon/STRConModule.sol:STRConModule"
+    },
+    {
+      "key": "saturn-deployment-c66878dc",
+      "address": "0x69a4cc75f654Eb5fF0eD73E0153Fd17Fc66878dc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/v2/STRConExecutionPolicy.sol:STRConExecutionPolicy"
+    },
+    {
+      "key": "saturn-deployment-f1373f23",
+      "address": "0xdAF6f8523D7A707D173A12041e1523FDF1373f23",
+      "role": "implementation",
+      "storage": "saturn-deployment-57923d2e",
+      "compilationTarget": "src/v2/WithdrawalQueueERC721.sol:WithdrawalQueueERC721"
+    },
+    {
+      "key": "saturn-deployment-3c0f4e0a",
+      "address": "0x2b7074CF6681382b70E239063931ebE83C0f4E0A",
+      "role": "implementation",
+      "storage": "saturn-deployment-e5bd2df7",
+      "compilationTarget": "src/v2/StakedUSDat.sol:StakedUSDat"
+    },
+    {
+      "key": "saturn-deployment-62cbb626",
+      "address": "0x6F72de4F529a03Bfa883825152656a8c62CBB626",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/common/SaturnTimelock.sol:SaturnTimelock"
     }
   ],
   "limitations": [
-    "USDat and its listed administration contracts."
+    "The inventory covers USDat, its current upgrade and configuration contracts, and gated additions from the Saturn product deployment registers. Superseded implementation addresses and dependencies owned by other protocols are excluded."
   ],
-  "extraReads": []
+  "extraReads": [],
+  "snapshot": {
+    "number": "0x196e29c",
+    "hash": "0x41dd140e6320f5ee2fc9dec6237de0d806c4e26387d47384e7e6c73296e20d4d"
+  }
 }
