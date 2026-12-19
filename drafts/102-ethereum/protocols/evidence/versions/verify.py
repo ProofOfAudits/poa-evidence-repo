@@ -17,7 +17,7 @@ def rows(name):
 
 
 def usual(root):
-    catalog = json.loads((root / "data/catalog/usual-usd0-56b7e4959ea83e05.json").read_text())
+    catalog = json.loads((root / "data/catalog/usual-usd0-b3fd827260a1d926.json").read_text())
     scope = json.loads((root / "data/supplements/full-version-usual-usd0.v1.json").read_text())
     contracts = {c["id"]: c for c in catalog["contracts"]}
     assert len(contracts) == 62 and len(catalog["functions"]) == 919

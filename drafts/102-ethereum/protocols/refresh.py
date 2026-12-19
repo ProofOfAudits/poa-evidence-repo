@@ -15,6 +15,8 @@ evidence/comparisons evidence/review-files evidence/contest-paths evidence/parit
 evidence/definitions evidence/source-rechecks evidence/compound-phases
 evidence/follow-up evidence/follow-up-files evidence/follow-up-definitions
 evidence/versions/scope-lists evidence/versions/usual-functions evidence/versions/usual-reports evidence/versions/progress evidence/versions/reports evidence/versions/paths evidence/versions/definitions evidence/versions/deployments evidence/versions/sources evidence/versions/rebuilds evidence/versions/registry evidence/versions/functions evidence/versions/implementations evidence/versions/changes evidence/versions/adapter-code
+evidence/replay/builds evidence/replay/calls evidence/replay/definitions evidence/replay/files evidence/replay/leads evidence/replay/links evidence/replay/reports evidence/replay/roles evidence/replay/status evidence/replay/wise-definitions evidence/replay/wise
+evidence/replay/bt evidence/replay/report-files evidence/replay/report-definitions
 """.split()
 
 
