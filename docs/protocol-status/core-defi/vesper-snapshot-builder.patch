@@ -1,0 +1,144 @@
+--- a/scripts/build-function-catalog.mjs
++++ b/scripts/build-function-catalog.mjs
+@@ -30,2 +30,5 @@
+ const extensionFiles = (await readdir(dir)).filter((f) => /^pinned-state-.+\.json$/.test(f)).sort();
++const snapshotConfigs = sourceConfigs.filter((config) => config.snapshot);
++const snapshotFiles = new Map(snapshotConfigs.map((config) => [config.pinnedExtension, config]));
++const protocolSnapshots = Object.fromEntries(snapshotConfigs.map((config) => [config.id, config.pinnedExtension]));
+ const pinnedSets = [{ file: 'pinned-state.json', endpoint: pinned.endpoint, labels: pinned.labels, request: pinned.request, rpc: results, cross: null }];
+@@ -33,3 +36,5 @@
+   const ext = await read(file);
+-  assert.equal(ext.base.blockHash, pinned.block.hash, `${file}: base block differs`);
++  const snapshot = snapshotFiles.get(file)?.snapshot ?? pinned.block;
++  assert.equal(ext.base.block, snapshot.number, `${file}: block number differs`);
++  assert.equal(ext.base.blockHash, snapshot.hash, `${file}: block hash differs`);
+   const cross = new Map((ext.crossCheckResponse ?? []).map((r) => [r.id, r]));
+@@ -39,4 +44,11 @@
+ }
++const baseSets = pinnedSets.filter((set) => !snapshotFiles.has(set.file));
++function protocolReads(config) {
++  if (!config.snapshot) return baseSets;
++  const selected = pinnedSets.find((set) => set.file === config.pinnedExtension);
++  assert.ok(selected, `${config.id}: missing capture for its configured snapshot`);
++  return [selected];
++}
+ /** The first pinned read (base, then extensions) whose label matches: { label, result, crossResult, set }. */
+-function pinnedRead(match, sets = pinnedSets) {
++function pinnedRead(match, sets = baseSets) {
+   for (const set of sets) {
+@@ -57,4 +69,5 @@
+   // method on another contract (the base capture's EigenLayer read is StrategyManager.version()).
+-  const found = pinnedRead((l) => l.kind === 'protocol-version' && l.protocol === config.id && l.method === config.versionRead.method && l.to === config.versionRead.to)
+-    ?? pinnedRead((l) => l.kind === 'protocol-version' && l.protocol === config.id && l.method === config.versionRead.method && l.to === undefined);
++  const sets = protocolReads(config);
++  const found = pinnedRead((l) => l.kind === 'protocol-version' && l.protocol === config.id && l.method === config.versionRead.method && l.to === config.versionRead.to, sets)
++    ?? pinnedRead((l) => l.kind === 'protocol-version' && l.protocol === config.id && l.method === config.versionRead.method && l.to === undefined, sets);
+   assert.ok(found?.result, `${config.id}: no pinned ${config.versionRead.method} read`);
+@@ -96,3 +109,6 @@
+   }
+-  const catalog = { schemaVersion: 'poa-function-catalog-v1', id: plan.id, name: plan.name, version: plan.version, buildId: '', collectedAt: pinned.capturedAt, snapshotBlock: Number(BigInt(pinned.block.number)), snapshotHash: pinned.block.hash, deploymentSource: plan.doc, contracts: [], functions: [], nodes: {}, bindings: {}, reports: [await primaryReport(plan)], limitations: [
++  const block = plan.source.snapshot ?? pinned.block;
++  const sets = protocolReads(plan.source);
++  const extensions = sets.filter((set) => set.cross);
++  const catalog = { schemaVersion: 'poa-function-catalog-v1', id: plan.id, name: plan.name, version: plan.version, buildId: '', collectedAt: pinned.capturedAt, snapshotBlock: Number(BigInt(block.number)), snapshotHash: block.hash, deploymentSource: plan.doc, contracts: [], functions: [], nodes: {}, bindings: {}, reports: [await primaryReport(plan)], limitations: [
+     'Scope is the named code targets and their imported ABIs, not every deployment in this protocol family.',
+@@ -118,3 +134,3 @@
+     if (entry.routedBy?.kind === 'comet-extension-delegate' && entry.routedBy.at) {
+-      const found = pinnedRead((l) => l.kind === 'call' && l.method === 'extensionDelegate' && l.at === entry.routedBy.at.toLowerCase(), pinnedSets.slice(1));
++      const found = pinnedRead((l) => l.kind === 'call' && l.method === 'extensionDelegate' && l.at === entry.routedBy.at.toLowerCase(), extensions);
+       assert.ok(found?.result && found.crossResult !== undefined, `${key}: no two-provider extensionDelegate() read of ${entry.routedBy.at}`);
+@@ -123,3 +139,3 @@
+     // routedBy selector-getter: the selectors the router's getter names this facet for (two providers, capture facet-route).
+-    const getterRoutes = entry.routedBy?.kind === 'selector-getter' ? facetRoutes(entry, snapshot) : null;
++    const getterRoutes = entry.routedBy?.kind === 'selector-getter' ? facetRoutes(entry, snapshot, extensions) : null;
+     if (getterRoutes) assert.ok(getterRoutes.length, `${key}: the router's ${entry.routedBy.method} names this facet for no selector at the pinned block`);
+@@ -134,3 +150,3 @@
+     assert.deepEqual(iface.fragments.filter((f) => f.type === 'function').map((f) => f.format('sighash')).sort(), compiledIface.fragments.filter((f) => f.type === 'function').map((f) => f.format('sighash')).sort(), `${key}: compiled ABI differs from registry ABI`);
+-    const runtimeRead = pinnedRead((l) => l.kind === 'runtime' && l.file === `${key}.json`);
++    const runtimeRead = pinnedRead((l) => l.kind === 'runtime' && l.file === `${key}.json`, sets);
+     const runtime = runtimeRead?.result;
+@@ -139,3 +155,3 @@
+     else if (runtime) assert.equal(runtime.toLowerCase(), registryRuntime.toLowerCase(), `${key}: registry runtime differs at pinned block`);
+-    const identityRead = pinnedRead((l) => l.kind === 'implementation' && l.file === `${key}.json`);
++    const identityRead = pinnedRead((l) => l.kind === 'implementation' && l.file === `${key}.json`, sets);
+     // Sourcify's proxyResolution is recorded when the proxy was verified; a proxy upgraded since then must name its
+@@ -160,3 +176,3 @@
+     if (entry.deploymentState) contract.deploymentState = entry.deploymentState;
+-    if (plan.full) Object.assign(contract, await contractEvidence(plan, entry, snapshot, compiled, contract));
++    if (plan.full) Object.assign(contract, await contractEvidence(plan, entry, snapshot, compiled, contract, extensions, block));
+     catalog.contracts.push(contract);
+@@ -412,3 +428,3 @@
+ for (const file of await filesUnder(out)) if (!file.endsWith('/manifest.json')) hashes[path.relative(out, file)] = hash(await readFile(file));
+-await writeFile(path.join(out, 'manifest.json'), JSON.stringify({ schemaVersion: 'poa-function-catalog-manifest-v1', generatedAt: index.generatedAt, snapshotBlock: pinned.block.number, snapshotHash: pinned.block.hash, collector: 'Kiro poa-evidence-collector/1.0', provenance: 'Read-only export of source registry snapshots, checksum-pinned compiler ASTs, pinned RPC observations and original report candidates. No coverage published.', files: hashes }, null, 2) + '\n');
++await writeFile(path.join(out, 'manifest.json'), JSON.stringify({ schemaVersion: 'poa-function-catalog-manifest-v1', generatedAt: index.generatedAt, snapshotBlock: pinned.block.number, snapshotHash: pinned.block.hash, ...(snapshotConfigs.length ? { protocolSnapshots } : {}), collector: 'Kiro poa-evidence-collector/1.0', provenance: 'Read-only export of source registry snapshots, checksum-pinned compiler ASTs, pinned RPC observations and original report candidates. No coverage published.', files: hashes }, null, 2) + '\n');
+
+@@ -420,5 +436,4 @@
+  */
+-async function contractEvidence(plan, entry, snapshot, compiled, contract) {
++async function contractEvidence(plan, entry, snapshot, compiled, contract, extensions, block) {
+   const key = entry.key;
+-  const extensions = pinnedSets.slice(1);
+   const lower = (a) => a.toLowerCase();
+@@ -466,3 +481,3 @@
+   if (entry.deploymentNote) evidence.deploymentNote = entry.deploymentNote;
+-  evidence.onchain = { block: Number(BigInt(pinned.block.number)), blockHash: pinned.block.hash, runtimeHash: contract.runtimeHash, reads };
++  evidence.onchain = { block: Number(BigInt(block.number)), blockHash: block.hash, runtimeHash: contract.runtimeHash, reads };
+   const configured = new Map(plan.contracts.map((e) => [lower(e.address), e.key]));
+@@ -527,3 +542,3 @@
+     // Listed instances (sameCode) of a Safe proxy class: same runtime, slot 0 naming a class singleton (two providers each).
+-    if (entry.sameCode) evidence.routing.instances = { source: 'list', listSource: entry.instancesSource ?? null, count: entry.sameCode.length + 1, members: sameCodeInstances(entry, contract, allowed) };
++    if (entry.sameCode) evidence.routing.instances = { source: 'list', listSource: entry.instancesSource ?? null, count: entry.sameCode.length + 1, members: sameCodeInstances(entry, contract, allowed, extensions) };
+   } else if (entry.role === 'instance class') {
+@@ -594,3 +609,3 @@
+     const count = extensions.flatMap((set) => set.instanceCounts ?? []).find((c) => c.key === key);
+-    const instances = entry.sameCode ? sameCodeInstances(entry, contract, allowed) : null;
++    const instances = entry.sameCode ? sameCodeInstances(entry, contract, allowed, extensions) : null;
+     if (count && entry.instances?.requireSample) assert.equal(count.sampleCreated, true, `${key}: sample missing from factory creation events`);
+@@ -644,6 +659,6 @@
+     const router = plan.contracts.find((e) => e.key === entry.routedBy.contract);
+-    evidence.routing = { kind: 'selector-getter-facet', router: { contractId: router.key, address: lower(router.address) }, method: `${entry.routedBy.method}(bytes4)`, selectors: facetRoutes(entry, snapshot), note: entry.routingNote ?? null };
++    evidence.routing = { kind: 'selector-getter-facet', router: { contractId: router.key, address: lower(router.address) }, method: `${entry.routedBy.method}(bytes4)`, selectors: facetRoutes(entry, snapshot, extensions), note: entry.routingNote ?? null };
+   } else evidence.routing = entry.routingNote ? { kind: 'direct', note: entry.routingNote } : { kind: 'direct' };
+   // Other deployments of exactly this runtime (not a proxy class): listed with their two-provider runtime reads.
+-  if (entry.sameCode && entry.role !== 'proxy class') evidence.sameCode = { count: entry.sameCode.length + 1, members: sameCodeInstances(entry, contract, []) };
++  if (entry.sameCode && entry.role !== 'proxy class') evidence.sameCode = { count: entry.sameCode.length + 1, members: sameCodeInstances(entry, contract, [], extensions) };
+   for (const r of entry.slotReads ?? []) {
+@@ -700,4 +715,3 @@
+  */
+-function sameCodeInstances(entry, contract, allowed) {
+-  const extensions = pinnedSets.slice(1);
++function sameCodeInstances(entry, contract, allowed, extensions) {
+   const two = (kind, address) => {
+@@ -744,5 +758,5 @@
+  */
+-function facetRoutes(entry, snapshot) {
+-  const sets = pinnedSets.slice(1); const selectors = [];
+-  for (const set of sets) for (const [i, l] of set.labels.entries()) {
++function facetRoutes(entry, snapshot, extensions) {
++  const selectors = [];
++  for (const set of extensions) for (const [i, l] of set.labels.entries()) {
+     if (l.kind !== 'facet-route' || l.file !== `${entry.key}.json`) continue;
+--- a/scripts/capture-catalog-state.mjs
++++ b/scripts/capture-catalog-state.mjs
+@@ -99,3 +99,3 @@
+   const base = JSON.parse(await readFile(path.join(dir, 'pinned-state.json')));
+-  const number = base.block.number;
++  const { number, hash: blockHash } = config.snapshot ?? base.block;
+   const snapshots = new Map();
+@@ -201,3 +201,5 @@
+   // and its pruned backends refuse reads at the base block, so the documented fallback is used.
+-  const crossCheckEndpoint = 'https://rpc.mevblocker.io';
++  const crossEndpointFlag = process.argv.indexOf('--cross-endpoint');
++  const crossCheckEndpoint = crossEndpointFlag >= 0 ? process.argv[crossEndpointFlag + 1] : 'https://rpc.mevblocker.io';
++  if (!/^https:\/\//.test(crossCheckEndpoint) || crossCheckEndpoint === endpoint) throw Error('A distinct HTTPS cross-check endpoint is required');
+   // Free endpoints answer HTTP 429 under load: up to 8 rate-limit waits (not counted as attempts; a ~600-read capture,
+@@ -280,3 +282,3 @@
+   response.sort((a, b) => a.id - b.id); crossCheckResponse.sort((a, b) => a.id - b.id);
+-  const capture = { schemaVersion: 'poa-pinned-extension-v1', base: { file: 'pinned-state.json', block: number, blockHash: base.block.hash }, endpoint, crossCheckEndpoint, capturedAt: new Date().toISOString(), labels, request, response, crossCheckResponse };
++  const capture = { schemaVersion: 'poa-pinned-extension-v1', base: { file: 'pinned-state.json', block: number, blockHash }, endpoint, crossCheckEndpoint, capturedAt: new Date().toISOString(), labels, request, response, crossCheckResponse };
+   const problems = [];
+@@ -294,3 +296,3 @@
+     if (label.kind === 'chain' && value !== '0x1') problems.push(`chain id ${value}`);
+-    if (label.kind === 'block' && value.hash !== base.block.hash) problems.push(`block ${number} hash ${value.hash} differs from base ${base.block.hash}`);
++    if (label.kind === 'block' && value.hash !== blockHash) problems.push(`block ${number} hash ${value.hash} differs from expected ${blockHash}`);
+     if (label.kind === 'runtime') {

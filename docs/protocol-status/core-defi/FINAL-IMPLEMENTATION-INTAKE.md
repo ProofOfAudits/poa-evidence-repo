@@ -1,5 +1,7 @@
 # Final intake for the five-protocol deployment census
 
+[Later Vesper and stake.link catalog updates](LIVE-REPLACEMENTS.md)
+
 The intake added all 54 implementations with matching public source that remained in the Ethereum deployment census. The 54 implementations serve 59 proxy addresses. The five protocol builds now contain 3,981 callable entries, up from 2,003 before this intake. The inventory includes compiler-derived function selectors, inherited defining files, and callable proxy entry points. [Function inventory](functions.csv) · [Implementation source coverage](implementation-source-coverage.csv)
 
 | Protocol | Added implementations | Added proxies | Same code | Earlier version | Code not confirmed | No report found yet | Added entries |
