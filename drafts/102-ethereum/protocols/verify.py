@@ -162,6 +162,32 @@ def check():
             interface(entry["interface"], entry["signatures"])
             assert sorted(functions[c["id"]]) == groups[entry["interface"]]
         del d
+    review = rows("review-345")
+    assert len(review) == 345
+    assert [(r["queue"], r["label"]) for r in review] == [
+        (r["Queue"], r["Label"]) for r in rows("../continuation/remaining")]
+    for r in review:
+        associated = [b for b in builds if b["family"] == r["family"]]
+        assert r["relatedBuilds"].split() == [b["build"] for b in associated]
+        assert int(r["relatedCallableRows"]) == sum(int(b["functions"]) for b in associated)
+    slot = {}
+    known = defaultdict(list)
+    for c in contracts:
+        known[c["address"].lower(), c["runtimeKeccak"]].append(c["build"] + "/" + c["contractId"])
+    for r in rows("implementation-slots"):
+        word = r["storageWord"]
+        assert len(word) == 66 and int(word, 16) < 2**160
+        target = r["target"]
+        assert target == ("0x" + word[-40:] if int(word, 16) else "")
+        assert r["matchingBuildContracts"].split() == known[target, r["runtimeKeccak"]]
+        if target:
+            assert len(r["runtimeKeccak"]) == 66
+        slot[r["family"], r["address"], r["block"]] = target or "zero"
+    for r in rows("implementation-history"):
+        family, a = r["family"], r["address"]
+        assert blocks[family] == r["priorBlock"]
+        assert r["earlierSlot"] == slot.get((family, a, blocks[family]), "no runtime")
+        assert r["laterSlot"] == slot.get((family, a, "26392435"), "no runtime")
     print("Checked", len(inventory), "records,", len(addresses), "addresses,", len(builds), "builds and", len(reports), "report references")
 
 

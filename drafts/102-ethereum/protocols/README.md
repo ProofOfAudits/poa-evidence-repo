@@ -6,6 +6,10 @@ This is a working index. No family is marked complete. The [incident list](inven
 
 The [directory crosswalk](directory.csv) joins 261 rows to DefiLlama protocol metadata via feed ID. The [252 directory links](audit-leads.csv) across 169 records are unverified research leads. They do not assign a firm or scope. In particular, a directory can point to a later product or a wider ecosystem. The Morpho build associated with the LeadBlock label describes the underlying platform only.
 
+## The remaining 345 records
+
+The [ordered review table](review-345.csv) keeps the original queue numbers. Of the 345, 37 have a related build and 51 have a report reading or explicit contest path list. Altogether 79 have at least one of these two types of firm or organizer evidence. Related firm labels refer only to linked products. The primary report columns follow the incident queue number and can include work carried out after the event. The historical comparison counts cover only the 13 anchor incidents in this subset. Interface evidence counts matching Sourcify or deployment artifact runtime bytes. Empty cells and zeroes describe the limits of this inventory.
+
 ## Follow a version
 
 1. Find the incident in [inventory.csv](inventory.csv). The family number points to the first matching review label, or an E-prefixed inventory record outside that queue. Repeated labels share a lookup. Yearn Ether, Balancer versions, CoW variants, Aave and the Uniswap phishing label also link to related families. These groups are navigation aids. For example, Uniswap V1 has later related builds and Inverse Frontier has a link to FiRM. Neither establishes the historical version.
@@ -31,6 +35,12 @@ A project interface comes from its linked ABI even if the runtime differs or the
 [Block boundaries](boundaries.csv) select the block just before midnight UTC on the date of each family's anchor incident. Both providers returned matching block numbers, hashes, timestamps and parent links. [Historical comparisons](historical.csv) join each family and address to eth_getCode at that height. Repeated incidents need their own time checks.
 
 Of 1,812 distinct family and address pairs, 781 had equal nonempty runtime hashes at both blocks, 1,025 had code only at the later block and six had no code at either block. For 61 pairs, at least one artifact for that address also matched the earlier runtime. None of these counts imply equivalent storage or configuration. All listed LI.FI and 88mph addresses lacked code at the earlier boundaries. Earlier deployments and any same-day changes remain open.
+
+## Implementation history
+
+The [493 EIP-1967 checks](implementation-slots.csv) cover rsETH registry addresses and entries with a proxy label or an implementation field, where code was present. Both providers agreed on eth_getStorageAt for the standard implementation slot and eth_getCode at every nonzero target. There were 396 nonzero results. Matching catalog references require both target address and runtime hash.
+
+Of [323 pairs with a target](implementation-history.csv), 17 changed between nonzero addresses (16 Vesper and one Origin), 56 returned the same address and 250 had an address at just one boundary. All 40 Kelp pairs with nonzero results returned the same address at both reads. A zero slot cannot rule out other upgrade mechanisms. Equal endpoints cannot rule out intermediate changes. These checks do not attribute an incident to a contract or firm.
 
 ## Review Code4rena scope files
 
