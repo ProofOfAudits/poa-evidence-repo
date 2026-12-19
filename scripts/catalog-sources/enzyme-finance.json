@@ -4,7 +4,7 @@
   "version": "Ethereum mainnet \u00b7 Sulu v4",
   "evidenceMode": "full",
   "deploymentSource": "https://github.com/enzymefinance/sdk/blob/579431b8dc6c13f39e99d97d9921f8f399c2ef4f/packages/environment/src/deployments/ethereum.ts",
-  "pinnedExtension": "pinned-state-enzyme-finance-expansion-2026-12-19.json",
+  "pinnedExtension": "pinned-state-enzyme-finance-source-followup-2026-12-19.json",
   "reportBindingPath": "(?!)",
   "contracts": [
     {
@@ -995,6 +995,55 @@
       "role": "implementation",
       "storage": "enzyme-deployment-373995e0",
       "compilationTarget": "contracts/persistent/protocol-fee-reserve/ProtocolFeeReserveLib.sol:ProtocolFeeReserveLib"
+    },
+    {
+      "key": "enzyme-source-3f5fdd27",
+      "address": "0x40108b712f0d8051ac5af7f155e63de73f5fdd27",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/aave-v3-debt/AaveV3DebtPositionParser.sol:AaveV3DebtPositionParser"
+    },
+    {
+      "key": "enzyme-source-0d85e0ad",
+      "address": "0x9267feef36484d3cb3a8e7c9cf57da360d85e0ad",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/single-asset-deposit-queue/SingleAssetDepositQueueLib.sol:SingleAssetDepositQueueLib"
+    },
+    {
+      "key": "enzyme-source-9540e169",
+      "address": "0xb3ec98d4a608577289e442474832b7f69540e169",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/integration-manager/integrations/adapters/ParaSwapV6Adapter.sol:ParaSwapV6Adapter"
+    },
+    {
+      "key": "enzyme-source-d9919734",
+      "address": "0xbfa57f99e059301d8bd3bbf0ae39ee87d9919734",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/persistent/off-chain/fund-data-provider/FundDataProviderRouter.sol:FundDataProviderRouter"
+    },
+    {
+      "key": "enzyme-source-034b084e",
+      "address": "0xc90d0a2d50bb6e3282d4e54dbd49a6c6034b084e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/utils/0.8.19/dispatcher-owned-beacon/DispatcherOwnedBeaconFactory.sol:DispatcherOwnedBeaconFactory"
+    },
+    {
+      "key": "enzyme-source-8ad10d98",
+      "address": "0xd71894348d0b068af066a6f7b093809a8ad10d98",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/infrastructure/price-feeds/primitives/factories/PeggedRateDeviationAggregatorFactory.sol:PeggedRateDeviationAggregatorFactory"
+    },
+    {
+      "key": "enzyme-source-33bd0438",
+      "address": "0xe72bb3a93ad2409055d5813bb8ae483533bd0438",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/release/extensions/external-position-manager/external-positions/aave-v3-debt/AaveV3DebtPositionLib.sol:AaveV3DebtPositionLib"
     }
   ],
   "extraReads": [
@@ -1027,14 +1076,20 @@
       "contract": "enzyme-address-list-registry",
       "method": "getDispatcher",
       "expectKey": "enzyme-dispatcher"
+    },
+    {
+      "kind": "call",
+      "contract": "enzyme-source-034b084e",
+      "method": "implementation",
+      "expectKey": "enzyme-source-0d85e0ad"
     }
   ],
   "limitations": [
-    "The inventory includes deployed Sulu registry entries with reproducible Solidity source and verified routes. Individually deployed fund proxies and third-party integrations have separate deployment inventories."
+    "The inventory covers the verified Ethereum Sulu registry and resolved implementation routes. Individually deployed funds and third-party integrations have separate deployment inventories."
   ],
   "snapshot": {
-    "number": "0x196e29e",
-    "hash": "0x22f0f2cc12fa8162a7403385219c0190971d8db27a29563513031646bcfe727f"
+    "number": "0x196e49c",
+    "hash": "0xcd888404b045b3146fb5f4de0e46664dc36a50681479c4c62b1df9faf7862312"
   },
   "storeRuntime": "hash"
 }
