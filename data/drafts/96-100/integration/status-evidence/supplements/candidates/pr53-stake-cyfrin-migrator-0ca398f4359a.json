@@ -1,0 +1,154 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "pr53-pr53-stake-cyfrin-migrator",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/stakedotlink/contracts/fea9c3db03524dd1777db1ef9ec6e0e718058a8d/audits/%5B2025-06-04%5D%20Cyfrin%20-%20LINK%20Migrator.pdf",
+      "publisher": "Cyfrin",
+      "fetchedAt": "2026-12-17T15:33:48Z",
+      "contentSha256": "0ca398f4359adf55bac8e0e807e85c2342e8693b075c559889ded2d851b67089",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/stakedotlink/contracts/fea9c3db03524dd1777db1ef9ec6e0e718058a8d/audits/%5B2025-06-04%5D%20Cyfrin%20-%20LINK%20Migrator.pdf"
+    },
+    "report": {
+      "title": "Stake.Link LINK Migrator",
+      "firmName": "Cyfrin",
+      "publishedAt": "2025-06-04",
+      "reportUri": "https://raw.githubusercontent.com/stakedotlink/contracts/fea9c3db03524dd1777db1ef9ec6e0e718058a8d/audits/%5B2025-06-04%5D%20Cyfrin%20-%20LINK%20Migrator.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/stakedotlink/contracts",
+      "reviewedCommit": "0bd5e1eecd866b2077d6887e922c4c5940a6b452",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "scope-LINKMigrator",
+        "kind": "included_contract",
+        "target": "LINKMigrator.sol:LINKMigrator",
+        "statement": "The report names LINKMigrator.sol.",
+        "sourceLocation": {
+          "documentSha256": "0ca398f4359adf55bac8e0e807e85c2342e8693b075c559889ded2d851b67089",
+          "page": 4,
+          "locator": "page:4;section:Scope",
+          "quote": "contracts/linkStaking/LINKMigrator.sol",
+          "quoteSha256": "f2204b2a05dead8d11bb1b9aea9da5b9ed8b282dc763c6d86157d0c640d9ef0c"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      },
+      {
+        "claimId": "review-0bd5e1e",
+        "kind": "reviewed_revision",
+        "target": "0bd5e1eecd866b2077d6887e922c4c5940a6b452",
+        "statement": "The report identifies the review revision.",
+        "sourceLocation": {
+          "documentSha256": "0ca398f4359adf55bac8e0e807e85c2342e8693b075c559889ded2d851b67089",
+          "page": 4,
+          "locator": "page:4;section:Reviewed revision",
+          "quote": "0bd5e1eecd86",
+          "quoteSha256": "1704a55cc1ccc960af445ff91539e705b999a2cc75d559a3677db12315d14e59"
+        },
+        "evidenceLevel": "ai_extracted"
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "poa-evidence-collector with pypdf 7.1.1"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "validator": "poa-evidence-collector validate_candidate.py"
+  },
+  "draft": false
+}

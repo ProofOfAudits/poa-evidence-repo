@@ -1,0 +1,2308 @@
+{
+  "id": "stakedotlink-link",
+  "name": "stake.link · Ethereum staking pools and strategies",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://github.com/stakedotlink/contracts/blob/main/deployments/mainnet.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-stakedotlink-link-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/stakedotlink-link.summary.json",
+  "contracts": [
+    {
+      "key": "stake-proxy",
+      "address": "0xb8b295df2cd735b15be5eb419517aa626fc43cd5",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "stake-impl"
+    },
+    {
+      "key": "stake-impl",
+      "address": "0x431ddda3b9262d6503f86f61ae2b199086bdfe4c",
+      "role": "implementation",
+      "storage": "stake-proxy",
+      "compilationTarget": "contracts/core/StakingPool.sol:StakingPool"
+    },
+    {
+      "key": "add-priority",
+      "address": "0xddc796a66e8b83d0bccd97df33a6ccfba8fd60ea",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-priority-impl"
+    },
+    {
+      "key": "add-priority-impl",
+      "address": "0x855039b459cea56707a61e641110097623de1bc3",
+      "role": "implementation",
+      "storage": "add-priority",
+      "compilationTarget": "contracts/core/priorityPool/PriorityPool.sol:PriorityPool"
+    },
+    {
+      "key": "more-stake-link-link-operatorvcs",
+      "address": "0x4852e48215a4785ee99b640caced5378cc39d2a4",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-stake-link-link-operatorvcs-impl"
+    },
+    {
+      "key": "more-stake-link-link-operatorvcs-impl",
+      "address": "0x32019ba1f45afc74482f785cd4e02f0f5aaa042b",
+      "role": "implementation",
+      "compilationTarget": "contracts/linkStaking/OperatorVCS.sol:OperatorVCS",
+      "storage": "more-stake-link-link-operatorvcs"
+    },
+    {
+      "key": "more-stake-link-sdlpool",
+      "address": "0x0b2ef910ad0b34bf575eb09d37fd7da6c148ca4d",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-stake-link-sdlpool-impl"
+    },
+    {
+      "key": "more-stake-link-sdlpool-impl",
+      "address": "0x88dd5c421f7b9fcdb83fd534bd83d22f8b80ea75",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/sdlPool/SDLPool.sol:SDLPool",
+      "storage": "more-stake-link-sdlpool"
+    },
+    {
+      "key": "more-stake-link-link-communityvcs",
+      "address": "0xac12290b097f6893322f5430627e472131fbc1b5",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-stake-link-link-communityvcs-impl"
+    },
+    {
+      "key": "more-stake-link-link-communityvcs-impl",
+      "address": "0xb509ac0c49bdb3d74dc6affa04fca5f17b8b5dc0",
+      "role": "implementation",
+      "compilationTarget": "contracts/linkStaking/CommunityVCS.sol:CommunityVCS",
+      "storage": "more-stake-link-link-communityvcs"
+    },
+    {
+      "key": "more-stake-link-link-withdrawalpool",
+      "address": "0xa60b5146e44ff755e32bd51532842ceb41d0c248",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-stake-link-link-withdrawalpool-impl"
+    },
+    {
+      "key": "more-stake-link-link-withdrawalpool-impl",
+      "address": "0x9e00fd7e4754cc0deca4d653c61190380318ed17",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/priorityPool/WithdrawalPool.sol:WithdrawalPool",
+      "storage": "more-stake-link-link-withdrawalpool"
+    },
+    {
+      "key": "more-stake-link-link-fundflowcontroller",
+      "address": "0xd2e7381d8d3fcc97c1b4d88761bdbc8dd26a0200",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-stake-link-link-fundflowcontroller-impl"
+    },
+    {
+      "key": "more-stake-link-link-fundflowcontroller-impl",
+      "address": "0xacbfc09a1c4966f11c969080374010536090a8e0",
+      "role": "implementation",
+      "compilationTarget": "contracts/linkStaking/FundFlowController.sol:FundFlowController",
+      "storage": "more-stake-link-link-fundflowcontroller"
+    },
+    {
+      "key": "more-stake-link-pol-stakingpool",
+      "address": "0x2ff4390db61f282ef4e6d4612c776b809a541753",
+      "role": "proxy class",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-stake-link-pol-stakingpool-impl",
+      "sameCode": [
+        {
+          "address": "0x5273a75694311a6c4f2acf5c5b8566d965cb6e50",
+          "implementation": "more-stake-link-pol-stakingpool-impl",
+          "name": "ESP_StakingPool"
+        }
+      ],
+      "implementations": [
+        "more-stake-link-pol-stakingpool-impl"
+      ]
+    },
+    {
+      "key": "more-stake-link-pol-stakingpool-impl",
+      "address": "0x2fe5a394f24b3dec644f982a9bb0bafe57308597",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/StakingPool.sol:StakingPool",
+      "storage": "more-stake-link-pol-stakingpool"
+    },
+    {
+      "key": "fp-stakedotlink-link-esptoken-031de5-impl",
+      "address": "0x0500e355c5342efa9dbc958d129a6949cc38794d",
+      "role": "implementation",
+      "compilationTarget": "contracts/src/EspTokenV2.sol:EspTokenV2",
+      "storage": "fp-stakedotlink-link-esptoken-031de5"
+    },
+    {
+      "key": "fp-stakedotlink-link-esptoken-031de5",
+      "address": "0x031de51f3e8016514bd0963d0b2ab825a591db9a",
+      "role": "proxy surface",
+      "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-esptoken-031de5-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-delegatorpool-aef186-impl",
+      "address": "0x86637a9aba90204575db67451ba273b01cada2a3",
+      "role": "implementation",
+      "compilationTarget": "DelegatorPool.sol:DelegatorPool",
+      "storage": "fp-stakedotlink-link-delegatorpool-aef186"
+    },
+    {
+      "key": "fp-stakedotlink-link-delegatorpool-aef186",
+      "address": "0xaef186611ec96427d161107ffe14bba8aa1c2284",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-delegatorpool-aef186-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-poolrouter-9ae789-impl",
+      "address": "0x6b4f81f9ebf8132d7fe114a1f96e333187979092",
+      "role": "implementation",
+      "compilationTarget": "PoolRouter.sol:PoolRouter",
+      "storage": "fp-stakedotlink-link-poolrouter-9ae789"
+    },
+    {
+      "key": "fp-stakedotlink-link-poolrouter-9ae789",
+      "address": "0x9ae7895258efb5ebda3e97e26f9819287c668a9a",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-poolrouter-9ae789-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-eth-liquidsdindexpool-535321-impl",
+      "address": "0x3509d9320660b2ffea0225b0006c98f1d6293c14",
+      "role": "implementation",
+      "compilationTarget": "LiquidSDIndexPool.sol:LiquidSDIndexPool",
+      "storage": "fp-stakedotlink-link-eth-liquidsdindexpool-535321"
+    },
+    {
+      "key": "fp-stakedotlink-link-eth-liquidsdindexpool-535321",
+      "address": "0x535321013a1e2d5af3b1853812a64ca3fc6c1fa1",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-eth-liquidsdindexpool-535321-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-ixeth-lidolsdindexadapter-eb9f29-impl",
+      "address": "0x818561a566286f70200be522f0258f2bd8abf458",
+      "role": "implementation",
+      "compilationTarget": "LidoLSDIndexAdapter.sol:LidoLSDIndexAdapter",
+      "storage": "fp-stakedotlink-link-ixeth-lidolsdindexadapter-eb9f29"
+    },
+    {
+      "key": "fp-stakedotlink-link-ixeth-lidolsdindexadapter-eb9f29",
+      "address": "0xeb9f29b6395db28c0861c24f1cbfceee1ff0791d",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-ixeth-lidolsdindexadapter-eb9f29-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-ixeth-rocketpoollsdindexadapter-602553-impl",
+      "address": "0x460c810bdc4bf9464aa574a6f6ebfdfd1f9ca800",
+      "role": "implementation",
+      "compilationTarget": "RocketPoolLSDIndexAdapter.sol:RocketPoolLSDIndexAdapter",
+      "storage": "fp-stakedotlink-link-ixeth-rocketpoollsdindexadapter-602553"
+    },
+    {
+      "key": "fp-stakedotlink-link-ixeth-rocketpoollsdindexadapter-602553",
+      "address": "0x6025533b9e095ab2730e1ad50219be8293d66220",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-ixeth-rocketpoollsdindexadapter-602553-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-metis-l1strategy-93c3d7-impl",
+      "address": "0x142b9850f26dc95ff8b8c972de7ce63eadbf6a64",
+      "role": "implementation",
+      "compilationTarget": "contracts/metisStaking/L1Strategy.sol:L1Strategy",
+      "storage": "fp-stakedotlink-link-metis-l1strategy-93c3d7"
+    },
+    {
+      "key": "fp-stakedotlink-link-metis-l1strategy-93c3d7",
+      "address": "0x93c3d7039743f0a8cdb6d3e240f07153f2b52ef1",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-metis-l1strategy-93c3d7-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-metis-l1transmitter-5e2a7b-impl",
+      "address": "0xb1abe6ddc78caec754b690cc499e5fc8496b1063",
+      "role": "implementation",
+      "compilationTarget": "contracts/metisStaking/L1Transmitter.sol:L1Transmitter",
+      "storage": "fp-stakedotlink-link-metis-l1transmitter-5e2a7b"
+    },
+    {
+      "key": "fp-stakedotlink-link-metis-l1transmitter-5e2a7b",
+      "address": "0x5e2a7b992769e43d4e76a4bb92de9c0532f25cde",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-metis-l1transmitter-5e2a7b-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-prioritypool-cfa197-impl",
+      "address": "0x8e0cd48bc25945114a173749c05ce9c7e7aaa40e",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/priorityPool/PriorityPool.sol:PriorityPool",
+      "storage": "fp-stakedotlink-link-pol-prioritypool-cfa197"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-prioritypool-cfa197",
+      "address": "0xcfa197495cf8e82d7b5df858f55b73208b8b9d67",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-pol-prioritypool-cfa197-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-withdrawalpool-bfbf47-impl",
+      "address": "0xf3683dc79a1447068e17d0d6fe64dd2824b897aa",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/priorityPool/WithdrawalPool.sol:WithdrawalPool",
+      "storage": "fp-stakedotlink-link-pol-withdrawalpool-bfbf47"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-withdrawalpool-bfbf47",
+      "address": "0xbfbf47b2a3b9e54a44257bf57d4b078170096458",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-pol-withdrawalpool-bfbf47-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-polygonstrategy-7d145a-impl",
+      "address": "0x0c1b992616915871ba921bbe14bb51928a07e129",
+      "role": "implementation",
+      "compilationTarget": "contracts/polygonStaking/PolygonStrategy.sol:PolygonStrategy",
+      "storage": "fp-stakedotlink-link-pol-polygonstrategy-7d145a"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-polygonstrategy-7d145a",
+      "address": "0x7d145ad7860d0a9c7bb824d5b2f85f575d0300aa",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-pol-polygonstrategy-7d145a-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-polygonfundflowcontroller-70f7da-impl",
+      "address": "0xf11af84e2c8ea43dfce24bf0fbfbbe4975f21e91",
+      "role": "implementation",
+      "compilationTarget": "contracts/polygonStaking/PolygonFundFlowController.sol:PolygonFundFlowController",
+      "storage": "fp-stakedotlink-link-pol-polygonfundflowcontroller-70f7da"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-polygonfundflowcontroller-70f7da",
+      "address": "0x70f7daba7f2d0866088ecb1e3b29401a97f65951",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-pol-polygonfundflowcontroller-70f7da-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-prioritypool-dc2686-impl",
+      "address": "0x090abe0e6bd58b8cd09b622ff1bde2b48b4cee55",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/priorityPool/PriorityPool.sol:PriorityPool",
+      "storage": "fp-stakedotlink-link-esp-prioritypool-dc2686",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-prioritypool-dc2686",
+      "address": "0xdc26867b7d0f599bd2def704468a8cf073375fd3",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-esp-prioritypool-dc2686-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-withdrawalpool-908b89-impl",
+      "address": "0xbb782308bed54266a64e61e2dfe4cdc984aa44fb",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/priorityPool/WithdrawalPool.sol:WithdrawalPool",
+      "storage": "fp-stakedotlink-link-esp-withdrawalpool-908b89"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-withdrawalpool-908b89",
+      "address": "0x908b892276fb70fb6fd362ff97d58e7abf6d3690",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-esp-withdrawalpool-908b89-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-espressostrategy-f0fb3a-impl",
+      "address": "0xc0d18551f249494f5900f5f99c03cf1d8ea6f70c",
+      "role": "implementation",
+      "compilationTarget": "contracts/espressoStaking/EspressoStrategy.sol:EspressoStrategy",
+      "storage": "fp-stakedotlink-link-esp-espressostrategy-f0fb3a"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-espressostrategy-f0fb3a",
+      "address": "0xf0fb3aa0f6a4b84494b78f81103a789e81540344",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-esp-espressostrategy-f0fb3a-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-espressofundflowcontroller-f36bdb-impl",
+      "address": "0x4397095f3d69c64aad1e8de61980064e3bdb934f",
+      "role": "implementation",
+      "compilationTarget": "contracts/espressoStaking/EspressoFundFlowController.sol:EspressoFundFlowController",
+      "storage": "fp-stakedotlink-link-esp-espressofundflowcontroller-f36bdb"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-espressofundflowcontroller-f36bdb",
+      "address": "0xf36bdbc45219f9fbac0741a92a546f95c97104bd",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-esp-espressofundflowcontroller-f36bdb-impl"
+    },
+    {
+      "key": "rebuild-stake-coinbase",
+      "address": "0x2401e9ceada76a59753549f71858a3ece906f197",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "rebuild-stake-coinbase-impl",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy"
+    },
+    {
+      "key": "rebuild-stake-coinbase-impl",
+      "address": "0x70f3b8724ea96d89532089e3578aa2a31bc78c4c",
+      "role": "implementation",
+      "storage": "rebuild-stake-coinbase",
+      "compilationTarget": "contracts/liquidSDIndex/adapters/CoinbaseLSDIndexAdapter.sol:CoinbaseLSDIndexAdapter"
+    },
+    {
+      "key": "rebuild-stake-frax",
+      "address": "0x7700a0e892db04f4ee0f2fe7b4f32a2cdf200164",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "rebuild-stake-frax-impl",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy"
+    },
+    {
+      "key": "rebuild-stake-frax-impl",
+      "address": "0x21bb83f84d06ad561c7d35872b0dd5aa2f3c131b",
+      "role": "implementation",
+      "storage": "rebuild-stake-frax",
+      "compilationTarget": "contracts/liquidSDIndex/adapters/FraxLSDIndexAdapter.sol:FraxLSDIndexAdapter"
+    },
+    {
+      "key": "stakelink-link-wrappedsdtoken",
+      "address": "0x911D86C72155c33993d594B0Ec7E6206B4C803da",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "WrappedSDToken.sol:WrappedSDToken"
+    },
+    {
+      "key": "stakelink-stlink-delegatorrewardspool",
+      "address": "0xbcD10c166b83Edb0EbD05aaca5fACab9C0a307F0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "RewardsPoolWSD.sol:RewardsPoolWSD"
+    },
+    {
+      "key": "stakelink-stlink-sdlrewardspool",
+      "address": "0x8753C00D1a94D04A01b931830011d882A3F8Cc72",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/RewardsPoolWSD.sol:RewardsPoolWSD"
+    },
+    {
+      "key": "stakelink-link-pp-distributionoracle",
+      "address": "0x2285AC429cCCAaE7cC1E27BfBe617bC626B443CF",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/priorityPool/DistributionOracle.sol:DistributionOracle"
+    },
+    {
+      "key": "stakelink-link-rebasecontroller",
+      "address": "0x1711e93eec78ba83D38C26f0fF284eB478bdbec4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/RebaseController.sol:RebaseController"
+    },
+    {
+      "key": "stakelink-link-curvegaugedistributor",
+      "address": "0x2cbFc4825a56109b72F1EfF0D72C93844404C5Ec",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/CurveGaugeDistributor.sol:CurveGaugeDistributor"
+    },
+    {
+      "key": "stakelink-link-wlstunderlyingchainlinkpriceadapter",
+      "address": "0xf534813F0e94De9718c75c6FE3bbd6583c46BB0A",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/integrations/WLSTUnderlyingChainlinkPriceAdapter.sol:WLSTUnderlyingChainlinkPriceAdapter"
+    },
+    {
+      "key": "stakelink-link-wlstusdcchainlinkpriceadapter",
+      "address": "0xBA2A4765934Ad29f27631fcF3117360FE28217a5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/integrations/WLSTUSDCChainlinkPriceAdapter.sol:WLSTUSDCChainlinkPriceAdapter"
+    },
+    {
+      "key": "stakelink-linkmigrator",
+      "address": "0x08E11a9A74E7aCc51aCe382b6D02aBE8B7cF7786",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/linkStaking/LINKMigrator.sol:LINKMigrator"
+    },
+    {
+      "key": "stakelink-sdltoken",
+      "address": "0xA95C5ebB86E0dE73B4fB8c47A45B792CFeA28C23",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "StakingAllowance.sol:StakingAllowance"
+    },
+    {
+      "key": "vault-operator-proxy",
+      "address": "0x8d87cbd8c3632b7ef117a15f8100943a23b7d03b",
+      "role": "proxy class",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "vault-operator-logic",
+      "implementations": [
+        "vault-operator-logic"
+      ],
+      "instancesSource": "VaultStrategy.getVaults() at Ethereum block 26,392,435",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "sameCode": [
+        {
+          "address": "0xb6196b3b89981483c27ab642b27743a62c3d68ac",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0xdd629d38285d15847b3c57ae2eff1c3d860a6d76",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0x63b835015247b60977e53fec357abd854cd01a74",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0x025ca436f644b61ded1bc9fcdb1f0b560b27bad1",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0xa3b3da7fd30176f97661ba49f432a093b68c2835",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0xc96d6382b9000f5a1f815a6ab6fcfc9befb6394c",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0xda8531e75a80f553f556da767db46f514222c83f",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0x6df26ae1cd755ef743e7b02bf7ef808eb1c26a4b",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0xaa0eec9be8b23895a8aaaadd33063105c0f82d0c",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0x6879670b1610406de180d06d19f8746943619298",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0x42e71e641c1a11d0026f129830a0a2ef8ea7f883",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0x7d96bd72cef72dc1f8cf55bed7ab8f03b97557ea",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0xa7c576ef7b2742fd92edcdf83a03b5f23055facc",
+          "implementation": "vault-operator-logic"
+        },
+        {
+          "address": "0xc7f5872e3d8d5e994c37087dcee9b9e89960c7a3",
+          "implementation": "vault-operator-logic"
+        }
+      ]
+    },
+    {
+      "key": "vault-community-v1",
+      "address": "0x198643c657e4cfe27b35a493758a534785c14a4a",
+      "role": "proxy class",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "vault-community-logic",
+      "implementations": [
+        "vault-community-logic"
+      ],
+      "instancesSource": "VaultStrategy.getVaults() at Ethereum block 26,392,435",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "sameCode": [
+        {
+          "address": "0xd7c3006c411da583d1be9f16fa1e0dce1467cc36",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3dbd8d30ab53f49bb5ef47d6d2557b1839d08c71",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x61d8bbb7519f73b7507171d796c69da78ba56f91",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x03e32723a9311b573f3069b1c135f1649e755ce4",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2cd101f8f7177f3dc2d92cea1464bb14f1b43c6e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf999dd35f2f4763f842e5d932f47f19bfee30452",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb3682ee57d0b1bf43f7089fc403ddf1a9876a957",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x81df52acbe42bdb3a17019945da3c5b40ab83346",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x66142a08791bb2d31a2eab9af4c5d5f40fe82c25",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x0ae45a0bb034e0b46b85c037e6a7cc5f1e07b6c4",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x02f34ba44294bc97dc27abd4a89cbc1d3612147d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xad67611713cc7dfca434ea8e446d66a58650d9e7",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x936da9768bd377170baa5dedd7ffa7557de7e917",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa91254421152762f7d7e4621e77c3d3d3d6ec694",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xbb15a3a7820e80b78133fc0e4c7fbffc618464cd",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x64c6e267db5298bc62a4975574f997715e4c7dce",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7ce55fb101fcab26ff07d0247ae9f27b132d5b19",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4460ec4b99270f0a1ab985f40b8b7fd8b59a33fb",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x09dd772e9667cc3f336192281a9899bb9affdbb1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x359fade336d87a13adcd1f64867f40b7d1ed0a1e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf2d4e9ed26c2d3cefa2529a9625da41127e24f4d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x66b78ebb071c1e33620576c1f1121d8fb2b476f0",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x37f77f163db174e3a7d0f3b1eee715130879ded8",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xda2ec31846ac72a9d44862d03eddbae770b2aa96",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x75f42179d17cb234683532e4cdea3c2a9d8411d2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x33da98ace953f8df91749beb3002236cf5bc5101",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x08ba7c0c4e2182ea77c3f1b9fb4142eae40df3a4",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x467b91bf34a4e84fdd4251614e521089c5e17736",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xde4793b04a2a91db849a706b3585b3931e05fe23",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1883e9d42b2a79f0c35a6d243d2eee0eda225bcf",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd04b50f91b5455bbabfb01180ac94f20c43e6535",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x19642ccb2beffd737f71f25f5d536151786a4fe3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4abbb65c88962b1f9baec60e6f0170da0330f0b3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9bb333db7104f230ac15df40349b00289debf4fe",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x055a1a3ba80162501a599bf49890d5f16c974302",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2168346f7c1b2ade3904a4652e37b54d67024f2e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3a36560e25fafe41a022564a087ebbe86192b22f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb7f24be404241d31f61e10360cc7d3824ff93487",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4427c669a35af120a973eebc68e817267957c091",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xbdc103cf9e50e9953a8956ae3207f880ecc51643",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x367a3012010f23f9d69193883391634b3b585d54",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x21961d8b494222264834ebd77767e926c7aea179",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd54b4daf29e18f4662094beecc282062ccdbab65",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe40d5252e3fc360636ca895aa018b7e52abe10bf",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xbb26444d78494408c818fd98b0d647525ad7c0d3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf2c6c335df1e0705be54b1565ab7b6055fe7a964",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc9e9e58bb354c5b33c265ef03ea05d3c0d5bae7a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa8a8ea28b96fe272c00b9a68d1cdb0c07507c90d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1194158e50da3bae7c98a6733a9ac483d9a4ea88",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x0088970cfc3cbc2d2bcb03b67b2be339d72a188d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x02ef78e4c2c07cd981d5f39262466d4a8871bbac",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9fc2e5f782073f713ac21343c2bbf76a823b20fc",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x70d5b3fc67fde2122d3800af8ad52b54b8c8603a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfd39413dcdf52428739e15d0e6fe70745c0459fe",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf145b47db17abb72bac94fca04b053aadbd9c2cb",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x41ffe3b55d249998c2cfb0d29a115df44706eb60",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x27c265a7e2f35f19f1b9cdc618b225c0e4052e99",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6c350d12a6cc6fef707f5fd6ec4de9625827dfa5",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8845332259f4fab9ebe197b9325e13722577aa37",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6eff18ebb261dedb5756434d9449fa0b2080bdf1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x23bddf39285409768d97a937285788e1b68fbe45",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xcad0ec6b4ea358185c72a390b1f706fb7a8ef146",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd18fa7b2f0e27d06d70ea0a1f5428bb7b6f002d1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe28f5660b82675189fb13f1d2abc3abcc885db79",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xdae1afe3a34b7f706cf6d106a6de6cbe04d7a16d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xffa2895e19892f40c10571468d49e8bf98e12a51",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xac8f879329b9c3b879d265916f8cbb954a1dab06",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1696e88d3dc1b6d6c70a633fedd15e3fa3dafc97",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x566706d5c7bb25450023d0ffd4a69a38420f0a27",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x63fca74ba100e670caeb3fccc40d95ee5585062e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4219979334f69dc70837ec324734acd55b201c03",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfaae5c2a0518b52f7f6d17b5db3acba90ac4bcaf",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7abdda34da16733b4ec6c684dbdaae2e8ed8458b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xdb2f9e7cb00054f798baedbbe071fcb7ac6fdbc1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3971f0ba036866caea11105d51b856d9e4d8b6cf",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7cc756e1b727db74fa3b07800e5174e8da999cd9",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd8c2902e36e9781b3588711c079b08fa2a7f9761",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd376f28bebecb26eb7de48be45cb3e5701cab8bc",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe65aa807f5358477bace7dc0b764d4a1f196f7f5",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6a604a2522277b561a109a3a027cdf651c0c8f85",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x0ed680b9388075e807413b7c74b9af5f1674357c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9deb38c5cc1128f8006a0cd5c653a5e30114f8a8",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xdf3df06ea3b206bb4dadf6d5f63eaf9eda8e1880",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfc05f0aebe72c54734c319ac46d32023de20268d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x752465ff01db98eec5af012eccb6d590228fd19c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8b7abbe54525247fca2a65f0695e62c3c099fb60",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4a30abdabaee285630ab2c78dc2a1361b3bf9d04",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9148bc4ff17af0a8265a61c3075b4ee59a68861c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf311eac38ffeb0edfc55aaa03e889bfe6da327c7",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xef8e78da94312903126911b12342905e694dc013",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1efdf74bbb702c3374703c368df4b94700739f6f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x320865da6bdf700fcd6371081674fa86ee7880b0",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x90d14a8bcc89097f27da11dbc593ed765d9397bf",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xafe7e694244a58434c906517aba2c5a3b1b78401",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x56b23366d67cc473b88d90a6690b97ba29e48e4f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb7a75e71299bbc44ef552ed35835d979d7c2fec3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x39c7b8f27ef58ad366ba29d8d472413251e08ab4",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x174e9e40a40555768e7fe2cb24321d4c54c58728",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9cb3667b0e0342d6982618fb970ad31e641938c1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8beedd69365c10053fa12adfcad2270a41d27a3f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x065ded236932fe5aebc88814a4a68fae2fd6375e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x473e596960a55958d12ddcd0b9be882835133bb1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb24db10ae21515e3fc8a118a4bae5dc204e61b92",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x190635019bbacd9202fcfbc050c0cf6470152666",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xbd9310e4c9a24232c400c7320959a1b37cf9410f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3661e21588f01ddc0fbd0c9952e054d8ab40dd78",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2c08627f14ddb35be9fdc984d700c13328a501b9",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x58259cfb4a2cc4dfc1ae4b3a6dede0a1424b18c9",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x70c71aa6ff3038091beaf51de48b7be478452d12",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf138bbb6fe6aa7c11583e5137154ebe94dcb4ba7",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe4721ef96272aaf9b65a4c634bd71f69a2d92a1c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8deb0c5cba35de79393ef4b9da4ca2fc260d7534",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3db7f20c6bd87078e92478af7f30113ba0019325",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3aca59684df06a12cdafea25ef6d4311ff1d2eee",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xafa9f106540701e7a3477946b69eab1f85cf6e94",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7bd63efc067835557c00038719ed292249f17d00",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfb35c6906d3ea993a6cda115ca12a61d1b13fdc2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x82c6ffd401bf8a70e5d33bfb037cb5768181083a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7c198e8fc23519599e88c9aae0626d0e353b4534",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf9f556df7cde9e18c0881f2b8731cf8a83b1d26e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe1a5c59ba9646d28db3c8f399a7eba346284e5bb",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xdebf326d4ed3846fc8219db14003f325b011a92f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd14efe10dc3511266638542a757ffeeb6e1112de",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3d4f2a42217a09836940f5c5d3a0e67a3cac9fab",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x0e618dc50a655660e0f7edfe00bca987913a4462",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9f52063e87186f405a6740733adee499b25e8008",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5330cfadda0242689eb0d5cdbfe53d958d660311",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5bdac4f46623ed260398d7913563e67a2efb59c6",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xef1f406eeac858ac94a1a9b2b2a4ef2c10ed9c49",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x825f74a2feb08acbd0644c2cf867c4d7ef7d9120",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7e928b1a5021e3bec55963e715f374931df6abe6",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8fccdb5e415c47baf6945f01b44bb82c1a52a113",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc9e01b3d68391d932720fd28168a7c40245a89f2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x90224269c3259360364d4fb98c28ccf3cafc4bb8",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x25c70551b37e3555d735a2c5a4f40c7f5eee5531",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6f8244087c29e2b4c07136d3ec30bee40cdc14a2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4c9e9adac6b6cacfd2c1425da9fa7c3765ecd7cb",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xcb6df9fe147df6ea89a69773563041e6a25d9651",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1836e3097c0a434fad7b5248f288ec56fe72be23",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xea8caf711bb1a41dafed8d2e4e5d6fbcc9802631",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9855b0f53277377651756cbb6fb0ae4a6e88e016",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x074bf15d53d62e158bb0609e2afbfb6348e9f918",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x34c8e77bae57e9a092472964db512aba6c0da3cc",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xef5bd068a8e4260a6a86f55b96fdf07ad4f272ec",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3fff56657a5f021c73010236b579d9a48ecf26f9",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7a06aabd983293fb9dd614d212d0fe6abec49af6",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2154bcfb327149a952f03432a8dd44a09400e679",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xdd8f33f6e992a160e89d0b336ff53f78d7c3105b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x0fc5a0f433149a23dd5127de4f99d870cc5f3c92",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa929e80b6e5597b50a88664927050a5cfa351ac2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa49010feff97488cb33cee726ce8bd581e5bbf1b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe6547e9c1b221618a3b0be32aac4b4ef7530c440",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8ad3fea068b87e67b37d9f17333aac1b83b98f87",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc6f2eb906d8dbeecb63f38072d88f1c3607a16b5",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xcf69a95917696f32160bb5c16b62f937cefd8dab",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc8b72fca9b6f3b5046998ea1dd63d6249766aac2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x488947a3cea8691fb86e75139f75cea078b11489",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd890961219e4dc2426698a3adabb80fcefcb624a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x12d8d54e5908a31279914c82c3e80671f8f4a34f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xbfb45bd4c8089e9f15776a1752802ecad7d35c05",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe832e6793db6876eae08c96be26e29366b537e91",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xaacd4bf663efdf3be343aa54e98ba4d739ac6108",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf5d4cec1d242761dd7aaad89a48fffb1a73725fb",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x81f629d9c219a6928b8911d26cfbacb319eac249",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3df1a8155273129c99511bb0639d992e5adab514",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xdb9173a4fbd5844b06a2d7d5aa328bb1db724abf",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x88a8c325e92760fd5a45eb315bec9fe4b83ec15c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x326ef7f7e7e7bacdd12ee31e15a79175ac591296",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf321e6961d2ad4658ab65c30dac4f8a917cddf27",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd181dae310e012d0f75eea746de5927aa30ae9fc",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xebdf6bb09da2337ea53a10fee83414f82a30f1ef",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb0b756bec1a69c2d9c0b22f070051bc708dba10d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6811d0a86ffba441a4f0ad6b619c2c229aba27de",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x84cac3ec937244bdd911b30d73b4de1881b5594f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2bb2ee84062fb4ba1a727828c160d60c8749f4af",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc5ff4dedc4bc7b2bd85d85f20f113cf1e9688f1e",
+          "implementation": "vault-community-logic"
+        }
+      ]
+    },
+    {
+      "key": "vault-community-v2",
+      "address": "0x64d93cc756624cc64aa600e03086759de93fcfb2",
+      "role": "proxy class",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "vault-community-logic",
+      "implementations": [
+        "vault-community-logic"
+      ],
+      "instancesSource": "VaultStrategy.getVaults() at Ethereum block 26,392,435",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "sameCode": [
+        {
+          "address": "0x1ac70ddba02f90b1eca6a7cb190cca2354fdb163",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb2408d884b3b668ca91eacbdd813d2b334ed04aa",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa5a6da5486f15f97c87494c6c1d7bb8e30767cba",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3349c62eeb98b1dbfbf423338b6bdd742b7adf9f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x29031c41cf73a18812cdc96153cb0d10404d6e68",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfe8efb8fb3a232d345b98688f099c4ff2fbf0b57",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x83ec567655eb3411ce149abacc0f75a0fa4c6003",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x79f062ee7ba44bffd8f72e978ebd278a4c05a26d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x93d141acbe0720e133237cf77abeceb761e350e3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x21b862f234df27932976709443ef1159476709f8",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5790a43a836c7903c4b0ed79c2b089fc2933b17b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa866b81de6ece8be457c8313110f6ed9c7029986",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x31f5ab32e9f6aa3de9f76756024c919af7290dea",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x07f899ecb9ffe9a84342a6ba44bef069ff71f920",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd32436600c6a002c9e194a561b2f6a9eebb5d593",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x48bb1ece22be779aa58c515a0f5241823d9764e8",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x72de95c4f2b78f84cb44af0247bd5883d1163b5a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x943746ba7602ce68b2073e17c25dd5601f435f7b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb1c23207ecc2d7d816debb6350baabb598e1587b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1f888437f5e65b5d66d833296b8f4e42437d3722",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9ef217bf5afcb0020165b3dc002ea8e2972718ee",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x870c37b6ae15860043cf772136a1be8307895d62",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd9e3577aad31bccbec3f2a1ed513338d5ff2ad7c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2b04794afc1149f1d1c1d142d39dd16fa12a78a3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4bd5c6bcb8858a9ec9179328ccdb3d562a6a347c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd9bdf895cfbf6344a5194b2e76f4e12cebb80abe",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x0c56178c9cdfcd79849a9f9a3d0c62319402b614",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x56b8e982164c411e852487ded1b6c0f918ad8fb1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe48dd534d13ce89a37b959831663a59d87bb551f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x16fd9b00066e07ab802850297119b939e8d1cb88",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb160ac85a028acc75a6aa7edf87b4c62bb30eaec",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb2e8424fa7b8794623827765f37b8927a0ca1ba1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7d2f0b6c52a5242c1dfd9a566984ee222210335e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x77d79ec9c0e358e7a303ab37eb4e4c109debad2b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x55f43327b5359b02670fa79a95534787165e24b7",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xcb17ecfe186159c97917870725ce414ff2954eef",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3369688367fe36930da8e58f19ffebc28a2b7a02",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3324047cf30927b5282b1046eab763cb5cc725a4",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x414e2a365a006cf87302e66c823008612c7d0472",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4d82a64062eab15b1f534f2191dea93ee63fa79c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc17e077edd52f0b225bc320699c37484da0ece44",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x53b6807bad05b49db0f23892320666c901ac1e1c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4a9b179e40ae7d4773d67850cf2f467f7712a03b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x139a1cc9369c098b15cd98eecc774d31d0226b1f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x38a1e7a8f32c6a4ec279558a9c2decaef4fb3fb3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x57c9c6597b701a49c8ad6431d500369e8c02b7c7",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa184e2afd97837ec1e0664c2a6ce3b230c8802f1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3c4e75bccfcc311213d6295fd7afac4617046c57",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xaa38c80ec00f517fd64d17df9a2f903dcdb1384a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc190b4de451a44d8fb827a110ec5ad66170cf932",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9f621712c85b8e3f49cce75669e1d301ce204c04",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb9226aada3a83bedf1eabdf4aa4fc266f0576174",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc5a6e5fc83d3b24302d627e290bb743da59ba44d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5b3fec69230189f87beeee5c074abcad062293fe",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x54b6f5942f020d22d854b6427adf9f9038d1f660",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2a7d6ea755b9994c4e3f2faeffe0a14a4aab3cce",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd0a9d736b53ebd591856d91f5b0d1f9e9adc67b8",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7bf769067c872482866464241f17b5bfd07b9e01",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x65e917ae52cb9aa9bd2847010fe27823a821ccaf",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfc8359bac582d36f0979c985cb9616c019f684ff",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe6aa46cc35ee9c3cf074d58ac096a14868e416ef",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8977e249c9c985d8cddeba71bb69fdae12359112",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8982068ed84feb02144971806c9c22c270a34803",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7e326a738b425cc62322dbe381303ebf26b13a29",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1cfe0a854e3505803b47abab6e3079d8f9363643",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5096279e853631c689e3117ec0ab4f04604dc7e9",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1338c2f3ab049982ede365010e9155c4981b41ad",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5eef26883e10a890404cc18ae064e91bee902d3f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x21179c5888870c5b660b5f59aa9088b36d7f3e04",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe8bba69a9684e78029a051e28e3dd873cf1aaa6b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x24f5ad883fa50a3e7853c71abfddd06f76456daa",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x598c6e1ffd8e7c2aa976b04d5f06fa995d86b56b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3ca2c18f945ad72fe99ebd1d58dd48bdcd5ed036",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xff144aecd140f666069e1c1c862764a2d2d46853",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xaf7099ce70c40183c10432f5574e76fb096698dd",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xad7e85ad93508c1a438a7ce878454bc6f718cdce",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x85ef48dc7bf518bb94aa012f395afa8f7f9c980d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x183f9e241c8848230c80388703ea7fb297e76608",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2963abf3248629921d06ec9cfe53050491841e35",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9f656256c603e4f91d2f41af507c6bdfec90ad67",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfff2b58a5bd9f1a018cebea84c53328996468df7",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x90ef31c91442043b017359cc9870153261da084d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x80515ad34a730e127712306a819d3fe2bd457124",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe0dab850ae7a9e026db62ca32fbf7d3d2390f1d6",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb757536f6cdf7dcce0d9f51027c11f32dcd69c5c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x517630f035e53532286a768cbcaff573df11d7e8",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb6392fed75028afcedff7483d5209bb5a3da8c84",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7d8aef44a69b4536b5650302514bd002f919ee6c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xbd022ccd5f01f1f891bbb854654b87dabacc8f60",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x616f153b7b4b56ed0fd5aa008f0adc62bd1f8e58",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x99a36cf178ddf6a85fead9ef853aac66db171a31",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xca921364ee7403c3c50069a60804e1d0528797b2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xad4452855a34577fdfee529a6974bac9ef586f3e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4ada59b9fd64b2441330e7d1bed14211c8d8409a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2a526edc6ebd231fd63ff9f5a73dfac14cd78e10",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9a6a2aebd92b0073e9005f08e26b81e6d455e9e2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9e23c7a5b06091ee744e9346c90aff6603053118",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb4f8b79bb60c40e84cb44d02dd05ac3130861d0f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7402b151dad82ab76553efdb9d74b5534cffd955",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf3c726ff8cd4d70476565d7751efb72b2c6640a2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x06cff6c3a53f252d9afd18785409ab29ee4e2d83",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x36852c0e3dc4c9df0fe6e5124e3712e4f44daa7b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x43931b2cca0e9b9307a790b243e9670e84bfcb16",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x602ae9463649fd60a18179c590ee6c5b92aa2fb5",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf2d5578d86c738180018b12b6b2dc6f4716055fe",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3104929b9289be877830f6de1ed5dd88376836b3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x15a6d04ab6077b35942d6d3d9c9c24c2d3ba147c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6a25bbcedc5cec403beb53ed0d33e1795c566c6c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2cabfffc753c4a5e8e244ca8a66ecf32e387671f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd9a3ed2f4046424274176f9fac0a2b3a56057e5b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x894c0b6379c217804524124419f03d58ab41c80b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x98cd10b8bbb01a5acd98751e52e3371d948e6a96",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xcd1a23e6ac0fd02b003c016ca83408eef9954996",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xac412aaef90c1f591dffa37500c6fa5f202be46a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfaacb6c1224c50cfed2d4e58e9128f0bcdbc3c30",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf7c557463903a99a02bcdb9b02439eba959f33cb",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x95b2c7b838fb69567b76bb7a7757f332fe97812e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x99cb160f4f445cc1343ac7d5ea0957ea11e7c8b1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xcfe0063c5a6a3ec90205fab60c7ff11a9aa5b25d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xac0fcb809c209eb3488cb8467b67602805cacd2f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa8b481d3ee0331c14e98844cca560aaff7248671",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7c8dc8a57e6c40f6e0d3889616c9983408d25429",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc3fef69aa11a8dc65ec7d529dd313a820d89f0dc",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x81cabf819086a811845619ff6d75ea7554955820",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xbc00a30242ab437d7b9aa185fbc30d5b8d9a720a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa4dd995326f95ac7d73015fa4475b35851ced01d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x94d5517e441a59f287ce99ff159e8dfe753bd599",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x09d3152adf49ebd744f252541bde7ea559683207",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x120b6572c34c7efd57199902b584f78c2a927623",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7453f1e849e6f45e0a907b23ac87c99dc1661e39",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x467c8f25724b3fc51ed519d606c0e2852f83428f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8a9378eff5eef4e6f2121b7e62a63319d850d9cd",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2ac00fc526e6679b6ff9bcef9fc835141018e2b6",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc13e97baef2b6d6e218ac828856815a00f2796a7",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfa346382aadbf5762fb0bd5bbf83da981ede776c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x565cf389749b7faed9812216a04e01d965f2fbe1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb9033949ed21d763aa713194c9d147e808d3b93e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1fb5c920063d0603b7450caadc774af2d91d49a9",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xff6810b0776be0fc28418cd7473934d65a8e9387",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9997e909638ff2bae5655b82e77841937b2bb75b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xdd04fe54b71fe06c71d2e7e61c1d710a61f00849",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6653e3cb0d94c90bba9e3a72d90a9bb9e2a652f9",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x21c0d27dee0d295845fd77992895ef22e8819530",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x39082d3cc588289d2995eb3249bf651f96afea11",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x75868cdbcb5dd0b52f80b36ac48702b0bb48e6b2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1fc79a8c7b237eea15e2386b1e994c864ff22edd",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf74784ab85c789cf132e32fca659f32e68fd233c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x40f3dae5e591c75163ba7126dd6ab0286456fa51",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd3ae8786748a970fa10fbddfd681d406fba32ac6",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xad86fe151f8a8cd7c5bbe82a9d0e681225fe2678",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xea23f1fdb03d0953f8f1180041f544c52c0ba65f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5b9cd083f7e23476faa8eaa71ae523d29cab244c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8b028ce4a56a3995b082d5ca8c4a3cee7df661e0",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xab8afce550f6ae2a7db13fd97287d2c528d770b9",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x78da747065bf623a3cfef3ff6896174380a5ab7f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4bf59d987918a3149b7d0fb89d9fa83ccaf30173",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7134cfdb032f7aecc683b239ff927c8213360987",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc753a8923488640388285c571187201e6104ed87",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x734fd3e5294837a26719d144d506ff65e5dc5d94",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe6fa2f7ec2c11075309e1c466af3befb332c8aac",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x23c59b8b4ad534d4e6706a08094d56354cb3e4d8",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb9885cf2a218967c3c352bb4a0a530b4212e3c06",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa336cec74414bc0bdd9cf5c9dd65369de81ff2e8",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xcdb4111e5bb2918fb614775724cbddcfc1632909",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfdd930d41d5b8f423b749c77d3f8769871a2b425",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x844d147cf4d781370e151e3a17c329ad34a1d0a3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x552ceb89c37710d66314152724f1605083ea01b6",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x64e3246fd8243b1a43d4b73f1ba6eb9f187e575b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe2e6a5672b914b57076a576b7c2821adc48b6f7c",
+          "implementation": "vault-community-logic"
+        }
+      ]
+    },
+    {
+      "key": "vault-community-v3",
+      "address": "0x6ca2916f867aab9c57252b3a5eed1c0af0adee94",
+      "role": "proxy class",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "vault-community-logic",
+      "implementations": [
+        "vault-community-logic"
+      ],
+      "instancesSource": "VaultStrategy.getVaults() at Ethereum block 26,392,435",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "sameCode": [
+        {
+          "address": "0xa968712488dbc65b3ea3c0339c64fb0e4d445f47",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x71b779fa3c9201090c194720ea72ac92a56ca18e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd16038afdec13a69a76ad4ed6f5753bd8b3ab296",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xf995be622ee669f458808cdecfa103e0254ea51b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5636da4d3535b4c4250d1ab56eadbe12db3f6785",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3825ddd5356aa0c650469d7bda19f4d9ffb7608c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa6f731a414b3f6ae265e15b366a6fc5dfefafe76",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x803daef190c39fa84fe65a349169af6253f52977",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xde5ab3eedc3b9bc74942b19084c556024703f8ec",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x070bf720655ce2e9c862c64f67e353e9dc170e71",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfbb547188355ca5550ae6533d6e92dd89e574f5e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd02bfad48795cc88cfa293050f92c38101e06346",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5b2169524014d14d425ac9f6bc6ccdeac8d2593c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x912d3673ae665ac022bc346ba53db9bfd55e9794",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3d684842e7e9cd399a96e8e3ec4281206311fbb3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6def37e404e110d80fa86aeb361c4dbc85a17090",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6f4f3ee1975c8931ed2c57b0e894e40da0a0bb54",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5c7b170ef60f8ca550ca8199bfd1d90f32b5d492",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x99d52a0aa6b2995a5383635d45d85b2da0ffbb62",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa8efa22c40cb8cc6e49de18a3a5735f6cbdc27c1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xc606e2984d6db3d493ca58b197c6f5d0975b4054",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x2a79ab5d87a5c483054029dd52b58f97d0c92ad9",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x33e966bc11f7ba9d9714880175a2ad00b2c8e1f1",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x0d7abad99dbaf5cd4cf08528dc3f33e7017ab786",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x0f68b2a3421a58636c2fc2d2f814baf44c7f3eef",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x959fb68cb83c17a632713964b8a4a4dd7d09c408",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x55a356bf407e87ee0b978855991185a856742514",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xda0f5eb9026e82c65cd99b2cfcb7772652b6d02f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x8c6e869920311185ac39335c7dbb0fd6580b6b59",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfdee1b53e4dc674f59c860cc95087ded6dcdc5c2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb04050edcf1f62c1dc934bb0f4714ca000d69382",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7f2c9763178f3ba03bdd23c6b26119e010931ff6",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xffffac8b22e36ac43621ddc61915ae416bf2db86",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x3f3ad16ea8d70aa0d1f012b65e2f6460724bb6db",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb11e04815371b9c41c89700563f375f7820d144d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x9f5d3ae6025ba135cf6dc16aee0f4ceda5eca3b5",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x98e1baca26353c374c69e6f7214f953993285e5a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x964c772f4176642512725de46025645d896696cb",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4115f545cf49486a133ef4924b9bdebbd04732bf",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x054abc90eee40c1e34f7ed93bab7558606bb325d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x7546332eac80f596a8da309509929a3d83a42988",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x723f66dbcaa4feb8401fce5482fa3cf908c3f9bf",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4ce8267c51ed2f44503e2bbfb1af5582c3b3b604",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x05f2fa0fb1eefa3b272ca06b617dab0b26f168ee",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x60b98e4b85c7fb29b65dab99201b3701f68cad46",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xdf2eb34260fb542ce711d12552c0a591bce769f2",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x33864ce2028704625b9233d394fd38a296e2e1c3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xdca4543860fd661d2f581d1d396cc39ed9d701a4",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xb9c56aad10a9e61666eba018b8ed7b8228ba5b97",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6cbc4df6eb5f0b3fea4eed0944779de2d777c428",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xfb82ff330e72a152f57ddf96d73d7536d0b28144",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x17d6e577d69d77127ff16f9345c1739bf35c922a",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x764b25f1f31acba67789a1e7f84182b66ae57c26",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x91c9c31387cdcf33f752c5d216b6b55643fb9e70",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xff0b9bf2f125848484bc47febd6655a573364e77",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x6767feecf0fe65209170a3741484f4a71ac2d370",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xba03dbb85a0ea05e807df2b40311396a966b472c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x1ee20914d3ee5d3dd2d95d734be79e978c7bfd9e",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xe868bfd8b209256fee22208b72d1e678d8327e8c",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x5474d4de11e60bfc843404dc1b5dc1aef7776dda",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x664086ff142c0599d4cf0c9f1fa5ea9d4491f9a9",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x048a8e9a72624348524239d2c37e88da780b2ce3",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xce298114b82e0e7a90efc291f4e7108896c24183",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x4f7734e362e6703e4ca3d2d7435a0936188d785f",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0x607740e1328d290acd3ef17f94738549a6df388b",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xa0462ff16edcd8700fafea9a4b9f04defc66f5b4",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xab21d218f06ed246976bf76baa4258e4cbf5610d",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd47003f00d8dbec9479839e14ae6a58a510ae3cc",
+          "implementation": "vault-community-logic"
+        },
+        {
+          "address": "0xd81cacab2e596f1c1038574da9bdc147be6b4533",
+          "implementation": "vault-community-logic"
+        }
+      ]
+    },
+    {
+      "key": "vault-operator-logic",
+      "address": "0xaabc1c74639b2479e79603ca43f0298e7aabd392",
+      "role": "implementation",
+      "storage": "vault-operator-proxy",
+      "compilationTarget": "contracts/linkStaking/OperatorVault.sol:OperatorVault"
+    },
+    {
+      "key": "vault-community-logic",
+      "address": "0x94277a23095b27041bef93eaf9df81e8d733791a",
+      "role": "implementation",
+      "storage": "vault-community-v1",
+      "compilationTarget": "contracts/linkStaking/CommunityVault.sol:CommunityVault"
+    }
+  ],
+  "limitations": [
+    "Scope is the named code targets and their imported ABIs, not every deployment in this protocol family.",
+    "Compiler AST edges are static possibilities. Conditional branches, interface targets and inline assembly do not prove execution.",
+    "Source-registry identity and pinned runtime observations are not an independently reproduced audited build or released POA coverage.",
+    "Public/external ABI entries may require roles, ownership, callbacks or particular contract state; no transaction is submitted here.",
+    "Report-derived scope remains candidate evidence. Missing firm authentication, build linkage, exclusions and dependency applicability are not bypassed.",
+    "Ethereum staking pools, derivative index funds and strategies represented by the listed deployments. Remaining addresses and unverified implementations are tracked in the deployment census.",
+    "The Coinbase and Frax LSD Index adapters reproduce the public stake.link source at the deployment revision with Solidity 0.8.15. The detailed receipt records verification of each compiler-declared immutable.",
+    "LINK staking scope. The vault inventory and in-protocol dependencies require reconciliation.",
+    "Four vault proxy classes and two shared implementation contracts.",
+    "432 vaults enumerated from getVaults() on both Strategy controllers. Four proxy classes account for distinct runtimes, while three community classes share one implementation."
+  ]
+}
