@@ -1,0 +1,154 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "full-versions-2026-12-17-cap-token",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/cap-labs-dev/cap-audits/996b94bd3cee2096b284cc49d8be9c20475a76b5/2026-03-24-Octane.pdf",
+      "publisher": "cap-labs-dev",
+      "fetchedAt": "2026-12-17T12:20:24Z",
+      "contentSha256": "afdb33bd6b04c71f2b051848bca0764015094983b4cc51f2c0ea72dfea684f1e",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/cap-labs-dev/cap-audits/996b94bd3cee2096b284cc49d8be9c20475a76b5/2026-03-24-Octane.pdf"
+    },
+    "report": {
+      "title": "Cap Token Review",
+      "firmName": "Octane Security",
+      "publishedAt": null,
+      "reportUri": "https://raw.githubusercontent.com/cap-labs-dev/cap-audits/996b94bd3cee2096b284cc49d8be9c20475a76b5/2026-03-24-Octane.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/cap-labs-dev/cap-contracts",
+      "reviewedCommit": "0b6701365eb7d589cf3fc9083a2ab742c6cd500a",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "review-0b670136",
+        "kind": "reviewed_revision",
+        "target": "0b6701365eb7d589cf3fc9083a2ab742c6cd500a",
+        "statement": "The report states this review revision.",
+        "sourceLocation": {
+          "documentSha256": "afdb33bd6b04c71f2b051848bca0764015094983b4cc51f2c0ea72dfea684f1e",
+          "locator": "page:1;section:Scope",
+          "page": 1,
+          "quote": "0b6701365eb7d589cf3fc9083a2ab742c6cd500a",
+          "quoteSha256": "deb9a5a7fa4d6bef49f7de63151911f7e475d3e05b6a83122a7cb1ce7ee9e8a8"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "The review reference is not a deployment attestation."
+      },
+      {
+        "claimId": "scope-Token",
+        "kind": "included_contract",
+        "target": "Token.sol:Token",
+        "statement": "The report scope names this source file.",
+        "sourceLocation": {
+          "documentSha256": "afdb33bd6b04c71f2b051848bca0764015094983b4cc51f2c0ea72dfea684f1e",
+          "locator": "page:1;section:Scope",
+          "page": 1,
+          "quote": "Token.sol",
+          "quoteSha256": "874ed39e341feb98c21950fcb713ed1a50759cf8965b6393ddfc381e30285433"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ]
+  },
+  "draft": false
+}

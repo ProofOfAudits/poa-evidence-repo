@@ -24,15 +24,23 @@ const manifest = await read('manifest.json');
 for (const [file, expected] of Object.entries(manifest.files)) assert.equal(digest(await readFile(path.join(dir, file))), expected, file);
 const index = await read('index.json');
 assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
-assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['aave', 'aavev2', 'aavev4', 'acrossv3', 'alchemixv2', 'angletransmuter', 'aqua', 'arbitrum-bridge', 'balancer', 'balancerv3', 'base-bridge', 'calibur', 'circle-cctp-v2', 'compound', 'compoundv2', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'origin', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'seaport-v16', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stargate-v2', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'veda', 'wbeth', 'zerox-exchange-proxy']);
+assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'alchemixv2', 'angletransmuter', 'aqua', 'arbitrum-bridge', 'axelar-gas-service', 'balancer', 'balancerv3', 'base-bridge', 'calibur', 'cap-stcusd', 'cap-token', 'cian-yield-layer', 'circle-cctp-v2', 'compound', 'compoundv2', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'seaport-v16', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'veda', 'vesper-vausdc', 'wbeth', 'zerox-exchange-proxy']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
-// Pinned reads: the base file, then extension files (pinned-state-<id>-<date>.json) whose base is the same block.
+// A protocol can opt into a newer block through a dedicated two-provider capture.
+const protocolSnapshots = new Map(Object.entries(manifest.protocolSnapshots ?? {}));
+const snapshotOwners = new Map();
+for (const [protocol, file] of protocolSnapshots) {
+  assert.ok(index.protocols.some((p) => p.id === protocol), `${protocol}: unknown protocol snapshot`);
+  assert.ok(typeof file === 'string' && file.startsWith(`pinned-state-${protocol}-`) && /^pinned-state-[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.json$/.test(file), `${protocol}: invalid protocol snapshot file`);
+  assert.ok(manifest.files[file] && !snapshotOwners.has(file), `${protocol}: missing or duplicate protocol snapshot file`);
+  snapshotOwners.set(file, protocol);
+}
 const pinnedSets = [{ file: 'pinned-state.json', labels: pinned.labels, request: pinned.request, rpc: responses(pinned) }];
 for (const file of (await readdir(dir)).filter((f) => /^pinned-state-.+\.json$/.test(f)).sort()) {
   const ext = await read(file);
   assert.ok(manifest.files[file], `${file}: pinned-state extension is not in the manifest`);
-  assert.equal(ext.base?.blockHash, manifest.snapshotHash, `${file}: base block hash differs from the manifest snapshot`);
+  if (!snapshotOwners.has(file)) assert.equal(ext.base?.blockHash, manifest.snapshotHash, `${file}: base block hash differs from the manifest snapshot`);
   const rpc = responses(ext);
   // Two providers or nothing: every primary response needs a cross-check response from the second endpoint.
   assert.ok(Array.isArray(ext.crossCheckResponse) && ext.crossCheckResponse.length > 0, `${file}: pinned-state extension has no cross-check response`);
@@ -42,13 +50,30 @@ for (const file of (await readdir(dir)).filter((f) => /^pinned-state-.+\.json$/.
     assert.ok(rpc.has(cross.id), `${file}: cross-check response ${cross.id} has no primary response`);
     assert.deepEqual(cross.result, rpc.get(cross.id).result, `${file}: request ${cross.id} differs between ${ext.endpoint} and ${ext.crossCheckEndpoint}`);
   }
-  pinnedSets.push({ file, labels: ext.labels, request: ext.request, rpc, endpoint: ext.endpoint, crossCheckEndpoint: ext.crossCheckEndpoint, cross: new Map(ext.crossCheckResponse.map((r) => [r.id, r])) });
+  if (snapshotOwners.has(file)) {
+    assert.ok(/^0x[0-9a-f]+$/.test(ext.base?.block) && /^0x[0-9a-f]{64}$/.test(ext.base?.blockHash), `${file}: invalid block metadata`);
+    assert.ok(BigInt(ext.base.block) > BigInt(manifest.snapshotBlock), `${file}: protocol snapshot must be newer than the default snapshot`);
+    assert.ok(ext.endpoint && ext.crossCheckEndpoint && ext.endpoint !== ext.crossCheckEndpoint, `${file}: distinct providers required`);
+    const block = ext.request.find((r) => r.method === 'eth_getBlockByNumber');
+    assert.deepEqual(block?.params, [ext.base.block, false], `${file}: request must identify the protocol snapshot block`);
+    assert.equal(rpc.get(block.id)?.result?.hash, ext.base.blockHash, `${file}: recorded block hash differs from provider result`);
+    assert.equal(rpc.get(block.id)?.result?.number, ext.base.block, `${file}: recorded block number differs from provider result`);
+    const chain = ext.request.find((r) => r.method === 'eth_chainId');
+    assert.equal(rpc.get(chain?.id)?.result, '0x1', `${file}: snapshot must use Ethereum mainnet`);
+    for (const request of ext.request) {
+      assert.notEqual(rpc.get(request.id)?.result, undefined, `${file}: request ${request.id} has no result`);
+      const at = { eth_getCode: 1, eth_getStorageAt: 2, eth_call: 1 }[request.method];
+      if (at !== undefined) assert.equal(request.params[at], ext.base.block, `${file}: request ${request.id} uses another block`);
+    }
+  }
+  pinnedSets.push({ file, block: ext.base?.block, blockHash: ext.base?.blockHash, labels: ext.labels, request: ext.request, rpc, endpoint: ext.endpoint, crossCheckEndpoint: ext.crossCheckEndpoint, cross: new Map(ext.crossCheckResponse.map((r) => [r.id, r])) });
 }
 /** The pinned response of the first label (base, then extensions) that matches, or null. */
-const pinnedRead = (match) => {
-  for (const set of pinnedSets) {
+const basePinnedSets = pinnedSets.filter((set) => !snapshotOwners.has(set.file));
+const readPinned = (sets, match) => {
+  for (const set of sets) {
     const i = set.labels.findIndex(match);
-    if (i >= 0) return { label: set.labels[i], response: set.rpc.get(set.request?.[i]?.id ?? i) ?? null };
+    if (i >= 0) return { label: set.labels[i], request: set.request?.[i], response: set.rpc.get(set.request?.[i]?.id ?? i) ?? null };
   }
   return null;
 };
@@ -57,7 +82,6 @@ const externalCalls = JSON.parse(await readFile(path.join(evidenceRoot, 'supplem
 const word = (hex) => '0x' + String(hex).slice(-40).toLowerCase();
 const EIP1967_IMPLEMENTATION_SLOT = '0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc';
 const EIP1967_BEACON_SLOT = '0xa3f0ad74e5423aebfd80d3ef4346578335a9a72aeaee59ff6cb3582b35133d50';
-const snapshotBlock = Number(BigInt(manifest.snapshotBlock));
 let functions = 0; let nodes = 0; let bindings = 0;
 for (const protocol of index.protocols) {
   const catalog = await read(path.basename(protocol.dataUrl));
@@ -65,9 +89,18 @@ for (const protocol of index.protocols) {
   assert.equal(protocol.primaryRuntimeHash, catalog.contracts[0].runtimeHash);
   assert.equal(digest(JSON.stringify({ ...catalog, buildId: '' })), catalog.buildId, 'Snapshot content drifted');
   assert.equal(catalog.functions.length, protocol.functionCount); assert.equal(catalog.contracts.length, protocol.contractCount);
-  assert.equal(catalog.snapshotHash, manifest.snapshotHash); assert.ok(catalog.version && catalog.buildId.length === 64);
+  const snapshotFile = protocolSnapshots.get(catalog.id);
+  const snapshotSet = snapshotFile ? pinnedSets.find((set) => set.file === snapshotFile) : null;
+  if (snapshotFile) assert.ok(snapshotSet, `${catalog.id}: protocol snapshot capture missing`);
+  const sets = snapshotSet ? [snapshotSet] : basePinnedSets;
+  const block = snapshotSet?.block ?? manifest.snapshotBlock;
+  const blockHash = snapshotSet?.blockHash ?? manifest.snapshotHash;
+  const snapshotBlock = Number(BigInt(block));
+  const pinnedRead = (match) => readPinned(sets, match);
+  assert.equal(catalog.snapshotHash, blockHash); assert.ok(catalog.version && catalog.buildId.length === 64);
+  assert.equal(catalog.snapshotBlock, snapshotBlock, `${catalog.id}: catalog block differs from the pinned snapshot`);
   assert.equal(new Set(catalog.functions.map((f) => f.id)).size, catalog.functions.length, 'Duplicate callable ID');
-  const cloneReads = eip1167Reads(pinnedSets, catalog.id, manifest.snapshotBlock);
+  const cloneReads = eip1167Reads(sets, catalog.id, block);
   const clones = catalog.contracts.filter((c) => c.routing?.kind === 'eip1167-proxy');
   const contractsById = new Map(catalog.contracts.map((c) => [c.id, c]));
   const functionsById = new Map(catalog.functions.map((f) => [f.id, f]));
@@ -103,7 +136,7 @@ for (const protocol of index.protocols) {
   for (const contract of catalog.contracts.filter((c) => c.eip1167Instances)) {
     const { file, count, members } = contract.eip1167Instances;
     assert.ok(manifest.files[file] && /^pinned-state-.+\.json$/.test(file), `${contract.id}: clone instance file ${file} is not a pinned-state extension in the manifest`);
-    const set = pinnedSets.find((s) => s.file === file);
+    const set = sets.find((s) => s.file === file);
     assert.ok(set.endpoint && set.crossCheckEndpoint && set.endpoint !== set.crossCheckEndpoint, `${contract.id}: clone instances need two distinct providers`);
     assert.equal(members.length, count, `${contract.id}: clone instance count`);
     assert.ok(contract.routing?.kind === 'direct' && contract.storageAddress === contract.address, `${contract.id}: clone instances belong to a direct template contract`);
@@ -113,7 +146,7 @@ for (const protocol of index.protocols) {
       const i = set.labels.findIndex((l) => l.kind === 'eip1167-instance' && l.protocol === catalog.id && l.address === m.address);
       assert.ok(i >= 0, `${contract.id}: clone ${m.address} has no capture in ${file}`);
       const request = set.request[i];
-      assert.equal(request.method, 'eth_getCode'); assert.deepEqual(request.params, [m.address, manifest.snapshotBlock], `${m.address}: clone capture address or block`);
+      assert.equal(request.method, 'eth_getCode'); assert.deepEqual(request.params, [m.address, block], `${m.address}: clone capture address or block`);
       const code = set.rpc.get(request.id)?.result;
       assert.equal(set.cross.get(request.id)?.result, code, `${m.address}: clone runtime differs between providers`);
       assert.equal(eip1167Target(code), contract.address, `${m.address}: clone runtime does not name ${contract.id}`);
@@ -126,6 +159,13 @@ for (const protocol of index.protocols) {
     assert.equal(source.runtimeObservedAtBlock, true, `${contract.id}: runtime not observed at pinned block`);
     const code = pinnedRead((l) => l.kind === 'runtime' && l.address.toLowerCase() === contract.address);
     const clone = contract.routing?.kind === 'eip1167-proxy';
+    if (snapshotSet && !clone) {
+      assert.equal(source.snapshotBlock, snapshotBlock, `${contract.id}: source bundle block differs from the protocol snapshot`);
+      assert.equal(source.snapshotHash, blockHash, `${contract.id}: source bundle block hash differs from the protocol snapshot`);
+      assert.equal(code?.request?.method, 'eth_getCode', `${contract.id}: missing runtime request at the protocol snapshot`);
+      assert.deepEqual([code.request.params[0].toLowerCase(), code.request.params[1]], [contract.address, block], `${contract.id}: runtime request address or block differs`);
+      assert.deepEqual(contract.onchain?.reads.map((read) => read.endpoint).sort(), [snapshotSet.endpoint, snapshotSet.crossCheckEndpoint].sort(), `${contract.id}: runtime evidence uses different providers`);
+    }
     if (clone) {
       const { address, id, routing } = contract;
       const captured = cloneReads.get(address);
@@ -180,7 +220,7 @@ for (const protocol of index.protocols) {
     }
     if (contract.onchain) {
       assert.equal(contract.onchain.block, snapshotBlock, `${contract.id}: onchain block ${contract.onchain.block} is not the pinned block ${snapshotBlock}`);
-      assert.equal(String(contract.onchain.blockHash).toLowerCase(), manifest.snapshotHash.toLowerCase(), `${contract.id}: onchain block hash differs from the manifest snapshot`);
+      assert.equal(String(contract.onchain.blockHash).toLowerCase(), blockHash.toLowerCase(), `${contract.id}: onchain block hash differs from the manifest snapshot`);
       assert.ok(contract.onchain.reads.length > 0, `${contract.id}: onchain has no reads`);
       assert.equal(contract.onchain.runtimeHash, contract.runtimeHash, `${contract.id}: onchain runtime hash differs`);
       for (const r of contract.onchain.reads) assert.equal(r.runtimeHash, contract.runtimeHash, `${contract.id}: runtime hash read from ${r.endpoint} differs`);
@@ -259,7 +299,7 @@ for (const protocol of index.protocols) {
         const extRpc = responses(ext);
         const at = (kind, address) => { const i = ext.labels.findIndex((l) => l.kind === kind && l.enumeration === counted.enumeration && l.address === address); return i >= 0 ? extRpc.get(ext.request[i].id)?.result : undefined; };
         // Member runtimes (exact, or outside the sample's immutable ranges; stored code or its keccak256): verifyEnumeration.
-        await verifyEnumeration(contract, r.instances, {});
+        await verifyEnumeration(contract, r.instances, {}, pinnedRead);
         const byImplementation = {};
         for (const [address, , , implementation] of counted.members) {
           assert.equal(word(at('instance-implementation', address)), implementation, `${contract.id}: member ${address} implementation slot differs`);
@@ -313,9 +353,9 @@ for (const protocol of index.protocols) {
         for (const x of reads) assert.equal(word(x.value), expected, `${contract.id}: ${kind} read from ${x.endpoint} differs`);
         assert.equal(word(pinnedRead((l) => l.kind === kind && l.address.toLowerCase() === contract.address)?.response?.result), expected, `${contract.id}: pinned ${kind} read differs from the routing`);
       }
-      await verifyEnumeration(contract, r.instances, { beacon: r.beacon.address, implementation: null });
+      await verifyEnumeration(contract, r.instances, { beacon: r.beacon.address, implementation: null }, pinnedRead);
     }
-    if (contract.routing?.kind === 'instance-class' && !contract.routing.factory) await verifyEnumeration(contract, contract.routing.instances, { beacon: null, implementation: '0x0000000000000000000000000000000000000000' });
+    if (contract.routing?.kind === 'instance-class' && !contract.routing.factory) await verifyEnumeration(contract, contract.routing.instances, { beacon: null, implementation: '0x0000000000000000000000000000000000000000' }, pinnedRead);
     if (contract.addressRead) {
       assert.ok(new Set(contract.addressRead.reads.map((x) => x.endpoint)).size >= 2, `${contract.id}: addressRead from fewer than two endpoints`);
       for (const x of contract.addressRead.reads) assert.equal(word(x.value), contract.address, `${contract.id}: ${contract.addressRead.method} read from ${x.endpoint} does not name this contract`);
@@ -376,7 +416,38 @@ for (const protocol of index.protocols) {
         assert.equal(word(query.response.result), contract.address, `${f.signature}: wrong active facet`);
       }
     }
-    if (!['selector-routed facet', 'extension delegate'].includes(contract.role)) assert.equal(actual.length, declared.length, `${contract.id}: callable ABI inventory incomplete`);
+    if (contract.role === 'extension delegate') {
+      const config = JSON.parse(await readFile(path.join(frontend, `scripts/catalog-sources/${catalog.id}.json`), 'utf8'));
+      const entry = config.contracts.find((candidate) => candidate.key === contract.id);
+      if (entry?.routedBy?.kind === 'fallback-delegate') {
+        const routes = [entry.addressRead, ...(config.extraReads ?? []).filter((route) => route.kind === 'call' && route.expectKey === contract.id && route.method === entry.addressRead.method)];
+        assert.equal(routes[0].contract, entry.routedBy.contract, `${contract.id}: configured routing proxy differs`);
+        const expected = new Set();
+        for (const route of routes) {
+          const proxy = catalog.contracts.find((candidate) => candidate.id === route.contract);
+          const implementation = catalog.contracts.find((candidate) => candidate.id === route.abiKey);
+          assert.equal(proxy.routing?.implementation?.contractId, implementation.id, `${proxy.id}: fallback router implementation differs`);
+          const proxySource = await read(proxy.sourceUri.replace('/evidence/catalog/', ''));
+          const implementationSource = await read(implementation.sourceUri.replace('/evidence/catalog/', ''));
+          assert.ok(implementationSource.abi.some((fragment) => fragment.type === 'fallback'), `${implementation.id}: missing fallback`);
+          const getter = new Interface(implementationSource.abi).encodeFunctionData(route.method);
+          const query = pinnedRead((label) => label.contract === proxy.id && label.method === route.method
+            && ((label.kind === 'address-read' && label.key === contract.id) || (label.kind === 'call' && label.expectKey === contract.id)));
+          assert.equal(query?.request?.method, 'eth_call', `${proxy.id}: missing pinned fallback target call`);
+          assert.equal(query.request.params[0].to.toLowerCase(), proxy.address);
+          assert.equal(query.request.params[0].data, getter);
+          assert.equal(word(query.response?.result), contract.address, `${proxy.id}: wrong pinned fallback target`);
+          const handled = new Set([...proxySource.abi, ...implementationSource.abi].filter((fragment) => fragment.type === 'function').map((fragment) => FunctionFragment.from(fragment).selector));
+          for (const fragment of declared.filter((item) => item.type === 'function')) {
+            const selector = FunctionFragment.from(fragment).selector;
+            if (!handled.has(selector)) expected.add(selector);
+          }
+        }
+        assert.deepEqual(new Set(actual.map((fn) => fn.selector)), expected, `${contract.id}: incomplete fallback ABI inventory`);
+      }
+    } else if (contract.role !== 'selector-routed facet') {
+      assert.equal(actual.length, declared.length, `${contract.id}: callable ABI inventory incomplete`);
+    }
   }
   if (['lido', 'eigenlayer'].includes(catalog.id)) {
     // A read labelled with its target contract (`to`, newer captures) is decoded with its own ABI (`abiKey`) and checked
@@ -391,7 +462,7 @@ for (const protocol of index.protocols) {
   }
   // PoolAddressesProvider getters and reserve-token implementation slots (Aave, and the Aave V3 fork Spark) name the
   // catalog contracts. An extension's reads belong to the protocol it is named for (pinned-state-<id>-<date>.json).
-  for (const set of pinnedSets.filter((s) => s.file.startsWith(`pinned-state-${catalog.id}-`))) for (const [i, label] of set.labels.entries()) {
+  for (const set of sets.filter((s) => s.file.startsWith(`pinned-state-${catalog.id}-`))) for (const [i, label] of set.labels.entries()) {
     if (!['aave-address', 'reserve-token-implementation'].includes(label.kind)) continue;
     const expected = catalog.contracts.find((c) => c.id === label.expectKey);
     const result = set.rpc.get(set.request?.[i]?.id ?? i)?.result;
@@ -499,7 +570,7 @@ for (const protocol of index.protocols) {
  * every member has its pinned runtime and slot reads, and each member's runtime matches the class sample (exactly, or
  * outside the sample's immutable ranges: the sample's masked hash is recomputed from its pinned runtime).
  */
-async function verifyEnumeration(contract, instances, expect) {
+async function verifyEnumeration(contract, instances, expect, pinnedRead) {
   assert.equal(instances?.method, 'enumeration', `${contract.id}: no enumeration`);
   assert.ok(manifest.files[instances.file], `${contract.id}: instance count file ${instances.file} is not in the manifest`);
   const ext = await read(instances.file);
