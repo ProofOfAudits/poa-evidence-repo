@@ -33,7 +33,7 @@ The baseline is [PR #52](https://github.com/ProofOfAudits/poa-evidence-repo/pull
 ## Review results
 
 - **cbETH.** An independent reviewer confirmed the two active helper contracts. The [OpenZeppelin scope record](../../../data/drafts/96-100/review/cbeth-scope.json) maps 28 callable entries to files from the private Coinbase review. The review commit is unavailable from the cited repository. The inherited Centre token and proxy remain a separate scope question.
-- **stake.link.** The [vault reads](../../../data/drafts/96-100/discovery/stake-link-vault-runtime-and-slots.json) divide 15 operator vaults and 417 community vaults into four proxy bytecode groups. Sourcify now provides a match for the 170-deployment group. Blockscout provides partial verification for the 177-deployment group, which still needs a full match under the collector rule. The draft also records 26 reviewed-file comparisons from the published reports, with differential-scope checks still open.
+- **stake.link.** The [vault reads](../../../data/drafts/96-100/discovery/stake-link-vault-runtime-and-slots.json) divide 15 operator vaults and 417 community vaults into four proxy bytecode groups. Sourcify now provides a match for the 170-deployment group. Sourcify now also verifies the representative for the 177-deployment group. The draft also records 26 reviewed-file comparisons from the published reports, with differential-scope checks still open.
 - **Saturn USDat.** The draft contains the [Adevar evidence](../../../data/drafts/96-100/review/saturn-usdat-source-proofs.json) and [OpenZeppelin file comparisons](../../../data/drafts/96-100/review/saturn-openzeppelin-file-comparisons.json), including checks for substantive changes in differential scope.
 - **Circle Gateway.** The draft records the [56 byte-for-byte callable matches](../../../data/drafts/96-100/review/circle-gateway-source-proofs.json) and comparisons across the three revisions on page 5 for Wallet and Burns. GenericExecutor's CCTP v3 transport is a separate dependency. A later report is needed to resolve the executor and deposit handler's native files.
 - **Flux.** The [Code4rena file comparisons](../../../data/drafts/96-100/review/flux-linked-file-comparisons.json) cover 594 callable rows directly named by report source links. Of these, 565 match under the repository's source normalizer, 11 differ only by imports, and 18 differ in code. These are comparison results pending audit-status checks and completion of the remaining file scope.
@@ -50,8 +50,7 @@ and defining Solidity files match. The [overlap receipt](overlap-with-54.json) p
 compared hashes. The 111 shared rows belong in one stake.link catalog build. The other 365 stake.link draft rows,
 including those that call vault code, remain subject to deployment and status verification.
 
-The release still needs a qualifying verification for the 177-vault group, incorporation of the vault classes, the
-full four-status export, and integration of the pending base stack. The PR remains in draft pending those checks.
+The release still needs the full four-status export and integration of the pending base stack.
 
 
 ### Vault source rerun
@@ -64,5 +63,19 @@ The [source and compiler receipts](../../../data/drafts/96-100/discovery/stake-l
 preserve one representative of each group. The checksum-verified Solidity 0.8.15 build reproduced each ABI and
 all executable runtime bytes. The compiler metadata differs in both cases. Each representative’s captured
 runtime matches both providers’ full runtime bytes for every vault in its group. The 170-vault group meets the
-Sourcify evidence criterion and is ready for catalog integration. The 177-vault group still needs the collector’s
-full Blockscout verification or a Sourcify match.
+Sourcify evidence criterion and is ready for catalog integration. A subsequent Sourcify verification confirmed the 177-vault representative, as recorded below.
+
+### Reconciled catalog candidate
+
+The [integration artifact](../../../data/drafts/96-100/integration/summary.json) is based on PR #54 at
+`1fdf2d67`. The stake.link candidate retains all four of its existing contract entries, 111 callable entries, and
+250 source nodes verbatim. It adds 365 other callable entries and 71 vault entries. The four proxy classes and
+two shared implementations represent 432 pinned vault addresses. The resulting stake.link candidate has 30 contract
+entries and 547 callable entries. Adding the four other protocols would bring that pending base to 104 builds and
+102,535 callable entries.
+
+The [Sourcify verification receipt](../../../data/drafts/96-100/integration/vault-698-sourcify-verification.json)
+confirms the 698-byte representative’s runtime and creation matches. Both providers’ previously pinned full runtime
+bytes agree for all 177 vaults represented by that class. The other three classes also have Sourcify representatives
+with matching full on-chain runtime bytes. The checks distinguish each representative’s verified source from the
+observed bytecode identity of the other class members.
