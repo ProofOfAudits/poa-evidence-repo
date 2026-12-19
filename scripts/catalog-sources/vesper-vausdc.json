@@ -1,0 +1,379 @@
+{
+  "id": "vesper-vausdc",
+  "name": "Vesper \u00b7 Ethereum vaults and strategies",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://github.com/vesperfi/vesper-pools/blob/master/deployments/mainnet/vausdc/VPool_Proxy.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-vesper-vausdc-2026-12-19.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/vesper-vausdc.summary.json",
+  "contracts": [
+    {
+      "key": "vesper-proxy",
+      "address": "0xa8b607aa09b6a2e306f93e74c282fb13f6a80452",
+      "role": "proxy class",
+      "storage": "self",
+      "compilationTarget": "solc_0.7/openzeppelin/proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "vesper-impl",
+      "implementations": [
+        "vesper-impl"
+      ],
+      "sameCode": [
+        {
+          "address": "0x0538c8bac84e95a9df8ac10aad17dbe81b9e36ee",
+          "implementation": "vesper-impl",
+          "name": "vaDAI"
+        },
+        {
+          "address": "0xc14900dfb1aa54e7674e1ecf9ce02b3b35157ba5",
+          "implementation": "vesper-impl",
+          "name": "vaFRAX"
+        },
+        {
+          "address": "0xef4f4604106de23cdadfeae08fcc34602cb475c1",
+          "implementation": "vesper-impl",
+          "name": "vaLINK"
+        },
+        {
+          "address": "0x01e1d41c1159b745298724c5fd3eaff3da1c6efd",
+          "implementation": "vesper-impl",
+          "name": "vaWBTC"
+        }
+      ]
+    },
+    {
+      "key": "vesper-impl",
+      "address": "0x3ceddef5cbe54674fcbe1b4368a68b8d6a20fc46",
+      "role": "implementation",
+      "storage": "vesper-proxy",
+      "compilationTarget": "contracts/pool/VPool.sol:VPool"
+    },
+    {
+      "key": "add-vaeth",
+      "address": "0xd1c117319b3595fbc39b471ab1fd485629eb05f2",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.7/openzeppelin/proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-vaeth-impl"
+    },
+    {
+      "key": "add-vaeth-impl",
+      "address": "0xf296b1113cc49ae4c6890e7b5dd3bed780407487",
+      "role": "implementation",
+      "storage": "add-vaeth",
+      "compilationTarget": "contracts/pool/VETH.sol:VETH"
+    },
+    {
+      "key": "add-vasteth",
+      "address": "0x4dbe3f01abe271d3e65432c74851625a8c30aa7b",
+      "role": "proxy class",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-vasteth-impl",
+      "sameCode": [
+        {
+          "address": "0xdd9f61a85ffe73e41ef889817972f0b0aae6d6dd",
+          "implementation": "add-vasteth-impl",
+          "name": "vaRETH"
+        }
+      ],
+      "implementations": [
+        "add-vasteth-impl"
+      ]
+    },
+    {
+      "key": "add-vasteth-impl",
+      "address": "0xd948ba1b50c474199db204ef128ba413c49fd9b8",
+      "role": "implementation",
+      "storage": "add-vasteth",
+      "compilationTarget": "vesper-pools/contracts/pool/VPool.sol:VPool"
+    },
+    {
+      "key": "more-vesper-vacbeth",
+      "address": "0x650cd45dedb19c33160acc522ad1a82d9701036a",
+      "role": "proxy class",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-vesper-vacbeth-impl",
+      "sameCode": [
+        {
+          "address": "0xca7c607c590ad16007ccbbba9d26f4df656a36c2",
+          "implementation": "more-vesper-vacbeth-impl",
+          "name": "vamsETH"
+        },
+        {
+          "address": "0x4c73f025a1947ec770327b9956fc61f535f72c22",
+          "implementation": "more-vesper-vacbeth-impl",
+          "name": "vamsUSD"
+        }
+      ],
+      "implementations": [
+        "more-vesper-vacbeth-impl"
+      ]
+    },
+    {
+      "key": "more-vesper-vacbeth-impl",
+      "address": "0x91f92f75e547db066c39dea4d4a8b45f4b8ede4a",
+      "role": "implementation",
+      "compilationTarget": "vesper-pools/contracts/pool/VPool.sol:VPool",
+      "storage": "more-vesper-vacbeth"
+    },
+    {
+      "key": "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af-impl",
+      "address": "0x2fd96d3c7e71557f4b72573eb144c232aba6df82",
+      "role": "implementation",
+      "compilationTarget": "contracts/strategies/aave/v3/AaveV3VesperBorrow.sol:AaveV3VesperBorrow",
+      "storage": "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af"
+    },
+    {
+      "key": "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af",
+      "address": "0xe6d6af5993b0011688971c7e3fad6a45da71dd81",
+      "role": "proxy class",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af-impl",
+      "implementations": [
+        "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af-impl",
+        "fp-vesper-vausdc-yearn-v3-dai-f2ce61-impl",
+        "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2-impl",
+        "fp-vesper-vausdc-fraxlend-sfrxeth-frax-567978-impl",
+        "fp-current-vesper-d8ae0756",
+        "fp-vesper-vausdc-aavev3-vesper-borrow-steth-weth-4a9de7-impl",
+        "fp-vesper-vausdc-cap-wsteth-023dcf-impl",
+        "fp-vesper-vausdc-compoundv3-usdc-ee2b64-impl"
+      ],
+      "sameCode": [
+        {
+          "address": "0xf2ce6126a45997dc9d281a1763e7b6fb1ef1517b",
+          "implementation": "fp-vesper-vausdc-yearn-v3-dai-f2ce61-impl",
+          "name": "Yearn_V3_DAI"
+        },
+        {
+          "address": "0x91f7e2021b4220ab9e9f48cc9297db8632956a23",
+          "implementation": "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2-impl",
+          "name": "Morpho_IndexCoopHyETH_WETH"
+        },
+        {
+          "address": "0x56797811d35af8d49e9d2a68b6e162c48b80fe8b",
+          "implementation": "fp-vesper-vausdc-fraxlend-sfrxeth-frax-567978-impl",
+          "name": "Fraxlend_sfrxETH_FRAX"
+        },
+        {
+          "address": "0xeb7cc55424250f1108fcd623b0a551d682d1cf28",
+          "implementation": "fp-current-vesper-d8ae0756",
+          "name": "Morpho_Metronome_msETH"
+        },
+        {
+          "address": "0x351567b6f2ee293c0f724a657f7d59f61361e8b0",
+          "implementation": "fp-current-vesper-d8ae0756",
+          "name": "Morpho_Metronome_msUSD"
+        },
+        {
+          "address": "0x4a9de7de834723723b041d230d9046e952f3ed35",
+          "implementation": "fp-vesper-vausdc-aavev3-vesper-borrow-steth-weth-4a9de7-impl",
+          "name": "AaveV3_Vesper_Borrow_stETH_WETH"
+        },
+        {
+          "address": "0x023dcf516c349b615120ee731add909645ec35fb",
+          "implementation": "fp-vesper-vausdc-cap-wsteth-023dcf-impl",
+          "name": "Cap_wstETH"
+        },
+        {
+          "address": "0x640f7c690cbed1f692728dce99ffb9d59bbcba51",
+          "implementation": "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af-impl",
+          "name": "AaveV3_Vesper_Borrow_WBTC_WETH"
+        },
+        {
+          "address": "0xee2b64d950f38a338129196a4be4dfd359ccdc69",
+          "implementation": "fp-vesper-vausdc-compoundv3-usdc-ee2b64-impl",
+          "name": "CompoundV3_USDC"
+        }
+      ]
+    },
+    {
+      "key": "fp-vesper-vausdc-yearn-v3-dai-f2ce61-impl",
+      "address": "0xcf3a09db922e327ed779c5a89951bfc8061cf452",
+      "role": "implementation",
+      "compilationTarget": "contracts/strategies/yearn/YearnV3.sol:YearnV3",
+      "storage": "fp-vesper-vausdc-yearn-v3-dai-f2ce61"
+    },
+    {
+      "key": "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2-impl",
+      "address": "0x8e5640755ba1a4cb47be7df0dbf2b20c116bcb79",
+      "role": "implementation",
+      "compilationTarget": "contracts/strategies/ERC4626Vault.sol:ERC4626Vault",
+      "storage": "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2"
+    },
+    {
+      "key": "fp-vesper-vausdc-convex-ynethx-weth-5e46de-impl",
+      "address": "0x5bca686e05c6b737d6e860eb2f144bda2ae4cc24",
+      "role": "implementation",
+      "compilationTarget": "contracts/strategies/convex/Convex.sol:Convex",
+      "storage": "fp-vesper-vausdc-convex-ynethx-weth-5e46de"
+    },
+    {
+      "key": "fp-vesper-vausdc-convex-ynethx-weth-5e46de",
+      "address": "0x5e46dee85572f482ca5185bd2e8ffb1f25871594",
+      "role": "proxy class",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-vesper-vausdc-convex-ynethx-weth-5e46de-impl",
+      "implementations": [
+        "fp-vesper-vausdc-convex-ynethx-weth-5e46de-impl",
+        "fp-vesper-vausdc-vesper2-eth-305472-impl",
+        "fp-current-vesper-47bcee06",
+        "fp-current-vesper-d6c429ad"
+      ],
+      "sameCode": [
+        {
+          "address": "0x3054727808624f279bc4a60584ed6f0e80f8baaa",
+          "implementation": "fp-vesper-vausdc-vesper2-eth-305472-impl",
+          "name": "Vesper2_ETH"
+        },
+        {
+          "address": "0xa09d7c6959e1f0ef0ff3c1d6b6a41a22b1381765",
+          "implementation": "fp-current-vesper-47bcee06",
+          "name": "Morpho_Metronome_msETH_V2"
+        },
+        {
+          "address": "0x4cfd96a024fbf0320b692c089fccf834714ec25f",
+          "implementation": "fp-current-vesper-d6c429ad",
+          "name": "StakeDao_WETH_msETH"
+        },
+        {
+          "address": "0x205902f2747a14c77e54c1f8268a36f831f6d84d",
+          "implementation": "fp-current-vesper-47bcee06",
+          "name": "MorphoV2_Metronome_msUSD"
+        },
+        {
+          "address": "0x603921f83443dff470410eca896c43626debc090",
+          "implementation": "fp-current-vesper-d6c429ad",
+          "name": "StakeDao_frxUSD_msUSD"
+        },
+        {
+          "address": "0x09d839f715681ba49aa20b956fb21f1b687e2a9b",
+          "implementation": "fp-vesper-vausdc-vesper2-eth-305472-impl",
+          "name": "Vesper2_USDC"
+        }
+      ]
+    },
+    {
+      "key": "fp-vesper-vausdc-vesper2-eth-305472-impl",
+      "address": "0x0307496bb7e3b45d24f68244cbde091f37323d37",
+      "role": "implementation",
+      "compilationTarget": "contracts/strategies/vesper2/Vesper2.sol:Vesper2",
+      "storage": "fp-vesper-vausdc-vesper2-eth-305472"
+    },
+    {
+      "key": "fp-vesper-vausdc-fraxlend-sfrxeth-frax-567978-impl",
+      "address": "0x2b462df85be500b69062a60b54c29b6e936ab692",
+      "role": "implementation",
+      "compilationTarget": "contracts/strategies/fraxlend/v3/FraxlendV3.sol:FraxlendV3",
+      "storage": "fp-vesper-vausdc-fraxlend-sfrxeth-frax-567978"
+    },
+    {
+      "key": "fp-vesper-vausdc-morpho-metronome-mseth-eb7cc5-impl",
+      "address": "0xada1165650ce6eb96b563d93841762a63d9bd9d5",
+      "role": "direct contract",
+      "compilationTarget": "contracts/strategies/morpho/MorphoVault.sol:MorphoVault",
+      "storage": "self",
+      "deploymentNote": "Previous implementation of two strategies. The earlier proxy routes are available in the superseded build."
+    },
+    {
+      "key": "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl",
+      "address": "0x3ec30edeb6c3e2adc85d6837a2fb1855abf82674",
+      "role": "direct contract",
+      "compilationTarget": "contracts/strategies/morpho/MorphoVaultV2.sol:MorphoVaultV2",
+      "storage": "self",
+      "deploymentNote": "Previous implementation of two strategies. The earlier proxy routes are available in the superseded build."
+    },
+    {
+      "key": "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl",
+      "address": "0xc1f7cb72b274c28e1ac0caca291162921d541daf",
+      "role": "direct contract",
+      "compilationTarget": "contracts/strategies/stakedao/StakeDao.sol:StakeDao",
+      "storage": "self",
+      "deploymentNote": "Previous implementation of two strategies. The earlier proxy routes are available in the superseded build."
+    },
+    {
+      "key": "fp-vesper-vausdc-aavev3-vesper-borrow-steth-weth-4a9de7-impl",
+      "address": "0x87bb58e9d701e609516f08f90a353d15b8082fe6",
+      "role": "implementation",
+      "compilationTarget": "contracts/strategies/aave/v3/AaveV3VesperBorrowForStETH.sol:AaveV3VesperBorrowForStETH",
+      "storage": "fp-vesper-vausdc-aavev3-vesper-borrow-steth-weth-4a9de7"
+    },
+    {
+      "key": "fp-vesper-vausdc-cap-wsteth-023dcf-impl",
+      "address": "0x884c34b865907648ffa2d6fdb8576291f3ecedc6",
+      "role": "implementation",
+      "compilationTarget": "contracts/strategies/cap/CapForStETH.sol:CapForStETH",
+      "storage": "fp-vesper-vausdc-cap-wsteth-023dcf"
+    },
+    {
+      "key": "fp-vesper-vausdc-aavev3-eth-cf1be9-impl",
+      "address": "0x7b8def8643bdcfafdbaaa62b422c7ebccdb87a6c",
+      "role": "implementation",
+      "compilationTarget": "contracts/strategies/aave/v3/AaveV3.sol:AaveV3",
+      "storage": "fp-vesper-vausdc-aavev3-eth-cf1be9"
+    },
+    {
+      "key": "fp-vesper-vausdc-aavev3-eth-cf1be9",
+      "address": "0xcf1be9ca2f7b8d51603bca9e131287f9251a8d0d",
+      "role": "proxy surface",
+      "compilationTarget": "lib/v4-periphery/lib/v4-core/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-vesper-vausdc-aavev3-eth-cf1be9-impl"
+    },
+    {
+      "key": "fp-vesper-vausdc-compoundv3-usdc-ee2b64-impl",
+      "address": "0x1402c001e6748faf0e72a1da6c64c0dae90a9e80",
+      "role": "implementation",
+      "compilationTarget": "contracts/strategies/compound/v3/CompoundV3.sol:CompoundV3",
+      "storage": "fp-vesper-vausdc-compoundv3-usdc-ee2b64"
+    },
+    {
+      "key": "fp-current-vesper-47bcee06",
+      "address": "0x47bcee0607a1293bd54bf49bc005723d12efb6ae",
+      "role": "implementation",
+      "storage": "0xa09d7c6959e1f0ef0ff3c1d6b6a41a22b1381765",
+      "compilationTarget": "contracts/strategies/morpho/MorphoVaultV2.sol:MorphoVaultV2"
+    },
+    {
+      "key": "fp-current-vesper-d6c429ad",
+      "address": "0xd6c429ad5375ad246659d71b137fa0dd1765574f",
+      "role": "implementation",
+      "storage": "0x4cfd96a024fbf0320b692c089fccf834714ec25f",
+      "compilationTarget": "contracts/strategies/stakedao/StakeDao.sol:StakeDao"
+    },
+    {
+      "key": "fp-current-vesper-d8ae0756",
+      "address": "0xd8ae07567afb1589d3a69e128ae011c06ff739bf",
+      "role": "implementation",
+      "storage": "0xeb7cc55424250f1108fcd623b0a551d682d1cf28",
+      "compilationTarget": "contracts/strategies/morpho/MorphoVaultV1_1.sol:MorphoVaultV1_1"
+    }
+  ],
+  "limitations": [
+    "Eleven Ethereum vault proxies and eighteen strategy proxy routes are recorded at the Vesper snapshot block.",
+    "Six documented strategy proxies route to three replacement implementations at block 26,662,789. The previous implementations are preserved as independent Ethereum code addresses without a current proxy route in this build. The superseded build preserves their earlier routes at block 26,392,435."
+  ],
+  "snapshot": {
+    "number": "0x196d785",
+    "hash": "0x8bd6011ebed0ee39d526949d43094349a3e4b2400a6fc62bf29461c9ad9f4fcf"
+  },
+  "supersedes": [
+    {
+      "version": "Ethereum mainnet",
+      "buildId": "58c38458390a719231702b2742350290e21a17660ac3b157a1b5dd9fb99a3e70",
+      "dataUrl": "/evidence/catalog/vesper-vausdc-58c38458390a7192.json"
+    }
+  ]
+}

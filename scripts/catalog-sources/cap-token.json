@@ -1,0 +1,32 @@
+{
+  "id": "cap-token",
+  "name": "CAP \u00b7 Governance token",
+  "version": "Ethereum \u00b7 CAP",
+  "deploymentSource": "https://docs.cap.app/developers/addresses.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-cap-token-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "cap-gov",
+      "address": "0x99991c6aabba5a096f24f250b73580f5179b9999",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cap-gov-impl"
+    },
+    {
+      "key": "cap-gov-impl",
+      "address": "0x9c850771b321c6e7aa909413b5cc98c86ccba96f",
+      "role": "implementation",
+      "storage": "cap-gov",
+      "compilationTarget": "contracts/token/Token.sol:Token"
+    }
+  ],
+  "limitations": [
+    "Governance token only. cUSD, stcUSD, lending and the linked vault libraries are outside this build."
+  ],
+  "reportSummary": "reports/cap-token.summary.json"
+}

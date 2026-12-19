@@ -1,0 +1,47 @@
+--- a/docs/evidence/commit-roles-2026-11-30/build_commit_roles.py
++++ b/docs/evidence/commit-roles-2026-11-30/build_commit_roles.py
+@@ -37,2 +37,7 @@
+ OVERRIDES = {
++    ("a3a1ff7d", "9aaa264"): dict(role="reviewed", page=4, quote="engagement was 9aaa264215a9b352f46261e956b4caa33e9ec168", why="The January assessment states this as its reviewed revision."),
++    ("80a63902", "721beb7"): dict(role="fix", page=4, quote="focused solely on verifying whether the previously identiﬁed issues had been resolved", why="The second revision was solely a fix verification."),
++    ("81b597ce", "06f3331"): dict(role="fix", page=10, quote="The fix review was performed on the given commit 06f333", why="The scope is fixes from the original review."),
++    ("d9e7f441", "9819fd7"): dict(role="fix", page=3, quote="a subsequent fix review was conducted on final commit 9819fd7", why="The summary identifies the final commit as fix-only."),
++    ("debade92", "9a48401"): dict(role="reviewed", page=4, quote="engagement was 9a484017e5adc63b428bdbf0565352ea1e90d328", why="The assessment identifies this as the initial reviewed commit."),
+     ("72325c2e", "02dfea2"): dict(role="reviewed", page=11, quote="02dfea2e43b5d20af4c7bb0f6a2e7b045f", why="The in-scope table identifies this as the initial revision and explicitly labels the second row Retest Version."),
+--- a/docs/evidence/true-negatives-2026-12-03/tnlib.py
++++ b/docs/evidence/true-negatives-2026-12-03/tnlib.py
+@@ -715,3 +715,3 @@
+ # imported, because that module sets build_library_audits' round globals). TN.library_later_version applies to these only.
+-LATER_VERSION_PROTOCOLS = ("ssv", "obol", "uniswapv3", "uniswapv2", "liquidcollective", "meth", "m0", "cooler", "liquityv1", "stader", "nexusmutual", "compoundv2", "aavev2", "origin", "reserve", "defisaver", "mellow", "veda", "lagoon", "wbeth", "falcon", "re", "theo", "aavev4", "fxprotocol", "frankencoin", "inversefirm", "infinifi", "resolv", "entrypoint-v06", "sablierbob", "sablierairdrops", "simpleaccount-v08", "stakewise", "cap-token", "oneinch-lop-v2")
++LATER_VERSION_PROTOCOLS = ("ssv", "obol", "uniswapv3", "uniswapv2", "liquidcollective", "meth", "m0", "cooler", "liquityv1", "stader", "nexusmutual", "compoundv2", "aavev2", "origin", "reserve", "defisaver", "mellow", "veda", "lagoon", "wbeth", "falcon", "re", "theo", "aavev4", "fxprotocol", "frankencoin", "inversefirm", "infinifi", "resolv", "entrypoint-v06", "sablierbob", "sablierairdrops", "simpleaccount-v08", "stakewise", "cap-token", "oneinch-lop-v2", "cap-stcusd", "3jane-lending", "cian-yield-layer", "stakedotlink-link", "vesper-vausdc")
+ # 2026-12-05 (nexusmutual): TN.protocol_later_version, the later-version rule for a protocol's own files, applies to these only.
+@@ -940,2 +940,5 @@
+         sp = f.get("sourcePath") or ""
++        if f.get("protocolId") == "3jane-lending" and sp.startswith("lib/openzeppelin/contracts/"):
++            # The reviewed 3Jane repository records this submodule as OpenZeppelin/openzeppelin-contracts.
++            sp = sp.replace("lib/openzeppelin/contracts/", "@openzeppelin/contracts/", 1)
+         if f.get("protocolId") not in LATER_VERSION_PROTOCOLS or library_of(sp) is None or key not in LIBA.SCOPES:
+--- a/docs/evidence/true-negatives-2026-12-03/check_not_confirmed.py
++++ b/docs/evidence/true-negatives-2026-12-03/check_not_confirmed.py
+@@ -37,2 +37,3 @@
+ import argparse
++import re
+ import sys
+@@ -134,2 +135,12 @@
+     rows = [row for row in part2lib.audited_source_hashes(docs, doc) if row["path"] == path]
++    for page, text in enumerate(docs.pages(doc) or [], 1):
++        # Coinspect prints the reviewed revision and hash-first source table on the scope page.
++        text = part2lib.collapse(text)
++        revision = re.search(r"The commit reviewed during this engagement was ([0-9a-f]{40})", text)
++        if not revision or "shown here with their sha256sum hash:" not in text:
++            continue
++        table = text.split("shown here with their sha256sum hash:", 1)[1]
++        digest = re.search(r"(?<![0-9a-f])([0-9a-f]{64})\s+" + re.escape(path) + r"(?=\s|$|[0-9a-f]{64}\s)", table)
++        if digest:
++            rows.append({"path": path, "digest": digest[1], "revision": revision[1], "page": page})
+     if not any(row["page"] == citation.get("page") for row in rows) or any(not row["revision"] for row in rows):
+@@ -138,3 +149,3 @@
+     for check in determinate:
+-        if check.get("path") != path or not check.get("commit") or check.get("reviewed") is None:
++        if check.get("path") not in {path, "contracts/" + path} or not check.get("commit") or check.get("reviewed") is None:
+             continue

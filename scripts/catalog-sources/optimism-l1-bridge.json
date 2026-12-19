@@ -1,0 +1,32 @@
+{
+  "id": "optimism-l1-bridge",
+  "name": "Optimism \u00b7 Ethereum L1 Standard Bridge",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://github.com/ethereum-optimism/superchain-registry/blob/main/superchain/configs/mainnet/op.toml",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-optimism-l1-bridge-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/optimism-l1-bridge.summary.json",
+  "contracts": [
+    {
+      "key": "op-proxy",
+      "address": "0x99c9fc46f92e8a1c0dec1b1747d010903e884be1",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/chugsplash/L1ChugSplashProxy.sol:L1ChugSplashProxy",
+      "proxyOf": "op-impl",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "op-impl",
+      "address": "0xb37a11aadf167b2f0b8dd85372de4bc66cd4a891",
+      "role": "implementation",
+      "storage": "op-proxy",
+      "compilationTarget": "src/L1/L1StandardBridge.sol:L1StandardBridge"
+    }
+  ],
+  "limitations": [
+    "The OP Mainnet L1 Standard Bridge. Other bridge and rollup components require separate evidence."
+  ]
+}
