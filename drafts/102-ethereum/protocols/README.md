@@ -1,5 +1,7 @@
 # Ethereum protocol and audit inventory
 
+Download [Ethereum-review.html](Ethereum-review.html) and open it in a modern browser to search the tables offline. Links to the pinned evidence open externally. Choose the remaining 345 filter to follow the contract queue. After CSV edits, run `python3 refresh.py` in this directory and verify the embedded data with `python3 refresh.py --check`.
+
 This is a working index. No family is marked complete. The [incident list](inventory.csv) preserves 575 Ethereum-tagged DefiLlama records from the [original queue](https://github.com/ProofOfAudits/poa-evidence-repo/blob/352d7bb6d1678be3c3525751d956ca5fcf707935/drafts/ethereum-incident-review/incidents.csv). It includes 348 contract review rows, [Hedgey](https://github.com/ProofOfAudits/poa-evidence-repo/pull/55) and 226 other or unclear cases. Rekt and feed links are leads. A chain tag alone cannot establish an Ethereum contract incident.
 
 59 records have a family registry or a related catalog build in this index. The remaining 516 still need that mapping. Earlier [deployment checks](../continuation/chain.csv) and [report readings](../report-scopes.csv) can exist even for these rows.

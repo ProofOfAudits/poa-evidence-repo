@@ -1,0 +1,33 @@
+"""Refresh the offline viewer's embedded tables or check them with --check."""
+import csv
+import json
+from pathlib import Path
+import sys
+
+here = Path(__file__).resolve().parent
+page = here / "Ethereum-review.html"
+names = """
+inventory versions build-contracts firms scope interfaces registries contracts
+historical implementation-history report-scopes contest-sources contest-functions
+beanstalk-reports beanstalk-files beanstalk-functions audit-leads
+""".split()
+
+
+def table(name):
+    directory = here.parent if name == "report-scopes" else here
+    with (directory / (name + ".csv")).open(encoding="utf-8", newline="") as source:
+        records = csv.reader(source)
+        next(records)
+        return ",\n".join(json.dumps(row, separators=(",", ":")).replace("<", "\\u003c")
+                          for row in records)
+
+
+text = page.read_text(encoding="utf-8")
+start = text.index("/* begin tables */") + len("/* begin tables */")
+end = text.index("/* end tables */", start)
+content = ",\n".join(json.dumps(name) + ":[\n" + table(name) + "\n]" for name in names)
+updated = text[:start] + "\n{\n" + content + "\n}\n" + text[end:]
+if "--check" in sys.argv:
+    assert text == updated, "Run refresh.py after changing the review tables"
+else:
+    page.write_text(updated, encoding="utf-8")
