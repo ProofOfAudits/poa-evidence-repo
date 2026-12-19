@@ -33,4 +33,4 @@ USD3l forwards the same 54 selectors as sUSD3 to the existing Yearn implementati
 
 All four status checkers passed with zero failures or unavailable entries. Of the 991 prior entries in the draft, the 42 cited Vesper statuses changed and the other 949 rows are identical. The repository verifier passed for 100 builds and 101,928 total callable entries. [Checker patch](follow-up-checker-registration.patch)
 
-Of the 85 previously discovered source-matched implementations, 56 remain to be catalogued. The official address census also includes direct deployments and addresses whose source has yet to be matched. [Current deployment census](deployment-census.csv) · [Implementation source coverage](implementation-source-coverage.csv)
+The [3Jane LCC intake](3JANE-LCC.md) follows this batch. The implementation CSV tracks the current backlog. The official address census also includes direct deployments and addresses whose source has yet to be matched. [Current deployment census](deployment-census.csv) · [Implementation source coverage](implementation-source-coverage.csv)

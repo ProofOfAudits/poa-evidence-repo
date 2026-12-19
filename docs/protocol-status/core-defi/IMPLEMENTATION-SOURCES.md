@@ -13,7 +13,7 @@ The table records the discovery results before the [seven deployments were added
 | Vesper | 16 | 16 | 671 |
 | **Total** | **91** | **85** | **3,246** |
 
-The ABI count is per verified implementation address. Shared signatures can appear at multiple addresses. The current draft includes 29 of the 85 matched implementations. The remaining 56 require catalog and report-scope review. The separate Yearn strategy is outside the original implementation census. [Follow-up deployments](FOLLOW-UP-DEPLOYMENTS.md) [Registry results](implementation-source-coverage.csv) · [Discovered ABI entries](discovered-implementation-abi.csv)
+The ABI count is per verified implementation address. Shared signatures can appear at multiple addresses. The catalog includes 31 of the 85 matched implementations, including the separate CAP governance build. The remaining 54 require catalog and report-scope review. The separate Yearn strategy is outside the original implementation census. [Follow-up deployments](FOLLOW-UP-DEPLOYMENTS.md) [Registry results](implementation-source-coverage.csv) · [Discovered ABI entries](discovered-implementation-abi.csv)
 
 ## Nine priority deployments
 
