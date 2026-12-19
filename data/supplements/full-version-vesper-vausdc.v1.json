@@ -111,6 +111,101 @@
       },
       "draft": true,
       "reviewedVersion": "The report cites a private repository. The same full revision is available in the public Vesper mirror. The cited file hashes match the public files."
+    },
+    {
+      "id": "fv-vesper-strategies-sherlock",
+      "protocolId": "vesper-vausdc",
+      "firm": "Sherlock",
+      "title": "Vesper Collaborative Audit Report",
+      "dateLabel": "2026-10-05 through 2026-10-12 \u00b7 review window",
+      "url": "https://raw.githubusercontent.com/vesperfi/doc/f05ea7605f295ed179a2ff12b04f2f7d159eeba8/audit/v6/2026_10_24_Final_Vesper_Collaborative_Audit_Report_1792878009.pdf",
+      "sha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "reviewedCommit": "693c0d9638b3388d665163ce107c56e23de9038c",
+      "citedCommits": [
+        {
+          "sha": "693c0d9638b3388d665163ce107c56e23de9038c",
+          "citation": {
+            "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+            "locator": "page:2;section:Scope",
+            "page": 2,
+            "quote": "693c0d9638b3388d665163ce107c56e23de9038c",
+            "quoteSha256": "411cbd9460ab5f4dc6f8fa4be1f9980c8090992a0b5d5bc030cfbeed95df7402"
+          },
+          "repo": "bloqpriv/vesper-strategies"
+        }
+      ],
+      "candidatePath": "/evidence/catalog/reports/vesper-strategies-sherlock-e7878c00b80a6b10.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    },
+    {
+      "id": "fv-vesper-strategies-halborn",
+      "protocolId": "vesper-vausdc",
+      "firm": "Halborn",
+      "title": "Vesper Strategies Smart Contract Security Assessment",
+      "dateLabel": "2022-08-03 through 2022-09-05 \u00b7 engagement window",
+      "url": "https://raw.githubusercontent.com/vesperfi/doc/f05ea7605f295ed179a2ff12b04f2f7d159eeba8/audit/v3%2B/Vesper-Pools-Strategies-Audit-Halborn-Aug-22.pdf",
+      "sha256": "3d7c5f10fed8a92c4c74e48c9b44970e4e27c271ebca861c8ab196a76e56b81e",
+      "reviewedCommit": "8da59368bf95cd5ff55ed8ec40d162c27af51e77",
+      "citedCommits": [
+        {
+          "sha": "8da59368bf95cd5ff55ed8ec40d162c27af51e77",
+          "citation": {
+            "documentSha256": "3d7c5f10fed8a92c4c74e48c9b44970e4e27c271ebca861c8ab196a76e56b81e",
+            "locator": "page:11;section:Scope",
+            "page": 11,
+            "quote": "8da59368bf95cd5ff55ed8ec40d162c27af51e77",
+            "quoteSha256": "00d897151eaa11e3879d8db15a2867feac3ba4315d281be14bfb75c9149b881c"
+          },
+          "repo": "vesperfi/vesper-contracts"
+        }
+      ],
+      "candidatePath": "/evidence/catalog/reports/vesper-strategies-halborn-3d7c5f10fed8a92c.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    },
+    {
+      "firm": "OpenZeppelin",
+      "title": "Contracts 5.0 Release Audit",
+      "dateLabel": "3 October 2023 \u00b7 report date",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/49b5ab9509722e9f60e2ca27d36db73c104b431d/audits/2023-10-v5.0.pdf",
+      "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "reviewedCommit": null,
+      "reviewedVersion": "OpenZeppelin/openzeppelin-contracts: Scope Phase 1 at 99a4cfc; Scope Phase 2 at 8fff875; Scope Phase 3 at b027c35; Scope Phase 5 at adbb8c9 (build_library_audits.SCOPES); each binding compares the file at the phase that names it.",
+      "id": "fv-vesper-vausdc-oz50",
+      "protocolId": "vesper-vausdc",
+      "candidatePath": "/evidence/supplements/candidates/infinifi-oz-v5-0.json",
+      "gates": {
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "blocked",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "textExtractor": "pypdf via part2lib.Docs (quotes checked whitespace-collapsed against the cited page)"
     }
   ],
   "bindings": [
@@ -544,6 +639,451 @@
         }
       },
       "note": "The report source table\u2019s SHA-256 equals the public mirror file at the exact reviewed revision."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/aave/v3/AaveV3.sol",
+      "file": "AaveV3.sol",
+      "reportId": "fv-vesper-strategies-halborn",
+      "citation": {
+        "documentSha256": "3d7c5f10fed8a92c4c74e48c9b44970e4e27c271ebca861c8ab196a76e56b81e",
+        "locator": "page:11;section:Scope",
+        "page": 11,
+        "quote": "AaveV3.sol",
+        "quoteSha256": "7728812b01b762af1d6b033a433421a574b090f6ea81243be3463d63aa061e8a"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-eth-cf1be9-impl"
+      ],
+      "note": "The defining source differs from the named reviewed revision after normalization.",
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8da59368bf95cd5ff55ed8ec40d162c27af51e77",
+        "repo": "vesperfi/vesper-contracts",
+        "repoPath": "vesper-strategies/contracts/strategies/aave/v3/AaveV3.sol",
+        "deployedSha256": "f10c2ac4e553d7c3fb9b04545613f83e7dce3136cd3b946bde744fb5c37b443e",
+        "reviewedSha256": "12ecac49ff31eef10c30195bb9249948390994f9bc9ef0d09d26ee92456f0254",
+        "changedLines": 164,
+        "statements": {
+          "state": "differs",
+          "changed": 113
+        }
+      }
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/stakedao/StakeDao.sol",
+      "file": "StakeDao.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/stakedao/StakeDao.sol",
+        "quoteSha256": "d23060f693bc8f483d69d410176840f1dd4e030d7e947d0fbd8d3308e186f82b"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "file": "Strategy.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/Strategy.sol",
+        "quoteSha256": "74c88b19110ec6885a1c7f6646a86e66c8307ddfdec8f2def494f280086604fd"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-eth-cf1be9-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "file": "Strategy.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/Strategy.sol",
+        "quoteSha256": "74c88b19110ec6885a1c7f6646a86e66c8307ddfdec8f2def494f280086604fd"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af-impl",
+        "fp-vesper-vausdc-aavev3-vesper-borrow-steth-weth-4a9de7-impl",
+        "fp-vesper-vausdc-cap-wsteth-023dcf-impl",
+        "fp-vesper-vausdc-fraxlend-sfrxeth-frax-567978-impl",
+        "fp-vesper-vausdc-morpho-metronome-mseth-eb7cc5-impl",
+        "fp-vesper-vausdc-yearn-v3-dai-f2ce61-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "file": "Strategy.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/Strategy.sol",
+        "quoteSha256": "74c88b19110ec6885a1c7f6646a86e66c8307ddfdec8f2def494f280086604fd"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-compoundv3-usdc-ee2b64-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "file": "Strategy.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/Strategy.sol",
+        "quoteSha256": "74c88b19110ec6885a1c7f6646a86e66c8307ddfdec8f2def494f280086604fd"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-convex-ynethx-weth-5e46de-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "file": "Strategy.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/Strategy.sol",
+        "quoteSha256": "74c88b19110ec6885a1c7f6646a86e66c8307ddfdec8f2def494f280086604fd"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "file": "Strategy.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/Strategy.sol",
+        "quoteSha256": "74c88b19110ec6885a1c7f6646a86e66c8307ddfdec8f2def494f280086604fd"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl",
+        "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl",
+        "fp-vesper-vausdc-vesper2-eth-305472-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/curve/CurveBase.sol",
+      "file": "CurveBase.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/curve/CurveBase.sol",
+        "quoteSha256": "951e1b2922b207e457ef5c7dc24e3ba2e4ed3e96520e15eb6338423917b52090"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-convex-ynethx-weth-5e46de-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/curve/CurveBase.sol",
+      "file": "CurveBase.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/curve/CurveBase.sol",
+        "quoteSha256": "951e1b2922b207e457ef5c7dc24e3ba2e4ed3e96520e15eb6338423917b52090"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/cap/Cap.sol",
+      "file": "Cap.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/cap/Cap.sol",
+        "quoteSha256": "af67133ca867b3dba6ecb2c6241facdf9c54d4c53ef9fc0d80da8c9f158b7bcc"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-cap-wsteth-023dcf-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/cap/CapForStETH.sol",
+      "file": "CapForStETH.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/cap/CapForStETH.sol",
+        "quoteSha256": "3e2539ef51e1665e97573aba4b8842f26c788694fb39db0b472f5f5d01fb0a3d"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-cap-wsteth-023dcf-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "lib/v4-periphery/lib/v4-core/lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "fv-vesper-vausdc-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-eth-cf1be9"
+      ],
+      "note": "The defining source differs from the named reviewed revision after normalization.",
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "5f5081378d4bc82b814b0d64990b7f7b9c69697593b73a3341f4a269940ba540",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 17,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      }
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "@openzeppelin/contracts/proxy/Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "fv-vesper-vausdc-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af"
+      ],
+      "note": "The defining source differs from the named reviewed revision after normalization.",
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "5f5081378d4bc82b814b0d64990b7f7b9c69697593b73a3341f4a269940ba540",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 17,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      }
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "fv-vesper-vausdc-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-convex-ynethx-weth-5e46de"
+      ],
+      "note": "The defining source differs from the named reviewed revision after normalization.",
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "5f5081378d4bc82b814b0d64990b7f7b9c69697593b73a3341f4a269940ba540",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 17,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      }
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/vesper2/Vesper2.sol",
+      "file": "Vesper2.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/vesper2/Vesper2.sol",
+        "quoteSha256": "be7f617b3609f74252b4335bf35ca307fee2a4f8a8ef10051cd18436a25a88e2"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-vesper2-eth-305472-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/ERC4626Vault.sol",
+      "file": "ERC4626Vault.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/ERC4626Vault.sol",
+        "quoteSha256": "edc6d4bb8bc2b4499b9993ec763fb7d294090a562ef4dd922ecebcfd9395efff"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "contracts/strategies/ERC4626Vault.sol",
+      "file": "ERC4626Vault.sol",
+      "reportId": "fv-vesper-strategies-sherlock",
+      "citation": {
+        "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "contracts/strategies/ERC4626Vault.sol",
+        "quoteSha256": "edc6d4bb8bc2b4499b9993ec763fb7d294090a562ef4dd922ecebcfd9395efff"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl"
+      ],
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "sourcePath": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+      "file": "UUPSUpgradeable.sol",
+      "reportId": "fv-vesper-vausdc-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "UUPSUpgradeable.sol",
+        "quoteSha256": "ac8af97fe7a49b6d2dbb9860db761eb38dd17cfd879d6c5271a351ec17f521d6"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-eth-cf1be9-impl",
+        "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af-impl",
+        "fp-vesper-vausdc-aavev3-vesper-borrow-steth-weth-4a9de7-impl",
+        "fp-vesper-vausdc-cap-wsteth-023dcf-impl",
+        "fp-vesper-vausdc-compoundv3-usdc-ee2b64-impl",
+        "fp-vesper-vausdc-convex-ynethx-weth-5e46de-impl",
+        "fp-vesper-vausdc-fraxlend-sfrxeth-frax-567978-impl",
+        "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2-impl",
+        "fp-vesper-vausdc-morpho-metronome-mseth-eb7cc5-impl",
+        "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl",
+        "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl",
+        "fp-vesper-vausdc-vesper2-eth-305472-impl",
+        "fp-vesper-vausdc-yearn-v3-dai-f2ce61-impl"
+      ],
+      "note": "The defining source differs from the named reviewed revision after normalization.",
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/utils/UUPSUpgradeable.sol",
+        "deployedSha256": "ec92f11010f4f6eed10c4ec4e2e92954be244bab7faa0dfdf3244692fcc1bb20",
+        "reviewedSha256": "62e4f6c4b206e8351d99667342e5854f9998bd531a3fcc242798268d0e8c9295",
+        "changedLines": 71,
+        "statements": {
+          "state": "differs",
+          "changed": 33
+        }
+      }
     }
   ],
   "creditRulings": [
@@ -693,6 +1233,234 @@
       "ruling": "weak",
       "reason": "earlier-version",
       "note": "The deployed defining source differs after normalization from the hash-verified source at CertiK\u2019s reviewed revision."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "3d7c5f10fed8a92c4c74e48c9b44970e4e27c271ebca861c8ab196a76e56b81e",
+      "sourcePath": "contracts/strategies/aave/v3/AaveV3.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-eth-cf1be9-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining source differs from the named reviewed revision after normalization."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/stakedao/StakeDao.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-eth-cf1be9-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af-impl",
+        "fp-vesper-vausdc-aavev3-vesper-borrow-steth-weth-4a9de7-impl",
+        "fp-vesper-vausdc-cap-wsteth-023dcf-impl",
+        "fp-vesper-vausdc-fraxlend-sfrxeth-frax-567978-impl",
+        "fp-vesper-vausdc-morpho-metronome-mseth-eb7cc5-impl",
+        "fp-vesper-vausdc-yearn-v3-dai-f2ce61-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-compoundv3-usdc-ee2b64-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-convex-ynethx-weth-5e46de-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/Strategy.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl",
+        "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl",
+        "fp-vesper-vausdc-vesper2-eth-305472-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/curve/CurveBase.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-convex-ynethx-weth-5e46de-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/curve/CurveBase.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/cap/Cap.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-cap-wsteth-023dcf-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/cap/CapForStETH.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-cap-wsteth-023dcf-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/v4-periphery/lib/v4-core/lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-eth-cf1be9"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining source differs from the named reviewed revision after normalization."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "@openzeppelin/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining source differs from the named reviewed revision after normalization."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-convex-ynethx-weth-5e46de"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining source differs from the named reviewed revision after normalization."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/vesper2/Vesper2.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-vesper2-eth-305472-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/ERC4626Vault.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "e7878c00b80a6b1009d45429373a1d18849a910e767177a95960750d9b63d568",
+      "sourcePath": "contracts/strategies/ERC4626Vault.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl"
+      ],
+      "ruling": "weak",
+      "reason": "commit-not-public",
+      "note": "Sherlock lists this exact path. The initial reviewed revision is unavailable in the named private repository and the public mirrors checked."
+    },
+    {
+      "protocolId": "vesper-vausdc",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+      "contractIds": [
+        "fp-vesper-vausdc-aavev3-eth-cf1be9-impl",
+        "fp-vesper-vausdc-aavev3-vesper-borrow-cbeth-weth-e6d6af-impl",
+        "fp-vesper-vausdc-aavev3-vesper-borrow-steth-weth-4a9de7-impl",
+        "fp-vesper-vausdc-cap-wsteth-023dcf-impl",
+        "fp-vesper-vausdc-compoundv3-usdc-ee2b64-impl",
+        "fp-vesper-vausdc-convex-ynethx-weth-5e46de-impl",
+        "fp-vesper-vausdc-fraxlend-sfrxeth-frax-567978-impl",
+        "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2-impl",
+        "fp-vesper-vausdc-morpho-metronome-mseth-eb7cc5-impl",
+        "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl",
+        "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl",
+        "fp-vesper-vausdc-vesper2-eth-305472-impl",
+        "fp-vesper-vausdc-yearn-v3-dai-f2ce61-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining source differs from the named reviewed revision after normalization."
     }
   ]
 }

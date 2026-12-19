@@ -251,10 +251,26 @@
       "role": "implementation",
       "compilationTarget": "contracts/delegation/providers/symbiotic/SymbioticAgentManager.sol:SymbioticAgentManager",
       "storage": "more-cap-agent-manager"
+    },
+    {
+      "key": "fp-cap-stcusd-redstone-cusd-9a5a3c-impl",
+      "address": "0x2d7a6851cc237bc2c7a5a87f78b7ffdb5db92bcb",
+      "role": "implementation",
+      "compilationTarget": "contracts/ethereumMultiFeed/EthereumPriceFeedCusdFundamentalWithoutRoundsV1.sol:EthereumPriceFeedCusdFundamentalWithoutRoundsV1",
+      "storage": "fp-cap-stcusd-redstone-cusd-9a5a3c"
+    },
+    {
+      "key": "fp-cap-stcusd-redstone-cusd-9a5a3c",
+      "address": "0x9a5a3c3ed0361505cc1d4e824b3854de5724434a",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cap-stcusd-redstone-cusd-9a5a3c-impl"
     }
   ],
   "limitations": [
-    "Ethereum cUSD, stcUSD, Lender, Debt USDC and linked libraries. Other products, custody, oracle dependencies and other chains require separate evidence. This draft also includes Oracle, Access Control, Delegation, Fee Auction, Fee Receiver, Network, Network Middleware, Agent Manager."
+    "Ethereum cUSD, stcUSD, lending, supporting infrastructure and the listed RedStone cUSD feed. Dependency and chain boundaries are recorded in the deployment census."
   ],
   "libraryInternalSelfCalls": true
 }
