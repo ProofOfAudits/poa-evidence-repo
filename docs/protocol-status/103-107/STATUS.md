@@ -43,3 +43,9 @@ The [draft supplements](../../../drafts/103-107/supplements) assign statuses to 
 The remaining Treehouse rows include files named at a private audit revision. The public snapshot cited in the fix-review appendix includes changes made after the review. The audit credit for those files still needs a source comparison tied to its actual scope. Anvil’s older audit references a repository and revision that did not serve the audited source. The later repository migration record is held, and the earlier-version checker still requires proof for the older revision. The collateral-pool event scan needs complete paired archive responses.
 
 The [library audit pass](../../../drafts/103-107/library-results.md) added 64 same-code classifications using quoted audit scope and matching library source. The four status checks passed on all 1,399 classified rows. Same code passed 142, earlier version passed 611, code unconfirmed passed 148, and no report found passed 498. The release gate requires zero unchecked rows and independent review. This evidence is in draft.
+
+## Reviewed-source follow-up
+
+The Treehouse report identifies a public copy of the audited codebase in its fix-review appendix. The draft compares four files named in the report against that copy and excludes NavHelper from this proof. The Anvil report explicitly confirms that its in-scope files match between the original and migrated repository revisions. The [checker patch](./checker-scope.patch) uses that documented equivalence when the original copy is unavailable.
+
+All four checkers passed on **1,556 classified calls** after these changes. The expanded draft has 142 unchecked calls at this checkpoint.
