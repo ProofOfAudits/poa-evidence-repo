@@ -1,0 +1,184 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "full-versions-2026-12-17-enzyme-extensions-jan-cs",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/enzymefinance/protocol/7200e4d3cb76603af2e52aca97f15088853af532/audits/2022-01-CS-protocol-v4-revisions-curve-synthetix-olympus-compound.pdf",
+      "publisher": "enzymefinance",
+      "fetchedAt": "2026-12-19T14:04:17Z",
+      "contentSha256": "2bd995257830f113837bd3abdd312298b089e7564d5dd3daf45dd4e1da04e1f8",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/enzymefinance/protocol/7200e4d3cb76603af2e52aca97f15088853af532/audits/2022-01-CS-protocol-v4-revisions-curve-synthetix-olympus-compound.pdf"
+    },
+    "report": {
+      "title": "Sulu Extensions Security Assessment (January 2022)",
+      "firmName": "ChainSecurity",
+      "publishedAt": null,
+      "reportUri": "https://raw.githubusercontent.com/enzymefinance/protocol/7200e4d3cb76603af2e52aca97f15088853af532/audits/2022-01-CS-protocol-v4-revisions-curve-synthetix-olympus-compound.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/enzymefinance/protocol",
+      "reviewedCommit": "e6e1ede6acc7a9259afbb0efbaf0e7ecfef1c250",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "review-e6e1ede6",
+        "kind": "reviewed_revision",
+        "target": "e6e1ede6acc7a9259afbb0efbaf0e7ecfef1c250",
+        "statement": "The report states this review revision.",
+        "sourceLocation": {
+          "documentSha256": "2bd995257830f113837bd3abdd312298b089e7564d5dd3daf45dd4e1da04e1f8",
+          "locator": "page:5;section:Scope",
+          "page": 5,
+          "quote": "e6e1ede6acc7a9259afbb0efbaf0e7ecfef1c2",
+          "quoteSha256": "f0c049a6689f5b61604d33c54368081c24e31f7d9f14ef6b9c4b5f1111b2c2c0"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "The review reference is not a deployment attestation."
+      },
+      {
+        "claimId": "scope-FundDeployer",
+        "kind": "included_contract",
+        "target": "FundDeployer.sol:FundDeployer",
+        "statement": "The report scope names this source file.",
+        "sourceLocation": {
+          "documentSha256": "2bd995257830f113837bd3abdd312298b089e7564d5dd3daf45dd4e1da04e1f8",
+          "locator": "page:5;section:Scope",
+          "page": 5,
+          "quote": "FundDeployer.sol",
+          "quoteSha256": "65666e85e0bed6d87a5af9a9bb39c993ec7646e0693f6d3d70290f0b7dc6fb58"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      },
+      {
+        "claimId": "scope-VaultLib",
+        "kind": "included_contract",
+        "target": "VaultLib.sol:VaultLib",
+        "statement": "The report scope names this source file.",
+        "sourceLocation": {
+          "documentSha256": "2bd995257830f113837bd3abdd312298b089e7564d5dd3daf45dd4e1da04e1f8",
+          "locator": "page:5;section:Scope",
+          "page": 5,
+          "quote": "VaultLib.sol",
+          "quoteSha256": "00309a1a28d3c5c7483b3e90bf3a4bdfb5a70a9aab97df9508608bdc9d59cc26"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      },
+      {
+        "claimId": "scope-VaultLibBase2",
+        "kind": "included_contract",
+        "target": "VaultLibBase2.sol:VaultLibBase2",
+        "statement": "The report scope names this source file.",
+        "sourceLocation": {
+          "documentSha256": "2bd995257830f113837bd3abdd312298b089e7564d5dd3daf45dd4e1da04e1f8",
+          "locator": "page:5;section:Scope",
+          "page": 5,
+          "quote": "VaultLibBase2.sol",
+          "quoteSha256": "538a75f469ad4e0d91f1c20cca263569374ff6d07fad8c0d8c02a633c01eb3b1"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ]
+  },
+  "draft": false
+}
