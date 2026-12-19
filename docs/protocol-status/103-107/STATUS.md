@@ -29,3 +29,9 @@ The [draft catalog](../../../drafts/103-107/catalog/index.json) passed the repos
 | Strata USDe tranches | 2 | 19 | Verify the pinned srUSDe implementation and obtain registry records for nine proxies. All nine matched the verified proxy representative byte for byte with the pinned administrator set in the compiler-declared immutable slot. [Proxy comparison](../../../drafts/103-107/strata-proxy-equivalence.json). The [separate implementation ABI inventory](../../../drafts/103-107/strata-implementation-abis.json) records nine verified implementations and 323 callable signatures pending inclusion of the corresponding routes. |
 
 The [status checkpoint](../../../drafts/103-107/status-checkpoint.json) records 1,244 unchecked rows from the website export. The four status programs received zero eligible rows, so the classification gate is open. Independent review is pending. The draft does not activate these artifacts.
+
+## Source verification follow-up
+
+[Sourcify registered 12 source proofs](../../../drafts/103-107/registered-sources.json) and each registry runtime matched the two-provider bytecode recorded at Ethereum block 26,392,435. This includes the nine Strata proxies, the srUSDe implementation and both Origin ARM addresses in the source recheck. The full set of Strata implementations is now represented in its draft catalog.
+
+The rebuilt draft passed the catalog verifier with **62 contracts, 1,698 callables and 3,856 source nodes**. The prior 1,244 callable entries are part of this expanded draft. The source integration is separate from callable audit classifications.
