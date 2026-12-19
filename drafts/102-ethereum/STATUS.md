@@ -1,5 +1,7 @@
 # Ethereum incident review
 
+See the [protocol inventory](protocols/README.md) for version, contract, function and firm lookups across the full incident list.
+
 **Draft only.** The [348 records](incidents.csv) follow the order of the [original Ethereum queue](https://github.com/ProofOfAudits/poa-evidence-repo/blob/352d7bb6d1678be3c3525751d956ca5fcf707935/drafts/ethereum-incident-review/incidents.csv), excluding Hedgey. There are 317 distinct labels, including aliases, products and repeat incidents. Three builds cover six addresses with 121 callable functions. No release is requested.
 
 ## Continuation for the other 345 records

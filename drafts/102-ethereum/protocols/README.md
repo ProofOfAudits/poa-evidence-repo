@@ -1,0 +1,34 @@
+# Ethereum protocol and audit inventory
+
+This is a working index. No family is marked complete. The [incident list](inventory.csv) preserves 575 Ethereum-tagged DefiLlama records from the [original queue](https://github.com/ProofOfAudits/poa-evidence-repo/blob/352d7bb6d1678be3c3525751d956ca5fcf707935/drafts/ethereum-incident-review/incidents.csv). It includes 348 contract review rows, [Hedgey](https://github.com/ProofOfAudits/poa-evidence-repo/pull/55) and 226 other or unclear cases. Rekt and feed links are leads. A chain tag alone cannot establish an Ethereum contract incident.
+
+53 records have a family registry or a related catalog build in this index. The remaining 522 still need that mapping. Earlier [deployment checks](../continuation/chain.csv) and [report readings](../report-scopes.csv) can exist even for these rows.
+
+## Follow a version
+
+1. Find the incident in [inventory.csv](inventory.csv). The family number points to the first matching review label, or an E-prefixed inventory record outside that queue. Repeated labels share a lookup. Yearn Ether, Balancer versions, CoW variants, Aave and the Uniswap phishing label also link to related families. These groups are navigation aids. For example, Uniswap V1 has later related builds and Inverse Frontier has a link to FiRM. Neither establishes the historical version.
+2. Select the exact build and block in [versions.csv](versions.csv). Its catalog path is relative to the repository root. The 43 snapshots reuse 29 catalog builds on this branch and [14 isolated products](../continuation/README.md). Their 1,425 contract records and 38,161 callable entries can repeat across versions. Read each build's limitations, omissions and source references.
+3. Join the build to [build-contracts.csv](build-contracts.csv) by build ID. Join its interface to [interfaces.csv](interfaces.csv) for signatures, selectors and mutability. The same interface can belong to many deployments. The key is the first 24 hex digits of SHA-256 over compact JSON of sorted signature, selector and mutability triples. An empty selector can indicate a fallback or receive entry. Empty interfaces have zero rows. The original catalogs contain the source nodes.
+4. Filter [firms.csv](firms.csv) by build and join [scope.csv](scope.csv) on **build, reportId and evidencePath**. The 328 references include repeated documents, 286 distinct document hashes and 51 firm or review platform labels. The 2,960 scope rows include report lists, direct file references and supplemental comparisons. Some reports lack file mappings. Read the cited evidence for exclusions, attribution rulings and review revisions. Source differences and unknowns remain visible. A listed file alone gives no function credit. A later audit cannot establish earlier coverage.
+
+## Trace deployments independently
+
+[Registries](registries.csv) contains 3,178 project references from 16 families. Each link pins the source revision. Commit dates describe documentation history. A snapshot can postdate the chain observation. Roles can include dependencies, tokens, test entries, libraries and superseded contracts. Registry status and implementation fields reflect the project file only.
+
+- Poly, Euler V1 and Nomad use Ethereum documentation or configuration snapshots. Kelp, Compound V2, Balancer and LI.FI use selected historical entries including deprecated tasks and named facet versions. Repeated roles can have different addresses. Identical references can be collapsed to a representative commit.
+- Saddle and 88mph use distinct deployment artifacts across first-parent history. Origin, Abracadabra, Vesper, Sushi and Bancor use the available mainnet deployment files. Beanstalk and Notional use SDK or configuration addresses. These lists can omit factory children, upgrades, older releases and other repositories.
+
+[Contracts](contracts.csv) covers 1,798 unique addresses including routed targets. Ethereum mainnet eth_getCode at block 26,392,435 agreed between eth.drpc.org and mainnet.gateway.tenderly.co for all addresses. Runtime hashes use Keccak-256. Six addresses returned 0x. Of the 1,792 with code, 567 matched a Sourcify runtime with a match or exact_match designation. Those rows carry the direct ABI reference. 170 addresses matched unmodified deployment artifact runtime bytes, including 34 also matched through Sourcify. The union is 703 addresses. No metadata, link or immutable substitutions were used here. Byte equality alone cannot establish authorship or audit coverage.
+
+A project interface comes from its linked ABI even if the runtime differs or the address is a proxy. A direct interface describes the contract at that address. Neither resolves delegated behavior by itself. Missing data means unknown. Registry interfaces cover named ABI functions only. Three nonstandard library entries at Balancer ManagedPoolAmmLib could not be decoded. Signature counts exclude internal functions and do not measure coverage.
+
+[Routing](routing.csv) preserves 105 matching eth_call returns from both providers. Replay the destination and calldata at the row's block. The Euler V1 [module IDs](https://github.com/euler-xyz/euler-contracts/blob/6d1d7d11fc6cc74a92feded055315e562eaf9cb8/contracts/Constants.sol) were checked at blocks 16,815,366 and 26,392,435. Nomad beacon reads used blocks 15,253,305 and 26,392,435. The 71 nonzero responses include repeated targets. Both providers agreed on target code hashes at each indicated height. Zero returns are preserved. These observations do not give a complete timeline or transaction-specific attribution.
+
+## Check the index
+
+Run from this directory with Python 3. The first command checks local links between tables, builds, functions, report identities and runtime comparisons. The second exports one build with defining source lines where available and direct node references from the build. Supplemental file comparisons remain separate. Neither command reruns RPC or PDF verification.
+
+```sh
+python3 verify.py
+python3 verify.py euler-v1-etoken > /tmp/etoken.csv
+```
