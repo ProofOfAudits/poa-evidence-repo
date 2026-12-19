@@ -628,6 +628,14 @@ async function verifyEnumeration(contract, instances, expect, pinnedRead) {
     if (masked) {
       assert.equal(stored, runtimeHash, `${contract.id}: member ${address} runtime hash differs from its pinned read`);
       assert.equal(maskedHash, counted.sampleMaskedRuntimeHash, `${contract.id}: member ${address} masked runtime differs from the class sample`);
+      if (code.label.stored !== 'keccak256') {
+        const runtime = Buffer.from(code.result.slice(2), 'hex');
+        for (const [start, length] of counted.immutableRanges) {
+          assert.ok(start >= 0 && length > 0 && start + length <= runtime.length, `${contract.id}: member ${address} has an invalid immutable range`);
+          runtime.fill(0, start, start + length);
+        }
+        assert.equal(keccak256(runtime), counted.sampleMaskedRuntimeHash, `${contract.id}: member ${address} pinned runtime differs outside immutables`);
+      }
     } else assert.equal(stored, contract.runtimeHash, `${contract.id}: member ${address} runtime differs from the class runtime`);
     assert.equal(word(at('instance-implementation', address)?.result), implementation, `${contract.id}: member ${address} implementation slot differs`);
     if (expect.implementation) assert.equal(implementation, expect.implementation, `${contract.id}: member ${address} has an implementation slot, but the class is not a proxy`);
