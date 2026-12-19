@@ -17,10 +17,10 @@ def rows(name):
 
 
 def usual(root):
-    catalog = json.loads((root / "data/catalog/usual-usd0-2e6ed71cfc4ac4cb.json").read_text())
+    catalog = json.loads((root / "data/catalog/usual-usd0-56b7e4959ea83e05.json").read_text())
     scope = json.loads((root / "data/supplements/full-version-usual-usd0.v1.json").read_text())
     contracts = {c["id"]: c for c in catalog["contracts"]}
-    assert len(contracts) == 37 and len(catalog["functions"]) == 416
+    assert len(contracts) == 62 and len(catalog["functions"]) == 919
     result = []
     for f in catalog["functions"]:
         c = contracts[f["contractId"]]

@@ -4,7 +4,7 @@
 
 ## Usual USD0 · row 284
 
-The [upstream status](../../../../../docs/protocol-status/usual-usd0/STATUS.md) covers 22 registry addresses and 15 implementation targets at block 26,666,231. The [416 callable entries](usual-functions.csv) retain code addresses, storage addresses, runtimes and declaring lines. [File references](usual-reports.csv) preserve the original distinctions between Cantina, Hexens and the OpenZeppelin library review. None establishes same-code coverage. The upstream build omits other assets and modules and does not establish the version active on the incident date. This addition is separate from the local rebuild counts below.
+The [upstream status](../../../../../docs/protocol-status/usual-usd0/STATUS.md) covers 62 catalog entries at block 26,667,312. The [919 callable entries](usual-functions.csv) retain code addresses, storage addresses, runtimes and declaring lines. [File references](usual-reports.csv) preserve the original distinctions between Cantina, Hexens and the OpenZeppelin library review. None establishes same-code coverage. The [previous 416 entries](usual-functions-26666231.csv) and [corresponding scope](usual-reports-26666231.csv) remain available for block 26,666,231. The expanded build still omits external feeds and treasury wrappers and does not establish the version active on the incident date. This addition is separate from the local rebuild counts below.
 
 ## Start with an audit
 
