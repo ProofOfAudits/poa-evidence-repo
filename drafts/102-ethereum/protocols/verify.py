@@ -64,6 +64,43 @@ def check():
     for r in inventory:
         assert int(r["familyRegistryAddressesIncludingRoutes"]) == len(families[r["family"]])
 
+    from datetime import datetime, timezone
+    blocks = {}
+    for r in rows("boundaries"):
+        midnight = datetime.fromisoformat(r["date"]).replace(tzinfo=timezone.utc).timestamp()
+        assert int(r["priorTime"]) < midnight <= int(r["nextTime"])
+        anchor = next(t for t in inventory if t["queue"] == r["family"])
+        assert anchor["date"] == r["date"] and anchor["label"] == r["anchorLabel"]
+        blocks[r["family"]] = r["priorBlock"]
+    expected = {(r["family"], r["address"]) for r in rows("registries")}
+    artifacts = defaultdict(set)
+    for r in rows("registries"):
+        if r["artifactRuntimeKeccak"]:
+            artifacts[r["address"]].add(r["artifactRuntimeKeccak"])
+    for r in rows("historical"):
+        a = r["address"]
+        expected.remove((r["family"], a))
+        assert blocks[r["family"]] == r["priorBlock"]
+        x = r["priorRuntimeKeccak"]
+        y = r["pinnedRuntimeKeccak"]
+        assert y == addresses[a]["runtimeKeccak"]
+        assert len(x) == 66 or x == "0x"
+        if x == "0x":
+            status = "absent at both" if y == "0x" else "absent earlier"
+        elif y == "0x":
+            status = "absent later"
+        else:
+            status = "same runtime" if x == y else "changed runtime"
+        assert status == r["comparison"]
+        if artifacts[a] and x != "0x":
+            assert r["anyArtifactAtPriorBlock"] == ("equal" if x in artifacts[a] else "different")
+    assert not expected
+
+    directory = rows("directory")
+    assert [(r["record"], r["label"]) for r in inventory] == [(r["record"], r["label"]) for r in directory]
+    for lead in rows("audit-leads"):
+        d = directory[int(lead["record"]) - 1]
+        assert d["feedId"] == lead["feedId"] and d["label"] == lead["label"]
     keys = ("build", "reportId", "evidencePath")
     reports = {tuple(r[k] for k in keys): r for r in rows("firms")}
     assert len(reports) == len(rows("firms"))

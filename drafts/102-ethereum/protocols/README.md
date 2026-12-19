@@ -2,14 +2,16 @@
 
 This is a working index. No family is marked complete. The [incident list](inventory.csv) preserves 575 Ethereum-tagged DefiLlama records from the [original queue](https://github.com/ProofOfAudits/poa-evidence-repo/blob/352d7bb6d1678be3c3525751d956ca5fcf707935/drafts/ethereum-incident-review/incidents.csv). It includes 348 contract review rows, [Hedgey](https://github.com/ProofOfAudits/poa-evidence-repo/pull/55) and 226 other or unclear cases. Rekt and feed links are leads. A chain tag alone cannot establish an Ethereum contract incident.
 
-53 records have a family registry or a related catalog build in this index. The remaining 522 still need that mapping. Earlier [deployment checks](../continuation/chain.csv) and [report readings](../report-scopes.csv) can exist even for these rows.
+59 records have a family registry or a related catalog build in this index. The remaining 516 still need that mapping. Earlier [deployment checks](../continuation/chain.csv) and [report readings](../report-scopes.csv) can exist even for these rows.
+
+The [directory crosswalk](directory.csv) joins 261 rows to DefiLlama protocol metadata via feed ID. The [252 directory links](audit-leads.csv) across 169 records are unverified research leads. They do not assign a firm or scope. In particular, a directory can point to a later product or a wider ecosystem. The Morpho build associated with the LeadBlock label describes the underlying platform only.
 
 ## Follow a version
 
 1. Find the incident in [inventory.csv](inventory.csv). The family number points to the first matching review label, or an E-prefixed inventory record outside that queue. Repeated labels share a lookup. Yearn Ether, Balancer versions, CoW variants, Aave and the Uniswap phishing label also link to related families. These groups are navigation aids. For example, Uniswap V1 has later related builds and Inverse Frontier has a link to FiRM. Neither establishes the historical version.
-2. Select the exact build and block in [versions.csv](versions.csv). Its catalog path is relative to the repository root. The 43 snapshots reuse 29 catalog builds on this branch and [14 isolated products](../continuation/README.md). Their 1,425 contract records and 38,161 callable entries can repeat across versions. Read each build's limitations, omissions and source references.
+2. Select the exact build and block in [versions.csv](versions.csv). Its catalog path is relative to the repository root. The 49 snapshots reuse 35 catalog builds on this branch and [14 isolated products](../continuation/README.md). Their 1,681 contract records and 42,832 callable entries can repeat across versions. Read each build's limitations, omissions and source references.
 3. Join the build to [build-contracts.csv](build-contracts.csv) by build ID. Join its interface to [interfaces.csv](interfaces.csv) for signatures, selectors and mutability. The same interface can belong to many deployments. The key is the first 24 hex digits of SHA-256 over compact JSON of sorted signature, selector and mutability triples. An empty selector can indicate a fallback or receive entry. Empty interfaces have zero rows. The original catalogs contain the source nodes.
-4. Filter [firms.csv](firms.csv) by build and join [scope.csv](scope.csv) on **build, reportId and evidencePath**. The 328 references include repeated documents, 286 distinct document hashes and 51 firm or review platform labels. The 2,960 scope rows include report lists, direct file references and supplemental comparisons. Some reports lack file mappings. Read the cited evidence for exclusions, attribution rulings and review revisions. Source differences and unknowns remain visible. A listed file alone gives no function credit. A later audit cannot establish earlier coverage.
+4. Filter [firms.csv](firms.csv) by build and join [scope.csv](scope.csv) on **build, reportId and evidencePath**. The 431 references include repeated documents, 375 distinct document hashes and 55 firm or review platform labels. The 4,160 scope rows include report lists, direct file references and supplemental comparisons. Some reports lack file mappings. Read the cited evidence for exclusions, attribution rulings and review revisions. Source differences and unknowns remain visible. A listed file alone gives no function credit. A later audit cannot establish earlier coverage.
 
 ## Trace deployments independently
 
@@ -23,6 +25,12 @@ This is a working index. No family is marked complete. The [incident list](inven
 A project interface comes from its linked ABI even if the runtime differs or the address is a proxy. A direct interface describes the contract at that address. Neither resolves delegated behavior by itself. Missing data means unknown. Registry interfaces cover named ABI functions only. Three nonstandard library entries at Balancer ManagedPoolAmmLib could not be decoded. Signature counts exclude internal functions and do not measure coverage.
 
 [Routing](routing.csv) preserves 105 matching eth_call returns from both providers. Replay the destination and calldata at the row's block. The Euler V1 [module IDs](https://github.com/euler-xyz/euler-contracts/blob/6d1d7d11fc6cc74a92feded055315e562eaf9cb8/contracts/Constants.sol) were checked at blocks 16,815,366 and 26,392,435. Nomad beacon reads used blocks 15,253,305 and 26,392,435. The 71 nonzero responses include repeated targets. Both providers agreed on target code hashes at each indicated height. Zero returns are preserved. These observations do not give a complete timeline or transaction-specific attribution.
+
+## Compare historical code
+
+[Block boundaries](boundaries.csv) select the block just before midnight UTC on the date of each family's anchor incident. Both providers returned matching block numbers, hashes, timestamps and parent links. [Historical comparisons](historical.csv) join each family and address to eth_getCode at that height. Repeated incidents need their own time checks.
+
+Of 1,812 distinct family and address pairs, 781 had equal nonempty runtime hashes at both blocks, 1,025 had code only at the later block and six had no code at either block. For 61 pairs, at least one artifact for that address also matched the earlier runtime. None of these counts imply equivalent storage or configuration. All listed LI.FI and 88mph addresses lacked code at the earlier boundaries. Earlier deployments and any same-day changes remain open.
 
 ## Check the index
 
