@@ -34,3 +34,14 @@ USD3l forwards the same 54 selectors as sUSD3 to the existing Yearn implementati
 All four status checkers passed with zero failures or unavailable entries. Of the 991 prior entries in the draft, the 42 cited Vesper statuses changed and the other 949 rows are identical. The repository verifier passed for 100 builds and 101,928 total callable entries. [Checker patch](follow-up-checker-registration.patch)
 
 The [3Jane LCC intake](3JANE-LCC.md) follows this batch. The implementation CSV tracks the current backlog. The official address census also includes direct deployments and addresses whose source has yet to be matched. [Current deployment census](deployment-census.csv) · [Implementation source coverage](implementation-source-coverage.csv)
+
+## OpenZeppelin phase check for stake.link proxy fallbacks
+
+The FundFlowController, WithdrawalPool and POL StakingPool proxy fallbacks use the same deployed OpenZeppelin
+`Proxy.sol`. The Contracts 5.0 audit names that file in Phase 2 on page 7 at `8fff875589443c607ac4ef2d201a6d8bec5a43c8`.
+The normalized deployed file differs at that revision. Phase 4 and Phase 5 list other files. Their copies of
+`Proxy.sol` match the deployment, which caused three false positives in the earlier-version checker.
+
+The [checker registration](stake-link-library-phase.patch) applies the existing library-scope phase rule to
+stake.link. All three fallbacks passed a replay of the earlier-version check with Phase 2 as the only applicable
+reviewed revision. The source bindings, statuses and catalog rows are identical to the preceding revision.
