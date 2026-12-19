@@ -1,6 +1,6 @@
 {
   "id": "stakedotlink-link",
-  "name": "stake.link · LINK staking pool",
+  "name": "stake.link · Ethereum staking pools and strategies",
   "version": "Ethereum mainnet",
   "deploymentSource": "https://github.com/stakedotlink/contracts/blob/main/deployments/mainnet.json",
   "evidenceMode": "full",
@@ -146,6 +146,263 @@
       "role": "implementation",
       "compilationTarget": "contracts/core/StakingPool.sol:StakingPool",
       "storage": "more-stake-link-pol-stakingpool"
+    },
+    {
+      "key": "fp-stakedotlink-link-esptoken-031de5-impl",
+      "address": "0x0500e355c5342efa9dbc958d129a6949cc38794d",
+      "role": "implementation",
+      "compilationTarget": "contracts/src/EspTokenV2.sol:EspTokenV2",
+      "storage": "fp-stakedotlink-link-esptoken-031de5"
+    },
+    {
+      "key": "fp-stakedotlink-link-esptoken-031de5",
+      "address": "0x031de51f3e8016514bd0963d0b2ab825a591db9a",
+      "role": "proxy surface",
+      "compilationTarget": "src/UUPSProxy.sol:UUPSProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-esptoken-031de5-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-delegatorpool-aef186-impl",
+      "address": "0x86637a9aba90204575db67451ba273b01cada2a3",
+      "role": "implementation",
+      "compilationTarget": "DelegatorPool.sol:DelegatorPool",
+      "storage": "fp-stakedotlink-link-delegatorpool-aef186"
+    },
+    {
+      "key": "fp-stakedotlink-link-delegatorpool-aef186",
+      "address": "0xaef186611ec96427d161107ffe14bba8aa1c2284",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-delegatorpool-aef186-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-poolrouter-9ae789-impl",
+      "address": "0x6b4f81f9ebf8132d7fe114a1f96e333187979092",
+      "role": "implementation",
+      "compilationTarget": "PoolRouter.sol:PoolRouter",
+      "storage": "fp-stakedotlink-link-poolrouter-9ae789"
+    },
+    {
+      "key": "fp-stakedotlink-link-poolrouter-9ae789",
+      "address": "0x9ae7895258efb5ebda3e97e26f9819287c668a9a",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-poolrouter-9ae789-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-eth-liquidsdindexpool-535321-impl",
+      "address": "0x3509d9320660b2ffea0225b0006c98f1d6293c14",
+      "role": "implementation",
+      "compilationTarget": "LiquidSDIndexPool.sol:LiquidSDIndexPool",
+      "storage": "fp-stakedotlink-link-eth-liquidsdindexpool-535321"
+    },
+    {
+      "key": "fp-stakedotlink-link-eth-liquidsdindexpool-535321",
+      "address": "0x535321013a1e2d5af3b1853812a64ca3fc6c1fa1",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-eth-liquidsdindexpool-535321-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-ixeth-lidolsdindexadapter-eb9f29-impl",
+      "address": "0x818561a566286f70200be522f0258f2bd8abf458",
+      "role": "implementation",
+      "compilationTarget": "LidoLSDIndexAdapter.sol:LidoLSDIndexAdapter",
+      "storage": "fp-stakedotlink-link-ixeth-lidolsdindexadapter-eb9f29"
+    },
+    {
+      "key": "fp-stakedotlink-link-ixeth-lidolsdindexadapter-eb9f29",
+      "address": "0xeb9f29b6395db28c0861c24f1cbfceee1ff0791d",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-ixeth-lidolsdindexadapter-eb9f29-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-ixeth-rocketpoollsdindexadapter-602553-impl",
+      "address": "0x460c810bdc4bf9464aa574a6f6ebfdfd1f9ca800",
+      "role": "implementation",
+      "compilationTarget": "RocketPoolLSDIndexAdapter.sol:RocketPoolLSDIndexAdapter",
+      "storage": "fp-stakedotlink-link-ixeth-rocketpoollsdindexadapter-602553"
+    },
+    {
+      "key": "fp-stakedotlink-link-ixeth-rocketpoollsdindexadapter-602553",
+      "address": "0x6025533b9e095ab2730e1ad50219be8293d66220",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-ixeth-rocketpoollsdindexadapter-602553-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-metis-l1strategy-93c3d7-impl",
+      "address": "0x142b9850f26dc95ff8b8c972de7ce63eadbf6a64",
+      "role": "implementation",
+      "compilationTarget": "contracts/metisStaking/L1Strategy.sol:L1Strategy",
+      "storage": "fp-stakedotlink-link-metis-l1strategy-93c3d7"
+    },
+    {
+      "key": "fp-stakedotlink-link-metis-l1strategy-93c3d7",
+      "address": "0x93c3d7039743f0a8cdb6d3e240f07153f2b52ef1",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-metis-l1strategy-93c3d7-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-metis-l1transmitter-5e2a7b-impl",
+      "address": "0xb1abe6ddc78caec754b690cc499e5fc8496b1063",
+      "role": "implementation",
+      "compilationTarget": "contracts/metisStaking/L1Transmitter.sol:L1Transmitter",
+      "storage": "fp-stakedotlink-link-metis-l1transmitter-5e2a7b"
+    },
+    {
+      "key": "fp-stakedotlink-link-metis-l1transmitter-5e2a7b",
+      "address": "0x5e2a7b992769e43d4e76a4bb92de9c0532f25cde",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-metis-l1transmitter-5e2a7b-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-prioritypool-cfa197-impl",
+      "address": "0x8e0cd48bc25945114a173749c05ce9c7e7aaa40e",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/priorityPool/PriorityPool.sol:PriorityPool",
+      "storage": "fp-stakedotlink-link-pol-prioritypool-cfa197"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-prioritypool-cfa197",
+      "address": "0xcfa197495cf8e82d7b5df858f55b73208b8b9d67",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-pol-prioritypool-cfa197-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-withdrawalpool-bfbf47-impl",
+      "address": "0xf3683dc79a1447068e17d0d6fe64dd2824b897aa",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/priorityPool/WithdrawalPool.sol:WithdrawalPool",
+      "storage": "fp-stakedotlink-link-pol-withdrawalpool-bfbf47"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-withdrawalpool-bfbf47",
+      "address": "0xbfbf47b2a3b9e54a44257bf57d4b078170096458",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-pol-withdrawalpool-bfbf47-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-polygonstrategy-7d145a-impl",
+      "address": "0x0c1b992616915871ba921bbe14bb51928a07e129",
+      "role": "implementation",
+      "compilationTarget": "contracts/polygonStaking/PolygonStrategy.sol:PolygonStrategy",
+      "storage": "fp-stakedotlink-link-pol-polygonstrategy-7d145a"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-polygonstrategy-7d145a",
+      "address": "0x7d145ad7860d0a9c7bb824d5b2f85f575d0300aa",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-pol-polygonstrategy-7d145a-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-polygonfundflowcontroller-70f7da-impl",
+      "address": "0xf11af84e2c8ea43dfce24bf0fbfbbe4975f21e91",
+      "role": "implementation",
+      "compilationTarget": "contracts/polygonStaking/PolygonFundFlowController.sol:PolygonFundFlowController",
+      "storage": "fp-stakedotlink-link-pol-polygonfundflowcontroller-70f7da"
+    },
+    {
+      "key": "fp-stakedotlink-link-pol-polygonfundflowcontroller-70f7da",
+      "address": "0x70f7daba7f2d0866088ecb1e3b29401a97f65951",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-pol-polygonfundflowcontroller-70f7da-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-prioritypool-dc2686-impl",
+      "address": "0x090abe0e6bd58b8cd09b622ff1bde2b48b4cee55",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/priorityPool/PriorityPool.sol:PriorityPool",
+      "storage": "fp-stakedotlink-link-esp-prioritypool-dc2686",
+      "sourceRegistry": "blockscout"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-prioritypool-dc2686",
+      "address": "0xdc26867b7d0f599bd2def704468a8cf073375fd3",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-esp-prioritypool-dc2686-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-withdrawalpool-908b89-impl",
+      "address": "0xbb782308bed54266a64e61e2dfe4cdc984aa44fb",
+      "role": "implementation",
+      "compilationTarget": "contracts/core/priorityPool/WithdrawalPool.sol:WithdrawalPool",
+      "storage": "fp-stakedotlink-link-esp-withdrawalpool-908b89"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-withdrawalpool-908b89",
+      "address": "0x908b892276fb70fb6fd362ff97d58e7abf6d3690",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-esp-withdrawalpool-908b89-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-espressostrategy-f0fb3a-impl",
+      "address": "0xc0d18551f249494f5900f5f99c03cf1d8ea6f70c",
+      "role": "implementation",
+      "compilationTarget": "contracts/espressoStaking/EspressoStrategy.sol:EspressoStrategy",
+      "storage": "fp-stakedotlink-link-esp-espressostrategy-f0fb3a"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-espressostrategy-f0fb3a",
+      "address": "0xf0fb3aa0f6a4b84494b78f81103a789e81540344",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-esp-espressostrategy-f0fb3a-impl"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-espressofundflowcontroller-f36bdb-impl",
+      "address": "0x4397095f3d69c64aad1e8de61980064e3bdb934f",
+      "role": "implementation",
+      "compilationTarget": "contracts/espressoStaking/EspressoFundFlowController.sol:EspressoFundFlowController",
+      "storage": "fp-stakedotlink-link-esp-espressofundflowcontroller-f36bdb"
+    },
+    {
+      "key": "fp-stakedotlink-link-esp-espressofundflowcontroller-f36bdb",
+      "address": "0xf36bdbc45219f9fbac0741a92a546f95c97104bd",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-stakedotlink-link-esp-espressofundflowcontroller-f36bdb-impl"
     },
     {
       "key": "stakelink-link-wrappedsdtoken",
@@ -2010,12 +2267,8 @@
     "Source-registry identity and pinned runtime observations are not an independently reproduced audited build or released POA coverage.",
     "Public/external ABI entries may require roles, ownership, callbacks or particular contract state; no transaction is submitted here.",
     "Report-derived scope remains candidate evidence. Missing firm authentication, build linkage, exclusions and dependency applicability are not bypassed.",
+    "Ethereum staking pools, derivative index funds and strategies represented by the listed deployments. Remaining addresses and unverified implementations are tracked in the deployment census.",
     "LINK staking scope. The vault inventory and in-protocol dependencies require reconciliation.",
-    "Scope is the named code targets and their imported ABIs, not every deployment in this protocol family.",
-    "Compiler AST edges are static possibilities. Conditional branches, interface targets and inline assembly do not prove execution.",
-    "Source-registry identity and pinned runtime observations are not an independently reproduced audited build or released POA coverage.",
-    "Public/external ABI entries may require roles, ownership, callbacks or particular contract state; no transaction is submitted here.",
-    "Report-derived scope remains candidate evidence. Missing firm authentication, build linkage, exclusions and dependency applicability are not bypassed.",
     "Four vault proxy classes and two shared implementation contracts.",
     "432 vaults enumerated from getVaults() on both Strategy controllers. Four proxy classes account for distinct runtimes, while three community classes share one implementation."
   ]

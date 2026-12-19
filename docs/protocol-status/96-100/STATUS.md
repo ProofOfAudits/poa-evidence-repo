@@ -85,51 +85,50 @@ observed bytecode identity of the other class members.
 
 ## Current integration and release status
 
-[PR #53](https://github.com/ProofOfAudits/poa-evidence-repo/pull/53) targets
-[PR #54](https://github.com/ProofOfAudits/poa-evidence-repo/pull/54). The current comparison pins #54 at
-`a46ce336cf95843c695fbeedc92cb275e0ce88d4`. The two drafts share 14 stake.link deployment addresses and
-340 address-and-signature pairs with matching deployed runtime and defining source paths. The single
-`stakedotlink-link` build retains all 397 entries from #54, including their exported statuses and sources.
-It adds 136 unique callable entries from the stake.link inventory and 71 from the vault classes and implementations.
-It covers 32 catalog contract entries and 604 callables. All 432 vault instances have two-provider bytecode and
-implementation-slot evidence, with Sourcify-verified representatives for all four runtime classes.
-[Current overlap receipt](overlap-with-54-current.json) ·
-[Integration summary](../../../data/drafts/96-100/integration/summary.json)
+[PR #53](https://github.com/ProofOfAudits/poa-evidence-repo/pull/53) is based on
+[PR #54](https://github.com/ProofOfAudits/poa-evidence-repo/pull/54) at `d06cbf270aff61d1cc6dd3398d05cdd5c28e1d21`.
+The single stake.link build preserves all 987 baseline rows with identical exported statuses and sources.
+It adds 207 distinct callables, including 71 for four vault proxy classes and two implementations. Two providers
+agreed on the pinned runtime and implementation slots for all 432 vault instances. The combined stake.link
+catalog has 1,194 callables. [Integration summary](../../../data/drafts/96-100/integration/summary.json)
 
-The combined candidate contains 104 builds and 103,452 callable entries. The catalog files and supplements remain
-in the draft evidence directory. The website export covers 1,794 callables across the five candidate products,
-including the 397 inherited stake.link rows. There are 545 unchecked callables.
+The combined candidate has 104 builds and 105,451 callables. The five affected product exports have 2,405
+callables and zero unchecked rows.
 
-| Product | Same code | Earlier version | Code not confirmed | No report found yet | Unchecked |
+| Product | Same code | Earlier version | Code not confirmed | No report found yet | Total |
 |---|---:|---:|---:|---:|---:|
-| Coinbase cbETH | 0 | 0 | 28 | 0 | 62 |
-| stake.link LINK staking | 25 | 248 | 124 | 77 | 130 |
-| Saturn USDat | 74 | 3 | 0 | 0 | 80 |
-| Circle Gateway | 76 | 0 | 0 | 0 | 67 |
-| Flux Finance | 0 | 0 | 594 | 0 | 206 |
-| **Total** | **175** | **251** | **746** | **77** | **545** |
+| Coinbase cbETH | 0 | 0 | 28 | 62 | 90 |
+| stake.link | 60 | 455 | 292 | 387 | 1,194 |
+| Saturn USDat | 56 | 30 | 34 | 37 | 157 |
+| Circle Gateway | 84 | 2 | 0 | 57 | 143 |
+| Flux Finance | 0 | 14 | 767 | 40 | 821 |
+| **Total** | **200** | **501** | **1,121** | **583** | **2,405** |
 
-The ChainSecurity September 2026 Circle Gateway report supplies 21 identical source bindings at its public reviewed
-release. Saturn's OpenZeppelin bindings use the matching reviewed phases for AccessControl, ERC1155Holder and
-ProxyAdmin. Flux's Code4rena links identify files and a code reference. The report leaves its reviewed revision
-unresolved, so the 594 linked rows remain code unconfirmed.
+The three proxy fallback failures reproduced on #54 and passed after applying the checker’s existing
+library-scope phase rule. OpenZeppelin’s 5.0 review names `Proxy.sol` at the Phase 2 revision
+`8fff875589443c607ac4ef2d201a6d8bec5a43c8`. Later phases matched the deployment but scoped other files.
+The corrected check preserves the earlier-version labels. [Stake.link library-phase correction](../core-defi/stake-link-library-phase.patch)
 
-| Website check | Pass | Fail | Unavailable |
-|---|---:|---:|---:|
-| Same code | 175 | 0 | 0 |
-| Earlier version | 248 | 3 | 0 |
-| Code unconfirmed | 746 | 0 | 0 |
-| No report found | 77 | 0 | 0 |
+Saturn’s OpenZeppelin bindings use the phases that list the defining files. ChainSecurity names the Saturn
+PYUSDx dependency files at its initial review revision. The cited repository does not publicly serve the review
+tree, so the code remains unconfirmed. The two Circle post-mint source bundles use a local Pausing module.
+The two Gateway reports list the module under `modules/common`, a different defining source path.
+[Status evidence and scope records](../../../data/drafts/96-100/integration/status-evidence/)
 
-The earlier-version failures are the FundFlowController, WithdrawalPool and POL StakingPool proxy fallbacks
-inherited from #54. Each matches OpenZeppelin's reviewed `Proxy.sol` at `adbb8c9d27e7`. Their unchanged
-baseline rows and the checker findings are recorded for an explicit status correction on the base.
-The 545 unchecked rows sit outside the four checker totals.
+Flux’s ten Ethereum registry addresses are present. The active Comptroller points to FluxOracle at
+`0xa42e17f72aefc6ae585a08e6058a38ec036d37ec`. Providers agreed on the runtime and the configured price
+route for all five markets. Sourcify verified the full runtime. The checksum-pinned compiler reproduced its ABI,
+adding 21 callable entries. Nethermind names the oracle’s defining file and initial reviewed revision. The cited
+Git tree remains unavailable, so the code is unconfirmed. The OUSG oracle routes pricing through an external
+Chainlink aggregator proxy. [Flux registry](https://docs.fluxfinance.com/addresses) ·
+[FluxOracle pinned proof](../../../data/drafts/96-100/integration/flux-oracle/)
 
-[Checker results and unchecked source paths](../../../data/drafts/96-100/integration/status-evidence/status-checkpoint.json) ·
-[Publisher report inventory](../../../data/drafts/96-100/integration/status-evidence/report-discovery.json) ·
-[Remaining file mentions and pages](../../../data/drafts/96-100/integration/status-evidence/search-triage.json)
+All four checks passed on the 1,815-callable candidate before the latest #54 expansion. The checker checkpoint
+records the results for the current baseline and candidate.
 
-The release gate remains open for the unchecked entries, unresolved deployment coverage, independent approval of
-the complete submission, and integration of the draft base stack. The public release has not been activated from
-this PR.
+The production stack still includes open drafts #48–#52 and #54. The latest #54 census records six
+implementations without qualifying source, including the stake.link ixETH Coinbase and Frax adapters.
+Fresh registry checks returned no qualifying source for these two implementations. The release has not
+been activated. [PR #54 source census](../core-defi/IMPLEMENTATION-SOURCES.md) ·
+[Source recheck](../../../data/drafts/96-100/integration/status-evidence/stake-unverified-source-check.json) ·
+[Checker checkpoint](../../../data/drafts/96-100/integration/status-evidence/status-checkpoint.json)
