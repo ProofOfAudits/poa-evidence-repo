@@ -13,3 +13,9 @@ DeFiLlama Ethereum TVL observed on 2026-12-19. Main at bed735c1434765d8dd6008ad3
 Circle xReserve covers the Ethereum reserve for the USDCx listing. Aegis covers YUSD and sYUSD. StakeStone covers the ETH-backed STONE product. The deployment boundary is Ethereum block 26,392,435.
 
 Hold this draft until catalog completeness, callable classifications, the four status checks, published-row comparison and independent review are complete.
+
+## Evidence checkpoint
+
+The reference build and its paired pinned runtime receipts are in the draft catalog. The expanded draft includes newly registered proxy, administrator, registry, adapter and gateway sources. The audit-status receipts record the first checker findings, with open rows left unchecked while their report scope is verified.
+
+Pinned read-only calls discovered two Aegis dependencies, a StakeStone strategy and five registered xReserve domains. The draft receipts preserve these paths for the completeness pass. No release has been activated.

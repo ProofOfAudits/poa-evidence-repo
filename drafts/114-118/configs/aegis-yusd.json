@@ -40,7 +40,14 @@
       "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
       "deploymentNote": "From the official deployment address registry.",
       "proxyOf": "aegis-yusd-syusd-implementation-b0c63b",
-      "proxyKind": "eip1967"
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "aegis-yusd-syusd-admin-5b35fc",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
     },
     {
       "key": "aegis-yusd-syusd-implementation-b0c63b",
@@ -48,6 +55,14 @@
       "role": "implementation",
       "storage": "aegis-yusd-syusd-fe0ccc",
       "compilationTarget": "contracts/sYUSD.sol:sYUSD",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    },
+    {
+      "key": "aegis-yusd-syusd-admin-5b35fc",
+      "address": "0x5b35fca1874083000a6ef64ff27c891f311282a9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
       "deploymentNote": "Resolved from a pinned proxy slot or beacon."
     }
   ],
@@ -69,11 +84,6 @@
       "name": "sjUSD",
       "address": "0x4aa8949bb47da4b4f27345404ba1e5e7ea90bdb3",
       "reason": "Separate Aegis jUSD product"
-    },
-    {
-      "name": "sYUSD admin",
-      "address": "0x5b35fca1874083000a6ef64ff27c891f311282a9",
-      "reason": "Verified Solidity source for the pinned bytes remains outstanding."
     }
   ]
 }
