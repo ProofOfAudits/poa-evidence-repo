@@ -123,8 +123,9 @@ Git tree remains unavailable, so the code is unconfirmed. The OUSG oracle routes
 Chainlink aggregator proxy. [Flux registry](https://docs.fluxfinance.com/addresses) ·
 [FluxOracle pinned proof](../../../data/drafts/96-100/integration/flux-oracle/)
 
-All four checks passed on the 1,815-callable candidate before the latest #54 expansion. The checker checkpoint
-records the results for the current baseline and candidate.
+All four website status checkers passed on the 2,405-callable export, with zero failures and zero unavailable
+entries. The repository catalog verifier passed on all 104 exact builds and 105,451 callables. The checker
+checkpoint records the results and the exact comparison of the 987 retained rows.
 
 The production stack still includes open drafts #48–#52 and #54. The latest #54 census records six
 implementations without qualifying source, including the stake.link ixETH Coinbase and Frax adapters.
