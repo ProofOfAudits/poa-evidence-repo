@@ -10,6 +10,9 @@ names = """
 inventory versions build-contracts firms scope interfaces registries contracts
 historical implementation-history report-scopes contest-sources contest-functions
 beanstalk-reports beanstalk-files beanstalk-functions audit-leads
+evidence/queue evidence/reviews evidence/observations evidence/interfaces
+evidence/comparisons evidence/review-files evidence/contest-paths evidence/parity-interfaces
+evidence/definitions evidence/source-rechecks
 """.split()
 
 
