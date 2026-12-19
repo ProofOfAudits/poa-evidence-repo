@@ -1,0 +1,169 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "full-versions-2026-12-17-3jane-lending",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/3jane-protocol/audits/1a852c43fb6047a71fc772b23a09152dce9c5618/electisec-audit.pdf",
+      "publisher": "3jane-protocol",
+      "fetchedAt": "2026-12-17T15:32:42Z",
+      "contentSha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/3jane-protocol/audits/1a852c43fb6047a71fc772b23a09152dce9c5618/electisec-audit.pdf"
+    },
+    "report": {
+      "title": "3Jane Moneymarket Smart Contract Security Assessment",
+      "firmName": "Electisec",
+      "publishedAt": "2025-10-18",
+      "reportUri": "https://raw.githubusercontent.com/3jane-protocol/audits/1a852c43fb6047a71fc772b23a09152dce9c5618/electisec-audit.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/3jane-protocol/moneymarket-contracts",
+      "reviewedCommit": "bcfbebfac56f0e8d1497efde6524eeb3e4d553ea",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "review-bcfbebfa",
+        "kind": "reviewed_revision",
+        "target": "bcfbebfac56f0e8d1497efde6524eeb3e4d553ea",
+        "statement": "The report states this review revision.",
+        "sourceLocation": {
+          "documentSha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+          "locator": "page:5;section:Scope",
+          "page": 5,
+          "quote": "bcfbebfac56f0e8d1497efde6524eeb3e4d553ea",
+          "quoteSha256": "d829f6575d7363cb9f8c8a8bb93b4fc9316039848424b0c7344a4eb422d6b0d2"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "The review reference is not a deployment attestation."
+      },
+      {
+        "claimId": "scope-MorphoCredit",
+        "kind": "included_contract",
+        "target": "MorphoCredit.sol:MorphoCredit",
+        "statement": "The report scope names this source file.",
+        "sourceLocation": {
+          "documentSha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+          "locator": "page:3;section:Scope",
+          "page": 3,
+          "quote": "MorphoCredit.sol",
+          "quoteSha256": "937b97d3ac271f435a6cc5fac09dba90f1db2e454e44c17473581597c0191532"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      },
+      {
+        "claimId": "scope-Morpho",
+        "kind": "included_contract",
+        "target": "Morpho.sol:Morpho",
+        "statement": "The report scope names this source file.",
+        "sourceLocation": {
+          "documentSha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+          "locator": "page:3;section:Scope",
+          "page": 3,
+          "quote": "Morpho.sol",
+          "quoteSha256": "4de77c5f548cf239faf27e2892a76c073e226acaef0b0ae9b0fc6d33381fae3c"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ]
+  },
+  "draft": false
+}

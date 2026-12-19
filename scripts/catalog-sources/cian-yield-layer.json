@@ -1,0 +1,496 @@
+{
+  "id": "cian-yield-layer",
+  "name": "CIAN \u00b7 Ethereum Yield Layer vaults and strategies",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://docs.cian.app/yieldlayer/for-builders-developer-documentation/yield-layer-contracts.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-cian-yield-layer-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/cian-yield-layer.summary.json",
+  "contracts": [
+    {
+      "key": "cian",
+      "address": "0xb13aa2d0345b0439b064f26b82d8dcf3f508775d",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cian-impl"
+    },
+    {
+      "key": "cian-impl",
+      "address": "0xa1dc0b6a02ab091580dc57bdd5fe8a9e577e0842",
+      "role": "implementation",
+      "storage": "cian",
+      "compilationTarget": "contracts/main/vault/VaultYieldETH.sol:VaultYieldETH"
+    },
+    {
+      "key": "add-rseth",
+      "address": "0xd87a19ff681ae98bf10d2220d1ae3fbd374ade4e",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-rseth-impl"
+    },
+    {
+      "key": "add-rseth-impl",
+      "address": "0x90639665f88fb7a8258608fcc6d5e2bf8d5dfc01",
+      "role": "implementation",
+      "storage": "add-rseth",
+      "compilationTarget": "contracts/main/VaultYieldRSETH.sol:VaultYieldRSETH"
+    },
+    {
+      "key": "add-btclst",
+      "address": "0x6c77bde03952bbcb923815d90a73a7ed7ec895d1",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-btclst-impl"
+    },
+    {
+      "key": "add-btclst-impl",
+      "address": "0xa994911ee05de3c183533b2dd68ceeb7490de97c",
+      "role": "implementation",
+      "storage": "add-btclst",
+      "compilationTarget": "contracts/main/Vault.sol:Vault"
+    },
+    {
+      "key": "add-unibtc",
+      "address": "0xcc7e6de27ddf225e24e8652f62101dab4656e20a",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-unibtc-impl"
+    },
+    {
+      "key": "add-unibtc-impl",
+      "address": "0xa47f02f475ca9032975da63aebc600f1b1cddd8f",
+      "role": "implementation",
+      "storage": "add-unibtc",
+      "compilationTarget": "contracts/main/vault/Vault.sol:Vault"
+    },
+    {
+      "key": "more-cian-yield-layer-ezeth",
+      "address": "0x3d086b688d7c0362be4f9600d626f622792c4a20",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-cian-yield-layer-ezeth-impl"
+    },
+    {
+      "key": "more-cian-yield-layer-ezeth-impl",
+      "address": "0x75a32b9ed2c5189372bd14bf4e59630b57022a32",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/vault/Vault.sol:Vault",
+      "storage": "more-cian-yield-layer-ezeth"
+    },
+    {
+      "key": "more-cian-yield-layer-wbeth",
+      "address": "0x7bfc0e982985556d17539adc630d8bf888d9004a",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-cian-yield-layer-wbeth-impl"
+    },
+    {
+      "key": "more-cian-yield-layer-wbeth-impl",
+      "address": "0x3e6598505c9fa2695905dea38f0bd60e39b92222",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/Vault.sol:Vault",
+      "storage": "more-cian-yield-layer-wbeth"
+    },
+    {
+      "key": "more-cian-yield-layer-uscc-usdc",
+      "address": "0x7223d0bc232e369f1cbdb6acb383e09af4b09bd6",
+      "role": "proxy surface",
+      "compilationTarget": "dependencies/@openzeppelin-contracts-5.0.2/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-cian-yield-layer-uscc-usdc-impl"
+    },
+    {
+      "key": "more-cian-yield-layer-uscc-usdc-impl",
+      "address": "0x1708534e4df7813aa86e328adef287c5c5346187",
+      "role": "implementation",
+      "compilationTarget": "src/main/Vault.sol:Vault",
+      "storage": "more-cian-yield-layer-uscc-usdc"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyethconverter-e2da45-impl",
+      "address": "0x89ad2070b7522b08aa046e100350a9c2afc9758c",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/converter/StrategyETHConverter.sol:StrategyETHConverter",
+      "storage": "fp-cian-yield-layer-strategyethconverter-e2da45"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyethconverter-e2da45",
+      "address": "0xe2da457580a0b4ada538fea681daaba3a1bdea7e",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyethconverter-e2da45-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3lido-07833e-impl",
+      "address": "0x9191dc9e81bef6feea0dc4d6994d5392b898edf8",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/aavev3_lido/StrategyAAVEV3LIDO.sol:StrategyAAVEV3LIDO",
+      "storage": "fp-cian-yield-layer-strategyaavev3lido-07833e"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3lido-07833e",
+      "address": "0x07833eadf87cd3079da281395f2fba24b61f90f7",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyaavev3lido-07833e-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategymellowsteakhouse-fed44e-impl",
+      "address": "0x67c0d275d5c74354892c2281b6b5494349323ff6",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/mellow/StrategyMellowSteakhouse.sol:StrategyMellowSteakhouse",
+      "storage": "fp-cian-yield-layer-strategymellowsteakhouse-fed44e"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategymellowsteakhouse-fed44e",
+      "address": "0xfed44edf4560dc09271d3a7d514b843f789540a5",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategymellowsteakhouse-fed44e-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategycompoundrseth-3e2fc6-impl",
+      "address": "0xb45222a152d4a05f791df8e101f8bf8e86e640e9",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/compound/StrategyCompoundRSETH.sol:StrategyCompoundRSETH",
+      "storage": "fp-cian-yield-layer-strategycompoundrseth-3e2fc6"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategycompoundrseth-3e2fc6",
+      "address": "0x3e2fc649e407e4bf0e14d620284add5366f2ac2d",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategycompoundrseth-3e2fc6-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3lidoezeth-d68133-impl",
+      "address": "0xc9efa810f70454230f8d7f18f7b44a7907e66887",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/aavev3_lido_ezeth/StrategyAAVEV3EzETH.sol:StrategyAAVEV3EzETH",
+      "storage": "fp-cian-yield-layer-strategyaavev3lidoezeth-d68133"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3lidoezeth-d68133",
+      "address": "0xd6813390a28c8e3bc0dc838a346bd48f98b6da6f",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyaavev3lidoezeth-d68133-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3rseth-1114d5-impl",
+      "address": "0x48bf0e645054b5cbe5636acd267d20022179d72f",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/aavev3_rseth/StrategyAAVEV3RsETH.sol:StrategyAAVEV3RsETH",
+      "storage": "fp-cian-yield-layer-strategyaavev3rseth-1114d5"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3rseth-1114d5",
+      "address": "0x1114d5c199dae5f94a045947e3df776e9f9c07c4",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyaavev3rseth-1114d5-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3coreezeth-ef9920-impl",
+      "address": "0xb827ca337c5f47eabfc48437dbce26519eba7509",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/aavev3_ezeth/StrategyAAVEV3CoreEzETH.sol:StrategyAAVEV3CoreEzETH",
+      "storage": "fp-cian-yield-layer-strategyaavev3coreezeth-ef9920"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3coreezeth-ef9920",
+      "address": "0xef992050dff61225ba6fb6018a106a6e2b2569a3",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyaavev3coreezeth-ef9920-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3-21625f-impl",
+      "address": "0x2410a81335054b08fbed3b3a07653d71d843383c",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/aavev3/StrategyAAVEV3.sol:StrategyAAVEV3",
+      "storage": "fp-cian-yield-layer-strategyaavev3-21625f"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3-21625f",
+      "address": "0x21625ffc879de0ba9fc3206f9d9edfe74c4b0a71",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyaavev3-21625f-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategycompound-b69ca6-impl",
+      "address": "0x21047effcc9dc9f88f47fe823ea9e2453593d7a0",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/compound/StrategyCompound.sol:StrategyCompound",
+      "storage": "fp-cian-yield-layer-strategycompound-b69ca6"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategycompound-b69ca6",
+      "address": "0xb69ca6d2fb435318800f267dd217d64fa4be137e",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategycompound-b69ca6-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3rseth-659195-impl",
+      "address": "0x58136e0732fbb9e49128cedcd025b7feee6dfa40",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/aavev3RsETH/StrategyAAVEV3RsETH.sol:StrategyAAVEV3RsETH",
+      "storage": "fp-cian-yield-layer-strategyaavev3rseth-659195"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3rseth-659195",
+      "address": "0x659195fb6c4d77cf116564cb6487d2effd60bce3",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyaavev3rseth-659195-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategycompoundwsteth-4f8fb2-impl",
+      "address": "0x0c94ff7e0f313f5a8ed076c50b4bb6f422f4d343",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/compoundWstETH/StrategyCompoundWstETH.sol:StrategyCompoundWstETH",
+      "storage": "fp-cian-yield-layer-strategycompoundwsteth-4f8fb2"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategycompoundwsteth-4f8fb2",
+      "address": "0x4f8fb256408f52b783aa5c57072f730105daca36",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategycompoundwsteth-4f8fb2-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3rsethlido-37e8c1-impl",
+      "address": "0xb647f426673192de5cfdfac4c21b319534a09084",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/aavev3RsETHLIDO/StrategyAAVEV3RsETHLIDO.sol:StrategyAAVEV3RsETHLIDO",
+      "storage": "fp-cian-yield-layer-strategyaavev3rsethlido-37e8c1"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3rsethlido-37e8c1",
+      "address": "0x37e8c1ce79bb065fce560382b32b6940a899c176",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyaavev3rsethlido-37e8c1-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3rseth-eth-strategyaavev3wrsethplasma-mainnet-8cb042-impl",
+      "address": "0xa0978088afa2227834e2d69811c2428a1af4401d",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/aaveV3RsETH_ETH/StrategyAAVEV3RsETH_ETH.sol:StrategyAAVEV3RsETH_ETH",
+      "storage": "fp-cian-yield-layer-strategyaavev3rseth-eth-strategyaavev3wrsethplasma-mainnet-8cb042"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3rseth-eth-strategyaavev3wrsethplasma-mainnet-8cb042",
+      "address": "0x8cb04249117d37fb42f3c805c1a60cfe801a0f6e",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyaavev3rseth-eth-strategyaavev3wrsethplasma-mainnet-8cb042-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategysolv-103e04-impl",
+      "address": "0x41076df3ed1c59860245471b918f423ec44b840d",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/solv/StrategySolv.sol:StrategySolv",
+      "storage": "fp-cian-yield-layer-strategysolv-103e04"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategysolv-103e04",
+      "address": "0x103e04a36b1123f6ba48874ac47d39acbfe20b97",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategysolv-103e04-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategypumpbtc-54e1c5-impl",
+      "address": "0xe170ee6fb2222b42362181537a21bd429cf7f1cc",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/pump/StrategyPump.sol:StrategyPump",
+      "storage": "fp-cian-yield-layer-strategypumpbtc-54e1c5"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategypumpbtc-54e1c5",
+      "address": "0x54e1c5834a65877d121cc63504cc36a1a10abfd5",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategypumpbtc-54e1c5-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategysatlayer-361ca6-impl",
+      "address": "0xb38bf76d4424fc8003679e06fc205de4d5d2eb56",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/satlayer/StrategySatLayer.sol:StrategySatLayer",
+      "storage": "fp-cian-yield-layer-strategysatlayer-361ca6"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategysatlayer-361ca6",
+      "address": "0x361ca6d12c39c315385dc2ac72cf04b6da37048b",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategysatlayer-361ca6-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategybedrock-53a6f6-impl",
+      "address": "0x24a4fb8cc04313c0c45c06ac87159f09546d9425",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/bedrock/StrategyBedrock18DEC2025.sol:StrategyBedrock18DEC2025",
+      "storage": "fp-cian-yield-layer-strategybedrock-53a6f6"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategybedrock-53a6f6",
+      "address": "0x53a6f68c159518eb1ecfbac5d1e4c77f0a683b26",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategybedrock-53a6f6-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategybedrock27mar27may2025-23701f-impl",
+      "address": "0x09511b16527af9067170c9267abf563fcd8cab3e",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/bedrock/StrategyBedrock22MAY2025.sol:StrategyBedrock22MAY2025",
+      "storage": "fp-cian-yield-layer-strategybedrock27mar27may2025-23701f"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategybedrock27mar27may2025-23701f",
+      "address": "0x23701fffbbe530ba86ec223d1042f855aaaa9795",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategybedrock27mar27may2025-23701f-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategydefault-7a4dc6-impl",
+      "address": "0x50292883441a5a39778b63a9a625d3cd4b83a338",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/default/StrategyDefault.sol:StrategyDefault",
+      "storage": "fp-cian-yield-layer-strategydefault-7a4dc6"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategydefault-7a4dc6",
+      "address": "0x7a4dc639a0fd1d54499c5a5bfe26cb29f3e72e7d",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategydefault-7a4dc6-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyavalon-f53634-impl",
+      "address": "0xf42b8eb69b6fcadb9191c15aa005a9c4a6d5cf00",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/avalon/StrategyAvalon.sol:StrategyAvalon",
+      "storage": "fp-cian-yield-layer-strategyavalon-f53634"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyavalon-f53634",
+      "address": "0xf53634eae40926d9d4e0025416fc4cf7f7da7773",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyavalon-f53634-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3-d4929b-impl",
+      "address": "0xc17944330fd63d7ae5a072269963ea3947a0fc2b",
+      "role": "implementation",
+      "compilationTarget": "contracts/main/strategies/aavev3/StrategyAAVEV3.sol:StrategyAAVEV3",
+      "storage": "fp-cian-yield-layer-strategyaavev3-d4929b"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavev3-d4929b",
+      "address": "0xd4929b0163e4af75a0ab8e1d0562f738021036bd",
+      "role": "proxy surface",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyaavev3-d4929b-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyzeroproxy-19afc0-impl",
+      "address": "0xf9e1a6e00c319a9713bc7e64893cfa8f26fffdc5",
+      "role": "implementation",
+      "compilationTarget": "src/main/strategies/zero/StrategyZero.sol:StrategyZero",
+      "storage": "fp-cian-yield-layer-strategyzeroproxy-19afc0"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyzeroproxy-19afc0",
+      "address": "0x19afc0c6ca56b62f26dea4ffe252e3f9834e1de8",
+      "role": "proxy surface",
+      "compilationTarget": "dependencies/@openzeppelin-contracts-5.0.2/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyzeroproxy-19afc0-impl"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavehorizonrwaproxy-87e30f-impl",
+      "address": "0x55d8540905cf18150cd3c2765015a817d8694561",
+      "role": "implementation",
+      "compilationTarget": "src/main/strategies/aave/StrategyAaveHorizonRWA.sol:StrategyAaveHorizonRWA",
+      "storage": "fp-cian-yield-layer-strategyaavehorizonrwaproxy-87e30f"
+    },
+    {
+      "key": "fp-cian-yield-layer-strategyaavehorizonrwaproxy-87e30f",
+      "address": "0x87e30f227e2297496dbf07fa0d357bc91aa20a1b",
+      "role": "proxy surface",
+      "compilationTarget": "dependencies/@openzeppelin-contracts-5.0.2/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-cian-yield-layer-strategyaavehorizonrwaproxy-87e30f-impl"
+    }
+  ],
+  "limitations": [
+    "Seven Ethereum Yield Layer vaults (stETH, rsETH, BTCLST, uniBTC, ezETH, wBETH and USCC/USDC) and 23 documented strategy deployments. Additional non-strategy dependencies and deployments without qualifying source are tracked separately."
+  ]
+}
