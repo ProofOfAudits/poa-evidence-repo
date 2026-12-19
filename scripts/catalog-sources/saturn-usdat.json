@@ -1,0 +1,52 @@
+{
+  "id": "saturn-usdat",
+  "name": "Saturn USDat",
+  "version": "Ethereum mainnet · block 26,392,435",
+  "deploymentSource": "https://github.com/saturn-organization/saturn-dollar/blob/d66431da702f9ef54d548a74e98544c275c48f03/README.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-saturn-usdat-2026-12-17.json",
+  "storeRuntime": "hash",
+  "contracts": [
+    {
+      "key": "saturn-usdat",
+      "address": "0x23238f20b894f29041f48D88eE91131C395Aaa71",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "saturn-usdat-logic"
+    },
+    {
+      "key": "saturn-usdat-logic",
+      "address": "0x496a4A33b6181F4536203488d9a05AC1429E702c",
+      "role": "implementation",
+      "storage": "saturn-usdat",
+      "compilationTarget": "src/USDat.sol:USDat"
+    },
+    {
+      "key": "saturn-proxyadmin",
+      "address": "0xcf1072DA5f0D127AEf99136489BAd08bFa3D1A7D",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin"
+    },
+    {
+      "key": "saturn-upgrade-timelock",
+      "address": "0xfD5782E3BFF366601da3973aE30C583dE4F08A67",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/common/SaturnTimelock.sol:SaturnTimelock"
+    },
+    {
+      "key": "saturn-asset-cap-timelock",
+      "address": "0x7D343D17896D2cd87A49b4fB8872298A883f78f7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/common/SaturnTimelock.sol:SaturnTimelock"
+    }
+  ],
+  "limitations": [
+    "USDat and its listed administration contracts."
+  ],
+  "extraReads": []
+}
