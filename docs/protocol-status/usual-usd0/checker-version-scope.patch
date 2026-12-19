@@ -1,0 +1,22 @@
+--- a/docs/evidence/true-negatives-2026-12-03/tnlib.py
++++ b/docs/evidence/true-negatives-2026-12-03/tnlib.py
+@@ -716 +716 @@
+-LATER_VERSION_PROTOCOLS = ("ssv", "obol", "uniswapv3", "uniswapv2", "liquidcollective", "meth", "m0", "cooler", "liquityv1", "stader", "nexusmutual", "compoundv2", "aavev2", "origin", "reserve", "defisaver", "mellow", "veda", "lagoon", "wbeth", "falcon", "re", "theo", "aavev4", "fxprotocol", "frankencoin", "inversefirm", "infinifi", "resolv", "treehouse-teth")
++LATER_VERSION_PROTOCOLS = ("ssv", "obol", "uniswapv3", "uniswapv2", "liquidcollective", "meth", "m0", "cooler", "liquityv1", "stader", "nexusmutual", "compoundv2", "aavev2", "origin", "reserve", "defisaver", "mellow", "veda", "lagoon", "wbeth", "falcon", "re", "theo", "aavev4", "fxprotocol", "frankencoin", "inversefirm", "infinifi", "resolv", "treehouse-teth", "concrete", "usual-usd0")
+@@ -944 +944 @@
+-        if f.get("protocolId") not in LIBRARY_PHASE_PROTOCOLS or library_of(sp) is None or key not in LIBA.SCOPES:
++        if f.get("protocolId") not in LIBRARY_PHASE_PROTOCOLS or key not in LIBA.SCOPES:
+@@ -947,0 +948,8 @@
++            return None
++        if (f.get("protocolId") == "usual-usd0" and sp == "TransparentUpgradeableProxy.sol"
++                and f.get("nodeContract") == "Proxy" and "// contracts/proxy/Proxy.sol" in content.splitlines()
++                and "// OpenZeppelin Contracts (last updated v5.0.0) (proxy/Proxy.sol)" in content.splitlines()):
++            # This source labels its inlined defining declaration with the canonical OpenZeppelin path.
++            sp = "@openzeppelin/contracts/proxy/Proxy.sol"
++            content = part2lib.contract_body(content, "Proxy")
++        if library_of(sp) is None or content is None:
+--- a/docs/evidence/true-negatives-2026-12-03/check_no_report.py
++++ b/docs/evidence/true-negatives-2026-12-03/check_no_report.py
+@@ -132 +132 @@
+-            if f["protocolId"] in {"re", "theo", "circle-gateway", "treehouse-teth"} and audit is not None:
++            if f["protocolId"] in {"re", "theo", "circle-gateway", "treehouse-teth", "concrete", "usual-usd0"} and audit is not None:
