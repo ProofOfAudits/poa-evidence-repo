@@ -1,0 +1,120 @@
+{
+  "id": "treehouse-teth",
+  "name": "Treehouse tETH",
+  "version": "Ethereum mainnet draft coverage",
+  "deploymentSource": "https://docs.treehouse.finance/protocol/tasset/key-addresses.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-treehouse-teth-2026-12-19.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "treehouse-teth-teth-d11c45",
+      "address": "0xd11c452fc99cf405034ee446803b6f6c1f6d5ed8",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Listed as tETH in the official deployment registry.",
+      "proxyOf": "treehouse-teth-teth-implementation-d1a622",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "treehouse-teth-teth-implementation-d1a622",
+      "address": "0xd1a622566f277aa76c3c47a30469432aaec95e38",
+      "role": "implementation",
+      "storage": "treehouse-teth-teth-d11c45",
+      "compilationTarget": "contracts/TAsset.sol:TAsset",
+      "deploymentNote": "Resolved at the pinned block through a proxy implementation or beacon read."
+    },
+    {
+      "key": "treehouse-teth-teth-router-efa3fa",
+      "address": "0xefa3fa8e85d2b3cfdb250cdea156c2c6c90628f5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/TreehouseRouter.sol:TreehouseRouter",
+      "deploymentNote": "Listed as tETH Router in the official deployment registry."
+    },
+    {
+      "key": "treehouse-teth-teth-vault-551d15",
+      "address": "0x551d155760ae96050439ad24ae98a96c765d761b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/Vault.sol:Vault",
+      "deploymentNote": "Listed as tETH Vault in the official deployment registry."
+    },
+    {
+      "key": "treehouse-teth-teth-aave-core-strategy-60d2d9",
+      "address": "0x60d2d94acb969ca54e781007ee89f04c1a2e5943",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/strategy/Strategy.sol:Strategy",
+      "deploymentNote": "Listed as tETH Aave Core Strategy in the official deployment registry."
+    },
+    {
+      "key": "treehouse-teth-teth-ccip-lockreleasetokenpool-8113f0",
+      "address": "0x8113f001ea456759264317007220cbc939ca8435",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@chainlink/contracts-ccip/src/v0.8/ccip/pools/LockReleaseTokenPool.sol:LockReleaseTokenPool",
+      "deploymentNote": "Listed as tETH CCIP LockReleaseTokenPool in the official deployment registry."
+    },
+    {
+      "key": "treehouse-teth-teth-aave-prime-strategy-b27d68",
+      "address": "0xb27d688ac06a441c005657971b11521e80cdce98",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/strategy/Strategy.sol:Strategy",
+      "deploymentNote": "Listed as tETH Aave Prime Strategy in the official deployment registry."
+    },
+    {
+      "key": "treehouse-teth-teth-spark-strategy-5ae0e4",
+      "address": "0x5ae0e44de96885702bd99a6914751c952d284938",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/strategy/Strategy.sol:Strategy",
+      "deploymentNote": "Listed as tETH Spark Strategy in the official deployment registry."
+    },
+    {
+      "key": "treehouse-teth-teth-gearbox-strategy-bfdf0a",
+      "address": "0xbfdf0af6df48e645bd076802b95ddef0b1e02a9d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/strategy/Strategy.sol:Strategy",
+      "deploymentNote": "Listed as tETH Gearbox Strategy in the official deployment registry."
+    },
+    {
+      "key": "treehouse-teth-teth-compound-strategy-98273a",
+      "address": "0x98273a098e2bb7663be83b48ee2c0ac3ecc02455",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/strategy/Strategy.sol:Strategy",
+      "deploymentNote": "Listed as tETH Compound Strategy in the official deployment registry."
+    },
+    {
+      "key": "treehouse-teth-teth-redemption-v3-62fb20",
+      "address": "0x62fb2022c4be4586432f298de9a404da92d9dd90",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/TreehouseRedemptionV3.sol:TreehouseRedemptionV3",
+      "deploymentNote": "Listed as tETH Redemption V3 in the official deployment registry."
+    },
+    {
+      "key": "treehouse-teth-teth-timelock-controller-2225da",
+      "address": "0x2225dabffc7f862c99477381e971e8b1fdab467e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/governance/TimelockController.sol:TimelockController",
+      "deploymentNote": "Listed as tETH Timelock Controller in the official deployment registry."
+    }
+  ],
+  "limitations": [
+    "Draft source-backed inventory. Audit status and deployment completeness are pending."
+  ],
+  "notIncluded": [
+    {
+      "name": "tETH-wstETH LP",
+      "address": "0xa10d15538e09479186b4d3278ba5c979110dddb1",
+      "reason": "Listed address or its pinned route still needs a verified Solidity build"
+    }
+  ]
+}
