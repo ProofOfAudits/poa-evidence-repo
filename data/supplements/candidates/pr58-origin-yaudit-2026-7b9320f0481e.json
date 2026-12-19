@@ -1,0 +1,153 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "pr58-origin-yaudit-2026",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/OriginProtocol/security/master/audits/yAudit%20-%20Origin%20ARM%20upgrade%20-%20May%202026.pdf",
+      "publisher": "yAudit",
+      "fetchedAt": "2026-12-19T13:35:00Z",
+      "contentSha256": "7b9320f0481ed7b58df37bb2141ac6995ad41ae8870cd590889e9e982486e8e6",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/OriginProtocol/security/master/audits/yAudit%20-%20Origin%20ARM%20upgrade%20-%20May%202026.pdf"
+    },
+    "report": {
+      "title": "origin yaudit 2026",
+      "firmName": "yAudit",
+      "publishedAt": null,
+      "reportUri": "https://raw.githubusercontent.com/OriginProtocol/security/master/audits/yAudit%20-%20Origin%20ARM%20upgrade%20-%20May%202026.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/OriginProtocol/arm-oeth",
+      "reviewedCommit": "dd55fae5a9783f9e5b43dad96eaa292c8f473c32",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "review-dd55fae",
+        "kind": "reviewed_revision",
+        "target": "dd55fae5a9783f9e5b43dad96eaa292c8f473c32",
+        "statement": "The report identifies the reviewed revision.",
+        "sourceLocation": {
+          "documentSha256": "7b9320f0481ed7b58df37bb2141ac6995ad41ae8870cd590889e9e982486e8e6",
+          "page": 5,
+          "locator": "page:5;section:Reviewed revision",
+          "quote": "dd55fae5a9783f9e5b43dad96eaa292c8f473c32",
+          "quoteSha256": "e96ea0d0fc9041e937cfd8361f32f92f6baf21bd01bb4c23c92233ae73527a8d"
+        },
+        "evidenceLevel": "ai_extracted"
+      },
+      {
+        "claimId": "scope-EthenaARM.sol-3",
+        "kind": "included_contract",
+        "target": "EthenaARM.sol:EthenaARM",
+        "statement": "The audit scope names EthenaARM.sol.",
+        "sourceLocation": {
+          "documentSha256": "7b9320f0481ed7b58df37bb2141ac6995ad41ae8870cd590889e9e982486e8e6",
+          "page": 3,
+          "locator": "page:3;section:Scope",
+          "quote": "EthenaARM.sol",
+          "quoteSha256": "647d5c6cd17b4bd162d2f53d4bcead3159cfdcb20f951e9f768e40fa2c349832"
+        },
+        "evidenceLevel": "ai_extracted"
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "poa-evidence-collector with pypdf 7.1.1"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "validator": "poa-evidence-collector validate_candidate.py"
+  },
+  "draft": true
+}

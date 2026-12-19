@@ -4,11 +4,11 @@
   "version": "Ethereum mainnet",
   "evidenceMode": "full",
   "deploymentSource": "https://apy.api.concrete.xyz/v1/vault:tvl/all",
-  "pinnedExtension": "pinned-state-concrete-2026-12-19.json",
+  "pinnedExtension": "pinned-state-concrete-followup-2026-12-19.json",
   "storeRuntime": "hash",
   "snapshot": {
-    "number": "0x196e538",
-    "hash": "0x3e4412fb9a290428993832bd25c2c89656ec1ebe7f14919966796d723288d877"
+    "number": "0x196e93a",
+    "hash": "0x70eb2d071b14c235d823294d3991330f07e224c400126f66b3cfd86d5ea01070"
   },
   "reportBindingPath": "(?!)",
   "contracts": [
@@ -21,7 +21,8 @@
       "proxyKind": "eip1967",
       "proxyOf": "concrete-f53ebad9b8",
       "implementations": [
-        "concrete-f53ebad9b8"
+        "concrete-f53ebad9b8",
+        "concrete-e1ca1275b3"
       ],
       "instancesSource": "https://apy.api.concrete.xyz/v1/vault:tvl/all",
       "sameCode": [
@@ -29,7 +30,13 @@
           "address": "0x86a95dc16d05c62a6c22fa1697ca933ecca380b7",
           "implementation": "concrete-f53ebad9b8",
           "label": "ctRWA_USD1",
-          "note": "Identical proxy runtime and implementation route at the paired pinned block."
+          "note": "Identical proxy runtime and a source-backed implementation route at the paired pinned block."
+        },
+        {
+          "address": "0xd6ab3072c4cc19db7fd52a47118a979d2eeb78e6",
+          "implementation": "concrete-e1ca1275b3",
+          "label": "ctBTCcx_Test",
+          "note": "Identical proxy runtime and a source-backed implementation route at the paired pinned block."
         }
       ]
     },
@@ -44,10 +51,29 @@
       "key": "concrete-f5460886d0",
       "address": "0xF9256A7fBdC3266bbebE6d757B922DF5460886D0",
       "compilationTarget": "src/factory/VaultProxy.sol:VaultProxy",
-      "role": "proxy surface",
+      "role": "proxy class",
       "storage": "self",
       "proxyKind": "eip1967",
-      "proxyOf": "concrete-e1ca1275b3"
+      "proxyOf": "concrete-e1ca1275b3",
+      "implementations": [
+        "concrete-e1ca1275b3",
+        "concrete-f53ebad9b8"
+      ],
+      "instancesSource": "https://apy.api.concrete.xyz/v1/vault:tvl/all",
+      "sameCode": [
+        {
+          "address": "0x7e7573e8ce6eeb7af207a4569733c49f87dcd9b6",
+          "implementation": "concrete-f53ebad9b8",
+          "label": "ctColbUSD1",
+          "note": "Identical proxy runtime and a source-backed implementation route at the paired pinned block."
+        },
+        {
+          "address": "0x3bd52409c83d4d3a9b8e33915327cb592175fdec",
+          "implementation": "concrete-f53ebad9b8",
+          "label": "ctDataCenterUSD1",
+          "note": "Identical proxy runtime and a source-backed implementation route at the paired pinned block."
+        }
+      ]
     },
     {
       "key": "concrete-e1ca1275b3",
@@ -76,37 +102,39 @@
       "key": "concrete-a247e967d0",
       "address": "0x11D85507a0a340104a2D811c419A58A247E967d0",
       "compilationTarget": "node_modules/@concrete-xyz/earn-v2-core/src/factory/VaultProxy.sol:VaultProxy",
-      "role": "proxy surface",
-      "storage": "self",
-      "proxyKind": "eip1967",
-      "proxyOf": "concrete-f53ebad9b8"
-    },
-    {
-      "key": "concrete-f97822759f",
-      "address": "0x843033CFD7BC2b7573c67070991e87f97822759F",
-      "compilationTarget": "src/factory/VaultProxy.sol:VaultProxy",
       "role": "proxy class",
       "storage": "self",
       "proxyKind": "eip1967",
       "proxyOf": "concrete-f53ebad9b8",
       "implementations": [
-        "concrete-f53ebad9b8"
+        "concrete-f53ebad9b8",
+        "concrete-37b7b0556f",
+        "concrete-e1ca1275b3"
       ],
       "instancesSource": "https://apy.api.concrete.xyz/v1/vault:tvl/all",
       "sameCode": [
         {
-          "address": "0x7e7573e8ce6eeb7af207a4569733c49f87dcd9b6",
-          "implementation": "concrete-f53ebad9b8",
-          "label": "ctColbUSD1",
-          "note": "Identical proxy runtime and implementation route at the paired pinned block."
+          "address": "0x978c5a1840278ef6ae8ddacb46e51ec647ef764d",
+          "implementation": "concrete-37b7b0556f",
+          "label": "ctFYUSD",
+          "note": "Identical proxy runtime and a source-backed implementation route at the paired pinned block."
         },
         {
-          "address": "0x3bd52409c83d4d3a9b8e33915327cb592175fdec",
-          "implementation": "concrete-f53ebad9b8",
-          "label": "ctDataCenterUSD1",
-          "note": "Identical proxy runtime and implementation route at the paired pinned block."
+          "address": "0xe0233ad35ab557979aa6394a34c5805eba7cf858",
+          "implementation": "concrete-e1ca1275b3",
+          "label": "ctBTCcxPrime",
+          "note": "Identical proxy runtime and a source-backed implementation route at the paired pinned block."
         }
       ]
+    },
+    {
+      "key": "concrete-f97822759f",
+      "address": "0x843033CFD7BC2b7573c67070991e87f97822759F",
+      "compilationTarget": "src/factory/VaultProxy.sol:VaultProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "concrete-f53ebad9b8"
     },
     {
       "key": "concrete-c56cd390e4",
@@ -266,22 +294,10 @@
       "key": "concrete-d22baa2d4a",
       "address": "0x54221BBA38996864dAD7D52dC587C8D22BAa2D4A",
       "compilationTarget": "node_modules/@concrete-xyz/earn-v2-core/src/factory/VaultProxy.sol:VaultProxy",
-      "role": "proxy class",
+      "role": "proxy surface",
       "storage": "self",
       "proxyKind": "eip1967",
-      "proxyOf": "concrete-37b7b0556f",
-      "implementations": [
-        "concrete-37b7b0556f"
-      ],
-      "instancesSource": "https://apy.api.concrete.xyz/v1/vault:tvl/all",
-      "sameCode": [
-        {
-          "address": "0x978c5a1840278ef6ae8ddacb46e51ec647ef764d",
-          "implementation": "concrete-37b7b0556f",
-          "label": "ctFYUSD",
-          "note": "Identical proxy runtime and implementation route at the paired pinned block."
-        }
-      ]
+      "proxyOf": "concrete-37b7b0556f"
     },
     {
       "key": "concrete-37b7b0556f",
@@ -303,22 +319,10 @@
       "key": "concrete-c8e7ed6f03",
       "address": "0xd1755562b02F6Bbb20F524a8314bA8c8e7ed6f03",
       "compilationTarget": "node_modules/@concrete-xyz/earn-v2-core/src/factory/VaultProxy.sol:VaultProxy",
-      "role": "proxy class",
+      "role": "proxy surface",
       "storage": "self",
       "proxyKind": "eip1967",
-      "proxyOf": "concrete-e1ca1275b3",
-      "implementations": [
-        "concrete-e1ca1275b3"
-      ],
-      "instancesSource": "https://apy.api.concrete.xyz/v1/vault:tvl/all",
-      "sameCode": [
-        {
-          "address": "0xe0233ad35ab557979aa6394a34c5805eba7cf858",
-          "implementation": "concrete-e1ca1275b3",
-          "label": "ctBTCcxPrime",
-          "note": "Identical proxy runtime and implementation route at the paired pinned block."
-        }
-      ]
+      "proxyOf": "concrete-e1ca1275b3"
     },
     {
       "key": "concrete-9207032c56",
@@ -461,10 +465,66 @@
       "compilationTarget": "node_modules/@concrete-xyz/earn-v2-core/src/periphery/auxiliary/FeeAccountant.sol:FeeAccountant",
       "role": "direct contract",
       "storage": "self"
+    },
+    {
+      "key": "concrete-0d9c216619",
+      "address": "0x7250202a22cDc0136199aCE1DdAa7E0d9C216619",
+      "compilationTarget": "node_modules/earn-v1-release-0-4-1/src/vault/ConcreteMultiStrategyVault.sol:ConcreteMultiStrategyVault",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "concrete-27152cf6fc",
+      "address": "0xedF10f44f4862267832C2d82A2338E27152Cf6Fc",
+      "compilationTarget": "node_modules/earn-v1-release-0-4-1/src/libraries/FeesHelper.sol:FeesHelper",
+      "role": "linked library",
+      "storage": "self",
+      "linkedByKey": "concrete-0d9c216619"
+    },
+    {
+      "key": "concrete-a609061c88",
+      "address": "0x049A4215711d0Ae28A3Bf2418338b1a609061c88",
+      "compilationTarget": "node_modules/earn-v1-release-0-4-1/src/libraries/VaultActions.sol:VaultActionsHelper",
+      "role": "linked library",
+      "storage": "self",
+      "linkedByKey": "concrete-0d9c216619"
+    },
+    {
+      "key": "concrete-20bae2420b",
+      "address": "0x58EE424079792A5Ef1f3483dEDE6CE20BaE2420b",
+      "compilationTarget": "node_modules/earn-v1-release-0-4-1/src/libraries/RewardsHelper.sol:RewardsHelper",
+      "role": "linked library",
+      "storage": "self",
+      "linkedByKey": "concrete-0d9c216619"
+    },
+    {
+      "key": "concrete-baa62add30",
+      "address": "0xB846086E25a6102caf295cB99cb31Fbaa62Add30",
+      "compilationTarget": "node_modules/earn-v1-release-0-4-1/src/libraries/StrategyHelper.sol:StrategyHelper",
+      "role": "linked library",
+      "storage": "self",
+      "linkedByKey": "concrete-0d9c216619"
+    },
+    {
+      "key": "concrete-44c0f1f8f0",
+      "address": "0x1845F2A5a3316c5de934991cF6476844c0f1F8f0",
+      "compilationTarget": "node_modules/earn-v1-release-0-4-1/src/libraries/WithdrawalQueueHelper.sol:WithdrawalQueueHelper",
+      "role": "linked library",
+      "storage": "self",
+      "linkedByKey": "concrete-0d9c216619"
+    },
+    {
+      "key": "concrete-4755e852be",
+      "address": "0x10b09dA84AcBaDcD4790245A0E58Ff4755e852BE",
+      "compilationTarget": "node_modules/earn-v1-release-0-4-1/src/libraries/MultiStrategyVaultHelper.sol:MultiStrategyVaultHelper",
+      "role": "linked library",
+      "storage": "self",
+      "linkedByKey": "concrete-0d9c216619"
     }
   ],
   "extraReads": [],
   "limitations": [
     "The inventory covers the Ethereum deployment addresses and resolved source routes listed in the release evidence."
-  ]
+  ],
+  "libraryInternalSelfCalls": true
 }
