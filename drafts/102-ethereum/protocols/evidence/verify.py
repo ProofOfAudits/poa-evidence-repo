@@ -169,15 +169,20 @@ def check_follow_up():
     assert {r[0]: r[1] for r in ledger} == pending
     reports = rows("follow-up")
     docs = {r[7]: r for r in reports}
-    assert len(docs) == len(reports) == 12
+    assert len(docs) == 15 and len(reports) == 16
     for q, label, count, firms, status in ledger:
         linked = [r for r in reports if r[0] == q]
         assert len(linked) == int(count)
         assert firms == " | ".join(sorted({r[2] for r in linked}))
-    assert sum(r[2] == "0" for r in ledger) == 173
+    assert sum(r[2] == "0" for r in ledger) == 171
     for q, label, firm, target, pages, rev, scope, h, url in reports:
         assert pending[q] == label and all((firm, target, pages, rev, scope))
         assert len(bytes.fromhex(h)) == 32 and url.startswith("https://")
+    appendix = rows("nmt-appendix")
+    assert len(appendix) == 12
+    for path, sha in appendix:
+        assert len(bytes.fromhex(sha)) == 20
+        assert all(path.split("contracts/")[1] in r[6] for r in reports if r[0] in {"81", "94"})
     files = rows("follow-up-files")
     hashes = {r[6] for r in files}
     assert len(hashes) == len(files) == 188
