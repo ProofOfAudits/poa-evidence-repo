@@ -75,6 +75,43 @@
         "G6": "blocked",
         "G7": "not_applicable"
       }
+    },
+    {
+      "id": "pr58-origin-yaudit-2026",
+      "protocolId": "origin-arm",
+      "firm": "yAudit",
+      "title": "origin yaudit 2026",
+      "url": "https://raw.githubusercontent.com/OriginProtocol/security/master/audits/yAudit%20-%20Origin%20ARM%20upgrade%20-%20May%202026.pdf",
+      "sha256": "7b9320f0481ed7b58df37bb2141ac6995ad41ae8870cd590889e9e982486e8e6",
+      "reviewedCommit": "dd55fae5a9783f9e5b43dad96eaa292c8f473c32",
+      "citedCommits": [
+        {
+          "repo": "OriginProtocol/arm-oeth",
+          "sha": "dd55fae5a9783f9e5b43dad96eaa292c8f473c32",
+          "citation": {
+            "documentSha256": "7b9320f0481ed7b58df37bb2141ac6995ad41ae8870cd590889e9e982486e8e6",
+            "page": 5,
+            "locator": "page:5;section:Reviewed revision",
+            "quote": "dd55fae5a9783f9e5b43dad96eaa292c8f473c32",
+            "quoteSha256": "e96ea0d0fc9041e937cfd8361f32f92f6baf21bd01bb4c23c92233ae73527a8d"
+          }
+        }
+      ],
+      "dateLabel": "See published report",
+      "reviewedVersion": null,
+      "candidatePath": "/evidence/supplements/candidates/pr58-origin-yaudit-2026-7b9320f0481e.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
     }
   ],
   "bindings": [
@@ -1379,6 +1416,37 @@
           "changed": 0
         }
       }
+    },
+    {
+      "protocolId": "origin-arm",
+      "sourcePath": "src/contracts/EthenaARM.sol",
+      "file": "EthenaARM.sol",
+      "reportId": "pr58-origin-yaudit-2026",
+      "citation": {
+        "documentSha256": "7b9320f0481ed7b58df37bb2141ac6995ad41ae8870cd590889e9e982486e8e6",
+        "page": 3,
+        "locator": "page:3;section:Scope",
+        "quote": "EthenaARM.sol",
+        "quoteSha256": "647d5c6cd17b4bd162d2f53d4bcead3159cfdcb20f951e9f768e40fa2c349832"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "origin-arm-susde-arm-ethena-implementation-ebb2b6"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "dd55fae5a9783f9e5b43dad96eaa292c8f473c32",
+        "repo": "OriginProtocol/arm-oeth",
+        "repoPath": "src/contracts/EthenaARM.sol",
+        "deployedSha256": "a3dea2686d704177b9f0840ce601f36a169ce4af8215da89963d3b331507164b",
+        "reviewedSha256": "46d539a44e2a9c2ccc6f7f62c5a4bab9cf2c06cfbbdd8a01df8e4077b5138dd4",
+        "changedLines": 6,
+        "statements": {
+          "state": "differs",
+          "changed": 6
+        }
+      }
     }
   ],
   "creditRulings": [
@@ -1641,6 +1709,17 @@
       "sourcePath": "src/contracts/Ownable.sol",
       "contractIds": [
         "origin-arm-weth-arm-implementation-e0dba0"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining file differs from the source at the cited review revision."
+    },
+    {
+      "protocolId": "origin-arm",
+      "documentSha256": "7b9320f0481ed7b58df37bb2141ac6995ad41ae8870cd590889e9e982486e8e6",
+      "sourcePath": "src/contracts/EthenaARM.sol",
+      "contractIds": [
+        "origin-arm-susde-arm-ethena-implementation-ebb2b6"
       ],
       "ruling": "weak",
       "reason": "earlier-version",
