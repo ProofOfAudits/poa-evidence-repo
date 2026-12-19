@@ -26,6 +26,18 @@ These are independent **draft builds**. They do not alter the active release or 
 
 The MixBytes ySwaps deployment sources match nine listed paths at the final revision a1b210e. TradeFactory.sol matches all three revisions. MultiCallOptimizedSwapper.sol matches only the last. Other imports and differently packaged files remain separate. The initial assessment and remediation review have distinct roles.
 
+## Yearn Ether · queue 46
+
+The Vyper checks are separate from the 14 Solidity builds. Block 23,907,761 precedes the start of November 30, 2025 UTC. Results describe that snapshot, not the exact transaction state.
+
+* [MixBytes](../report-scopes.csv) lists seven bootstrap files and three revisions on PDF page 7. Deployment addresses span pages 7–8. [Compiled comparisons](yeth.csv) used Vyper 0.3.7. The registry sources reproduce all seven runtime byte strings with the documented constructor values. The last reviewed revision 0dd2b19 reproduces six creation and runtime byte strings. Token.vy does not match at any of the three revisions. Bootstrap.vy matches only the last revision. CurveLP.vy matches the second and last. The other four match all three. File byte comparisons remain distinct from compiler output comparisons.
+* The [token record](yeth-token.json) includes the [SetMinter event at block 22,903,907](https://etherscan.io/tx/0xda8b87d09909037254ccebba6ecd31ff99e8cdda282f44457f698bfc67eb6435#eventlog) and both providers' minters(address) results. The [pool and staking reads](yeth-routing.json) tie the pool to the same token. The pool returned 0x583019ff0f430721ada9cfb4fac8f06ca104d0b4 for staking. The older Bootstrap constructor instead references 0x8e5cbc6f470d064063341acef7c45172a3eef766. The two addresses resolve to distinct runtime hashes.
+* [ChainSecurity page 5](https://chainsecurity.com/reports/Yearn/ChainSecurity_Yearn_YearnYETH_Audit.pdf#page=5) names Pool.vy and Staking.vy. The [source comparison](yeth-core.csv) includes both staking deployments and the pool. The registry build used Vyper 0.3.10 for the pool and 0.3.7 for staking. All three report revisions specify 0.3.7. All three registry sources reproduce creation and runtime bytecode with the recorded arguments. None of the three report revisions reproduced either byte string for any of these three deployments. Keep exact coverage unresolved.
+
+For Vyper, comparisons used fresh compiler processes with PYTHONHASHSEED=0, default settings and source pragmas. The runtime comparison appends only the constructor words assigned to the declared immutable addresses. The creation comparison includes the constructor arguments recorded by Sourcify. These compilation checks do not establish a full economic or incident assessment.
+
 ## Release status
 
 The isolated addresses do not overlap the 103 builds on this branch or the candidate builds checked in PRs #46, #47, #55, #56 and #58. Before integration, reconcile complete project registries, historical implementations and incident attribution, confirm review roles and exclusions, rerun the four website status checks and full export comparison, and obtain independent review. No production scope has been granted. The earlier release blockers in the [parent review](../STATUS.md) still apply.
+
+Run `python3 drafts/102-ethereum/continuation/verify.py` from the repository root to check the saved manifest, queue, runtime links, report references and callable inventory offline. This does not recompile contracts or repeat network reads.
