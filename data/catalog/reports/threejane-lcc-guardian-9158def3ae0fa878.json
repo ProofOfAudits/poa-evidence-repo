@@ -1,0 +1,154 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "full-versions-2026-12-17-threejane-lcc-guardian",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/3jane-protocol/audits/1a852c43fb6047a71fc772b23a09152dce9c5618/guardian-lcc-august-2026-audit.pdf",
+      "publisher": "3jane-protocol",
+      "fetchedAt": "2026-12-19T06:00:35Z",
+      "contentSha256": "9158def3ae0fa878919df0e61a67aaa01e01bf8a3213e924252adb1a157aea15",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/3jane-protocol/audits/1a852c43fb6047a71fc772b23a09152dce9c5618/guardian-lcc-august-2026-audit.pdf"
+    },
+    "report": {
+      "title": "3Jane LCC Protocol Review",
+      "firmName": "Guardian",
+      "publishedAt": "2026-08-27",
+      "reportUri": "https://raw.githubusercontent.com/3jane-protocol/audits/1a852c43fb6047a71fc772b23a09152dce9c5618/guardian-lcc-august-2026-audit.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/3jane-protocol/moneymarket-contracts",
+      "reviewedCommit": "777accc692f1a87e2ba1367695cacd15a5a5e8a8",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "review-777accc6",
+        "kind": "reviewed_revision",
+        "target": "777accc692f1a87e2ba1367695cacd15a5a5e8a8",
+        "statement": "The report states this review revision.",
+        "sourceLocation": {
+          "documentSha256": "9158def3ae0fa878919df0e61a67aaa01e01bf8a3213e924252adb1a157aea15",
+          "locator": "page:3;section:Scope",
+          "page": 3,
+          "quote": "777accc692f1a87e2ba1367",
+          "quoteSha256": "d07f9373d88777721e1af5d956d1e7aa9827095c05a54f6be61c7f0d1fb19c95"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "The review reference is not a deployment attestation."
+      },
+      {
+        "claimId": "scope-NotificationVault",
+        "kind": "included_contract",
+        "target": "NotificationVault.sol:NotificationVault",
+        "statement": "The report scope names this source file.",
+        "sourceLocation": {
+          "documentSha256": "9158def3ae0fa878919df0e61a67aaa01e01bf8a3213e924252adb1a157aea15",
+          "locator": "page:6;section:Scope",
+          "page": 6,
+          "quote": "NotificationVault.sol",
+          "quoteSha256": "0afd43bd938b8d98ec294a948cd02436a9aadaf9df01aec4e79a02a1a945fd20"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ]
+  },
+  "draft": false
+}

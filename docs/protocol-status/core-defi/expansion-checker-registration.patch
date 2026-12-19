@@ -1,0 +1,16 @@
+--- a/docs/evidence/commit-roles-2026-11-30/build_commit_roles.py
++++ b/docs/evidence/commit-roles-2026-11-30/build_commit_roles.py
+@@ -37,2 +37,3 @@
+ OVERRIDES = {
++    ("230402af", "403326d"): dict(role="fix", page=2, quote="Final Commit: 403326df39f6987359bba648b7c09f81bd53da62", why="The audit identifies a separate Audited Commit. Git labels this final revision Additional fix review (#201)."),
+     ("a3a1ff7d", "9aaa264"): dict(role="reviewed", page=4, quote="engagement was 9aaa264215a9b352f46261e956b4caa33e9ec168", why="The January assessment states this as its reviewed revision."),
+--- a/docs/evidence/true-negatives-2026-12-03/tnlib.py
++++ b/docs/evidence/true-negatives-2026-12-03/tnlib.py
+@@ -943,2 +943,7 @@
+             sp = sp.replace("lib/openzeppelin/contracts/", "@openzeppelin/contracts/", 1)
++        if f.get("protocolId") == "cap-stcusd" and sp == "ERC1967Proxy.sol" and f.get("nodeContract") == "Proxy":
++            # Sourcify preserves the vendored OpenZeppelin path in the flattened source.
++            flattened = self.deployed(f) or ""
++            if "// node_modules/@openzeppelin/contracts/proxy/Proxy.sol" in flattened:
++                sp = "@openzeppelin/contracts/proxy/Proxy.sol"
+         if f.get("protocolId") not in LATER_VERSION_PROTOCOLS or library_of(sp) is None or key not in LIBA.SCOPES:
