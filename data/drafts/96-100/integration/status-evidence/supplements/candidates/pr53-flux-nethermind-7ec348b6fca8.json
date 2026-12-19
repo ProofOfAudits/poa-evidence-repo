@@ -1,0 +1,169 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "pr53-pr53-flux-nethermind",
+    "origin": {
+      "url": "https://cdn.prod.website-files.com/640eda1ad034306552b7d32a/6b064f1fd65f68a0e2ffe7b6_NM0081-FINAL_ONDO_FINANCE.pdf",
+      "publisher": "Nethermind",
+      "fetchedAt": "2026-12-17T15:33:48Z",
+      "contentSha256": "7ec348b6fca8fdba6ebb9f4f860fa0efc244775707e8991f635d48c881ec5382",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://cdn.prod.website-files.com/640eda1ad034306552b7d32a/6b064f1fd65f68a0e2ffe7b6_NM0081-FINAL_ONDO_FINANCE.pdf"
+    },
+    "report": {
+      "title": "NM-0081 Ondo Finance Security Review",
+      "firmName": "Nethermind",
+      "publishedAt": "2023-04-24",
+      "reportUri": "https://cdn.prod.website-files.com/640eda1ad034306552b7d32a/6b064f1fd65f68a0e2ffe7b6_NM0081-FINAL_ONDO_FINANCE.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/ondoprotocol/flux",
+      "reviewedCommit": "6face44a82b7300be928cba30cd970636a77d93a",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "scope-RWAOracleExternalComparisonCheck",
+        "kind": "included_contract",
+        "target": "RWAOracleExternalComparisonCheck.sol:RWAOracleExternalComparisonCheck",
+        "statement": "The report names RWAOracleExternalComparisonCheck.sol.",
+        "sourceLocation": {
+          "documentSha256": "7ec348b6fca8fdba6ebb9f4f860fa0efc244775707e8991f635d48c881ec5382",
+          "page": 4,
+          "locator": "page:4;section:Scope",
+          "quote": "contracts/lending/rwaOracles/RWAOracleExternalComparisonCheck.sol",
+          "quoteSha256": "cd9757a827e8de018ac6ba37001045028e481f64eb5ea0606ae8d2b3bb327f52"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      },
+      {
+        "claimId": "scope-FluxOracle",
+        "kind": "included_contract",
+        "target": "FluxOracle.sol:FluxOracle",
+        "statement": "The report names FluxOracle.sol.",
+        "sourceLocation": {
+          "documentSha256": "7ec348b6fca8fdba6ebb9f4f860fa0efc244775707e8991f635d48c881ec5382",
+          "page": 4,
+          "locator": "page:4;section:Scope",
+          "quote": "contracts/lending/fluxOracles/FluxOracle.sol",
+          "quoteSha256": "9d26bbdb71307c0713bac2ab0d5099a1aa36a8df0cca5acda4d89197d771bc64"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File-level reference only."
+      },
+      {
+        "claimId": "review-6face44",
+        "kind": "reviewed_revision",
+        "target": "6face44a82b7300be928cba30cd970636a77d93a",
+        "statement": "The report identifies the review revision.",
+        "sourceLocation": {
+          "documentSha256": "7ec348b6fca8fdba6ebb9f4f860fa0efc244775707e8991f635d48c881ec5382",
+          "page": 3,
+          "locator": "page:3;section:Reviewed revision",
+          "quote": "Commit Hash (Initial Audit) 6face44a82b7300be928cba30cd970636a77d93a",
+          "quoteSha256": "ee32eb5739802636fb42d4656f7cf6bc78b95ff3a8413edfe668f8c05176950b"
+        },
+        "evidenceLevel": "ai_extracted"
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "poa-evidence-collector with pypdf 7.1.1"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "validator": "poa-evidence-collector validate_candidate.py"
+  },
+  "draft": false
+}

@@ -1,0 +1,51 @@
+{
+  "id": "splitsv1",
+  "name": "Splits V1",
+  "version": "SplitMain and SplitWallet \u00b7 Ethereum",
+  "deploymentSource": "https://github.com/0xSplits/splits-contracts/blob/5b4ddf53861cadfef528fc027780d88bd0df7d6e/networks/mainnet.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-splitsv1-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/splitsv1.summary.json",
+  "contracts": [
+    {
+      "key": "splits-main",
+      "address": "0x2ed6c4b5da6378c7897ac67ba9e43102feb694ee",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/SplitMain.sol:SplitMain"
+    },
+    {
+      "key": "splits-wallet",
+      "address": "0xd94c0ce4f8eefa4ebf44bf6665688edeef213b33",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/SplitWallet.sol:SplitWallet",
+      "routingNote": "SplitMain created 4,394 wallets with one custom runtime. Empty calldata emits ReceiveETH in the clone itself. Other calls delegate to this SplitWallet implementation."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "splits-main",
+      "method": "walletImplementation",
+      "expectKey": "splits-wallet"
+    },
+    {
+      "kind": "call",
+      "contract": "splits-wallet",
+      "method": "splitMain",
+      "expectKey": "splits-main"
+    }
+  ],
+  "limitations": [
+    "V1 wallets share one implementation. Their receive path is implemented by the custom clone runtime."
+  ],
+  "walletClass": {
+    "file": "pinned-state-splitsv1-wallets-2026-12-17.json",
+    "count": 4394,
+    "fromBlock": 14206768,
+    "sample": "0xf8843981e7846945960f53243ca2fd42a579f719"
+  }
+}

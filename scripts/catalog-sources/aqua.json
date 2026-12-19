@@ -1,0 +1,38 @@
+{
+  "id": "aqua",
+  "name": "1inch Aqua",
+  "version": "Aqua and SwapVM routers \u00b7 Ethereum",
+  "deploymentSource": "https://github.com/1inch/aqua/blob/86abe30fa39f757a98fd0f917524035626ebf6f8/deployments.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-aqua-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/aqua.summary.json",
+  "contracts": [
+    {
+      "key": "aqua-registry",
+      "address": "0x1111113ccf1426a8e30e2bff5e005d929bf6a90a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/AquaRouter.sol:AquaRouter"
+    },
+    {
+      "key": "aqua-swapvm",
+      "address": "0x111111338c5091e8440b67b168bae16a668ac0de",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/routers/AquaSwapVMRouter.sol:AquaSwapVMRouter"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "aqua-swapvm",
+      "method": "AQUA",
+      "expectKey": "aqua-registry"
+    }
+  ],
+  "limitations": [
+    "The two official Ethereum deployments. Strategies, tokens and third-party apps are outside this scope."
+  ]
+}

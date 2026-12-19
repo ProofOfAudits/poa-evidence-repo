@@ -1,0 +1,46 @@
+--- a/docs/evidence/true-negatives-2026-12-03/check_no_report.py
++++ b/docs/evidence/true-negatives-2026-12-03/check_no_report.py
+@@ -75,4 +75,32 @@
+
+
++GATEWAY_PAUSING_SCOPE = {
++    "602da480895c1961e5dca541a31014e50c04de551ca7681dcba6dd947a4ed4fa": (5, 5),
++    "06476ff8ea5031055cf00b931ee234313ecd82d5e84ab2570578b8299fc23c43": (5, 6),
++}
++EXECUTOR_PAUSING_SOURCE = "1d3a12dbf571a3f7a8608a32a79529ba10546638444edaacab5400900fcef1c5"
++
++
++def other_gateway_scope_path(tn, f, doc):
++    """Read the exact Gateway report's directory tree for the executor's separate local Pausing module."""
++    if (f["protocolId"] != "circle-gateway" or f["sourcePath"] != "src/modules/Pausing.sol"
++            or f["contractId"] not in {"circle-genericexecutor-logic", "circle-depositforhandler-logic"}
++            or doc not in GATEWAY_PAUSING_SCOPE):
++        return None
++    deployed = tn.deployed(f)
++    if not deployed or tnlib.part2lib.sha256(deployed) != EXECUTOR_PAUSING_SOURCE:
++        return None
++    pages = tn.ctx.docs.pages(doc)
++    if pages is None:
++        return None
++    folder_page, file_page = GATEWAY_PAUSING_SCOPE[doc]
++    folder = "".join(pages[folder_page - 1].split())
++    scope = "".join(pages[file_page - 1].split())
++    if ("modules/common/Denylist.sol" in folder
++            and "Domain.solPausing.solTokenSupport.solTransferSpecHashes.solminter/" in scope):
++        return "src/modules/common/Pausing.sol"
++    return None
++
++
+ def check_function(tn, f, docs, lib):
+     base, path, contract = tnlib.terms(f)
+@@ -92,4 +120,10 @@
+             exclusions.append(doc)
+             continue
++        if found and not tok:
++            scoped_path = other_gateway_scope_path(tn, f, doc)
++            if scoped_path:
++                other_repository.append({"documentSha256": doc, "label": label,
++                                         "sourcePath": f["sourcePath"], "reviewedPath": scoped_path})
++                continue
+         if found and tok is not None:
+             # The transpiled UUPS file is from a distinct repository. The release audits

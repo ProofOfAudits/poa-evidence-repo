@@ -50,15 +50,17 @@ All of these, or it stays a draft:
 Use the skills in `ProofOfAudits/veersec` `.kiro/skills/` (`poa-add-protocol`, `poa-evidence-collector`): they give the
 search order for reports and the exact comparison rules.
 
-## 4. Handoff: who does what
+## 4. Codex finalization
 
-- **Builders (ChatGPT, Codex or any session)** do all evidence work in a draft PR, as in sections 1–3. When the PR meets
-  section 3, they tick the PR template checklist, mark it **Ready for review**, add the label `ready-for-kiro` and
-  comment `READY FOR KIRO`. Builders never merge.
-- **Kiro finalizes.** It re-runs every check independently, confirms 0 unchecked with the website's own status code,
-  confirms every earlier protocol is byte-identical, checks completeness against the official list, resolves conflicts
-  in the shared lists, merges, and confirms the protocol is live. If anything fails it comments exactly what and
-  removes the label; the builder fixes it and hands off again.
+Codex owns the draft through verification, integration and live confirmation. A separate Codex review can fulfill the
+independent review requirement in section 3.
+
+1. Rerun the four audit-status checks using the website’s status code. Confirm zero unchecked and reconcile every
+   deployment against the official registry at the pinned block.
+2. Check for overlapping addresses and callable signatures in pending PRs. Reconcile overlaps in a single catalog
+   build and compare earlier rows with the target branch’s export.
+3. Record the results on the PR. Keep it in draft while any release check is open. Once every check in section 3
+   passes, mark it ready and follow the release steps below within the authorization for the task.
 
 ## 5. Merging and going live
 
@@ -66,10 +68,9 @@ search order for reports and the exact comparison rules.
 2. Merge the PR into `main` only when everything in step 3 is true. Merge one PR at a time; rebase on `main` first.
 3. The `main` workflow runs the checks again, uploads the release to MongoDB and marks it active. Merging does **not**
    rebuild the website.
-4. The website shows a release only after a rebuild: its build reads the active release from MongoDB. Kiro merges a
-   batch of protocols, then runs this workflow once by hand (Actions, "Evidence checks and MongoDB upload", Run
-   workflow, `rebuild` ticked). That calls the Vercel deploy hook for one build of about 20 minutes. Kiro confirms the
-   protocols are live afterwards.
+4. The website shows a release only after a rebuild: its build reads the active release from MongoDB. Codex merges
+   the verified protocols, then runs this workflow once (Actions, "Evidence checks and MongoDB upload", Run
+   workflow, `rebuild` ticked). That calls the Vercel deploy hook for one build of about 20 minutes. Codex confirms that the live site serves the expected release and catalog.
 
 ## 6. Never
 

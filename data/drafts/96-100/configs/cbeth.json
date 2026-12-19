@@ -1,0 +1,51 @@
+{
+  "id": "cbeth",
+  "name": "Coinbase cbETH",
+  "version": "Ethereum mainnet · block 26,392,435",
+  "deploymentSource": "https://www.coinbase.com/cbeth/whitepaper",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-cbeth-2026-12-17.json",
+  "storeRuntime": "hash",
+  "contracts": [
+    {
+      "key": "cbeth-token",
+      "address": "0xBe9895146f7AF43049ca1c1AE358B0541Ea49704",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "centre-tokens/contracts/v1/FiatTokenProxy.sol:FiatTokenProxy",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "cbeth-token-logic",
+      "slotReads": [
+        {
+          "slot": "0x7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3",
+          "expectKey": "cbeth-token-logic"
+        }
+      ]
+    },
+    {
+      "key": "cbeth-token-logic",
+      "address": "0x31724cA0C982A31fbb5C57f4217AB585271fc9a5",
+      "role": "implementation",
+      "storage": "cbeth-token",
+      "compilationTarget": "contracts/wrapped-tokens/staking/StakedTokenV1.sol:StakedTokenV1"
+    },
+    {
+      "key": "cbeth-rate-updater",
+      "address": "0x9b37180d847B27ADC13C2277299045C1237Ae281",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/wrapped-tokens/staking/ExchangeRateUpdater.sol:ExchangeRateUpdater"
+    },
+    {
+      "key": "cbeth-mint-forwarder",
+      "address": "0x6D44bfB8432d17882bB6e84652f5C3B36fcC8280",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/wrapped-tokens/MintForwarder.sol:MintForwarder"
+    }
+  ],
+  "limitations": [
+    "The Ethereum cbETH token and active implementation. Roles and supporting contracts are reconciled separately."
+  ],
+  "extraReads": []
+}

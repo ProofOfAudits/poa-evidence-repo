@@ -1,0 +1,31 @@
+{
+  "id": "calibur",
+  "name": "Calibur",
+  "version": "v1.1.0 \u00b7 Ethereum delegation target",
+  "deploymentSource": "https://github.com/Uniswap/calibur/blob/3f16977e8846256ffce234e99f27d8a47c8e772e/README.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-calibur-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/calibur.summary.json",
+  "contracts": [
+    {
+      "key": "calibur-entry",
+      "address": "0x000000005c84f8fd50b21cac312528a64437030e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/CaliburEntry.sol:CaliburEntry"
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "calibur-entry",
+      "method": "ERC20ETH",
+      "expect": "0x00000000e20E49e6dCeE6e8283A0C090578F0fb9"
+    }
+  ],
+  "limitations": [
+    "The EIP-7702 implementation. Delegating user accounts, the ERC-4337 EntryPoint and the separate ERC20ETH adapter are outside this deployment."
+  ]
+}

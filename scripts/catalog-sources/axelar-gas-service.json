@@ -1,0 +1,32 @@
+{
+  "id": "axelar-gas-service",
+  "name": "Axelar \u00b7 Ethereum Gas Service",
+  "version": "Ethereum \u00b7 Gas Service",
+  "deploymentSource": "https://github.com/axelarnetwork/axelar-contract-deployments/blob/main/axelar-chains-config/info/mainnet.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-axelar-gas-service-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/axelar-gas-service.summary.json",
+  "contracts": [
+    {
+      "key": "axelar-gas",
+      "address": "0x2d5d7d31f671f86c782533cc367f14109a082712",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "AxelarGasServiceProxy.sol:AxelarGasServiceProxy",
+      "proxyOf": "axelar-impl",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "axelar-impl",
+      "address": "0xcb5c784dcf8ff342625dbc53b356ed0cbb0ebb9b",
+      "role": "implementation",
+      "storage": "axelar-gas",
+      "compilationTarget": "contracts/gas-service/AxelarGasService.sol:AxelarGasService"
+    }
+  ],
+  "limitations": [
+    "Ethereum Gas Service only. Other Axelar applications, chains, and gateway deployments require separate evidence."
+  ]
+}
