@@ -35,3 +35,11 @@ The [status checkpoint](../../../drafts/103-107/status-checkpoint.json) records 
 [Sourcify registered 12 source proofs](../../../drafts/103-107/registered-sources.json) and each registry runtime matched the two-provider bytecode recorded at Ethereum block 26,392,435. This includes the nine Strata proxies, the srUSDe implementation and both Origin ARM addresses in the source recheck. The full set of Strata implementations is now represented in its draft catalog.
 
 The rebuilt draft passed the catalog verifier with **62 contracts, 1,698 callables and 3,856 source nodes**. The prior 1,244 callable entries are part of this expanded draft. The source integration is separate from callable audit classifications.
+
+## Audit classification follow-up
+
+The [draft supplements](../../../drafts/103-107/supplements) assign statuses to 891 of the original 1,244 callable rows. The expanded draft has 1,335 classified rows and 363 unchecked rows. The [website status checkpoint](../../../drafts/103-107/status-checkpoint.json) records the group counts and checker receipts. The [report inventory](../../../drafts/103-107/held-reports.json) records the collected document hashes and publisher URLs.
+
+The remaining Treehouse rows include files named at a private audit revision. The public snapshot cited in the fix-review appendix includes changes made after the review. The audit credit for those files still needs a source comparison tied to its actual scope. Anvil’s older audit references a repository and revision that did not serve the audited source. The later repository migration record is held, and the earlier-version checker still requires proof for the older revision. The collateral-pool event scan needs complete paired archive responses.
+
+The release gate requires zero unchecked rows and independent review. This evidence is in draft.
