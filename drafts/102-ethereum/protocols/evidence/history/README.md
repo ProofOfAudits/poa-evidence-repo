@@ -1,5 +1,7 @@
 # Ethereum implementation history and audit evidence
 
+[Current Ethereum audit associations](../associations/README.md) · [345-record status](../associations/status.csv)
+
 [All 345 records](status.csv) · [Viewer](../../Ethereum-review.html) · [Prior snapshot](../replay/status.csv) · [Report index](reports.csv)
 
 This pass preserves all 204 previous links and adds five review links among the remaining 141. The 136 unresolved cases include possible namesakes and other products. A single project can have multiple incident records. All 345 remain open for complete version history and exact incident attribution.
