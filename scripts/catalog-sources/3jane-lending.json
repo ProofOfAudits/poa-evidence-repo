@@ -1,0 +1,32 @@
+{
+  "id": "3jane-lending",
+  "name": "3Jane \u00b7 MorphoCredit lending",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://docs.3jane.xyz/developers/addresses.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-3jane-lending-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/3jane-lending.summary.json",
+  "contracts": [
+    {
+      "key": "jane-lending",
+      "address": "0xde6e08ac208088cc62812ba30608d852c6b0ecbc",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "jane-lending-impl"
+    },
+    {
+      "key": "jane-lending-impl",
+      "address": "0xb326c390a607b4317a1d205dff4afb1a42ca7157",
+      "role": "implementation",
+      "storage": "jane-lending",
+      "compilationTarget": "src/MorphoCredit.sol:MorphoCredit"
+    }
+  ],
+  "limitations": [
+    "Core Ethereum money market. USD3, sUSD3, credit-line modules and separate strategy deployments are outside this build."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "vesper-vausdc",
+  "name": "Vesper \u00b7 vaUSDC vault",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://github.com/vesperfi/vesper-pools/blob/master/deployments/mainnet/vausdc/VPool_Proxy.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-vesper-vausdc-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/vesper-vausdc.summary.json",
+  "contracts": [
+    {
+      "key": "vesper-proxy",
+      "address": "0xa8b607aa09b6a2e306f93e74c282fb13f6a80452",
+      "role": "proxy class",
+      "storage": "self",
+      "compilationTarget": "solc_0.7/openzeppelin/proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "vesper-impl",
+      "implementations": [
+        "vesper-impl"
+      ],
+      "sameCode": [
+        {
+          "address": "0x0538c8bac84e95a9df8ac10aad17dbe81b9e36ee",
+          "implementation": "vesper-impl",
+          "name": "vaDAI"
+        },
+        {
+          "address": "0xc14900dfb1aa54e7674e1ecf9ce02b3b35157ba5",
+          "implementation": "vesper-impl",
+          "name": "vaFRAX"
+        },
+        {
+          "address": "0xef4f4604106de23cdadfeae08fcc34602cb475c1",
+          "implementation": "vesper-impl",
+          "name": "vaLINK"
+        },
+        {
+          "address": "0x01e1d41c1159b745298724c5fd3eaff3da1c6efd",
+          "implementation": "vesper-impl",
+          "name": "vaWBTC"
+        }
+      ]
+    },
+    {
+      "key": "vesper-impl",
+      "address": "0x3ceddef5cbe54674fcbe1b4368a68b8d6a20fc46",
+      "role": "implementation",
+      "storage": "vesper-proxy",
+      "compilationTarget": "contracts/pool/VPool.sol:VPool"
+    },
+    {
+      "key": "add-vaeth",
+      "address": "0xd1c117319b3595fbc39b471ab1fd485629eb05f2",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.7/openzeppelin/proxy/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-vaeth-impl"
+    },
+    {
+      "key": "add-vaeth-impl",
+      "address": "0xf296b1113cc49ae4c6890e7b5dd3bed780407487",
+      "role": "implementation",
+      "storage": "add-vaeth",
+      "compilationTarget": "contracts/pool/VETH.sol:VETH"
+    },
+    {
+      "key": "add-vasteth",
+      "address": "0x4dbe3f01abe271d3e65432c74851625a8c30aa7b",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-vasteth-impl"
+    },
+    {
+      "key": "add-vasteth-impl",
+      "address": "0xd948ba1b50c474199db204ef128ba413c49fd9b8",
+      "role": "implementation",
+      "storage": "add-vasteth",
+      "compilationTarget": "vesper-pools/contracts/pool/VPool.sol:VPool"
+    }
+  ],
+  "limitations": [
+    "Seven Ethereum vaults: vaUSDC, vaDAI, vaFRAX, vaLINK, vaWBTC, vaETH and vaSTETH. Strategy and accountant deployments are separate."
+  ]
+}

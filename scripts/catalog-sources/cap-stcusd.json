@@ -1,0 +1,147 @@
+{
+  "id": "cap-stcusd",
+  "name": "CAP \u00b7 cUSD, stcUSD and lending",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://docs.cap.app/developers/addresses.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-cap-stcusd-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/cap-stcusd.summary.json",
+  "contracts": [
+    {
+      "key": "cap-stc",
+      "address": "0x88887be419578051ff9f4eb6c858a951921d8888",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cap-stc-impl"
+    },
+    {
+      "key": "cap-stc-impl",
+      "address": "0x42c0e0ef7c2f35de073f4d6f9c0e4483429c3d31",
+      "role": "implementation",
+      "storage": "cap-stc",
+      "compilationTarget": "contracts/token/StakedCap.sol:StakedCap"
+    },
+    {
+      "key": "cap-cusd",
+      "address": "0xcccc62962d17b8914c62d74ffb843d73b2a3cccc",
+      "role": "proxy class",
+      "storage": "self",
+      "compilationTarget": "ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cap-cusd-impl",
+      "implementations": [
+        "cap-cusd-impl",
+        "add-debt-impl"
+      ],
+      "sameCode": [
+        {
+          "address": "0xfa8c6d0b95d9191b5a1d51c868da2bdfd6c04ff9",
+          "implementation": "add-debt-impl",
+          "name": "Debt USDC"
+        }
+      ]
+    },
+    {
+      "key": "cap-cusd-impl",
+      "address": "0xbdaa34082f1a1a3c32190a672bc9dd1b69791b97",
+      "role": "implementation",
+      "storage": "cap-cusd",
+      "compilationTarget": "contracts/token/CapToken.sol:CapToken"
+    },
+    {
+      "key": "cap-vault-logic",
+      "address": "0x651ea1754c50b26c09fdb45c8b3b6d13fd7e72a8",
+      "role": "linked library",
+      "storage": "cap-cusd",
+      "compilationTarget": "contracts/vault/libraries/VaultLogic.sol:VaultLogic",
+      "linkedByKey": "cap-cusd-impl"
+    },
+    {
+      "key": "cap-minter-logic",
+      "address": "0x93812ed688143e4553708a5fa1b3624d8d59c760",
+      "role": "linked library",
+      "storage": "cap-cusd",
+      "compilationTarget": "contracts/vault/libraries/MinterLogic.sol:MinterLogic",
+      "linkedByKey": "cap-cusd-impl"
+    },
+    {
+      "key": "cap-fractional-reserve-logic",
+      "address": "0xbacb4e5c6ea074e3065ea086b392c33dacf9c5e0",
+      "role": "linked library",
+      "storage": "cap-cusd",
+      "compilationTarget": "contracts/vault/libraries/FractionalReserveLogic.sol:FractionalReserveLogic",
+      "linkedByKey": "cap-cusd-impl"
+    },
+    {
+      "key": "cap-lender",
+      "address": "0x15622c3dbbc5614e6dfa9446603c1779647f01fc",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "cap-lender-impl"
+    },
+    {
+      "key": "cap-lender-impl",
+      "address": "0x68c4f03b8640c0393a832987147bae7a0b27aaa7",
+      "role": "implementation",
+      "storage": "cap-lender",
+      "compilationTarget": "contracts/lendingPool/Lender.sol:Lender"
+    },
+    {
+      "key": "cap-view-logic",
+      "address": "0x3b07ee5baa3fa4444c5885df44a2ae0337fe062f",
+      "role": "linked library",
+      "storage": "cap-lender",
+      "compilationTarget": "contracts/lendingPool/libraries/ViewLogic.sol:ViewLogic",
+      "linkedByKey": "cap-lender-impl"
+    },
+    {
+      "key": "cap-borrow-logic",
+      "address": "0xabe54f5fa6d318bd6113d22548bc7d1cf6632755",
+      "role": "linked library",
+      "storage": "cap-lender",
+      "compilationTarget": "contracts/lendingPool/libraries/BorrowLogic.sol:BorrowLogic",
+      "linkedByKey": "cap-lender-impl"
+    },
+    {
+      "key": "cap-reserve-logic",
+      "address": "0xe12b1d45763165832778db6fa51337ddbd834281",
+      "role": "linked library",
+      "storage": "cap-lender",
+      "compilationTarget": "contracts/lendingPool/libraries/ReserveLogic.sol:ReserveLogic",
+      "linkedByKey": "cap-lender-impl"
+    },
+    {
+      "key": "cap-liquidation-logic",
+      "address": "0x8885bba655a2dde0c617d3e7f86913b346426913",
+      "role": "linked library",
+      "storage": "cap-lender",
+      "compilationTarget": "contracts/lendingPool/libraries/LiquidationLogic.sol:LiquidationLogic",
+      "linkedByKey": "cap-lender-impl"
+    },
+    {
+      "key": "cap-validation-logic",
+      "address": "0x4028fcac4f34d0f12413010c4b9daf022ddc9226",
+      "role": "linked library",
+      "storage": "cap-lender",
+      "compilationTarget": "contracts/lendingPool/libraries/ValidationLogic.sol:ValidationLogic",
+      "linkedByKey": "cap-borrow-logic"
+    },
+    {
+      "key": "add-debt-impl",
+      "address": "0xaf2084df1ff172b1d39a94680c9b8bd42b55e20c",
+      "role": "implementation",
+      "storage": "0xfa8c6d0b95d9191b5a1d51c868da2bdfd6c04ff9",
+      "compilationTarget": "contracts/lendingPool/tokens/DebtToken.sol:DebtToken"
+    }
+  ],
+  "limitations": [
+    "Ethereum cUSD, stcUSD, Lender, Debt USDC and linked libraries. Other products, custody, oracle dependencies and other chains require separate evidence."
+  ],
+  "libraryInternalSelfCalls": true
+}

@@ -1,0 +1,48 @@
+{
+  "id": "stakedotlink-link",
+  "name": "stake.link \u00b7 LINK staking pool",
+  "version": "Ethereum mainnet",
+  "deploymentSource": "https://github.com/stakedotlink/contracts/blob/main/deployments/mainnet.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-stakedotlink-link-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/stakedotlink-link.summary.json",
+  "contracts": [
+    {
+      "key": "stake-proxy",
+      "address": "0xb8b295df2cd735b15be5eb419517aa626fc43cd5",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "stake-impl"
+    },
+    {
+      "key": "stake-impl",
+      "address": "0x431ddda3b9262d6503f86f61ae2b199086bdfe4c",
+      "role": "implementation",
+      "storage": "stake-proxy",
+      "compilationTarget": "contracts/core/StakingPool.sol:StakingPool"
+    },
+    {
+      "key": "add-priority",
+      "address": "0xddc796a66e8b83d0bccd97df33a6ccfba8fd60ea",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-priority-impl"
+    },
+    {
+      "key": "add-priority-impl",
+      "address": "0x855039b459cea56707a61e641110097623de1bc3",
+      "role": "implementation",
+      "storage": "add-priority",
+      "compilationTarget": "contracts/core/priorityPool/PriorityPool.sol:PriorityPool"
+    }
+  ],
+  "limitations": [
+    "Ethereum LINK StakingPool and PriorityPool. Other pools, strategies and queues require separate evidence."
+  ]
+}
