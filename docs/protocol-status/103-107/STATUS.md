@@ -42,4 +42,4 @@ The [draft supplements](../../../drafts/103-107/supplements) assign statuses to 
 
 The remaining Treehouse rows include files named at a private audit revision. The public snapshot cited in the fix-review appendix includes changes made after the review. The audit credit for those files still needs a source comparison tied to its actual scope. Anvil’s older audit references a repository and revision that did not serve the audited source. The later repository migration record is held, and the earlier-version checker still requires proof for the older revision. The collateral-pool event scan needs complete paired archive responses.
 
-The release gate requires zero unchecked rows and independent review. This evidence is in draft.
+The four status checks passed on all 1,335 classified rows. Same code passed 78, earlier version passed 611, code unconfirmed passed 148, and no report found passed 498. The release gate requires zero unchecked rows and independent review. This evidence is in draft.
