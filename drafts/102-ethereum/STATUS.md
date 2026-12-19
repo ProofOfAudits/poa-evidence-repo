@@ -1,3 +1,58 @@
-# Ethereum incident reviews
+# Ethereum incident review
 
-The remaining 348 records from the [incident queue](https://github.com/ProofOfAudits/poa-evidence-repo/blob/352d7bb6d1678be3c3525751d956ca5fcf707935/drafts/ethereum-incident-review/incidents.csv) are being checked in order, starting with Poly Network. Only deployments that can be tied to the affected product and primary evidence are candidates for the catalog. Review and verification are pending.
+**Draft only.** The [348 records](incidents.csv) follow the order of the [original Ethereum queue](https://github.com/ProofOfAudits/poa-evidence-repo/blob/352d7bb6d1678be3c3525751d956ca5fcf707935/drafts/ethereum-incident-review/incidents.csv), excluding Hedgey. There are 317 distinct labels, including aliases, products and repeat incidents. Three builds cover six addresses with 121 callable functions. No release is requested.
+
+## Reading the evidence
+
+| File | Contents |
+|---|---|
+| [Functions](functions.csv) | Defining contract, file, signature, Ethereum address, draft status and report page for each new function |
+| [Reviewed scope](report-scopes.csv) | Manually checked report references with scope boundaries, PDF page numbers, dates, hashes and separate code versions |
+| [Incident queue](incidents.csv) | One row per incident, its review stage and what remains open |
+| [Audit links](audit-links.csv) | Directory references linked by DefiLlama ID or exact name. Names alone require confirmation |
+| [Report leads](report-leads.csv) | Potential documents for individual queue numbers, including name searches. Same-name projects and different versions can appear |
+| [Documents](documents.csv) | Deduplicated SHA-256 inventory. Unconfirmed publisher names and hash-like strings require reading the report |
+| [File mentions](file-mentions.csv) | Navigation aid to PDF pages containing both scope terms and Solidity names. Exclusions and unrelated findings can also appear |
+
+The queue joins the [DefiLlama incident feed](https://api.llama.fi/hacks) to the [protocol directory](https://api.llama.fi/protocols) and preserves the earlier [Rekt](https://rekt.news/leaderboard) leads. Search also covered public report repositories including PeckShield, Halborn, Trail of Bits, MixBytes, ABDK, Zellic, Guardian, Cyfrin and Sherlock. A folder link, similar name, publisher, file mention or coverage agreement alone confers no credit. Only explicit file or contract evidence belongs in the scope supplements. Blank links indicate gaps in this collection.
+
+## 001 · Poly Network
+
+[Rekt](https://rekt.news/polynetwork-rekt) · [Registry](https://github.com/polynetwork/dev-docs/tree/35a507308721001769fb4f13e7f42463427acda2/Core_Smart_Contract/Contract) · [Catalog routing](poly-routing.json) · [Historical reads](historical-routing.json) · [Report bindings](../../data/supplements/full-version-poly-bridge-core.v1.json)
+
+At Ethereum block 26,392,435 the Ethereum rows in LockProxy.md, CCMP.md and CCD.md and their manager getter resolve to the following four direct contracts. The manager proxy is a getter-based router. Its name does not imply a delegatecall implementation. Separate swap, NFT, other chain and test deployments are outside this core build.
+
+| Component | Ethereum address | Functions |
+|---|---|---:|
+| LockProxy | 0x250e76987d838a75310c34bf422ea9f1ac4cc906 | 13 |
+| Manager proxy | 0x5a51e2ebf8d136926b9ca7b59b60464e7c44d2eb | 11 |
+| Manager at the catalog block | 0x14413419452aaf089762a0c5e95ed2a13bbc488c | 23 |
+| Data | 0xcf2afe102057ba5c16f899271045a0a37fcb10f2 | 23 |
+
+At block 12,994,068 the manager was **0x838bf9e95cb12dd76a54c9f9d2e3082eaf928270**. Its runtime hash is recorded separately. Sourcify returned no source and Blockscout returned a server error. This earlier manager remains outside the build. Both October 2021 reports and the August 15 patch review postdate the August 10 incident. No pre-incident credit follows from them.
+
+## 002 · Kelp
+
+The MixBytes LRT-ETH scope lists staking contracts and interfaces. The available evidence does not establish scope over the bridge verification infrastructure implicated in the [incident](https://rekt.news/kelpdao-rekt). Keep this separate from any existing Kelp core coverage.
+
+## 003 · Euler V1 EToken
+
+[Registry](https://github.com/euler-xyz/euler-contracts/blob/6d1d7d11fc6cc74a92feded055315e562eaf9cb8/addresses/euler-addresses-mainnet.json) · [Routing reads](euler-routing.json) · [Halborn file comparisons](../../data/supplements/full-version-euler-v1-etoken.v1.json)
+
+The registry's single modules.eToken entry, 0xbb0d4bb654a21054af95456a3b29c63e8d1f4c0a, is the implementation returned by the dispatcher for module 500000 at block 16,815,366, immediately before March 13, 2023 UTC. This build covers those 26 callable entries only. Dispatcher, market proxies, other modules and the replacement implementation 0xf376cf2d9c3c792197ef6ce8a87b97ad1242bcfc at the catalog block are excluded. The implementation is identified by its own runtime. Storage at a proxy is a separate question.
+
+Halborn's [2021 revision](https://github.com/euler-xyz/euler-contracts/blob/bd4153487e3c5a66cbf291260c9819a6bcb565d0/contracts/modules/EToken.sol) predates [the later function addition](https://github.com/euler-xyz/euler-contracts/commit/85abe8d0986f97557159d26c5e79df6d78eccc53). Earlier file review does not show that the added function was audited. This V1 module is separate from the Euler Vault Kit.
+
+## 004 · Nomad Replica
+
+[Registry](https://github.com/nomad-xyz/config/blob/95881d0ed973e353a408abd141349c40ad39194d/production.json) · [Historical reads](historical-routing.json) · [Report bindings](../../data/supplements/full-version-nomad-replica.v1.json) · [Commit comparisons](nomad-commit-comparisons.json)
+
+The five Ethereum replica routes in core.ethereum.replicas share one implementation, 0xb92336759618f55bd0f8313bd843604592e27bd8. Both provider reads at block 15,253,305 confirm its beacon result and runtime hash. This historical implementation build covers 25 entries, excluding the beacon, the five distinct proxy storage contexts and later upgrades. The addresses are enumerated in [deployment reconciliation](deployments.csv).
+
+Quantstamp page 1 identifies revision 17f0557. The Version0.sol SHA-256 matches the signature appendix. The Replica.sol and NomadBase.sol hashes at that revision differ from the printed signatures. The deployed files also differ. Their 22 entries remain unresolved pending reconciliation. The report's existence cannot establish exact coverage.
+
+## Release checks
+
+Local manifest and catalog verification passed on the branch based on 9d4269a. No addresses overlap the 100 prior builds. The website exporter returned all 121 new functions. Draft groups have 33 matching normalized contract bodies, 45 earlier-file comparisons, 22 unresolved comparisons and 21 without established scope.
+
+The standard commit-role classifier marks the new report commits ambiguous. The original checks block all 78 matching or earlier-version results. A separate local test with [proposed roles](proposed-roles.json) passed 33 matching, 45 earlier-version and 21 no-report entries. That test flags the remaining 22 Nomad entries because a commit comparison is possible despite the appendix discrepancy. The proposals have not been adopted. This draft needs independent review, reconciliation of those hashes, review of missing deployment evidence and a fresh comparison after rebase. Resolve positions against earlier pending catalog PRs before any activation.
