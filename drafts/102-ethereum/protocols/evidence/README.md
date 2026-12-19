@@ -2,7 +2,13 @@
 
 [Start with the 345 rows, in order](queue.csv). Each row represents an incident label and date. The same product can appear more than once. No row has been certified as a complete history.
 
-The prior groups stay fixed so later results can be compared. The group of 266 originally lacked a linked build or reviewed report or contest scope. In that group, 84 now have an additional review or organizer label. Of the other 79, 23 have additional labels in this pass. The combined index has 163 records with some review or related build evidence and 182 without that evidence. These figures do not count completed verifications. An adjacent product, different network or later review may be the only lead.
+The prior groups stay fixed so later results can be compared. The group of 266 originally lacked a linked build or reviewed report or contest scope. In the initial pass, 84 of those 266 have an additional review or organizer label. Of the other 79, 23 have additional labels in this pass. The initial index has 163 records with some review or related build evidence and 182 without that evidence. These figures do not count completed verifications. An adjacent product, different network or later review may be the only lead.
+
+## Follow-up on the 182 records
+
+[Follow-up by queue number](follow-up-queue.csv) records the outcome of a further search for each label. [Twelve reports](follow-up.csv) identify reviewers and targets for nine additional records. The cumulative total is 93 of 266 with related leads, plus the original 79. That leaves 173 without linked evidence. The viewer applies both passes. All 345 still require further verification. A search without a confirmed result cannot rule out a review.
+
+The page numbers count PDF sheets from one. Each PDF has a SHA-256 digest. [Source files](follow-up-files.csv) list 188 Solidity paths at six report-linked revisions. The downloaded bytes were checked against Git blob IDs. Short revision names were expanded in the named repository. The [1,480 definitions](follow-up-definitions.csv) use the same parser as the first pass. Join each definition by fileSha256. Repository inventories include dependencies and tests where present. They do not prove that every file was reviewed. The Zunami V2 directory selection respects both exclusions and postdates the incident. MAP's ERC20/map.sol matches the printed checksum. These records carry no deployed-code or audit credit.
 
 ## Audit evidence
 
@@ -31,7 +37,7 @@ The [Parity postmortem](https://medium.com/paritytech/a-postmortem-on-the-parity
 
 ## Existing build verification
 
-[Source rechecks](source-rechecks.csv) revisit all 837 supplemental bindings marked source-identical for the 49 related snapshots. Join on build and zero-based bindingIndex in the corresponding full-version supplement. For 826 records, 667 distinct revision-pinned downloads agreed byte for byte with both recorded hashes and at least one preserved source bundle. Eleven Compound entries for OpenZeppelin dependencies lacked a reviewed commit and remain unverified here. The [bundle counts](bundle-checks.csv) retain bindings with no direct functions.
+[Source rechecks](source-rechecks.csv) revisit all 837 supplemental bindings marked source-identical for the 49 related snapshots. Join on build and zero-based bindingIndex in the corresponding full-version supplement. For 826 records, 667 distinct revision-pinned downloads agreed byte for byte with both recorded hashes and at least one preserved source bundle. Eleven Compound dependency entries use same-release inference without a reviewed commit in the supplement. The [OpenZeppelin phase references](compound-phases.csv) supply commits linked from the 5.0 and 5.1 reports. All eleven reviewed file hashes differ from the release copies. This alone cannot establish a change in logic. Phase 1 of 5.1 covers changes only. The [bundle counts](bundle-checks.csv) retain bindings with no direct functions.
 
 [Direct function references](direct-functions.csv) link function IDs and source nodes by declaring file, build and contract. The 30,723 links include repeated audit references to the same callable. Contract ID and contract name restrictions were applied where supplied. These are file associations. They do not override the original report's scope, review timing, credit rulings, exclusions or role checks. No claim of function-level testing is made.
 

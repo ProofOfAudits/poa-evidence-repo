@@ -162,7 +162,55 @@ def check_catalog():
     print(f"Checked 345 records, {len(valid)} rehashed references and {sum(map(len, direct.values()))} direct joins")
 
 
+def check_follow_up():
+    pending = {r[0]: r[1] for r in rows("queue") if not any(r[5:8])}
+    ledger = rows("follow-up-queue")
+    assert len(ledger) == len(pending) == 182
+    assert {r[0]: r[1] for r in ledger} == pending
+    reports = rows("follow-up")
+    docs = {r[7]: r for r in reports}
+    assert len(docs) == len(reports) == 12
+    for q, label, count, firms, status in ledger:
+        linked = [r for r in reports if r[0] == q]
+        assert len(linked) == int(count)
+        assert firms == " | ".join(sorted({r[2] for r in linked}))
+    assert sum(r[2] == "0" for r in ledger) == 173
+    for q, label, firm, target, pages, rev, scope, h, url in reports:
+        assert pending[q] == label and all((firm, target, pages, rev, scope))
+        assert len(bytes.fromhex(h)) == 32 and url.startswith("https://")
+    files = rows("follow-up-files")
+    hashes = {r[6] for r in files}
+    assert len(hashes) == len(files) == 188
+    for q, doc, repo, rev, path, blob, h, url, relation in files:
+        assert docs[doc][0] == q and rev[:7] in docs[doc][5]
+        assert url == f"https://raw.githubusercontent.com/{repo}/{rev}/{path}"
+        assert len(bytes.fromhex(blob)) == len(bytes.fromhex(rev)) == 20
+        assert len(bytes.fromhex(h)) == 32
+        if q == "105":
+            assert path.startswith("contracts/")
+            assert not path.startswith(("contracts/distributor/", "contracts/staking/"))
+        if q == "256":
+            assert h == "2dddedbe2f1d32dfa691f53bceeeffb23b2947703a8b89d17117b19ddb81af0d"
+    definitions = rows("follow-up-definitions")
+    assert len(definitions) == 1480
+    for r in definitions:
+        assert r[0] in hashes and 0 < int(r[-2]) <= int(r[-1])
+    supplement = json.loads((root / "data/supplements/full-version-compound.v1.json").read_text())
+    sources = {r[1]: r for r in rows("source-rechecks") if r[0] == "compound" and r[-1] == "not fetched"}
+    phases = rows("compound-phases")
+    assert len(phases) == len(sources) == 11 and set(sources) == {r[0] for r in phases}
+    for i, report, h, page, context, phase, scope, path, rev, url, observed, bundle, result in phases:
+        binding = supplement["bindings"][int(i)]
+        assert binding["reportId"] == report == sources[i][2]
+        assert any(r["id"] == report and r["sha256"] == h for r in supplement["reports"])
+        assert binding["codeMatch"]["repoPath"] == path
+        assert int(page) == binding["citation"]["page"] and binding["citation"]["locator"].endswith(phase)
+        assert url == f"https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/{rev}/{path}"
+        assert bundle == sources[i][5] and observed != bundle and result == "different"
+
+
 if __name__ == "__main__":
+    check_follow_up()
     check_queue()
     check_chain()
     check_catalog()
