@@ -72,17 +72,98 @@
         "abiKey": "add-susd3-impl",
         "method": "tokenizedStrategyAddress"
       },
-      "deploymentNote": "Both vaults forward selectors missing from their own implementations. Every Yearn selector reachable through USD3 is also reachable through sUSD3. The selector receipt records the vault-specific routing."
+      "deploymentNote": "USD3, sUSD3 and USD3l forward selectors missing from their own implementations. The selectors delegated by sUSD3 and USD3l are identical. Every Yearn selector reachable through USD3 is also reachable through those two vaults."
+    },
+    {
+      "key": "more-3jane-helper",
+      "address": "0x82736f81a56935c8429addbda4aebec737444505",
+      "role": "direct contract",
+      "compilationTarget": "src/Helper.sol:Helper",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-protocolconfig",
+      "address": "0x6b276a2a7dd8b629adba8a06ad6573d01c84f34e",
+      "role": "proxy surface",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-3jane-protocolconfig-impl"
+    },
+    {
+      "key": "more-3jane-protocolconfig-impl",
+      "address": "0x64bc68ea388e42c73747668122eee3a5bfb70b98",
+      "role": "implementation",
+      "compilationTarget": "src/ProtocolConfig.sol:ProtocolConfig",
+      "storage": "more-3jane-protocolconfig"
+    },
+    {
+      "key": "more-3jane-creditline",
+      "address": "0x26389b03298ba5da0664ffd6bf78cf3a7820c6a9",
+      "role": "direct contract",
+      "compilationTarget": "src/CreditLine.sol:CreditLine",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-markdowncontroller",
+      "address": "0xf0eae71092f3c9411a9eab8f81e7d91d29726214",
+      "role": "direct contract",
+      "compilationTarget": "src/MarkdownController.sol:MarkdownController",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-insurancefund",
+      "address": "0x4507b5b23340d248457d955a211c8b0634d29935",
+      "role": "direct contract",
+      "compilationTarget": "src/InsuranceFund.sol:InsuranceFund",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-jane",
+      "address": "0x333333330522f64ee8d0b3039c460b41670e3404",
+      "role": "direct contract",
+      "compilationTarget": "src/jane/Jane.sol:Jane",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-rewardsdistributor",
+      "address": "0xac6985d4dbcd89ccad71db9bf0309eaf57f064e8",
+      "role": "direct contract",
+      "compilationTarget": "src/jane/RewardsDistributor.sol:RewardsDistributor",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-usd3l",
+      "address": "0xdf697c55f0d696ca9e3e624cd52d8186c6745904",
+      "role": "proxy surface",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-3jane-usd3l-impl"
+    },
+    {
+      "key": "more-3jane-usd3l-impl",
+      "address": "0x4f9ab9c35a9001c5abbfc4de601560798cbd5807",
+      "role": "implementation",
+      "compilationTarget": "src/usd3/NotificationVault.sol:NotificationVault",
+      "storage": "more-3jane-usd3l"
     }
   ],
   "limitations": [
-    "Ethereum MorphoCredit, USD3, sUSD3 and their shared Yearn fallback implementation. Credit-line modules and other strategies require separate evidence."
+    "Ethereum MorphoCredit, USD3, sUSD3, their shared Yearn fallback and the listed protocol modules. Additional LCC routes and strategies require separate evidence. This draft also includes Helper, ProtocolConfig, CreditLine, MarkdownController, InsuranceFund, JANE, RewardsDistributor, USD3l."
   ],
   "extraReads": [
     {
       "kind": "call",
       "contract": "add-usd3",
       "abiKey": "add-usd3-impl",
+      "method": "tokenizedStrategyAddress",
+      "expectKey": "add-yearn-strategy"
+    },
+    {
+      "kind": "call",
+      "contract": "more-3jane-usd3l",
+      "abiKey": "more-3jane-usd3l-impl",
       "method": "tokenizedStrategyAddress",
       "expectKey": "add-yearn-strategy"
     }

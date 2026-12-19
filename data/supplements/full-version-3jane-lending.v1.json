@@ -95,7 +95,8 @@
         "G5": "blocked",
         "G6": "blocked",
         "G7": "not_applicable"
-      }
+      },
+      "draft": true
     },
     {
       "id": "fv-jane-usd3-electisec",
@@ -192,6 +193,42 @@
         }
       ],
       "candidatePath": "/evidence/catalog/reports/yearn-strategy-chainsecurity-d35e25d14045d769.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    },
+    {
+      "id": "fv-threejane-lcc-guardian",
+      "protocolId": "3jane-lending",
+      "firm": "Guardian",
+      "title": "3Jane LCC Protocol Review",
+      "dateLabel": "2026-08-27",
+      "url": "https://raw.githubusercontent.com/3jane-protocol/audits/1a852c43fb6047a71fc772b23a09152dce9c5618/guardian-lcc-august-2026-audit.pdf",
+      "sha256": "9158def3ae0fa878919df0e61a67aaa01e01bf8a3213e924252adb1a157aea15",
+      "reviewedCommit": "777accc692f1a87e2ba1367695cacd15a5a5e8a8",
+      "citedCommits": [
+        {
+          "sha": "777accc692f1a87e2ba1367695cacd15a5a5e8a8",
+          "citation": {
+            "documentSha256": "9158def3ae0fa878919df0e61a67aaa01e01bf8a3213e924252adb1a157aea15",
+            "locator": "page:3;section:Scope",
+            "page": 3,
+            "quote": "777accc692f1a87e2ba1367",
+            "quoteSha256": "d07f9373d88777721e1af5d956d1e7aa9827095c05a54f6be61c7f0d1fb19c95"
+          },
+          "repo": "3jane-protocol/moneymarket-contracts"
+        }
+      ],
+      "candidatePath": "/evidence/catalog/reports/threejane-lcc-guardian-9158def3ae0fa878.json",
       "gates": {
         "SCHEMA": "passed",
         "INVARIANT": "passed",
@@ -516,6 +553,525 @@
         }
       },
       "note": "contracts/proxy/Proxy.sol differs after normalization at the recorded review revision 8fff875589."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/CreditLine.sol",
+      "file": "CreditLine.sol",
+      "reportId": "fv-jane-usd3-sherlock",
+      "citation": {
+        "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "src/CreditLine.sol",
+        "quoteSha256": "0168ababa31e077a3e401f0ee6ee6407389d3d82a82308722408525bc5c35d07"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-creditline"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "0e570373c79de9fc4a30b891ceb3207d9e14b63f",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/CreditLine.sol",
+        "deployedSha256": "f609740c23f5539e57e0a3a99e0e49d83abd4edbfac6e143602eed26205b9c96",
+        "reviewedSha256": "f609740c23f5539e57e0a3a99e0e49d83abd4edbfac6e143602eed26205b9c96",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "lib/openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "file": "ERC20.sol",
+      "reportId": "fv-3jane-lending-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "ERC20.sol",
+        "quoteSha256": "6b30f721735ff646dfcba6c108b4ea7ebc365609d885fc9339fb4eaaf1c30d62"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "99a4cfca17279b77ae945b30cf9f7e87b21bf6f8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/token/ERC20/ERC20.sol",
+        "deployedSha256": "c08afc9ba498f2e0262075e565baccd4311db16a354ac63b3d14b930a5c69671",
+        "reviewedSha256": "84257bc6807e47382f74bab7d15dd082b50f9584df5411a611de7ea4945e3332",
+        "changedLines": 268,
+        "statements": {
+          "state": "differs",
+          "changed": 114
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/usd3/NotificationVault.sol",
+      "file": "NotificationVault.sol",
+      "reportId": "fv-threejane-lcc-guardian",
+      "citation": {
+        "documentSha256": "9158def3ae0fa878919df0e61a67aaa01e01bf8a3213e924252adb1a157aea15",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "NotificationVault.sol",
+        "quoteSha256": "0afd43bd938b8d98ec294a948cd02436a9aadaf9df01aec4e79a02a1a945fd20"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-usd3l-impl"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "777accc692f1a87e2ba1367695cacd15a5a5e8a8",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/usd3/NotificationVault.sol",
+        "deployedSha256": "17257ae3f5c3c37f836c113b1550b47b910c90e1bf37668eda4ee83b998d0d94",
+        "reviewedSha256": "459985c0a2a3aaa65907e7c16e3424cfa2521aee54b8c23c8d7db3e885c366e5",
+        "changedLines": 21,
+        "statements": {
+          "state": "differs",
+          "changed": 10
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/Helper.sol",
+      "file": "Helper.sol",
+      "reportId": "fv-jane-usd3-sherlock",
+      "citation": {
+        "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "src/Helper.sol",
+        "quoteSha256": "411efcd53027c96f383f7f86067d77a3e050a91604c33b20331ff80211525030"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-helper"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0e570373c79de9fc4a30b891ceb3207d9e14b63f",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/Helper.sol",
+        "deployedSha256": "0aa39fa3eeaec119f98f6ba0f7da555f54a77a77a9fac571f9b0a70e1bbd615b",
+        "reviewedSha256": "630c94975256716b858015755a15c4755497dbec3e7e635653f9fa2f58b3a02b",
+        "changedLines": 94,
+        "statements": {
+          "state": "differs",
+          "changed": 62
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/InsuranceFund.sol",
+      "file": "InsuranceFund.sol",
+      "reportId": "fv-jane-usd3-sherlock",
+      "citation": {
+        "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "src/InsuranceFund.sol",
+        "quoteSha256": "ea7ef90c5e4117ba981de153aff6778ccc78bf83a9dd5f9da8badbebfa625a06"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-insurancefund"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "0e570373c79de9fc4a30b891ceb3207d9e14b63f",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/InsuranceFund.sol",
+        "deployedSha256": "deaeaa5ba4af0be702c0c14b3723ecc1a5424e18fc9107982e83297a5cb8bacf",
+        "reviewedSha256": "deaeaa5ba4af0be702c0c14b3723ecc1a5424e18fc9107982e83297a5cb8bacf",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/MarkdownController.sol",
+      "file": "MarkdownController.sol",
+      "reportId": "fv-jane-usd3-sherlock",
+      "citation": {
+        "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "src/MarkdownController.sol",
+        "quoteSha256": "289a18b184de0a83e4ab51f47fec83ef021e60d96c10d36e007b9adbac9f52c5"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-markdowncontroller"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0e570373c79de9fc4a30b891ceb3207d9e14b63f",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/MarkdownController.sol",
+        "deployedSha256": "5d6709daa3b75c20d1375d2322333934abb82cbde14c2a1474392ebd0b47679b",
+        "reviewedSha256": "f6458e7e0f95465f758a07e40a98f2becb89a9852c15e6f2a4d53a53de0ec47b",
+        "changedLines": 77,
+        "statements": {
+          "state": "differs",
+          "changed": 34
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/jane/RewardsDistributor.sol",
+      "file": "RewardsDistributor.sol",
+      "reportId": "fv-jane-usd3-sherlock",
+      "citation": {
+        "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "src/jane/RewardsDistributor.sol",
+        "quoteSha256": "f6fd983fd4aedf4c985c0a232b60cacc3d15c8f3b09e7abf7adb68be4da34f64"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-rewardsdistributor"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0e570373c79de9fc4a30b891ceb3207d9e14b63f",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/jane/RewardsDistributor.sol",
+        "deployedSha256": "715eef0358b1ec62ef999a66c576dae3c76d56e36b22f7d3dcef3c904bad9677",
+        "reviewedSha256": "03b0e1dfa385025deeb1c7d37dacda60e85b5251b5369d29cead0f0725588e1a",
+        "changedLines": 12,
+        "statements": {
+          "state": "differs",
+          "changed": 10
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/ProtocolConfig.sol",
+      "file": "ProtocolConfig.sol",
+      "reportId": "fv-jane-usd3-sherlock",
+      "citation": {
+        "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "src/ProtocolConfig.sol",
+        "quoteSha256": "a598d9a0cc9fbdf528a3d204a69ba45979267df71f361631888fe05270fb1544"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-protocolconfig-impl"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0e570373c79de9fc4a30b891ceb3207d9e14b63f",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/ProtocolConfig.sol",
+        "deployedSha256": "9115c7d2119f52e0b5b32549ee1e5e55cd660427ac320cbac3acf4086bf84753",
+        "reviewedSha256": "9d09f1b5e9aa74798805dca12a5f74092a67516d8ef2334ea2c3f6d8264ce20a",
+        "changedLines": 58,
+        "statements": {
+          "state": "differs",
+          "changed": 33
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "lib/openzeppelin/contracts/access/AccessControl.sol",
+      "file": "AccessControl.sol",
+      "reportId": "fv-3jane-lending-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "AccessControl.sol",
+        "quoteSha256": "091f0ba449ccfafb8d8391f66b1a93deeda198aa2b17b3d26d29cd6a312a62ed"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/access/AccessControl.sol",
+        "deployedSha256": "2a6209420909ff3f892bd461db4e96c98937f0a78987c3b6c5b24990830d034d",
+        "reviewedSha256": "3b82c21387e365317e037f485264a72772ba54977d5334fe2bac7e1de699f8d1",
+        "changedLines": 64,
+        "statements": {
+          "state": "differs",
+          "changed": 25
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/usd3/base/BaseStrategyUpgradeable.sol",
+      "file": "src/usd3/base/BaseStrategyUpgradeable.sol",
+      "reportId": "fv-jane-usd3-sherlock",
+      "citation": {
+        "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "src/usd3/base/BaseStrategyUpgradeable.sol",
+        "quoteSha256": "9a93d687f59e37465a12df3accc75d93b7e95a39950b12250828721ca98907bf"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-usd3l-impl"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0e570373c79de9fc4a30b891ceb3207d9e14b63f",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/usd3/base/BaseStrategyUpgradeable.sol",
+        "deployedSha256": "f5886ea5941254b115db459a80111fc4dba4746236a0325814a390cf84f39039",
+        "reviewedSha256": "3f4bc5230a89aee08e3d54ca09229bd474c809dcfc70bb5b6ee9e6204d9c7ec2",
+        "changedLines": 18,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/usd3/base/BaseHooksUpgradeable.sol",
+      "file": "BaseHooksUpgradeable.sol",
+      "reportId": "fv-jane-usd3-electisec",
+      "citation": {
+        "documentSha256": "af1641c4ac60f0d3a88241af99dcf3f85a048db6386fea13035ba990751a3c31",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "BaseHooksUpgradeable.sol",
+        "quoteSha256": "cfe8ceab41ac46686ae8ee976fa35e4a9d8262052b51c3bb2345e55009e0786d"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-usd3l-impl"
+      ],
+      "note": "The report limits its review to production Solidity changes introduced by PR #116. Its BaseHooksUpgradeable diff affects the report path and does not establish full-file review."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/jane/Jane.sol",
+      "file": "Jane.sol",
+      "reportId": "fv-jane-usd3-sherlock",
+      "citation": {
+        "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "src/jane/Jane.sol",
+        "quoteSha256": "68443eb207230ad9a6540d7f58b4058393e18fde1ccf99a28ad28a404afcfdd7"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0e570373c79de9fc4a30b891ceb3207d9e14b63f",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/jane/Jane.sol",
+        "deployedSha256": "524fb8434da8ec5d3bf6fb71f71e0d5a2c19637befd1cbc7e77c435d34dc2662",
+        "reviewedSha256": "66ad27e2bd1ad57811d178cf9ff5d0ce47faa85e5c88b4def1319d544be69b7c",
+        "changedLines": 212,
+        "statements": {
+          "state": "differs",
+          "changed": 121
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "lib/openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "file": "ERC20Permit.sol",
+      "reportId": "fv-3jane-lending-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:6;section:Scope",
+        "page": 6,
+        "quote": "ERC20Permit.sol",
+        "quoteSha256": "abeaaa848dea100f87eed94887b132f88ef1d6b2161ccfe5045e246144824b2c"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "99a4cfca17279b77ae945b30cf9f7e87b21bf6f8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/token/ERC20/extensions/ERC20Permit.sol",
+        "deployedSha256": "75f9f66db047b1413aa45538a53211e7b20479d74c3dd2657335bf4dc50b8811",
+        "reviewedSha256": "f70255e8805d72acbd7e7891f9431e1d6b6d30cd995897a0e49236b9d466e600",
+        "changedLines": 47,
+        "statements": {
+          "state": "differs",
+          "changed": 36
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "lib/openzeppelin/contracts/utils/cryptography/EIP712.sol",
+      "file": "EIP712.sol",
+      "reportId": "fv-3jane-lending-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "EIP712.sol",
+        "quoteSha256": "d6a089da5d3309ca2d90a2a4bac47b3544aaf61961174da4b24a62e5fb64ecc4"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/utils/cryptography/EIP712.sol",
+        "deployedSha256": "75b837fe3868fd4217cc5e9a6ca89055b7277dc7a41b01db0fe6253ebe6aa95d",
+        "reviewedSha256": "4972885c2553247e7dec183c3e159e89fb4ac5bac4257f9871282edc40a69c59",
+        "changedLines": 20,
+        "statements": {
+          "state": "differs",
+          "changed": 4
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "lib/openzeppelin/contracts/proxy/Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "fv-3jane-lending-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-protocolconfig",
+        "more-3jane-usd3l"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "5f5081378d4bc82b814b0d64990b7f7b9c69697593b73a3341f4a269940ba540",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 17,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "contracts/proxy/Proxy.sol differs after normalization at the recorded review revision 8fff875589."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "lib/openzeppelin/contracts/access/extensions/AccessControlEnumerable.sol",
+      "file": "AccessControlEnumerable.sol",
+      "reportId": "fv-3jane-lending-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "AccessControlEnumerable.sol",
+        "quoteSha256": "7d126ec2d60b61e9cd2a2ffad156fde1f9a085133f8026d5204eb2c1626a8697"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/access/extensions/AccessControlEnumerable.sol",
+        "deployedSha256": "d6c882c624699389abe9a4d8b6ad1f3d304ad6610221ac1cbd32f909e402629f",
+        "reviewedSha256": "459181c99ce1cb6fd06410ed3fcd90f578b4118568413f2ec3a58eb5f2061f06",
+        "changedLines": 40,
+        "statements": {
+          "state": "differs",
+          "changed": 19
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "lib/openzeppelin/contracts/access/Ownable.sol",
+      "file": "Ownable.sol",
+      "reportId": "fv-3jane-lending-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Ownable.sol",
+        "quoteSha256": "fc05e9931ad36c1c76afec41f2729f8e3212939a917d8a5a875ed549fc6a033c"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "more-3jane-creditline",
+        "more-3jane-markdowncontroller",
+        "more-3jane-rewardsdistributor"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/access/Ownable.sol",
+        "deployedSha256": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81",
+        "reviewedSha256": "0f8e68c7935f6bcfd6ff301f558d97c08bf547d2a072b5d993c08992cb900fc9",
+        "changedLines": 7,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      }
     }
   ],
   "creditRulings": [
@@ -602,6 +1158,152 @@
       "ruling": "weak",
       "reason": "earlier-version",
       "note": "contracts/proxy/Proxy.sol differs after normalization at the recorded review revision 8fff875589."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin/contracts/token/ERC20/ERC20.sol",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "9158def3ae0fa878919df0e61a67aaa01e01bf8a3213e924252adb1a157aea15",
+      "sourcePath": "src/usd3/NotificationVault.sol",
+      "contractIds": [
+        "more-3jane-usd3l-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+      "sourcePath": "src/Helper.sol",
+      "contractIds": [
+        "more-3jane-helper"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+      "sourcePath": "src/MarkdownController.sol",
+      "contractIds": [
+        "more-3jane-markdowncontroller"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+      "sourcePath": "src/jane/RewardsDistributor.sol",
+      "contractIds": [
+        "more-3jane-rewardsdistributor"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+      "sourcePath": "src/ProtocolConfig.sol",
+      "contractIds": [
+        "more-3jane-protocolconfig-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin/contracts/access/AccessControl.sol",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+      "sourcePath": "src/jane/Jane.sol",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin/contracts/utils/cryptography/EIP712.sol",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "more-3jane-protocolconfig",
+        "more-3jane-usd3l"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "contracts/proxy/Proxy.sol differs after normalization at the recorded review revision 8fff875589."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin/contracts/access/extensions/AccessControlEnumerable.sol",
+      "contractIds": [
+        "more-3jane-jane"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin/contracts/access/Ownable.sol",
+      "contractIds": [
+        "more-3jane-creditline",
+        "more-3jane-markdowncontroller",
+        "more-3jane-rewardsdistributor"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed defining source differs from the reviewed revision after normalization."
     }
   ]
 }

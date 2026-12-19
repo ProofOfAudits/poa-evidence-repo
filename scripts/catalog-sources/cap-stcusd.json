@@ -35,13 +35,43 @@
       "proxyOf": "cap-cusd-impl",
       "implementations": [
         "cap-cusd-impl",
-        "add-debt-impl"
+        "add-debt-impl",
+        "more-cap-oracle-impl",
+        "more-cap-access-control-impl",
+        "more-cap-delegation-impl",
+        "more-cap-fee-auction-impl",
+        "more-cap-fee-receiver-impl"
       ],
       "sameCode": [
         {
           "address": "0xfa8c6d0b95d9191b5a1d51c868da2bdfd6c04ff9",
           "implementation": "add-debt-impl",
           "name": "Debt USDC"
+        },
+        {
+          "address": "0xcd7f45566bc0e7303fb92a93969bb4d3f6e662bb",
+          "implementation": "more-cap-oracle-impl",
+          "name": "Oracle"
+        },
+        {
+          "address": "0x7731129a10d51e18cde607c5c115f26503d2c683",
+          "implementation": "more-cap-access-control-impl",
+          "name": "Access Control"
+        },
+        {
+          "address": "0xf3e3eae671000612ce3fd15e1019154c1a4d693f",
+          "implementation": "more-cap-delegation-impl",
+          "name": "Delegation"
+        },
+        {
+          "address": "0xa1a20abdc873cf291c22ce3c8968ec06277324d0",
+          "implementation": "more-cap-fee-auction-impl",
+          "name": "Fee Auction"
+        },
+        {
+          "address": "0x0036c7b9b62c53f47c804a5643f0c09f864bef0b",
+          "implementation": "more-cap-fee-receiver-impl",
+          "name": "Fee Receiver"
         }
       ]
     },
@@ -138,10 +168,93 @@
       "role": "implementation",
       "storage": "0xfa8c6d0b95d9191b5a1d51c868da2bdfd6c04ff9",
       "compilationTarget": "contracts/lendingPool/tokens/DebtToken.sol:DebtToken"
+    },
+    {
+      "key": "more-cap-oracle-impl",
+      "address": "0x4607a3cb26190c51d05429082944fb8b2703b622",
+      "role": "implementation",
+      "compilationTarget": "contracts/oracle/Oracle.sol:Oracle",
+      "storage": "0xcd7f45566bc0e7303fb92a93969bb4d3f6e662bb"
+    },
+    {
+      "key": "more-cap-access-control-impl",
+      "address": "0x6681eb184c876d74ea3ddfae0ecee0c9c0f84bc1",
+      "role": "implementation",
+      "compilationTarget": "contracts/access/AccessControl.sol:AccessControl",
+      "storage": "0x7731129a10d51e18cde607c5c115f26503d2c683"
+    },
+    {
+      "key": "more-cap-delegation-impl",
+      "address": "0x7e2d738042376bf48bebc49932869eac3d7e38b5",
+      "role": "implementation",
+      "compilationTarget": "contracts/delegation/Delegation.sol:Delegation",
+      "storage": "0xf3e3eae671000612ce3fd15e1019154c1a4d693f"
+    },
+    {
+      "key": "more-cap-fee-auction-impl",
+      "address": "0x57e1e8e5576c5cfbbb0000ef3f1af24e3a452074",
+      "role": "implementation",
+      "compilationTarget": "contracts/feeAuction/FeeAuction.sol:FeeAuction",
+      "storage": "0xa1a20abdc873cf291c22ce3c8968ec06277324d0"
+    },
+    {
+      "key": "more-cap-fee-receiver-impl",
+      "address": "0xb61e527d88831f6cb7a4c2d43be9805438ecc44f",
+      "role": "implementation",
+      "compilationTarget": "contracts/feeReceiver/FeeReceiver.sol:FeeReceiver",
+      "storage": "0x0036c7b9b62c53f47c804a5643f0c09f864bef0b"
+    },
+    {
+      "key": "more-cap-network",
+      "address": "0x98e52ea7578f2088c152e81b17a9a459bf089f2a",
+      "role": "proxy surface",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-cap-network-impl"
+    },
+    {
+      "key": "more-cap-network-impl",
+      "address": "0x0c1a64e562e987e650ea82c7868eb96902b1b0d2",
+      "role": "implementation",
+      "compilationTarget": "contracts/delegation/providers/symbiotic/SymbioticNetwork.sol:SymbioticNetwork",
+      "storage": "more-cap-network"
+    },
+    {
+      "key": "more-cap-network-middleware",
+      "address": "0x09a3976d8d63728d20dcdfee1e531c206ba91225",
+      "role": "proxy surface",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-cap-network-middleware-impl"
+    },
+    {
+      "key": "more-cap-network-middleware-impl",
+      "address": "0x7d0a7f14fc99f9a61748b1f924934966857d0227",
+      "role": "implementation",
+      "compilationTarget": "contracts/delegation/providers/symbiotic/SymbioticNetworkMiddleware.sol:SymbioticNetworkMiddleware",
+      "storage": "more-cap-network-middleware"
+    },
+    {
+      "key": "more-cap-agent-manager",
+      "address": "0x08a728cf4e6b39f4afa059c6ee376103722953ea",
+      "role": "proxy surface",
+      "compilationTarget": "node_modules/@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-cap-agent-manager-impl"
+    },
+    {
+      "key": "more-cap-agent-manager-impl",
+      "address": "0x78f7052d1ac5633eb2fcc625195f436eceeff3ce",
+      "role": "implementation",
+      "compilationTarget": "contracts/delegation/providers/symbiotic/SymbioticAgentManager.sol:SymbioticAgentManager",
+      "storage": "more-cap-agent-manager"
     }
   ],
   "limitations": [
-    "Ethereum cUSD, stcUSD, Lender, Debt USDC and linked libraries. Other products, custody, oracle dependencies and other chains require separate evidence."
+    "Ethereum cUSD, stcUSD, Lender, Debt USDC and linked libraries. Other products, custody, oracle dependencies and other chains require separate evidence. This draft also includes Oracle, Access Control, Delegation, Fee Auction, Fee Receiver, Network, Network Middleware, Agent Manager."
   ],
   "libraryInternalSelfCalls": true
 }

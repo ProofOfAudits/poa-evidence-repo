@@ -1,6 +1,6 @@
 # Five core Ethereum DeFi deployments
 
-[Current coverage and all four status totals](3JANE-USD3.md) · [Earlier deployment additions](ADDED-IMPLEMENTATIONS.md) · [Deployment census and earlier expansion](DEPLOYMENT-EXPANSION.md)
+[Current coverage and all four status totals](FOLLOW-UP-DEPLOYMENTS.md) · [3Jane USD3 and sUSD3](3JANE-USD3.md) · [Earlier deployment additions](ADDED-IMPLEMENTATIONS.md) · [Deployment census and earlier expansion](DEPLOYMENT-EXPANSION.md)
 
 The table below describes the initial batch.
 

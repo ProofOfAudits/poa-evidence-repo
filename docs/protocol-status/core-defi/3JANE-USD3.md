@@ -10,7 +10,11 @@ The two Ethereum vaults and their shared Yearn TokenizedStrategy add five addres
 
 dRPC and Tenderly agreed on all 25 reads in the updated 3Jane snapshot at Ethereum block 26,392,435. Both EIP-1967 slots name their verified implementations. The getter called through each proxy returns the same Yearn address. The verified Solidity fallback delegates selectors its own implementation does not handle. Of the 64 Yearn signatures, 53 reach Yearn from both vaults, and `setProfitMaxUnlockTime(uint256)` reaches Yearn only from sUSD3. USD3 implements that signature itself. The 54 Yearn entries are counted once. [Pinned receipt](../../../data/catalog/pinned-state-3jane-lending-2026-12-17.json) · [Selector-by-selector routing](3jane-yearn-selectors.csv)
 
+The [follow-up batch](FOLLOW-UP-DEPLOYMENTS.md) adds USD3l. It delegates the same 54 Yearn selectors as sUSD3.
+
 ## Audit scope and status
+
+The totals below describe the USD3 and sUSD3 intake.
 
 - Sherlock’s preliminary report names the three 3Jane defining files on page 2. At initial revision `0e57037`, the deployed BaseStrategyUpgradeable definition matches after normalization. USD3.sol and sUSD3.sol differ. The final revision `4f84d41` is a fix. [Sherlock preliminary report](https://github.com/3jane-protocol/audits/blob/1a852c43fb6047a71fc772b23a09152dce9c5618/sherlock-2-audit.pdf)
 - Electisec’s May 2026 report limits its scope to production Solidity changes introduced by PR #116. The change to BaseHooksUpgradeable at the initial reviewed revision affects the reporting path. The file-level status remains code not confirmed because the report does not establish whole-file scope. [Electisec report](https://github.com/3jane-protocol/audits/blob/1a852c43fb6047a71fc772b23a09152dce9c5618/yaudit-usd3-susd3-may-2026-audit.pdf) · [PR #116](https://github.com/3jane-protocol/moneymarket-contracts/pull/116)

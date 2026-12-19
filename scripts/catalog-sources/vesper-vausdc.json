@@ -69,11 +69,21 @@
     {
       "key": "add-vasteth",
       "address": "0x4dbe3f01abe271d3e65432c74851625a8c30aa7b",
-      "role": "proxy surface",
+      "role": "proxy class",
       "storage": "self",
       "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
       "proxyKind": "eip1967",
-      "proxyOf": "add-vasteth-impl"
+      "proxyOf": "add-vasteth-impl",
+      "sameCode": [
+        {
+          "address": "0xdd9f61a85ffe73e41ef889817972f0b0aae6d6dd",
+          "implementation": "add-vasteth-impl",
+          "name": "vaRETH"
+        }
+      ],
+      "implementations": [
+        "add-vasteth-impl"
+      ]
     },
     {
       "key": "add-vasteth-impl",
@@ -81,9 +91,40 @@
       "role": "implementation",
       "storage": "add-vasteth",
       "compilationTarget": "vesper-pools/contracts/pool/VPool.sol:VPool"
+    },
+    {
+      "key": "more-vesper-vacbeth",
+      "address": "0x650cd45dedb19c33160acc522ad1a82d9701036a",
+      "role": "proxy class",
+      "compilationTarget": "solc_0.8/openzeppelin/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-vesper-vacbeth-impl",
+      "sameCode": [
+        {
+          "address": "0xca7c607c590ad16007ccbbba9d26f4df656a36c2",
+          "implementation": "more-vesper-vacbeth-impl",
+          "name": "vamsETH"
+        },
+        {
+          "address": "0x4c73f025a1947ec770327b9956fc61f535f72c22",
+          "implementation": "more-vesper-vacbeth-impl",
+          "name": "vamsUSD"
+        }
+      ],
+      "implementations": [
+        "more-vesper-vacbeth-impl"
+      ]
+    },
+    {
+      "key": "more-vesper-vacbeth-impl",
+      "address": "0x91f92f75e547db066c39dea4d4a8b45f4b8ede4a",
+      "role": "implementation",
+      "compilationTarget": "vesper-pools/contracts/pool/VPool.sol:VPool",
+      "storage": "more-vesper-vacbeth"
     }
   ],
   "limitations": [
-    "Seven Ethereum vaults: vaUSDC, vaDAI, vaFRAX, vaLINK, vaWBTC, vaETH and vaSTETH. Strategy and accountant deployments are separate."
+    "Scope includes the original seven Ethereum vaults and the additional listed vaults. Strategy and accountant deployments are separate. This draft also includes vaCBETH, vamsETH, vamsUSD, vaRETH."
   ]
 }
