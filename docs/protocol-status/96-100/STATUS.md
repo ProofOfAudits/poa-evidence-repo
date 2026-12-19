@@ -125,7 +125,7 @@ Chainlink aggregator proxy. [Flux registry](https://docs.fluxfinance.com/address
 
 All four website status checkers passed on the 2,405-callable export, with zero failures and zero unavailable
 entries. The 34 added adapter callables passed the same checkers. The new export preserves the 2,405 prior rows
-verbatim. The repository catalog verifier passed on the preceding 104-build candidate with 105,451 callables.
+verbatim. The repository catalog verifier passed on the reconciled 104-build candidate with 105,602 callables.
 The checker checkpoint records both scopes and the latest catalog comparison.
 
 PR #54’s latest commit adds the two stake.link ixETH adapters after the official sources reproduced their
