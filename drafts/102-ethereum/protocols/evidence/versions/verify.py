@@ -16,9 +16,32 @@ def rows(name):
     return data
 
 
+def usual(root):
+    catalog = json.loads((root / "data/catalog/usual-usd0-2e6ed71cfc4ac4cb.json").read_text())
+    scope = json.loads((root / "data/supplements/full-version-usual-usd0.v1.json").read_text())
+    contracts = {c["id"]: c for c in catalog["contracts"]}
+    assert len(contracts) == 37 and len(catalog["functions"]) == 416
+    result = []
+    for f in catalog["functions"]:
+        c = contracts[f["contractId"]]
+        n = catalog["nodes"][f["nodeId"]]
+        result.append(["284", str(catalog["snapshotBlock"]), c["id"], c["name"], c["address"],
+                       c["storageAddress"], c["runtimeHash"], f["signature"], f["selector"] or "",
+                       n["sourcePath"], str(n["startLine"]), str(n["endLine"])])
+    reports = {r["id"]: r for r in scope["reports"]}
+    references = []
+    for b in scope["bindings"]:
+        r = reports[b["reportId"]]
+        references.append(["284", r["firm"], r["title"], r["reviewedCommit"] or "",
+                           str(b["citation"]["page"]), b["file"], b["sourcePath"],
+                           b["codeMatch"]["state"], " | ".join(b["contractIds"]), r["url"]])
+    return result, references
+
+
 def verify():
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
+    assert usual(base.parents[4]) == (rows("usual-functions"), rows("usual-reports"))
     old = rows("../queue")
     pending = {r[0] for r in rows("../follow-up-queue") if r[2] == "0"}
     summary = rows("progress")
