@@ -86,23 +86,23 @@ observed bytecode identity of the other class members.
 ## Current integration and release status
 
 [PR #53](https://github.com/ProofOfAudits/poa-evidence-repo/pull/53) is based on
-[PR #54](https://github.com/ProofOfAudits/poa-evidence-repo/pull/54) at `d06cbf270aff61d1cc6dd3398d05cdd5c28e1d21`.
-The single stake.link build preserves all 987 baseline rows with identical exported statuses and sources.
+[PR #54](https://github.com/ProofOfAudits/poa-evidence-repo/pull/54) at `b7d90608dfc4d1098b8431855d836d665728acab`.
+The single stake.link build preserves the 1,021 baseline rows, including all 987 previously compared rows and the 34 new adapter callables.
 It adds 207 distinct callables, including 71 for four vault proxy classes and two implementations. Two providers
 agreed on the pinned runtime and implementation slots for all 432 vault instances. The combined stake.link
-catalog has 1,194 callables. [Integration summary](../../../data/drafts/96-100/integration/summary.json)
+catalog has 1,228 callables. [Integration summary](../../../data/drafts/96-100/integration/summary.json)
 
-The combined candidate has 104 builds and 105,451 callables. The five affected product exports have 2,405
+The combined candidate has 104 builds and 105,602 callables. The five affected product exports have 2,439
 callables and zero unchecked rows.
 
 | Product | Same code | Earlier version | Code not confirmed | No report found yet | Total |
 |---|---:|---:|---:|---:|---:|
 | Coinbase cbETH | 0 | 0 | 28 | 62 | 90 |
-| stake.link | 60 | 455 | 292 | 387 | 1,194 |
+| stake.link | 60 | 469 | 292 | 407 | 1,228 |
 | Saturn USDat | 56 | 30 | 34 | 37 | 157 |
 | Circle Gateway | 84 | 2 | 0 | 57 | 143 |
 | Flux Finance | 0 | 14 | 767 | 40 | 821 |
-| **Total** | **200** | **501** | **1,121** | **583** | **2,405** |
+| **Total** | **200** | **515** | **1,121** | **603** | **2,439** |
 
 The three proxy fallback failures reproduced on #54 and passed after applying the checker’s existing
 library-scope phase rule. OpenZeppelin’s 5.0 review names `Proxy.sol` at the Phase 2 revision
@@ -124,12 +124,14 @@ Chainlink aggregator proxy. [Flux registry](https://docs.fluxfinance.com/address
 [FluxOracle pinned proof](../../../data/drafts/96-100/integration/flux-oracle/)
 
 All four website status checkers passed on the 2,405-callable export, with zero failures and zero unavailable
-entries. The repository catalog verifier passed on all 104 exact builds and 105,451 callables. The checker
-checkpoint records the results and the exact comparison of the 987 retained rows.
+entries. The 34 added adapter callables passed the same checkers. The new export preserves the 2,405 prior rows
+verbatim. The repository catalog verifier passed on the preceding 104-build candidate with 105,451 callables.
+The checker checkpoint records both scopes and the latest catalog comparison.
 
-The production stack still includes open drafts #48–#52 and #54. The latest #54 census records six
-implementations without qualifying source, including the stake.link ixETH Coinbase and Frax adapters.
-Fresh registry checks returned no qualifying source for these two implementations. The release has not
-been activated. [PR #54 source census](../core-defi/IMPLEMENTATION-SOURCES.md) ·
-[Source recheck](../../../data/drafts/96-100/integration/status-evidence/stake-unverified-source-check.json) ·
+PR #54’s latest commit adds the two stake.link ixETH adapters after the official sources reproduced their
+runtime bytecode. They add 34 callables. None overlap with #53’s 207 stake.link additions.
+The release stack still includes open drafts #48–#52 and #54. Four CIAN implementations have no qualifying
+verified source in the current census. Fresh registry checks did not return verified source for those addresses.
+The release has not been activated. [PR #54 deployment verification](../core-defi/remaining-implementation-verification.json) ·
+[Registry recheck](../../../data/drafts/96-100/integration/status-evidence/release-stack-unverified-source-check.json) ·
 [Checker checkpoint](../../../data/drafts/96-100/integration/status-evidence/status-checkpoint.json)
