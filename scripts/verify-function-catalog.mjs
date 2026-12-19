@@ -36,6 +36,25 @@ for (const [protocol, file] of protocolSnapshots) {
   assert.ok(manifest.files[file] && !snapshotOwners.has(file), `${protocol}: missing or duplicate protocol snapshot file`);
   snapshotOwners.set(file, protocol);
 }
+// Keep newer captures used by superseded builds at their original paths without
+// treating their reads as part of the default snapshot or a current build.
+const historicalBlocks = new Map();
+for (const [catalogFile, file] of Object.entries(manifest.historicalProtocolSnapshots ?? {})) {
+  assert.match(catalogFile, /^[a-z0-9-]+-[0-9a-f]{16}\.json$/);
+  assert.ok(manifest.files[catalogFile] && !index.protocols.some((p) => path.basename(p.dataUrl) === catalogFile),
+    `${catalogFile}: historical snapshot must reference a superseded catalog build`);
+  const catalog = await read(catalogFile);
+  assert.ok(index.protocols.some((p) => p.id === catalog.id)
+    && catalogFile === `${catalog.id}-${catalog.buildId.slice(0, 16)}.json`,
+    `${catalogFile}: invalid historical catalog owner or build ID`);
+  assert.equal(digest(JSON.stringify({ ...catalog, buildId: '' })), catalog.buildId, `${catalogFile}: historical build content drifted`);
+  assert.ok(typeof file === 'string' && file.startsWith(`pinned-state-${catalog.id}-`)
+    && /^pinned-state-[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.json$/.test(file)
+    && manifest.files[file] && !snapshotOwners.has(file),
+    `${catalogFile}: invalid or duplicate historical capture`);
+  snapshotOwners.set(file, catalog.id);
+  historicalBlocks.set(file, { number: catalog.snapshotBlock, hash: catalog.snapshotHash });
+}
 const pinnedSets = [{ file: 'pinned-state.json', labels: pinned.labels, request: pinned.request, rpc: responses(pinned) }];
 for (const file of (await readdir(dir)).filter((f) => /^pinned-state-.+\.json$/.test(f)).sort()) {
   const ext = await read(file);
@@ -53,6 +72,11 @@ for (const file of (await readdir(dir)).filter((f) => /^pinned-state-.+\.json$/.
   if (snapshotOwners.has(file)) {
     assert.ok(/^0x[0-9a-f]+$/.test(ext.base?.block) && /^0x[0-9a-f]{64}$/.test(ext.base?.blockHash), `${file}: invalid block metadata`);
     assert.ok(BigInt(ext.base.block) > BigInt(manifest.snapshotBlock), `${file}: protocol snapshot must be newer than the default snapshot`);
+    const historical = historicalBlocks.get(file);
+    if (historical) {
+      assert.equal(Number(BigInt(ext.base.block)), historical.number, `${file}: historical block number differs`);
+      assert.equal(ext.base.blockHash, historical.hash, `${file}: historical block hash differs`);
+    }
     assert.ok(ext.endpoint && ext.crossCheckEndpoint && ext.endpoint !== ext.crossCheckEndpoint, `${file}: distinct providers required`);
     const block = ext.request.find((r) => r.method === 'eth_getBlockByNumber');
     assert.deepEqual(block?.params, [ext.base.block, false], `${file}: request must identify the protocol snapshot block`);
