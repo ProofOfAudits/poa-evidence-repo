@@ -441,6 +441,7 @@
       "contractIds": [
         "strata-usde-accounting-a436c5",
         "strata-usde-aprpairfeed-2bb416",
+        "strata-usde-cooldown-beaconproxy-9c8c72",
         "strata-usde-erc20cooldown-d6dad1",
         "strata-usde-jrusde-c58d04",
         "strata-usde-srusde-3d7d6f",
@@ -728,12 +729,13 @@
         }
       },
       "contractIds": [
-        "treehouse-teth-teth-router-efa3fa",
-        "treehouse-teth-teth-vault-551d15",
         "treehouse-teth-internalaccountingunit-1b6238",
         "treehouse-teth-rateproviderregistry-d0b6c0",
         "treehouse-teth-redemptioncontroller-df2ee4",
-        "treehouse-teth-strategystorage-97c03f"
+        "treehouse-teth-strategyexecutor-89f57d",
+        "treehouse-teth-strategystorage-97c03f",
+        "treehouse-teth-teth-router-efa3fa",
+        "treehouse-teth-teth-vault-551d15"
       ]
     },
     {
@@ -859,6 +861,68 @@
       },
       "contractIds": [
         "treehouse-teth-internalaccountingunit-1b6238"
+      ]
+    },
+    {
+      "protocolId": "strata-usde",
+      "sourcePath": "@openzeppelin/contracts/access/Ownable.sol",
+      "file": "Ownable.sol",
+      "pathBasis": "exact-path",
+      "basis": "library-same-version",
+      "reportId": "pr58-strata-usde-oz50-earlier",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope Phase 3",
+        "page": 7,
+        "quote": "Ownable.sol",
+        "quoteSha256": "fc05e9931ad36c1c76afec41f2729f8e3212939a917d8a5a875ed549fc6a033c"
+      },
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/access/Ownable.sol",
+        "deployedSha256": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81",
+        "reviewedSha256": "0f8e68c7935f6bcfd6ff301f558d97c08bf547d2a072b5d993c08992cb900fc9",
+        "changedLines": 7,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "contractIds": [
+        "strata-usde-cooldown-upgradeablebeacon-97f7e9"
+      ]
+    },
+    {
+      "protocolId": "strata-usde",
+      "sourcePath": "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol",
+      "file": "UpgradeableBeacon.sol",
+      "pathBasis": "exact-path",
+      "basis": "library-same-version",
+      "reportId": "pr58-strata-usde-oz50-earlier",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope Phase 2",
+        "page": 7,
+        "quote": "UpgradeableBeacon.sol",
+        "quoteSha256": "1b6b947eb23ed3bc29add882c7a28496d188757ae848a7cfccb791b55d92196b"
+      },
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/beacon/UpgradeableBeacon.sol",
+        "deployedSha256": "26dda9d5bb961b3df26602d49f9f5a0647cfdb78b63cc253aed8527030a64f25",
+        "reviewedSha256": "e1fcdcb213761dda8eddeeffb583dce95954ad1a380c8173eeef3d5c563e006d",
+        "changedLines": 6,
+        "statements": {
+          "state": "differs",
+          "changed": 2
+        }
+      },
+      "contractIds": [
+        "strata-usde-cooldown-upgradeablebeacon-97f7e9"
       ]
     }
   ],
@@ -989,6 +1053,7 @@
       "contractIds": [
         "strata-usde-accounting-a436c5",
         "strata-usde-aprpairfeed-2bb416",
+        "strata-usde-cooldown-beaconproxy-9c8c72",
         "strata-usde-erc20cooldown-d6dad1",
         "strata-usde-jrusde-c58d04",
         "strata-usde-srusde-3d7d6f",
@@ -1096,12 +1161,13 @@
       "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
       "sourcePath": "@openzeppelin/contracts/access/Ownable.sol",
       "contractIds": [
-        "treehouse-teth-teth-router-efa3fa",
-        "treehouse-teth-teth-vault-551d15",
         "treehouse-teth-internalaccountingunit-1b6238",
         "treehouse-teth-rateproviderregistry-d0b6c0",
         "treehouse-teth-redemptioncontroller-df2ee4",
-        "treehouse-teth-strategystorage-97c03f"
+        "treehouse-teth-strategyexecutor-89f57d",
+        "treehouse-teth-strategystorage-97c03f",
+        "treehouse-teth-teth-router-efa3fa",
+        "treehouse-teth-teth-vault-551d15"
       ],
       "ruling": "weak",
       "reason": "earlier-version",
@@ -1147,6 +1213,28 @@
       "sourcePath": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
       "contractIds": [
         "treehouse-teth-internalaccountingunit-1b6238"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed OpenZeppelin release file differs from the version named in the cited scope phase."
+    },
+    {
+      "protocolId": "strata-usde",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "@openzeppelin/contracts/access/Ownable.sol",
+      "contractIds": [
+        "strata-usde-cooldown-upgradeablebeacon-97f7e9"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The deployed OpenZeppelin release file differs from the version named in the cited scope phase."
+    },
+    {
+      "protocolId": "strata-usde",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol",
+      "contractIds": [
+        "strata-usde-cooldown-upgradeablebeacon-97f7e9"
       ],
       "ruling": "weak",
       "reason": "earlier-version",

@@ -163,7 +163,19 @@ for (const protocol of index.protocols) {
     const set = sets.find((s) => s.file === file);
     assert.ok(set.endpoint && set.crossCheckEndpoint && set.endpoint !== set.crossCheckEndpoint, `${contract.id}: clone instances need two distinct providers`);
     assert.equal(members.length, count, `${contract.id}: clone instance count`);
-    assert.ok(contract.routing?.kind === 'direct' && contract.storageAddress === contract.address, `${contract.id}: clone instances belong to a direct template contract`);
+    assert.equal(contract.storageAddress, contract.address, `${contract.id}: clone template storage address differs`);
+    if (contract.routing?.kind !== 'direct') {
+      const routing = contract.routing;
+      assert.ok(routing?.kind === 'proxy-class' && routing.slot === EIP1967_BEACON_SLOT && routing.beacon,
+        `${contract.id}: clone proxy template must have a verified beacon route`);
+      const offset = contract.eip1167Instances.immutableBeaconOffset;
+      assert.ok(Number.isSafeInteger(offset) && offset >= 0, `${contract.id}: missing immutable beacon offset`);
+      const pinned = pinnedRead((label) => label.kind === 'runtime' && label.address.toLowerCase() === contract.address);
+      assert.ok(pinned?.response?.result && pinned.label.stored === undefined, `${contract.id}: raw beacon proxy runtime required`);
+      const start = 2 + offset * 2;
+      assert.equal(pinned.response.result.slice(start, start + 64), routing.beacon.address.slice(2).padStart(64, '0'),
+        `${contract.id}: immutable beacon word differs from the pinned route`);
+    }
     for (const m of members) {
       assert.ok(!cloneMembers.has(m.address) && !catalog.contracts.some((c) => c.address === m.address), `${contract.id}: clone ${m.address} is listed twice or is a catalog contract`);
       cloneMembers.add(m.address);

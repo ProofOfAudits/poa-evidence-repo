@@ -49,3 +49,15 @@ The [library audit pass](../../../drafts/103-107/library-results.md) added 64 sa
 The Treehouse report identifies a public copy of the audited codebase in its fix-review appendix. The draft compares four files named in the report against that copy and excludes NavHelper from this proof. The Anvil report explicitly confirms that its in-scope files match between the original and migrated repository revisions. The [checker patch](./checker-scope.patch) uses that documented equivalence when the original copy is unavailable.
 
 All four checkers passed on **1,556 classified calls** after these changes. The expanded draft has 142 unchecked calls at this checkpoint.
+
+## Release candidate
+
+The candidate has 84 contract entries and 1,800 callable rows across the five builds. The scope supplements classify all 299 rows that were unchecked in the preceding 1,698-row checkpoint. They also classify the 102 callable rows added during deployment reconciliation. The [status checkpoint](../../../drafts/103-107/status-checkpoint.json) records the four checks, including reviewed-file comparisons for Treehouse, Anvil and inherited library code.
+
+Treehouse’s registered Vault, Router, redemption and strategy deployments name six additional protocol contracts through pinned getters. The paired [dependency reads](../../../drafts/103-107/treehouse-dependency-routes.json) include the associated [strategy census](../../../drafts/103-107/additional-census.json) and the [executor](../../../drafts/103-107/executor-route.json). The catalog records the third-party Curve pool’s exclusion. Its matched Vyper source and pinned runtime appear in the census.
+
+Anvil’s [pool census](../../../drafts/103-107/anvil-pool-catalog-proof.json) covers 70 approved pool instances at the pinned block. Two runtime classes account for all 70 addresses. The catalog contains a verified representative for each class and paired runtime and slot responses for its members.
+
+Strata’s [clone census](../../../drafts/103-107/strata-cooldown-clone-census.json) contains 2,297 unique deployed addresses. Three Ethereum RPC providers confirmed the genuine log for an indexed duplicate that omitted event data. The two paired runtime captures tie every clone to the same [verified beacon proxy](../../../drafts/103-107/strata-beacon-source-receipt.json). The pinned beacon resolves that template to the cataloged sUSDe cooldown implementation. The catalog verifier checks the immutable beacon address in the template runtime.
+
+The active catalog on main contains 105 builds. This batch appends five in catalog order. The earlier candidate numbers recorded above reflect the main branch and reservations at the time PR #58 was opened.

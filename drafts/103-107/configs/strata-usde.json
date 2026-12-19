@@ -1,7 +1,7 @@
 {
   "id": "strata-usde",
   "name": "Strata USDe tranches",
-  "version": "Ethereum mainnet draft coverage",
+  "version": "Ethereum mainnet at block 26,392,435",
   "deploymentSource": "https://docs.strata.markets/technical-documentation/contracts-details.md",
   "evidenceMode": "full",
   "pinnedExtension": "pinned-state-strata-usde-2026-12-19.json",
@@ -203,10 +203,29 @@
       "storage": "strata-usde-aprpairfeed-2bb416",
       "compilationTarget": "contracts/tranches/oracles/AprPairFeed.sol:AprPairFeed",
       "deploymentNote": "Resolved from the pinned EIP-1967 implementation slot."
+    },
+    {
+      "key": "strata-usde-cooldown-beaconproxy-9c8c72",
+      "address": "0x9c8c72b670f514154242a71d74420383527ad6a8",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/beacon/BeaconProxy.sol:BeaconProxy",
+      "deploymentNote": "Listed in the official Strata Ethereum deployment artifact for user cooldown requests.",
+      "proxyOf": "strata-usde-susdecooldownrequestimpl-00a960",
+      "proxyKind": "eip1967-beacon",
+      "beacon": "strata-usde-cooldown-upgradeablebeacon-97f7e9"
+    },
+    {
+      "key": "strata-usde-cooldown-upgradeablebeacon-97f7e9",
+      "address": "0x97f7e9def63e55b6eda4a103d23fd9d1cfd62e69",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol:UpgradeableBeacon",
+      "deploymentNote": "Listed in the official Strata Ethereum deployment artifact for user cooldown requests."
     }
   ],
   "limitations": [
-    "Draft source-backed inventory. Audit status and deployment completeness are pending."
+    "Original Ethereum USDe tranches and their cooldown infrastructure at the pinned block."
   ],
   "notIncluded": []
 }
