@@ -1,0 +1,34 @@
+{
+  "id": "circle-xreserve",
+  "name": "Circle xReserve on Ethereum",
+  "version": "Ethereum mainnet at block 26,392,435",
+  "deploymentSource": "https://docs.stacks.co/learn/bridging/usdcx/contracts.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-circle-xreserve-2026-12-19.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "circle-xreserve-xreserve-888888",
+      "address": "0x8888888199b2df864bf678259607d6d5ebb4e3ce",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "circle-xreserve-xreserve-implementation-7d817c",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "circle-xreserve-xreserve-implementation-7d817c",
+      "address": "0x7d817ce411839c4a5716c5b8e85bdd2cf40e3915",
+      "role": "implementation",
+      "storage": "circle-xreserve-xreserve-888888",
+      "compilationTarget": "src/xReserve.sol:xReserve",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    }
+  ],
+  "limitations": [
+    "Draft deployment and audit evidence at Ethereum block 26,392,435."
+  ],
+  "notIncluded": []
+}
