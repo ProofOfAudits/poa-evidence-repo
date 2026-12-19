@@ -101,6 +101,38 @@ def check():
     for lead in rows("audit-leads"):
         d = directory[int(lead["record"]) - 1]
         assert d["feedId"] == lead["feedId"] and d["label"] == lead["label"]
+    from collections import Counter
+    published = rows("../contest-files")
+    matched = rows("contest-sources")
+    assert len(published) == len(matched)
+    freq = Counter(r["fileSha256"] for r in rows("contest-functions"))
+    for lead, r in zip(published, matched):
+        assert lead["Contest"] == r["contest"] and lead["Pinned source line"] == r["scopeLine"]
+        assert lead["Published Solidity path"] == r["listedPath"]
+        assert len(r["fileSha256"]) == 64 and r["parse"] == "parsed"
+        assert freq[r["fileSha256"]] == int(r["functions"])
+    hashes = {r["fileSha256"] for r in matched}
+    assert not set(freq) - hashes
+    for r in rows("contest-identical"):
+        bundle = json.loads((root / r["bundlePath"]).read_text())
+        assert r["address"].lower() == bundle["address"].lower()
+        src = bundle["sources"][r["sourcePath"]]["content"]
+        assert hashlib.sha256(src.encode()).hexdigest() == r["fileSha256"] in hashes
+    documents = {r["SHA-256"]: r["Source"] for r in rows("../documents")}
+    revisions = set()
+    for r in rows("beanstalk-reports"):
+        assert documents[r["sha256"]] == r["pdf"]
+        revisions.add((r["sha256"], r["pdfPage"], r["revision"]))
+    reviewed = set()
+    for r in rows("beanstalk-files"):
+        assert (r["reportSha256"], r["pdfPage"], r["revision"]) in revisions
+        if r["basis"] == "unresolved":
+            assert not r["fileSha256"] and not r["sourceUrl"]
+        else:
+            assert len(r["fileSha256"]) == 64 and r["revision"] in r["sourceUrl"]
+            reviewed.add(r["fileSha256"])
+    for r in rows("beanstalk-functions"):
+        assert r["fileSha256"] in reviewed
     keys = ("build", "reportId", "evidencePath")
     reports = {tuple(r[k] for k in keys): r for r in rows("firms")}
     assert len(reports) == len(rows("firms"))

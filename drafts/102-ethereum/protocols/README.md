@@ -32,6 +32,20 @@ A project interface comes from its linked ABI even if the runtime differs or the
 
 Of 1,812 distinct family and address pairs, 781 had equal nonempty runtime hashes at both blocks, 1,025 had code only at the later block and six had no code at either block. For 61 pairs, at least one artifact for that address also matched the earlier runtime. None of these counts imply equivalent storage or configuration. All listed LI.FI and 88mph addresses lacked code at the earlier boundaries. Earlier deployments and any same-day changes remain open.
 
+## Review Code4rena scope files
+
+The [17 contest snapshots](contest-sources.csv) resolve all 365 [published paths](../contest-files.csv). There are 310 direct paths, 54 pinned submodule paths and one correction. The [June Panoptic README](https://github.com/code-423n4/2024-06-panoptic/blob/b12fa6dfebffe03b98463eb6dce302829e3882cd/README.md#L182) confirms MetadataStore.sol where scope.txt repeats the extension. The [contest table](../contests.csv) links the organizer and report. A repository snapshot links the listed source and scope. It cannot establish the precise revision reviewed throughout a contest.
+
+Join by fileSha256 to [3,316 source definitions](contest-functions.csv) in 313 distinct files. Solidity parser 0.20.2 (@solidity-parser/parser) extracted function definitions, including interface declarations, internal methods, constructors and fallback functions. Parameter spellings are source text. Public state variable getters and inherited members are not expanded. These counts are separate from ABI totals.
+
+[File matches](contest-identical.csv) compare unnormalized UTF-8 source content against the 49 preserved builds. Three distinct files appeared in five bundles across Kelp and Gondi. A matching dependency can be unused in the deployed runtime. No deployment or audit credit follows from the file hash alone.
+
+## Beanstalk audit revisions
+
+Five [rehash-verified reports](beanstalk-reports.csv) from Trail of Bits and Halborn document ten review targets or follow-ups. All postdate April 17, 2022. The two Trail of Bits targets separate assessment and remediation. The Halborn Sunrise review covers changes between revisions. Silo V3 includes additional focused changes, while the integration assessment has distinct Beanstalk and Basin targets.
+
+The [file index](beanstalk-files.csv) records exact paths, expansions of directory wildcards and candidate basename matches within production sources. Among 65 records, 63 resolve to files. MetadataImage.sol is missing at the first Silo V3 revision and present at the later metadata revision. Basin's GeoEmaAndCumSumSmaPump.sol differs in spelling from the source tree's GeoEmaAndCumSmaPump.sol. Both discrepancies are retained. The [source definitions](beanstalk-functions.csv) span 63 distinct files, using the same parser as the contest table. The presence of a function in a listed file does not prove that the firm reviewed that function, especially for change-only assessments.
+
 ## Check the index
 
 Run from this directory with Python 3. The first command checks local links between tables, builds, functions, report identities and runtime comparisons. The second exports one build with defining source lines where available and direct node references from the build. Supplemental file comparisons remain separate. Neither command reruns RPC or PDF verification.
