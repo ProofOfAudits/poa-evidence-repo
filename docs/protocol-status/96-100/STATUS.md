@@ -39,3 +39,16 @@ The baseline is [PR #52](https://github.com/ProofOfAudits/poa-evidence-repo/pull
 - **Flux.** The [Code4rena file comparisons](../../../data/drafts/96-100/review/flux-linked-file-comparisons.json) cover 594 callable rows directly named by report source links. Of these, 565 match under the repository's source normalizer, 11 differ only by imports, and 18 differ in code. These are comparison results pending audit-status checks and completion of the remaining file scope.
 
 The draft's 1,666 ABI entries were checked against the preserved source bundles, captured runtime hashes and Solidity source spans. The catalog verifier passed on all 95 inherited builds and 100,052 existing callable entries. The independent review covered cbETH, Circle Gateway and Saturn USDat and identified the remaining scope gaps. The five new catalogs are held in the draft directory while deployment and status gates remain open.
+
+
+## Release verification
+
+Codex owns the release checks for this batch. [PR #54](https://github.com/ProofOfAudits/poa-evidence-repo/pull/54)
+also targets the 95-build branch and uses slots 96–100. It shares the LINK StakingPool and PriorityPool proxy and
+implementation addresses with this batch. At the pinned block, all four runtime hashes and all 111 shared signatures
+and defining Solidity files match. The [overlap receipt](overlap-with-54.json) pins both PR heads and records the
+compared hashes. The 111 shared rows belong in one stake.link catalog build. The other 365 stake.link draft rows,
+including those that call vault code, remain subject to deployment and status verification.
+
+The release still needs the verified sources for the two community vault proxy runtime groups, the full four-status
+export, and integration of the pending base stack. The PR remains in draft pending those checks.
