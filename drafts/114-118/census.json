@@ -559,6 +559,16 @@
         "name": "Pool collection",
         "address": "0xde1b3ccfc45e3f5bff7f43516f2cd43364d883e4",
         "registry": "https://docs.bancor.network/developer-guides/contracts.md"
+      },
+      {
+        "name": "Bancor V3 PoolToken deployment class",
+        "address": "0x256ed1d83e3e4efdda977389a5389c3433137dda",
+        "registry": "https://docs.bancor.network/developer-guides/contracts"
+      },
+      {
+        "name": "PoolTokenFactory",
+        "address": "0x9e912953db31fe933bda43374208e967058d9d5f",
+        "registry": "https://github.com/bancorprotocol/contracts-v3/blob/97d7905b8548470e79d40ce02e09b006f555aa11/deployments/mainnet/PoolTokenFactory.json"
       }
     ]
   },
@@ -5104,6 +5114,94 @@
         "target": "contracts/pools/PoolCollection.sol:PoolCollection",
         "language": "Solidity",
         "abiEntries": 73,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x256ed1d83e3e4efdda977389a5389c3433137dda": {
+      "address": "0x256ed1d83e3e4efdda977389a5389c3433137dda",
+      "providerAgreement": true,
+      "runtimeSha256": "794f15ce8d45cb0b0c167e59c412a3a4736d03ef3f9c5846acff402fba83fd4d",
+      "runtimeBytes": 5324,
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x256ed1d83e3e4efdda977389a5389c3433137dda?fields=all",
+        "pinnedRuntimeMatches": true,
+        "language": "Solidity",
+        "runtimeMatch": "match",
+        "target": "contracts/pools/PoolToken.sol:PoolToken"
+      }
+    },
+    "0x9e912953db31fe933bda43374208e967058d9d5f": {
+      "address": "0x9e912953db31fe933bda43374208e967058d9d5f",
+      "providerAgreement": true,
+      "runtimeBytes": 1756,
+      "runtimeSha256": "241d3420aac5d14c37162b233434206b47a00e94891bcde2a75f3443f5ad05ba",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": "0xab4a0bc8ec2cd1376c7b77f51338d80a631f7108"
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": "0x12388c005c3e3a88b6d30c55f21e49b747d118cb"
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x9e912953db31fe933bda43374208e967058d9d5f?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "contracts/utility/TransparentUpgradeableProxyImmutable.sol:TransparentUpgradeableProxyImmutable",
+        "language": "Solidity",
+        "abiEntries": 12,
+        "proxyResolution": {
+          "isProxy": true,
+          "proxyType": "EIP1967Proxy",
+          "implementations": [
+            {
+              "address": "0xAb4a0bC8Ec2CD1376c7B77F51338d80a631f7108",
+              "name": "PoolTokenFactory"
+            }
+          ]
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0xab4a0bc8ec2cd1376c7b77f51338d80a631f7108": {
+      "address": "0xab4a0bc8ec2cd1376c7b77f51338d80a631f7108",
+      "providerAgreement": true,
+      "runtimeBytes": 12967,
+      "runtimeSha256": "d1ec5b0050a887125666c66c52e6d61380079394997900c9b793078bbb8f753f",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0xab4a0bc8ec2cd1376c7b77f51338d80a631f7108?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "contracts/pools/PoolTokenFactory.sol:PoolTokenFactory",
+        "language": "Solidity",
+        "abiEntries": 25,
         "proxyResolution": {
           "isProxy": false,
           "proxyType": null,

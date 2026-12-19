@@ -261,6 +261,35 @@
       "deploymentNote": "From the official deployment address registry."
     },
     {
+      "key": "bancor-v3-bancor-v3-pooltoken-deployment-class-256ed1",
+      "address": "0x256ed1d83e3e4efdda977389a5389c3433137dda",
+      "role": "instance class",
+      "storage": "self",
+      "compilationTarget": "contracts/pools/PoolToken.sol:PoolToken",
+      "deploymentNote": "From the official deployment address registry.",
+      "instances": {
+        "enumeration": "bancor-v3-pool-token-enumeration"
+      },
+      "sampleNote": "ETH pool token from the pinned PoolCollection.poolToken(address) call."
+    },
+    {
+      "key": "bancor-v3-pooltokenfactory-9e9129",
+      "address": "0x9e912953db31fe933bda43374208e967058d9d5f",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/utility/TransparentUpgradeableProxyImmutable.sol:TransparentUpgradeableProxyImmutable",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "bancor-v3-pooltokenfactory-implementation-ab4a0b",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "bancor-v3-autocompoundingrewards-admin-12388c",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
       "key": "bancor-v3-autocompoundingrewards-implementation-73ed6d",
       "address": "0x73ed6d3f4941f7b3b065c5e7d37365167a0c2898",
       "role": "implementation",
@@ -363,6 +392,14 @@
       "storage": "bancor-v3-standardrewards-b0b958",
       "compilationTarget": "contracts/rewards/StandardRewards.sol:StandardRewards",
       "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    },
+    {
+      "key": "bancor-v3-pooltokenfactory-implementation-ab4a0b",
+      "address": "0xab4a0bc8ec2cd1376c7b77f51338d80a631f7108",
+      "role": "implementation",
+      "storage": "bancor-v3-pooltokenfactory-9e9129",
+      "compilationTarget": "contracts/pools/PoolTokenFactory.sol:PoolTokenFactory",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
     }
   ],
   "limitations": [
@@ -373,6 +410,23 @@
       "name": "BNT",
       "address": "0x1f573d6fb3f13d689ff844b4ce37794d79a7ff1c",
       "reason": "Legacy Bancor Network Token from 2017, an externally called dependency of the V3 release. Its source compiles with Solidity 0.4.11 and has only a legacy AST."
+    }
+  ],
+  "instanceEnumerations": [
+    {
+      "id": "bancor-v3-pool-token-enumeration",
+      "list": {
+        "contract": "bancor-v3-bancornetwork-eef417",
+        "method": "liquidityPools()"
+      },
+      "maps": [
+        {
+          "contract": "bancor-v3-pool-collection-de1b3c",
+          "method": "poolToken(address)"
+        }
+      ],
+      "compare": "outside-immutables",
+      "note": "Two providers agreed at the pinned block on the 148 underlying pool routes, receipt token runtimes and empty implementation slots. Each runtime was matched to Sourcify. Only compiler-provided immutable ranges differ."
     }
   ]
 }
