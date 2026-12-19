@@ -31,6 +31,8 @@ Cyfrin reviewed the liquidSDIndex folder at `7084a32`. Git records the inherited
 
 The providers reproduced the census runtime hashes and confirmed all four proxy routes. Sourcify verified the proxies. No matching implementation source surfaced in the registry lookups, public repository searches, or verified sibling sources tested. The receipt preserves the addresses, runtime hashes and metadata CIDs. These four implementation addresses remain outside the callable inventory. [Official address list](https://docs.cian.app/yieldlayer/for-builders-developer-documentation/yield-layer-contracts.md) · [Source search receipt](remaining-implementation-verification.json)
 
+At block 26,664,259, dRPC and Tenderly reproduced all four proxy routes and runtime hashes. Sourcify’s cross-chain lookup and Blockscout’s runtime and creation-bytecode searches returned no matching source. The deployer’s 431 creation transactions in the scan window contain each metadata suffix only at its original deployment. CIAN developer support received a request for shareable Solidity build inputs for all four addresses. [Follow-up verification receipt](cian-source-follow-up.json)
+
 | Listed product | Implementation |
 | --- | --- |
 | Yield Layer FBTC StrategyAAVEV3 | `0x93d3d4c4549346738223a329194394dac81aca62` |
