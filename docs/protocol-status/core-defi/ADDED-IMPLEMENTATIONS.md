@@ -5,6 +5,9 @@ This update adds seven products across four of the five protocols already in the
 | Protocol | Product | Proxy | Implementation | New entries |
 | --- | --- | --- | --- | ---: |
 | CAP | Debt USDC | `0xfa8c6d0b95d9191b5a1d51c868da2bdfd6c04ff9` | `0xaf2084df1ff172b1d39a94680c9b8bd42b55e20c` | 16 |
+| CIAN Yield Layer | rsETH | `0xd87a19ff681ae98bf10d2220d1ae3fbd374ade4e` | `0x90639665f88fb7a8258608fcc6d5e2bf8d5dfc01` | 84 |
+| CIAN Yield Layer | BTCLST | `0x6c77bde03952bbcb923815d90a73a7ed7ec895d1` | `0xa994911ee05de3c183533b2dd68ceeb7490de97c` | 78 |
+| CIAN Yield Layer | uniBTC | `0xcc7e6de27ddf225e24e8652f62101dab4656e20a` | `0xa47f02f475ca9032975da63aebc600f1b1cddd8f` | 77 |
 | stake.link | LINK Priority Pool | `0xddc796a66e8b83d0bccd97df33a6ccfba8fd60ea` | `0x855039b459cea56707a61e641110097623de1bc3` | 53 |
 | Vesper | vaETH | `0xd1c117319b3595fbc39b471ab1fd485629eb05f2` | `0xf296b1113cc49ae4c6890e7b5dd3bed780407487` | 80 |
 | Vesper | vaSTETH | `0x4dbe3f01abe271d3e65432c74851625a8c30aa7b` | `0xd948ba1b50c474199db204ef128ba413c49fd9b8` | 74 |
@@ -30,4 +33,4 @@ dRPC and Tenderly agreed on 117 pinned reads across the four expanded builds at 
 
 All four status checks passed with zero failures and zero unavailable rows. The previous 395 exported rows match the new export exactly. The repository verifier passed for 100 builds and 100,909 callable entries. Apply the [implementation checker patch](implementation-checker-registration.patch) after the two earlier patches when reproducing the report role checks.
 
-The other 78 source-matched implementations remain outside the catalog. The two providers also confirmed that 3Jane USD3 and sUSD3 both return the same Yearn TokenizedStrategy address, whose runtime matches the Sourcify record. The shared implementation exposes 64 ABI functions. The two products still need a selector-level map of which calls reach it and which functions were covered by the report’s pull-request-specific scope. [3Jane live receipt](implementation-shortlist-live.json) · [Source discovery inventory](IMPLEMENTATION-SOURCES.md)
+At this stage, 78 source-matched implementations were outside the catalog. The next update added both [3Jane vaults and their shared Yearn implementation](3JANE-USD3.md).

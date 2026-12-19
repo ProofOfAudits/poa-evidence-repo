@@ -1,6 +1,6 @@
 {
   "id": "3jane-lending",
-  "name": "3Jane \u00b7 MorphoCredit lending",
+  "name": "3Jane \u00b7 MorphoCredit, USD3 vaults and LCC",
   "version": "Ethereum mainnet",
   "deploymentSource": "https://docs.3jane.xyz/developers/addresses.md",
   "evidenceMode": "full",
@@ -24,9 +24,230 @@
       "role": "implementation",
       "storage": "jane-lending",
       "compilationTarget": "src/MorphoCredit.sol:MorphoCredit"
+    },
+    {
+      "key": "add-usd3",
+      "address": "0x056b269eb1f75477a8666ae8c7fe01b64dd55ecc",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-usd3-impl"
+    },
+    {
+      "key": "add-usd3-impl",
+      "address": "0xd1f1c3f485063712873285bf4ef25ab068f13893",
+      "role": "implementation",
+      "storage": "add-usd3",
+      "compilationTarget": "src/usd3/USD3.sol:USD3"
+    },
+    {
+      "key": "add-susd3",
+      "address": "0xf689555121e529ff0463e191f9bd9d1e496164a7",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "add-susd3-impl"
+    },
+    {
+      "key": "add-susd3-impl",
+      "address": "0x6093d95f6c102163d19f5681e7d84997060bbaed",
+      "role": "implementation",
+      "storage": "add-susd3",
+      "compilationTarget": "src/usd3/sUSD3.sol:sUSD3"
+    },
+    {
+      "key": "add-yearn-strategy",
+      "address": "0xd377919fa87120584b21279a491f82d5265a139c",
+      "role": "extension delegate",
+      "storage": "add-susd3",
+      "compilationTarget": "TokenizedStrategy.sol:TokenizedStrategy",
+      "routedBy": {
+        "kind": "fallback-delegate",
+        "contract": "add-susd3"
+      },
+      "addressRead": {
+        "contract": "add-susd3",
+        "abiKey": "add-susd3-impl",
+        "method": "tokenizedStrategyAddress"
+      },
+      "deploymentNote": "USD3, sUSD3 and USD3l forward selectors missing from their own implementations. The selectors delegated by sUSD3 and USD3l are identical. Every Yearn selector reachable through USD3 is also reachable through those two vaults."
+    },
+    {
+      "key": "more-3jane-helper",
+      "address": "0x82736f81a56935c8429addbda4aebec737444505",
+      "role": "direct contract",
+      "compilationTarget": "src/Helper.sol:Helper",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-protocolconfig",
+      "address": "0x6b276a2a7dd8b629adba8a06ad6573d01c84f34e",
+      "role": "proxy surface",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-3jane-protocolconfig-impl"
+    },
+    {
+      "key": "more-3jane-protocolconfig-impl",
+      "address": "0x64bc68ea388e42c73747668122eee3a5bfb70b98",
+      "role": "implementation",
+      "compilationTarget": "src/ProtocolConfig.sol:ProtocolConfig",
+      "storage": "more-3jane-protocolconfig"
+    },
+    {
+      "key": "more-3jane-creditline",
+      "address": "0x26389b03298ba5da0664ffd6bf78cf3a7820c6a9",
+      "role": "direct contract",
+      "compilationTarget": "src/CreditLine.sol:CreditLine",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-markdowncontroller",
+      "address": "0xf0eae71092f3c9411a9eab8f81e7d91d29726214",
+      "role": "direct contract",
+      "compilationTarget": "src/MarkdownController.sol:MarkdownController",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-insurancefund",
+      "address": "0x4507b5b23340d248457d955a211c8b0634d29935",
+      "role": "direct contract",
+      "compilationTarget": "src/InsuranceFund.sol:InsuranceFund",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-jane",
+      "address": "0x333333330522f64ee8d0b3039c460b41670e3404",
+      "role": "direct contract",
+      "compilationTarget": "src/jane/Jane.sol:Jane",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-rewardsdistributor",
+      "address": "0xac6985d4dbcd89ccad71db9bf0309eaf57f064e8",
+      "role": "direct contract",
+      "compilationTarget": "src/jane/RewardsDistributor.sol:RewardsDistributor",
+      "storage": "self"
+    },
+    {
+      "key": "more-3jane-usd3l",
+      "address": "0xdf697c55f0d696ca9e3e624cd52d8186c6745904",
+      "role": "proxy surface",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "more-3jane-usd3l-impl"
+    },
+    {
+      "key": "more-3jane-usd3l-impl",
+      "address": "0x4f9ab9c35a9001c5abbfc4de601560798cbd5807",
+      "role": "implementation",
+      "compilationTarget": "src/usd3/NotificationVault.sol:NotificationVault",
+      "storage": "more-3jane-usd3l"
+    },
+    {
+      "key": "lcc-vault-waethusdc",
+      "address": "0x8350ba7c69aeadd74b891efc53f52a0f592ad796",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/beacon/BeaconProxy.sol:BeaconProxy",
+      "proxyKind": "eip1967-beacon",
+      "proxyOf": "lcc-vault-impl",
+      "beacon": "lcc-vault-beacon"
+    },
+    {
+      "key": "lcc-vault-waethusdt",
+      "address": "0xf4ae98cd6ef156ad87c1f004bbf0cdab6442042f",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/beacon/BeaconProxy.sol:BeaconProxy",
+      "proxyKind": "eip1967-beacon",
+      "proxyOf": "lcc-vault-impl",
+      "beacon": "lcc-vault-beacon"
+    },
+    {
+      "key": "lcc-vault-impl",
+      "address": "0xf543f3c822b48f833f27e6c41f344012362f1627",
+      "role": "implementation",
+      "storage": "lcc-vault-waethusdc",
+      "compilationTarget": "src/lcc/LCCVault.sol:LCCVault",
+      "deploymentNote": "The shared beacon implementation serves both listed LCC vaults. Each delegatecall uses the calling vault\u2019s storage."
+    },
+    {
+      "key": "lcc-vault-beacon",
+      "address": "0xa767a51810644ddc34588cb8392efd2591350302",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol:UpgradeableBeacon",
+      "deploymentNote": "The LCC vaults resolve their implementation through this shared UpgradeableBeacon."
+    },
+    {
+      "key": "lcc-exit-lib",
+      "address": "0x7acce7c864b9ece85bc733bb7c4b99d5397e66e9",
+      "role": "linked library",
+      "storage": "lcc-vault-waethusdc",
+      "compilationTarget": "src/lcc/libraries/LCCExitLib.sol:LCCExitLib",
+      "linkedByKey": "lcc-vault-impl"
+    },
+    {
+      "key": "lcc-config-lib",
+      "address": "0xc60b4048fd55d9268549bcb94e31417d9d207c1b",
+      "role": "linked library",
+      "storage": "lcc-vault-waethusdc",
+      "compilationTarget": "src/lcc/libraries/LCCConfigLib.sol:LCCConfigLib",
+      "linkedByKey": "lcc-vault-impl"
+    },
+    {
+      "key": "lcc-auction-lib",
+      "address": "0x73bcc54f08df0ddaded1a6967cc1bb1167f12979",
+      "role": "linked library",
+      "storage": "lcc-vault-waethusdc",
+      "compilationTarget": "src/lcc/libraries/LCCAuctionLib.sol:LCCAuctionLib",
+      "linkedByKey": "lcc-vault-impl"
+    },
+    {
+      "key": "lcc-vault-factory",
+      "address": "0x95431c2fbfe3e0f17a61ef1d7601eb34ae6cd6ba",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/lcc/LCCVaultFactory.sol:LCCVaultFactory"
+    },
+    {
+      "key": "lcc-margin-deposit-helper",
+      "address": "0x061654840ae779b902d3a4d615de1ceda4da01ce",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/lcc/LCCMarginDepositHelper.sol:LCCMarginDepositHelper"
+    },
+    {
+      "key": "lcc-leveraged-fund-helper",
+      "address": "0xf50be32d233d8005b4bd8d3eaa89a3e416d86c0f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/lcc/LCCLeveragedFundHelper.sol:LCCLeveragedFundHelper"
     }
   ],
   "limitations": [
-    "Core Ethereum money market. USD3, sUSD3, credit-line modules and separate strategy deployments are outside this build."
-  ]
+    "Ethereum MorphoCredit, USD3, sUSD3, USD3l, their shared Yearn fallback, two LCC vaults with their beacon and linked libraries, and the listed protocol modules. AdaptiveCurveIRM and the registry\u2019s oracle dependencies require separate evidence."
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "add-usd3",
+      "abiKey": "add-usd3-impl",
+      "method": "tokenizedStrategyAddress",
+      "expectKey": "add-yearn-strategy"
+    },
+    {
+      "kind": "call",
+      "contract": "more-3jane-usd3l",
+      "abiKey": "more-3jane-usd3l-impl",
+      "method": "tokenizedStrategyAddress",
+      "expectKey": "add-yearn-strategy"
+    }
+  ],
+  "librariesLinkedByAny": true
 }

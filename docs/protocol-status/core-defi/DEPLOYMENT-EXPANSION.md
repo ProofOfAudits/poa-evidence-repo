@@ -19,7 +19,7 @@ CIAN and CAP use the Ethereum sections of the official address tables. 3Jane use
 
 ## First catalog expansion
 
-The [next seven deployments](ADDED-IMPLEMENTATIONS.md) bring the current function count to 857. The table below records this earlier stage.
+The [next seven deployments](ADDED-IMPLEMENTATIONS.md) brought the count to 857. The [3Jane vault additions](3JANE-USD3.md) brought it to 991. The [follow-up deployment batch](FOLLOW-UP-DEPLOYMENTS.md) has the current coverage. The table below records this earlier stage.
 
 CAP now includes cUSD and Lender, each with its proxy and implementation, plus eight linked libraries. The compiler's library source paths were checked against the verified bytecode link references and the linked addresses encoded in the runtime. Some library calls operate on caller storage and have no standalone ABI entry. The matcher resolves those edges to their deployed libraries so they can appear in the function evidence.
 
