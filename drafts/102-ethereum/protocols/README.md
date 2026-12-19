@@ -1,6 +1,6 @@
 # Ethereum protocol and audit inventory
 
-**[Latest review of all 345 queue records](evidence/README.md)** · [Ordered results](evidence/queue.csv) · [Rechecked source files](evidence/source-rechecks.csv). The counts below describe the earlier inventory.
+**[Latest review of all 345 queue records](evidence/versions/README.md)** · [Ordered results](evidence/versions/progress.csv) · [Rechecked source files](evidence/source-rechecks.csv). The counts below describe the earlier inventory.
 
 Download [Ethereum-review.html](Ethereum-review.html) and open it in a modern browser to search the tables offline. Links to the pinned evidence open externally. Choose the remaining 345 filter to follow the contract queue. After CSV edits, run `python3 refresh.py` in this directory and verify the embedded data with `python3 refresh.py --check`.
 
