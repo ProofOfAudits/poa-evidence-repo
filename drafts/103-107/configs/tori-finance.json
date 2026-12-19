@@ -1,0 +1,110 @@
+{
+  "id": "tori-finance",
+  "name": "Tori Finance",
+  "version": "Ethereum mainnet draft coverage",
+  "deploymentSource": "https://docs.tori.finance/resources/contracts.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-tori-finance-2026-12-19.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "tori-finance-trusd-d05801",
+      "address": "0xd0580192e98ea6ceb9c7b6191ed2e27560911697",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Listed as trUSD in the official deployment registry.",
+      "proxyOf": "tori-finance-trusd-implementation-b1d133",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "tori-finance-trusd-implementation-b1d133",
+      "address": "0xb1d133fe29255eb4ac9b05d647d49cd7f05ff631",
+      "role": "implementation",
+      "storage": "tori-finance-trusd-d05801",
+      "compilationTarget": "contracts/core/TrUSD.sol:TrUSD",
+      "deploymentNote": "Resolved at the pinned block through a proxy implementation or beacon read."
+    },
+    {
+      "key": "tori-finance-minting-e16b82",
+      "address": "0xe16b821b9f6b0a6f06a2c4a61d5d1f71cfa53f1e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/ToriMinting.sol:ToriMinting",
+      "deploymentNote": "Listed as Minting in the official deployment registry."
+    },
+    {
+      "key": "tori-finance-staking-rewards-distributor-a0c49f",
+      "address": "0xa0c49ffa4b7941830235cde974d9b2a8420cd375",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/StakingRewardsDistributor.sol:StakingRewardsDistributor",
+      "deploymentNote": "Listed as Staking Rewards Distributor in the official deployment registry."
+    },
+    {
+      "key": "tori-finance-trusd-silo-f7c0d8",
+      "address": "0xf7c0d8853e69dcd37ee7599c6280d2632f3360b4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/core/TrUsdSilo.sol:TrUsdSilo",
+      "deploymentNote": "Listed as trUSD Silo in the official deployment registry."
+    },
+    {
+      "key": "tori-finance-strusd-proxy-280839",
+      "address": "0x280839980a7ed0d7717f64125fe241012e5f5815",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/Erc1155/ERC1155CollectionProxy.sol:ERC1155CollectionProxy",
+      "deploymentNote": "Listed as strUSD in the Tori deployment registry.",
+      "proxyOf": "tori-finance-strusd-implementation-656127",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "tori-finance-strusd-implementation-656127",
+      "address": "0x6561272e3ebc9f2e07cdb12b7c474db9132b977a",
+      "role": "implementation",
+      "storage": "tori-finance-strusd-proxy-280839",
+      "compilationTarget": "contracts/core/StakedTrUSD.sol:StakedTrUSD",
+      "deploymentNote": "The pinned strUSD proxy implementation slot names this contract."
+    },
+    {
+      "key": "tori-finance-historical-timelock-a95245",
+      "address": "0xa952453e39f77108ee37c1b92de593f1c59a6ef4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/governance/ToriTimelock.sol:ToriTimelock",
+      "deploymentNote": "Two pinned role reads confirmed the timelock held the trUSD TIMELOCK_ADMIN_ROLE."
+    }
+  ],
+  "limitations": [
+    "Draft source-backed inventory. Audit status and deployment completeness are pending."
+  ],
+  "notIncluded": [
+    {
+      "name": "Timelock",
+      "address": "0xcd3c66e73abf927eaaf1238aeb5f251b4f2f667b",
+      "reason": "Replacement timelock had no Ethereum runtime at this pinned block. The historical timelock is included."
+    },
+    {
+      "name": "trUSD token pool",
+      "address": "0x6823666fd0869050a0530eb15ba568936234d463",
+      "reason": "Third-party Chainlink CCIP deployment"
+    },
+    {
+      "name": "strUSD token pool",
+      "address": "0x63aaefd6e9f8a306ad6ad60f18f882ee7da866b9",
+      "reason": "Third-party Chainlink CCIP deployment"
+    },
+    {
+      "name": "trUSD lockbox",
+      "address": "0x8d21eb2945c6084797de85d7ae0c163e1971a37f",
+      "reason": "Third-party Chainlink CCIP deployment"
+    },
+    {
+      "name": "strUSD lockbox",
+      "address": "0xc1a9e4bbb58573b8971c9b3c24e17f9851268f86",
+      "reason": "Third-party Chainlink CCIP deployment"
+    }
+  ]
+}
