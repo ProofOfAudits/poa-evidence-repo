@@ -61,3 +61,11 @@ Anvil’s [pool census](../../../drafts/103-107/anvil-pool-catalog-proof.json) c
 Strata’s [clone census](../../../drafts/103-107/strata-cooldown-clone-census.json) contains 2,297 unique deployed addresses. Three Ethereum RPC providers confirmed the genuine log for an indexed duplicate that omitted event data. The two paired runtime captures tie every clone to the same [verified beacon proxy](../../../drafts/103-107/strata-beacon-source-receipt.json). The pinned beacon resolves that template to the cataloged sUSDe cooldown implementation. The catalog verifier checks the immutable beacon address in the template runtime.
 
 The active catalog on main contains 105 builds. This batch appends five in catalog order. The earlier candidate numbers recorded above reflect the main branch and reservations at the time PR #58 was opened.
+
+The independent Codex review approved the corrected scope at commit 3eddd686460527ce9a38cab2763e9d1e69c71b48. The four status checks passed on 274 same-code, 876 earlier-version, 158 code-unconfirmed and 492 no-report rows. The combined export retained all 107,078 published rows and reproduced the 1,800 checked rows without differences. [Export comparison](../../../drafts/103-107/activation-row-diff.json)
+
+## Reconciliation with main
+
+PR #63 published the same Treehouse build independently while this batch was under review. Its approved scope files, deployment evidence and catalog position stay as published. This PR activates Tori Finance, Anvil, Origin ARM and Strata USDe tranches. The earlier five-build receipt above records the work completed before the independent Treehouse release.
+
+The reconciled four-build candidate passed all four status checks for 1,482 rows. The full export preserves all 109,150 previously published rows, including the 318 Treehouse rows, and adds no overlapping deployment addresses. Independent Codex review approved the reconciled activation. [Status checks](../../../drafts/103-107/reconciled-status-checkpoint.json) · [Published-row comparison](../../../drafts/103-107/reconciled-row-diff.json) · [Address comparison](../../../drafts/103-107/reconciled-address-overlap.json)
