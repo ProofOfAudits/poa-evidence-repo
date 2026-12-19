@@ -24,7 +24,7 @@ const manifest = await read('manifest.json');
 for (const [file, expected] of Object.entries(manifest.files)) assert.equal(digest(await readFile(path.join(dir, file))), expected, file);
 const index = await read('index.json');
 assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
-assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'alchemixv2', 'angletransmuter', 'aqua', 'arbitrum-bridge', 'axelar-gas-service', 'balancer', 'balancerv3', 'base-bridge', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'treehouse-teth', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'zerox-exchange-proxy']);
+assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'alchemixv2', 'angletransmuter', 'anvil', 'aqua', 'arbitrum-bridge', 'axelar-gas-service', 'balancer', 'balancerv3', 'base-bridge', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'zerox-exchange-proxy']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
 // A protocol can opt into a newer block through a dedicated two-provider capture.
@@ -163,7 +163,19 @@ for (const protocol of index.protocols) {
     const set = sets.find((s) => s.file === file);
     assert.ok(set.endpoint && set.crossCheckEndpoint && set.endpoint !== set.crossCheckEndpoint, `${contract.id}: clone instances need two distinct providers`);
     assert.equal(members.length, count, `${contract.id}: clone instance count`);
-    assert.ok(contract.routing?.kind === 'direct' && contract.storageAddress === contract.address, `${contract.id}: clone instances belong to a direct template contract`);
+    assert.equal(contract.storageAddress, contract.address, `${contract.id}: clone template storage address differs`);
+    if (contract.routing?.kind !== 'direct') {
+      const routing = contract.routing;
+      assert.ok(routing?.kind === 'proxy-class' && routing.slot === EIP1967_BEACON_SLOT && routing.beacon,
+        `${contract.id}: clone proxy template must have a verified beacon route`);
+      const offset = contract.eip1167Instances.immutableBeaconOffset;
+      assert.ok(Number.isSafeInteger(offset) && offset >= 0, `${contract.id}: missing immutable beacon offset`);
+      const pinned = pinnedRead((label) => label.kind === 'runtime' && label.address.toLowerCase() === contract.address);
+      assert.ok(pinned?.response?.result && pinned.label.stored === undefined, `${contract.id}: raw beacon proxy runtime required`);
+      const start = 2 + offset * 2;
+      assert.equal(pinned.response.result.slice(start, start + 64), routing.beacon.address.slice(2).padStart(64, '0'),
+        `${contract.id}: immutable beacon word differs from the pinned route`);
+    }
     for (const m of members) {
       assert.ok(!cloneMembers.has(m.address) && !catalog.contracts.some((c) => c.address === m.address), `${contract.id}: clone ${m.address} is listed twice or is a catalog contract`);
       cloneMembers.add(m.address);
