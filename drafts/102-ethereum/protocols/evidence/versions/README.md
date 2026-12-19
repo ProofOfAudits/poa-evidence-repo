@@ -1,10 +1,14 @@
 # Ethereum versions and audit scope
 
-[Progress in incident order](progress.csv) preserves the previous 171 and 174 groups. Thirteen of the 171 now have a related report. The 187 records with a lead include later versions, contests and other networks. Another 158 have no linked build or review in this inventory. Every row remains open for full historical coverage.
+[Progress in incident order](progress.csv) preserves the previous 171 and 174 groups. Twenty-one of the 171 now have a related report. The 195 records with a lead include later versions, contests and other networks. Another 150 have no linked build or review in this inventory. Every row remains open for full historical coverage.
 
 ## Start with an audit
 
-[Reports](reports.csv) lists 24 distinct PDFs from pinned repository commits. Each locator counts pages from one. Repeated rows associate the same document with multiple incident dates. The reviewer column includes contest organizers. [File paths](paths.csv) records 342 references and 311 resolved files, including separate Sherlock contest copies where upstream revisions could not be retrieved. The 296 distinct resolved file hashes include duplicate content across releases. A repository inventory may include code outside the review. [Printed checksums](checksums.csv) preserve the algorithms used by the authors. MD5 is historical metadata only.
+[Reports](reports.csv) lists 44 distinct PDFs and two independent Markdown reviews from pinned repository commits. PDF locators count pages from one. Markdown locators refer to line numbers. Repeated rows associate the same document with multiple incident dates. The reviewer column includes contest organizers and individual reviewers. Daniel Luca and Mudit Gupta each reviewed Indexed Finance independently.
+
+[Scope lists](scope-lists.csv) records 27 Socket and 72 Goldfinch file references across four reports. The appendix includes SHA-1 fingerprints for 27 Socket files and SHA-256 fingerprints for 39 Goldfinch files. Attempts to match these to the historical repository URLs did not produce verified downloads. Preserve them as printed values. The CrocSwap assessments are related leads for Ambient. The Hyperbridge report is dated after the April 2026 incident.
+
+ [File paths](paths.csv) records 342 references and 311 resolved files, including separate Sherlock contest copies where upstream revisions could not be retrieved. The 296 distinct resolved file hashes include duplicate content across releases. A repository inventory may include code outside the review. [Printed checksums](checksums.csv) preserve the algorithms used by the authors. MD5 is historical metadata only.
 
 [Deployment links](deployments.csv) contain 37 distinct Ethereum addresses cited in six reports across UWU, Pike, Furucombo and Team Finance. The date block is an earlier comparison point. The catalog block is 26,392,435. A runtime of 0x means no code at that block. The same UWU addresses appear under both incident dates. For Pike, block 19,764,400 precedes 30 April 2024. None of the 17 Ethereum addresses in that later report had code there. No other network's addresses were imported.
 

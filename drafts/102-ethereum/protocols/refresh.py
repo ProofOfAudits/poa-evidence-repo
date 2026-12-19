@@ -14,7 +14,7 @@ evidence/queue evidence/reviews evidence/observations evidence/interfaces
 evidence/comparisons evidence/review-files evidence/contest-paths evidence/parity-interfaces
 evidence/definitions evidence/source-rechecks evidence/compound-phases
 evidence/follow-up evidence/follow-up-files evidence/follow-up-definitions
-evidence/versions/progress evidence/versions/reports evidence/versions/paths evidence/versions/definitions evidence/versions/deployments evidence/versions/sources evidence/versions/rebuilds evidence/versions/registry evidence/versions/functions evidence/versions/implementations evidence/versions/changes evidence/versions/adapter-code
+evidence/versions/scope-lists evidence/versions/progress evidence/versions/reports evidence/versions/paths evidence/versions/definitions evidence/versions/deployments evidence/versions/sources evidence/versions/rebuilds evidence/versions/registry evidence/versions/functions evidence/versions/implementations evidence/versions/changes evidence/versions/adapter-code
 """.split()
 
 

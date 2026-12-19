@@ -26,13 +26,18 @@ def verify():
     assert [r[:3] for r in old] == [r[:3] for r in summary]
     reports = rows("reports")
     docs = {r[7] for r in reports}
-    assert len(docs) == 24 and len(reports) == 27
-    assert len({r[0] for r in reports}) == 13
+    assert len(docs) == 46 and len(reports) == 51
+    assert len({r[0] for r in reports}) == 21
     for q, label, firm, target, pages, rev, scope, h, url in reports:
         assert q in pending and all((label, firm, target, pages, scope))
         assert re.fullmatch("[0-9a-f]{64}", h)
         assert re.match(r"https://raw.githubusercontent.com/[^/]+/[^/]+/[0-9a-f]{40}/", url)
 
+    lists = rows("scope-lists")
+    assert len(lists) == 99
+    for h, page, path, algo, fingerprint in lists:
+        assert h in docs and path.endswith(".sol")
+        assert len(bytes.fromhex(fingerprint)) == {"SHA-256": 32, "SHA-1": 20, "": 0}[algo]
     for h, repo, rev, path, basis, locator, sha, url in rows("paths"):
         assert h in docs and len(rev) == 40
         assert rev in url and path.endswith(".sol")
@@ -106,7 +111,7 @@ def verify():
         assert sum(int(registry[a][-1]) for a in direct & rebuilt) == int(r[9])
         assert len({t[1] for t in adapters if t[0] == q and t[6]}) == int(r[10])
         assert len({t[3] for t in states if t[0] == q and t[5]}) == int(r[11])
-    assert Counter(r[-1] for r in summary) == {"open": 187, "no review or build linked": 158}
+    assert Counter(r[-1] for r in summary) == {"open": 195, "no review or build linked": 150}
     print(f"Verified {len(summary)} rows, {len(registry)} registry matches and {len(rebuilt)} build comparisons")
 
 
