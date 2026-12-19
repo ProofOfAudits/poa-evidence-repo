@@ -228,10 +228,34 @@
       "role": "direct contract",
       "storage": "self",
       "compilationTarget": "src/lcc/LCCLeveragedFundHelper.sol:LCCLeveragedFundHelper"
+    },
+    {
+      "key": "fp-adaptive-irm",
+      "address": "0x1d434d2899f81f3c3fdf52c814a6e23318f9c7df",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "fp-adaptive-irm-impl",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x5b7961dafce9e412d26d6b92d06a9e0db3e3c7cf",
+          "note": "The admin slot agrees with the immutable admin word in the recompiled verified proxy template."
+        }
+      ],
+      "deploymentNote": "Official solc reproduces the verified 3Jane proxy template byte for byte outside its admin immutable, including Solidity metadata. Both providers independently confirmed the immutable address in the EIP-1967 admin slot."
+    },
+    {
+      "key": "fp-adaptive-irm-impl",
+      "address": "0xdced1a6264a598d3fc07a4b502d1e06a0d210627",
+      "role": "implementation",
+      "storage": "fp-adaptive-irm",
+      "compilationTarget": "src/irm/adaptive-curve-irm/AdaptiveCurveIrm.sol:AdaptiveCurveIrm"
     }
   ],
   "limitations": [
-    "Ethereum MorphoCredit, USD3, sUSD3, USD3l, their shared Yearn fallback, two LCC vaults with their beacon and linked libraries, and the listed protocol modules. AdaptiveCurveIRM and the registry\u2019s oracle dependencies require separate evidence."
+    "Ethereum MorphoCredit, USD3, sUSD3, USD3l, their shared Yearn fallback, two LCC vaults with their beacon and linked libraries, and the listed protocol modules. The registry\u2019s external oracle dependencies require separate evidence."
   ],
   "extraReads": [
     {

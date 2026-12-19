@@ -1438,6 +1438,100 @@
         "lcc-exit-lib"
       ],
       "note": "The report lists this linked library, which has no standalone ABI rows. The file is absent at the main review revision and matches raw source at the remediation revision only."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "lib/openzeppelin/contracts/proxy/Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "fv-3jane-lending-oz50",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7;section:Scope",
+        "page": 7,
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-adaptive-irm"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "5f5081378d4bc82b814b0d64990b7f7b9c69697593b73a3341f4a269940ba540",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 17,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "contracts/proxy/Proxy.sol differs after normalization at the recorded review revision 8fff875589."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/irm/adaptive-curve-irm/AdaptiveCurveIrm.sol",
+      "file": "AdaptiveCurveIrm.sol",
+      "reportId": "fv-3jane-lending",
+      "citation": {
+        "documentSha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+        "locator": "page:3;section:Scope",
+        "page": 3,
+        "quote": "AdaptiveCurveIrm.sol",
+        "quoteSha256": "35a5121d5a588a33b166477d31f5b967425e08a024ecd4445eb26bda08cb7e05"
+      },
+      "pathBasis": "file-name-only",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-adaptive-irm-impl"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "bcfbebfac56f0e8d1497efde6524eeb3e4d553ea",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/irm/adaptive-curve-irm/AdaptiveCurveIrm.sol",
+        "deployedSha256": "6160e82fb36cc21e6a2d8d5efbc94d7cde8753c41a75a14c821aba68e45d65c5",
+        "reviewedSha256": "de59ff7ae033959728b58b2b89f88ac11151a6f8c8f9100d114e983e7e4b5dd2",
+        "changedLines": 5,
+        "statements": {
+          "state": "differs",
+          "changed": 7
+        }
+      }
+    },
+    {
+      "protocolId": "3jane-lending",
+      "sourcePath": "src/irm/adaptive-curve-irm/AdaptiveCurveIrm.sol",
+      "file": "AdaptiveCurveIrm.sol",
+      "reportId": "fv-jane-usd3-sherlock",
+      "citation": {
+        "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+        "locator": "page:2;section:Scope",
+        "page": 2,
+        "quote": "src/irm/adaptive-curve-irm/AdaptiveCurveIrm.sol",
+        "quoteSha256": "73b1bb72a0064ef4ee6af7ad4e7b9a5356204b3d79c87acf95bb64798a16d51c"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "fp-adaptive-irm-impl"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "0e570373c79de9fc4a30b891ceb3207d9e14b63f",
+        "repo": "3jane-protocol/moneymarket-contracts",
+        "repoPath": "src/irm/adaptive-curve-irm/AdaptiveCurveIrm.sol",
+        "deployedSha256": "6160e82fb36cc21e6a2d8d5efbc94d7cde8753c41a75a14c821aba68e45d65c5",
+        "reviewedSha256": "de59ff7ae033959728b58b2b89f88ac11151a6f8c8f9100d114e983e7e4b5dd2",
+        "changedLines": 5,
+        "statements": {
+          "state": "differs",
+          "changed": 7
+        }
+      }
     }
   ],
   "creditRulings": [
@@ -1781,6 +1875,39 @@
       "ruling": "weak",
       "reason": "earlier-version",
       "note": "The cited audit names the defining file. The deployed implementation uses a different revision after normalization."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "fp-adaptive-irm"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "contracts/proxy/Proxy.sol differs after normalization at the recorded review revision 8fff875589."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "75ed1fb3aebe6032af97b4b8b22ee44df11a58b8b749c78cffbec28195069a2c",
+      "sourcePath": "src/irm/adaptive-curve-irm/AdaptiveCurveIrm.sol",
+      "contractIds": [
+        "fp-adaptive-irm-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The normalized implementation source differs from the initial reviewed revision."
+    },
+    {
+      "protocolId": "3jane-lending",
+      "documentSha256": "ae18d90f77babab2babd36139aa3bc0e5955a1481e64915c597b72845a90a809",
+      "sourcePath": "src/irm/adaptive-curve-irm/AdaptiveCurveIrm.sol",
+      "contractIds": [
+        "fp-adaptive-irm-impl"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The normalized implementation source differs from the initial reviewed revision."
     }
   ]
 }

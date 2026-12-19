@@ -1,6 +1,6 @@
 # Five core Ethereum DeFi deployments
 
-[Current coverage and all four status totals](3JANE-LCC.md) · [Follow-up deployments across all five protocols](FOLLOW-UP-DEPLOYMENTS.md) · [3Jane USD3 and sUSD3](3JANE-USD3.md) · [Earlier deployment additions](ADDED-IMPLEMENTATIONS.md) · [Deployment census and earlier expansion](DEPLOYMENT-EXPANSION.md)
+[Final implementation intake and current totals](FINAL-IMPLEMENTATION-INTAKE.md) · [CIAN strategy intake and status totals](CIAN-STRATEGIES.md) · [3Jane LCC](3JANE-LCC.md) · [Follow-up deployments across all five protocols](FOLLOW-UP-DEPLOYMENTS.md) · [3Jane USD3 and sUSD3](3JANE-USD3.md) · [Earlier deployment additions](ADDED-IMPLEMENTATIONS.md) · [Deployment census and earlier expansion](DEPLOYMENT-EXPANSION.md)
 
 The table below describes the initial batch.
 
