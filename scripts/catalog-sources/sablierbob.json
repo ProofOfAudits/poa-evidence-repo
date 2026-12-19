@@ -1,0 +1,167 @@
+{
+  "id": "sablierbob",
+  "name": "Sablier Bob and Escrow",
+  "version": "v1.0 \u00b7 Ethereum",
+  "deploymentSource": "https://github.com/sablier-labs/sdk/blob/a50297525394a41e0d261c6bbae5db179b42412d/deployments/bob/v1.0/broadcasts/mainnet.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-sablierbob-2026-12-17.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/sablierbob.summary.json",
+  "contracts": [
+    {
+      "key": "bob-bob",
+      "address": "0xc8ab7e45e6df99596b86870c26c25c721eb5c9af",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierBob.sol:SablierBob"
+    },
+    {
+      "key": "bob-escrow",
+      "address": "0xe1662e09e68b700a0c17f17bd08445ec1de0d206",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierEscrow.sol:SablierEscrow"
+    },
+    {
+      "key": "bob-lidoadapter",
+      "address": "0x40c564a59bb2f1544222d6848e3eec1cb68837e6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SablierLidoAdapter.sol:SablierLidoAdapter"
+    },
+    {
+      "key": "bob-share1",
+      "address": "0x4f6442bd85fc152c2edf799e60bf2514f3f4b9a5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/BobVaultShare.sol:BobVaultShare",
+      "addressRead": {
+        "contract": "bob-bob",
+        "method": "getShareToken",
+        "args": [
+          1
+        ]
+      }
+    },
+    {
+      "key": "bob-share2",
+      "address": "0xdace8f438c4b7ac8434f954201d27d53300ed0a7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/BobVaultShare.sol:BobVaultShare",
+      "addressRead": {
+        "contract": "bob-bob",
+        "method": "getShareToken",
+        "args": [
+          2
+        ]
+      }
+    },
+    {
+      "key": "bob-share3",
+      "address": "0x0a13cd8578d3472226bc1e23e572766890eda667",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/BobVaultShare.sol:BobVaultShare",
+      "addressRead": {
+        "contract": "bob-bob",
+        "method": "getShareToken",
+        "args": [
+          3
+        ]
+      }
+    },
+    {
+      "key": "bob-share4",
+      "address": "0x203f4fb5221b88139b094bd0a446e4b027639bbc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/BobVaultShare.sol:BobVaultShare",
+      "addressRead": {
+        "contract": "bob-bob",
+        "method": "getShareToken",
+        "args": [
+          4
+        ]
+      }
+    },
+    {
+      "key": "bob-share5",
+      "address": "0x2b9b35917137c5b877d70b3df7c5cbde12bd7352",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/BobVaultShare.sol:BobVaultShare",
+      "addressRead": {
+        "contract": "bob-bob",
+        "method": "getShareToken",
+        "args": [
+          5
+        ]
+      }
+    },
+    {
+      "key": "bob-share6",
+      "address": "0x2d891769a3f7ac453cb33e3cdfdfcfda5fedf5c9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/BobVaultShare.sol:BobVaultShare",
+      "addressRead": {
+        "contract": "bob-bob",
+        "method": "getShareToken",
+        "args": [
+          6
+        ]
+      }
+    },
+    {
+      "key": "bob-share7",
+      "address": "0x4cf2065c6e402a80a65ee5f93b3e4b08330e18df",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/BobVaultShare.sol:BobVaultShare",
+      "addressRead": {
+        "contract": "bob-bob",
+        "method": "getShareToken",
+        "args": [
+          7
+        ]
+      }
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "bob-bob",
+      "method": "comptroller",
+      "expect": "0x0000008ABbFf7a84a2fE09f9A9b74D3BC2072399"
+    },
+    {
+      "kind": "call",
+      "contract": "bob-escrow",
+      "method": "comptroller",
+      "expect": "0x0000008ABbFf7a84a2fE09f9A9b74D3BC2072399"
+    },
+    {
+      "kind": "call",
+      "contract": "bob-lidoadapter",
+      "method": "comptroller",
+      "expect": "0x0000008ABbFf7a84a2fE09f9A9b74D3BC2072399"
+    },
+    {
+      "kind": "call",
+      "contract": "bob-lidoadapter",
+      "method": "SABLIER_BOB",
+      "expectKey": "bob-bob"
+    },
+    {
+      "kind": "call",
+      "contract": "bob-bob",
+      "method": "nextVaultId",
+      "expect": "8"
+    }
+  ],
+  "limitations": [
+    "Includes all seven share tokens at the snapshot. The shared comptroller is cataloged in Sablier Flow."
+  ]
+}

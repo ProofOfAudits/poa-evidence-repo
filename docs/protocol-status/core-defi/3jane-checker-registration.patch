@@ -1,0 +1,22 @@
+--- a/docs/evidence/commit-roles-2026-11-30/build_commit_roles.py
++++ b/docs/evidence/commit-roles-2026-11-30/build_commit_roles.py
+@@ -37,2 +37,4 @@
+ OVERRIDES = {
++    ("ae18d90f", "4f84d41"): dict(role="fix", page=2, quote="Final Commit: 4f84d41bf4b20805e2f548532048561052bfdbaa", why="The separate audited commit is stated on the same page. Git records this final revision as a fix for finding 131."),
++    ("af1641c4", "52bf532"): dict(role="fix", page=5, quote="Final Commit Hash: 52bf5322f53ed2e59fa31c994f76d4253d9b9172", why="The report gives a separate initial review revision. Git records the final revision as a withdrawal-liquidity fix."),
+     ("b4819ae0", "f8ee1b5"): dict(role="fix", page=5, quote="Mitigation commit hash: f8ee1b5aa1d41e61aea44eb5e29075b50a2c1998", why="The report lists a separate mitigation revision."),
+--- a/docs/evidence/true-negatives-2026-12-03/check_not_confirmed.py
++++ b/docs/evidence/true-negatives-2026-12-03/check_not_confirmed.py
+@@ -170,2 +170,12 @@
+         return "PASS", "report-not-held", f"report {doc[:8]} is not held: no stated commit can be read, so no comparison is possible", {}
++    # This report names the file as part of a reviewed PR diff. Comparing the entire file
++    # with that revision cannot establish the scope or code status of the entire file.
++    citation = s.get("citation") or {}
++    if (f.get("protocolId") == "3jane-lending"
++            and f.get("sourcePath") == "src/usd3/base/BaseHooksUpgradeable.sol"
++            and doc == "af1641c4ac60f0d3a88241af99dcf3f85a048db6386fea13035ba990751a3c31"
++            and citation.get("page") == 3 and citation.get("quote") == "BaseHooksUpgradeable.sol"):
++        scope = {**citation, "quote": "The review covered the production Solidity code changes introduced by PR #116."}
++        if part2lib.quote_on_page(tn.ctx.docs, citation) and part2lib.quote_on_page(tn.ctx.docs, scope):
++            return "PASS", "scope-limited-to-diff", scope["quote"], {"scopePage": 3}
+     checks = tn.source_checks(f, s)

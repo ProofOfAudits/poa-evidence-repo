@@ -1,0 +1,29 @@
+--- a/docs/evidence/true-negatives-2026-12-03/tnlib.py
++++ b/docs/evidence/true-negatives-2026-12-03/tnlib.py
+@@ -717,6 +717,9 @@
+ # 2026-12-05 (nexusmutual): TN.protocol_later_version, the later-version rule for a protocol's own files, applies to these only.
+ PROTOCOL_LATER_VERSION_PROTOCOLS = ("nexusmutual", "mellow", "veda")
+ 
++# OpenZeppelin 5.0 Phase 2 is the only phase that lists the stake.link Proxy.sol copies.
++LIBRARY_PHASE_PROTOCOLS = (*LATER_VERSION_PROTOCOLS, "stakedotlink-link")
++
+ 
+ def audit_line(doc):
+     """(audit key, major version) of a library release audit, or None (no version line: the rule does not apply)."""
+@@ -931,14 +934,14 @@
+         that name the deployed file, or None when the rule does not apply. A release audit such as OpenZeppelin's
+         Contracts 5.0 audit states one commit per phase, and each phase names its own files (build_library_audits.SCOPES,
+         judged by build_library_audits.judge, the credit path's own reading); a commit of another phase did not review
+-        the file. Applied to the protocols of LATER_VERSION_PROTOCOLS only, so the 25 keep their baseline
++        the file. Applied to the protocols of LIBRARY_PHASE_PROTOCOLS only, so the 25 keep their baseline
+         checker counts. Returns a set of full commits (empty when no phase names the file)."""
+         al = audit_line(doc)
+         key = al[0] if al else None
+         if f.get("protocolId") == "veda" and doc == LIBA.AUDITS["solmate-v6"]["sha256"]:
+             key = "solmate-v6"
+         sp = f.get("sourcePath") or ""
+-        if f.get("protocolId") not in LATER_VERSION_PROTOCOLS or library_of(sp) is None or key not in LIBA.SCOPES:
++        if f.get("protocolId") not in LIBRARY_PHASE_PROTOCOLS or library_of(sp) is None or key not in LIBA.SCOPES:
+             return None
+         content = self.deployed(f)
+         if content is None:
