@@ -43,8 +43,9 @@ for s, prev in zip(status, old):
     assert list(map(int, s[4:8])) == [
         len(addresses), sum(int(builds[a][13]) for a in addresses),
         refs, sum(t[0] == q for t in reports)]
-assert Counter(s[3] for s in status) == dict(prior=195, additional=8, unresolved=142)
+assert Counter(s[3] for s in status) == dict(prior=195, additional=9, unresolved=141)
 files, wise, bt, targets = map(rows, ["files", "wise", "bt", "report-files"])
+assert len(rows("hats")) == 39
 assert len(wise) == 44 and len(bt) == 67 and len(targets) == 227
 assert {t[1] for t in targets} <= {t[7] for t in reports}
 assert {t[1] for t in wise} == {t[3] for t in leads if t[0] == "216"}
@@ -54,6 +55,7 @@ for t in bt:
     assert matches == set(filter(None, t[4].split(" | ")))
 for name, hashes in [
     ("definitions", {t[2] for t in files}),
+    ("hats-definitions", {t[3] for t in rows("hats")}),
     ("wise-definitions", {t[2] for t in wise}),
     ("report-definitions", {t[3] for t in bt} | {t[5] for t in targets}),
 ]:

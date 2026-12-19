@@ -2,7 +2,7 @@
 
 [Ordered queue](status.csv) · [Offline viewer](../../Ethereum-review.html) · [Previous snapshot](../versions/progress.csv)
 
-All 345 records remain open for full history. This is an incident queue. Names can recur, and a related contract may belong to a different version, a token or a third party. The 195 prior records retain their earlier evidence classification. Eight of the other 150 have additional project or review leads. The remaining 142 lack that connection, including 46 with a related address that could be rebuilt. Searching the viewer for a reviewer also returns competition organizers.
+All 345 records remain open for full history. This is an incident queue. Names can recur, and a related contract may belong to a different version, a token or a third party. The 195 prior records retain their earlier evidence classification. Nine of the other 150 have additional project or review leads. The remaining 141 lack that connection, including 46 with a related address that could be rebuilt. Searching the viewer for a reviewer also returns competition organizers.
 
 ## Ethereum code
 
@@ -23,5 +23,7 @@ The compiler input came from the linked Sourcify chain 1 record. Solidity used t
 - [BT Finance](bt.csv) contains 67 Solidity paths across three revisions cited by PeckShield. Bt.sol and StakingRewardsFactory.sol match individual inputs for 12 addresses in total. This comparison does not prove the full build was reviewed.
 - [Revision files](report-files.csv) contains 211 Alpha Finance Solidity paths from available repository snapshots and 16 named Aztec files resolved by basename at the cited revisions. Check the original scope for exclusions. The internal Aztec rollup revisions and Alpha oracle pull request remain unresolved. [Source definitions](report-definitions.csv) indexes these archives and the BT snapshots by file hash.
 - [Other leads](leads.csv) distinguishes Ammalgam's project statements from the [Wise Lending competition](https://github.com/code-423n4/2024-02-wise-lending/blob/958f754da50a401edce1b79d5c8cd81f76ed9712/README.md#L44-L87). The competition followed record 216. None of its [44 files](wise.csv) matched the Solidity input hashes here. [591 definitions](wise-definitions.csv) describe the contest files only.
+
+- [dTRINITY’s audit index](https://docs.dtrinity.org/security/security-audits) lists five engagements across multiple modules. The [Hats Finance competition](hats.csv) names 39 paths. The linked sources and [308 definitions](hats-definitions.csv) come from the report snapshot. This is not proof of a reviewed commit, an Ethereum deployment or audit coverage of the incident contract. The five project entries include separate stablecoin work.
 
 Run `python3 verify.py` for offline consistency checks. This checks the recorded comparisons and joins without contacting providers, compiling code or downloading reports. No new audit credit or production activation follows from this evidence.
