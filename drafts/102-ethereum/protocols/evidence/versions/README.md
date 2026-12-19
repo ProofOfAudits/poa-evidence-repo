@@ -1,6 +1,6 @@
 # Ethereum versions and audit scope
 
-[Latest Ethereum checks](../replay/README.md) · [All 345 queue records](../replay/status.csv)
+[Latest Ethereum checks](../history/README.md) · [All 345 queue records](../history/status.csv)
 
 
 [Progress in incident order](progress.csv) preserves the previous 171 and 174 groups. Twenty-one of the 171 now have a related report. The 195 records with a lead include later versions, contests and other networks. Another 150 have no linked build or review in this inventory. Every row remains open for full historical coverage.

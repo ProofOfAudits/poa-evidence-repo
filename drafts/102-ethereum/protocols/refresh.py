@@ -18,6 +18,7 @@ evidence/versions/scope-lists evidence/versions/usual-functions evidence/version
 evidence/replay/builds evidence/replay/calls evidence/replay/definitions evidence/replay/files evidence/replay/leads evidence/replay/links evidence/replay/reports evidence/replay/roles evidence/replay/status evidence/replay/wise-definitions evidence/replay/wise
 evidence/replay/bt evidence/replay/report-files evidence/replay/report-definitions
 evidence/replay/hats evidence/replay/hats-definitions
+evidence/history/builds evidence/history/calls evidence/history/changes evidence/history/definitions evidence/history/files evidence/history/identical evidence/history/incident-sources evidence/history/links evidence/history/references evidence/history/report-addresses evidence/history/reports evidence/history/revisions evidence/history/runtime evidence/history/slots evidence/history/status
 """.split()
 
 

@@ -1,6 +1,6 @@
 # Ethereum protocol and audit inventory
 
-[Latest Ethereum checks](evidence/replay/README.md) · [All 345 queue records](evidence/replay/status.csv)
+[Latest Ethereum checks](evidence/history/README.md) · [All 345 queue records](evidence/history/status.csv)
 
 
 **[Earlier review of all 345 queue records](evidence/versions/README.md)** · [Ordered results](evidence/versions/progress.csv) · [Rechecked source files](evidence/source-rechecks.csv). The counts below describe the earlier inventory.
