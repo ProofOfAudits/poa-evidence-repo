@@ -1,6 +1,6 @@
 # Public implementation sources
 
-Public lookup covered all 98 implementation addresses in the [deployment census](implementation-census.csv). Sourcify supplied 91 verified records whose on-chain runtime matched the pinned hash. Blockscout supplied one additional fully verified record with the same runtime hash. Six addresses still lack a qualifying source record from those two registries.
+Public lookup covered all 98 implementation addresses in the [deployment census](implementation-census.csv). Sourcify supplied 91 verified records whose on-chain runtime matched the pinned hash. Blockscout supplied one additional fully verified record with the same runtime hash. Six addresses had no qualifying source record from those two registries. Two of those later reproduced exactly from the official stake.link deployment revision. Four CIAN addresses still need a qualifying implementation source. [Follow-up source checks](LIVE-REPLACEMENTS.md)
 
 The table records the discovery results before the [seven deployments were added](ADDED-IMPLEMENTATIONS.md). The registry CSV marks their current coverage.
 

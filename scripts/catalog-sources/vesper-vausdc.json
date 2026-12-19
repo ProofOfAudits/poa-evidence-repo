@@ -4,7 +4,7 @@
   "version": "Ethereum mainnet",
   "deploymentSource": "https://github.com/vesperfi/vesper-pools/blob/master/deployments/mainnet/vausdc/VPool_Proxy.json",
   "evidenceMode": "full",
-  "pinnedExtension": "pinned-state-vesper-vausdc-2026-12-17.json",
+  "pinnedExtension": "pinned-state-vesper-vausdc-2026-12-19.json",
   "storeRuntime": "hash",
   "reportBindingPath": "(?!)",
   "reportSummary": "reports/vesper-vausdc.summary.json",
@@ -143,7 +143,7 @@
         "fp-vesper-vausdc-yearn-v3-dai-f2ce61-impl",
         "fp-vesper-vausdc-morpho-indexcoophyeth-weth-91f7e2-impl",
         "fp-vesper-vausdc-fraxlend-sfrxeth-frax-567978-impl",
-        "fp-vesper-vausdc-morpho-metronome-mseth-eb7cc5-impl",
+        "fp-current-vesper-d8ae0756",
         "fp-vesper-vausdc-aavev3-vesper-borrow-steth-weth-4a9de7-impl",
         "fp-vesper-vausdc-cap-wsteth-023dcf-impl",
         "fp-vesper-vausdc-compoundv3-usdc-ee2b64-impl"
@@ -166,12 +166,12 @@
         },
         {
           "address": "0xeb7cc55424250f1108fcd623b0a551d682d1cf28",
-          "implementation": "fp-vesper-vausdc-morpho-metronome-mseth-eb7cc5-impl",
+          "implementation": "fp-current-vesper-d8ae0756",
           "name": "Morpho_Metronome_msETH"
         },
         {
           "address": "0x351567b6f2ee293c0f724a657f7d59f61361e8b0",
-          "implementation": "fp-vesper-vausdc-morpho-metronome-mseth-eb7cc5-impl",
+          "implementation": "fp-current-vesper-d8ae0756",
           "name": "Morpho_Metronome_msUSD"
         },
         {
@@ -228,8 +228,8 @@
       "implementations": [
         "fp-vesper-vausdc-convex-ynethx-weth-5e46de-impl",
         "fp-vesper-vausdc-vesper2-eth-305472-impl",
-        "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl",
-        "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl"
+        "fp-current-vesper-47bcee06",
+        "fp-current-vesper-d6c429ad"
       ],
       "sameCode": [
         {
@@ -239,22 +239,22 @@
         },
         {
           "address": "0xa09d7c6959e1f0ef0ff3c1d6b6a41a22b1381765",
-          "implementation": "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl",
+          "implementation": "fp-current-vesper-47bcee06",
           "name": "Morpho_Metronome_msETH_V2"
         },
         {
           "address": "0x4cfd96a024fbf0320b692c089fccf834714ec25f",
-          "implementation": "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl",
+          "implementation": "fp-current-vesper-d6c429ad",
           "name": "StakeDao_WETH_msETH"
         },
         {
           "address": "0x205902f2747a14c77e54c1f8268a36f831f6d84d",
-          "implementation": "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl",
+          "implementation": "fp-current-vesper-47bcee06",
           "name": "MorphoV2_Metronome_msUSD"
         },
         {
           "address": "0x603921f83443dff470410eca896c43626debc090",
-          "implementation": "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl",
+          "implementation": "fp-current-vesper-d6c429ad",
           "name": "StakeDao_frxUSD_msUSD"
         },
         {
@@ -281,23 +281,26 @@
     {
       "key": "fp-vesper-vausdc-morpho-metronome-mseth-eb7cc5-impl",
       "address": "0xada1165650ce6eb96b563d93841762a63d9bd9d5",
-      "role": "implementation",
+      "role": "direct contract",
       "compilationTarget": "contracts/strategies/morpho/MorphoVault.sol:MorphoVault",
-      "storage": "fp-vesper-vausdc-morpho-metronome-mseth-eb7cc5"
+      "storage": "self",
+      "deploymentNote": "Previous implementation of two strategies. The earlier proxy routes are available in the superseded build."
     },
     {
       "key": "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c-impl",
       "address": "0x3ec30edeb6c3e2adc85d6837a2fb1855abf82674",
-      "role": "implementation",
+      "role": "direct contract",
       "compilationTarget": "contracts/strategies/morpho/MorphoVaultV2.sol:MorphoVaultV2",
-      "storage": "fp-vesper-vausdc-morpho-metronome-mseth-v2-a09d7c"
+      "storage": "self",
+      "deploymentNote": "Previous implementation of two strategies. The earlier proxy routes are available in the superseded build."
     },
     {
       "key": "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96-impl",
       "address": "0xc1f7cb72b274c28e1ac0caca291162921d541daf",
-      "role": "implementation",
+      "role": "direct contract",
       "compilationTarget": "contracts/strategies/stakedao/StakeDao.sol:StakeDao",
-      "storage": "fp-vesper-vausdc-stakedao-weth-mseth-4cfd96"
+      "storage": "self",
+      "deploymentNote": "Previous implementation of two strategies. The earlier proxy routes are available in the superseded build."
     },
     {
       "key": "fp-vesper-vausdc-aavev3-vesper-borrow-steth-weth-4a9de7-impl",
@@ -335,9 +338,42 @@
       "role": "implementation",
       "compilationTarget": "contracts/strategies/compound/v3/CompoundV3.sol:CompoundV3",
       "storage": "fp-vesper-vausdc-compoundv3-usdc-ee2b64"
+    },
+    {
+      "key": "fp-current-vesper-47bcee06",
+      "address": "0x47bcee0607a1293bd54bf49bc005723d12efb6ae",
+      "role": "implementation",
+      "storage": "0xa09d7c6959e1f0ef0ff3c1d6b6a41a22b1381765",
+      "compilationTarget": "contracts/strategies/morpho/MorphoVaultV2.sol:MorphoVaultV2"
+    },
+    {
+      "key": "fp-current-vesper-d6c429ad",
+      "address": "0xd6c429ad5375ad246659d71b137fa0dd1765574f",
+      "role": "implementation",
+      "storage": "0x4cfd96a024fbf0320b692c089fccf834714ec25f",
+      "compilationTarget": "contracts/strategies/stakedao/StakeDao.sol:StakeDao"
+    },
+    {
+      "key": "fp-current-vesper-d8ae0756",
+      "address": "0xd8ae07567afb1589d3a69e128ae011c06ff739bf",
+      "role": "implementation",
+      "storage": "0xeb7cc55424250f1108fcd623b0a551d682d1cf28",
+      "compilationTarget": "contracts/strategies/morpho/MorphoVaultV1_1.sol:MorphoVaultV1_1"
     }
   ],
   "limitations": [
-    "Eleven Ethereum vault proxies and eighteen strategy proxy routes at the pinned catalog block. Six strategy proxies have since moved to three newer implementations. Catalog function statuses refer to the pinned implementations, and the live receipt identifies the current routes and replacement ABI functions."
+    "Eleven Ethereum vault proxies and eighteen strategy proxy routes are recorded at the Vesper snapshot block.",
+    "Six documented strategy proxies route to three replacement implementations at block 26,662,789. The previous implementations are preserved as independent Ethereum code addresses without a current proxy route in this build. The superseded build preserves their earlier routes at block 26,392,435."
+  ],
+  "snapshot": {
+    "number": "0x196d785",
+    "hash": "0x8bd6011ebed0ee39d526949d43094349a3e4b2400a6fc62bf29461c9ad9f4fcf"
+  },
+  "supersedes": [
+    {
+      "version": "Ethereum mainnet",
+      "buildId": "58c38458390a719231702b2742350290e21a17660ac3b157a1b5dd9fb99a3e70",
+      "dataUrl": "/evidence/catalog/vesper-vausdc-58c38458390a7192.json"
+    }
   ]
 }
