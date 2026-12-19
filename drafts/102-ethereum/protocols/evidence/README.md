@@ -1,6 +1,6 @@
 # Ethereum incident evidence by queue number
 
-[Start with the 345 rows, in order](queue.csv). Each row represents an incident label and date. The same product can appear more than once. No row has been certified as a complete history.
+[See the updated 345-row tracker](versions/progress.csv) and [version evidence](versions/README.md). [Initial queue](queue.csv). Each row represents an incident label and date. The same product can appear more than once. No row has been certified as a complete history.
 
 The prior groups stay fixed so later results can be compared. The group of 266 originally lacked a linked build or reviewed report or contest scope. In the initial pass, 84 of those 266 have an additional review or organizer label. Of the other 79, 23 have additional labels in this pass. The initial index has 163 records with some review or related build evidence and 182 without that evidence. These figures do not count completed verifications. An adjacent product, different network or later review may be the only lead.
 
