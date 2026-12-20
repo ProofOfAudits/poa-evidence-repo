@@ -4,7 +4,7 @@ This draft adds the standalone MPH rewards token to the release catalog used by 
 
 ## Ethereum deployment
 
-The [88mph mainnet registry at the reviewed revision](https://github.com/88mphapp/88mph-contracts/blob/2fc696b2573c0c06b2613cb9abd09f87c2509041/deploy-configs/networks/mainnet.json) has one MPH token address, 0x8888801af4d980682e47f1a9036e589479e835c5. It is the sole token in this entry. Vaults, pools, NFTs, minters and other protocol components are outside the token boundary. The project registry, catalog source and two archived RPC observations agree at Ethereum block 26,392,435. The build contains the complete 20-entry callable interface of this contract.
+The [88mph mainnet registry at the revised report's source revision](https://github.com/88mphapp/88mph-contracts/blob/2fc696b2573c0c06b2613cb9abd09f87c2509041/deploy-configs/networks/mainnet.json) has one MPH token address, 0x8888801af4d980682e47f1a9036e589479e835c5. It is the sole token in this entry. Vaults, pools, NFTs, minters and other protocol components are outside the token boundary. The project registry, catalog source and two archived RPC observations agree at Ethereum block 26,392,435. The build contains the complete 20-entry callable interface of this contract.
 
 ## Audit scope
 
@@ -15,7 +15,7 @@ The [88mph mainnet registry at the reviewed revision](https://github.com/88mphap
 | Ownable.sol | 4 | Audited earlier version, code changed |
 | ERC20Burnable.sol | 2 | Audited earlier version, code changed |
 
-Quantstamp's page 8 appendix prints the MPH source checksum at reviewed revision 2fc696b. The downloaded source at the full revision and the deployed source both match that value. Level K reviewed the v2.0 library at dac5bcc. Pages 20, 24 and 25 name the defining ownership and token files. Those three files differ in normalized statements from the deployed v2.x sources. The binding records the review and deployment file hashes individually. The four statuses come from the explorer's own evaluation of these bindings.
+Quantstamp identifies 467bfcd as the audit base on page 2 and 2fc696b as the revised report source on page 9. The deployed MPHToken.sol and the source at both commits match the checksum printed on page 8. Page 2 excludes the fractionals and zaps directories. Level K reviewed the v2.0 library at dac5bcc. Pages 20, 24 and 25 name the defining ownership and token files. Those three files differ in normalized statements from the deployed OpenZeppelin 2.5.1 sources. The binding records the review and deployment file hashes individually. The four statuses come from the explorer's own evaluation of these bindings.
 
 [Quantstamp report](https://files.safe.de.fi/safe/files/audit/pdf/88_mph.pdf) · [Level K report](https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/master/audits/2018-10.pdf) · [Scope supplement](../../../data/supplements/full-version-mph-token.v1.json)
 

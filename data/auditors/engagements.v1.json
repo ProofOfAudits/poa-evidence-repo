@@ -3309,7 +3309,7 @@
     {
       "engagementId": "mph-token-quantstamp",
       "firmId": "quantstamp",
-      "type": "original_audit",
+      "type": "upgrade_review",
       "typeBasis": "inferred",
       "methodology": "unknown",
       "protocolId": "mph-token",
@@ -3324,7 +3324,7 @@
       "reviewedCode": {
         "repositoryUrl": "https://github.com/88mphapp/88mph-contracts",
         "reviewedCommits": [
-          "2fc696b2573c0c06b2613cb9abd09f87c2509041"
+          "467bfcd7a3cb00729ee841f9c4dc9f258948007a"
         ],
         "recheckCommit": null,
         "version": "88mph (v2)",
@@ -3334,8 +3334,11 @@
         "files": [
           "contracts/rewards/MPHToken.sol"
         ],
-        "excludedFiles": [],
-        "exclusionsStated": false,
+        "excludedFiles": [
+          "fractionals/",
+          "zaps/"
+        ],
+        "exclusionsStated": true,
         "citation": {
           "documentSha256": "94719e53b4ee876decb0a0ec153a15ae942dbf23658fe046b29dd9876417d8ed",
           "locator": "page:8",
@@ -3355,7 +3358,7 @@
         "publishedCited": true
       },
       "cohortId": null,
-      "reviewersStated": false,
+      "reviewersStated": true,
       "verification": {
         "state": "unverified",
         "reasons": [
@@ -3372,14 +3375,45 @@
         "claimId": null,
         "field": "scope"
       },
-      "additionalCitations": [],
+      "additionalCitations": [
+        {
+          "documentSha256": "94719e53b4ee876decb0a0ec153a15ae942dbf23658fe046b29dd9876417d8ed",
+          "locator": "page:2",
+          "page": 2,
+          "quote": "this audit (which was based off of commit 467bfcd)",
+          "quoteSha256": "be87cc378b0382b9cf7193ae115d08ddf10746afd77f5724a8588cac930f84ef",
+          "candidatePath": "catalog/reports/mph-token-eth-8888801af4d9-94719e53b4ee876d.json",
+          "claimId": null,
+          "field": "scope"
+        },
+        {
+          "documentSha256": "94719e53b4ee876decb0a0ec153a15ae942dbf23658fe046b29dd9876417d8ed",
+          "locator": "page:2",
+          "page": 2,
+          "quote": "the files in the fractionals and zaps directory were not in scope for this audit",
+          "quoteSha256": "03e73d3d67f58dcf84435906cfd1cd0bba5173b11063a4673944a89387278e08",
+          "candidatePath": "catalog/reports/mph-token-eth-8888801af4d9-94719e53b4ee876d.json",
+          "claimId": null,
+          "field": "scope"
+        },
+        {
+          "documentSha256": "94719e53b4ee876decb0a0ec153a15ae942dbf23658fe046b29dd9876417d8ed",
+          "locator": "page:9",
+          "page": 9,
+          "quote": "Revised report [2fc696b]",
+          "quoteSha256": "50a11c0ba5a04e8d5c9ad8160ea3bafebf8e76214d9e19fd7f468bf000f5e950",
+          "candidatePath": "catalog/reports/mph-token-eth-8888801af4d9-94719e53b4ee876d.json",
+          "claimId": null,
+          "field": "scope"
+        }
+      ],
       "dedupe": {
-        "key": "quantstamp|original_audit|88mphapp/88mph-contracts|2fc696b2573c0c06b2613cb9abd09f87c2509041|",
+        "key": "quantstamp|upgrade_review|88mphapp/88mph-contracts|467bfcd7a3cb00729ee841f9c4dc9f258948007a|",
         "mergedFrom": [
           "mph-token-quantstamp"
         ]
       },
-      "notes": "The file list here is limited to functions in the MPH token entry. This audit scope record does not cover incident attribution.",
+      "notes": "The file list covers the MPH token catalog entry. Page 2 describes an audit of updates after a previous audit and gives the audit base. Page 9 identifies the revised report source.",
       "fixReviewIncluded": false,
       "rowBound": true,
       "severityTotals": null
