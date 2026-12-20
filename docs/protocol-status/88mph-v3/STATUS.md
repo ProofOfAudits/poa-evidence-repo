@@ -1,0 +1,13 @@
+# 88mph V3 on Ethereum
+
+The official V3 registry contains 193 distinct Ethereum addresses. Two independent Ethereum RPC providers agreed on the runtime at each address at block 26,392,435. They also agreed on the implementation slots of all 137 registry proxies. Three observed proxy implementations lie outside the registry. Both providers agreed on their runtime as well.
+
+The 196 observed addresses represent 26 distinct runtimes. Sourcify exact matches cover 24 of those runtimes, representing 161 addresses. Each shared proxy still needs its implementation routes and callable interface cataloged. Two runtime groups lack exact source confirmation.
+
+[Official deployment registry](https://github.com/88mphapp/88mph-contracts/tree/f4886f318d07e46e0f947d93354413711be1921c/deployments/mainnet) · [Pinned Ethereum observations](../../../drafts/130-88mph-v3/Ethereum-deployment-evidence.json)
+
+## Public audit evidence
+
+Trail of Bits identifies the 88mph V3 repository and reviewed commit 76cd9d1f on pages 4 and 8. The firm already has a directory entry. Function-level report bindings and status checks are pending.
+
+[Trail of Bits report](https://raw.githubusercontent.com/trailofbits/publications/cea8fdcf4e28d7ded3571137157fe7e6afaf6e70/reviews/88mph.pdf) · [Reviewed source](https://github.com/88mphapp/88mph-contracts/tree/76cd9d1fc45e65f5d0f686621fe6af85c40aa140)
