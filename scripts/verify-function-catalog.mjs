@@ -24,7 +24,7 @@ const manifest = await read('manifest.json');
 for (const [file, expected] of Object.entries(manifest.files)) assert.equal(digest(await readFile(path.join(dir, file))), expected, file);
 const index = await read('index.json');
 assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
-assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'aegis-yusd', 'alchemixv2', 'angletransmuter', 'ante-finance', 'anvil', 'aqua', 'arbitrum-bridge', 'avant-aveth', 'axelar-gas-service', 'balancer', 'balancerv3', 'bancor-v3', 'base-bridge', 'bedrock-unieth', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'circle-xreserve', 'clever', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'ensuro', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'flexa', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'gnosis-protocol-v1', 'harvest-2020', 'hedgey-claims', 'infinifi', 'inversefirm', 'ipor-fusion', 'kelp', 'kuma-protocol', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'lusd-chickenbonds', 'm0', 'maple', 'mellow', 'meta-pool-eth', 'meth', 'morpho', 'mph-token', 'mph-v3-xmph', 'mph-zero-coupon-bonds', 'nexusmutual', 'nomad-ethereum', 'noon', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'panoptic-v2', 'pendle', 'poly-bridge-core', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'resupply', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'shift-defi', 'sierra-protocol', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'sushi-2020', 'swell', 'syfi-2020', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uncx-v2-locker', 'uncx-vesting', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'xdai-stake-bridge', 'yearn-joint', 'yearn-ssb', 'yearn-yswaps', 'yo-protocol', 'yuzu-money', 'zerox-exchange-proxy']);
+assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aave-v1', 'aavev2', 'aavev4', 'acrossv3', 'aegis-yusd', 'alchemixv2', 'angletransmuter', 'ante-finance', 'anvil', 'aqua', 'arbitrum-bridge', 'avant-aveth', 'axelar-gas-service', 'balancer', 'balancerv3', 'bancor-v3', 'base-bridge', 'bedrock-unieth', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'circle-xreserve', 'clever', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'ensuro', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'flexa', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'gnosis-protocol-v1', 'harvest-2020', 'hedgey-claims', 'infinifi', 'inversefirm', 'ipor-fusion', 'kelp', 'kuma-protocol', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'lusd-chickenbonds', 'm0', 'maple', 'mellow', 'meta-pool-eth', 'meth', 'morpho', 'mph-token', 'mph-v3-xmph', 'mph-zero-coupon-bonds', 'nexusmutual', 'nomad-ethereum', 'noon', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'panoptic-v2', 'pendle', 'poly-bridge-core', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'resupply', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'shift-defi', 'sierra-protocol', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'sushi-2020', 'swell', 'syfi-2020', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uncx-v2-locker', 'uncx-vesting', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'xdai-stake-bridge', 'yearn-joint', 'yearn-ssb', 'yearn-yswaps', 'yo-protocol', 'yuzu-money', 'zerox-exchange-proxy']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
 // A protocol can opt into a newer block through a dedicated two-provider capture.
@@ -520,7 +520,32 @@ for (const protocol of index.protocols) {
         assert.ok(code.response.result.includes(`63${selector}14`), `${contract.id}: compiler selector ${selector} missing from the runtime dispatch`);
       }
     }
-    for (const f of actual) assert.ok(declared.some((entry) => entry.type === 'function' ? sighash(entry) === f.signature : `${entry.type}()` === f.signature), `${f.signature}: not in preserved ABI`);
+    const libraryMethods = source.libraryMethodIdentifiers;
+    if (libraryMethods) {
+      assert.equal(contract.role, 'linked library');
+      assert.equal(declared.length, 0, `${contract.id}: compiler-only dispatch is for a legacy empty ABI`);
+      const capture = pinnedRead((label) => label.kind === 'runtime' && label.address.toLowerCase() === contract.address);
+      assert.ok(capture?.response?.result && capture.label.stored !== 'keccak256', `${contract.id}: need pinned runtime for compiler-only library dispatch`);
+      const runtime = Buffer.from(capture.response.result.slice(2), 'hex');
+      const pushedSelectors = new Set();
+      for (let offset = 0; offset < runtime.length; offset++) {
+        const opcode = runtime[offset];
+        if (opcode === 0x63) pushedSelectors.add(runtime.subarray(offset + 1, offset + 5).toString('hex'));
+        if (opcode >= 0x60 && opcode <= 0x7f) offset += opcode - 0x5f;
+      }
+      assert.deepEqual(new Set(actual.map((f) => f.signature)), new Set(Object.keys(libraryMethods)),
+        `${contract.id}: incomplete compiler library interface`);
+      for (const fn of actual) {
+        const node = catalog.nodes[fn.nodeId];
+        assert.equal(node?.contractId, contract.id);
+        assert.equal(node?.visibility, 'external');
+        assert.equal(node?.name, fn.name);
+        assert.equal(fn.selector, '0x' + libraryMethods[fn.signature]);
+        assert.ok(pushedSelectors.has(libraryMethods[fn.signature]), `${contract.id}: selector absent from pinned runtime`);
+      }
+    } else {
+      for (const f of actual) assert.ok(declared.some((entry) => entry.type === 'function' ? sighash(entry) === f.signature : `${entry.type}()` === f.signature), `${f.signature}: not in preserved ABI`);
+    }
     for (const f of actual.filter((x) => x.selector)) assert.equal(f.selector, keccak256(Buffer.from(f.signature)).slice(0, 10), `${f.signature}: selector`);
     assert.equal(contract.functionCount, actual.length);
     if (contract.role === 'selector-routed facet' && contract.routing?.kind === 'selector-getter-facet') {
@@ -567,7 +592,7 @@ for (const protocol of index.protocols) {
         assert.deepEqual(new Set(actual.map((fn) => fn.selector)), expected, `${contract.id}: incomplete fallback ABI inventory`);
       }
     } else if (contract.role !== 'selector-routed facet') {
-      assert.equal(actual.length, declared.length, `${contract.id}: callable ABI inventory incomplete`);
+      assert.equal(actual.length, declared.length + Object.keys(libraryMethods ?? {}).length, `${contract.id}: callable ABI inventory incomplete`);
     }
   }
   if (['lido', 'eigenlayer'].includes(catalog.id)) {
