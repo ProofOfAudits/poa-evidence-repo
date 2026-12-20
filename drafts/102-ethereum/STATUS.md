@@ -2,7 +2,18 @@
 
 See the [protocol inventory](protocols/README.md) for version, contract, function and firm lookups across the full incident list.
 
-**Draft only.** The [348 records](incidents.csv) follow the order of the [original Ethereum queue](https://github.com/ProofOfAudits/poa-evidence-repo/blob/352d7bb6d1678be3c3525751d956ca5fcf707935/drafts/ethereum-incident-review/incidents.csv), excluding Hedgey. There are 317 distinct labels, including aliases, products and repeat incidents. Three builds cover six addresses with 121 callable functions. No release is requested.
+**Draft only.** The [350 records](incidents.csv) follow the order of the [original Ethereum queue](https://github.com/ProofOfAudits/poa-evidence-repo/blob/352d7bb6d1678be3c3525751d956ca5fcf707935/drafts/ethereum-incident-review/incidents.csv), excluding Hedgey. There are 319 distinct labels, including aliases, products and repeat incidents. Three builds cover six addresses with 121 callable functions. No release is requested.
+
+## December 11–20 UTC intake
+
+The [DeFiLlama feed](https://api.llama.fi/hacks) lists 22 incident records in the 10 calendar days ending December 20. Eighteen target apps, three target chains, and one is a centralized exchange key-compromise report. Eight list Ethereum. Six were already queued as Auric Network, TokenWorks, Flex, Ammalgam DLEX, PoolTogether V3 and NiftyConnect. The existing Panoptic V1.1 record is separate from the December 19 V2 report.
+
+| Added incident | Ethereum deployment evidence | Audit evidence |
+| --- | --- | --- |
+| Panoptic V2 · Dec 19 | 29 live addresses associated with the published deployment manifests, including 27 Sourcify runtime matches with 480 callable ABI entries | The Obsidian report's scope on page 2 distinguishes full from partial files. The Nethermind report on page 3 limits its assessment to the Uniswap V3 integration and lists initial and final commits. |
+| Gala Bridge · Dec 18 | The published adapter address and its observed ERC-1967 implementation both match verified source, with 39 callable ABI entries across the pair | A reviewed audit revision for the bridge remains unconfirmed. |
+
+[Tenderly and PublicNode observations at Ethereum block 26,670,972](recent-ethereum-deployments-2026-12-20.json) record the canonical sources, report digests, routing and registry results. The block follows both incidents. Panoptic market enumeration, two source matches, incident-time deployment mapping and the four function audit-status checks remain open.
 
 ## Continuation for the other 345 records
 
