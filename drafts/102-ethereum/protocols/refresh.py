@@ -21,6 +21,7 @@ evidence/replay/hats evidence/replay/hats-definitions
 evidence/history/builds evidence/history/calls evidence/history/changes evidence/history/definitions evidence/history/files evidence/history/identical evidence/history/incident-sources evidence/history/links evidence/history/references evidence/history/report-addresses evidence/history/reports evidence/history/revisions evidence/history/runtime evidence/history/slots evidence/history/status
 evidence/associations/reports evidence/associations/scope evidence/associations/status evidence/associations/revision-matches evidence/associations/upgrade-bounds evidence/associations/contracts evidence/associations/functions
 evidence/associations/organization-index evidence/associations/protocol-audits
+evidence/coverage/verification evidence/coverage/reports evidence/coverage/new-scope evidence/coverage/contracts evidence/coverage/functions evidence/coverage/aco-transitions evidence/coverage/scope-file-matches evidence/coverage/report-date-code
 """.split()
 
 

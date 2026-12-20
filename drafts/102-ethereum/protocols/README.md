@@ -1,6 +1,6 @@
 # Ethereum protocol and audit inventory
 
-[Current Ethereum audit associations](evidence/associations/README.md) · [345-record status](evidence/associations/status.csv)
+[Current Ethereum deployment and review evidence](evidence/coverage/README.md) · [345-record status](evidence/coverage/verification.csv)
 
 [Previous Ethereum deployment checks](evidence/history/README.md) · [Previous queue snapshot](evidence/history/status.csv)
 

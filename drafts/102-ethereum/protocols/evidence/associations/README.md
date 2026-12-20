@@ -1,5 +1,7 @@
 # Ethereum protocol audit associations
 
+[Current Ethereum deployment and review evidence](../coverage/README.md) · [345-record ledger](../coverage/verification.csv)
+
 [Queue](status.csv) · [Audit reports](reports.csv) · [Firm records](firms.csv) · [Scope files](scope.csv) · [Contracts and interfaces](contracts.csv) · [Implementation intervals](upgrade-bounds.csv)
 
 Each report uses the existing Ethereum incident queue ID in the [protocol inventory](../../inventory.csv). One protocol record can link to multiple engagements. The firm ID identifies the audit provider across those engagements. ConsenSys Diligence uses its auditor registry ID. Quantstamp reuses the existing draft identity. DcentraLab Diligence and Sentnl have new draft firm records backed by their reports.
