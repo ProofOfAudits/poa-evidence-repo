@@ -142,29 +142,31 @@
         "G7": "not_applicable"
       },
       "candidatePath": "/evidence/supplements/candidates/ipor-fusion-three-sigma.json"
+    },
+    {
+      "id": "lib-ipor-fusion-ipor-fusion-oz-v5-0",
+      "protocolId": "ipor-fusion",
+      "firm": "OpenZeppelin",
+      "title": "Contracts 5.0 Release Audit",
+      "dateLabel": "3 October 2023 \u00b7 report date",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/49b5ab9509722e9f60e2ca27d36db73c104b431d/audits/2023-10-v5.0.pdf",
+      "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "reviewedCommit": null,
+      "candidatePath": "/evidence/supplements/candidates/ext-oz-v5-0.json",
+      "gates": {
+        "G0": "passed",
+        "G1": "passed",
+        "G2": "blocked",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "reviewedVersion": "OpenZeppelin Contracts audit, Scope Phase 1 (5.0 to 4.9 changes) at 99a4cfc (diff from v4.9.0); Scope Phase 1 at 99a4cfc; Scope Phase 2 at 8fff875; Scope Phase 3 (5.0 to 4.9 changes) at b027c35 (diff from v4.9.0); Scope Phase 3 at b027c35; Scope Phase 4 (5.0 to 4.9 changes) at b5a3e69 (diff from v4.9.0); Scope Phase 4 at b5a3e69; Scope Phase 5 (5.0 to 4.9 changes) at adbb8c9 (diff from v4.9.0); Scope Phase 5 at adbb8c9"
     }
   ],
   "bindings": [
-    {
-      "protocolId": "ipor-fusion",
-      "sourcePath": "contracts/fuses/stake_dao_v2/StakeDaoV2BalanceFuse.sol",
-      "file": "StakeDaoV2BalanceFuse.sol",
-      "reportId": "ipor-fusion-three-sigma",
-      "basis": "scope-list",
-      "pathBasis": "exact-path",
-      "citation": {
-        "documentSha256": "a081a646690c7d90bcf60095b913c7c0a3cdd5eee29c12906c0b60d0749044cc",
-        "page": 77,
-        "locator": "page:77;section:Comparison to subsequent code",
-        "quote": "The client recently added the same skip to StakeDaoV2BalanceFuse",
-        "quoteSha256": "35488d338241710319272e484f611cf37174548d0188990e7dce66e325c63d12"
-      },
-      "contractIds": [
-        "ipor-fusion-15831c3816"
-      ],
-      "effect": "excluded",
-      "note": "The report identifies this later StakeDAO fuse as a comparison and uses other fuses as the assessed scope."
-    },
     {
       "protocolId": "ipor-fusion",
       "sourcePath": "contracts/managers/access/AccessManagedUpgradeable.sol",
@@ -3096,6 +3098,38 @@
           "changed": 37
         }
       }
+    },
+    {
+      "protocolId": "ipor-fusion",
+      "sourcePath": "node_modules/@openzeppelin/contracts/proxy/Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "lib-ipor-fusion-ipor-fusion-oz-v5-0",
+      "basis": "library-same-version",
+      "pathBasis": "exact-path",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "page": 7,
+        "locator": "page:7;section:Scope Phase 2",
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+      },
+      "contractIds": [
+        "ipor-fusion-5e48d9b852"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "5f5081378d4bc82b814b0d64990b7f7b9c69697593b73a3341f4a269940ba540",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 17,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "The defining factory proxy file differs from the Phase 2 reviewed OpenZeppelin source."
     }
   ],
   "creditRulings": [
@@ -6183,6 +6217,253 @@
       "ruling": "weak",
       "reason": "earlier-version",
       "note": "The deployed file differs after normalization at the cited reviewed revision."
+    },
+    {
+      "protocolId": "ipor-fusion",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "node_modules/@openzeppelin/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "ipor-fusion-5e48d9b852"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The reviewed proxy file and deployed defining file differ after normalization."
+    }
+  ],
+  "documentScopes": [
+    {
+      "protocolId": "ipor-fusion",
+      "documentSha256": "a081a646690c7d90bcf60095b913c7c0a3cdd5eee29c12906c0b60d0749044cc",
+      "roots": [
+        {
+          "root": "contracts/fuses/erc20/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-1dcbb30654"
+          ]
+        },
+        {
+          "root": "contracts/fuses/erc4626/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-49bafa6a88",
+            "ipor-fusion-65f0d45cdf"
+          ]
+        },
+        {
+          "root": "contracts/fuses/euler/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-0476ec6c25",
+            "ipor-fusion-1822e36514",
+            "ipor-fusion-28d9f7f2f6",
+            "ipor-fusion-7429672618",
+            "ipor-fusion-7d3a7e7bf0",
+            "ipor-fusion-85c89e32c2",
+            "ipor-fusion-9a796fd5b5",
+            "ipor-fusion-deadeeacdc",
+            "ipor-fusion-e7837baabd",
+            "ipor-fusion-e864ca9b55"
+          ]
+        },
+        {
+          "root": "contracts/fuses/plasma_vault/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-dda1e09542"
+          ]
+        },
+        {
+          "root": "contracts/fuses/universal_token_swapper/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-067fda53e0"
+          ]
+        },
+        {
+          "root": "contracts/managers/access/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-02e68bd9b2",
+            "ipor-fusion-03643a464f",
+            "ipor-fusion-04a0878607",
+            "ipor-fusion-077587147a",
+            "ipor-fusion-08748fafbb",
+            "ipor-fusion-0c3b693e0a",
+            "ipor-fusion-102637a3ed",
+            "ipor-fusion-1329bb6ca8",
+            "ipor-fusion-1ccbd82461",
+            "ipor-fusion-2cc9c8c62c",
+            "ipor-fusion-38d6bd5751",
+            "ipor-fusion-42d29226c5",
+            "ipor-fusion-47688cfd85",
+            "ipor-fusion-4e71e48ee8",
+            "ipor-fusion-52bc00e6cb",
+            "ipor-fusion-647de5188a",
+            "ipor-fusion-6777502efa",
+            "ipor-fusion-6e43ed715e",
+            "ipor-fusion-74eb8d82d4",
+            "ipor-fusion-7544307541",
+            "ipor-fusion-7739e2dc26",
+            "ipor-fusion-812a34f76e",
+            "ipor-fusion-89cc94154c",
+            "ipor-fusion-9067b68dac",
+            "ipor-fusion-97b6c832a7",
+            "ipor-fusion-a3dd1ae9c0",
+            "ipor-fusion-b01d00a860",
+            "ipor-fusion-b1379a573c",
+            "ipor-fusion-bb1750cf24",
+            "ipor-fusion-bbe66a8c40",
+            "ipor-fusion-c1f6e63b5d",
+            "ipor-fusion-c3918ec117",
+            "ipor-fusion-c42e1d6f23",
+            "ipor-fusion-cb464d1bad",
+            "ipor-fusion-ce1d4a1e68",
+            "ipor-fusion-cff347017d",
+            "ipor-fusion-d6c2b4fb5f",
+            "ipor-fusion-d7e18126d9",
+            "ipor-fusion-dfcac7a74f",
+            "ipor-fusion-e0fb0b4d90",
+            "ipor-fusion-e7d1809d90",
+            "ipor-fusion-e9e3c7043f",
+            "ipor-fusion-ea2465c64b",
+            "ipor-fusion-f72cc9d7ab",
+            "ipor-fusion-f7538ba736"
+          ]
+        },
+        {
+          "root": "contracts/vaults/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-02e68bd9b2",
+            "ipor-fusion-03643a464f",
+            "ipor-fusion-04a0878607",
+            "ipor-fusion-077587147a",
+            "ipor-fusion-08748fafbb",
+            "ipor-fusion-0c3b693e0a",
+            "ipor-fusion-102637a3ed",
+            "ipor-fusion-1329bb6ca8",
+            "ipor-fusion-1ccbd82461",
+            "ipor-fusion-2cc9c8c62c",
+            "ipor-fusion-38d6bd5751",
+            "ipor-fusion-42d29226c5",
+            "ipor-fusion-47688cfd85",
+            "ipor-fusion-4e71e48ee8",
+            "ipor-fusion-52bc00e6cb",
+            "ipor-fusion-647de5188a",
+            "ipor-fusion-6777502efa",
+            "ipor-fusion-6e43ed715e",
+            "ipor-fusion-74eb8d82d4",
+            "ipor-fusion-7544307541",
+            "ipor-fusion-7739e2dc26",
+            "ipor-fusion-812a34f76e",
+            "ipor-fusion-89cc94154c",
+            "ipor-fusion-9067b68dac",
+            "ipor-fusion-97b6c832a7",
+            "ipor-fusion-a3dd1ae9c0",
+            "ipor-fusion-b01d00a860",
+            "ipor-fusion-b1379a573c",
+            "ipor-fusion-bb1750cf24",
+            "ipor-fusion-bbe66a8c40",
+            "ipor-fusion-c1f6e63b5d",
+            "ipor-fusion-c3918ec117",
+            "ipor-fusion-c42e1d6f23",
+            "ipor-fusion-cb464d1bad",
+            "ipor-fusion-ce1d4a1e68",
+            "ipor-fusion-cff347017d",
+            "ipor-fusion-d6c2b4fb5f",
+            "ipor-fusion-d7e18126d9",
+            "ipor-fusion-dfcac7a74f",
+            "ipor-fusion-e0fb0b4d90",
+            "ipor-fusion-e7d1809d90",
+            "ipor-fusion-e9e3c7043f",
+            "ipor-fusion-ea2465c64b",
+            "ipor-fusion-f72cc9d7ab",
+            "ipor-fusion-f7538ba736"
+          ]
+        },
+        {
+          "root": "lib/ipor-fusion/contracts/fuses/erc4626/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-2c8ac8d21e",
+            "ipor-fusion-38c7a5bb3c",
+            "ipor-fusion-435a442d58",
+            "ipor-fusion-4a0fe8db08",
+            "ipor-fusion-5719b27ad1",
+            "ipor-fusion-5debf85153",
+            "ipor-fusion-5dfb3d9b87",
+            "ipor-fusion-72e780b4ae",
+            "ipor-fusion-73773bf095",
+            "ipor-fusion-8d01d3a02e",
+            "ipor-fusion-98299ef454",
+            "ipor-fusion-b15035485d",
+            "ipor-fusion-bb28f01999",
+            "ipor-fusion-c31f42bfea",
+            "ipor-fusion-e82e62ae82",
+            "ipor-fusion-e9bffc6bf4",
+            "ipor-fusion-f2ec4e481d"
+          ]
+        },
+        {
+          "root": "lib/ipor-fusion/contracts/fuses/euler/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-263f7dda6f",
+            "ipor-fusion-2c6e57f217",
+            "ipor-fusion-6183cc0165",
+            "ipor-fusion-83d4211fdc",
+            "ipor-fusion-d99850005f"
+          ]
+        },
+        {
+          "root": "lib/ipor-fusion/contracts/fuses/plasma_vault/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-2786b5e379"
+          ]
+        },
+        {
+          "root": "lib/ipor-fusion/contracts/fuses/uniswap/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-4f8c6cdc46",
+            "ipor-fusion-7bf2dd80b5"
+          ]
+        },
+        {
+          "root": "lib/ipor-fusion/contracts/fuses/universal_token_swapper/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-dac27e69a6"
+          ]
+        },
+        {
+          "root": "lib/ipor-fusion/contracts/managers/access/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-057db9ac44",
+            "ipor-fusion-07cc9c7ca2",
+            "ipor-fusion-341c115286",
+            "ipor-fusion-45e11264ff",
+            "ipor-fusion-c3d0c18e3e",
+            "ipor-fusion-e4d3e960be"
+          ]
+        },
+        {
+          "root": "lib/ipor-fusion/contracts/vaults/",
+          "anchored": true,
+          "contractIds": [
+            "ipor-fusion-057db9ac44",
+            "ipor-fusion-07cc9c7ca2",
+            "ipor-fusion-341c115286",
+            "ipor-fusion-45e11264ff",
+            "ipor-fusion-c3d0c18e3e",
+            "ipor-fusion-e4d3e960be"
+          ]
+        }
+      ],
+      "reason": "Only paths in the published scope lists and assessed locations qualify. Page 77 refers to StakeDaoV2BalanceFuse as code added by the client for comparison with the assessed fuses."
     }
   ]
 }
