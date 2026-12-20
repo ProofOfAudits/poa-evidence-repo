@@ -1,5 +1,7 @@
 # Ethereum deployment and review coverage
 
+[Current Ethereum deployment and review evidence](../published/README.md) · [345-record ledger](../published/verification.csv)
+
 [Ordered record ledger](verification.csv) · [Reports](reports.csv) · [Firm identities](organizations.csv) · [Deployment evidence](contracts.csv) · [Callable entries](functions.csv)
 
 The ledger extends the previous 345-record Ethereum snapshot. FEG Token, Fegex, Auctus and Lixir Finance add related evidence to existing records. This brings the current total to 218 linked records and 127 unresolved. Lixir's project documentation names CertiK and HAECHI AUDIT. Its linked report attachments were unavailable. The exact audited revision and scope remain open there.
