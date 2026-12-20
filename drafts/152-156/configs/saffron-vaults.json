@@ -1,0 +1,46 @@
+{
+  "id": "saffron-vaults",
+  "name": "Saffron Fixed Income Vaults Ethereum",
+  "version": "Ethereum mainnet at block 26,392,435",
+  "deploymentSource": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/saffron-v2/index.js",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-saffron-vaults-2026-12-20.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "saffron-vaults-fixed-income-vault-factory-7fe802",
+      "address": "0x7fe802b891734db681b7353bff9e6c85ce0ab200",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/RestrictedVaultFactory.sol:RestrictedVaultFactory",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "saffron-vaults-uniswap-v3-vault-class-0287b2",
+      "address": "0x0287b2ac542331764f145f9e0ba24414a1aeece2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/UniV3Vault.sol:UniV3Vault",
+      "deploymentNote": "Enumerated by the Ethereum RestrictedVaultFactory"
+    },
+    {
+      "key": "saffron-vaults-uniswap-v3-limited-range-adapter-class-0279c7",
+      "address": "0x0279c72105ca1a1e93ff6186bc383d0d01900ae2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/adapters/UniV3LimitedRangeAdapter.sol:UniV3LimitedRangeAdapter",
+      "deploymentNote": "Enumerated by the Ethereum RestrictedVaultFactory"
+    }
+  ],
+  "limitations": [
+    "Ethereum deployment scope and verified build at block 26,392,435."
+  ],
+  "notIncluded": [
+    {
+      "name": "Earlier Uniswap V3 adapter runtime",
+      "address": "0x0ad858231ad934e16fd73800a4ff2ad8534471a4",
+      "reason": "Verified Solidity source for the pinned bytes remains outstanding."
+    }
+  ]
+}
