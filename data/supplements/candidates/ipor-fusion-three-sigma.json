@@ -1,0 +1,138 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "ipor-fusion-three-sigma",
+    "origin": {
+      "url": "https://drive.google.com/uc?export=download&id=1py1E1EidNPk-AVu2ERNvUecF4tF1uYRY",
+      "publisher": "Three Sigma",
+      "fetchedAt": "2026-12-20T06:38:00Z",
+      "contentSha256": "a081a646690c7d90bcf60095b913c7c0a3cdd5eee29c12906c0b60d0749044cc",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://drive.google.com/uc?export=download&id=1py1E1EidNPk-AVu2ERNvUecF4tF1uYRY"
+    },
+    "report": {
+      "title": "IPOR Fusion security review",
+      "firmName": "Three Sigma",
+      "publishedAt": null,
+      "reportUri": "https://drive.google.com/uc?export=download&id=1py1E1EidNPk-AVu2ERNvUecF4tF1uYRY"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/IPOR-Labs/ipor-fusion",
+      "reviewedCommit": "004d0545774f19b3a4f03acabeb4dceeb73d44fb",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "review-004d0545774f",
+        "kind": "reviewed_revision",
+        "target": "004d0545774f19b3a4f03acabeb4dceeb73d44fb",
+        "statement": "The report states this review revision.",
+        "sourceLocation": {
+          "documentSha256": "a081a646690c7d90bcf60095b913c7c0a3cdd5eee29c12906c0b60d0749044cc",
+          "page": 17,
+          "locator": "page:17;section:Reviewed revision",
+          "quote": "004d0545",
+          "quoteSha256": "24b6bdbea54f8722de5dda88e96595fcab4998b1ba0e96fd483a4f43bdc04054"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "The review reference is not a deployment attestation."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ]
+  }
+}
