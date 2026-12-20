@@ -1,0 +1,123 @@
+{
+  "id": "avant-aveth",
+  "name": "Avant avETH \u00b7 Ethereum product contracts",
+  "version": "Ethereum mainnet",
+  "evidenceMode": "full",
+  "deploymentSource": "https://docs.avantprotocol.com/security/contract-addresses.md",
+  "pinnedExtension": "pinned-state-avant-aveth-2026-12-20.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "avant-aveth-366156f7ee",
+      "address": "0x9469470C9878bf3d6d0604831d9A3A366156f7EE",
+      "compilationTarget": "contracts/AvantCoin.sol:AvantCoin",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "avant-aveth-03524532d7",
+      "address": "0x09becF6E5e297825D19aA14eD6081A03524532D7",
+      "compilationTarget": "contracts/AvantMintingV2.sol:AvantMintingV2",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "avant-aveth-dea0d7e341",
+      "address": "0xDA06eE2dACF9245Aa80072a4407deBDea0D7e341",
+      "compilationTarget": "contracts/StakedAvantCoinV2.sol:StakedAvantCoinV2",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "avant-aveth-2684d238e8",
+      "address": "0x1a3e690B6EbC3013A89e922167570B2684D238e8",
+      "compilationTarget": "contracts/AvantCoinSilo.sol:AvantCoinSilo",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "avant-aveth-4eae24b865",
+      "address": "0x2E8b7190eE84E7AC757Ddff42Ba14d4EAe24B865",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "avant-aveth-93dedbdbe1"
+    },
+    {
+      "key": "avant-aveth-93dedbdbe1",
+      "address": "0x1411f6d18d4e0015eE2dC22D4f7B6893dEDbdBE1",
+      "compilationTarget": "src/SimpleToken.sol:SimpleToken",
+      "role": "implementation",
+      "storage": "avant-aveth-4eae24b865"
+    },
+    {
+      "key": "avant-aveth-97682d7a39",
+      "address": "0x9362B7986E162E99e5d28969214e5797682D7a39",
+      "compilationTarget": "src/RequestsManagerV2.sol:RequestsManagerV2",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "avant-aveth-b103cc1c4d",
+      "address": "0x570C0EB59655407D137B207E60cE3aB103CC1c4d",
+      "compilationTarget": "src/AddressesWhitelist.sol:AddressesWhitelist",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "avant-aveth-a61f2f6f23",
+      "address": "0x985b5eF57dBE19B4EE1eD43b9AdEB1A61f2f6f23",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "avant-aveth-3adddbee99"
+    },
+    {
+      "key": "avant-aveth-3adddbee99",
+      "address": "0x511c025Ed8C04e363D398c21d165563adddbEe99",
+      "compilationTarget": "src/PriceStorage.sol:PriceStorage",
+      "role": "implementation",
+      "storage": "avant-aveth-a61f2f6f23"
+    },
+    {
+      "key": "avant-aveth-ca457f413a",
+      "address": "0xb8CE3a51233299F1aBAdc84e78820cca457F413a",
+      "compilationTarget": "src/RequestsManager.sol:RequestsManager",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "avant-aveth-9559b68a2b",
+      "address": "0x75dFc9b24B109ae76dC5C51814bb7a9559B68a2B",
+      "compilationTarget": "LockReleaseTokenPool.sol:LockReleaseTokenPool",
+      "role": "instance class",
+      "storage": "self",
+      "instances": {
+        "enumeration": "avant-ccip-pools"
+      },
+      "sampleNote": "Source-verified reference from the Chainlink CCIP pool registry. The three Avant product pools are the class members.",
+      "routingNote": "Class membership compares runtime including metadata outside the compiler-declared immutable ranges. The source sample is a reference pool external to Avant."
+    }
+  ],
+  "extraReads": [],
+  "instanceEnumerations": [
+    {
+      "id": "avant-ccip-pools",
+      "list": {
+        "static": [
+          "0xbd09e8846b9dbda54ef386bd9ef3bbd15add50ee",
+          "0x43f47a434dadd5a122c42e49378365cca949fa54",
+          "0x18d3ebcef1074f30aba5da3951ff1a87b30b6ec1"
+        ],
+        "source": "https://docs.avantprotocol.com/security/contract-addresses.md"
+      },
+      "compare": "outside-immutables"
+    }
+  ],
+  "limitations": [
+    "Ethereum avETH, savETH and MAX avETH contracts listed by the protocol. The ten listed strategy addresses had no Ethereum runtime at the pinned block."
+  ]
+}

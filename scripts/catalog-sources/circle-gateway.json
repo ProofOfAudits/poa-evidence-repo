@@ -1,0 +1,79 @@
+{
+  "id": "circle-gateway",
+  "name": "Circle Gateway",
+  "version": "Ethereum mainnet · block 26,392,435",
+  "deploymentSource": "https://developers.circle.com/gateway/references/contract-addresses",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-circle-gateway-2026-12-17.json",
+  "storeRuntime": "hash",
+  "contracts": [
+    {
+      "key": "circle-gatewaywallet",
+      "address": "0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "circle-gatewaywallet-logic"
+    },
+    {
+      "key": "circle-gatewaywallet-logic",
+      "address": "0xF7a6D9D7Df917c072ac8987A820c58aA27A0e798",
+      "role": "implementation",
+      "storage": "circle-gatewaywallet",
+      "compilationTarget": "src/GatewayWallet.sol:GatewayWallet"
+    },
+    {
+      "key": "circle-gatewayminter",
+      "address": "0x2222222d7164433c4C09B0b0D809a9b52C04C205",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "circle-gatewayminter-logic"
+    },
+    {
+      "key": "circle-gatewayminter-logic",
+      "address": "0xc2ff68068362AEa1ca22a3896d05B2B812ce51B1",
+      "role": "implementation",
+      "storage": "circle-gatewayminter",
+      "compilationTarget": "src/GatewayMinter.sol:GatewayMinter"
+    },
+    {
+      "key": "circle-genericexecutor",
+      "address": "0xFa7be2f04F3Ad4ca969260729c6d45B5625984A7",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "src/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "circle-genericexecutor-logic"
+    },
+    {
+      "key": "circle-genericexecutor-logic",
+      "address": "0x47a4744b96cEB41f430FaA80E1151F463E19986d",
+      "role": "implementation",
+      "storage": "circle-genericexecutor",
+      "compilationTarget": "src/GenericExecutor.sol:GenericExecutor"
+    },
+    {
+      "key": "circle-depositforhandler",
+      "address": "0x16529813203f77E036576666336554a1210dce4D",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "src/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "circle-depositforhandler-logic"
+    },
+    {
+      "key": "circle-depositforhandler-logic",
+      "address": "0x8C2034FB1CDc8291ECbaA3C7965B96c62e630620",
+      "role": "implementation",
+      "storage": "circle-depositforhandler",
+      "compilationTarget": "src/handlers/DepositForHandler.sol:DepositForHandler"
+    }
+  ],
+  "limitations": [
+    "The four Ethereum deployments listed by Circle and their implementations."
+  ],
+  "extraReads": []
+}

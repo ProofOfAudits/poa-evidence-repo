@@ -1,0 +1,105 @@
+{
+  "id": "aegis-yusd",
+  "name": "Aegis YUSD and sYUSD",
+  "version": "Ethereum mainnet at block 26,392,435",
+  "deploymentSource": "https://docs.aegis.im/smart-contracts.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-aegis-yusd-2026-12-19.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "aegis-yusd-yusd-mint-redeem-a30644",
+      "address": "0xa30644ca67e0a93805c443df4a6e1856d8bd815b",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AegisMinting.sol:AegisMinting",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "aegis-yusd-rewards-8adcfa",
+      "address": "0x8adcfaf1b64cc514524b80565bcc732273ddeafd",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AegisRewards.sol:AegisRewards",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "aegis-yusd-yusd-4274cd",
+      "address": "0x4274cd7277c7bb0806bd5fe84b9adae466a8da0a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/YUSD.sol:YUSD",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "aegis-yusd-syusd-fe0ccc",
+      "address": "0xfe0ccc9942e98c963fe6b4e5194eb6e3baa4cb64",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "aegis-yusd-syusd-implementation-b0c63b",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "aegis-yusd-syusd-admin-5b35fc",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "aegis-yusd-aegisconfig-90ccf2",
+      "address": "0x90ccf2c4b3dee7aeac9af5950a7c60f89af1db00",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AegisConfig.sol:AegisConfig",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "aegis-yusd-aegisoracle-2b4ad1",
+      "address": "0x2b4ad1d479561064cd1c311004aca93d15041aec",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/AegisOracle.sol:AegisOracle",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "aegis-yusd-syusd-implementation-b0c63b",
+      "address": "0xb0c63bb1667b6e9215aee562af2957739b2676fe",
+      "role": "implementation",
+      "storage": "aegis-yusd-syusd-fe0ccc",
+      "compilationTarget": "contracts/sYUSD.sol:sYUSD",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    },
+    {
+      "key": "aegis-yusd-syusd-admin-5b35fc",
+      "address": "0x5b35fca1874083000a6ef64ff27c891f311282a9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    }
+  ],
+  "limitations": [
+    "Draft deployment and audit evidence at Ethereum block 26,392,435."
+  ],
+  "notIncluded": [
+    {
+      "name": "jUSD Mint/Redeem",
+      "address": "0xbb0f32d176590faedc7bc552b7ead7a86809b520",
+      "reason": "Separate Aegis jUSD product"
+    },
+    {
+      "name": "jUSD",
+      "address": "0xc86168d2424d28942ee0866f043c1206bc9e4900",
+      "reason": "Separate Aegis jUSD product"
+    },
+    {
+      "name": "sjUSD",
+      "address": "0x4aa8949bb47da4b4f27345404ba1e5e7ea90bdb3",
+      "reason": "Separate Aegis jUSD product"
+    }
+  ]
+}

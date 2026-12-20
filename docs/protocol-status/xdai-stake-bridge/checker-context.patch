@@ -1,0 +1,63 @@
+--- a/docs/evidence/commit-roles-2026-11-30/build_commit_roles.py
++++ b/docs/evidence/commit-roles-2026-11-30/build_commit_roles.py
+@@ -676,6 +676,21 @@
+     return occ
+ 
+ 
++# Quantstamp 5.4.1 identifies the reviewed revision in its page 1 Source Code table.
++OVERRIDES["41430ca6", "feb0ba5"] = dict(
++    role="reviewed", page=1, quote="tokenbridge-contracts feb0ba5",
++    why="The Source Code table identifies the assessed repository and commit.",
++)
++
++
++# Omega's Scope of the Audit names the assessed revision before its file list.
++OVERRIDES["fc5a2edb", "859f4e6"] = dict(
++    role="reviewed", page=3,
++    quote="And specifically the following commit: 859f4e68ae6f60e99722d646ad0440255f4db95c",
++    why="This is the commit identified in the scope. Later finding text describes remediation separately.",
++)
++
++
+ def override_of(docs, doc, c):
+     """The OVERRIDES entry of (document, commit) with its quote verified on its page (part2lib.quote_on_page), or None."""
+     ov = OVERRIDES.get((doc[:8], c))
+--- a/docs/evidence/part2-2026-11-28/part2lib.py
++++ b/docs/evidence/part2-2026-11-28/part2lib.py
+@@ -786,6 +786,14 @@
+             return "contract"
+     rp = (repo_path or deployed_path).lstrip("/")
+     f = source.get("file") or ""
++    if (source.get("basis") == "scope-folder"
++            and (source.get("citation") or {}).get("documentSha256") == "c0b349584f03464da222ce3ec8b53a74d28d2366c5e8ea27bb9643876c213159"
++            and q == "all non-test-related Solidity files."
++            and ((source.get("codeMatch") or {}).get("repo") or "").lower() == "poanetwork/tokenbridge-contracts"
++            and rp.startswith("contracts/") and rp.endswith(".sol")
++            and not {"test", "tests", "mock", "mocks"}.intersection(x.lower() for x in rp.split("/"))
++            and not rp.endswith(("Test.sol", ".t.sol", "Mock.sol"))):
++        return "folder"
+     # A folder is a scope rule only in a folder credit (basis scope-folder, or a binding whose file is a folder; a file
+     # table's directory column is no rule). A folder is a path written as one ("src/lib/", "src/lib" or, before
+     # "except", "src"), never a file path; one written after "except" / "excluding" is an exclusion.
+--- a/docs/evidence/true-negatives-2026-12-03/tnlib.py
++++ b/docs/evidence/true-negatives-2026-12-03/tnlib.py
+@@ -723,7 +723,7 @@
+ PROTOCOL_LATER_VERSION_PROTOCOLS = ("nexusmutual", "mellow", "veda")
+ 
+ 
+-LIBRARY_PHASE_PROTOCOLS = (*LATER_VERSION_PROTOCOLS, "stakedotlink-link", "saturn-usdat", "circle-gateway", "resupply", "shift-defi", "ipor-fusion", "panoptic-v2")
++LIBRARY_PHASE_PROTOCOLS = (*LATER_VERSION_PROTOCOLS, "stakedotlink-link", "saturn-usdat", "circle-gateway", "resupply", "shift-defi", "ipor-fusion", "panoptic-v2", "xdai-stake-bridge")
+ 
+ 
+ def audit_line(doc):
+--- a/docs/evidence/true-negatives-2026-12-03/check_no_report.py
++++ b/docs/evidence/true-negatives-2026-12-03/check_no_report.py
+@@ -113,7 +113,7 @@
+ def recorded_document_scope(f, doc):
+     """Apply published report roots and build identities before accepting a basename hit."""
+     pid = f.get("protocolId")
+-    if pid not in {"usual-usd0", "ipor-fusion", "panoptic-v2"}:
++    if pid not in {"usual-usd0", "ipor-fusion", "panoptic-v2", "xdai-stake-bridge"}:
+         return None
+     for scope in published_document_scopes(pid):
+         if scope["protocolId"] != pid or scope["documentSha256"] != doc:

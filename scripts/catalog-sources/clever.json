@@ -1,0 +1,187 @@
+{
+  "id": "clever",
+  "name": "CLever for CVX Ethereum",
+  "version": "Ethereum mainnet at block 26,392,435",
+  "deploymentSource": "https://docs.aladdin.club/clever/contracts.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-clever-2026-12-20.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "clever-platformfeedistributor-d6efa5",
+      "address": "0xd6efa5b63531e9ae61e225b02cbacd59092a35be",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/misc/PlatformFeeDistributor.sol:PlatformFeeDistributor",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "clever-clevcvx-f05e58",
+      "address": "0xf05e58fcea29ab4da01a495140b349f8410ba904",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/clever/CLeverToken.sol:CLeverToken",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "clever-cvxlocker-96c68d",
+      "address": "0x96c68d861ada016ed98c30c810879f9df7c64154",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "clever-cvxlocker-implementation-bfb3a7",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "clever-cvxlocker-admin-1f5728",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "clever-furnace-ce4dcc",
+      "address": "0xce4dcc5028588377e279255c0335effe2d7ab72a",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "clever-furnace-implementation-e64b33",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "clever-cvxlocker-admin-1f5728",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "clever-cvx-product-verifier-895867",
+      "address": "0x8958677ca44da460d487335c09c045fbd0c43382",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/voting/SignatureVerifier.sol:SignatureVerifier",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "clever-cvx-product-zap-1104b4",
+      "address": "0x1104b4df568fa7af90b1bed1d78a2f71e748dc8a",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "clever-cvx-product-zap-implementation-bbd909",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "clever-cvx-product-zap-admin-12b132",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "clever-cvxlocker-implementation-bfb3a7",
+      "address": "0xbfb3a7a5fbb9207dea82fe06db4075b8caeda534",
+      "role": "implementation",
+      "storage": "clever-cvxlocker-96c68d",
+      "compilationTarget": "contracts/clever/CLeverCVXLocker.sol:CLeverCVXLocker",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    },
+    {
+      "key": "clever-cvxlocker-admin-1f5728",
+      "address": "0x1f57286f7a8083fb363d87bc8b1dccd685dc87ee",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    },
+    {
+      "key": "clever-furnace-implementation-e64b33",
+      "address": "0xe64b336b5df8318fa485a1a96af5f8a553555285",
+      "role": "implementation",
+      "storage": "clever-furnace-ce4dcc",
+      "compilationTarget": "contracts/clever/Furnace.sol:Furnace",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    },
+    {
+      "key": "clever-cvx-product-zap-implementation-bbd909",
+      "address": "0xbbd9099a5bff3b33c0f37015c553c93da726d49d",
+      "role": "implementation",
+      "storage": "clever-cvx-product-zap-1104b4",
+      "compilationTarget": "contracts/zap/AladdinZap.sol:AladdinZap",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    },
+    {
+      "key": "clever-cvx-product-zap-admin-12b132",
+      "address": "0x12b1326459d72f2ab081116bf27ca46cd97762a0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    }
+  ],
+  "limitations": [
+    "Draft deployment and audit evidence at Ethereum block 26,392,435."
+  ],
+  "notIncluded": [
+    {
+      "name": "CLever Treasury",
+      "address": "0xfc08757c505ea28709df66e54870fb6de09f0c5e",
+      "reason": "Separate CLever DAO governance, token, or rewards distribution deployment outside the CVX locker and furnace scope."
+    },
+    {
+      "name": "TokenSale",
+      "address": "0x07867298d99b95772008583bd603cfa68b8c75e7",
+      "reason": "Separate CLever DAO governance, token, or rewards distribution deployment outside the CVX locker and furnace scope."
+    },
+    {
+      "name": "CLEV",
+      "address": "0x72953a5c32413614d24c29c84a66ae4b59581bbf",
+      "reason": "Separate CLever DAO governance, token, or rewards distribution deployment outside the CVX locker and furnace scope."
+    },
+    {
+      "name": "CLEV Vesting",
+      "address": "0x84c82d43f1cc64730849f3e389fe3f6d776f7a4e",
+      "reason": "Separate CLever DAO governance, token, or rewards distribution deployment outside the CVX locker and furnace scope."
+    },
+    {
+      "name": "veCLEV",
+      "address": "0x94be07d45d57c7973a535c1c517bd79e602e051e",
+      "reason": "Separate CLever DAO governance, token, or rewards distribution deployment outside the CVX locker and furnace scope."
+    },
+    {
+      "name": "VeFeeGateway",
+      "address": "0x8fc7906fc6047679dad53c0c3b40e135486421e9",
+      "reason": "Separate CLever DAO governance, token, or rewards distribution deployment outside the CVX locker and furnace scope."
+    },
+    {
+      "name": "RewardClaimHelper",
+      "address": "0xaf59d144357dcc8a852ad601f27bf6310b657a7f",
+      "reason": "Separate CLever DAO governance, token, or rewards distribution deployment outside the CVX locker and furnace scope."
+    },
+    {
+      "name": "SmartWalletWhitelist",
+      "address": "0xfc7ea943f62aee5d40c0346dc45c464f74c35267",
+      "reason": "Separate CLever DAO governance, token, or rewards distribution deployment outside the CVX locker and furnace scope."
+    },
+    {
+      "name": "GaugeController",
+      "address": "0xb992e8e1943f40f89301ab89a5c254f567af5b63",
+      "reason": "Separate CLever DAO governance, token, or rewards distribution deployment outside the CVX locker and furnace scope."
+    },
+    {
+      "name": "CLEV Minter",
+      "address": "0x4aa2afd5616beec2321a9efd7349400d4f18566a",
+      "reason": "Separate CLever DAO governance, token, or rewards distribution deployment outside the CVX locker and furnace scope."
+    },
+    {
+      "name": "CVX product governor",
+      "address": "0x28c921adac4c1072658eb01a28da06b5f651ef62",
+      "reason": "Generic Safe governance wallet, confirmed from the governor getter and the source registry."
+    }
+  ]
+}

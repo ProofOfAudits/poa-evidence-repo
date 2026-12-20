@@ -1,0 +1,55 @@
+--- a/docs/evidence/true-negatives-2026-12-03/tnlib.py
++++ b/docs/evidence/true-negatives-2026-12-03/tnlib.py
+@@ -716 +716 @@
+-LATER_VERSION_PROTOCOLS = ("ssv", "obol", "uniswapv3", "uniswapv2", "liquidcollective", "meth", "m0", "cooler", "liquityv1", "stader", "nexusmutual", "compoundv2", "aavev2", "origin", "reserve", "defisaver", "mellow", "veda", "lagoon", "wbeth", "falcon", "re", "theo", "aavev4", "fxprotocol", "frankencoin", "inversefirm", "infinifi", "resolv")
++LATER_VERSION_PROTOCOLS = ("ssv", "obol", "uniswapv3", "uniswapv2", "liquidcollective", "meth", "m0", "cooler", "liquityv1", "stader", "nexusmutual", "compoundv2", "aavev2", "origin", "reserve", "defisaver", "mellow", "veda", "lagoon", "wbeth", "falcon", "re", "theo", "aavev4", "fxprotocol", "frankencoin", "inversefirm", "infinifi", "resolv", "treehouse-teth", "concrete", "usual-usd0")
+@@ -944 +944 @@
+-        if f.get("protocolId") not in LIBRARY_PHASE_PROTOCOLS or library_of(sp) is None or key not in LIBA.SCOPES:
++        if f.get("protocolId") not in LIBRARY_PHASE_PROTOCOLS or key not in LIBA.SCOPES:
+@@ -947,0 +948,8 @@
++            return None
++        if (f.get("protocolId") == "usual-usd0" and sp == "TransparentUpgradeableProxy.sol"
++                and f.get("nodeContract") == "Proxy" and "// contracts/proxy/Proxy.sol" in content.splitlines()
++                and "// OpenZeppelin Contracts (last updated v5.0.0) (proxy/Proxy.sol)" in content.splitlines()):
++            # This source labels its inlined defining declaration with the canonical OpenZeppelin path.
++            sp = "@openzeppelin/contracts/proxy/Proxy.sol"
++            content = part2lib.contract_body(content, "Proxy")
++        if library_of(sp) is None or content is None:
+--- a/docs/evidence/true-negatives-2026-12-03/check_no_report.py
++++ b/docs/evidence/true-negatives-2026-12-03/check_no_report.py
+@@ -55,0 +56,2 @@
++from functools import cache
++import json
+@@ -104,0 +107,24 @@
++@cache
++def published_document_scopes(pid):
++    supplement = tnlib.part2lib.PUBLIC / "evidence" / "supplements" / f"full-version-{pid}.v1.json"
++    return json.loads(supplement.read_text()).get("documentScopes", []) if supplement.exists() else []
++
++
++def recorded_document_scope(f, doc):
++    """Apply published report roots and build identities before accepting a basename hit."""
++    pid = f.get("protocolId")
++    if pid != "usual-usd0":
++        return None
++    for scope in published_document_scopes(pid):
++        if scope["protocolId"] != pid or scope["documentSha256"] != doc:
++            continue
++        for root in scope["roots"]:
++            source = f["sourcePath"]
++            if root.get("contractIds") and f["contractId"] not in root["contractIds"]:
++                continue
++            if (source.startswith(root["root"]) if root.get("anchored") else "/" + root["root"] in "/" + source):
++                return None
++        return scope["reason"]
++    return None
++
++
+@@ -122,0 +149,4 @@
++            scoped_reason = recorded_document_scope(f, doc)
++            if scoped_reason:
++                other_repository.append({"documentSha256": doc, "label": label, "sourcePath": f["sourcePath"], "reason": scoped_reason})
++                continue
+@@ -132 +162 @@
+-            if f["protocolId"] in {"re", "theo", "circle-gateway"} and audit is not None:
++            if f["protocolId"] in {"re", "theo", "circle-gateway", "treehouse-teth", "concrete", "usual-usd0"} and audit is not None:

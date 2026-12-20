@@ -1,0 +1,138 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "panoptic-v2-nethermind",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/panoptic-labs/panoptic-v2-core/b57275db136bb041f22ef70b761f1ae5a188a304/audits/NM0701-FINAL_PANOPTIC_V2.pdf",
+      "publisher": "Nethermind Security",
+      "fetchedAt": "2026-12-20T10:43:00Z",
+      "contentSha256": "2b17e51e40bf366c58c99be711a4d942ac577824ea00ae21f2c549e266eae601",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/panoptic-labs/panoptic-v2-core/b57275db136bb041f22ef70b761f1ae5a188a304/audits/NM0701-FINAL_PANOPTIC_V2.pdf"
+    },
+    "report": {
+      "title": "Panoptic V2 security review",
+      "firmName": "Nethermind Security",
+      "publishedAt": null,
+      "reportUri": "https://raw.githubusercontent.com/panoptic-labs/panoptic-v2-core/b57275db136bb041f22ef70b761f1ae5a188a304/audits/NM0701-FINAL_PANOPTIC_V2.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/panoptic-labs/panoptic-v2-core",
+      "reviewedCommit": "132c751f01a0f7225a64c282fb5c5a327b0cb372",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "review-132c751f01a0",
+        "kind": "reviewed_revision",
+        "target": "132c751f01a0f7225a64c282fb5c5a327b0cb372",
+        "statement": "The report states this review revision.",
+        "sourceLocation": {
+          "documentSha256": "2b17e51e40bf366c58c99be711a4d942ac577824ea00ae21f2c549e266eae601",
+          "page": 3,
+          "locator": "page:3;section:Reviewed revision",
+          "quote": "132c751f01a0f7225a64c282fb5c5a327b0cb372",
+          "quoteSha256": "ab11d19ea4879cb0e47a8671f097ca9ec2e11fb85908b47add2165a6cde04822"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "The review reference is not a deployment attestation."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ]
+  }
+}

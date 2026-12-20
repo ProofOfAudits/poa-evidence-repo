@@ -1,0 +1,2073 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-12-19T00:00:00Z",
+  "reports": [
+    {
+      "id": "pr70-bancor-v3-0298af43-b222459",
+      "protocolId": "bancor-v3",
+      "firm": "OpenZeppelin",
+      "title": "OpenZeppelin review, bancor-v3 b222459",
+      "url": "https://raw.githubusercontent.com/bancorprotocol/contracts-v3/97d7905b8548470e79d40ce02e09b006f555aa11/docs/audits/OpenZeppelin-AutoCompoundingRewards-Audit-Report.pdf",
+      "sha256": "0298af43d2a82dcde43dfb799f38d7b46bdb0091133cabf23101d262b4887cc4",
+      "reviewedCommit": "b2224595afab14827ee065cb65a1444d61689fb3",
+      "dateLabel": "See published report",
+      "candidatePath": "/evidence/supplements/candidates/pr70-bancor-v3-0298af43-b222459.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "citedCommits": [
+        {
+          "repo": "bancorprotocol/contracts-v3",
+          "sha": "b2224595afab14827ee065cb65a1444d61689fb3",
+          "citation": {
+            "documentSha256": "0298af43d2a82dcde43dfb799f38d7b46bdb0091133cabf23101d262b4887cc4",
+            "page": 4,
+            "locator": "page:4;section:Reviewed revision",
+            "quote": "b2224595afab14827ee065cb65a1444d61689fb3",
+            "quoteSha256": "e7a12d2ea29a6947cbb56a755a711384ceedaaf57d578726c5a8a4c306b2270c"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pr70-bancor-v3-81537914-a58f36b",
+      "protocolId": "bancor-v3",
+      "firm": "OpenZeppelin",
+      "title": "OpenZeppelin review, bancor-v3 a58f36b",
+      "url": "https://raw.githubusercontent.com/bancorprotocol/contracts-v3/97d7905b8548470e79d40ce02e09b006f555aa11/docs/audits/OpenZeppelin-V3-Audit-Report.pdf",
+      "sha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+      "dateLabel": "See published report",
+      "candidatePath": "/evidence/supplements/candidates/pr70-bancor-v3-81537914-a58f36b.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "citedCommits": [
+        {
+          "repo": "bancorprotocol/contracts-v3",
+          "sha": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+          "citation": {
+            "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+            "page": 4,
+            "locator": "page:4;section:Reviewed revision",
+            "quote": "a58f36b",
+            "quoteSha256": "54ba1e8664a56297b5dcb0d8ad6ca1bf50b6f7f866622058dee45d8d9ed94e32"
+          }
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/rewards/AutoCompoundingRewards.sol",
+      "file": "AutoCompoundingRewards.sol",
+      "reportId": "pr70-bancor-v3-0298af43-b222459",
+      "citation": {
+        "documentSha256": "0298af43d2a82dcde43dfb799f38d7b46bdb0091133cabf23101d262b4887cc4",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "AutoCompoundingRewards.sol",
+        "quoteSha256": "9e3aab15606153697b478dd074c5239d6bb89d85714f595b4c2c2706cbc1baf1"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-autocompoundingrewards-implementation-73ed6d"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b2224595afab14827ee065cb65a1444d61689fb3",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/rewards/AutoCompoundingRewards.sol",
+        "deployedSha256": "79233990e7ca0f1a7a1c0586c542462ce0d6e0d9864729b50c7ff2f87ce06150",
+        "reviewedSha256": "afcfd8e1ae61d1d6c3976e389e581ae770b869a96cf0af219896230d910c51c9",
+        "changedLines": 125,
+        "statements": {
+          "state": "differs",
+          "changed": 91
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Owned.sol",
+      "file": "Owned.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Owned.sol",
+        "quoteSha256": "278289000c2c517f40fe1aa37450c04981fad8c6ba38270616c0dca8fb4ac3ec"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancor-v3-pooltoken-deployment-class-256ed1"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Owned.sol",
+        "deployedSha256": "fc99f73b96c462934c88f579b9a84e860074679a944336e354eb4a0f41c56e58",
+        "reviewedSha256": "7c92bb053c845b0603bfec5fe7b5acfa51ce17d9d943f89ad1732457977d2511",
+        "changedLines": 8,
+        "statements": {
+          "state": "differs",
+          "changed": 6
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Owned.sol",
+      "file": "Owned.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Owned.sol",
+        "quoteSha256": "278289000c2c517f40fe1aa37450c04981fad8c6ba38270616c0dca8fb4ac3ec"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bnbnt-ab05cf"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Owned.sol",
+        "deployedSha256": "fc99f73b96c462934c88f579b9a84e860074679a944336e354eb4a0f41c56e58",
+        "reviewedSha256": "7c92bb053c845b0603bfec5fe7b5acfa51ce17d9d943f89ad1732457977d2511",
+        "changedLines": 8,
+        "statements": {
+          "state": "differs",
+          "changed": 6
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Owned.sol",
+      "file": "Owned.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Owned.sol",
+        "quoteSha256": "278289000c2c517f40fe1aa37450c04981fad8c6ba38270616c0dca8fb4ac3ec"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-pool-collection-de1b3c"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Owned.sol",
+        "deployedSha256": "fc99f73b96c462934c88f579b9a84e860074679a944336e354eb4a0f41c56e58",
+        "reviewedSha256": "7c92bb053c845b0603bfec5fe7b5acfa51ce17d9d943f89ad1732457977d2511",
+        "changedLines": 8,
+        "statements": {
+          "state": "differs",
+          "changed": 6
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/network/NetworkSettings.sol",
+      "file": "NetworkSettings.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "NetworkSettings.sol",
+        "quoteSha256": "afc883dd103bf6008fd49f6e6c0132197c4b6893c808706731f2e95655636e94"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-networksettings-implementation-51a6d0"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/network/NetworkSettings.sol",
+        "deployedSha256": "d1a647aeb45ec91f34d5c15dedc4540a02d9a96949c6034eacd84435dd619e7e",
+        "reviewedSha256": "1cc719d4600f7ed7c2e9cd527090f79633b25ede02126a7902423dcc50ea7527",
+        "changedLines": 336,
+        "statements": {
+          "state": "differs",
+          "changed": 166
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/network/BancorNetwork.sol",
+      "file": "BancorNetwork.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "BancorNetwork.sol",
+        "quoteSha256": "8d6c5e47b14a79a0846b374d0b66558248b8520a2eb6c7725cfa0c070830eb21"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancornetwork-implementation-2f1475"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/network/BancorNetwork.sol",
+        "deployedSha256": "71d75a29e63b20461b23ab509770b97e74bed5a070cec5a9fe854cf4bc91373a",
+        "reviewedSha256": "418e9cb9f8cd66f44e13c5ebcc4a8723a7cf3963a39679279b2615af0869488a",
+        "changedLines": 1182,
+        "statements": {
+          "state": "differs",
+          "changed": 535
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-autocompoundingrewards-036f8b"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancornetwork-eef417"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancornetworkinfo-8e303d"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancorportal-9f292c"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bntpool-02651e"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-externalilvault-fd3166"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-externalrewardsvault-2a2a2b"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-mastervault-649765"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-networksettings-83e181"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-pendingwithdrawals-857eb0"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-poolmigrator-97cec0"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-pooltokenfactory-9e9129"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+      "file": "TransparentUpgradeableProxyImmutable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "TransparentUpgradeableProxyImmutable.sol",
+        "quoteSha256": "223e0356f3a9d4575e69d47e761d4c98196688d4f9415cd8427be2954a5f17ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-standardrewards-b0b958"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/TransparentUpgradeableProxyImmutable.sol",
+        "deployedSha256": "f7a04fcb5ffc18d251b29d128847c09367847ce5beacc908855666c733519edc",
+        "reviewedSha256": "dbda6a56bd8e44d491dda5255672366a47ac034b5316965d3bc8b469f6752060",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/pools/BNTPool.sol",
+      "file": "BNTPool.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "BNTPool.sol",
+        "quoteSha256": "ae458d11262e5220699fd5d49353c60edfc77c81ca0d80ce81e6db0f079cf4c7"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bntpool-implementation-fb07a6"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/pools/BNTPool.sol",
+        "deployedSha256": "e383727f3651f59eb0027c41dd56c705a7f29540075be9763f2b863487de4fe8",
+        "reviewedSha256": "2d5065d0266bd71316573cf4fa5538dd4ad6a900e7020be76d3e196e290980f2",
+        "changedLines": 155,
+        "statements": {
+          "state": "differs",
+          "changed": 134
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/network/BancorNetworkInfo.sol",
+      "file": "BancorNetworkInfo.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "BancorNetworkInfo.sol",
+        "quoteSha256": "5666c255c63bcbeaee3f8e6e704f9de8ba8cf4f92eb4a31b72a772c46419798f"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancornetworkinfo-implementation-fd47c7"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/network/BancorNetworkInfo.sol",
+        "deployedSha256": "3216f59b914222905c87b469be6ab567f98c3d1782a1d8e5f28fe438dc95c6da",
+        "reviewedSha256": "35eec2db7af96e97f7e655a5ebbb2d3cce9b2e1ffb5585c63619260a37e27836",
+        "changedLines": 107,
+        "statements": {
+          "state": "differs",
+          "changed": 61
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/vaults/Vault.sol",
+      "file": "Vault.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Vault.sol",
+        "quoteSha256": "29126ad9d39a0c88f01c62de11a525f5a233a94112f6744a5bd95adbd956e7bc"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bntpool-implementation-fb07a6"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/vaults/Vault.sol",
+        "deployedSha256": "10d105f246beca227b30acc425d8abe3f2cd5eb9907d1af836deb674a7dbf127",
+        "reviewedSha256": "ceb38aa8d3a43a8a273ddc7fcea331ba60179fbe25686b2bafd1431ea0a48136",
+        "changedLines": 19,
+        "statements": {
+          "state": "differs",
+          "changed": 2
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/vaults/Vault.sol",
+      "file": "Vault.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Vault.sol",
+        "quoteSha256": "29126ad9d39a0c88f01c62de11a525f5a233a94112f6744a5bd95adbd956e7bc"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-externalilvault-implementation-ea4d66"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/vaults/Vault.sol",
+        "deployedSha256": "09d7ed7fabfa0ea11802ba27a0d3680fe4e5749bc365bccb9c8031c493a2b86e",
+        "reviewedSha256": "ceb38aa8d3a43a8a273ddc7fcea331ba60179fbe25686b2bafd1431ea0a48136",
+        "changedLines": 4,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/vaults/Vault.sol",
+      "file": "Vault.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Vault.sol",
+        "quoteSha256": "29126ad9d39a0c88f01c62de11a525f5a233a94112f6744a5bd95adbd956e7bc"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-externalrewardsvault-implementation-30cc28"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/vaults/Vault.sol",
+        "deployedSha256": "09d7ed7fabfa0ea11802ba27a0d3680fe4e5749bc365bccb9c8031c493a2b86e",
+        "reviewedSha256": "ceb38aa8d3a43a8a273ddc7fcea331ba60179fbe25686b2bafd1431ea0a48136",
+        "changedLines": 4,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/vaults/Vault.sol",
+      "file": "Vault.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Vault.sol",
+        "quoteSha256": "29126ad9d39a0c88f01c62de11a525f5a233a94112f6744a5bd95adbd956e7bc"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-mastervault-implementation-f3b685"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/vaults/Vault.sol",
+        "deployedSha256": "09d7ed7fabfa0ea11802ba27a0d3680fe4e5749bc365bccb9c8031c493a2b86e",
+        "reviewedSha256": "ceb38aa8d3a43a8a273ddc7fcea331ba60179fbe25686b2bafd1431ea0a48136",
+        "changedLines": 4,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/token/ERC20Burnable.sol",
+      "file": "ERC20Burnable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "ERC20Burnable.sol",
+        "quoteSha256": "6c03efb80edeee078eca40f39848eaa21046d7aa336549011ad378e9f6885d8e"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancor-v3-pooltoken-deployment-class-256ed1"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/token/ERC20Burnable.sol",
+        "deployedSha256": "79cd3ed0e5d2725de680766e0f1b08e98218622e0cabfc62fbe4fb4eb22c5850",
+        "reviewedSha256": "d5831994e87cf645dcfe938d9c9b2b9978be18f15d4c58dfa383f8540b652636",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/token/ERC20Burnable.sol",
+      "file": "ERC20Burnable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "ERC20Burnable.sol",
+        "quoteSha256": "6c03efb80edeee078eca40f39848eaa21046d7aa336549011ad378e9f6885d8e"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bnbnt-ab05cf"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/token/ERC20Burnable.sol",
+        "deployedSha256": "79cd3ed0e5d2725de680766e0f1b08e98218622e0cabfc62fbe4fb4eb22c5850",
+        "reviewedSha256": "d5831994e87cf645dcfe938d9c9b2b9978be18f15d4c58dfa383f8540b652636",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/network/PendingWithdrawals.sol",
+      "file": "PendingWithdrawals.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "PendingWithdrawals.sol",
+        "quoteSha256": "c247b5608620b19ac98e1e696b410ee25cfefb8849f171a16937df2d733b09b4"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-pendingwithdrawals-implementation-7f0506"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/network/PendingWithdrawals.sol",
+        "deployedSha256": "906f6347f3b526e1604faa87d270b0a2bbc5fc4a4a13e964cf7a1c16f0620b19",
+        "reviewedSha256": "d3852e99e256bd34d8b2266605615de98b7c1a266930c560690ac025ad794aba",
+        "changedLines": 67,
+        "statements": {
+          "state": "differs",
+          "changed": 40
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/pools/PoolCollection.sol",
+      "file": "PoolCollection.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "PoolCollection.sol",
+        "quoteSha256": "611af8ca4ec6753edf9d80ed14c3fb05b1ed1da1685eef977f7d39d62097ccc7"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-pool-collection-de1b3c"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/pools/PoolCollection.sol",
+        "deployedSha256": "0a3a4469ba3dbf08fa003e629b3bc6ec3c1de0aa41409dd966e1014671aa8672",
+        "reviewedSha256": "fadfd38790cfe84dabee21b7276ae124b35c4c1c1f94a2848fc1973ce19a79a5",
+        "changedLines": 1032,
+        "statements": {
+          "state": "differs",
+          "changed": 554
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/pools/PoolTokenFactory.sol",
+      "file": "PoolTokenFactory.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "PoolTokenFactory.sol",
+        "quoteSha256": "7a8e47ada7212547bfb163fc9c56b01a5fea1e4113298fa6e9a005ac6a3a1642"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-pooltokenfactory-implementation-ab4a0b"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/pools/PoolTokenFactory.sol",
+        "deployedSha256": "439bc102c83009437c78237cdcb5a18b3e8895b435e37d8d3b3233fe10d2f49d",
+        "reviewedSha256": "b084548a84647471fc28a041971307a8ef7dfe829c52ba6628499a1e0d9edd1a",
+        "changedLines": 6,
+        "statements": {
+          "state": "differs",
+          "changed": 2
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/pools/PoolToken.sol",
+      "file": "PoolToken.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "PoolToken.sol",
+        "quoteSha256": "e93066ee43676375fb150922e8f694a6b3fcd92fddda0d8861790b57d5d0fc6e"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancor-v3-pooltoken-deployment-class-256ed1"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/pools/PoolToken.sol",
+        "deployedSha256": "53bd3ff7c8e9a30c890bb647133618030cfc4b80d94f5029fbb32defbe903c0f",
+        "reviewedSha256": "5b03db37b31ff293ae0bf5da133f24c9589df3237aca7c65be04c8c8db1796f6",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/pools/PoolToken.sol",
+      "file": "PoolToken.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "PoolToken.sol",
+        "quoteSha256": "e93066ee43676375fb150922e8f694a6b3fcd92fddda0d8861790b57d5d0fc6e"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bnbnt-ab05cf"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/pools/PoolToken.sol",
+        "deployedSha256": "53bd3ff7c8e9a30c890bb647133618030cfc4b80d94f5029fbb32defbe903c0f",
+        "reviewedSha256": "5b03db37b31ff293ae0bf5da133f24c9589df3237aca7c65be04c8c8db1796f6",
+        "changedLines": 2,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/portal/BancorPortal.sol",
+      "file": "BancorPortal.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "BancorPortal.sol",
+        "quoteSha256": "1b7d62a94467d8159ae2388d9e60d1549da092cf0fe335677e069d0349e47bb6"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancorportal-implementation-e7e533"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/bancor-portal/BancorPortal.sol",
+        "deployedSha256": "6b56a4be1cc651b2dae83a55b400fbb9f22ba99c2f4b6ca9869342df0f86bcec",
+        "reviewedSha256": "fe65d52b7362b86b98137a0b48fc3381581b623d09a56decda38a84eacafbfc2",
+        "changedLines": 167,
+        "statements": {
+          "state": "differs",
+          "changed": 78
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/vaults/ExternalRewardsVault.sol",
+      "file": "ExternalRewardsVault.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "ExternalRewardsVault.sol",
+        "quoteSha256": "4cba6ede5eda0d0521e83f3870f5bfe2cc833fa478aaa1a07569590ab5fd42f3"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-externalilvault-implementation-ea4d66"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/vaults/ExternalRewardsVault.sol",
+        "deployedSha256": "de84f020ad25f9fcb0d1eec56073ea6ee1a26aca81e9ab9af695f090ffd8fd0e",
+        "reviewedSha256": "2c62f223d2b43c0fbfdabfd668941c67f8e40c1d8d4b553296cb99a82a1e990b",
+        "changedLines": 11,
+        "statements": {
+          "state": "differs",
+          "changed": 11
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/vaults/ExternalRewardsVault.sol",
+      "file": "ExternalRewardsVault.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "ExternalRewardsVault.sol",
+        "quoteSha256": "4cba6ede5eda0d0521e83f3870f5bfe2cc833fa478aaa1a07569590ab5fd42f3"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-externalrewardsvault-implementation-30cc28"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/vaults/ExternalRewardsVault.sol",
+        "deployedSha256": "de84f020ad25f9fcb0d1eec56073ea6ee1a26aca81e9ab9af695f090ffd8fd0e",
+        "reviewedSha256": "2c62f223d2b43c0fbfdabfd668941c67f8e40c1d8d4b553296cb99a82a1e990b",
+        "changedLines": 11,
+        "statements": {
+          "state": "differs",
+          "changed": 11
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/vaults/MasterVault.sol",
+      "file": "MasterVault.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "MasterVault.sol",
+        "quoteSha256": "c626c4cf4968f4b6a2e7ee215b518b4da152502da46e8cded8901e388693e8ba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-mastervault-implementation-f3b685"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/vaults/MasterVault.sol",
+        "deployedSha256": "3e55e1d1f533cf4be9e524eb4c5d8142220ef540ea0ceded63767eee92a7e54a",
+        "reviewedSha256": "2fb9b57216ce2c809a9aed493167bdce9916ae06050294d4044bf147b4cfb242",
+        "changedLines": 9,
+        "statements": {
+          "state": "differs",
+          "changed": 5
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/pools/PoolMigrator.sol",
+      "file": "PoolMigrator.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "PoolMigrator.sol",
+        "quoteSha256": "d59d11f42219ab3bdd4b7385572b50d51b0c97fe82ae55f6ec0110793e5aeede"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-poolmigrator-implementation-330ee7"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/pools/PoolMigrator.sol",
+        "deployedSha256": "d076909d19cb7d325e0e708235f4a1fdc8cee587bbf8867831868d67554304f1",
+        "reviewedSha256": "847491dd2ceeeb7f467cadecac7b0bc9e561c25d9e44d50dc48661e0c4e71d02",
+        "changedLines": 98,
+        "statements": {
+          "state": "differs",
+          "changed": 60
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/network/BancorV1Migration.sol",
+      "file": "BancorV1Migration.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Audit scope and named files",
+        "quote": "BancorV1Migration.sol",
+        "quoteSha256": "f5ca19d9919759f10d5c55e04310c4a08a62a637d8060e4e85b4ff33f379d1a2"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancorv1migration-d761d5"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/network/BancorV1Migration.sol",
+        "deployedSha256": "6d8325734fbd7a29040e280c5ef7f9da1c3579f4e4d0bc830ee59f24acc73ba2",
+        "reviewedSha256": "26e8411fa20f6e5e2cd5a7b503fc2e39c4f1475fd2e634c43c6e517c071fc793",
+        "changedLines": 14,
+        "statements": {
+          "state": "differs",
+          "changed": 13
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-autocompoundingrewards-implementation-73ed6d"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "8c8074fe43da5a096b40934197c0764d3ae07d3d6a41815ad742d783c0e31c64",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 42,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancornetwork-implementation-2f1475"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "f75293568d453510e650289463185a5fe90199569b12c5c00e7214ebdedb240e",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 40,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancornetworkinfo-implementation-fd47c7"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "a9337ccc0375b0419f0783f47a200921f7fb041af062b3b2f7acbc4f8663dd92",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 39,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bancorportal-implementation-e7e533"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "8c8074fe43da5a096b40934197c0764d3ae07d3d6a41815ad742d783c0e31c64",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 42,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-bntpool-implementation-fb07a6"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "8c8074fe43da5a096b40934197c0764d3ae07d3d6a41815ad742d783c0e31c64",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 42,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-externalilvault-implementation-ea4d66"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "a9337ccc0375b0419f0783f47a200921f7fb041af062b3b2f7acbc4f8663dd92",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 39,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-externalrewardsvault-implementation-30cc28"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "a9337ccc0375b0419f0783f47a200921f7fb041af062b3b2f7acbc4f8663dd92",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 39,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-mastervault-implementation-f3b685"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "a9337ccc0375b0419f0783f47a200921f7fb041af062b3b2f7acbc4f8663dd92",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 39,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-networksettings-implementation-51a6d0"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "f75293568d453510e650289463185a5fe90199569b12c5c00e7214ebdedb240e",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 40,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-pendingwithdrawals-implementation-7f0506"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "a9337ccc0375b0419f0783f47a200921f7fb041af062b3b2f7acbc4f8663dd92",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 39,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-poolmigrator-implementation-330ee7"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "8c8074fe43da5a096b40934197c0764d3ae07d3d6a41815ad742d783c0e31c64",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 42,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-pooltokenfactory-implementation-ab4a0b"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "a9337ccc0375b0419f0783f47a200921f7fb041af062b3b2f7acbc4f8663dd92",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 39,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "file": "Upgradeable.sol",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 5,
+        "locator": "page:5;section:Audit scope and named files",
+        "quote": "Upgradeable.sol",
+        "quoteSha256": "5a61141ff21d0ea606f11381ee649c94c7c07860194f074557442546d8f5ed25"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "bancor-v3-standardrewards-implementation-dfe331"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a58f36b10917fe93783a4660f7c10c7114e9b93a",
+        "repo": "bancorprotocol/contracts-v3",
+        "repoPath": "contracts/utility/Upgradeable.sol",
+        "deployedSha256": "8c8074fe43da5a096b40934197c0764d3ae07d3d6a41815ad742d783c0e31c64",
+        "reviewedSha256": "38731879857daf62be1a2167aa17f7963b86515952236484baf5a69fdb57b08f",
+        "changedLines": 42,
+        "statements": {
+          "state": "differs",
+          "changed": 15
+        }
+      }
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "@bancor/contracts-solidity/solidity/contracts/utility/Owned.sol",
+      "contractIds": [
+        "bancor-v3-bnt-bancorgovernance-ebfafc"
+      ],
+      "contracts": [
+        "Owned"
+      ],
+      "file": "@bancor/contracts-solidity/solidity/contracts/utility/Owned.sol:Owned",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Scope",
+        "quote": "The following contracts constitute the scope of the audit:",
+        "quoteSha256": "b7bbfac4f7a14e9c57eb7cf43eacf9f1f48f3faa27e85b325b81d29c8b75cde8"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "effect": "excluded",
+      "note": "Page 5 names the V3 contracts/utility/Owned.sol in the scope tree for bancorprotocol/contracts-v3 at a58f36b. The deployed file defines a legacy Bancor ownership base outside that repository and path."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "BancorGovernance.sol",
+      "contractIds": [
+        "bancor-v3-vbnt-bancorgovernance-892f48"
+      ],
+      "contracts": [
+        "Owned"
+      ],
+      "file": "BancorGovernance.sol:Owned",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Scope",
+        "quote": "The following contracts constitute the scope of the audit:",
+        "quoteSha256": "b7bbfac4f7a14e9c57eb7cf43eacf9f1f48f3faa27e85b325b81d29c8b75cde8"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "effect": "excluded",
+      "note": "Page 5 names the V3 contracts/utility/Owned.sol in the scope tree for bancorprotocol/contracts-v3 at a58f36b. The deployed file defines a legacy Bancor ownership base outside that repository and path."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "sourcePath": "DSToken.sol",
+      "contractIds": [
+        "bancor-v3-vbnt-48fb25"
+      ],
+      "contracts": [
+        "Owned"
+      ],
+      "file": "DSToken.sol:Owned",
+      "reportId": "pr70-bancor-v3-81537914-a58f36b",
+      "citation": {
+        "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+        "page": 4,
+        "locator": "page:4;section:Scope",
+        "quote": "The following contracts constitute the scope of the audit:",
+        "quoteSha256": "b7bbfac4f7a14e9c57eb7cf43eacf9f1f48f3faa27e85b325b81d29c8b75cde8"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "effect": "excluded",
+      "note": "Page 5 names the V3 contracts/utility/Owned.sol in the scope tree for bancorprotocol/contracts-v3 at a58f36b. The deployed file defines a legacy Bancor ownership base outside that repository and path."
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "0298af43d2a82dcde43dfb799f38d7b46bdb0091133cabf23101d262b4887cc4",
+      "sourcePath": "contracts/rewards/AutoCompoundingRewards.sol",
+      "contractIds": [
+        "bancor-v3-autocompoundingrewards-implementation-73ed6d"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Owned.sol",
+      "contractIds": [
+        "bancor-v3-bancor-v3-pooltoken-deployment-class-256ed1"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Owned.sol",
+      "contractIds": [
+        "bancor-v3-bnbnt-ab05cf"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Owned.sol",
+      "contractIds": [
+        "bancor-v3-pool-collection-de1b3c"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/network/NetworkSettings.sol",
+      "contractIds": [
+        "bancor-v3-networksettings-implementation-51a6d0"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/network/BancorNetwork.sol",
+      "contractIds": [
+        "bancor-v3-bancornetwork-implementation-2f1475"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/pools/BNTPool.sol",
+      "contractIds": [
+        "bancor-v3-bntpool-implementation-fb07a6"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/network/BancorNetworkInfo.sol",
+      "contractIds": [
+        "bancor-v3-bancornetworkinfo-implementation-fd47c7"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/vaults/Vault.sol",
+      "contractIds": [
+        "bancor-v3-bntpool-implementation-fb07a6"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/network/PendingWithdrawals.sol",
+      "contractIds": [
+        "bancor-v3-pendingwithdrawals-implementation-7f0506"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/pools/PoolCollection.sol",
+      "contractIds": [
+        "bancor-v3-pool-collection-de1b3c"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/pools/PoolTokenFactory.sol",
+      "contractIds": [
+        "bancor-v3-pooltokenfactory-implementation-ab4a0b"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/portal/BancorPortal.sol",
+      "contractIds": [
+        "bancor-v3-bancorportal-implementation-e7e533"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/vaults/ExternalRewardsVault.sol",
+      "contractIds": [
+        "bancor-v3-externalilvault-implementation-ea4d66"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/vaults/ExternalRewardsVault.sol",
+      "contractIds": [
+        "bancor-v3-externalrewardsvault-implementation-30cc28"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/vaults/MasterVault.sol",
+      "contractIds": [
+        "bancor-v3-mastervault-implementation-f3b685"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/pools/PoolMigrator.sol",
+      "contractIds": [
+        "bancor-v3-poolmigrator-implementation-330ee7"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/network/BancorV1Migration.sol",
+      "contractIds": [
+        "bancor-v3-bancorv1migration-d761d5"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-autocompoundingrewards-implementation-73ed6d"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-bancornetwork-implementation-2f1475"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-bancornetworkinfo-implementation-fd47c7"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-bancorportal-implementation-e7e533"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-bntpool-implementation-fb07a6"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-externalilvault-implementation-ea4d66"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-externalrewardsvault-implementation-30cc28"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-mastervault-implementation-f3b685"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-networksettings-implementation-51a6d0"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-pendingwithdrawals-implementation-7f0506"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-poolmigrator-implementation-330ee7"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-pooltokenfactory-implementation-ab4a0b"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    },
+    {
+      "protocolId": "bancor-v3",
+      "documentSha256": "815379140d21a83f8a34b63ae9e405c7ee1263626b35107407b0811026dc8dc7",
+      "sourcePath": "contracts/utility/Upgradeable.sol",
+      "contractIds": [
+        "bancor-v3-standardrewards-implementation-dfe331"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs from the source at the stated review revision."
+    }
+  ]
+}

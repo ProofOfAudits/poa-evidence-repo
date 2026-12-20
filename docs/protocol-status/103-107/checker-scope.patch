@@ -1,0 +1,80 @@
+--- a/docs/evidence/true-negatives-2026-12-03/tnlib.py
++++ b/docs/evidence/true-negatives-2026-12-03/tnlib.py
+@@ -715,10 +715,11 @@
+ # imported, because that module sets build_library_audits' round globals). TN.library_later_version applies to these only.
+ LATER_VERSION_PROTOCOLS = ("ssv", "obol", "uniswapv3", "uniswapv2", "liquidcollective", "meth", "m0", "cooler", "liquityv1", "stader", "nexusmutual", "compoundv2", "aavev2", "origin", "reserve", "defisaver", "mellow", "veda", "lagoon", "wbeth", "falcon", "re", "theo", "aavev4", "fxprotocol", "frankencoin", "inversefirm", "infinifi", "resolv")
+ # 2026-12-05 (nexusmutual): TN.protocol_later_version, the later-version rule for a protocol's own files, applies to these only.
++PR58_PROTOCOLS = {"tori-finance", "treehouse-teth", "anvil", "origin-arm", "strata-usde"}
+ PROTOCOL_LATER_VERSION_PROTOCOLS = ("nexusmutual", "mellow", "veda")
+
+ # OpenZeppelin 5.0 Phase 2 is the only phase that lists Proxy.sol for stake.link and CIAN.
+-LIBRARY_PHASE_PROTOCOLS = (*LATER_VERSION_PROTOCOLS, "stakedotlink-link", "saturn-usdat", "circle-gateway", "cian-yield-layer")
++LIBRARY_PHASE_PROTOCOLS = (*LATER_VERSION_PROTOCOLS, "stakedotlink-link", "saturn-usdat", "circle-gateway", "cian-yield-layer", *sorted(PR58_PROTOCOLS))
+
+
+ def audit_line(doc):
+@@ -828,7 +829,7 @@
+         baseline checker counts (owner decision of 2026-12-03 11:05). Cached per (path, content, document)."""
+         al = audit_line(doc)
+         sp = f.get("sourcePath") or ""
+-        if f.get("protocolId") not in LATER_VERSION_PROTOCOLS:
++        if f.get("protocolId") not in LATER_VERSION_PROTOCOLS and f.get("protocolId") not in PR58_PROTOCOLS:
+             return None
+         if al is None or library_of(sp) is None or al[0] not in LIBA.SCOPES:
+             return None
+@@ -1043,7 +1044,43 @@
+         return firsts, other
+
+     def source_checks(self, f, s):
+-        return self.checks(f, doc_of(s), [(s.get("codeMatch") or {}).get("repoPath")], [s.get("file")])
++        doc = doc_of(s)
++        checks = self.checks(f, doc, [(s.get("codeMatch") or {}).get("repoPath")], [s.get("file")])
++        return self.anvil_migrated_scope(f, doc, checks)
++
++    def anvil_migrated_scope(self, f, doc, checks):
++        """Use the exact repository migration documented by OpenZeppelin on its Anvil scope page."""
++        migration_doc = "883d66f9d7a1277875c385a846ad0bf1fc72073556ca769149c793dc4ca33ca5"
++        paths = {
++            "contracts/CollateralVault.sol",
++            "contracts/TimeBasedCollateralPool.sol",
++            "contracts/governance/AnvilGovernorDelegate.sol",
++            "contracts/governance/AnvilGovernorDelegator.sol",
++        }
++        if f.get("protocolId") != "anvil" or doc != migration_doc or f.get("sourcePath") not in paths:
++            return checks
++        original = "c6e940c12044c8994f778c978e34582449229df8"
++        migrated = "be6bd026831f0b0a83f5354b396426877b4c2371"
++        statement = (
++            "We have validated that the in-scope contracts as of commit c6e940c from the "
++            "AmperaFoundation/sol-contracts repository match exactly with the in-scope contracts "
++            "as of commit be6bd02 from the AcronymFoundation/anvil-contracts repository."
++        )
++        pages = self.ctx.docs.pages(doc) or []
++        if not pages or statement not in " ".join(pages[0].split()):
++            return checks
++        matched = next((
++            c for c in checks if c.get("repo") == "AcronymFoundation/anvil-contracts"
++            and c.get("commit") == migrated and c.get("path") == f["sourcePath"]
++            and c.get("state") in ("identical", "imports-only", "differs")
++        ), None)
++        if not matched:
++            return checks
++        return [c for c in checks if not (
++            c.get("repo") == "AmperaFoundation/sol-contracts"
++            and (c.get("commit") or c.get("ref") or "") == original
++            and c.get("state") in UNKNOWN
++        )]
+
+     def identity(self, f, c):
+         return same_identity(self.ctx.repos, f, self.deployed(f) or "", c)
+--- a/docs/evidence/true-negatives-2026-12-03/check_no_report.py
++++ b/docs/evidence/true-negatives-2026-12-03/check_no_report.py
+@@ -129,7 +129,7 @@
+             # The transpiled UUPS file is from a distinct repository. The release audits
+             # name the same basename in the canonical repository at canonical commits.
+             audit = tnlib.audit_line(doc)
+-            if f["protocolId"] in {"re", "theo", "circle-gateway"} and audit is not None:
++            if f["protocolId"] in ({"re", "theo", "circle-gateway"} | tnlib.PR58_PROTOCOLS) and audit is not None:
+                 source_repo, _ = tnlib.LIBA.lib_of(f["sourcePath"])
+                 reviewed_repo = tnlib.LIBA.AUDITS[audit[0]]["repo"]
+                 if source_repo == tnlib.LIBA.OZU and reviewed_repo == tnlib.LIBA.OZ:

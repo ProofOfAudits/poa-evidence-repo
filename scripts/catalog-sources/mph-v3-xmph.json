@@ -1,0 +1,38 @@
+{
+  "id": "mph-v3-xmph",
+  "name": "88mph V3 \u00b7 xMPH staking token",
+  "version": "Ethereum \u00b7 V3 staking token",
+  "deploymentSource": "https://github.com/88mphapp/88mph-contracts/tree/f4886f318d07e46e0f947d93354413711be1921c/deployments/mainnet",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-mph-v3-xmph-2026-12-20.json",
+  "reportSummary": "reports/mph-v3-xmph.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "xmph-proxy",
+      "address": "0x1702F18c1173b791900F81EbaE59B908Da8F689b",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "solc_0.7/proxy/OptimizedTransparentUpgradeableProxy.sol:OptimizedTransparentUpgradeableProxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "xmph-impl"
+    },
+    {
+      "key": "xmph-impl",
+      "address": "0x3C0b5C58B9E19B065aE73183A6Ea97AFB3a2EE50",
+      "role": "implementation",
+      "storage": "xmph-proxy",
+      "compilationTarget": "contracts/rewards/xMPH.sol:xMPH"
+    },
+    {
+      "key": "xmph-admin",
+      "address": "0x9cE2Eb5871ADF6444004C3182960A4f5dB908545",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "solc_0.7/openzeppelin/proxy/ProxyAdmin.sol:ProxyAdmin"
+    }
+  ],
+  "limitations": [
+    "The entry covers the registered xMPH proxy, its implementation and its registered proxy administrator. The pinned mph() read identifies the separately cataloged MPH token."
+  ]
+}
