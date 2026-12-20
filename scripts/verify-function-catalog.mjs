@@ -24,7 +24,7 @@ const manifest = await read('manifest.json');
 for (const [file, expected] of Object.entries(manifest.files)) assert.equal(digest(await readFile(path.join(dir, file))), expected, file);
 const index = await read('index.json');
 assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
-assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'aegis-yusd', 'alchemixv2', 'angletransmuter', 'anvil', 'aqua', 'arbitrum-bridge', 'avant-aveth', 'axelar-gas-service', 'balancer', 'balancerv3', 'bancor-v3', 'base-bridge', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'circle-xreserve', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'noon', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'resupply', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'yo-protocol', 'zerox-exchange-proxy']);
+assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'aegis-yusd', 'alchemixv2', 'angletransmuter', 'anvil', 'aqua', 'arbitrum-bridge', 'avant-aveth', 'axelar-gas-service', 'balancer', 'balancerv3', 'bancor-v3', 'base-bridge', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'circle-xreserve', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'kelp', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'nexusmutual', 'noon', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'pendle', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'resupply', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'shift-defi', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'yo-protocol', 'zerox-exchange-proxy']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
 // A protocol can opt into a newer block through a dedicated two-provider capture.
@@ -434,7 +434,22 @@ for (const protocol of index.protocols) {
     // A linked library's ABI can write contract-typed parameters by contract name, which ethers cannot parse: such an entry is
     // compared as written (build-function-catalog.mjs keeps that signature; its selector is keccak256 of it). Struct and enum
     // parameters are written by their type name, as solc does for library selectors (Reserve, 2026-12-05).
-    const sighash = (entry) => { try { return FunctionFragment.from(entry).format('sighash'); } catch (error) { if (contract.role !== 'linked library') throw error; return `${entry.name}(${entry.inputs.map((p) => (/^(struct|enum) /.test(p.internalType ?? '') ? p.internalType.replace(/^(struct|enum) /, '') : p.type)).join(',')})`; } };
+    const normalSighash = (entry) => FunctionFragment.from(entry).format('sighash');
+    const librarySighash = (entry) => `${entry.name}(${entry.inputs.map((parameter) =>
+      /^(struct|enum) /.test(parameter.internalType ?? '') ? parameter.internalType.replace(/^(struct|enum) /, '') : parameter.type
+    ).join(',')})`;
+    const regularSignatures = declared.filter((entry) => entry.type === 'function').map((entry) => {
+      try { return normalSighash(entry); } catch { return null; }
+    }).filter(Boolean);
+    // Distinct library struct types can have identical field layouts and therefore identical contract ABI signatures.
+    const useQualifiedLibraryTypes = contract.role === 'linked library' && new Set(regularSignatures).size !== regularSignatures.length;
+    const sighash = (entry) => {
+      if (useQualifiedLibraryTypes) return librarySighash(entry);
+      try { return normalSighash(entry); } catch (error) {
+        if (contract.role !== 'linked library') throw error;
+        return librarySighash(entry);
+      }
+    };
     for (const f of actual) assert.ok(declared.some((entry) => entry.type === 'function' ? sighash(entry) === f.signature : `${entry.type}()` === f.signature), `${f.signature}: not in preserved ABI`);
     for (const f of actual.filter((x) => x.selector)) assert.equal(f.selector, keccak256(Buffer.from(f.signature)).slice(0, 10), `${f.signature}: selector`);
     assert.equal(contract.functionCount, actual.length);
