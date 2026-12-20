@@ -1,41 +1,69 @@
 {
   "candidate": {
     "schemaVersion": "poa-evidence-candidate-v1",
-    "ingestionId": "pr75-yuzu-money-e276c2c1-",
+    "ingestionId": "pr75-ensuro-343fd523-bc7bfa8",
     "origin": {
-      "url": "https://raw.githubusercontent.com/pashov/audits/master/team/pdf/yuzu-money_2026-07-07.pdf",
-      "publisher": "Pashov Audit Group",
-      "fetchedAt": "2026-12-19T13:35:00Z",
-      "contentSha256": "e276c2c11dee414cb41db7049e007200bd5371121464b371a8ba6cb7d7a419fa",
+      "url": "https://raw.githubusercontent.com/ensuro/vaults/main/audits/2025-03-Quantstamp-Final-Audit-Report.pdf",
+      "publisher": "Quantstamp",
+      "fetchedAt": "2026-12-20T09:06:55Z",
+      "contentSha256": "343fd5230b6b41f5ec93dccdc806ef558717954776d23852f4ffc3863d74c34d",
       "etag": null,
-      "contentType": "text/html",
-      "discoveredVia": "https://raw.githubusercontent.com/pashov/audits/master/team/pdf/yuzu-money_2026-07-07.pdf"
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/ensuro/vaults/main/audits/2025-03-Quantstamp-Final-Audit-Report.pdf"
     },
     "report": {
-      "title": "Pashov Audit Group review, yuzu-money ",
-      "firmName": "Pashov Audit Group",
+      "title": "Quantstamp review, ensuro bc7bfa8",
+      "firmName": "Quantstamp",
       "publishedAt": null,
-      "reportUri": "https://raw.githubusercontent.com/pashov/audits/master/team/pdf/yuzu-money_2026-07-07.pdf"
+      "reportUri": "https://raw.githubusercontent.com/ensuro/vaults/main/audits/2025-03-Quantstamp-Final-Audit-Report.pdf"
     },
     "reviewedCode": {
-      "repositoryUrl": "https://github.com/Telos-Consilium/ouroboros-contracts",
-      "reviewedCommit": null,
+      "repositoryUrl": "https://github.com/ensuro/vaults",
+      "reviewedCommit": "bc7bfa872901f90d6e3e2034e5bb82e9b7918ad3",
       "recheckCommit": null,
       "chainId": null,
       "deploymentAddress": null
     },
     "claims": [
       {
+        "claimId": "reviewed-revision",
+        "kind": "reviewed_revision",
+        "target": "bc7bfa872901f90d6e3e2034e5bb82e9b7918ad3",
+        "statement": "The report identifies the reviewed revision.",
+        "sourceLocation": {
+          "documentSha256": "343fd5230b6b41f5ec93dccdc806ef558717954776d23852f4ffc3863d74c34d",
+          "page": 1,
+          "locator": "page:1;section:Reviewed revision",
+          "quote": "Source Code",
+          "quoteSha256": "bc47da663d101bfc1d4edcb3762f37fbe8fab3e931cfd460c69cb432b806d419"
+        },
+        "evidenceLevel": "ai_extracted"
+      },
+      {
         "claimId": "scope-1",
         "kind": "included_contract",
-        "target": "YuzuILPV3.sol",
+        "target": "AccessManagedProxy.sol",
         "statement": "The report names the defining file or includes its containing source tree.",
         "sourceLocation": {
-          "documentSha256": "e276c2c11dee414cb41db7049e007200bd5371121464b371a8ba6cb7d7a419fa",
-          "page": 4,
-          "locator": "page:4;section:Audit scope and named files",
-          "quote": "YuzuILPV3.sol",
-          "quoteSha256": "1321cf822eba7b371fc75df1e88102fa9ec33cc06d484cb51407f7dfdee9f202"
+          "documentSha256": "343fd5230b6b41f5ec93dccdc806ef558717954776d23852f4ffc3863d74c34d",
+          "page": 8,
+          "locator": "page:8;section:Audit scope and named files",
+          "quote": "contracts/AccessManagedProxy.sol",
+          "quoteSha256": "739eb9e1a3d1df8dacdce912142690bf22a2ff1230b24fcbcf3c6b43682fd203"
+        },
+        "evidenceLevel": "ai_extracted"
+      },
+      {
+        "claimId": "scope-2",
+        "kind": "included_contract",
+        "target": "AaveV3InvestStrategy.sol",
+        "statement": "The report names the defining file or includes its containing source tree.",
+        "sourceLocation": {
+          "documentSha256": "343fd5230b6b41f5ec93dccdc806ef558717954776d23852f4ffc3863d74c34d",
+          "page": 8,
+          "locator": "page:8;section:Audit scope and named files",
+          "quote": "contracts/AaveV3InvestStrategy.sol",
+          "quoteSha256": "a1a15341632eceaa0e63111f6c5fd187364d2b597cf87594fd58a9a4ef6eb52e"
         },
         "evidenceLevel": "ai_extracted"
       }
@@ -78,12 +106,6 @@
         "gate": "G6",
         "detail": "No authenticated firm signature accompanies this candidate.",
         "claimId": null
-      },
-      {
-        "code": "reviewed_commit_unresolved",
-        "gate": "G2",
-        "claimId": null,
-        "detail": "The report identifies an abbreviated reviewed revision. The full immutable reference remains unavailable."
       }
     ],
     "extraction": {
@@ -100,7 +122,7 @@
       "INVARIANT": "passed",
       "G0": "blocked",
       "G1": "passed",
-      "G2": "blocked",
+      "G2": "passed",
       "G3": "blocked",
       "G4": "blocked",
       "G5": "blocked",
@@ -137,12 +159,6 @@
         "gate": "G6",
         "detail": "No authenticated firm signature accompanies this candidate.",
         "claimId": null
-      },
-      {
-        "code": "reviewed_commit_unresolved",
-        "gate": "G2",
-        "claimId": null,
-        "detail": "The report identifies an abbreviated reviewed revision. The full immutable reference remains unavailable."
       }
     ],
     "validator": "poa-evidence-collector validate_candidate.py"
