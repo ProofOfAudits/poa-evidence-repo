@@ -27,3 +27,9 @@ The verified interfaces contain 541 callable entries across 26 distinct runtimes
 The Trail of Bits comparison covers 53 repository paths present at the reviewed revision and observed in the verified deployment source bundles. The comparison records raw file hashes for each observation. Function-level scope still needs to be bound and checked.
 
 [Trail of Bits source comparisons](../../../drafts/130-88mph-v3/Trail-of-Bits-source-comparisons.json)
+
+## Defining source and reviewed revision
+
+Each of the 541 callable entries has a defining file from the compiler AST. Against the Trail of Bits revision, 66 entries have identical normalized file contents, 267 have changed file contents, and 208 have defining paths absent from the reviewed checkout. These counts describe the comparison to this one report revision. The remaining report and dependency comparisons are pending before assigning Explorer statuses.
+
+[Callable source comparisons](../../../drafts/130-88mph-v3/Trail-of-Bits-callable-source-comparisons.json)
