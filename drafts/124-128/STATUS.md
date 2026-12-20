@@ -172,4 +172,15 @@ The Yuzu Marketplace build covers yzCash and yzSyrup. The CLever build covers th
 
 ## Verification
 
-The deployment catalog contains 115 source-backed contract records and 2020 callable entries. Audit-status verification is in progress.
+| Status check | Passed |
+| --- | ---: |
+| Audited, same code | 329 |
+| Audited earlier version, code changed | 717 |
+| Audit found, code not confirmed | 418 |
+| No report found yet | 556 |
+
+2,020 callable entries across 115 contract records. Zero unchecked. The address scan found no overlap in 24 main and pending-PR catalog snapshots.
+
+The website’s status export preserved all 120,178 prior callable rows. Both repository checks passed on the 130-build release. A separate Codex review approved the evidence.
+
+The KUMA comparison receipt records the public Code4rena revision for the files that also appear in the later ChainSecurity report. The latter reviewed source could not be retrieved, so those entries are marked code not confirmed.
