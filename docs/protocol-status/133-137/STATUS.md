@@ -14,14 +14,14 @@ This draft records deployment and reviewed-source evidence for five new Function
 
 The catalog verifier passed for 303 Axis V2 callable entries across 15 configured contracts and 191 Aera V2 entries across nine verified representatives. Axis includes application proxies and implementations, ProxyAdmins, its timelock and Safe governance. Both providers agree that the four ProxyAdmins have identical runtime and that the Axis timelock owns all four. Aera’s catalog includes 189 Solidity functions and two receive entries. It is a representative build and does not clear the unverified earlier factory or its eight unresolved child runtimes.
 
-The status checkers were run on the isolated Explorer export. There are 342 callable entries whose named audit reports provide scope while reviewed code is unavailable to the comparison. These runs are diagnostics for the two partial builds. The release still requires final bindings, evidence for unresolved deployments and all four passing checks across all five protocols.
+The status checkers were run on the isolated Explorer export. There are 342 callable entries whose named audit reports provide scope while reviewed code is unavailable to the comparison. Adding the Safe and OpenZeppelin report corpus flagged 82 provisional Axis rows. A separate scope-binding trial passed the same-code checker for the Axis governance Safe proxy fallback. These runs are diagnostics for the two partial builds. The release still requires final bindings, evidence for unresolved deployments and all four passing checks across all five protocols.
 
 Twyne’s pinned Health Stats Viewer has five callable definitions. The recovered September Solidity snapshot independently reproduces the full runtime outside compiler-declared immutables. The current CLI adds a getter absent from the pinned runtime. The two reproduced Euler oracle routers have the same defining-file paths as reviewed sources, with code differences at the tested audit revisions. The router comparison covers 26 callable rows. The shared Safe singleton has 30 compiler-resolved ABI function definitions.
 
 ## Evidence
 
 - [Axis and Aera V2 standalone catalog check and scope results](axis-aera-catalog-checkpoint.json) and [494 callable entries with source hashes and diagnostic groups](axis-aera-candidate-callables.csv)
-- [Axis ProxyAdmins and the shared Axis and Twyne Safe singleton](axis-twyne-governance-source.json)
+- [Axis ProxyAdmins and the shared Axis and Twyne Safe singleton](axis-twyne-governance-source.json) and [Axis Safe proxy scope trial](axis-safe-proxy-scope-trial.json)
 - [Twyne Health Stats Viewer source replay and Euler oracle report comparisons](twyne-health-and-oracle-scope.json)
 - [Next five merged catalog entries and status receipts](next-five-reconciliation.json)
 - [Pinned runtime and routing receipts](deployment-receipts.json)

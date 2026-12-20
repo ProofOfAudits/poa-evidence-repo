@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-11-22T00:00:00Z",
+  "reports": [
+    {
+      "id": "axis-ackee-safe-proxy-1-4-0",
+      "protocolId": "axis-v2",
+      "firm": "Ackee Blockchain",
+      "title": "Safe smart account 1.4.0 audit",
+      "dateLabel": "28 March 2023 \u00b7 report date (Safe 1.4.0)",
+      "url": "https://raw.githubusercontent.com/safe-global/safe-smart-account/247b8ce3bdbf204a120e77f5b369d137424ddc58/docs/Safe_Audit_Report_1_4_0.pdf",
+      "sha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+      "reviewedCommit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
+      "candidatePath": "/evidence/catalog/reports/safe-cd0b0b4e83bec8a3.json",
+      "gates": {
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "blocked",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "passed",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "reviewedVersion": "Safe 1.4.0, commit eb93dbb (scope: SafeL2.sol, proxies/SafeProxyFactory.sol, handler/CompatibilityFallbackHandler.sol, libraries/MultiSendCallOnly.sol, libraries/SignMessageLib.sol with all imports, recursively); fix review on cb4b2b1.",
+      "textExtractor": "pypdf 7.1.1 (quotes checked whitespace-collapsed against the cited page)"
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "contracts/proxies/SafeProxy.sol",
+      "file": "contracts/proxies/SafeProxy.sol",
+      "reportId": "axis-ackee-safe-proxy-1-4-0",
+      "citation": {
+        "documentSha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+        "locator": "page:23;section:L1",
+        "page": 23,
+        "quote": "Target: SafeProxy.sol",
+        "quoteSha256": "f5e7fb0cb3ad6c7bb0dfbc967637eac2293fb75b348485998c3159810286a2e3"
+      },
+      "pathBasis": "exact-path",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+        "repo": "safe-global/safe-smart-account",
+        "repoPath": "contracts/proxies/SafeProxy.sol",
+        "deployedSha256": "a32e2bb41a928cc17ac82a7240571e7ad8b8230555f711c13343584d8a4802bb",
+        "reviewedSha256": "a32e2bb41a928cc17ac82a7240571e7ad8b8230555f711c13343584d8a4802bb",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Findings L1 (p.23) and W4 (p.30) target SafeProxy.sol; SafeProxyFactory.sol imports it.",
+      "contractIds": [
+        "axis-governance-safe-proxy"
+      ]
+    }
+  ],
+  "creditRulings": [],
+  "checkerReceipt": {
+    "draftScopeFile": "axis-safe-proxy-scope-trial.json",
+    "functionId": "axis-governance-safe-proxy:fallback",
+    "checkedGroup": "same-code",
+    "totals": {
+      "PASS": 1
+    },
+    "note": "Separate isolated export with the Ackee binding loaded. This does not modify the baseline expanded no-report results."
+  }
+}

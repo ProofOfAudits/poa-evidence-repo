@@ -73,28 +73,60 @@
     },
     "check_no_report": {
       "totals": {
-        "PASS": 152
+        "PASS": 70,
+        "FAIL": 82
       },
       "protocols": {
         "aera-v2": {
           "PASS": 17
         },
         "axis-v2": {
-          "PASS": 135
+          "FAIL": 82,
+          "PASS": 53
         }
       },
       "documents": {
         "aera-v2": {
-          "held": 1,
-          "listed": 1
+          "held": 2,
+          "listed": 2
         },
         "axis-v2": {
-          "held": 1,
-          "listed": 1
+          "held": 6,
+          "listed": 6
         }
       },
-      "libraryDocuments": {},
-      "searchPass": "Primary reports only. The expanded corpus run is still pending; these diagnostic results cannot support release."
+      "libraryDocuments": {
+        "15249a5439c42a2e4805d742bbc462a61ddfe579c6dbf18abb4f543505f8e80b": {
+          "label": "OpenZeppelin | Contracts 2026-02-v5.6",
+          "library": "openzeppelin",
+          "held": true
+        },
+        "5a90a4fcb799576c20551a05f4706944270a1774ddb4ae7cbc2920aff81dcffb": {
+          "label": "OpenZeppelin | Contracts 2025-04-v5.3",
+          "library": "openzeppelin",
+          "held": true
+        },
+        "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e": {
+          "label": "OpenZeppelin | Contracts 2023-10-v5.0",
+          "library": "openzeppelin",
+          "held": true
+        },
+        "7bd915d77258f17a3d098eadf703294c8ee49955bc4f27d6cc3d1da5389c6289": {
+          "label": "OpenZeppelin | Contracts 2025-07-v5.4",
+          "library": "openzeppelin",
+          "held": true
+        }
+      },
+      "searchPass": "Expanded corpus including Safe and OpenZeppelin reports. Eighty-two provisional Axis rows failed because a held report names their defining file. That is a scope-assignment backlog, not a no-report result or confirmed same-code coverage."
     }
+  },
+  "axisSafeProxyTrial": {
+    "draftScopeFile": "axis-safe-proxy-scope-trial.json",
+    "functionId": "axis-governance-safe-proxy:fallback",
+    "checkedGroup": "same-code",
+    "totals": {
+      "PASS": 1
+    },
+    "note": "Separate isolated export with the Ackee binding loaded. This does not modify the baseline expanded no-report results."
   }
 }
