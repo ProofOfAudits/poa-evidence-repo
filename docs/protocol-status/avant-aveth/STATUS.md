@@ -1,0 +1,7 @@
+# Avant avETH Ethereum release
+
+The build covers the Ethereum avETH, savETH and MAX avETH contracts at block **26,392,435**. Its deployment inventory comes from the [official address registry](https://docs.avantprotocol.com/security/contract-addresses) and the [strategy address registry](https://docs.avantprotocol.com/yield-strategies-and-revenue/strategy-addresses). The ten EVM-format strategy addresses had no runtime on Ethereum at that block. The superseded Requests Manager V1 retains runtime and is included.
+
+The release contains 12 catalog code entries and 335 callable entries. The 12 code entries include the separately sourced implementations behind the MAX token and PriceStorage proxies, plus a verified reference contract for the three registered Ethereum CCIP pool instances. The reference is external to the Avant deployment list. Its metadata and executable runtime outside the compiler-declared immutable fields match all three members. The pinned evidence contains 44 agreed reads from Tenderly and MEV Blocker, including the direct runtime, proxy slots and listed pool instances.
+
+The scope supplement cites Cyfrin’s MAX review and the separate RequestsManagerV2 audit and formal verification. It records the assessed revisions separately from fixes. The documented OpenZeppelin version scopes are compared to the deployed library files. The four status check logs and independent release review accompany the pull request.
