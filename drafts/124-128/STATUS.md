@@ -138,6 +138,14 @@ Ethereum mainnet block 26,392,435. The batch was selected on December 20, 2026 a
 | 0x55bae6690d46ea94d7f05df7c80a85e322421fb6 | yieldVault | Included |
 | 0x7529abff0f8665a4e7fcd532d0f528090435d10e | trustedForwarder | Included |
 | 0x492e505ef2fd4ca30d60c9caa5becda56f074c6a | cooler | Included |
+| 0xd74a28274c4b1a116add9857fc0e8f5e8fac2497 | Yield vault strategy 1 | Included |
+| 0x707bd252464839678ff5f518df33da242a8d7ebd | Yield vault strategy 2 | Included |
+| 0x67968cb356ff14273e974373111ff01ff91530ff | Yield vault strategy 3 | Included |
+| 0xab7afa3e34d28bbce2c08471c5ef2e692bb8575b | Yield vault strategy 4 | Included |
+| 0xdd71d390fa6087d7ae3d2ae3ac9e5a6bc2e1e570 | Yield vault strategy 5 | Included |
+| 0x84bdaa06429f25085b2685ef7600cb4958961dd8 | Yield vault strategy 6 | Included |
+| 0xc841f20f00f99f0416b4a0d3914b6294e1ad1179 | Yield vault strategy 7 | Included |
+| 0x0db23d566fdd7c99a223c27ca66cd61117a50980 | Yield vault strategy 8 | Included |
 | 0x58bceb6fb94e45058e06f34c0be60e6f11a4b902 | PolicyPool | Included from a pinned route |
 | 0x6bf86ad735d7a4ee52c9c2a8d9e8a275e70f7895 | EToken | Included from a pinned route |
 | 0xa695f844dfaecd3eba2234d39cc0fb96c2880fb7 | EToken | Included from a pinned route |
@@ -164,4 +172,4 @@ The Yuzu Marketplace build covers yzCash and yzSyrup. The CLever build covers th
 
 ## Verification
 
-The deployment catalog contains 107 source-backed contract records and 1932 callable entries. Audit-status verification is in progress.
+The deployment catalog contains 115 source-backed contract records and 2020 callable entries. Audit-status verification is in progress.
