@@ -1,0 +1,74 @@
+{
+  "id": "yuzu-money",
+  "name": "Yuzu Money Marketplace Ethereum",
+  "version": "Ethereum mainnet at block 26,392,435",
+  "deploymentSource": "https://yuzu-money.gitbook.io/yuzu-money/yuzu-marketplace/key-addresses.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-yuzu-money-2026-12-20.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "yuzu-money-yzsyrup-c9854f",
+      "address": "0xc9854f2af89d4d26837004d1e154bd3c3c1009b1",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "yuzu-money-yzsyrup-implementation-577c20",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "yuzu-money-yzsyrup-admin-c3e56d",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "yuzu-money-yzcash-224e90",
+      "address": "0x224e90591a2d63fb66e677d0561ea4a6ad1f098d",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "yuzu-money-yzsyrup-implementation-577c20",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "yuzu-money-yzcash-admin-1af187",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "yuzu-money-yzsyrup-implementation-577c20",
+      "address": "0x577c202011dd122bcb0ad1bf4a71e01e9f999b68",
+      "role": "implementation",
+      "storage": "yuzu-money-yzsyrup-c9854f",
+      "compilationTarget": "src/YuzuILPV3.sol:YuzuILPV3",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    },
+    {
+      "key": "yuzu-money-yzsyrup-admin-c3e56d",
+      "address": "0xc3e56dcbacbaa9030c2da2988652a41b8defafe6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    },
+    {
+      "key": "yuzu-money-yzcash-admin-1af187",
+      "address": "0x1af1878e8d9e7263236529ecadacd345781538d0",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    }
+  ],
+  "limitations": [
+    "Draft deployment and audit evidence at Ethereum block 26,392,435."
+  ],
+  "notIncluded": []
+}
