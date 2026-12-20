@@ -40,3 +40,9 @@ The remaining draft candidates are Shift, IPOR Fusion, and Bedrock. Their catalo
 The public build submissions are complete. Sourcify verified six Shift contracts and two Bedrock Pectra proxies on Ethereum. The three strategy proxies, the Common library, the CCTPv2 bridge template and both Bedrock proxies have exact creation and runtime matches. The Shift Container Principal proxy has a creation and runtime match. [Sourcify verification records](sourcify-verification.json)
 
 Shift's deployment capture agreed across both providers for all 76 reads. The generated catalog contains 24 source-verified code entries and 450 callable entries, with six separately documented clone routes. Audit-status checks and release CI remain in progress.
+
+## IPOR public source verification
+
+Sourcify matched all 24 submitted Ethereum deployments to the public compiler inputs. Their registry runtime bytes agree with the existing paired block capture. The recorded ABIs expose 98 functions across these addresses. [IPOR verification receipts](ipor-public-fuse-verification.json)
+
+One clone route still needs qualifying source evidence for its linked library. Seventeen other addresses still need source or a documented scope boundary. The IPOR catalog-wide status checks remain open.
