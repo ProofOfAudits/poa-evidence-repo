@@ -2,7 +2,7 @@
 
 The official V3 registry contains 193 distinct Ethereum addresses. Two independent Ethereum RPC providers agreed on the runtime at each address at block 26,392,435. They also agreed on the implementation slots of all 137 registry proxies. Three observed proxy implementations lie outside the registry. Both providers agreed on their runtime as well.
 
-The 196 observed addresses represent 26 distinct runtimes. Sourcify exact matches cover 24 of those runtimes, representing 161 addresses. Each shared proxy still needs its implementation routes and callable interface cataloged. Two runtime groups lack exact source confirmation.
+The 196 observed addresses represent 26 distinct runtimes. Sourcify exact matches cover 24 runtimes. The remaining two are the canonical ERC-1167 clone runtime and the independently reproduced NFTWithSVG runtime. Thirty-three clones embed the same verified EMAOracle implementation. Both NFTWithSVG deployments match the published compiler input after linking the verified NFTDescriptor library at the compiler-declared offset.
 
 [Official deployment registry](https://github.com/88mphapp/88mph-contracts/tree/f4886f318d07e46e0f947d93354413711be1921c/deployments/mainnet) · [Pinned Ethereum observations](../../../drafts/130-88mph-v3/Ethereum-deployment-evidence.json)
 
@@ -20,9 +20,9 @@ Two providers agreed on the deployment-block implementation of the three proxies
 
 ## Callable interface inventory
 
-The matched source ABIs contain 517 callable entries across 24 distinct runtimes. All 137 proxies have a verified direct ABI. The observed implementations of 104 proxies also have verified ABIs. The remaining 33 proxy implementations share a runtime whose ABI still needs verification.
+The verified interfaces contain 541 callable entries across 26 distinct runtimes, including each current implementation. The inventory resolves all 170 proxy routes, including 137 EIP-1967 proxies and 33 ERC-1167 clones.
 
-[Verified callable interfaces](../../../drafts/130-88mph-v3/Verified-callable-interfaces.json)
+[Verified callable interfaces](../../../drafts/130-88mph-v3/Verified-callable-interfaces.json) · [ERC-1167 routes](../../../drafts/130-88mph-v3/EMAOracle-clone-routes.json) · [NFTWithSVG reproduction](../../../drafts/130-88mph-v3/NFTWithSVG-reproduction.json)
 
 The Trail of Bits comparison covers 53 repository paths present at the reviewed revision and observed in the verified deployment source bundles. The comparison records raw file hashes for each observation. Function-level scope still needs to be bound and checked.
 
