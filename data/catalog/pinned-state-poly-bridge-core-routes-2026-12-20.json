@@ -1,0 +1,98 @@
+{
+  "base": {
+    "file": "pinned-state.json",
+    "block": "0x192b773",
+    "blockHash": "0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053c4a68180b635415222a54"
+  },
+  "labels": [
+    {
+      "kind": "call",
+      "address": "0x250e76987d838a75310c34bf422ea9f1ac4cc906",
+      "method": "managerProxyContract"
+    },
+    {
+      "kind": "call",
+      "address": "0x5a51e2ebf8d136926b9ca7b59b60464e7c44d2eb",
+      "method": "getEthCrossChainManager"
+    },
+    {
+      "kind": "call",
+      "address": "0x14413419452aaf089762a0c5e95ed2a13bbc488c",
+      "method": "EthCrossChainDataAddress"
+    }
+  ],
+  "endpoint": "https://eth-pokt.nodies.app",
+  "crossCheckEndpoint": "https://mainnet.gateway.tenderly.co",
+  "request": [
+    {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x250e76987d838a75310c34bf422ea9f1ac4cc906",
+          "data": "0xd798f881"
+        },
+        "0x192b773"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x5a51e2ebf8d136926b9ca7b59b60464e7c44d2eb",
+          "data": "0x87939a7f"
+        },
+        "0x192b773"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "eth_call",
+      "params": [
+        {
+          "to": "0x14413419452aaf089762a0c5e95ed2a13bbc488c",
+          "data": "0x00ba1694"
+        },
+        "0x192b773"
+      ]
+    }
+  ],
+  "response": [
+    {
+      "jsonrpc": "2.0",
+      "id": 0,
+      "result": "0x0000000000000000000000005a51e2ebf8d136926b9ca7b59b60464e7c44d2eb"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": "0x00000000000000000000000014413419452aaf089762a0c5e95ed2a13bbc488c"
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": "0x000000000000000000000000cf2afe102057ba5c16f899271045a0a37fcb10f2"
+    }
+  ],
+  "crossCheckResponse": [
+    {
+      "id": 0,
+      "jsonrpc": "2.0",
+      "result": "0x0000000000000000000000005a51e2ebf8d136926b9ca7b59b60464e7c44d2eb"
+    },
+    {
+      "id": 1,
+      "jsonrpc": "2.0",
+      "result": "0x00000000000000000000000014413419452aaf089762a0c5e95ed2a13bbc488c"
+    },
+    {
+      "id": 2,
+      "jsonrpc": "2.0",
+      "result": "0x000000000000000000000000cf2afe102057ba5c16f899271045a0a37fcb10f2"
+    }
+  ]
+}
