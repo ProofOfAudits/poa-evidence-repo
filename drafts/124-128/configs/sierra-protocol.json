@@ -109,6 +109,16 @@
       "deploymentNote": "Resolved by the protocol factory getter at the pinned block on both providers."
     },
     {
+      "key": "sierra-protocol-poolregistry-5731d4",
+      "address": "0x5731d4d16b3618704be95893aa8bc79781b8a602",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Returned by the Sierra pool service configuration at the pinned block, with both providers agreeing.",
+      "proxyOf": "sierra-protocol-poolregistry-implementation-d3ce23",
+      "proxyKind": "eip1967"
+    },
+    {
       "key": "sierra-protocol-sierra-token-natively-issued-on-ethereu-185916",
       "address": "0x1859161792cee3a4937f504e288a548f5c8a61fb",
       "role": "direct contract",
@@ -147,10 +157,24 @@
       "storage": "sierra-protocol-resolved-serviceconfiguration-f60660",
       "compilationTarget": "contracts/LYTPoolServiceConfiguration.sol:LYTPoolServiceConfiguration",
       "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    },
+    {
+      "key": "sierra-protocol-poolregistry-implementation-d3ce23",
+      "address": "0xd3ce23c1cc1ae288496baf1a276a9b8640206fdd",
+      "role": "implementation",
+      "storage": "sierra-protocol-poolregistry-5731d4",
+      "compilationTarget": "contracts/LYTPoolRegistry.sol:LYTPoolRegistry",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
     }
   ],
   "limitations": [
     "Draft deployment and audit evidence at Ethereum block 26,392,435."
   ],
-  "notIncluded": []
+  "notIncluded": [
+    {
+      "name": "sanctionsRegistry",
+      "address": "0x574ad490fe8087b580db227a8ca7efb7c19dc8c4",
+      "reason": "External RedStone sanctions registry. The verified implementation imports the RedStone registry, and Sierra consults it as a shared external service."
+    }
+  ]
 }

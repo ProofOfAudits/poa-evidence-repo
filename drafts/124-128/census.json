@@ -81,6 +81,19 @@
         "address": "0x0bf2f23deaac37a5350c5e8e17445f77c6097989",
         "registry": "https://docs.sierra.money/building-with-sierra/blockchain-addresses.md",
         "dependencyNote": "Resolved by the protocol factory getter at the pinned block on both providers."
+      },
+      {
+        "name": "PoolRegistry",
+        "address": "0x5731d4d16b3618704be95893aa8bc79781b8a602",
+        "registry": "https://docs.sierra.money/building-with-sierra/blockchain-addresses.md",
+        "dependencyNote": "Returned by the Sierra pool service configuration at the pinned block, with both providers agreeing."
+      },
+      {
+        "name": "sanctionsRegistry",
+        "address": "0x574ad490fe8087b580db227a8ca7efb7c19dc8c4",
+        "registry": "https://docs.sierra.money/building-with-sierra/blockchain-addresses.md",
+        "dependencyNote": "Returned by the Sierra pool service configuration at the pinned block, with both providers agreeing.",
+        "exclusion": "External RedStone sanctions registry. The verified implementation imports the RedStone registry, and Sierra consults it as a shared external service."
       }
     ],
     "ensuro": [
@@ -184,6 +197,30 @@
         "address": "0x367a03acd2f4df96871b891c0bad32b9f2f3a9d4",
         "registry": "https://docs.ensuro.co/protocol/deployments/",
         "dependencyNote": "Both providers returned this address from ACCESS_MANAGER() at 0x09edb5935861b28bbd19bc1335770250f050611e at the pinned block."
+      },
+      {
+        "name": "underwriter",
+        "address": "0xb259d0267cdf1852714f6a3037551fd577170cf0",
+        "registry": "https://docs.ensuro.co/protocol/deployments/",
+        "dependencyNote": "Returned by an Ensuro deployment getter at the pinned block, with both providers agreeing."
+      },
+      {
+        "name": "yieldVault",
+        "address": "0x55bae6690d46ea94d7f05df7c80a85e322421fb6",
+        "registry": "https://docs.ensuro.co/protocol/deployments/",
+        "dependencyNote": "Returned by an Ensuro deployment getter at the pinned block, with both providers agreeing."
+      },
+      {
+        "name": "trustedForwarder",
+        "address": "0x7529abff0f8665a4e7fcd532d0f528090435d10e",
+        "registry": "https://docs.ensuro.co/protocol/deployments/",
+        "dependencyNote": "Returned by an Ensuro deployment getter at the pinned block, with both providers agreeing."
+      },
+      {
+        "name": "cooler",
+        "address": "0x492e505ef2fd4ca30d60c9caa5becda56f074c6a",
+        "registry": "https://docs.ensuro.co/protocol/deployments/",
+        "dependencyNote": "Returned by an Ensuro deployment getter at the pinned block, with both providers agreeing."
       }
     ],
     "kuma-protocol": [
@@ -5140,6 +5177,411 @@
         "target": "contracts/controllers/LYTPoolController.sol:LYTPoolController",
         "language": "Solidity",
         "abiEntries": 104,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x5731d4d16b3618704be95893aa8bc79781b8a602": {
+      "address": "0x5731d4d16b3618704be95893aa8bc79781b8a602",
+      "providerAgreement": true,
+      "runtimeBytes": 170,
+      "runtimeSha256": "fab54c87b5b7f2a3ca5be20bb6fd348289445190eaf2f2368a85f94900f1a9ca",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": "0xd3ce23c1cc1ae288496baf1a276a9b8640206fdd"
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x5731d4d16b3618704be95893aa8bc79781b8a602?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+        "language": "Solidity",
+        "abiEntries": 7,
+        "proxyResolution": {
+          "isProxy": true,
+          "proxyType": "EIP1967Proxy",
+          "implementations": [
+            {
+              "address": "0xD3cE23C1cC1ae288496Baf1a276A9B8640206fdd",
+              "name": "LYTPoolRegistry"
+            }
+          ]
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x574ad490fe8087b580db227a8ca7efb7c19dc8c4": {
+      "address": "0x574ad490fe8087b580db227a8ca7efb7c19dc8c4",
+      "providerAgreement": true,
+      "runtimeBytes": 2227,
+      "runtimeSha256": "e518057ee9772b6d5ad104f0c0cbae96d42e5543dcaaff3b39257089ab5fe699",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": "0x0e89f02febddf91dd0e61be9b0fb4a5b55a914d5"
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": "0x8223a6271d1e0bda019ee55d545d7b86eff1f573"
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x574ad490fe8087b580db227a8ca7efb7c19dc8c4?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+        "language": "Solidity",
+        "abiEntries": 6,
+        "proxyResolution": {
+          "isProxy": true,
+          "proxyType": "EIP1967Proxy",
+          "implementations": [
+            {
+              "address": "0x0E89F02feBDDF91dd0E61Be9b0fB4a5b55A914D5",
+              "name": "SanctionsRegistryV1"
+            }
+          ]
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x0e89f02febddf91dd0e61be9b0fb4a5b55a914d5": {
+      "address": "0x0e89f02febddf91dd0e61be9b0fb4a5b55a914d5",
+      "providerAgreement": true,
+      "runtimeBytes": 2797,
+      "runtimeSha256": "3fc03c183185334c2fb6752456af960297598a37647cbbdbb1f3cd916a906c63",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x0e89f02febddf91dd0e61be9b0fb4a5b55a914d5?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "contracts/ethereumSanctionsRegistry/SanctionsRegistryV1.sol:SanctionsRegistryV1",
+        "language": "Solidity",
+        "abiEntries": 12,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x8223a6271d1e0bda019ee55d545d7b86eff1f573": {
+      "address": "0x8223a6271d1e0bda019ee55d545d7b86eff1f573",
+      "providerAgreement": true,
+      "runtimeBytes": 1690,
+      "runtimeSha256": "9056e14dd0cc3fa15dea689833c0a9581c2fcbc6b829cffe1b07a8977575e01f",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x8223a6271d1e0bda019ee55d545d7b86eff1f573?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+        "language": "Solidity",
+        "abiEntries": 9,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0xd3ce23c1cc1ae288496baf1a276a9b8640206fdd": {
+      "address": "0xd3ce23c1cc1ae288496baf1a276a9b8640206fdd",
+      "providerAgreement": true,
+      "runtimeBytes": 3865,
+      "runtimeSha256": "13b164896fa4860516b7fc81277e8a49a43f0c65c003d4a788346652f59592de",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0xd3ce23c1cc1ae288496baf1a276a9b8640206fdd?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "contracts/LYTPoolRegistry.sol:LYTPoolRegistry",
+        "language": "Solidity",
+        "abiEntries": 25,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x492e505ef2fd4ca30d60c9caa5becda56f074c6a": {
+      "address": "0x492e505ef2fd4ca30d60c9caa5becda56f074c6a",
+      "providerAgreement": true,
+      "runtimeBytes": 1158,
+      "runtimeSha256": "58e6629858d3890d832ab446afae9e67514bed5e692ff362c05760d871954378",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": "0x9ec1c481e77fe05aa3e55bee3ea21242a18e255b"
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x492e505ef2fd4ca30d60c9caa5becda56f074c6a?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "contracts/AccessManagedProxy.sol:AccessManagedProxy",
+        "language": "Solidity",
+        "abiEntries": 14,
+        "proxyResolution": {
+          "isProxy": true,
+          "proxyType": "EIP1967Proxy",
+          "implementations": [
+            {
+              "address": "0x9Ec1C481e77FE05aA3E55bee3eA21242A18E255B",
+              "name": "Cooler"
+            }
+          ]
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x55bae6690d46ea94d7f05df7c80a85e322421fb6": {
+      "address": "0x55bae6690d46ea94d7f05df7c80a85e322421fb6",
+      "providerAgreement": true,
+      "runtimeBytes": 1158,
+      "runtimeSha256": "58e6629858d3890d832ab446afae9e67514bed5e692ff362c05760d871954378",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": "0x167107ec321f723c5a412968e19731cfcd16b823"
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x55bae6690d46ea94d7f05df7c80a85e322421fb6?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "contracts/AccessManagedProxy.sol:AccessManagedProxy",
+        "language": "Solidity",
+        "abiEntries": 14,
+        "proxyResolution": {
+          "isProxy": true,
+          "proxyType": "EIP1967Proxy",
+          "implementations": [
+            {
+              "address": "0x167107Ec321f723c5A412968E19731cfcd16B823",
+              "name": "OutflowLimitedAMMSV"
+            }
+          ]
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x7529abff0f8665a4e7fcd532d0f528090435d10e": {
+      "address": "0x7529abff0f8665a4e7fcd532d0f528090435d10e",
+      "providerAgreement": true,
+      "runtimeBytes": 4833,
+      "runtimeSha256": "9f38b052bdd24bdb64262c50b8248ea43b57cab26773cd02759ed5039572644f",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x7529abff0f8665a4e7fcd532d0f528090435d10e?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "contracts/UnifiedForwarderAccount.sol:UnifiedForwarderAccount",
+        "language": "Solidity",
+        "abiEntries": 27,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0xb259d0267cdf1852714f6a3037551fd577170cf0": {
+      "address": "0xb259d0267cdf1852714f6a3037551fd577170cf0",
+      "providerAgreement": true,
+      "runtimeBytes": 4371,
+      "runtimeSha256": "58ae3cf5f716a14fb3816093972b0b88734c8bc00a0692374d82b53568c42f59",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0xb259d0267cdf1852714f6a3037551fd577170cf0?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "contracts/underwriters/FullSignedUW.sol:FullSignedUW",
+        "language": "Solidity",
+        "abiEntries": 9,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x167107ec321f723c5a412968e19731cfcd16b823": {
+      "address": "0x167107ec321f723c5a412968e19731cfcd16b823",
+      "providerAgreement": true,
+      "runtimeBytes": 20494,
+      "runtimeSha256": "6bc24f4ce6a69549da9746550bbb5389ebb367415ef3c14049fe43c01cc497d4",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x167107ec321f723c5a412968e19731cfcd16b823?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "contracts/OutflowLimitedAMMSV.sol:OutflowLimitedAMMSV",
+        "language": "Solidity",
+        "abiEntries": 108,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x9ec1c481e77fe05aa3e55bee3ea21242a18e255b": {
+      "address": "0x9ec1c481e77fe05aa3e55bee3ea21242a18e255b",
+      "providerAgreement": true,
+      "runtimeBytes": 10898,
+      "runtimeSha256": "34ff6df89e1599db9c1fa1118eb3ceba4fb92ec759e21e9710411ca419ad7a31",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x9ec1c481e77fe05aa3e55bee3ea21242a18e255b?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "contracts/Cooler.sol:Cooler",
+        "language": "Solidity",
+        "abiEntries": 62,
         "proxyResolution": {
           "isProxy": false,
           "proxyType": null,
