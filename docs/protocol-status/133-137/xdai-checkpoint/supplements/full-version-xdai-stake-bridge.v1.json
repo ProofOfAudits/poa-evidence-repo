@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-12-20T00:00:00Z",
+  "reports": [
+    {
+      "protocolId": "xdai-stake-bridge",
+      "firm": "Gnosis Ltd",
+      "title": "xDAIBridge - USDS upgrade review",
+      "dateLabel": "2025-09-16",
+      "id": "xdai-gnosis-usds-reviewed-core",
+      "url": "https://raw.githubusercontent.com/gnosischain/tokenbridge-contracts/xdaibridge/docs/audits/xdai-bridge-usds-upgrade-gnosis-final.pdf",
+      "sha256": "fa80ac9de1c644ae038d54bbaa0c9589b3106b85fc262e2c06a55da7a7010f2a",
+      "reviewedCommit": "f53666fd4f832b1dde479b701d39eddc10b6877c",
+      "candidatePath": "/evidence/catalog/reports/gnosis-xdai-usds-2025-09-16.json",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "passed",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "passed",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "citedCommits": [
+        {
+          "sha": "f53666fd4f832b1dde479b701d39eddc10b6877c",
+          "repo": "gnosischain/tokenbridge-contracts",
+          "citation": {
+            "documentSha256": "fa80ac9de1c644ae038d54bbaa0c9589b3106b85fc262e2c06a55da7a7010f2a",
+            "locator": "page:3;section:Scope",
+            "page": 3,
+            "quote": "The scope includes contracts modified by PR gnosischain/tokenbridge-contracts/pull /7 the last commit reviewed of the PR being 0xf53666f.",
+            "quoteSha256": "4dec6cb060099e1622bbb6d6c3b698dbbeabc7941f2eb7adde1750c8bd8577fe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "xdai-gnosis-usds-original",
+      "protocolId": "xdai-stake-bridge",
+      "firm": "Gnosis Ltd",
+      "title": "xDAIBridge - USDS upgrade",
+      "url": "https://raw.githubusercontent.com/gnosischain/tokenbridge-contracts/xdaibridge/docs/audits/xdai-bridge-usds-upgrade-gnosis.pdf",
+      "sha256": "48ee77792863f23e1a456cba3d7db53202e3848f9e3aeeaf410244a08a5d1524",
+      "reviewedCommit": "8af7fb22134999ce67ad004b13577a5011ee586b",
+      "dateLabel": "2025-04-08",
+      "gates": {
+        "SCHEMA": "passed",
+        "INVARIANT": "passed",
+        "G0": "passed",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "passed",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "citedCommits": [
+        {
+          "repo": "gnosischain/tokenbridge-contracts",
+          "sha": "8af7fb22134999ce67ad004b13577a5011ee586b",
+          "citation": {
+            "documentSha256": "48ee77792863f23e1a456cba3d7db53202e3848f9e3aeeaf410244a08a5d1524",
+            "page": 3,
+            "locator": "page:3;section:Scope",
+            "quote": "The PR was later reviewed as of commit 0x8af7fb2.",
+            "quoteSha256": "9c3db595dffbb1ed2db8dd80623d1709de4ee2d3e5c830009566dae94d47b95a"
+          }
+        }
+      ],
+      "candidatePath": "/evidence/supplements/candidates/xdai-gnosis-usds-original.json"
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "xdai-stake-bridge",
+      "sourcePath": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol",
+      "file": "XDaiForeignBridge.sol",
+      "reportId": "xdai-gnosis-usds-reviewed-core",
+      "citation": {
+        "documentSha256": "fa80ac9de1c644ae038d54bbaa0c9589b3106b85fc262e2c06a55da7a7010f2a",
+        "page": 3,
+        "locator": "page:3;section:Context",
+        "quote": "XDaiForeignBridge as the new bridge implementation contract",
+        "quoteSha256": "179c111796a63622be6839fb8b43311e40564c1ce6b472a59b808f00ce2f0f23"
+      },
+      "pathBasis": "exact-path",
+      "basis": "contract-named",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "f53666fd4f832b1dde479b701d39eddc10b6877c",
+        "repo": "gnosischain/tokenbridge-contracts",
+        "repoPath": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol",
+        "deployedSha256": "90a898f0149e3dd21d795d4f7f7374b6eccabd2fe217cfd4e52293feb22351aa",
+        "reviewedSha256": "90a898f0149e3dd21d795d4f7f7374b6eccabd2fe217cfd4e52293feb22351aa",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "contractIds": [
+        "xdai-foreign-implementation"
+      ]
+    },
+    {
+      "protocolId": "xdai-stake-bridge",
+      "sourcePath": "contracts/upgradeable_contracts/erc20_to_native/BridgeRouter.sol",
+      "file": "BridgeRouter.sol",
+      "reportId": "xdai-gnosis-usds-reviewed-core",
+      "citation": {
+        "documentSha256": "fa80ac9de1c644ae038d54bbaa0c9589b3106b85fc262e2c06a55da7a7010f2a",
+        "page": 3,
+        "locator": "page:3;section:Context",
+        "quote": "BridgeRouter as a new bridge router implementation contract",
+        "quoteSha256": "040a012f0eecde018c76c3bcdbd6aca57a492b2b8e61174943e1b6a7189f6c31"
+      },
+      "pathBasis": "exact-path",
+      "basis": "contract-named",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "f53666fd4f832b1dde479b701d39eddc10b6877c",
+        "repo": "gnosischain/tokenbridge-contracts",
+        "repoPath": "contracts/upgradeable_contracts/erc20_to_native/BridgeRouter.sol",
+        "deployedSha256": "44c564755893bc7f6074e4ec5e09e7ef433ab349a4f727355a071f1bcf016f99",
+        "reviewedSha256": "44c564755893bc7f6074e4ec5e09e7ef433ab349a4f727355a071f1bcf016f99",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "contractIds": [
+        "xdai-router-implementation"
+      ]
+    },
+    {
+      "protocolId": "xdai-stake-bridge",
+      "sourcePath": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol",
+      "file": "XDaiForeignBridge.sol",
+      "reportId": "xdai-gnosis-usds-original",
+      "citation": {
+        "documentSha256": "48ee77792863f23e1a456cba3d7db53202e3848f9e3aeeaf410244a08a5d1524",
+        "page": 3,
+        "locator": "page:3;section:Context",
+        "quote": "XDaiForeignBridge as the new bridge implementation contract",
+        "quoteSha256": "179c111796a63622be6839fb8b43311e40564c1ce6b472a59b808f00ce2f0f23"
+      },
+      "pathBasis": "exact-path",
+      "basis": "contract-named",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "8af7fb22134999ce67ad004b13577a5011ee586b",
+        "repo": "gnosischain/tokenbridge-contracts",
+        "repoPath": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol",
+        "deployedSha256": "47a04823e707465b2a8f5bdbc0cecd7740e1c6698aa28c2d9b252fc5b5d51f1b",
+        "reviewedSha256": "47a04823e707465b2a8f5bdbc0cecd7740e1c6698aa28c2d9b252fc5b5d51f1b",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "contractIds": [
+        "xdai-foreign-registry-implementation"
+      ]
+    },
+    {
+      "protocolId": "xdai-stake-bridge",
+      "sourcePath": "contracts/upgradeable_contracts/erc20_to_native/BridgeRouter.sol",
+      "file": "BridgeRouter.sol",
+      "reportId": "xdai-gnosis-usds-original",
+      "citation": {
+        "documentSha256": "48ee77792863f23e1a456cba3d7db53202e3848f9e3aeeaf410244a08a5d1524",
+        "page": 3,
+        "locator": "page:3;section:Context",
+        "quote": "BridgeRouter as a bridge router implementation contract",
+        "quoteSha256": "f2999c55d948e8009e7ee18e2c06228a4d6fbde91f3a551fc79f2adf3449e740"
+      },
+      "pathBasis": "exact-path",
+      "basis": "contract-named",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "8af7fb22134999ce67ad004b13577a5011ee586b",
+        "repo": "gnosischain/tokenbridge-contracts",
+        "repoPath": "contracts/upgradeable_contracts/erc20_to_native/BridgeRouter.sol",
+        "deployedSha256": "27aab9876ca09b84957f7db0c9fa816c7d8cf7024327281585fafcd2bc0957d5",
+        "reviewedSha256": "27aab9876ca09b84957f7db0c9fa816c7d8cf7024327281585fafcd2bc0957d5",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "contractIds": [
+        "xdai-router-registry-implementation"
+      ]
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "xdai-stake-bridge",
+      "documentSha256": "fa80ac9de1c644ae038d54bbaa0c9589b3106b85fc262e2c06a55da7a7010f2a",
+      "sourcePath": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol",
+      "contractIds": [
+        "xdai-foreign-implementation"
+      ],
+      "ruling": "compared",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "f53666fd4f832b1dde479b701d39eddc10b6877c",
+        "repo": "gnosischain/tokenbridge-contracts",
+        "repoPath": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol",
+        "deployedSha256": "90a898f0149e3dd21d795d4f7f7374b6eccabd2fe217cfd4e52293feb22351aa",
+        "reviewedSha256": "90a898f0149e3dd21d795d4f7f7374b6eccabd2fe217cfd4e52293feb22351aa",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Page 3 names the implementation and defines the scope as PR #7 changes. The defining file is identical at the cited reviewed commit."
+    },
+    {
+      "protocolId": "xdai-stake-bridge",
+      "documentSha256": "fa80ac9de1c644ae038d54bbaa0c9589b3106b85fc262e2c06a55da7a7010f2a",
+      "sourcePath": "contracts/upgradeable_contracts/erc20_to_native/BridgeRouter.sol",
+      "contractIds": [
+        "xdai-router-implementation"
+      ],
+      "ruling": "compared",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "f53666fd4f832b1dde479b701d39eddc10b6877c",
+        "repo": "gnosischain/tokenbridge-contracts",
+        "repoPath": "contracts/upgradeable_contracts/erc20_to_native/BridgeRouter.sol",
+        "deployedSha256": "44c564755893bc7f6074e4ec5e09e7ef433ab349a4f727355a071f1bcf016f99",
+        "reviewedSha256": "44c564755893bc7f6074e4ec5e09e7ef433ab349a4f727355a071f1bcf016f99",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Page 3 names the implementation and defines the scope as PR #7 changes. The defining file is identical at the cited reviewed commit."
+    }
+  ]
+}
