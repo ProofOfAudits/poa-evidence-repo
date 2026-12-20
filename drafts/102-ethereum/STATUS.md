@@ -101,3 +101,7 @@ Local manifest and catalog verification passed on the branch based on 9d4269a. N
 The full website export grew from 104,184 to 104,305 rows. All prior rows matched after canonical comparison. The 121 additions matched the isolated export. Address and signature checks against the candidate builds in PRs #46, #47, #55, #56 and #58 found no overlaps. Reconcile the catalog positions with #55 and #58 before activation. This batch contains three builds under one draft number.
 
 The standard commit-role classifier marks the new report commits ambiguous. The original checks block all 78 matching or earlier-version results. A separate local test with [proposed roles](proposed-roles.json) passed 33 matching, 45 earlier-version and 21 no-report entries. That test flags the remaining 22 Nomad entries because a commit comparison is possible despite the appendix discrepancy. The proposals have not been adopted. This draft needs independent review, reconciliation of those hashes, review of missing deployment evidence and a fresh comparison after rebase. Resolve positions against earlier pending catalog PRs before any activation.
+
+## December callable inventories
+
+See the [Panoptic V2 and Gala Bridge callable inventories](december-callables/README.md) for the 639 checked functions, routed deployments and release gaps.

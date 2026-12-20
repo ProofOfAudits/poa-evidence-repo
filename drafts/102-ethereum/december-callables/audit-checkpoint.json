@@ -3,11 +3,39 @@
     "gala-bridge-not_confirmed": "total        PASS     0  FAIL    0  UNAVAILABLE    0",
     "gala-bridge-no_report": "total        PASS    39  FAIL    0  UNAVAILABLE    0",
     "gala-bridge-code_changed": "total        PASS     0  FAIL    0  UNAVAILABLE    0",
-    "panoptic-v2-not_confirmed": "total        PASS   101  FAIL    0  UNAVAILABLE    0",
-    "panoptic-v2-no_report": "total        PASS   100  FAIL   43  UNAVAILABLE    0",
-    "panoptic-v2-code_changed": "total        PASS     0  FAIL  330  UNAVAILABLE    0",
-    "check-same": "total        PASS     0  FAIL   12  UNAVAILABLE    0"
+    "panoptic-v2-not_confirmed": "total        PASS     0  FAIL    0  UNAVAILABLE    0",
+    "panoptic-v2-no_report": "total        PASS   118  FAIL    0  UNAVAILABLE    0",
+    "panoptic-v2-code_changed": "total        PASS   470  FAIL    0  UNAVAILABLE    0",
+    "check-same": "total        PASS    12  FAIL    0  UNAVAILABLE    0"
+  },
+  "inventoryTotals": {
+    "panoptic-v2": {
+      "codeEntries": 31,
+      "callableEntries": 600,
+      "auditStatusCounts": {
+        "Audited, same code": 12,
+        "Audited, earlier version": 470,
+        "Audit found, code not confirmed": 0,
+        "No report found yet": 118
+      }
+    },
+    "gala-bridge": {
+      "codeEntries": 2,
+      "callableEntries": 39,
+      "auditStatusCounts": {
+        "Audited, same code": 0,
+        "Audited, earlier version": 0,
+        "Audit found, code not confirmed": 0,
+        "No report found yet": 39
+      }
+    }
   },
   "isReleaseReady": false,
-  "reason": "Audit classifications and incident-time source linkage remain under review."
+  "additionalReviewedCodeGate": "6 of 6 pass",
+  "remaining": [
+    "Panoptic SemiFungiblePositionManagerV4 compiler metadata and creation inputs differ. Its 20 ABI selectors are kept separately from the checked catalog.",
+    "One Panoptic metadata payload differs from the published deployment recipe.",
+    "Gala Bridge has no public reviewed bridge revision in the evidence collected.",
+    "Neither observation makes an incident-time audit attribution."
+  ]
 }

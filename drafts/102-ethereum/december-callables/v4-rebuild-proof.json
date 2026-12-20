@@ -1,0 +1,1135 @@
+{
+  "address": "0x00000000000005c3287f136ef5af56c68ea6849f",
+  "compiler": "0.8.28+commit.7893614a",
+  "compilerSha": "0x72ef580a6ec5943130028e5294313f24e9435520acc89f8c9dbfd0139d9ae146",
+  "compilationTarget": "contracts/SemiFungiblePositionManagerV4.sol:SemiFungiblePositionManagerV4",
+  "block": 26670972,
+  "providers": [
+    "https://mainnet.gateway.tenderly.co",
+    "https://eth-mainnet.public.blastapi.io"
+  ],
+  "sourceRegistry": "Routescan",
+  "creationInputSha256": "b908940c6c44cb8dbb90e7e87f554c968ae1b3bf398fb9ccc964a3ce21ff291c",
+  "creationExact": false,
+  "runtimeExact": false,
+  "executableRuntimeMatch": true,
+  "runtimeSha256": "179a5a8d435988c84cb0526b12badb7727cc425990e2576d5649d8dde868a329",
+  "metadataOffset": 23783,
+  "immutableReferences": [
+    {
+      "id": "125",
+      "start": 2410,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 2536,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 2939,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 4032,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 4893,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 7431,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 10745,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 10986,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 11241,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 11495,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 15894,
+      "length": 32
+    },
+    {
+      "id": "125",
+      "start": 16854,
+      "length": 32
+    },
+    {
+      "id": "128",
+      "start": 3396,
+      "length": 32
+    },
+    {
+      "id": "128",
+      "start": 3702,
+      "length": 32
+    },
+    {
+      "id": "128",
+      "start": 5267,
+      "length": 32
+    },
+    {
+      "id": "128",
+      "start": 5526,
+      "length": 32
+    },
+    {
+      "id": "131",
+      "start": 3789,
+      "length": 32
+    },
+    {
+      "id": "131",
+      "start": 5676,
+      "length": 32
+    },
+    {
+      "id": "134",
+      "start": 3432,
+      "length": 32
+    },
+    {
+      "id": "134",
+      "start": 3738,
+      "length": 32
+    },
+    {
+      "id": "134",
+      "start": 5303,
+      "length": 32
+    },
+    {
+      "id": "134",
+      "start": 5562,
+      "length": 32
+    }
+  ],
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "contract IPoolManager",
+          "name": "poolManager",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_minEnforcedTickFillCost",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_nativeEnforcedTickFillCost",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_supplyMultiplierTickFill",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "ChunkHasZeroLiquidity",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTick",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTickBound",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "parameterType",
+          "type": "uint256"
+        }
+      ],
+      "name": "InvalidTokenIdParameter",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "LiquidityTooHigh",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotAuthorized",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotEnoughLiquidityInChunk",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PoolNotInitialized",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "PositionTooLarge",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int24",
+          "name": "currentTick",
+          "type": "int24"
+        }
+      ],
+      "name": "PriceBoundFail",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Reentrancy",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnauthorizedUniswapCallback",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnderOverFlow",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnsafeRecipient",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WrongUniswapPool",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "operator",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "bool",
+          "name": "approved",
+          "type": "bool"
+        }
+      ],
+      "name": "ApprovalForAll",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "PoolId",
+          "name": "idV4",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "int24",
+          "name": "minEnforcedTick",
+          "type": "int24"
+        },
+        {
+          "indexed": false,
+          "internalType": "int24",
+          "name": "maxEnforcedTick",
+          "type": "int24"
+        }
+      ],
+      "name": "EnforcedTicksUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "PoolId",
+          "name": "poolId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "tokenType",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "int24",
+          "name": "tickLower",
+          "type": "int24"
+        },
+        {
+          "indexed": false,
+          "internalType": "int24",
+          "name": "tickUpper",
+          "type": "int24"
+        },
+        {
+          "indexed": false,
+          "internalType": "int128",
+          "name": "liquidityDelta",
+          "type": "int128"
+        }
+      ],
+      "name": "LiquidityChunkUpdated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "PoolId",
+          "name": "idV4",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "poolId",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "int24",
+          "name": "minEnforcedTick",
+          "type": "int24"
+        },
+        {
+          "indexed": false,
+          "internalType": "int24",
+          "name": "maxEnforcedTick",
+          "type": "int24"
+        }
+      ],
+      "name": "PoolInitialized",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "TokenId",
+          "name": "tokenId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "positionSize",
+          "type": "uint128"
+        }
+      ],
+      "name": "TokenizedPositionBurnt",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "caller",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "TokenId",
+          "name": "tokenId",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "positionSize",
+          "type": "uint128"
+        }
+      ],
+      "name": "TokenizedPositionMinted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "operator",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256[]",
+          "name": "ids",
+          "type": "uint256[]"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256[]",
+          "name": "amounts",
+          "type": "uint256[]"
+        }
+      ],
+      "name": "TransferBatch",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "operator",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "from",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "to",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "id",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "TransferSingle",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "tokenId",
+          "type": "uint256"
+        }
+      ],
+      "name": "balanceOf",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "balance",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address[]",
+          "name": "owners",
+          "type": "address[]"
+        },
+        {
+          "internalType": "uint256[]",
+          "name": "ids",
+          "type": "uint256[]"
+        }
+      ],
+      "name": "balanceOfBatch",
+      "outputs": [
+        {
+          "internalType": "uint256[]",
+          "name": "balances",
+          "type": "uint256[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "poolKey",
+          "type": "bytes"
+        },
+        {
+          "internalType": "TokenId",
+          "name": "tokenId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint128",
+          "name": "positionSize",
+          "type": "uint128"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickLimitLow",
+          "type": "int24"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickLimitHigh",
+          "type": "int24"
+        }
+      ],
+      "name": "burnTokenizedPosition",
+      "outputs": [
+        {
+          "internalType": "LeftRightUnsigned[4]",
+          "name": "",
+          "type": "uint256[4]"
+        },
+        {
+          "internalType": "LeftRightSigned",
+          "name": "",
+          "type": "int256"
+        },
+        {
+          "internalType": "int24",
+          "name": "",
+          "type": "int24"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "poolId",
+          "type": "uint64"
+        }
+      ],
+      "name": "expandEnforcedTickRange",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "poolKey",
+          "type": "bytes"
+        },
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "tokenType",
+          "type": "uint256"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickLower",
+          "type": "int24"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickUpper",
+          "type": "int24"
+        }
+      ],
+      "name": "getAccountLiquidity",
+      "outputs": [
+        {
+          "internalType": "LeftRightUnsigned",
+          "name": "accountLiquidities",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "poolKey",
+          "type": "bytes"
+        },
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "tokenType",
+          "type": "uint256"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickLower",
+          "type": "int24"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickUpper",
+          "type": "int24"
+        },
+        {
+          "internalType": "int24",
+          "name": "atTick",
+          "type": "int24"
+        },
+        {
+          "internalType": "uint256",
+          "name": "isLong",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "vegoid",
+          "type": "uint256"
+        }
+      ],
+      "name": "getAccountPremium",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "",
+          "type": "uint128"
+        },
+        {
+          "internalType": "uint128",
+          "name": "",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "poolKey",
+          "type": "bytes"
+        }
+      ],
+      "name": "getCurrentTick",
+      "outputs": [
+        {
+          "internalType": "int24",
+          "name": "currentTick",
+          "type": "int24"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "poolId",
+          "type": "uint64"
+        }
+      ],
+      "name": "getEnforcedTickLimits",
+      "outputs": [
+        {
+          "internalType": "int24",
+          "name": "",
+          "type": "int24"
+        },
+        {
+          "internalType": "int24",
+          "name": "",
+          "type": "int24"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "id",
+          "type": "bytes"
+        },
+        {
+          "internalType": "uint8",
+          "name": "vegoid",
+          "type": "uint8"
+        }
+      ],
+      "name": "getPoolId",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint64",
+          "name": "poolId",
+          "type": "uint64"
+        }
+      ],
+      "name": "getUniswapV4PoolKeyFromId",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "Currency",
+              "name": "currency0",
+              "type": "address"
+            },
+            {
+              "internalType": "Currency",
+              "name": "currency1",
+              "type": "address"
+            },
+            {
+              "internalType": "uint24",
+              "name": "fee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "int24",
+              "name": "tickSpacing",
+              "type": "int24"
+            },
+            {
+              "internalType": "contract IHooks",
+              "name": "hooks",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct PoolKey",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "components": [
+            {
+              "internalType": "Currency",
+              "name": "currency0",
+              "type": "address"
+            },
+            {
+              "internalType": "Currency",
+              "name": "currency1",
+              "type": "address"
+            },
+            {
+              "internalType": "uint24",
+              "name": "fee",
+              "type": "uint24"
+            },
+            {
+              "internalType": "int24",
+              "name": "tickSpacing",
+              "type": "int24"
+            },
+            {
+              "internalType": "contract IHooks",
+              "name": "hooks",
+              "type": "address"
+            }
+          ],
+          "internalType": "struct PoolKey",
+          "name": "key",
+          "type": "tuple"
+        },
+        {
+          "internalType": "uint8",
+          "name": "vegoid",
+          "type": "uint8"
+        }
+      ],
+      "name": "initializeAMMPool",
+      "outputs": [
+        {
+          "internalType": "uint64",
+          "name": "poolId",
+          "type": "uint64"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "operator",
+          "type": "address"
+        }
+      ],
+      "name": "isApprovedForAll",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "approvedForAll",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "poolKey",
+          "type": "bytes"
+        },
+        {
+          "internalType": "TokenId",
+          "name": "tokenId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint128",
+          "name": "positionSize",
+          "type": "uint128"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickLimitLow",
+          "type": "int24"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickLimitHigh",
+          "type": "int24"
+        }
+      ],
+      "name": "mintTokenizedPosition",
+      "outputs": [
+        {
+          "internalType": "LeftRightUnsigned[4]",
+          "name": "",
+          "type": "uint256[4]"
+        },
+        {
+          "internalType": "LeftRightSigned",
+          "name": "",
+          "type": "int256"
+        },
+        {
+          "internalType": "int24",
+          "name": "",
+          "type": "int24"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes[]",
+          "name": "data",
+          "type": "bytes[]"
+        }
+      ],
+      "name": "multicall",
+      "outputs": [
+        {
+          "internalType": "bytes[]",
+          "name": "results",
+          "type": "bytes[]"
+        }
+      ],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "reentrancyGuardEntered",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "entered",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256[]",
+          "name": "",
+          "type": "uint256[]"
+        },
+        {
+          "internalType": "uint256[]",
+          "name": "",
+          "type": "uint256[]"
+        },
+        {
+          "internalType": "bytes",
+          "name": "",
+          "type": "bytes"
+        }
+      ],
+      "name": "safeBatchTransferFrom",
+      "outputs": [],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "",
+          "type": "bytes"
+        }
+      ],
+      "name": "safeTransferFrom",
+      "outputs": [],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "operator",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "approved",
+          "type": "bool"
+        }
+      ],
+      "name": "setApprovalForAll",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes4",
+          "name": "interfaceId",
+          "type": "bytes4"
+        }
+      ],
+      "name": "supportsInterface",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "pure",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "name": "unlockCallback",
+      "outputs": [
+        {
+          "internalType": "bytes",
+          "name": "",
+          "type": "bytes"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "methodIdentifiers": {
+    "balanceOf(address,uint256)": "00fdd58e",
+    "balanceOfBatch(address[],uint256[])": "4e1273f4",
+    "burnTokenizedPosition(bytes,uint256,uint128,int24,int24)": "d3a26d8a",
+    "expandEnforcedTickRange(uint64)": "b909a0b3",
+    "getAccountLiquidity(bytes,address,uint256,int24,int24)": "77645261",
+    "getAccountPremium(bytes,address,uint256,int24,int24,int24,uint256,uint256)": "77880f15",
+    "getCurrentTick(bytes)": "b9068a61",
+    "getEnforcedTickLimits(uint64)": "eb1de2e2",
+    "getPoolId(bytes,uint8)": "b33eb6f3",
+    "getUniswapV4PoolKeyFromId(uint64)": "1bb9a94e",
+    "initializeAMMPool((address,address,uint24,int24,address),uint8)": "8ded7bcb",
+    "isApprovedForAll(address,address)": "e985e9c5",
+    "mintTokenizedPosition(bytes,uint256,uint128,int24,int24)": "41a058ef",
+    "multicall(bytes[])": "ac9650d8",
+    "reentrancyGuardEntered()": "d2c725e0",
+    "safeBatchTransferFrom(address,address,uint256[],uint256[],bytes)": "2eb2c2d6",
+    "safeTransferFrom(address,address,uint256,uint256,bytes)": "f242432a",
+    "setApprovalForAll(address,bool)": "a22cb465",
+    "supportsInterface(bytes4)": "01ffc9a7",
+    "unlockCallback(bytes)": "91dd7346"
+  },
+  "auditScope": {
+    "status": "Audit found, code not confirmed",
+    "reviewedCommit": "29980a740b67f3e5d9df9d96264a246b51fc7b6b",
+    "reviewedSourceUrl": "https://raw.githubusercontent.com/panoptic-labs/panoptic-v2-core/29980a740b67f3e5d9df9d96264a246b51fc7b6b/contracts/SemiFungiblePositionManagerV4.sol",
+    "scopeUrl": "https://github.com/code-423n4/2025-12-panoptic/blob/5647da48c665b0f577fab663127af94f1eb98397/scope.txt",
+    "scopeFileSha256": "0de5219da7ee7d5e121ab64c08bcdf14745797e140828008d62652fb09819366",
+    "fileComparison": {
+      "state": "source-differs",
+      "reviewedCommit": "29980a740b67f3e5d9df9d96264a246b51fc7b6b",
+      "repo": "panoptic-labs/panoptic-v2-core",
+      "repoPath": "contracts/SemiFungiblePositionManagerV4.sol",
+      "deployedSha256": "3e0e9bf26ca53de0e34670cd0c3ba219a29013d34837eebc95203a3ae5dacaf4",
+      "reviewedSha256": "46950105b40206342fb4df3ec173f74c67444cc5620f9b42a2fd8d32f5245232",
+      "changedLines": 80,
+      "statements": {
+        "state": "differs",
+        "changed": 40
+      }
+    },
+    "conclusion": "The compiler ABI was reproduced and the executable runtime matches outside compiler-declared immutable regions. Full deployed bytecode and creation-input identity are still open. This supplementary ABI is excluded from the release checks."
+  }
+}
