@@ -1,0 +1,55 @@
+{
+  "id": "uncx-vesting",
+  "name": "UNCX \u00b7 Token Vesting",
+  "version": "Ethereum \u00b7 legacy and V2",
+  "deploymentSource": "https://docs.uncx.network/guides/for-developers/token-vesting/contracts/",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-uncx-vesting-2026-12-20.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/uncx-vesting.summary.json",
+  "contracts": [
+    {
+      "key": "eth-dba68f07d1b7",
+      "address": "0xDba68f07d1b7Ca219f78ae8582C213d975c25cAf",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "TokenVesting.sol:TokenVesting"
+    },
+    {
+      "key": "eth-a98f06312b76",
+      "address": "0xA98F06312b7614523d0f5e725e15fd20fB1b99F5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/VestingManager.sol:VestingManager"
+    },
+    {
+      "key": "eth-a878f580cca3",
+      "address": "0xa878f580CCA386DCee5226b7C3D455e35f62aaC4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/VestingCalculator.sol:VestingCalculator",
+      "addressRead": {
+        "contract": "eth-a98f06312b76",
+        "method": "calculator"
+      }
+    },
+    {
+      "key": "eth-2e697f703692",
+      "address": "0x2e697f70369218c361cef54cBBaC492d512C1745",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/VestingSVGGenerator.sol:VestingSVGGenerator",
+      "addressRead": {
+        "contract": "eth-a98f06312b76",
+        "method": "svgGenerator"
+      }
+    }
+  ],
+  "limitations": [
+    "The build covers both official Ethereum vesting versions and the V2 manager\u2019s calculator and SVG generator at the catalog snapshot block."
+  ],
+  "catalogReportContracts": [
+    "eth-dba68f07d1b7"
+  ]
+}

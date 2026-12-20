@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-12-20T17:46:00Z",
+  "reports": [
+    {
+      "id": "uncx-vesting-chainsulting",
+      "protocolId": "uncx-vesting",
+      "firm": "Chainsulting",
+      "title": "Unicrypt Token Vesting Smart Contract Audit",
+      "dateLabel": "2021-07-07",
+      "url": "https://raw.githubusercontent.com/softstackHQ/Smart-Contract-Security-Audits/b828cf4a23b1bd57c9e65ad8fb7587c37d5e0709/Unicrypt/02_Smart%20Contract%20Audit_Unicrypt_TokenVesting.pdf",
+      "sha256": "b154e2ad05a07a3ae4177aa1c2081fd0698d233e3add98504777e38d7a8fb2f2",
+      "reviewedCommit": null,
+      "citedCommits": [],
+      "candidatePath": "/evidence/catalog/reports/uncx-vesting-chainsulting.json",
+      "gates": {
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "blocked",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    },
+    {
+      "id": "uncx-vesting-openzeppelin-v5",
+      "protocolId": "uncx-vesting",
+      "firm": "OpenZeppelin",
+      "title": "OpenZeppelin Contracts 5.0 Release Audit",
+      "dateLabel": "2023-10-03",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/ff3c63c8fbb2468c4c3e279ae1b77f18afc9d4bb/audits/2023-10-v5.0.pdf",
+      "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+      "citedCommits": [
+        {
+          "sha": "b027c3541c03348767b62d45721eaa7d50f02b65",
+          "repo": "OpenZeppelin/openzeppelin-contracts",
+          "citation": {
+            "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+            "locator": "page:7",
+            "page": 7,
+            "quote": "We audited the OpenZeppelin/openzeppelin-contracts repository at commit b027c35",
+            "quoteSha256": "bb5643646ec6cdc1b20f7f5a835b1faf23aa72c02ba19799f05e6dc852fb62f6"
+          }
+        }
+      ],
+      "candidatePath": "/evidence/catalog/reports/uncx-vesting-openzeppelin-v5.json",
+      "gates": {
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "passed",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "uncx-vesting",
+      "sourcePath": "TokenVesting.sol",
+      "file": "TokenVesting.sol",
+      "reportId": "uncx-vesting-chainsulting",
+      "citation": {
+        "documentSha256": "b154e2ad05a07a3ae4177aa1c2081fd0698d233e3add98504777e38d7a8fb2f2",
+        "locator": "page:14",
+        "page": 14,
+        "quote": "The scope of the audit is the Token Vesting contract.",
+        "quoteSha256": "3c7c73a671f63359ce9e8335475893679c4cb02d9114f767f24daade621666c2"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "eth-dba68f07d1b7"
+      ],
+      "contracts": [
+        "TokenVesting"
+      ],
+      "codeMatch": {
+        "state": "not-established",
+        "reviewedCommit": null,
+        "repo": null,
+        "repoPath": null,
+        "deployedSha256": "70d37c3e327647848e1a622b8e125c56aed04198fbac7a76d020424988e77064",
+        "reviewedSha256": null,
+        "changedLines": null
+      },
+      "note": "The report names this deployment and file. Its reviewed MD5 fingerprint 29bb065fd83692340350fb160cad2229 differs from the verified deployment file fingerprint a81f13dee1c0715a4eb3d51dbb5c64d3. The reviewed source bytes remain unavailable."
+    },
+    {
+      "protocolId": "uncx-vesting",
+      "sourcePath": "Ownable.sol",
+      "file": "Ownable.sol",
+      "reportId": "uncx-vesting-chainsulting",
+      "citation": {
+        "documentSha256": "b154e2ad05a07a3ae4177aa1c2081fd0698d233e3add98504777e38d7a8fb2f2",
+        "locator": "page:8",
+        "page": 8,
+        "quote": "@openzeppelin/contracts/access/Ownable.sol",
+        "quoteSha256": "5b3f3312b5d074d22469f086b4c336144913514c364c0647254de92561ab5cba"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "eth-dba68f07d1b7"
+      ],
+      "contracts": [
+        "Ownable"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "a673994de5eba4305cefb8ae98ea9ad37a43efaa",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/access/Ownable.sol",
+        "deployedSha256": "4d98b8c8a0c327c9bdbe251571da67ee59ec748a6c2b75b1682bf50ee32c02d8",
+        "reviewedSha256": "dc6ecf2fb375c223c78b1eecb52d9ddf2397a622af29aa39597bf9fa5e800ad4",
+        "changedLines": null,
+        "statements": {
+          "state": "imports-only",
+          "changed": 2
+        }
+      },
+      "note": "The report’s direct-import table names OpenZeppelin Ownable v4.0.0 and its scope includes direct imports. The sole normalized change adapts the relative Context.sol import."
+    },
+    {
+      "protocolId": "uncx-vesting",
+      "sourcePath": "@openzeppelin/contracts/access/Ownable.sol",
+      "file": "Ownable.sol",
+      "reportId": "uncx-vesting-openzeppelin-v5",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7",
+        "page": 7,
+        "quote": "Ownable.sol",
+        "quoteSha256": "fc05e9931ad36c1c76afec41f2729f8e3212939a917d8a5a875ed549fc6a033c"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "eth-a98f06312b76"
+      ],
+      "contracts": [
+        "Ownable"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/access/Ownable.sol",
+        "deployedSha256": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81",
+        "reviewedSha256": "0f8e68c7935f6bcfd6ff301f558d97c08bf547d2a072b5d993c08992cb900fc9",
+        "changedLines": null,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      },
+      "note": "The OpenZeppelin Phase 3 source scope applies to this defining library file. It supplies no VestingManager-specific audit coverage."
+    },
+    {
+      "protocolId": "uncx-vesting",
+      "sourcePath": "@openzeppelin/contracts/access/Ownable2Step.sol",
+      "file": "Ownable2Step.sol",
+      "reportId": "uncx-vesting-openzeppelin-v5",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:7",
+        "page": 7,
+        "quote": "Ownable2Step.sol",
+        "quoteSha256": "42db8268160ac77b4f2712d695ccf30b8cd0c593c6b7fc612a61af34e437636e"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "eth-a98f06312b76"
+      ],
+      "contracts": [
+        "Ownable2Step"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/access/Ownable2Step.sol",
+        "deployedSha256": "90f1f1cdd07ce4b90e987065e82899fdaa6ef967d1996915143c6e39818e160c",
+        "reviewedSha256": "55aa3a613af75cb4a90de16022483c4874dcbb63ab6d1ea7bc299af750b34bbb",
+        "changedLines": null,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The OpenZeppelin Phase 3 source scope applies to this defining library file. It supplies no VestingManager-specific audit coverage."
+    },
+    {
+      "protocolId": "uncx-vesting",
+      "sourcePath": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+      "file": "ERC721.sol",
+      "reportId": "uncx-vesting-openzeppelin-v5",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "locator": "page:8",
+        "page": 8,
+        "quote": "ERC721.sol",
+        "quoteSha256": "658911289d2895121a34ace330da1c976c13bf8c9e267c2c09301a75805a52c3"
+      },
+      "pathBasis": "exact-path",
+      "basis": "scope-list",
+      "contractIds": [
+        "eth-a98f06312b76"
+      ],
+      "contracts": [
+        "ERC721"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/token/ERC721/ERC721.sol",
+        "deployedSha256": "94f07f843e2f541a5a000a6375a41345412c6d6da9316c547f39e0fe1f2447f7",
+        "reviewedSha256": "e1bcc6b60df96c2760072fdd732fa26b4e22cf93e1ffdfaec42c3436ef43ddd4",
+        "changedLines": null,
+        "statements": {
+          "state": "differs",
+          "changed": 44
+        }
+      },
+      "note": "The OpenZeppelin Phase 3 source scope applies to this defining library file. It supplies no VestingManager-specific audit coverage."
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "uncx-vesting",
+      "sourcePath": "@openzeppelin/contracts/access/Ownable.sol",
+      "contractIds": [
+        "eth-a98f06312b76"
+      ],
+      "contracts": [
+        "Ownable"
+      ],
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining deployment source differs from the report’s full-file Phase 3 revision."
+    },
+    {
+      "protocolId": "uncx-vesting",
+      "sourcePath": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+      "contractIds": [
+        "eth-a98f06312b76"
+      ],
+      "contracts": [
+        "ERC721"
+      ],
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining deployment source differs from the report’s full-file Phase 3 revision."
+    }
+  ]
+}
