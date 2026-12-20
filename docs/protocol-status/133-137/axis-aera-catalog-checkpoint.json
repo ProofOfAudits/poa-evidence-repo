@@ -1,0 +1,100 @@
+{
+  "pinnedBlock": 26392435,
+  "pinnedBlockHash": "0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053c4a68180b635415222a54",
+  "stage": "Isolated build and diagnostic audit-status export",
+  "catalogVerification": "Passed manifest hashes, complete ABI for the configured builds, source spans, report candidate gates and pinned route checks. The standalone verifier uses the two candidate protocol IDs in place of the main repository ID list.",
+  "coverageNote": "Rows in the CSV are a diagnostic export of the candidate catalogs. An unconfirmed-code pass only establishes that a cited audit cannot be compared at the reviewed source. The provisional no-report group is not approved for release. A checker with zero applicable rows does not establish a final four-check pass.",
+  "protocols": {
+    "axis-v2": {
+      "buildId": "51b7db4a00230504f01e7ae87b537c57c38a47f03692e0c982897270ca8ffa92",
+      "contractCount": 15,
+      "callableCount": 303,
+      "sourceNodeCount": 595,
+      "scopeReferenceCount": 231,
+      "pinnedReads": 48,
+      "providers": [
+        "https://mainnet.gateway.tenderly.co",
+        "https://eth.drpc.org"
+      ],
+      "provisionalGroups": {
+        "not-compared": 168,
+        "no-report": 135
+      },
+      "remaining": [
+        "Integrate scope comparisons for inherited contracts, governance, and proxy administration. Verify every applicable reviewed dependency and add the approved status bindings."
+      ]
+    },
+    "aera-v2": {
+      "buildId": "949ac3d2706c74f7e0183cdcb972274b653a6ed38d731b39a0473e38759331e7",
+      "contractCount": 9,
+      "callableCount": 191,
+      "sourceNodeCount": 507,
+      "scopeReferenceCount": 285,
+      "pinnedReads": 29,
+      "providers": [
+        "https://mainnet.gateway.tenderly.co",
+        "https://eth.drpc.org"
+      ],
+      "provisionalGroups": {
+        "not-compared": 174,
+        "no-report": 17
+      },
+      "remaining": [
+        "Aera\u2019s 189 Solidity functions and two receive entries are mapped on nine directly verified source representatives. Integrate all represented vault deployments and resolve the earlier factory and the eight child runtimes without verified source.",
+        "The exact Spearbit-reviewed revision is not publicly retrievable. The later OpenZeppelin report only covers the LlamaPay integration."
+      ]
+    }
+  },
+  "checkers": {
+    "check_same_code": {
+      "totals": {},
+      "protocols": {},
+      "expectedCommitRoleFixtures": {
+        "checked": 34,
+        "problems": 0
+      }
+    },
+    "check_code_changed": {
+      "totals": {},
+      "protocols": {}
+    },
+    "check_not_confirmed": {
+      "totals": {
+        "PASS": 342
+      },
+      "protocols": {
+        "aera-v2": {
+          "PASS": 174
+        },
+        "axis-v2": {
+          "PASS": 168
+        }
+      }
+    },
+    "check_no_report": {
+      "totals": {
+        "PASS": 152
+      },
+      "protocols": {
+        "aera-v2": {
+          "PASS": 17
+        },
+        "axis-v2": {
+          "PASS": 135
+        }
+      },
+      "documents": {
+        "aera-v2": {
+          "held": 1,
+          "listed": 1
+        },
+        "axis-v2": {
+          "held": 1,
+          "listed": 1
+        }
+      },
+      "libraryDocuments": {},
+      "searchPass": "Primary reports only. The expanded corpus run is still pending; these diagnostic results cannot support release."
+    }
+  }
+}
