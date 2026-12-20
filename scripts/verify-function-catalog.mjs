@@ -434,7 +434,22 @@ for (const protocol of index.protocols) {
     // A linked library's ABI can write contract-typed parameters by contract name, which ethers cannot parse: such an entry is
     // compared as written (build-function-catalog.mjs keeps that signature; its selector is keccak256 of it). Struct and enum
     // parameters are written by their type name, as solc does for library selectors (Reserve, 2026-12-05).
-    const sighash = (entry) => { try { return FunctionFragment.from(entry).format('sighash'); } catch (error) { if (contract.role !== 'linked library') throw error; return `${entry.name}(${entry.inputs.map((p) => (/^(struct|enum) /.test(p.internalType ?? '') ? p.internalType.replace(/^(struct|enum) /, '') : p.type)).join(',')})`; } };
+    const normalSighash = (entry) => FunctionFragment.from(entry).format('sighash');
+    const librarySighash = (entry) => `${entry.name}(${entry.inputs.map((parameter) =>
+      /^(struct|enum) /.test(parameter.internalType ?? '') ? parameter.internalType.replace(/^(struct|enum) /, '') : parameter.type
+    ).join(',')})`;
+    const regularSignatures = declared.filter((entry) => entry.type === 'function').map((entry) => {
+      try { return normalSighash(entry); } catch { return null; }
+    }).filter(Boolean);
+    // Distinct library struct types can have identical field layouts and therefore identical contract ABI signatures.
+    const useQualifiedLibraryTypes = contract.role === 'linked library' && new Set(regularSignatures).size !== regularSignatures.length;
+    const sighash = (entry) => {
+      if (useQualifiedLibraryTypes) return librarySighash(entry);
+      try { return normalSighash(entry); } catch (error) {
+        if (contract.role !== 'linked library') throw error;
+        return librarySighash(entry);
+      }
+    };
     for (const f of actual) assert.ok(declared.some((entry) => entry.type === 'function' ? sighash(entry) === f.signature : `${entry.type}()` === f.signature), `${f.signature}: not in preserved ABI`);
     for (const f of actual.filter((x) => x.selector)) assert.equal(f.selector, keccak256(Buffer.from(f.signature)).slice(0, 10), `${f.signature}: selector`);
     assert.equal(contract.functionCount, actual.length);
