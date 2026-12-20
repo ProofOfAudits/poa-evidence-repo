@@ -24,7 +24,7 @@ const manifest = await read('manifest.json');
 for (const [file, expected] of Object.entries(manifest.files)) assert.equal(digest(await readFile(path.join(dir, file))), expected, file);
 const index = await read('index.json');
 assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
-assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'aegis-yusd', 'alchemixv2', 'angletransmuter', 'anvil', 'aqua', 'arbitrum-bridge', 'avant-aveth', 'axelar-gas-service', 'balancer', 'balancerv3', 'bancor-v3', 'base-bridge', 'bedrock-unieth', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'circle-xreserve', 'clever', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'ensuro', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'harvest-2020', 'infinifi', 'inversefirm', 'ipor-fusion', 'kelp', 'kuma-protocol', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'mph-token', 'mph-v3-xmph', 'mph-zero-coupon-bonds', 'nexusmutual', 'nomad-ethereum', 'noon', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'panoptic-v2', 'pendle', 'poly-bridge-core', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'resupply', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'shift-defi', 'sierra-protocol', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'sushi-2020', 'swell', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'yo-protocol', 'yuzu-money', 'zerox-exchange-proxy']);
+assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'aegis-yusd', 'alchemixv2', 'angletransmuter', 'anvil', 'aqua', 'arbitrum-bridge', 'avant-aveth', 'axelar-gas-service', 'balancer', 'balancerv3', 'bancor-v3', 'base-bridge', 'bedrock-unieth', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'circle-xreserve', 'clever', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'ensuro', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'harvest-2020', 'infinifi', 'inversefirm', 'ipor-fusion', 'kelp', 'kuma-protocol', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'mph-token', 'mph-v3-xmph', 'mph-zero-coupon-bonds', 'nexusmutual', 'nomad-ethereum', 'noon', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'panoptic-v2', 'pendle', 'poly-bridge-core', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'resupply', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'shift-defi', 'sierra-protocol', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'sushi-2020', 'swell', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'xdai-stake-bridge', 'yo-protocol', 'yuzu-money', 'zerox-exchange-proxy']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
 // A protocol can opt into a newer block through a dedicated two-provider capture.
@@ -126,6 +126,9 @@ for (const protocol of index.protocols) {
   assert.equal(new Set(catalog.functions.map((f) => f.id)).size, catalog.functions.length, 'Duplicate callable ID');
   const cloneReads = eip1167Reads(sets, catalog.id, block);
   const clones = catalog.contracts.filter((c) => c.routing?.kind === 'eip1167-proxy');
+  const contractConfig = JSON.parse(await readFile(path.join(frontend, `scripts/catalog-sources/${catalog.id}.json`), 'utf8'));
+  const fallbackDispatch = new Map(contractConfig.contracts.filter((entry) => entry.fallbackDispatch)
+    .map((entry) => [entry.key, entry.fallbackDispatch]));
   const contractsById = new Map(catalog.contracts.map((c) => [c.id, c]));
   const functionsById = new Map(catalog.functions.map((f) => [f.id, f]));
   assert.deepEqual(clones.map((c) => c.address).sort(), [...cloneReads.keys()].sort(), `${catalog.id}: EIP-1167 catalog addresses differ from pinned captures`);
@@ -463,6 +466,29 @@ for (const protocol of index.protocols) {
     assert.equal(digest(JSON.stringify(source.sources)), contract.sourceBundleHash);
     const declared = source.abi.filter((f) => ['function', 'fallback', 'receive'].includes(f.type));
     const actual = catalog.functions.filter((f) => f.contractId === contract.id);
+    const dispatch = fallbackDispatch.get(contract.id);
+    if (dispatch) {
+      const fn = actual.find((entry) => entry.signature === dispatch.signature);
+      const handler = catalog.nodes[fn?.nodeId];
+      assert.equal(contract.routing?.kind, 'eip1967-proxy', `${contract.id}: fallback dispatch requires an EIP-1967 proxy`);
+      assert.equal(handler?.name, dispatch.implementation, `${contract.id}: wrong fallback implementation`);
+      assert.equal(handler.contract, contract.name, `${contract.id}: fallback implementation is in another contract`);
+      const content = source.sources[handler.sourcePath].content;
+      const iface = content.split(`interface ${dispatch.interface} `)[1]?.split('\n}')[0];
+      const declaration = iface?.match(/^\s*function\s+[^;]+;/m)?.[0]?.trim().slice(0, -1);
+      assert.ok(declaration, `${contract.id}: declared fallback interface missing`);
+      const fragment = FunctionFragment.from(declaration);
+      assert.equal(fragment.format('sighash'), dispatch.signature);
+      assert.equal(fn.mutability, fragment.stateMutability);
+      const fallback = Object.values(catalog.nodes).find((node) => node.contractId === contract.id
+        && node.contract === contract.name && node.name === '_fallback');
+      const selectorReference = `${dispatch.interface}.${fragment.name}.selector`;
+      assert.ok(fallback?.source.includes(selectorReference) && fallback.source.includes(`${handler.name}()`),
+        `${contract.id}: fallback does not dispatch the verified interface selector`);
+      assert.ok((contract.slotReads ?? []).some((slot) => slot.slot === '0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103' && slot.expectKey),
+        `${contract.id}: missing pinned proxy admin evidence`);
+      declared.push(fragment);
+    }
     // A linked library's ABI can write contract-typed parameters by contract name, which ethers cannot parse: such an entry is
     // compared as written (build-function-catalog.mjs keeps that signature; its selector is keccak256 of it). Struct and enum
     // parameters are written by their type name, as solc does for library selectors (Reserve, 2026-12-05).
