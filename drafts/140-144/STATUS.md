@@ -2,12 +2,12 @@
 
 | DeFiLlama protocol | Verified builds | Callable entries |
 | --- | ---: | ---: |
-| LUSD Chicken Bonds | 12 | 199 |
+| LUSD Chicken Bonds | 13 | 203 |
 | Gnosis Protocol V1 | 5 | 90 |
 | Ante Finance | 6 | 135 |
 | Meta Pool ETH (spETH) | 7 | 158 |
 | Flexa Capacity V2 and Amp | 2 | 83 |
-| **Total** | **32** | **665** |
+| **Total** | **33** | **669** |
 
 The deployment snapshot uses Ethereum block 26,392,435 and two Ethereum providers. The Ante factories enumerate 54 V0.5 pools with the same runtime and 37 V0.6 pools with the same proxy runtime and implementation. The catalog retains every pool address through those build groups.
 
