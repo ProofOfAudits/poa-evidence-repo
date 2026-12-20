@@ -4,7 +4,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { eip1167Callable, eip1167Reads, eip1167Target } from './catalog-eip1167.mjs';
+import { cloneWithImmutableArgumentsTarget, eip1167Callable, eip1167Reads, eip1167Target } from './catalog-eip1167.mjs';
 import { FunctionFragment, Interface, keccak256 } from 'ethers';
 
 // Usage: node scripts/verify-function-catalog.mjs [--dir <catalogDir>] (default public/evidence/catalog).
@@ -24,7 +24,7 @@ const manifest = await read('manifest.json');
 for (const [file, expected] of Object.entries(manifest.files)) assert.equal(digest(await readFile(path.join(dir, file))), expected, file);
 const index = await read('index.json');
 assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
-assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'aegis-yusd', 'alchemixv2', 'angletransmuter', 'anvil', 'aqua', 'arbitrum-bridge', 'avant-aveth', 'axelar-gas-service', 'balancer', 'balancerv3', 'bancor-v3', 'base-bridge', 'bedrock-unieth', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'circle-xreserve', 'clever', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'ensuro', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'harvest-2020', 'infinifi', 'inversefirm', 'ipor-fusion', 'kelp', 'kuma-protocol', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'mph-token', 'mph-v3-xmph', 'mph-zero-coupon-bonds', 'nexusmutual', 'nomad-ethereum', 'noon', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'pendle', 'poly-bridge-core', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'resupply', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'shift-defi', 'sierra-protocol', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'sushi-2020', 'swell', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'yo-protocol', 'yuzu-money', 'zerox-exchange-proxy']);
+assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'aegis-yusd', 'alchemixv2', 'angletransmuter', 'anvil', 'aqua', 'arbitrum-bridge', 'avant-aveth', 'axelar-gas-service', 'balancer', 'balancerv3', 'bancor-v3', 'base-bridge', 'bedrock-unieth', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'circle-xreserve', 'clever', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'ensuro', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'harvest-2020', 'infinifi', 'inversefirm', 'ipor-fusion', 'kelp', 'kuma-protocol', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'mph-token', 'mph-v3-xmph', 'mph-zero-coupon-bonds', 'nexusmutual', 'nomad-ethereum', 'noon', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'panoptic-v2', 'pendle', 'poly-bridge-core', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'resupply', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'shift-defi', 'sierra-protocol', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'sushi-2020', 'swell', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'yo-protocol', 'yuzu-money', 'zerox-exchange-proxy']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
 // A protocol can opt into a newer block through a dedicated two-provider capture.
@@ -153,9 +153,8 @@ for (const protocol of index.protocols) {
     assert.deepEqual(await read(expected.contract.sourceUri.replace('/evidence/catalog/', '')), expected.preserved);
   }
   const implementationOf = (proxy) => catalog.contracts.find((c) => c.id !== proxy.id && ((c.role === 'implementation' && c.storageAddress === proxy.address) || (c.routing?.kind === 'implementation' && c.routing.proxies.some((p) => p.address.toLowerCase() === proxy.address))));
-  // EIP-1167 clones recorded as instances of their template class (eip1167Instances; Tokemak): each member's runtime is
-  // read on two providers in the named pinned-state extension, is the canonical EIP-1167 proxy of this contract, and
-  // its hash is the recorded one. A clone is never also a catalog contract or a member of two classes.
+  // Clone instances inherit the template's callable evidence. Each runtime must be captured on two providers
+  // and match the canonical EIP-1167 or immutable-argument template, including its implementation and runtime hash. A clone is never also a catalog contract or a member of two classes.
   const cloneMembers = new Set();
   for (const contract of catalog.contracts.filter((c) => c.eip1167Instances)) {
     const { file, count, members } = contract.eip1167Instances;
@@ -185,7 +184,11 @@ for (const protocol of index.protocols) {
       assert.equal(request.method, 'eth_getCode'); assert.deepEqual(request.params, [m.address, block], `${m.address}: clone capture address or block`);
       const code = set.rpc.get(request.id)?.result;
       assert.equal(set.cross.get(request.id)?.result, code, `${m.address}: clone runtime differs between providers`);
-      assert.equal(eip1167Target(code), contract.address, `${m.address}: clone runtime does not name ${contract.id}`);
+      if (m.immutableArgumentBytes === undefined) {
+        assert.equal(eip1167Target(code), contract.address, `${m.address}: clone runtime does not name ${contract.id}`);
+      } else {
+        assert.deepEqual(cloneWithImmutableArgumentsTarget(code), { address: contract.address, immutableArgumentBytes: m.immutableArgumentBytes }, m.address + ': clone target or immutable argument length differs');
+      }
       assert.equal(keccak256(code), m.runtimeHash, `${m.address}: clone runtime hash`);
       assert.deepEqual(m.reads, [{ endpoint: set.endpoint, runtimeHash: m.runtimeHash }, { endpoint: set.crossCheckEndpoint, runtimeHash: m.runtimeHash }], `${m.address}: clone runtime reads`);
     }
