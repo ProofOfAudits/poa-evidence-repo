@@ -1,0 +1,153 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "mph-token-94719e53b4ee-eth-8888801af4d9",
+    "origin": {
+      "url": "https://files.safe.de.fi/safe/files/audit/pdf/88_mph.pdf",
+      "publisher": "files.safe.de.fi",
+      "fetchedAt": "2026-12-19T13:44:30Z",
+      "contentSha256": "94719e53b4ee876decb0a0ec153a15ae942dbf23658fe046b29dd9876417d8ed",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://files.safe.de.fi/safe/files/audit/pdf/88_mph.pdf"
+    },
+    "report": {
+      "title": "88mph (v2) security assessment",
+      "firmName": "Quantstamp",
+      "publishedAt": "2021-01-22",
+      "reportUri": "https://files.safe.de.fi/safe/files/audit/pdf/88_mph.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/88mphapp/88mph-contracts",
+      "reviewedCommit": "467bfcd7a3cb00729ee841f9c4dc9f258948007a",
+      "recheckCommit": null,
+      "chainId": 1,
+      "deploymentAddress": "0x8888801aF4d980682e47f1A9036e589479e835C5"
+    },
+    "claims": [
+      {
+        "claimId": "reference-0",
+        "kind": "reviewed_revision",
+        "target": "467bfcd7a3cb00729ee841f9c4dc9f258948007a",
+        "statement": "The report identifies the revision on which it based the audit.",
+        "sourceLocation": {
+          "documentSha256": "94719e53b4ee876decb0a0ec153a15ae942dbf23658fe046b29dd9876417d8ed",
+          "locator": "page:2",
+          "page": 2,
+          "quote": "this audit (which was based off of commit 467bfcd)",
+          "quoteSha256": "be87cc378b0382b9cf7193ae115d08ddf10746afd77f5724a8588cac930f84ef"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "The cover and page 9 changelog identify 2fc696b as the revised report source."
+      },
+      {
+        "claimId": "scope-MPHToken",
+        "kind": "included_contract",
+        "target": "MPHToken.sol",
+        "statement": "The report lists the file in the review scope.",
+        "sourceLocation": {
+          "documentSha256": "94719e53b4ee876decb0a0ec153a15ae942dbf23658fe046b29dd9876417d8ed",
+          "locator": "page:8",
+          "page": 8,
+          "quote": "MPHToken.sol",
+          "quoteSha256": "849bc6e9b008452c77406efc8241012d0e89cf6a270588ffcb4e554791d558f4"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "File listing only. Separate comparison required for deployed code."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Publisher identity requires independent verification.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Publisher identity requires independent verification.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ]
+  }
+}
