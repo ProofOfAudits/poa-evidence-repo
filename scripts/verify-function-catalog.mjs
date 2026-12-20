@@ -24,7 +24,7 @@ const manifest = await read('manifest.json');
 for (const [file, expected] of Object.entries(manifest.files)) assert.equal(digest(await readFile(path.join(dir, file))), expected, file);
 const index = await read('index.json');
 assert.equal(index.schemaVersion, 'poa-function-catalog-index-v1');
-assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'aegis-yusd', 'alchemixv2', 'angletransmuter', 'anvil', 'aqua', 'arbitrum-bridge', 'avant-aveth', 'axelar-gas-service', 'balancer', 'balancerv3', 'bancor-v3', 'base-bridge', 'bedrock-unieth', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'circle-xreserve', 'clever', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'ensuro', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'ipor-fusion', 'kelp', 'kuma-protocol', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'mph-token', 'mph-v3-xmph', 'mph-zero-coupon-bonds', 'nexusmutual', 'noon', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'pendle', 'poly-bridge-core', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'resupply', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'shift-defi', 'sierra-protocol', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'yo-protocol', 'yuzu-money', 'zerox-exchange-proxy']);
+assert.deepEqual(index.protocols.map((p) => p.id).sort(), ['3jane-lending', 'aave', 'aavev2', 'aavev4', 'acrossv3', 'aegis-yusd', 'alchemixv2', 'angletransmuter', 'anvil', 'aqua', 'arbitrum-bridge', 'avant-aveth', 'axelar-gas-service', 'balancer', 'balancerv3', 'bancor-v3', 'base-bridge', 'bedrock-unieth', 'calibur', 'cap-stcusd', 'cap-token', 'cbeth', 'cian-yield-layer', 'circle-cctp-v2', 'circle-gateway', 'circle-xreserve', 'clever', 'compound', 'compoundv2', 'concrete', 'convex', 'cooler', 'cow', 'defisaver', 'eigenlayer', 'ens-registrar', 'ensuro', 'entrypoint-v06', 'entrypoint-v07', 'entrypoint-v08', 'enzyme-finance', 'ethena', 'etherfi', 'euler', 'falcon', 'fluid', 'flux-finance', 'frankencoin', 'frax', 'fxprotocol', 'gearbox', 'infinifi', 'inversefirm', 'ipor-fusion', 'kelp', 'kuma-protocol', 'lagoon', 'layerzero-v2', 'lido', 'liquidcollective', 'liquityv1', 'liquityv2', 'llamapay', 'm0', 'maple', 'mellow', 'meth', 'morpho', 'mph-token', 'mph-v3-xmph', 'mph-zero-coupon-bonds', 'nexusmutual', 'nomad-ethereum', 'noon', 'obol', 'oneinch-lop-v2', 'optimism-l1-bridge', 'origin', 'origin-arm', 'pendle', 'poly-bridge-core', 'polygon-pos-bridge', 'pooltogetherv5', 'pyth-core-evm', 're', 'renzo', 'reserve', 'resolv', 'resupply', 'rocketpool', 'sablierairdrops', 'sablierbob', 'sablierflow', 'sablierlockup', 'safe', 'saturn-usdat', 'seaport-v16', 'shift-defi', 'sierra-protocol', 'silo', 'simpleaccount-v08', 'sky', 'spark', 'splitsv1', 'ssv', 'stader', 'stakedotlink-link', 'stakewise', 'stargate-v2', 'strata-usde', 'superfluid', 'superformv1', 'swell', 'symbiotic', 'theo', 'tokemak', 'tori-finance', 'treehouse-teth', 'uma-oov3', 'uniswap', 'uniswapv2', 'uniswapv3', 'uniswapx-v2', 'upshift', 'usdt0', 'usual-usd0', 'veda', 'vesper-vausdc', 'wbeth', 'wormhole-portal', 'yo-protocol', 'yuzu-money', 'zerox-exchange-proxy']);
 const pinned = await read('pinned-state.json');
 const responses = (state) => new Map(state.response.map((r) => [r.id, r]));
 // A protocol can opt into a newer block through a dedicated two-provider capture.
@@ -244,6 +244,35 @@ for (const protocol of index.protocols) {
       assert.ok(implementation, `${contract.id}: no catalog implementation is paired with this proxy`);
       assert.ok(slot.response?.result, `${contract.id}: pinned implementation slot read missing`);
       assert.equal(word(slot.response.result), implementation.address, `${contract.id}: pinned EIP-1967 implementation ${word(slot.response.result)} differs from the catalog implementation ${implementation.id} (${implementation.address})`);
+    }
+    if (contract.routing?.kind === 'immutable-beacon-proxy') {
+      const route = contract.routing;
+      const beacon = contractsById.get(route.beacon.contractId);
+      const id = contract.id;
+      assert.equal(contract.role, 'proxy surface', `${id}: immutable-beacon proxy role`);
+      assert.ok(beacon && beacon.address === route.beacon.address, `${id}: configured beacon address differs from the catalog`);
+      assert.ok(implementation && implementation.id === route.implementation.contractId && implementation.address === route.implementation.address,
+        `${id}: immutable-beacon implementation differs from the paired catalog implementation`);
+      assert.equal(route.slot, '0x0', `${id}: immutable beacon implementation storage slot`);
+      assert.ok(Number.isSafeInteger(route.immutableBeaconOffset) && route.immutableBeaconOffset >= 0, `${id}: immutable beacon offset`);
+      assert.ok(code?.response?.result && code.label.stored === undefined, `${id}: immutable-beacon route needs raw pinned runtime`);
+      const begin = 2 + route.immutableBeaconOffset * 2;
+      assert.equal(code.response.result.slice(begin, begin + 64), beacon.address.slice(2).padStart(64, '0'), `${id}: runtime points to another beacon`);
+      const expected = `0x${implementation.address.slice(2).padStart(64, '0')}`;
+      for (const [kind, method, params, reads] of [
+        ['immutable-beacon-implementation', 'eth_getStorageAt', [beacon.address, route.slot, block], route.slotReads],
+        ['immutable-beacon-view', 'eth_call', [{ to: beacon.address, data: '0x' }, block], route.viewReads],
+      ]) {
+        const set = sets.find((item) => item.labels.some((label) => label.kind === kind && label.address === beacon.address));
+        assert.ok(set?.endpoint && set.crossCheckEndpoint && set.endpoint !== set.crossCheckEndpoint, `${id}: ${kind} requires two providers`);
+        const capture = readPinned([set], (label) => label.kind === kind && label.address === beacon.address);
+        assert.equal(capture?.request?.method, method, `${id}: pinned ${kind} request method`);
+        assert.deepEqual(capture.request.params, params, `${id}: pinned ${kind} request parameters`);
+        assert.equal(capture.response?.result, expected, `${id}: pinned ${kind} differs from the implementation word`);
+        assert.equal(set.cross.get(capture.request.id)?.result, expected, `${id}: cross-check ${kind} differs from the implementation word`);
+        assert.deepEqual(reads, [{ endpoint: set.endpoint, value: expected }, { endpoint: set.crossCheckEndpoint, value: expected }],
+          `${id}: recorded ${kind} differs from the pinned providers`);
+      }
     }
     if (contract.routing?.kind === 'eip1967-proxy') {
       const routed = contract.routing.implementation;
