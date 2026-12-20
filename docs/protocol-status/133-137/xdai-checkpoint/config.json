@@ -1,0 +1,105 @@
+{
+  "id": "xdai-stake-bridge",
+  "name": "xDai Bridge \u00b7 Ethereum L1",
+  "version": "USDS migration and validator contracts",
+  "deploymentSource": "https://github.com/gnosischain/tokenbridge-contracts/blob/f53666fd4f832b1dde479b701d39eddc10b6877c/USDSMigration.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-xdai-stake-bridge-2026-12-20.json",
+  "storeRuntime": "hash",
+  "contracts": [
+    {
+      "key": "xdai-foreign-proxy",
+      "address": "0x4aa42145aa6ebf72e164c9bbc74fbd3788045016",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "EternalStorageProxy.sol:EternalStorageProxy",
+      "proxyOf": "xdai-foreign-implementation",
+      "proxyKind": "owned-upgradeability"
+    },
+    {
+      "key": "xdai-foreign-implementation",
+      "address": "0x257bdd093cab1bd39ebf837dcb60f33d031d7d49",
+      "role": "implementation",
+      "storage": "xdai-foreign-proxy",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol:XDaiForeignBridge"
+    },
+    {
+      "key": "xdai-validators-proxy",
+      "address": "0xe1579debdd2df16ebdb9db8694391fa74eea201e",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "EternalStorageProxy.sol:EternalStorageProxy",
+      "proxyOf": "xdai-validators-implementation",
+      "proxyKind": "owned-upgradeability"
+    },
+    {
+      "key": "xdai-validators-implementation",
+      "address": "0x6943a218d58135793f1fe619414ed476c37ad65a",
+      "role": "implementation",
+      "storage": "xdai-validators-proxy",
+      "compilationTarget": "BridgeValidators.sol:BridgeValidators"
+    },
+    {
+      "key": "xdai-router-proxy",
+      "address": "0x9a873656c19efecbfb4f9fab5b7acdeab466a0b0",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "proxyOf": "xdai-router-implementation",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "xdai-router-implementation",
+      "address": "0x74899961224538e423effd1a0ff3346adf3f4c56",
+      "role": "implementation",
+      "storage": "xdai-router-proxy",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/BridgeRouter.sol:BridgeRouter"
+    },
+    {
+      "key": "xdai-router-registry-implementation",
+      "address": "0x691c025efa7ea1c87df256f2da9208e5345d40b1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/BridgeRouter.sol:BridgeRouter",
+      "deploymentNote": "Listed in the migration registry. The primary proxy routes to a different address at the snapshot block."
+    },
+    {
+      "key": "xdai-foreign-registry-implementation",
+      "address": "0x3abd91b5564baf7966dca7a30bd50eacc9abed77",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol:XDaiForeignBridge",
+      "deploymentNote": "Listed in the migration registry. The primary proxy routes to a different address at the snapshot block."
+    },
+    {
+      "key": "xdai-peripheral",
+      "address": "0x3b6669727927b934753b018eb421a84ed4eb0a43",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiBridgePeripheral.sol:XDaiBridgePeripheral"
+    },
+    {
+      "key": "xdai-dai-pre-upgrade-peripheral",
+      "address": "0xf676cc15eb6d15b794aec65bc20052afb53d9052",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiBridgePeripheralForDaiPreUsdsUpgrade.sol:XDaiBridgePeripheralForDaiPreUsdsUpgrade"
+    },
+    {
+      "key": "xdai-usds-pre-upgrade-peripheral",
+      "address": "0x7df0e6a8ba609a6cc3ab2fa33d953a3b5584f10c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiBridgePeripheralForUsdsPreUsdsUpgrade.sol:XDaiBridgePeripheralForUsdsPreUsdsUpgrade"
+    }
+  ],
+  "limitations": [
+    "Ethereum L1 registry addresses, pinned live implementations, and the migration peripheral addresses."
+  ],
+  "notIncluded": [
+    {
+      "item": "Gnosis Chain contracts",
+      "reason": "These are outside this Ethereum L1 scope."
+    }
+  ]
+}
