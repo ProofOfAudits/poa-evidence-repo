@@ -20,3 +20,7 @@ The implementation table narrows the 72 nonzero transitions previously reported 
 The two archived providers agreed on adjacent endpoints for all 72 refined intervals. Both implementations and the two blocks are recorded in the table. These are block-level observations.
 
 [Contracts](contracts.csv) adds three local runtime reproductions and links the existing Pine Token proxy. All four have empty code one block before the registry creation block and matching runtime at creation and the catalog pin, as returned by dRPC and Tenderly. [Interfaces](functions.csv) lists their 68 ABI entries. The Growth Token and Pine Token proxy are outside the printed scope. The Pine ControlPlane01 and Unic token share names with reviewed files, but their registry source bytes have different SHA-256 hashes from the report.
+
+## Organization index
+
+The [organization index](organization-index.csv) resolves published registry aliases to one identity and groups identical case-insensitive names from the draft. The [protocol audit index](protocol-audits.csv) links 745 existing evidence rows to 77 organization or reviewer identities across 166 queue records. It preserves each row's scope, revision and source where the earlier evidence provides them. Reports, related builds and project or competition leads retain their original relationship to the protocol. The index includes individual reviewers and contest organizers, and identifies names that have no registry classification.

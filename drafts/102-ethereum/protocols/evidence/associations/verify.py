@@ -70,3 +70,14 @@ assert {r["queue"] for r in contracts.values()} <= report_ids
 assert Counter(r["address"] for r in rows("functions")) == {
     a: int(t["callableEntries"]) for a, t in contracts.items()}
 assert all(r["twoProviderConfirmation"] == "yes" and r["resolution"] == "adjacent" for r in now)
+
+organizations = {r["organizationId"]: r for r in rows("organization-index")}
+engagements = rows("protocol-audits")
+assert len(organizations) == 77
+assert len(engagements) == len({tuple(r.values()) for r in engagements}) == 745
+assert len({r["queue"] for r in engagements}) == 166
+assert {r["organizationId"] for r in engagements} == set(organizations)
+assert all(r["queue"] in inventory and r["relation"] for r in engagements)
+assert all(any(a["queue"] == r["queue"] and a["organizationId"] == r["firmId"]
+               and a["documentSha256"] == r["documentSha256"] for a in engagements)
+           for r in reports)
