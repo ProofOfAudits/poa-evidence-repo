@@ -46,3 +46,11 @@ Shift's deployment capture agreed across both providers for all 76 reads. The ge
 Sourcify matched all 24 submitted Ethereum deployments to the public compiler inputs. Their registry runtime bytes agree with the existing paired block capture. The recorded ABIs expose 98 functions across these addresses. [IPOR verification receipts](ipor-public-fuse-verification.json)
 
 One clone route still needs qualifying source evidence for its linked library. Seventeen other addresses still need source or a documented scope boundary. The IPOR catalog-wide status checks remain open.
+
+## Release and complete pinned-list source census
+
+Shift DeFi merged in [PR #74](https://github.com/ProofOfAudits/poa-evidence-repo/pull/74) after all four status checks and CI passed for 450 callable entries. Bedrock uniETH merged in [PR #76](https://github.com/ProofOfAudits/poa-evidence-repo/pull/76) after the same checks passed for 313 callable entries.
+
+The original IPOR inventory had 465 targets with code. The updated census accounts for all of them: 277 direct registry records, 43 more deployments with verified source class evidence, 143 canonical clones with verified template and library routes, the cross-chain-verified factory source class, and the external Curve crvUSD asset written in Vyper. This closes the original pinned list's source-disposition gaps. The generated IPOR catalog, audit statuses, and release CI remain in progress.
+
+[Complete address census](ipor-final-source-census.json) · [Verified fuse classes](ipor-remaining-fuse-source-classes.json) · [Additional runtime class matches](ipor-additional-local-source-classes.json) · [Compiler-checked selectors](ipor-public-fuse-selectors.ndjson) · [Final direct verification records](ipor-fuse-and-library-verification.json)
