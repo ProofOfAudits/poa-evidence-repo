@@ -1,0 +1,180 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "uncx-v2-locker-chainsulting",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/softstackHQ/Smart-Contract-Security-Audits/b828cf4a23b1bd57c9e65ad8fb7587c37d5e0709/Unicrypt/02_Smart%20Contract%20Audit%20Unicrypt_Locking_V2.pdf",
+      "publisher": "softstackHQ",
+      "fetchedAt": "2026-12-19T13:44:30Z",
+      "contentSha256": "c836b7b3c36f3810728b2c74ea4bb5d673424093bcd0c8983f3946409d494352",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/softstackHQ/Smart-Contract-Security-Audits/b828cf4a23b1bd57c9e65ad8fb7587c37d5e0709/Unicrypt/02_Smart%20Contract%20Audit%20Unicrypt_Locking_V2.pdf"
+    },
+    "report": {
+      "title": "Unicrypt · Uniswap V2 locker",
+      "firmName": "Chainsulting",
+      "publishedAt": "2020-12-17",
+      "reportUri": "https://raw.githubusercontent.com/softstackHQ/Smart-Contract-Security-Audits/b828cf4a23b1bd57c9e65ad8fb7587c37d5e0709/Unicrypt/02_Smart%20Contract%20Audit%20Unicrypt_Locking_V2.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": null,
+      "reviewedCommit": null,
+      "recheckCommit": null,
+      "chainId": 1,
+      "deploymentAddress": "0x663A5C229c09b049E36dCc11a9B0d4a8Eb9db214"
+    },
+    "claims": [
+      {
+        "claimId": "reference-0",
+        "kind": "deployment_identity",
+        "target": "0x663A5C229c09b049E36dCc11a9B0d4a8Eb9db214",
+        "statement": "The document references this address. Its presence alone does not establish audit coverage.",
+        "sourceLocation": {
+          "documentSha256": "c836b7b3c36f3810728b2c74ea4bb5d673424093bcd0c8983f3946409d494352",
+          "locator": "page:22",
+          "page": 22,
+          "quote": "0x663A5C229c09b049E36dCc11a9B0d4a8Eb9db214",
+          "quoteSha256": "90e22239cecee4896b6e0995ef3575ce53c639a7775d7f818d9ea82deb00e775"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "No incident or whole-contract audit coverage inferred."
+      },
+      {
+        "claimId": "locker-file",
+        "kind": "included_contract",
+        "target": "UniswapV2Locker.sol",
+        "statement": "The report names the locker file and its direct imports as scope.",
+        "sourceLocation": {
+          "documentSha256": "c836b7b3c36f3810728b2c74ea4bb5d673424093bcd0c8983f3946409d494352",
+          "locator": "page:13",
+          "page": 13,
+          "quote": "The scope of the audit is UniswapV2Locker.sol contract with its direct imports.",
+          "quoteSha256": "7e1cb120ab776d3df178a5a8fc48829a094eceed65e1ab24899d53a1cb6c00c6"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      },
+      {
+        "claimId": "ownable-source",
+        "kind": "included_contract",
+        "target": "Ownable.sol",
+        "statement": "The report names Ownable as a used direct import.",
+        "sourceLocation": {
+          "documentSha256": "c836b7b3c36f3810728b2c74ea4bb5d673424093bcd0c8983f3946409d494352",
+          "locator": "page:8",
+          "page": 8,
+          "quote": "Ownable.sol (0.6.0)",
+          "quoteSha256": "2b486393af1e8f2b9e0c3d247c4ce1c330be8522a3b902088eadd9d6dd4d482b"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Publisher identity requires independent verification.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      },
+      {
+        "code": "reviewed_commit_unresolved",
+        "gate": "G2",
+        "detail": "No verified repository and review commit pair for this deployment.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "blocked",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Publisher identity requires independent verification.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      },
+      {
+        "code": "reviewed_commit_unresolved",
+        "gate": "G2",
+        "detail": "No verified repository and review commit pair for this deployment.",
+        "claimId": null
+      }
+    ]
+  }
+}
