@@ -11,3 +11,9 @@ The 196 observed addresses represent 26 distinct runtimes. Sourcify exact matche
 Trail of Bits identifies the 88mph V3 repository and reviewed commit 76cd9d1f on pages 4 and 8. The firm already has a directory entry. Function-level report bindings and status checks are pending.
 
 [Trail of Bits report](https://raw.githubusercontent.com/trailofbits/publications/cea8fdcf4e28d7ded3571137157fe7e6afaf6e70/reviews/88mph.pdf) · [Reviewed source](https://github.com/88mphapp/88mph-contracts/tree/76cd9d1fc45e65f5d0f686621fe6af85c40aa140)
+
+## Implementation history samples
+
+Two providers agreed on the deployment-block implementation of the three proxies whose pinned targets fall outside the registry. For one proxy, the providers agreed on a change at adjacent blocks and on the upgrade event at that block. For the other two, the pinned target was already present at deployment. These observations leave other times between deployment and the pinned block open.
+
+[Implementation history observations](../../../drafts/130-88mph-v3/Ethereum-implementation-history.json)
