@@ -17,3 +17,13 @@ Trail of Bits identifies the 88mph V3 repository and reviewed commit 76cd9d1f on
 Two providers agreed on the deployment-block implementation of the three proxies whose pinned targets fall outside the registry. For one proxy, the providers agreed on a change at adjacent blocks and on the upgrade event at that block. For the other two, the pinned target was already present at deployment. These observations leave other times between deployment and the pinned block open.
 
 [Implementation history observations](../../../drafts/130-88mph-v3/Ethereum-implementation-history.json)
+
+## Callable interface inventory
+
+The matched source ABIs contain 517 callable entries across 24 distinct runtimes. All 137 proxies have a verified direct ABI. The observed implementations of 104 proxies also have verified ABIs. The remaining 33 proxy implementations share a runtime whose ABI still needs verification.
+
+[Verified callable interfaces](../../../drafts/130-88mph-v3/Verified-callable-interfaces.json)
+
+The Trail of Bits comparison covers 53 repository paths present at the reviewed revision and observed in the verified deployment source bundles. The comparison records raw file hashes for each observation. Function-level scope still needs to be bound and checked.
+
+[Trail of Bits source comparisons](../../../drafts/130-88mph-v3/Trail-of-Bits-source-comparisons.json)
