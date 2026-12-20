@@ -28,10 +28,12 @@
         "registry": "https://github.com/autonomoussoftware/metronome/blob/02a3bc45f54efa2b5e15fd9666647acc7742f084/README.md#ethereum-contract-addresses"
       },
       {
-        "name": "TokenPorter",
+        "name": "MET 1.0 sunset contract",
         "address": "0x8e697a12ce228823e9ec58de186c94e2606a4020",
-        "registry": "https://github.com/autonomoussoftware/metronome/blob/02a3bc45f54efa2b5e15fd9666647acc7742f084/README.md#ethereum-contract-addresses",
-        "dependencyNote": "Pinned METToken.tokenPorter()"
+        "registry": "https://metronomedao.medium.com/metronome-whats-next-4bdd8aa7dfca",
+        "dependencyNote": "Pinned METToken.tokenPorter()",
+        "exclusion": "The project identifies its direct transaction to this address as the MET 1.0 sunset in the MET 2.0 migration. This build covers the original V1 issuance and converter.",
+        "sunsetTransaction": "0x6121777c47c9ee209956d0b31bf26d7579e25eed023324a3aab1fc8f61ac89f1"
       },
       {
         "name": "Converter SmartToken",
@@ -58,25 +60,31 @@
       {
         "name": "Fixed Income Vault Factory",
         "address": "0x7fe802b891734db681b7353bff9e6c85ce0ab200",
-        "registry": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/saffron-v2/index.js"
+        "registry": "https://docs.saffron.finance/saffron-vaults/smart-contracts"
       },
       {
         "name": "Uniswap V3 vault class",
         "address": "0x0287b2ac542331764f145f9e0ba24414a1aeece2",
-        "registry": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/saffron-v2/index.js",
-        "dependencyNote": "Enumerated by the Ethereum RestrictedVaultFactory"
+        "registry": "https://docs.saffron.finance/saffron-vaults/smart-contracts",
+        "dependencyNote": "The Ethereum factory and vault getters enumerate this exact deployed runtime class."
       },
       {
         "name": "Uniswap V3 limited-range adapter class",
         "address": "0x0279c72105ca1a1e93ff6186bc383d0d01900ae2",
-        "registry": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/saffron-v2/index.js",
-        "dependencyNote": "Enumerated by the Ethereum RestrictedVaultFactory"
+        "registry": "https://docs.saffron.finance/saffron-vaults/smart-contracts",
+        "dependencyNote": "The Ethereum factory and vault getters enumerate this exact deployed runtime class."
       },
       {
-        "name": "Earlier Uniswap V3 adapter runtime",
+        "name": "Uniswap V3 full-range adapter class",
         "address": "0x0ad858231ad934e16fd73800a4ff2ad8534471a4",
-        "registry": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/main/projects/saffron-v2/index.js",
-        "dependencyNote": "Enumerated by the Ethereum RestrictedVaultFactory"
+        "registry": "https://docs.saffron.finance/saffron-vaults/smart-contracts",
+        "dependencyNote": "The Ethereum factory and vault getters enumerate this exact deployed runtime class."
+      },
+      {
+        "name": "Vault bearer token class",
+        "address": "0x00070d150e00957095b895a01be511a07b088215",
+        "registry": "https://docs.saffron.finance/saffron-vaults/smart-contracts",
+        "dependencyNote": "The Ethereum factory and vault getters enumerate this exact deployed runtime class."
       }
     ],
     "clipper": [
@@ -662,7 +670,6 @@
         }
       },
       "verifiedSource": {
-        "registry": "https://sourcify.dev/server/v2/contract/1/0x0287b2ac542331764f145f9e0ba24414a1aeece2?fields=all",
         "http": "200",
         "pinnedRuntimeMatches": true,
         "match": "match",
@@ -692,7 +699,6 @@
         }
       },
       "verifiedSource": {
-        "registry": "https://sourcify.dev/server/v2/contract/1/0x0279c72105ca1a1e93ff6186bc383d0d01900ae2?fields=all",
         "http": "200",
         "pinnedRuntimeMatches": true,
         "match": "match",
@@ -722,9 +728,13 @@
         }
       },
       "verifiedSource": {
-        "registry": "https://sourcify.dev/server/v2/contract/1/0x0ad858231ad934e16fd73800a4ff2ad8534471a4?fields=all",
-        "http": "404",
-        "pinnedRuntimeMatches": false
+        "http": "200",
+        "pinnedRuntimeMatches": true,
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "contracts/adapters/UniV3FullRangeAdapter.sol:UniV3FullRangeAdapter",
+        "language": "Solidity",
+        "abiEntries": 32
       }
     },
     "0xbb09124743cf75dfafb22ef426503d377713b704": {
@@ -830,6 +840,22 @@
           "implementations": []
         },
         "pinnedRuntimeMatches": true
+      }
+    },
+    "0x00070d150e00957095b895a01be511a07b088215": {
+      "address": "0x00070d150e00957095b895a01be511a07b088215",
+      "providerAgreement": true,
+      "runtimeBytes": 2856,
+      "runtimeSha256": "f16487ac2304ed83a44135ae29e51c5744706319edb701d429f8720a2b2fbc75",
+      "slots": {},
+      "verifiedSource": {
+        "http": "200",
+        "pinnedRuntimeMatches": true,
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "contracts/VaultBearerToken.sol:VaultBearerToken",
+        "language": "Solidity",
+        "abiEntries": 17
       }
     }
   }
