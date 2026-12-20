@@ -1,0 +1,36 @@
+{
+  "id": "yearn-joint",
+  "name": "Yearn \u00b7 Joint strategy",
+  "version": "Ethereum \u00b7 SushiJoint, ProviderWeth and ProviderUsdc",
+  "deploymentSource": "https://raw.githubusercontent.com/yearn/yearn-security/5926ebdd9a441a47d334ba31a43f0b3565931144/audits/20220409_Mixbytes_Yearn_Joint_Strategy/Mixbytes_-_Yearn_Joint_Strategy_Security_Audit_Report.pdf",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-yearn-joint-2026-12-19.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/yearn-joint.summary.json",
+  "contracts": [
+    {
+      "key": "eth-997f3e5cae44",
+      "address": "0x997F3E5cae4455cFD225B5E43d2382C7f6B7c6E4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/joint.sol:SushiJoint"
+    },
+    {
+      "key": "eth-26244f5b4a93",
+      "address": "0x26244f5b4A933C6e595665F08F8c76108195b755",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "ProviderStrategy.sol:ProviderStrategy"
+    }
+  ],
+  "limitations": [
+    "The entry covers all three Ethereum deployments listed in the MixBytes Joint Strategy audit report."
+  ],
+  "eip1167Clones": [
+    {
+      "address": "0xb1bc173c2bcc98e8eede8af0443ace29b8fa2992",
+      "implementation": "eth-26244f5b4a93"
+    }
+  ]
+}
