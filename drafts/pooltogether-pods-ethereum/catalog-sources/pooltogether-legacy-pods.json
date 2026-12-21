@@ -1,0 +1,78 @@
+{
+  "id": "pooltogether-legacy-pods",
+  "name": "PoolTogether Legacy Pods · Ethereum",
+  "version": "Legacy Pods",
+  "deploymentSource": "https://github.com/pooltogether/pooltogether-pod-contracts/blob/3e60c1f9b974e931feded3236d15b3e0598d958d/.openzeppelin/mainnet.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-pooltogether-legacy-pods-2026-12-21.json",
+  "limitations": [
+    "Scope is the legacy DAI and USDC Pods and their shared proxy administration at the catalog block.",
+    "The standalone FixedPoint library is linked by both legacy Pod implementations. Its link-reference addresses were verified against both provider runtimes."
+  ],
+  "contracts": [
+    {
+      "key": "pooltogether-legacy-dai-pod",
+      "address": "0x9f4c5d8d9be360df36e67f52ae55c1b137b4d0c4",
+      "compilationTarget": "AdminUpgradeabilityProxy.sol:AdminUpgradeabilityProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "pooltogether-legacy-dai-pod-implementation",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "pooltogether-legacy-proxy-admin"
+        }
+      ]
+    },
+    {
+      "key": "pooltogether-legacy-dai-pod-implementation",
+      "address": "0x23aa976a4413ac655a237ff01083d62b0c4971e4",
+      "compilationTarget": "Pod.sol:Pod",
+      "role": "implementation",
+      "storage": "pooltogether-legacy-dai-pod"
+    },
+    {
+      "key": "pooltogether-legacy-usdc-pod",
+      "address": "0x6f5587e191c8b222f634c78111f97c4851663ba4",
+      "compilationTarget": "AdminUpgradeabilityProxy.sol:AdminUpgradeabilityProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "pooltogether-legacy-usdc-pod-implementation",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "pooltogether-legacy-proxy-admin"
+        }
+      ]
+    },
+    {
+      "key": "pooltogether-legacy-usdc-pod-implementation",
+      "address": "0xec6dac8357245808608aacf97346762468e550a3",
+      "compilationTarget": "Pod.sol:Pod",
+      "role": "implementation",
+      "storage": "pooltogether-legacy-usdc-pod"
+    },
+    {
+      "key": "pooltogether-legacy-proxy-admin",
+      "address": "0xe8309a662c45ceaf5e9f52610b87a03d3a3c4c24",
+      "compilationTarget": "ProxyAdmin.sol:ProxyAdmin",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "pooltogether-legacy-fixed-point",
+      "address": "0xa3a551e9987253b13af5097e8748b0ae8e8b9afa",
+      "storage": "self",
+      "role": "linked library",
+      "linkedByKey": "pooltogether-legacy-dai-pod-implementation",
+      "compilationTarget": "FixedPoint.sol:FixedPoint"
+    }
+  ],
+  "catalogReportContracts": [
+    "pooltogether-legacy-dai-pod-implementation",
+    "pooltogether-legacy-usdc-pod-implementation",
+    "pooltogether-legacy-fixed-point"
+  ]
+}
