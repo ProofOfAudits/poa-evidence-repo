@@ -48,3 +48,7 @@ The local status export rendered the 148 matching first-party rows and left 34 O
 The 34 dependency rows now have a source-version comparison. All five OpenZeppelin definitions in both deployed SecondaryEscrowToken bundles match the checksum-pinned `@openzeppelin/contracts` 2.5.0 release after removing comments and whitespace. That package match establishes the dependency version. Matching audit scope for those definitions remains open.
 
 [OpenZeppelin dependency version comparison](../../../drafts/auric-network/openzeppelin-dependency-comparison.json)
+
+The older LevelK OpenZeppelin report names four of the five dependency files and references the 2.0.0 release candidate. This is an earlier-version audit lead. Exact version-specific coverage still requires a comparison to a revision the auditor says it reviewed.
+
+[Historical OpenZeppelin report search](../../../drafts/auric-network/openzeppelin-historical-report-search.json)
