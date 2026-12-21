@@ -55,3 +55,14 @@ Both archive providers resolve the wrapper `0x6D3732801144aa45306e696a1452984223
 Two Ethereum archive providers agree that the same siUSD/USDC market and beacon were present at both ends of the reported incident date, December 16 UTC. The beacon pointed to a verified `AmmalgamPair` implementation at the start of that day. Two beacon upgrades then installed the verified `PairFrozen` and `PairBlockedAllBorrow` implementations. The original December 16 implementation differs from the one pinned in the November catalog snapshot. The date and upgrade history narrow the incident-era code candidates. A primary incident timestamp and an exact reviewed-source match remain open.
 
 [Two-provider implementation history](../../../drafts/ammalgam-dlex/december-16-implementation-history.json)
+
+
+## Position-token compiler checks
+
+Two archive providers agree on all 54 pinned position-token runtimes. Forty-eight match their individual Sourcify runtime records. The 48 source records group into four compiler input source sets. Checksum-pinned Solidity 0.8.34 builds of those four sets reproduce the ABI recorded for every member.
+
+Routescan provides verified compiler input for the other six contracts. Recompiling each of them reproduces its reported ABI and the executable runtime outside Solidity’s compiler-declared immutable slots. The separate metadata trailers differ by 32 bytes for each contract. Those six are recorded with that comparison and their exact pinned runtime digests.
+
+The position-token ABI inventory covers 2,349 callable entries across the 54 addresses. These counts describe the ABI inventory. The defining-source report bindings and Explorer release checks are still open.
+
+[Two-provider runtime evidence](../../../drafts/ammalgam-dlex/position-token-runtime-evidence.json) · [Compiler checks for 48 Sourcify records](../../../drafts/ammalgam-dlex/position-abi-compiler-checks.json) · [Compiler checks for six Routescan records](../../../drafts/ammalgam-dlex/fallback-compiler-checks.json)
