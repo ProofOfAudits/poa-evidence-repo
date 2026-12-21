@@ -1,0 +1,524 @@
+{
+  "schemaVersion": "poa-scope-supplement-v1",
+  "generatedAt": "2026-11-22T00:00:00Z",
+  "reports": [
+    {
+      "id": "axis-ackee-safe-proxy-1-4-0",
+      "protocolId": "axis-v2",
+      "firm": "Ackee Blockchain",
+      "title": "Safe smart account 1.4.0 audit",
+      "dateLabel": "28 March 2023 \u00b7 report date (Safe 1.4.0)",
+      "url": "https://raw.githubusercontent.com/safe-global/safe-smart-account/247b8ce3bdbf204a120e77f5b369d137424ddc58/docs/Safe_Audit_Report_1_4_0.pdf",
+      "sha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+      "reviewedCommit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
+      "candidatePath": "/evidence/catalog/reports/safe-cd0b0b4e83bec8a3.json",
+      "gates": {
+        "G0": "blocked",
+        "G1": "passed",
+        "G2": "blocked",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "passed",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "reviewedVersion": "Safe 1.4.0, commit eb93dbb (scope: SafeL2.sol, proxies/SafeProxyFactory.sol, handler/CompatibilityFallbackHandler.sol, libraries/MultiSendCallOnly.sol, libraries/SignMessageLib.sol with all imports, recursively); fix review on cb4b2b1.",
+      "textExtractor": "pypdf 7.1.1 (quotes checked whitespace-collapsed against the cited page)"
+    },
+    {
+      "id": "axis-openzeppelin-erc721holder-v5-0",
+      "protocolId": "axis-v2",
+      "firm": "OpenZeppelin",
+      "title": "Contracts 5.0 Release Audit",
+      "dateLabel": "3 October 2023 \u00b7 report date",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/efaa6f78ab1dde05416246e801c0baaf4f900d49/audits/2023-10-v5.0.pdf",
+      "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "reviewedCommit": null,
+      "candidatePath": "/evidence/supplements/candidates/ext-oz-v5-0.json",
+      "gates": {
+        "G0": "passed",
+        "G1": "passed",
+        "G2": "blocked",
+        "G3": "blocked",
+        "G4": "blocked",
+        "G5": "blocked",
+        "G6": "blocked",
+        "G7": "not_applicable"
+      },
+      "reviewedVersion": "OpenZeppelin Contracts 5.0 (phase 3 at b027c35)"
+    }
+  ],
+  "bindings": [
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "contracts/proxies/SafeProxy.sol",
+      "file": "contracts/proxies/SafeProxy.sol",
+      "reportId": "axis-ackee-safe-proxy-1-4-0",
+      "citation": {
+        "documentSha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+        "locator": "page:23;section:L1",
+        "page": 23,
+        "quote": "Target: SafeProxy.sol",
+        "quoteSha256": "f5e7fb0cb3ad6c7bb0dfbc967637eac2293fb75b348485998c3159810286a2e3"
+      },
+      "pathBasis": "exact-path",
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+        "repo": "safe-global/safe-smart-account",
+        "repoPath": "contracts/proxies/SafeProxy.sol",
+        "deployedSha256": "a32e2bb41a928cc17ac82a7240571e7ad8b8230555f711c13343584d8a4802bb",
+        "reviewedSha256": "a32e2bb41a928cc17ac82a7240571e7ad8b8230555f711c13343584d8a4802bb",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Findings L1 (p.23) and W4 (p.30) target SafeProxy.sol; SafeProxyFactory.sol imports it.",
+      "contractIds": [
+        "axis-governance-safe-proxy"
+      ]
+    },
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "contracts/base/FallbackManager.sol",
+      "file": "contracts/base/FallbackManager.sol",
+      "reportId": "axis-ackee-safe-proxy-1-4-0",
+      "citation": {
+        "documentSha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+        "page": 9,
+        "locator": "page:9;section:Revision 1.0 scope",
+        "quote": "following contracts with all imports (recursively): \u2022 SafeL2.sol",
+        "quoteSha256": "0f63912d5cae456b232cb4407bd30d5063ece91d3c18e858edb34da70e13593a"
+      },
+      "basis": "scope-imports",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "axis-safe-singleton"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+        "repo": "safe-global/safe-smart-account",
+        "repoPath": "contracts/base/FallbackManager.sol",
+        "deployedSha256": "209c67c9557153f2ff6f9d0a82f0c570e5eec5c2bef7735f69a1c60e8aa4058b",
+        "reviewedSha256": "209c67c9557153f2ff6f9d0a82f0c570e5eec5c2bef7735f69a1c60e8aa4058b",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The report includes all recursive SafeL2.sol imports. This file is in the import closure at the report\u2019s reviewed follow-up and has the same source bytes."
+    },
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "contracts/base/GuardManager.sol",
+      "file": "contracts/base/GuardManager.sol",
+      "reportId": "axis-ackee-safe-proxy-1-4-0",
+      "citation": {
+        "documentSha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+        "page": 9,
+        "locator": "page:9;section:Revision 1.0 scope",
+        "quote": "following contracts with all imports (recursively): \u2022 SafeL2.sol",
+        "quoteSha256": "0f63912d5cae456b232cb4407bd30d5063ece91d3c18e858edb34da70e13593a"
+      },
+      "basis": "scope-imports",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "axis-safe-singleton"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+        "repo": "safe-global/safe-smart-account",
+        "repoPath": "contracts/base/GuardManager.sol",
+        "deployedSha256": "3faa2d7ebddf3ff217767865eec31fc5b7ec6ad6f4b5abeef66fb1f0f5654dcc",
+        "reviewedSha256": "3faa2d7ebddf3ff217767865eec31fc5b7ec6ad6f4b5abeef66fb1f0f5654dcc",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The report includes all recursive SafeL2.sol imports. This file is in the import closure at the report\u2019s reviewed follow-up and has the same source bytes."
+    },
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "contracts/base/OwnerManager.sol",
+      "file": "contracts/base/OwnerManager.sol",
+      "reportId": "axis-ackee-safe-proxy-1-4-0",
+      "citation": {
+        "documentSha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+        "page": 9,
+        "locator": "page:9;section:Revision 1.0 scope",
+        "quote": "following contracts with all imports (recursively): \u2022 SafeL2.sol",
+        "quoteSha256": "0f63912d5cae456b232cb4407bd30d5063ece91d3c18e858edb34da70e13593a"
+      },
+      "basis": "scope-imports",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "axis-safe-singleton"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+        "repo": "safe-global/safe-smart-account",
+        "repoPath": "contracts/base/OwnerManager.sol",
+        "deployedSha256": "5ba538135072d73ddbc23cbd72e7f2e8307710b195b0741127a238569fa4df05",
+        "reviewedSha256": "5ba538135072d73ddbc23cbd72e7f2e8307710b195b0741127a238569fa4df05",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The report includes all recursive SafeL2.sol imports. This file is in the import closure at the report\u2019s reviewed follow-up and has the same source bytes."
+    },
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "contracts/common/StorageAccessible.sol",
+      "file": "contracts/common/StorageAccessible.sol",
+      "reportId": "axis-ackee-safe-proxy-1-4-0",
+      "citation": {
+        "documentSha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+        "page": 9,
+        "locator": "page:9;section:Revision 1.0 scope",
+        "quote": "following contracts with all imports (recursively): \u2022 SafeL2.sol",
+        "quoteSha256": "0f63912d5cae456b232cb4407bd30d5063ece91d3c18e858edb34da70e13593a"
+      },
+      "basis": "scope-imports",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "axis-safe-singleton"
+      ],
+      "codeMatch": {
+        "state": "source-identical",
+        "reviewedCommit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+        "repo": "safe-global/safe-smart-account",
+        "repoPath": "contracts/common/StorageAccessible.sol",
+        "deployedSha256": "ad06db25e900974bba445ce033f3aa309187a4a2716148291d799beae9ec43dd",
+        "reviewedSha256": "ad06db25e900974bba445ce033f3aa309187a4a2716148291d799beae9ec43dd",
+        "changedLines": 0,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "The report includes all recursive SafeL2.sol imports. This file is in the import closure at the report\u2019s reviewed follow-up and has the same source bytes."
+    },
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Holder.sol",
+      "file": "ERC721Holder.sol",
+      "reportId": "axis-openzeppelin-erc721holder-v5-0",
+      "basis": "library-same-version",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "page": 8,
+        "locator": "page:8;section:Scope Phase 3",
+        "quote": "ERC721Holder.sol",
+        "quoteSha256": "20855fe5ed3e4747b1d2dceb9d9746e17cbad3b43e0079fb499bc2a07b895114"
+      },
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "axis-timelock"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/token/ERC721/utils/ERC721Holder.sol",
+        "deployedSha256": "fa1e231eedfd128232d8f34e9599165fb302c9dee5e58ef009f3b99f7e5d930d",
+        "reviewedSha256": "81f7c9e2a957aa599b334bc3bfdccc4ae0b60d67477bad64738c16b9fd0059e0",
+        "changedLines": null,
+        "statements": {
+          "state": "identical",
+          "changed": 0
+        }
+      },
+      "note": "Phase 3 lists the complete ERC721Holder defining file and identifies the review commit. The normalized source matches."
+    },
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+      "file": "Ownable.sol",
+      "reportId": "axis-openzeppelin-erc721holder-v5-0",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "page": 7,
+        "locator": "page:7;section:Scope Phase 3",
+        "quote": "Ownable.sol",
+        "quoteSha256": "fc05e9931ad36c1c76afec41f2729f8e3212939a917d8a5a875ed549fc6a033c"
+      },
+      "basis": "library-same-version",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "axis-usdx-proxy-admin",
+        "axis-usdxmarket-proxy-admin",
+        "axis-marketconfig-proxy-admin",
+        "axis-stakedusdx-proxy-admin"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "b027c3541c03348767b62d45721eaa7d50f02b65",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/access/Ownable.sol",
+        "deployedSha256": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81",
+        "reviewedSha256": "0f8e68c7935f6bcfd6ff301f558d97c08bf547d2a072b5d993c08992cb900fc9",
+        "changedLines": 7,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      }
+    },
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+      "file": "ProxyAdmin.sol",
+      "reportId": "axis-openzeppelin-erc721holder-v5-0",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "page": 7,
+        "locator": "page:7;section:Scope Phase 2",
+        "quote": "ProxyAdmin.sol",
+        "quoteSha256": "01c2608afb59d44f6c4015cbaa073567e6b1af8a65a53d5f7ae23eae93a90926"
+      },
+      "basis": "library-same-version",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "axis-usdx-proxy-admin",
+        "axis-usdxmarket-proxy-admin",
+        "axis-marketconfig-proxy-admin",
+        "axis-stakedusdx-proxy-admin"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/transparent/ProxyAdmin.sol",
+        "deployedSha256": "4da9a90b1c8b45fdab7d73d8cf81f51cf7d990657ee4e3f943492c3bf0e4c2f1",
+        "reviewedSha256": "38eb36015a00e8f58199f733e953dba75c1066be0bc4225c151adb84c85b1a53",
+        "changedLines": 18,
+        "statements": {
+          "state": "differs",
+          "changed": 2
+        }
+      }
+    },
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+      "file": "Proxy.sol",
+      "reportId": "axis-openzeppelin-erc721holder-v5-0",
+      "citation": {
+        "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+        "page": 7,
+        "locator": "page:7;section:Scope Phase 2",
+        "quote": "Proxy.sol",
+        "quoteSha256": "bee4ad19d48a8a0a9dda524e4b220ecbad373b7a05231400fbcced621a301861"
+      },
+      "basis": "library-same-version",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "axis-usdx-proxy",
+        "axis-usdxmarket-proxy",
+        "axis-marketconfig-proxy",
+        "axis-stakedusdx-proxy"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "8fff875589443c607ac4ef2d201a6d8bec5a43c8",
+        "repo": "OpenZeppelin/openzeppelin-contracts",
+        "repoPath": "contracts/proxy/Proxy.sol",
+        "deployedSha256": "5f5081378d4bc82b814b0d64990b7f7b9c69697593b73a3341f4a269940ba540",
+        "reviewedSha256": "d9fc10ae1c8202b99e10b2b183bda656b6bddfae9f40c4f3a095eda4a02aed57",
+        "changedLines": 17,
+        "statements": {
+          "state": "differs",
+          "changed": 3
+        }
+      }
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "axis-v2",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+      "contractIds": [
+        "axis-usdx-proxy-admin",
+        "axis-usdxmarket-proxy-admin",
+        "axis-marketconfig-proxy-admin",
+        "axis-stakedusdx-proxy-admin"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The exact defining file differs at the cited reviewed revision in the OpenZeppelin Contracts v5.0 release audit."
+    },
+    {
+      "protocolId": "axis-v2",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+      "contractIds": [
+        "axis-usdx-proxy-admin",
+        "axis-usdxmarket-proxy-admin",
+        "axis-marketconfig-proxy-admin",
+        "axis-stakedusdx-proxy-admin"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The exact defining file differs at the cited reviewed revision in the OpenZeppelin Contracts v5.0 release audit."
+    },
+    {
+      "protocolId": "axis-v2",
+      "documentSha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e",
+      "sourcePath": "lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+      "contractIds": [
+        "axis-usdx-proxy",
+        "axis-usdxmarket-proxy",
+        "axis-marketconfig-proxy",
+        "axis-stakedusdx-proxy"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The exact defining file differs at the cited reviewed revision in the OpenZeppelin Contracts v5.0 release audit."
+    }
+  ],
+  "checkerReceipt": {
+    "checker": "check_code_changed.py",
+    "verificationMode": "Isolated draft with axis-v2 enabled for the existing library scope-phase rule in tnlib.LATER_VERSION_PROTOCOLS. The checker code and published settings were not changed.",
+    "baselineTotals": {
+      "FAIL": 12,
+      "PASS": 12
+    },
+    "phaseAwareTotals": {
+      "PASS": 24
+    },
+    "baselineFailureCause": "Matching bytes existed at revisions of other audit phases. The phase that actually reviewed each named file was verified against the report. Ownable.sol belongs to phase 3; Proxy.sol and ProxyAdmin.sol belong to phase 2.",
+    "rows": [
+      {
+        "functionId": "axis-marketconfig-proxy:fallback",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-stakedusdx-proxy:fallback",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdx-proxy:fallback",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdxmarket-proxy:fallback",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/Proxy.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-marketconfig-proxy-admin:0x8da5cb5b",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-stakedusdx-proxy-admin:0x8da5cb5b",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdx-proxy-admin:0x8da5cb5b",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdxmarket-proxy-admin:0x8da5cb5b",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-marketconfig-proxy-admin:0x715018a6",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-stakedusdx-proxy-admin:0x715018a6",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdx-proxy-admin:0x715018a6",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdxmarket-proxy-admin:0x715018a6",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-marketconfig-proxy-admin:0xf2fde38b",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-stakedusdx-proxy-admin:0xf2fde38b",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdx-proxy-admin:0xf2fde38b",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdxmarket-proxy-admin:0xf2fde38b",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/Ownable.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-marketconfig-proxy-admin:0xad3cb1cc",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-stakedusdx-proxy-admin:0xad3cb1cc",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdx-proxy-admin:0xad3cb1cc",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdxmarket-proxy-admin:0xad3cb1cc",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-marketconfig-proxy-admin:0x9623609d",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-stakedusdx-proxy-admin:0x9623609d",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdx-proxy-admin:0x9623609d",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-usdxmarket-proxy-admin:0x9623609d",
+        "definingSource": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol",
+        "state": "PASS"
+      }
+    ]
+  }
+}

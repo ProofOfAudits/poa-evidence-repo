@@ -1,0 +1,496 @@
+{
+  "basis": "Compares compiler-resolved deployed definitions against immutable release files and report-cited base-library diffs. An upgradeable release match establishes the deployed source variant. It does not extend the cited report scope to that variant. Only named paths in the report and the actual reviewed delta are scope leads.",
+  "reports": {
+    "2023-10-v5.0": {
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/master/audits/2023-10-v5.0.pdf",
+      "sha256": "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e"
+    },
+    "2025-04-v5.3": {
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/master/audits/2025-04-v5.3.pdf",
+      "sha256": "5a90a4fcb799576c20551a05f4706944270a1774ddb4ae7cbc2920aff81dcffb"
+    },
+    "2025-07-v5.4": {
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/master/audits/2025-07-v5.4.pdf",
+      "sha256": "7bd915d77258f17a3d098eadf703294c8ee49955bc4f27d6cc3d1da5389c6289"
+    },
+    "2026-02-v5.6": {
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/master/audits/2026-02-v5.6.pdf",
+      "sha256": "15249a5439c42a2e4805d742bbc462a61ddfe579c6dbf18abb4f543505f8e80b"
+    }
+  },
+  "groups": [
+    {
+      "deployedSourcePath": "lib/openzeppelin-contracts-upgradeable/contracts/access/AccessControlUpgradeable.sol",
+      "deployedFileSha256": "a5dee9f239e3334a7e3149dc9e72e2b0e7421813fb94660695b855384da6191e",
+      "callablesByImplementation": {
+        "0x1d8191c20c06c5628f1a977bc6d6afe7dd541cf2": [
+          "DEFAULT_ADMIN_ROLE()",
+          "getRoleAdmin(bytes32)",
+          "grantRole(bytes32,address)",
+          "hasRole(bytes32,address)",
+          "renounceRole(bytes32,address)",
+          "revokeRole(bytes32,address)"
+        ],
+        "0x2ec02d4f2c74848371b8292c8e461cd06cb37a0b": [
+          "DEFAULT_ADMIN_ROLE()",
+          "getRoleAdmin(bytes32)",
+          "grantRole(bytes32,address)",
+          "hasRole(bytes32,address)",
+          "renounceRole(bytes32,address)",
+          "revokeRole(bytes32,address)"
+        ],
+        "0x7c4ba7477f180b0370338f722c3717b3fbfda1c6": [
+          "DEFAULT_ADMIN_ROLE()",
+          "getRoleAdmin(bytes32)",
+          "grantRole(bytes32,address)",
+          "hasRole(bytes32,address)",
+          "renounceRole(bytes32,address)",
+          "revokeRole(bytes32,address)"
+        ],
+        "0xb44a8f776dba8e70f54669d0fd465136f736350d": [
+          "DEFAULT_ADMIN_ROLE()",
+          "getRoleAdmin(bytes32)",
+          "grantRole(bytes32,address)",
+          "hasRole(bytes32,address)",
+          "renounceRole(bytes32,address)",
+          "revokeRole(bytes32,address)"
+        ]
+      },
+      "upstreamVariant": "upgradeable",
+      "releaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts-upgradeable/e725abddf1e01cf05ace496e950fc8e243cc7cab/contracts/access/AccessControlUpgradeable.sol",
+      "releaseFileSha256": "a5dee9f239e3334a7e3149dc9e72e2b0e7421813fb94660695b855384da6191e",
+      "releaseComparison": "identical",
+      "reviewedComparisons": [
+        {
+          "report": "2025-07-v5.4",
+          "scopePage": 5,
+          "scopeQuote": "\u2502   \u2514\u2500\u2500 AccessControl.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/f6fea85717b1a09300c7a783554696a0d6f3df12/contracts/access/AccessControl.sol",
+          "reviewedFileSha256": "68433d433d14b9ca32eeaa6fbc7f409495bf3dd4274622e7858616e3bcf622bf",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/e4f70216d759d8e6a64144a9e1f7bbeed78e7079/contracts/access/AccessControl.sol",
+          "diffBaseFileSha256": "2a6209420909ff3f892bd461db4e96c98937f0a78987c3b6c5b24990830d034d",
+          "reviewedDiffComparison": "imports-only",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2026-02-v5.6",
+          "scopePage": 5,
+          "scopeQuote": "\u2502   \u251c\u2500\u2500 AccessControl.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/68e4095c1de9853ae264852178c4466a3046323e/contracts/access/AccessControl.sol",
+          "reviewedFileSha256": "1afea65cec6dd33eda740d9ae91777ddf581072aecf55e52499a0043a5246432",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/access/AccessControl.sol",
+          "diffBaseFileSha256": "93c8ebfe7b36ef4d180f1660a5a741125691957726209720af476fdd5c7bac43",
+          "reviewedDiffComparison": "imports-only",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2023-10-v5.0",
+          "scopePage": 7,
+          "scopeQuote": "\u2502   \u251c\u2500\u2500 AccessControl.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/b027c3541c03348767b62d45721eaa7d50f02b65/contracts/access/AccessControl.sol",
+          "reviewedFileSha256": "a1e447aa79dbfb330ade137153ef482d1a36f06fe8c1f6a122d798ee41f8de69",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        }
+      ]
+    },
+    {
+      "deployedSourcePath": "lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/ERC20Upgradeable.sol",
+      "deployedFileSha256": "5c0c6f1cc199d0e388beb7cb63b8d157b878fe7018f29fe83a3dd3c9102c4e8b",
+      "callablesByImplementation": {
+        "0x1d8191c20c06c5628f1a977bc6d6afe7dd541cf2": [
+          "allowance(address,address)",
+          "approve(address,uint256)",
+          "balanceOf(address)",
+          "name()",
+          "symbol()",
+          "totalSupply()",
+          "transfer(address,uint256)",
+          "transferFrom(address,address,uint256)"
+        ],
+        "0x7c4ba7477f180b0370338f722c3717b3fbfda1c6": [
+          "allowance(address,address)",
+          "balanceOf(address)",
+          "decimals()",
+          "name()",
+          "symbol()",
+          "totalSupply()",
+          "transfer(address,uint256)"
+        ]
+      },
+      "upstreamVariant": "upgradeable",
+      "releaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts-upgradeable/e725abddf1e01cf05ace496e950fc8e243cc7cab/contracts/token/ERC20/ERC20Upgradeable.sol",
+      "releaseFileSha256": "5c0c6f1cc199d0e388beb7cb63b8d157b878fe7018f29fe83a3dd3c9102c4e8b",
+      "releaseComparison": "identical",
+      "reviewedComparisons": [
+        {
+          "report": "2025-07-v5.4",
+          "scopePage": 6,
+          "scopeQuote": "|   |   \u2514\u2500\u2500 ERC20.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/f6fea85717b1a09300c7a783554696a0d6f3df12/contracts/token/ERC20/ERC20.sol",
+          "reviewedFileSha256": "feb7aa32b1d12061706ce57a483ccbb4d331807892cb8aad75c4752d9b6b8865",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/e4f70216d759d8e6a64144a9e1f7bbeed78e7079/contracts/token/ERC20/ERC20.sol",
+          "diffBaseFileSha256": "c08afc9ba498f2e0262075e565baccd4311db16a354ac63b3d14b930a5c69671",
+          "reviewedDiffComparison": "identical",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2026-02-v5.6",
+          "scopePage": 6,
+          "scopeQuote": "\u2502   \u2502   \u251c\u2500\u2500 ERC20.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/68e4095c1de9853ae264852178c4466a3046323e/contracts/token/ERC20/ERC20.sol",
+          "reviewedFileSha256": "50f34ae16a067a41c2c1091445d11d63788e54c717677cb6d6b0e4cdea2ad21d",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/token/ERC20/ERC20.sol",
+          "diffBaseFileSha256": "9f906af4cba6e7e091dc12d45e6687e1239cf82d17678198424250fd64ab96bd",
+          "reviewedDiffComparison": "identical",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2023-10-v5.0",
+          "scopePage": 6,
+          "scopeQuote": "\u2502   \u251c\u2500\u2500 ERC20.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/99a4cfca17279b77ae945b30cf9f7e87b21bf6f8/contracts/token/ERC20/ERC20.sol",
+          "reviewedFileSha256": "84257bc6807e47382f74bab7d15dd082b50f9584df5411a611de7ea4945e3332",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        }
+      ]
+    },
+    {
+      "deployedSourcePath": "lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC20PermitUpgradeable.sol",
+      "deployedFileSha256": "f624b376be44f15b6d25fc26bd3bd13f511160640d228c7e93dbf17310b81ab9",
+      "callablesByImplementation": {
+        "0x7c4ba7477f180b0370338f722c3717b3fbfda1c6": [
+          "DOMAIN_SEPARATOR()"
+        ]
+      },
+      "upstreamVariant": "upgradeable",
+      "releaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts-upgradeable/e725abddf1e01cf05ace496e950fc8e243cc7cab/contracts/token/ERC20/extensions/ERC20PermitUpgradeable.sol",
+      "releaseFileSha256": "f624b376be44f15b6d25fc26bd3bd13f511160640d228c7e93dbf17310b81ab9",
+      "releaseComparison": "identical",
+      "reviewedComparisons": [
+        {
+          "report": "2025-07-v5.4",
+          "scopePage": 6,
+          "scopeQuote": "|   |   |   \u251c\u2500\u2500 ERC20Permit.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/f6fea85717b1a09300c7a783554696a0d6f3df12/contracts/token/ERC20/extensions/ERC20Permit.sol",
+          "reviewedFileSha256": "b8b7073ce9e1d0b2e9f65c77da705053b171ddbe34b24e6c2e86c59a70c390fa",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/e4f70216d759d8e6a64144a9e1f7bbeed78e7079/contracts/token/ERC20/extensions/ERC20Permit.sol",
+          "diffBaseFileSha256": "75f9f66db047b1413aa45538a53211e7b20479d74c3dd2657335bf4dc50b8811",
+          "reviewedDiffComparison": "identical",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2026-02-v5.6",
+          "scopePage": 6,
+          "scopeQuote": "\u2502   \u2502   \u2502   \u251c\u2500\u2500 ERC20Permit.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/68e4095c1de9853ae264852178c4466a3046323e/contracts/token/ERC20/extensions/ERC20Permit.sol",
+          "reviewedFileSha256": "53584e84cd4851447b3149219f8c1b41397f7c753f85da07eda7f17ac6846e47",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/token/ERC20/extensions/ERC20Permit.sol",
+          "diffBaseFileSha256": "076f17ea572a2761ec40fd5d4e982ef13c3e8fbd1b667628c50bf6e60ab0882f",
+          "reviewedDiffComparison": "differs",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2023-10-v5.0",
+          "scopePage": 6,
+          "scopeQuote": "\u2502   \u2502   \u251c\u2500\u2500 ERC20Permit.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/99a4cfca17279b77ae945b30cf9f7e87b21bf6f8/contracts/token/ERC20/extensions/ERC20Permit.sol",
+          "reviewedFileSha256": "f70255e8805d72acbd7e7891f9431e1d6b6d30cd995897a0e49236b9d466e600",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        }
+      ]
+    },
+    {
+      "deployedSourcePath": "lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC4626Upgradeable.sol",
+      "deployedFileSha256": "8769acf7e5cb0c978bdf117255097c59afb250b725f9114145eed6e59a9f35f0",
+      "callablesByImplementation": {
+        "0x1d8191c20c06c5628f1a977bc6d6afe7dd541cf2": [
+          "asset()",
+          "convertToAssets(uint256)",
+          "convertToShares(uint256)",
+          "decimals()",
+          "deposit(uint256,address)",
+          "mint(uint256,address)",
+          "previewDeposit(uint256)",
+          "previewMint(uint256)"
+        ]
+      },
+      "upstreamVariant": "upgradeable",
+      "releaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts-upgradeable/e725abddf1e01cf05ace496e950fc8e243cc7cab/contracts/token/ERC20/extensions/ERC4626Upgradeable.sol",
+      "releaseFileSha256": "8769acf7e5cb0c978bdf117255097c59afb250b725f9114145eed6e59a9f35f0",
+      "releaseComparison": "identical",
+      "reviewedComparisons": [
+        {
+          "report": "2025-07-v5.4",
+          "scopePage": 6,
+          "scopeQuote": "|   |   |   \u2514\u2500\u2500 ERC4626.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/f6fea85717b1a09300c7a783554696a0d6f3df12/contracts/token/ERC20/extensions/ERC4626.sol",
+          "reviewedFileSha256": "1141d9d79147da5567f9ee069e44ba11db796c4ddfa25f761e88c0f6df07b330",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/e4f70216d759d8e6a64144a9e1f7bbeed78e7079/contracts/token/ERC20/extensions/ERC4626.sol",
+          "diffBaseFileSha256": "ae9ebec93361fedcef698b834876642ca20d06732a1737298a0e8fca9c51f3f0",
+          "reviewedDiffComparison": "identical",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2026-02-v5.6",
+          "scopePage": 6,
+          "scopeQuote": "\u2502   \u2502   \u2502   \u251c\u2500\u2500 ERC4626.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/68e4095c1de9853ae264852178c4466a3046323e/contracts/token/ERC20/extensions/ERC4626.sol",
+          "reviewedFileSha256": "ba8de90f6238cdfd7555d1bcfbe4ee2cfa8736bb7850210c8beb8a06b10e2792",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/token/ERC20/extensions/ERC4626.sol",
+          "diffBaseFileSha256": "1411daee7cd45ad8b9eaccde2071ccfdf277b78f07e2591aca91c92c62d66c13",
+          "reviewedDiffComparison": "differs",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2023-10-v5.0",
+          "scopePage": 6,
+          "scopeQuote": "\u2502   \u2502   \u251c\u2500\u2500 ERC4626.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/99a4cfca17279b77ae945b30cf9f7e87b21bf6f8/contracts/token/ERC20/extensions/ERC4626.sol",
+          "reviewedFileSha256": "bdaaf4f0dd447b4b27ccfc5789113bac3be4907972b9f29e7fd759f354bb8d31",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2025-04-v5.3",
+          "scopePage": 4,
+          "scopeQuote": "ERC20/extensions/ERC4626.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/d4b2e98c737f54a21961b39d6bba13b839f3b6f4/contracts/token/ERC20/extensions/ERC4626.sol",
+          "reviewedFileSha256": "de84919008f65947ef586ebbb9d4dd8d024304a1a08a9d9e408dbe46ef3d2871",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/acd4ff74de833399287ed6b31b4debf6b2b35527/contracts/token/ERC20/extensions/ERC4626.sol",
+          "diffBaseFileSha256": "556f6226a37eca849ecf4801ed5571e24da593bf9a9ee6092f1510c1601b2468",
+          "reviewedDiffComparison": "differs",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        }
+      ]
+    },
+    {
+      "deployedSourcePath": "lib/openzeppelin-contracts-upgradeable/contracts/utils/cryptography/EIP712Upgradeable.sol",
+      "deployedFileSha256": "91c98a39169b1ad2a4babb09e7a7c89d895956739d3f960701911cbc8b542050",
+      "callablesByImplementation": {
+        "0x7c4ba7477f180b0370338f722c3717b3fbfda1c6": [
+          "eip712Domain()"
+        ]
+      },
+      "upstreamVariant": "upgradeable",
+      "releaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts-upgradeable/e725abddf1e01cf05ace496e950fc8e243cc7cab/contracts/utils/cryptography/EIP712Upgradeable.sol",
+      "releaseFileSha256": "91c98a39169b1ad2a4babb09e7a7c89d895956739d3f960701911cbc8b542050",
+      "releaseComparison": "identical",
+      "reviewedComparisons": [
+        {
+          "report": "2025-07-v5.4",
+          "scopePage": 6,
+          "scopeQuote": "|   \u251c\u2500\u2500 EIP712.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/f6fea85717b1a09300c7a783554696a0d6f3df12/contracts/utils/cryptography/EIP712.sol",
+          "reviewedFileSha256": "911706e27f5057f7ebe5ef795c5062755bc71890f6a153142bb474f3fb9bd141",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/e4f70216d759d8e6a64144a9e1f7bbeed78e7079/contracts/utils/cryptography/EIP712.sol",
+          "diffBaseFileSha256": "75b837fe3868fd4217cc5e9a6ca89055b7277dc7a41b01db0fe6253ebe6aa95d",
+          "reviewedDiffComparison": "identical",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2026-02-v5.6",
+          "scopePage": 7,
+          "scopeQuote": "\u2502   \u251c\u2500\u2500 EIP712.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/68e4095c1de9853ae264852178c4466a3046323e/contracts/utils/cryptography/EIP712.sol",
+          "reviewedFileSha256": "2845caaaf70757b6cce612ae4ffbec2c382cb3d1cb9765c98fa649c0f5f1c794",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/utils/cryptography/EIP712.sol",
+          "diffBaseFileSha256": "c20e0789a53610b2551058e0bd556dcd2caa20a7457348c3c73df037fba88861",
+          "reviewedDiffComparison": "identical",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        },
+        {
+          "report": "2023-10-v5.0",
+          "scopePage": 7,
+          "scopeQuote": "\u2502   \u2514\u2500\u2500 EIP712.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/8fff875589443c607ac4ef2d201a6d8bec5a43c8/contracts/utils/cryptography/EIP712.sol",
+          "reviewedFileSha256": "4972885c2553247e7dec183c3e159e89fb4ac5bac4257f9871282edc40a69c59",
+          "deployedComparison": "distinct upgradeable variant; report names base source"
+        }
+      ]
+    },
+    {
+      "deployedSourcePath": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+      "deployedFileSha256": "93c8ebfe7b36ef4d180f1660a5a741125691957726209720af476fdd5c7bac43",
+      "callablesByImplementation": {
+        "0xd6bb04711e41aa41b9130ad41ee6884755914c0b": [
+          "DEFAULT_ADMIN_ROLE()",
+          "getRoleAdmin(bytes32)",
+          "grantRole(bytes32,address)",
+          "hasRole(bytes32,address)",
+          "renounceRole(bytes32,address)",
+          "revokeRole(bytes32,address)"
+        ]
+      },
+      "upstreamVariant": "base",
+      "releaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/access/AccessControl.sol",
+      "releaseFileSha256": "93c8ebfe7b36ef4d180f1660a5a741125691957726209720af476fdd5c7bac43",
+      "releaseComparison": "identical",
+      "reviewedComparisons": [
+        {
+          "report": "2025-07-v5.4",
+          "scopePage": 5,
+          "scopeQuote": "\u2502   \u2514\u2500\u2500 AccessControl.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/f6fea85717b1a09300c7a783554696a0d6f3df12/contracts/access/AccessControl.sol",
+          "reviewedFileSha256": "68433d433d14b9ca32eeaa6fbc7f409495bf3dd4274622e7858616e3bcf622bf",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/e4f70216d759d8e6a64144a9e1f7bbeed78e7079/contracts/access/AccessControl.sol",
+          "diffBaseFileSha256": "2a6209420909ff3f892bd461db4e96c98937f0a78987c3b6c5b24990830d034d",
+          "reviewedDiffComparison": "imports-only",
+          "deployedComparison": "identical"
+        },
+        {
+          "report": "2026-02-v5.6",
+          "scopePage": 5,
+          "scopeQuote": "\u2502   \u251c\u2500\u2500 AccessControl.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/68e4095c1de9853ae264852178c4466a3046323e/contracts/access/AccessControl.sol",
+          "reviewedFileSha256": "1afea65cec6dd33eda740d9ae91777ddf581072aecf55e52499a0043a5246432",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/access/AccessControl.sol",
+          "diffBaseFileSha256": "93c8ebfe7b36ef4d180f1660a5a741125691957726209720af476fdd5c7bac43",
+          "reviewedDiffComparison": "imports-only",
+          "deployedComparison": "imports-only"
+        },
+        {
+          "report": "2023-10-v5.0",
+          "scopePage": 7,
+          "scopeQuote": "\u2502   \u251c\u2500\u2500 AccessControl.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/b027c3541c03348767b62d45721eaa7d50f02b65/contracts/access/AccessControl.sol",
+          "reviewedFileSha256": "a1e447aa79dbfb330ade137153ef482d1a36f06fe8c1f6a122d798ee41f8de69",
+          "deployedComparison": "differs"
+        }
+      ]
+    },
+    {
+      "deployedSourcePath": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+      "deployedFileSha256": "4a5946a9ea4abbaef29225dc42da6c50c66bb13cae1b592607222599b0526f64",
+      "callablesByImplementation": {
+        "0xd6bb04711e41aa41b9130ad41ee6884755914c0b": [
+          "CANCELLER_ROLE()",
+          "EXECUTOR_ROLE()",
+          "PROPOSER_ROLE()",
+          "cancel(bytes32)",
+          "execute(address,uint256,bytes,bytes32,bytes32)",
+          "executeBatch(address[],uint256[],bytes[],bytes32,bytes32)",
+          "getMinDelay()",
+          "getOperationState(bytes32)",
+          "getTimestamp(bytes32)",
+          "hashOperation(address,uint256,bytes,bytes32,bytes32)",
+          "hashOperationBatch(address[],uint256[],bytes[],bytes32,bytes32)",
+          "isOperation(bytes32)",
+          "isOperationDone(bytes32)",
+          "isOperationPending(bytes32)",
+          "isOperationReady(bytes32)",
+          "schedule(address,uint256,bytes,bytes32,bytes32,uint256)",
+          "scheduleBatch(address[],uint256[],bytes[],bytes32,bytes32,uint256)",
+          "supportsInterface(bytes4)",
+          "updateDelay(uint256)"
+        ]
+      },
+      "upstreamVariant": "base",
+      "releaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/governance/TimelockController.sol",
+      "releaseFileSha256": "4a5946a9ea4abbaef29225dc42da6c50c66bb13cae1b592607222599b0526f64",
+      "releaseComparison": "identical",
+      "reviewedComparisons": [
+        {
+          "report": "2025-07-v5.4",
+          "scopePage": 5,
+          "scopeQuote": "|   \u2514\u2500\u2500 TimeLockController.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/f6fea85717b1a09300c7a783554696a0d6f3df12/contracts/governance/TimelockController.sol",
+          "reviewedFileSha256": "edbd02cd6e784b41033d6c1f47cad91884920fb7352939c4df5e9a9d0bb26e37",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/e4f70216d759d8e6a64144a9e1f7bbeed78e7079/contracts/governance/TimelockController.sol",
+          "diffBaseFileSha256": "c5e32f6b19282ebc328621c463e8b94e1d9acca58ee1b58eadedb1edb88d44f8",
+          "reviewedDiffComparison": "imports-only",
+          "deployedComparison": "identical"
+        },
+        {
+          "report": "2026-02-v5.6",
+          "scopePage": 5,
+          "scopeQuote": "\u2502   \u251c\u2500\u2500 TimelockController.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/68e4095c1de9853ae264852178c4466a3046323e/contracts/governance/TimelockController.sol",
+          "reviewedFileSha256": "aee5500ceb8c0e5224551f673f5d3948773b8c7de3558560300332db99b5c759",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/governance/TimelockController.sol",
+          "diffBaseFileSha256": "4a5946a9ea4abbaef29225dc42da6c50c66bb13cae1b592607222599b0526f64",
+          "reviewedDiffComparison": "differs",
+          "deployedComparison": "differs"
+        }
+      ]
+    },
+    {
+      "deployedSourcePath": "lib/openzeppelin-contracts/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+      "deployedFileSha256": "08dbc044feab0e187a81a52142f907be598ecca0d35311766a346343af7b18af",
+      "callablesByImplementation": {
+        "0xd6bb04711e41aa41b9130ad41ee6884755914c0b": [
+          "onERC1155BatchReceived(address,address,uint256[],uint256[],bytes)",
+          "onERC1155Received(address,address,uint256,uint256,bytes)"
+        ]
+      },
+      "upstreamVariant": "base",
+      "releaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+      "releaseFileSha256": "08dbc044feab0e187a81a52142f907be598ecca0d35311766a346343af7b18af",
+      "releaseComparison": "identical",
+      "reviewedComparisons": [
+        {
+          "report": "2025-07-v5.4",
+          "scopePage": 6,
+          "scopeQuote": "|       |   \u251c\u2500\u2500 ERC1155Holder.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/f6fea85717b1a09300c7a783554696a0d6f3df12/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+          "reviewedFileSha256": "654b36a6100124195ee1999bc2a7b2a37ca0b3ed845ad94cb3f494eecdd15892",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/e4f70216d759d8e6a64144a9e1f7bbeed78e7079/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+          "diffBaseFileSha256": "8e2baa224856aa31b2b8706b2a9eb9c43694a04cfd02cb7886aba2f88014b1dd",
+          "reviewedDiffComparison": "identical",
+          "deployedComparison": "identical"
+        },
+        {
+          "report": "2026-02-v5.6",
+          "scopePage": 7,
+          "scopeQuote": "\u2502   \u2502       \u2514\u2500\u2500 ERC1155Holder.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/68e4095c1de9853ae264852178c4466a3046323e/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+          "reviewedFileSha256": "ee184c9620ae770a9ccf9d21d1e6fd1177eed668f4e92707b51e9ef36d7c9469",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+          "diffBaseFileSha256": "08dbc044feab0e187a81a52142f907be598ecca0d35311766a346343af7b18af",
+          "reviewedDiffComparison": "identical",
+          "deployedComparison": "identical"
+        },
+        {
+          "report": "2023-10-v5.0",
+          "scopePage": 6,
+          "scopeQuote": "\u2502       \u251c\u2500\u2500 ERC1155Holder.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/99a4cfca17279b77ae945b30cf9f7e87b21bf6f8/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+          "reviewedFileSha256": "ab6423f484895f7aedba2e8e10d7b2786ba26a3dc25a3f864b2f8d02ccf5876f",
+          "deployedComparison": "differs"
+        }
+      ]
+    },
+    {
+      "deployedSourcePath": "lib/openzeppelin-contracts/contracts/token/ERC721/utils/ERC721Holder.sol",
+      "deployedFileSha256": "fa1e231eedfd128232d8f34e9599165fb302c9dee5e58ef009f3b99f7e5d930d",
+      "callablesByImplementation": {
+        "0xd6bb04711e41aa41b9130ad41ee6884755914c0b": [
+          "onERC721Received(address,address,uint256,bytes)"
+        ]
+      },
+      "upstreamVariant": "base",
+      "releaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/token/ERC721/utils/ERC721Holder.sol",
+      "releaseFileSha256": "fa1e231eedfd128232d8f34e9599165fb302c9dee5e58ef009f3b99f7e5d930d",
+      "releaseComparison": "identical",
+      "reviewedComparisons": [
+        {
+          "report": "2026-02-v5.6",
+          "scopePage": 6,
+          "scopeQuote": "\u2502   \u2502       \u251c\u2500\u2500 ERC721Holder.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/68e4095c1de9853ae264852178c4466a3046323e/contracts/token/ERC721/utils/ERC721Holder.sol",
+          "reviewedFileSha256": "2d50f70b857cae57572c0139e3d9d84cbe3edcc18492581af36befa15c36cb3f",
+          "diffBaseSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/c64a1edb67b6e3f4a15cca8909c9482ad33a02b0/contracts/token/ERC721/utils/ERC721Holder.sol",
+          "diffBaseFileSha256": "fa1e231eedfd128232d8f34e9599165fb302c9dee5e58ef009f3b99f7e5d930d",
+          "reviewedDiffComparison": "identical",
+          "deployedComparison": "identical"
+        },
+        {
+          "report": "2023-10-v5.0",
+          "scopePage": 8,
+          "scopeQuote": "\u2502   \u2502        \u2514\u2500\u2500 ERC721Holder.sol",
+          "reviewedSource": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/b027c3541c03348767b62d45721eaa7d50f02b65/contracts/token/ERC721/utils/ERC721Holder.sol",
+          "reviewedFileSha256": "81f7c9e2a957aa599b334bc3bfdccc4ae0b60d67477bad64738c16b9fd0059e0",
+          "deployedComparison": "identical"
+        }
+      ]
+    }
+  ]
+}

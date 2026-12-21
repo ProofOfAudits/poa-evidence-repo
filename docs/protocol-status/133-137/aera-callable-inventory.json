@@ -1,0 +1,2583 @@
+{
+  "report": {
+    "url": "https://raw.githubusercontent.com/aera-finance/aera-contracts-public/main/v2/audits/spearbit/2023-09-22.pdf",
+    "sha256": "1e162f179f039b35024c8f904935f410e6983d9cf8a613be1d900a9c1b2d7cda",
+    "reviewedCommit": "2adbc057107333239d5cfa05a39006fe2703e02c",
+    "reviewedRepository": "https://github.com/GauntletNetworks/aera-contracts-v2",
+    "reviewedRevisionAvailability": "The original repository and the public mirror did not expose this commit.",
+    "pathStatus": {
+      "src/v2/AeraVaultV2.sol": {
+        "page": 6,
+        "path": "src/v2/AeraVaultV2.sol",
+        "url": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+      },
+      "src/v2/AeraVaultAssetRegistry.sol": {
+        "page": 7,
+        "path": "src/v2/AeraVaultAssetRegistry.sol",
+        "url": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+      },
+      "src/v2/AeraVaultHooks.sol": {
+        "page": 8,
+        "path": "src/v2/AeraVaultHooks.sol",
+        "url": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+      },
+      "src/v2/AeraV2Factory.sol": null,
+      "src/v2/AeraVaultV2Factory.sol": {
+        "page": 8,
+        "path": "src/v2/AeraVaultV2Factory.sol",
+        "url": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2Factory.sol#L63-L71"
+      }
+    }
+  },
+  "summary": {
+    "representativeCallables": 189,
+    "representativeNamedByScope": 172,
+    "addresses": 246
+  },
+  "groups": [
+    {
+      "representative": "0x01d443c59cc28eff1e243ed08780512b62266f3d",
+      "compilationTarget": "src/v2/AeraVaultAssetRegistry.sol:AeraVaultAssetRegistry",
+      "compilationVersion": "0.8.21+commit.d9974bed",
+      "addressesWithEquivalentRuntime": [
+        "0x01d443c59cc28eff1e243ed08780512b62266f3d",
+        "0x026106ddb897ee4055d744b28487d27b0b2739d1",
+        "0x02f8df13103549331eb96998d5e45995001c6377",
+        "0x057debc2a218fc465c8eb6d03ec0fd4a6c18b030",
+        "0x0f418a06d6dcbce4eacea18b2fbfe2f6b29f0c8b",
+        "0x100ae5c154fb56cc0f5c29177147887f6aa7bf24",
+        "0x10d9c320aa9ba32bffedc08ba7b0446e8e0d9ad8",
+        "0x1115aeed2c99a8ec2b588036aec7e920d0a84f62",
+        "0x143189a158c86f85483bb390b42312e980e41f3f",
+        "0x14d5c45581580975af2ac61403393bb42d6639b7",
+        "0x1ad357adaf5c16dc6401bbef2bf8d4d96d0fc13c",
+        "0x2294a6bc558aae0638a4eedd8fed6578e983987b",
+        "0x27397e8074a5dddf98ec27261c6b8d16c0613111",
+        "0x29db9c8420052a9b1c86a9f860b9c021bcbdc3a7",
+        "0x2a8038f40b722a7973b283459cc11e41f6fddb62",
+        "0x2b3c0815facc7684aae6165e2c8a8d3f5fa36c23",
+        "0x2f0af31633792e4d5d23524fa62fdd9852e62f34",
+        "0x3240ba9b3dcf8afdba65acb291c0f80cf61ca4aa",
+        "0x32f94a3d77a13e92ed6b6415a2636e7dd0e382be",
+        "0x35e41e10bd663054fb87fb5229a1d619842d9a33",
+        "0x3601bcdbe7f2c69597380c1bff2f5919f4801f62",
+        "0x373d6098cf76bf75bc752f64aa3cf82cc1157e4e",
+        "0x3777ce0ac01ebb78d4f35187b47695bf6c4976db",
+        "0x3d9f4896a175cfbfbc6ae41aac17712ccd81a379",
+        "0x44427ad60e555950bcafebfc59dd3989d05195dd",
+        "0x451e892546a537643852e955c8bf10a910e7850a",
+        "0x460af0b697aed54db7293373a24985f2edab3bcd",
+        "0x46b0e818490361ecfc963f0a939a444e02e6f9bc",
+        "0x4bcf5d1b71332d08431a7f229439170e864c1a39",
+        "0x4dbe3920d9da0c3a8e9247952bc5708003a6dd59",
+        "0x58e0df71e9a3b45d76b8c10ea6e6abd6f8cf6f86",
+        "0x5b432966bf87ad0d8231f5b55d7b5ac392d677b1",
+        "0x5d280bf61dc10056aac6d454b6c80413e33f1313",
+        "0x60aa4a7ed1cad9ba4a111dfeb7439590b729dc95",
+        "0x60c8f3930d279756d828fc17c4a1e7045d26d335",
+        "0x62e5b4fa74f709994a6d2c969ea6b5635a51f327",
+        "0x63a811a442eb58e79e6ea28361ec6436817dd280",
+        "0x665db72ad8a997674528cb7abfaca793c15eae9b",
+        "0x6ad6c622effc1b3de6e55cdcfedb482d7b844f1e",
+        "0x6d18cce76b0ec255b3904b159c8253e512f89aeb",
+        "0x725cffbec0432c550ea81d4b5143990484250679",
+        "0x72c7cb6250ffad391439249585bf3b386cab28c4",
+        "0x77a3460801fa71ac747e34c1c5582ee472b906b9",
+        "0x7a4438dc8a35e8aecb4ea5e839fc6cad8ee3a648",
+        "0x7e67d787285add74f57bf021677e0df431ec30ee",
+        "0x7ee732eb447c1f1df13ec41b99a4c4dfd9191c7f",
+        "0x8340bdbd4138cd182a9c982862f08bafb5d900f2",
+        "0x87df811d157f57bb7e1da1b3c032220ce45eb9e6",
+        "0x8a3a217b006355f3c9e36926cd59b196ec6d1e94",
+        "0x8e525a601d34d24924ad4f83cc387efbbbc4761c",
+        "0x90175f2c497591b85668c92a13c2981886f2ee4f",
+        "0x93123e9f2901d4aee21639e902f74b67c4e92e2f",
+        "0x97b4cbfef31ba3dae72ceb4573541df319ba1925",
+        "0x9ac34d9f13ac617695e51d11dcb81109bea06117",
+        "0xa04ee9859aa867cebb6934326eb00c5dfb5dd327",
+        "0xa0a3f87322da85f4a1cf770847a165dadcb1ddc2",
+        "0xa2c9b3722367c04d37b55fd2b031d39e6288be22",
+        "0xa36485c6c3b869313b72991910f57279804de90d",
+        "0xa99f1b322d6dc9d1599c4a6fb41fd12f9d675696",
+        "0xad9b876dffafa3cf580486c21fd1d0f2dab33815",
+        "0xb95ab98980b91b16e734a498c67cee6ed2474cb8",
+        "0xba5d3d7e6f1e4fa9e35c7c434762f5f1f3b54182",
+        "0xbb322a6b28e7057afc00dc8b8dd8a32daef694cd",
+        "0xbb52925eaeba70f50e936ac87cd78ee848059e62",
+        "0xc71c52425969286daad647e4088394c572d64fd9",
+        "0xcb56a4a150b9938b0ee10352e86a073ff1376ec4",
+        "0xcc5955401de12ce654ba4384c7eaadfa241e4c75",
+        "0xcc5cc5f86b4ee0c1020f0fa91ad5f302a881b208",
+        "0xcfd378934177944a71dc9aa08d4107fe2002ef33",
+        "0xd1be68828f7eb6c454b62162bc35d973a9870083",
+        "0xd344f43f0fa2737cd8d3a5839b6b3784c626aa11",
+        "0xd4ea62fdec4fcbb0e2568ae0637d25bd376e6724",
+        "0xd7ee6a5bf700698f06517f4e6017970311917343",
+        "0xe2863d4df3cd11857fdf8250b2071afd4e67414e",
+        "0xe4177eb2ab058a96d9d495069635fa4488517361",
+        "0xe87db67060168a2f0ecd55b8d11a6853ded4629f",
+        "0xfb413531d3b0f478edeacd3450e7ab01dbd8608e"
+      ],
+      "functions": [
+        {
+          "signature": "GRACE_PERIOD_TIME()",
+          "selector": "0xed2f8603",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 18,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "MAX_ASSETS()",
+          "selector": "0x76b1d08f",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 15,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "acceptOwnership()",
+          "selector": "0x79ba5097",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 52,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "addAsset((address,uint256,bool,address))",
+          "selector": "0x210663d0",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 274,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "assets()",
+          "selector": "0x71a97305",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 388,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "feeToken()",
+          "selector": "0x647846a5",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "numYieldAssets()",
+          "selector": "0x4c478a56",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 41,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "numeraireToken()",
+          "selector": "0x1fb6c52d",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 24,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "owner()",
+          "selector": "0x8da5cb5b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 43,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "pendingOwner()",
+          "selector": "0xe30c3978",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "removeAsset(address)",
+          "selector": "0x4a5e42b1",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 315,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "renounceOwnership()",
+          "selector": "0x715018a6",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 61,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "sequencer()",
+          "selector": "0x5c1bba38",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 33,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "spotPrices()",
+          "selector": "0xedf94acd",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 398,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 476,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "sweep(address,uint256)",
+          "selector": "0x6ea056a9",
+          "definingSource": "src/v2/Sweepable.sol",
+          "definingContract": "Sweepable",
+          "sourceSha256": "b4446f924ee6f20f32956b916804fe22d24c9f3b466209d4c43d75d75a63ed13",
+          "definitionLine": 16,
+          "namedByReport": null
+        },
+        {
+          "signature": "transferOwnership(address)",
+          "selector": "0xf2fde38b",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 623,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "vault()",
+          "selector": "0xfbfa77cf",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 21,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "wrappedNativeToken()",
+          "selector": "0x17fcb39b",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "6f4020044c397924d3a5df1439f0d128f976eaf2a0696073816d5574d6278de3",
+          "definitionLine": 30,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        }
+      ]
+    },
+    {
+      "representative": "0x029ddfccb7004e2e5d8e68af4c5a6b3b4feba658",
+      "compilationTarget": "src/v2/AeraVaultHooks.sol:AeraVaultHooks",
+      "compilationVersion": "0.8.21+commit.d9974bed",
+      "addressesWithEquivalentRuntime": [
+        "0x029ddfccb7004e2e5d8e68af4c5a6b3b4feba658",
+        "0x515524eab87b1f5902b51ab3b324e82c96ba59a8",
+        "0xcbd709abb9244730bcbbc6403292e955022bc906",
+        "0xd287773927ad3b7836cb8a953e418529e2b3ea02"
+      ],
+      "functions": [
+        {
+          "signature": "acceptOwnership()",
+          "selector": "0x79ba5097",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 52,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "addTargetSighash(address,bytes4)",
+          "selector": "0x61e87811",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 148,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterDeposit((address,uint256)[])",
+          "selector": "0x2f40e5b8",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 185,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterFinalize()",
+          "selector": "0x683acef0",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 310,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterSubmit((address,uint256,bytes)[])",
+          "selector": "0xa0e38c81",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 237,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterWithdraw((address,uint256)[])",
+          "selector": "0x34d184ae",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 199,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeDeposit((address,uint256)[])",
+          "selector": "0x162146fb",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 178,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeFinalize()",
+          "selector": "0xbfd31dc4",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 307,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeSubmit((address,uint256,bytes)[])",
+          "selector": "0x3280648e",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 206,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeWithdraw((address,uint256)[])",
+          "selector": "0xb9989275",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 192,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "cumulativeDailyMultiplier()",
+          "selector": "0xe8ae44aa",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 42,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "currentDay()",
+          "selector": "0x5c9302c9",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 39,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "decommission()",
+          "selector": "0x7f068c0f",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 317,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "minDailyValue()",
+          "selector": "0xd20fb647",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 31,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "owner()",
+          "selector": "0x8da5cb5b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 43,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "pendingOwner()",
+          "selector": "0xe30c3978",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "removeTargetSighash(address,bytes4)",
+          "selector": "0xe87b3abe",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 158,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "renounceOwnership()",
+          "selector": "0x715018a6",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 61,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 330,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "sweep(address,uint256)",
+          "selector": "0x6ea056a9",
+          "definingSource": "src/v2/Sweepable.sol",
+          "definingContract": "Sweepable",
+          "sourceSha256": "b4446f924ee6f20f32956b916804fe22d24c9f3b466209d4c43d75d75a63ed13",
+          "definitionLine": 16,
+          "namedByReport": null
+        },
+        {
+          "signature": "targetSighashAllowed(address,bytes4)",
+          "selector": "0x01871a83",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 343,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "transferOwnership(address)",
+          "selector": "0xf2fde38b",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 405,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "vault()",
+          "selector": "0xfbfa77cf",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 36,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        }
+      ]
+    },
+    {
+      "representative": "0x03b8a62a02a3e9995f8d6f6717f14aa770b48bca",
+      "compilationTarget": "src/v2/AeraVaultHooks.sol:AeraVaultHooks",
+      "compilationVersion": "0.8.21+commit.d9974bed",
+      "addressesWithEquivalentRuntime": [
+        "0x03b8a62a02a3e9995f8d6f6717f14aa770b48bca",
+        "0x05cf9cdc3ce643c937192f038e4a39cce009f3bb",
+        "0x0be8e24b18ce1781e0b64c12eb69420f58b74c93",
+        "0x0cf1bd1375ff686b090dd3eddc2b36867992d8c0",
+        "0x103392072ec16252785e7ca5b5ac823ac9f2b296",
+        "0x12af80f70e8ed00c28e84f3d5756d640a1b21c04",
+        "0x16d5a9fa7b490ba4c9630cba048bee8946bc84f6",
+        "0x17bb83ec2d1e8bd9ad8c2a037d83538c1f0b332c",
+        "0x2057136be0c3cf18461bf74e009cf3000754566c",
+        "0x20f790181d4f6b4d08d571632afe3e4659120b5e",
+        "0x26b5b2b4867c052f825a0deab1472e190670e970",
+        "0x27a157ad4cd0fd3fed88b9acc7d8ce8d7c0f29dd",
+        "0x27aea2f233c61d547aaee7690f9f747eb8807f88",
+        "0x27e1efe5ed782a95496de2d2695ebde6ed5a23b0",
+        "0x2ffe46429caa325f4625411ddbf7e825989bb8df",
+        "0x30ff061c43f210665e1d21b5ae06a8d3783b69a3",
+        "0x3376d86666d06664f23a41a32a43448b0155d1e3",
+        "0x37713631adee15b1063387656e6590ad73539edf",
+        "0x395b2499a1e8df1d7fd22951975abcc9d85bb3b4",
+        "0x3a5dafbd151fb1446e24fd0eb8f8d45c409f0411",
+        "0x40d526cc9e3fc9a0f82fb556cf33ce14c201e88d",
+        "0x420022a32a29925cc89dbbe08d2ecda7c92efb8d",
+        "0x469f5a8a1e1283a00a4974ee4c87109195a28909",
+        "0x470c7f7fdfd7152be077f7f94bcf6ec804967984",
+        "0x4a1ab36af3fa53a8dd7d7af28b4ca996d7212e2e",
+        "0x4b28f6316f6a1332294ac7cc2c5021e9c7a82d06",
+        "0x5033a4fd887cc4223ddc554c45ab64d63fa8b0d1",
+        "0x557d9aa5418397bcd8d96775ddd1e7904890c954",
+        "0x59b870111ab4e4cf0b13cd790fe3a964f700e522",
+        "0x5a1608aebccbb90c70b6c3e40b99f1fd32cae0bd",
+        "0x5f3f109d09af240b7dc6a3a4c265326b99c30f43",
+        "0x605b123c241ff43f755a69d8e3d7586decff9e5a",
+        "0x673f30303cc5672877aabc2d63f41ab6308a2221",
+        "0x6b1194c3b51c772bb7ad65db0a2ff0e5d5797a62",
+        "0x7d404d5cad3f71535b531090a28267d3e55c8454",
+        "0x7e1e673c6b3ce2af96824b02c5300a105784ac8b",
+        "0x81bed7e725487ecd5309bd84e649e85ddc0fda6b",
+        "0x81da7d11d664210e7b3f9a5516377c82ccbaf11b",
+        "0x820788210bcb35883876cf91f14dd24648b1343d",
+        "0x933ad39feb35793b4d6b0a543db39b033eb5d2c1",
+        "0x93b581d5cc174fc5da342cfa2e60758d90a08e53",
+        "0x9441a02a28916984fe93c9f29ea9ce8e516b707a",
+        "0x9971baf09365896458e6eb16a78fdf1aacf15ee3",
+        "0xa01314ecf521e2bf17559623eeb609ca58a593e3",
+        "0xa041583d0a963482e22d74f844642512663af173",
+        "0xa22fa328d4af9f3424f50902ba6aa365869d2d34",
+        "0xa3e8f38831e44cc7260fd87204499f36ffe240ad",
+        "0xa881e3ab7eb12ffb7e8760de6cdcc56a489ddde6",
+        "0xaab9cb1897eae052f92eb9c1810ec34be596d034",
+        "0xac5276d50acc0e4dd0ba8adc9cb44297b41a92dd",
+        "0xaf04eef33f713c89f4f4c3c8c49b220f00b4c621",
+        "0xb01bcb6e665c80af85b7ce3423cb99243016bcee",
+        "0xb3830bdf131d2d9776d6e3aea210948c5b1e12ab",
+        "0xb5f59ca6937551a060789bea0cc4896185614ee4",
+        "0xb6cb5e3affa299a2fe4a0f8f7963d5aee9912a5c",
+        "0xb779ba0a8699a89a8353161dc87c710a633161bd",
+        "0xb888d0ca1aa1082f5338c17523dbf9a6588dc30a",
+        "0xb986723644168affce02120c85dff7fcb5ec98ac",
+        "0xbd6d4c1bf9a258d5228fd3f1e0ba5672fc14955a",
+        "0xbd782d0dff3980a91c887ee578fc883edd162d6b",
+        "0xc3b20a9a45de0c3f601ab419a90c3cb8a775e9fe",
+        "0xca7061a27062b39b242c2132150ba37b26fbd44f",
+        "0xcc9ecec1454a05fd37df1e35959edc8e30aeec8e",
+        "0xcdb875be10fdd96af920243991f5f7adf84ddfa2",
+        "0xd426ac5b0ed038327d5fa1a8fbd148dbb06395f7",
+        "0xd500ffb0bd31574bcf868016b2008d1ef40539f1",
+        "0xd5682f96ed599691dcafe698c626ebe28efbd533",
+        "0xd8906c95e9c5ef98d87d96752bd8b6f88cb4d9db",
+        "0xdd3eac8399eca153dae3dbed237a119f8a253db3",
+        "0xe1706c24d74af0d7e6c10952c62f8c91f6947954",
+        "0xe4d5811d8185ee82224f3d16d659544de9ea59d6",
+        "0xe7c1e5ddb43eb1b86b2b2009ea167536e5454816",
+        "0xeab7d57c76af6de2d45332251934f851347b8264",
+        "0xec645c3750021db8b155ef12094bb0395e8c107c",
+        "0xf1ab30b802eafc95bee589a725d9327a7cd57d90",
+        "0xf8b8c7ed1dcb1e40aaf5cbff8f9aa2b8baa5638c",
+        "0xff3f994f8590b061fb973826d2ded1cbabdc4fc3"
+      ],
+      "functions": [
+        {
+          "signature": "acceptOwnership()",
+          "selector": "0x79ba5097",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 52,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "addTargetSighash(address,bytes4)",
+          "selector": "0x61e87811",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 148,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterDeposit((address,uint256)[])",
+          "selector": "0x2f40e5b8",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 185,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterFinalize()",
+          "selector": "0x683acef0",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 310,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterSubmit((address,uint256,bytes)[])",
+          "selector": "0xa0e38c81",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 237,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterWithdraw((address,uint256)[])",
+          "selector": "0x34d184ae",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 199,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeDeposit((address,uint256)[])",
+          "selector": "0x162146fb",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 178,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeFinalize()",
+          "selector": "0xbfd31dc4",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 307,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeSubmit((address,uint256,bytes)[])",
+          "selector": "0x3280648e",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 206,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeWithdraw((address,uint256)[])",
+          "selector": "0xb9989275",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 192,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "cumulativeDailyMultiplier()",
+          "selector": "0xe8ae44aa",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 42,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "currentDay()",
+          "selector": "0x5c9302c9",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 39,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "decommission()",
+          "selector": "0x7f068c0f",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 317,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "minDailyValue()",
+          "selector": "0xd20fb647",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 31,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "owner()",
+          "selector": "0x8da5cb5b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 43,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "pendingOwner()",
+          "selector": "0xe30c3978",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "removeTargetSighash(address,bytes4)",
+          "selector": "0xe87b3abe",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 158,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "renounceOwnership()",
+          "selector": "0x715018a6",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 61,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 330,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "sweep(address,uint256)",
+          "selector": "0x6ea056a9",
+          "definingSource": "src/v2/Sweepable.sol",
+          "definingContract": "Sweepable",
+          "sourceSha256": "b4446f924ee6f20f32956b916804fe22d24c9f3b466209d4c43d75d75a63ed13",
+          "definitionLine": 16,
+          "namedByReport": null
+        },
+        {
+          "signature": "targetSighashAllowed(address,bytes4)",
+          "selector": "0x01871a83",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 343,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "transferOwnership(address)",
+          "selector": "0xf2fde38b",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 405,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "vault()",
+          "selector": "0xfbfa77cf",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 36,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        }
+      ]
+    },
+    {
+      "representative": "0x07e5b4bc7ec02d1955faf24f5625ce431374cb91",
+      "compilationTarget": "src/v2/AeraVaultV2.sol:AeraVaultV2",
+      "compilationVersion": "0.8.21+commit.d9974bed",
+      "addressesWithEquivalentRuntime": [
+        "0x07e5b4bc7ec02d1955faf24f5625ce431374cb91",
+        "0x099808422ec31751466a790aa09688cf8edfba06",
+        "0x0ac59d886d0789b1d004720f11df492ecd39a930",
+        "0x14c79c24b2a82ce36e3f3d693aeea17e268f5a98",
+        "0x15caceaf5dc1af51a09c98fa50b21d5bfce2c210",
+        "0x1715c26daa558df139247b88936d66a3b3abe94b",
+        "0x17a6f4e1fdb26b3355f240530a25bb78f43e1287",
+        "0x1d01d2e962a9316e605adb6600e006e1bb807997",
+        "0x1d7bcd117756ac8debc9d99282c8ec4811f3aeb7",
+        "0x260995e5ffeaaa540c6debb91c7716f72b2c970f",
+        "0x296448fd860f94509a0d8d07226b65c6f0210852",
+        "0x2c9f8043d4b6a37489eea91437c14d206acddeb9",
+        "0x2e2e57bb1272acb11a5a0da677ddbcb8c9906255",
+        "0x304ec56222b0576f29f6f35ab6dd5805796fc133",
+        "0x31cd98a6088b51c782e40271c1634c56b8f91d8f",
+        "0x321301f1b2b3f6a67df4b581d7e7ebd205a021d9",
+        "0x343390b95291b87dc64b884bb00165d646ff62df",
+        "0x36d8a78c0eabc0340c7bae316991fe1ee9244776",
+        "0x39195becfa627aee1f8a0f0f81edced38f2e902a",
+        "0x3992470550ca4b7c63bcab2dbc1ee7a1a4469d14",
+        "0x3b2c098f16be7253c612b6e62a15a46e69e6be52",
+        "0x3fc95825641d3fb494170debd143f1af7f5487b4",
+        "0x41d8a1c798f4b2d0cd063aaaf7a8fb8ea9c98124",
+        "0x47562b3738c439b80fe4012e6d40c8acb51ce136",
+        "0x47781e98598fae044b392dbbaf75f8818717e422",
+        "0x4965aa64b78d176fad47c64d33908a29410286d4",
+        "0x55a04bcb4144036d17923f3367850ad1081ec769",
+        "0x564bc596affd8eb9c5065bc37835d801f3830c9e",
+        "0x5ab1948a552dc00bbf0fa02e545ae902822458ae",
+        "0x5b0c6067a60055eae107f1363b597d67d023175a",
+        "0x63b036eb8c38e71fca531f30f411ac805ce550b5",
+        "0x66b08c35a0fd624e420add6b21cc66fa81f3e5b3",
+        "0x6893c371a2f7eac2fc8da210e3f4e75e28e28e0d",
+        "0x699489f76fcccac539e4d22b518274decb6c7df5",
+        "0x6c25ae178ac3466a63a552d4d6509c3d7385a0b8",
+        "0x71e2f2ec935e4bcb7f7fb6f65d397be64a39095c",
+        "0x753660e0c93e3cbd25faca7a347058bbbec0919c",
+        "0x7698d97b37c9b766399e56ee17d31303b9ee30c8",
+        "0x7c8406384f7a5c147a6add16407803be146147e4",
+        "0x8447d80cd573922cb34a8e40e64533ef7d650e1f",
+        "0x847855f5066a91b9101f41d988a3d3674dea802c",
+        "0x84b7a1e952222935ce105a436556554e9e4b5b40",
+        "0x85033fadded1eccb39826092cf7ce73d6e08f873",
+        "0x8624f61cc6e5a86790e173712afdd480fa8b73ba",
+        "0x8697b83daa544e55a568163af14666f7383d993b",
+        "0x8c8fb9957ef787d273f4fa200371a2c235c6c63e",
+        "0x8d7c89fbc143406f257cf12213a26066f2c64503",
+        "0x8fc3df1cd63d62959eafc164d803b9a51e8765a1",
+        "0x97fa0d8d98cb736aab9ef3c0f0b931e321ea7280",
+        "0x9f1210a391c6186c5b85ac9e09ca220092c1289f",
+        "0xa12f2ae0287ebba60bd54da11a01cbf769fd7027",
+        "0xa17443de5fbe40c62c170ea6eba5c83002026fa5",
+        "0xa7184f943c5eebd5c871e5fbcac6e57c737eba68",
+        "0xa891051d4d8c8b34b157fe4047da02126f7ebf75",
+        "0xaa1fb27fafff6010f963e610d0e2e00c665c5898",
+        "0xaeccdbedc3d3cb148ffc5bd8014b2a3a5ac36fab",
+        "0xb038f04131769be3f3cd23790085b686fcb3fe8c",
+        "0xb0853fc50ae9d8518d9789b8bcca09d061120ebd",
+        "0xb3283a570c848a47f5d157e895fc1ed998a2830e",
+        "0xb6d391b63447774523a6f391d8b4703f102ee57d",
+        "0xba0ffe7a6122e13c38d9a81ee30dc71eb4e9ad96",
+        "0xbb482ae1b5ce4abb7710600a89968c101f05b9da",
+        "0xbfc05a6a4b8c5d8bf07fc159fb8fc44a1892b781",
+        "0xd065f89b0d379cce0bc375f8dafde01fb9af6f5a",
+        "0xd243c77814729b0b5d351966c3ebf0ab852d2cde",
+        "0xd73ef0c5552d6e95a203e5c08615c169b0245bf6",
+        "0xdcee9bf5c0ee631efdb02f47164c671d4bbb9e77",
+        "0xe6a185896c861fa61175b54de752978c374e4507",
+        "0xe8c01f6df7745315731844759a4bf85e0d8cfb23",
+        "0xea80378241f494f2473f2112e510c8119c6bb1e5",
+        "0xf1d1fa810175916b73ab63f18980c779db0603ac",
+        "0xf334438dc085114a70b2191e1f0ce8c43a416a2e",
+        "0xf33f452d45929c25a819832a3f79efa416885ce1",
+        "0xf60c7aa098ac3be4f3532034dd2a49e068d333d4",
+        "0xfa60e843a52eff94901f43ac08232b59351192cc",
+        "0xfc57d3c100deec9940d5078a75fc0462f88b10fa",
+        "0xff8432ea93ce82ef9a8a7fbd2ed160ad9eda732e"
+      ],
+      "functions": [
+        {
+          "signature": "acceptOwnership()",
+          "selector": "0x79ba5097",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 52,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "assetRegistry()",
+          "selector": "0x979d7e86",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 47,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "claim()",
+          "selector": "0x4e71d92d",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 511,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "deposit((address,uint256)[])",
+          "selector": "0x59e97475",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 188,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "execute((address,uint256,bytes))",
+          "selector": "0x5c1c6dcd",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 331,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "fee()",
+          "selector": "0xddca3f43",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 44,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "feeRecipient()",
+          "selector": "0x46904840",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 61,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "feeTotal()",
+          "selector": "0x37bfc1ef",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 76,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "fees(address)",
+          "selector": "0xfaaebd21",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 73,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "finalize()",
+          "selector": "0x4bb278f3",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 360,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "finalized()",
+          "selector": "0xb3f05b97",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 64,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "guardian()",
+          "selector": "0x452a9320",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 58,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "holdings()",
+          "selector": "0xe79bf13b",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 542,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "hooks()",
+          "selector": "0xcd7033c4",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 55,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "lastFeeCheckpoint()",
+          "selector": "0x779b3c00",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 79,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "lastFeeTokenPrice()",
+          "selector": "0x2575e80b",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 70,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "lastValue()",
+          "selector": "0x43183834",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 67,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "owner()",
+          "selector": "0x8da5cb5b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 43,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "pause()",
+          "selector": "0x8456cb59",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 401,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "paused()",
+          "selector": "0x5c975abb",
+          "definingSource": "src/v2/dependencies/openzeppelin/Pausable.sol",
+          "definingContract": "Pausable",
+          "sourceSha256": "70573711d98de5e6d1776a53ce73e375579c356cb464aa80c0a163ac9a0bfded",
+          "definitionLine": 64,
+          "namedByReport": null
+        },
+        {
+          "signature": "pendingOwner()",
+          "selector": "0xe30c3978",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "renounceOwnership()",
+          "selector": "0x715018a6",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 569,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "resume()",
+          "selector": "0x046f7da2",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 414,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "setGuardianAndFeeRecipient(address,address)",
+          "selector": "0x69eb50ef",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 288,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "setHooks(address)",
+          "selector": "0xfb63daa1",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 306,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "submit((address,uint256,bytes)[])",
+          "selector": "0x4e8bc852",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 429,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 558,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "transferOwnership(address)",
+          "selector": "0xf2fde38b",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 574,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "value()",
+          "selector": "0x3fa4f245",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 550,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "withdraw((address,uint256)[])",
+          "selector": "0xecdbb2b3",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 237,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "wrappedNativeToken()",
+          "selector": "0x17fcb39b",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "333e2a32b00b20d6b132dd6fd510e0de3c2998eff31607923fc350318cdf78ea",
+          "definitionLine": 50,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        }
+      ]
+    },
+    {
+      "representative": "0x1318d65c761b7ef8c767d724d22c1d5608fb590a",
+      "compilationTarget": "src/v2/AeraVaultAssetRegistry.sol:AeraVaultAssetRegistry",
+      "compilationVersion": "0.8.21+commit.d9974bed",
+      "addressesWithEquivalentRuntime": [
+        "0x1318d65c761b7ef8c767d724d22c1d5608fb590a",
+        "0x148dfb85a90ff55ad3dfdaa345febf494a2e23d9",
+        "0xc7252fa289128597631eeca427cbde6e14559d33"
+      ],
+      "functions": [
+        {
+          "signature": "GRACE_PERIOD_TIME()",
+          "selector": "0xed2f8603",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 18,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "MAX_ASSETS()",
+          "selector": "0x76b1d08f",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 15,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "acceptOwnership()",
+          "selector": "0x79ba5097",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 52,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "addAsset((address,uint256,bool,address))",
+          "selector": "0x210663d0",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 274,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "assets()",
+          "selector": "0x71a97305",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 388,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "feeToken()",
+          "selector": "0x647846a5",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "numYieldAssets()",
+          "selector": "0x4c478a56",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 41,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "numeraireToken()",
+          "selector": "0x1fb6c52d",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 24,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "owner()",
+          "selector": "0x8da5cb5b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 43,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "pendingOwner()",
+          "selector": "0xe30c3978",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "removeAsset(address)",
+          "selector": "0x4a5e42b1",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 315,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "renounceOwnership()",
+          "selector": "0x715018a6",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 61,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "sequencer()",
+          "selector": "0x5c1bba38",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 33,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "spotPrices()",
+          "selector": "0xedf94acd",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 398,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 474,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "sweep(address,uint256)",
+          "selector": "0x6ea056a9",
+          "definingSource": "src/v2/Sweepable.sol",
+          "definingContract": "Sweepable",
+          "sourceSha256": "b4446f924ee6f20f32956b916804fe22d24c9f3b466209d4c43d75d75a63ed13",
+          "definitionLine": 16,
+          "namedByReport": null
+        },
+        {
+          "signature": "transferOwnership(address)",
+          "selector": "0xf2fde38b",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 621,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "vault()",
+          "selector": "0xfbfa77cf",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 21,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        },
+        {
+          "signature": "wrappedNativeToken()",
+          "selector": "0x17fcb39b",
+          "definingSource": "src/v2/AeraVaultAssetRegistry.sol",
+          "definingContract": "AeraVaultAssetRegistry",
+          "sourceSha256": "c8a547ca665f16b6819d00fb41e58e55ed8c0aa85b428cc4ae1ad989c2f8bbc5",
+          "definitionLine": 30,
+          "namedByReport": {
+            "page": 7,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultAssetRegistry.sol#L186-L226"
+          }
+        }
+      ]
+    },
+    {
+      "representative": "0x13bfb5cb75586f8a365282ed92f1ef0c52cc0c9d",
+      "compilationTarget": "src/v2/AeraVaultHooks.sol:AeraVaultHooks",
+      "compilationVersion": "0.8.21+commit.d9974bed",
+      "addressesWithEquivalentRuntime": [
+        "0x13bfb5cb75586f8a365282ed92f1ef0c52cc0c9d",
+        "0x3a9eb5a963099eba6745b81245d5b3680d74c8f6",
+        "0x6af3f5ae6adf03fe737ad42dbd152b2a08db7d1c"
+      ],
+      "functions": [
+        {
+          "signature": "acceptOwnership()",
+          "selector": "0x79ba5097",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 52,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "addTargetSighash(address,bytes4)",
+          "selector": "0x61e87811",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 148,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterDeposit((address,uint256)[])",
+          "selector": "0x2f40e5b8",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 185,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterFinalize()",
+          "selector": "0x683acef0",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 310,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterSubmit((address,uint256,bytes)[])",
+          "selector": "0xa0e38c81",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 237,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "afterWithdraw((address,uint256)[])",
+          "selector": "0x34d184ae",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 199,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeDeposit((address,uint256)[])",
+          "selector": "0x162146fb",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 178,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeFinalize()",
+          "selector": "0xbfd31dc4",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 307,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeSubmit((address,uint256,bytes)[])",
+          "selector": "0x3280648e",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 206,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "beforeWithdraw((address,uint256)[])",
+          "selector": "0xb9989275",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 192,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "cumulativeDailyMultiplier()",
+          "selector": "0xe8ae44aa",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 42,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "currentDay()",
+          "selector": "0x5c9302c9",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 39,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "decommission()",
+          "selector": "0x7f068c0f",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 317,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "minDailyValue()",
+          "selector": "0xd20fb647",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 31,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "owner()",
+          "selector": "0x8da5cb5b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 43,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "pendingOwner()",
+          "selector": "0xe30c3978",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "removeTargetSighash(address,bytes4)",
+          "selector": "0xe87b3abe",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 158,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "renounceOwnership()",
+          "selector": "0x715018a6",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 61,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 330,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "sweep(address,uint256)",
+          "selector": "0x6ea056a9",
+          "definingSource": "src/v2/Sweepable.sol",
+          "definingContract": "Sweepable",
+          "sourceSha256": "b4446f924ee6f20f32956b916804fe22d24c9f3b466209d4c43d75d75a63ed13",
+          "definitionLine": 16,
+          "namedByReport": null
+        },
+        {
+          "signature": "targetSighashAllowed(address,bytes4)",
+          "selector": "0x01871a83",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 343,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "transferOwnership(address)",
+          "selector": "0xf2fde38b",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 405,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        },
+        {
+          "signature": "vault()",
+          "selector": "0xfbfa77cf",
+          "definingSource": "src/v2/AeraVaultHooks.sol",
+          "definingContract": "AeraVaultHooks",
+          "sourceSha256": "c78159286d36045a910b708acee277fcff679743da4c465f3b98c952e98f46e5",
+          "definitionLine": 36,
+          "namedByReport": {
+            "page": 8,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultHooks.sol#L215-L243"
+          }
+        }
+      ]
+    },
+    {
+      "representative": "0x38896b4ac8420b8a2b768001da44d11109f1797d",
+      "compilationTarget": "src/v2/AeraV2Factory.sol:AeraV2Factory",
+      "compilationVersion": "0.8.21+commit.d9974bed",
+      "addressesWithEquivalentRuntime": [
+        "0x38896b4ac8420b8a2b768001da44d11109f1797d"
+      ],
+      "functions": [
+        {
+          "signature": "acceptOwnership()",
+          "selector": "0x79ba5097",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 52,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "computeVaultAddress(bytes32,string,(address,address,address,uint256))",
+          "selector": "0x170ee284",
+          "definingSource": "src/v2/AeraV2Factory.sol",
+          "definingContract": "AeraV2Factory",
+          "sourceSha256": "b074f59c52e6d7035350cebf65828ea1fe5c3e0a69f0f0536e424bed38a0955e",
+          "definitionLine": 134,
+          "namedByReport": null
+        },
+        {
+          "signature": "create(bytes32,string,(address,address,address,uint256),(address,address,(address,uint256,bool,address)[],address,address,address),(address,address,uint256,(address,bytes4)[]))",
+          "selector": "0xab0c0a18",
+          "definingSource": "src/v2/AeraV2Factory.sol",
+          "definingContract": "AeraV2Factory",
+          "sourceSha256": "b074f59c52e6d7035350cebf65828ea1fe5c3e0a69f0f0536e424bed38a0955e",
+          "definitionLine": 78,
+          "namedByReport": null
+        },
+        {
+          "signature": "owner()",
+          "selector": "0x8da5cb5b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 43,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "parameters()",
+          "selector": "0x89035730",
+          "definingSource": "src/v2/AeraV2Factory.sol",
+          "definingContract": "AeraV2Factory",
+          "sourceSha256": "b074f59c52e6d7035350cebf65828ea1fe5c3e0a69f0f0536e424bed38a0955e",
+          "definitionLine": 22,
+          "namedByReport": null
+        },
+        {
+          "signature": "pendingOwner()",
+          "selector": "0xe30c3978",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "renounceOwnership()",
+          "selector": "0x715018a6",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 61,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "sweep(address,uint256)",
+          "selector": "0x6ea056a9",
+          "definingSource": "src/v2/Sweepable.sol",
+          "definingContract": "Sweepable",
+          "sourceSha256": "b4446f924ee6f20f32956b916804fe22d24c9f3b466209d4c43d75d75a63ed13",
+          "definitionLine": 16,
+          "namedByReport": null
+        },
+        {
+          "signature": "transferOwnership(address)",
+          "selector": "0xf2fde38b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 35,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "wrappedNativeToken()",
+          "selector": "0x17fcb39b",
+          "definingSource": "src/v2/AeraV2Factory.sol",
+          "definingContract": "AeraV2Factory",
+          "sourceSha256": "b074f59c52e6d7035350cebf65828ea1fe5c3e0a69f0f0536e424bed38a0955e",
+          "definitionLine": 17,
+          "namedByReport": null
+        }
+      ]
+    },
+    {
+      "representative": "0x3d6eef6a92b15361697698695334e98c5db91d6b",
+      "compilationTarget": "src/v2/AeraVaultV2.sol:AeraVaultV2",
+      "compilationVersion": "0.8.21+commit.d9974bed",
+      "addressesWithEquivalentRuntime": [
+        "0x3d6eef6a92b15361697698695334e98c5db91d6b",
+        "0x744bff6ca503955d87fa6a90b866d8f952805c43",
+        "0x9ecf0d8dcc0076dd153749bece0762acae1c9049"
+      ],
+      "functions": [
+        {
+          "signature": "acceptOwnership()",
+          "selector": "0x79ba5097",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 52,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "assetRegistry()",
+          "selector": "0x979d7e86",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 47,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "claim()",
+          "selector": "0x4e71d92d",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 510,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "deposit((address,uint256)[])",
+          "selector": "0x59e97475",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 188,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "execute((address,uint256,bytes))",
+          "selector": "0x5c1c6dcd",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 330,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "fee()",
+          "selector": "0xddca3f43",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 44,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "feeRecipient()",
+          "selector": "0x46904840",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 61,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "feeTotal()",
+          "selector": "0x37bfc1ef",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 76,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "fees(address)",
+          "selector": "0xfaaebd21",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 73,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "finalize()",
+          "selector": "0x4bb278f3",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 359,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "finalized()",
+          "selector": "0xb3f05b97",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 64,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "guardian()",
+          "selector": "0x452a9320",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 58,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "holdings()",
+          "selector": "0xe79bf13b",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 541,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "hooks()",
+          "selector": "0xcd7033c4",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 55,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "lastFeeCheckpoint()",
+          "selector": "0x779b3c00",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 79,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "lastFeeTokenPrice()",
+          "selector": "0x2575e80b",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 70,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "lastValue()",
+          "selector": "0x43183834",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 67,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "owner()",
+          "selector": "0x8da5cb5b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 43,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "pause()",
+          "selector": "0x8456cb59",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 400,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "paused()",
+          "selector": "0x5c975abb",
+          "definingSource": "src/v2/dependencies/openzeppelin/Pausable.sol",
+          "definingContract": "Pausable",
+          "sourceSha256": "70573711d98de5e6d1776a53ce73e375579c356cb464aa80c0a163ac9a0bfded",
+          "definitionLine": 64,
+          "namedByReport": null
+        },
+        {
+          "signature": "pendingOwner()",
+          "selector": "0xe30c3978",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "renounceOwnership()",
+          "selector": "0x715018a6",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 568,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "resume()",
+          "selector": "0x046f7da2",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 413,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "setGuardianAndFeeRecipient(address,address)",
+          "selector": "0x69eb50ef",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 288,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "setHooks(address)",
+          "selector": "0xfb63daa1",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 305,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "submit((address,uint256,bytes)[])",
+          "selector": "0x4e8bc852",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 428,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "supportsInterface(bytes4)",
+          "selector": "0x01ffc9a7",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 557,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "transferOwnership(address)",
+          "selector": "0xf2fde38b",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 573,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "value()",
+          "selector": "0x3fa4f245",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 549,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "withdraw((address,uint256)[])",
+          "selector": "0xecdbb2b3",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 237,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        },
+        {
+          "signature": "wrappedNativeToken()",
+          "selector": "0x17fcb39b",
+          "definingSource": "src/v2/AeraVaultV2.sol",
+          "definingContract": "AeraVaultV2",
+          "sourceSha256": "be712fc1314062539dc3fd78d4555208b153c4d21bf65bdbd4c3c6c95082a2a1",
+          "definitionLine": 50,
+          "namedByReport": {
+            "page": 6,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/AeraVaultV2.sol#L169-L224"
+          }
+        }
+      ]
+    },
+    {
+      "representative": "0x9500948c2beeeb2da4cc3aa21cb05bd2e7c27191",
+      "compilationTarget": "src/v2/AeraV2Factory.sol:AeraV2Factory",
+      "compilationVersion": "0.8.21+commit.d9974bed",
+      "addressesWithEquivalentRuntime": [
+        "0x9500948c2beeeb2da4cc3aa21cb05bd2e7c27191"
+      ],
+      "functions": [
+        {
+          "signature": "acceptOwnership()",
+          "selector": "0x79ba5097",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 52,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "computeVaultAddress(bytes32,string,(address,address,address,uint256))",
+          "selector": "0x170ee284",
+          "definingSource": "src/v2/AeraV2Factory.sol",
+          "definingContract": "AeraV2Factory",
+          "sourceSha256": "b074f59c52e6d7035350cebf65828ea1fe5c3e0a69f0f0536e424bed38a0955e",
+          "definitionLine": 134,
+          "namedByReport": null
+        },
+        {
+          "signature": "create(bytes32,string,(address,address,address,uint256),(address,address,(address,uint256,bool,address)[],address,address,address),(address,address,uint256,(address,bytes4)[]))",
+          "selector": "0xab0c0a18",
+          "definingSource": "src/v2/AeraV2Factory.sol",
+          "definingContract": "AeraV2Factory",
+          "sourceSha256": "b074f59c52e6d7035350cebf65828ea1fe5c3e0a69f0f0536e424bed38a0955e",
+          "definitionLine": 78,
+          "namedByReport": null
+        },
+        {
+          "signature": "owner()",
+          "selector": "0x8da5cb5b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 43,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "parameters()",
+          "selector": "0x89035730",
+          "definingSource": "src/v2/AeraV2Factory.sol",
+          "definingContract": "AeraV2Factory",
+          "sourceSha256": "b074f59c52e6d7035350cebf65828ea1fe5c3e0a69f0f0536e424bed38a0955e",
+          "definitionLine": 22,
+          "namedByReport": null
+        },
+        {
+          "signature": "pendingOwner()",
+          "selector": "0xe30c3978",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 27,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "renounceOwnership()",
+          "selector": "0x715018a6",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable.sol",
+          "definingContract": "Ownable",
+          "sourceSha256": "4afc2ea276eabb4e345bc03d568ea2c594abfa27910b8699530abe30c5453ccc",
+          "definitionLine": 61,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable.sol#L61-L63"
+          }
+        },
+        {
+          "signature": "sweep(address,uint256)",
+          "selector": "0x6ea056a9",
+          "definingSource": "src/v2/Sweepable.sol",
+          "definingContract": "Sweepable",
+          "sourceSha256": "b4446f924ee6f20f32956b916804fe22d24c9f3b466209d4c43d75d75a63ed13",
+          "definitionLine": 16,
+          "namedByReport": null
+        },
+        {
+          "signature": "transferOwnership(address)",
+          "selector": "0xf2fde38b",
+          "definingSource": "src/v2/dependencies/openzeppelin/Ownable2Step.sol",
+          "definingContract": "Ownable2Step",
+          "sourceSha256": "3e3bdb084bc14ade54e8259e710287956a7dbf2b2b4ad1e4cd8899d2293c7241",
+          "definitionLine": 35,
+          "namedByReport": {
+            "page": 24,
+            "annotationUrl": "https://github.com/GauntletNetworks/aera-contracts-v2/blob/2adbc057107333239d5cfa05a39006fe2703e02c/src/v2/dependencies/openzeppelin/Ownable2Step.sol#L44-L47"
+          }
+        },
+        {
+          "signature": "wrappedNativeToken()",
+          "selector": "0x17fcb39b",
+          "definingSource": "src/v2/AeraV2Factory.sol",
+          "definingContract": "AeraV2Factory",
+          "sourceSha256": "b074f59c52e6d7035350cebf65828ea1fe5c3e0a69f0f0536e424bed38a0955e",
+          "definitionLine": 17,
+          "namedByReport": null
+        }
+      ]
+    }
+  ]
+}

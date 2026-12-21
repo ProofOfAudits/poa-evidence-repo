@@ -1,0 +1,378 @@
+{
+  "pinnedBlock": 26392435,
+  "pinnedBlockHash": "0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053c4a68180b635415222a54",
+  "stage": "Isolated build and diagnostic audit-status export",
+  "catalogVerification": "Passed manifest hashes, complete ABI for the configured builds, source spans, report candidate gates and pinned route checks. The standalone verifier uses the two candidate protocol IDs in place of the main repository ID list.",
+  "coverageNote": "Rows in the CSV are a diagnostic export of the candidate catalogs. An unconfirmed-code pass only establishes that a cited audit cannot be compared at the reviewed source. The provisional no-report group is not approved for release. A checker with zero applicable rows does not establish a final four-check pass.",
+  "protocols": {
+    "axis-v2": {
+      "buildId": "51b7db4a00230504f01e7ae87b537c57c38a47f03692e0c982897270ca8ffa92",
+      "contractCount": 15,
+      "callableCount": 303,
+      "sourceNodeCount": 595,
+      "scopeReferenceCount": 231,
+      "pinnedReads": 48,
+      "providers": [
+        "https://mainnet.gateway.tenderly.co",
+        "https://eth.drpc.org"
+      ],
+      "provisionalGroups": {
+        "not-compared": 168,
+        "no-report": 135
+      },
+      "remaining": [
+        "Integrate scope comparisons for inherited contracts, governance, and proxy administration. Verify every applicable reviewed dependency and add the approved status bindings."
+      ]
+    },
+    "aera-v2": {
+      "buildId": "949ac3d2706c74f7e0183cdcb972274b653a6ed38d731b39a0473e38759331e7",
+      "contractCount": 9,
+      "callableCount": 191,
+      "sourceNodeCount": 507,
+      "scopeReferenceCount": 285,
+      "pinnedReads": 29,
+      "providers": [
+        "https://mainnet.gateway.tenderly.co",
+        "https://eth.drpc.org"
+      ],
+      "provisionalGroups": {
+        "not-compared": 174,
+        "no-report": 17
+      },
+      "remaining": [
+        "Aera\u2019s 189 Solidity functions and two receive entries are mapped on nine directly verified source representatives. Integrate all represented vault deployments and resolve the earlier factory and the eight child runtimes without verified source.",
+        "The exact Spearbit-reviewed revision is not publicly retrievable. The later OpenZeppelin report only covers the LlamaPay integration."
+      ]
+    }
+  },
+  "checkers": {
+    "check_same_code": {
+      "totals": {},
+      "protocols": {},
+      "expectedCommitRoleFixtures": {
+        "checked": 34,
+        "problems": 0
+      }
+    },
+    "check_code_changed": {
+      "totals": {},
+      "protocols": {}
+    },
+    "check_not_confirmed": {
+      "totals": {
+        "PASS": 342
+      },
+      "protocols": {
+        "aera-v2": {
+          "PASS": 174
+        },
+        "axis-v2": {
+          "PASS": 168
+        }
+      }
+    },
+    "check_no_report": {
+      "totals": {
+        "PASS": 70,
+        "FAIL": 82
+      },
+      "protocols": {
+        "aera-v2": {
+          "PASS": 17
+        },
+        "axis-v2": {
+          "FAIL": 82,
+          "PASS": 53
+        }
+      },
+      "documents": {
+        "aera-v2": {
+          "held": 2,
+          "listed": 2
+        },
+        "axis-v2": {
+          "held": 6,
+          "listed": 6
+        }
+      },
+      "libraryDocuments": {
+        "15249a5439c42a2e4805d742bbc462a61ddfe579c6dbf18abb4f543505f8e80b": {
+          "label": "OpenZeppelin | Contracts 2026-02-v5.6",
+          "library": "openzeppelin",
+          "held": true
+        },
+        "5a90a4fcb799576c20551a05f4706944270a1774ddb4ae7cbc2920aff81dcffb": {
+          "label": "OpenZeppelin | Contracts 2025-04-v5.3",
+          "library": "openzeppelin",
+          "held": true
+        },
+        "681c82a5473517130c616b5868e42217c05c79f976327153c25d2f72cd4e639e": {
+          "label": "OpenZeppelin | Contracts 2023-10-v5.0",
+          "library": "openzeppelin",
+          "held": true
+        },
+        "7bd915d77258f17a3d098eadf703294c8ee49955bc4f27d6cc3d1da5389c6289": {
+          "label": "OpenZeppelin | Contracts 2025-07-v5.4",
+          "library": "openzeppelin",
+          "held": true
+        }
+      },
+      "searchPass": "Expanded corpus including Safe and OpenZeppelin reports. Eighty-two provisional Axis rows failed because a held report names their defining file. That is a scope-assignment backlog, not a no-report result or confirmed same-code coverage."
+    }
+  },
+  "axisSafeProxyTrial": {
+    "draftScopeFile": "axis-safe-proxy-scope-trial.json",
+    "functionId": "axis-governance-safe-proxy:fallback",
+    "checkedGroup": "same-code",
+    "totals": {
+      "PASS": 1
+    },
+    "note": "Separate isolated export with the Ackee binding loaded. This does not modify the baseline expanded no-report results."
+  },
+  "axisGovernanceScopeTrial": {
+    "file": "axis-governance-scope-checkpoint.json",
+    "sameCodePasses": 14,
+    "baselineFlaggedRowsMatched": 11,
+    "baselineFlaggedRowsOutsideTrial": 71
+  },
+  "axisLibraryEarlierVersionTrial": {
+    "file": "axis-library-phase-checkpoint.json",
+    "scopePhaseRuleEnabled": true,
+    "earlierVersionPasses": 24,
+    "unconfiguredCheckerFailures": 12,
+    "configuredCheckerFailures": 0,
+    "role": "Candidate bindings, pending complete protocol build and release checks.",
+    "subsequentNoReportCheck": {
+      "axis": {
+        "PASS": 50,
+        "FAIL": 47
+      },
+      "aeraV2": {
+        "PASS": 17
+      },
+      "remainingAxisFlagsByFile": {
+        "contracts/Safe.sol": 13,
+        "contracts/base/ModuleManager.sol": 6,
+        "lib/openzeppelin-contracts/contracts/access/AccessControl.sol": 6,
+        "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol": 20,
+        "lib/openzeppelin-contracts/contracts/token/ERC1155/utils/ERC1155Holder.sol": 2
+      }
+    }
+  },
+  "axisSafeEarlierVersionTrial": {
+    "file": "axis-safe-earlier-version-checkpoint.json",
+    "previousEarlierVersionPasses": 24,
+    "newEarlierVersionPasses": 19,
+    "totalEarlierVersionPasses": 43,
+    "sameCodePassesInGovernanceTrial": 14,
+    "axisNoReportCheck": {
+      "PASS": 50,
+      "FAIL": 28
+    },
+    "remainingAxisFlagsByFile": {
+      "lib/openzeppelin-contracts/contracts/access/AccessControl.sol": 6,
+      "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol": 20,
+      "lib/openzeppelin-contracts/contracts/token/ERC1155/utils/ERC1155Holder.sol": 2
+    }
+  },
+  "axisTimelockScopeTrial": {
+    "file": "axis-timelock-scoped-status-checkpoint.json",
+    "protocolId": "axis-v2",
+    "pinnedBlock": 26392435,
+    "buildId": "51b7db4a00230504f01e7ae87b537c57c38a47f03692e0c982897270ca8ffa92",
+    "checkedCallableEntries": 303,
+    "groups": {
+      "not-compared": 168,
+      "same-code": 14,
+      "no-report": 50,
+      "earlier-version": 71
+    },
+    "checks": {
+      "same_code": {
+        "PASS": 14
+      },
+      "code_changed": {
+        "PASS": 71
+      },
+      "not_confirmed": {
+        "PASS": 168
+      },
+      "no_report": {
+        "PASS": 50
+      }
+    },
+    "allFourPassed": true,
+    "notChecked": 0,
+    "lastGroupOfOpenScopeFlags": [
+      {
+        "functionId": "axis-timelock:0x01d5062a",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x01ffc9a7",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x07bd0265",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x134008d3",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x13bc9f20",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x248a9ca3",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x2ab0f529",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x2f2ff15d",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x31d50750",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x36568abe",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x584b153e",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x64d62353",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x7958004c",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x8065657f",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x8f2a0bb0",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x8f61f4f5",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0x91d14854",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0xa217fddf",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0xb08e51c0",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0xb1c5f427",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0xbc197c81",
+        "definingSource": "lib/openzeppelin-contracts/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0xc4d252f5",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0xd45c4435",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0xd547741f",
+        "definingSource": "lib/openzeppelin-contracts/contracts/access/AccessControl.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0xe38335e5",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0xf23a6e61",
+        "definingSource": "lib/openzeppelin-contracts/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:0xf27a0c92",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      },
+      {
+        "functionId": "axis-timelock:receive",
+        "definingSource": "lib/openzeppelin-contracts/contracts/governance/TimelockController.sol",
+        "check": "code_changed",
+        "result": "PASS"
+      }
+    ],
+    "note": "This is a standalone Axis V2 candidate export. The trial enabled the existing version-line and audit-phase rules for Axis. Production releases and the five-protocol merge gate are separate."
+  }
+}
