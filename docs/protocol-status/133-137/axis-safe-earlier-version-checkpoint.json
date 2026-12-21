@@ -1,0 +1,217 @@
+{
+  "report": {
+    "id": "axis-ackee-safe-proxy-1-4-0",
+    "protocolId": "axis-v2",
+    "firm": "Ackee Blockchain",
+    "title": "Safe smart account 1.4.0 audit",
+    "dateLabel": "28 March 2023 \u00b7 report date (Safe 1.4.0)",
+    "url": "https://raw.githubusercontent.com/safe-global/safe-smart-account/247b8ce3bdbf204a120e77f5b369d137424ddc58/docs/Safe_Audit_Report_1_4_0.pdf",
+    "sha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+    "reviewedCommit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
+    "candidatePath": "/evidence/catalog/reports/safe-cd0b0b4e83bec8a3.json",
+    "gates": {
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "blocked",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "passed",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "reviewedVersion": "Safe 1.4.0, commit eb93dbb (scope: SafeL2.sol, proxies/SafeProxyFactory.sol, handler/CompatibilityFallbackHandler.sol, libraries/MultiSendCallOnly.sol, libraries/SignMessageLib.sol with all imports, recursively); fix review on cb4b2b1.",
+    "textExtractor": "pypdf 7.1.1 (quotes checked whitespace-collapsed against the cited page)"
+  },
+  "bindings": [
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "contracts/Safe.sol",
+      "file": "contracts/Safe.sol",
+      "reportId": "axis-ackee-safe-proxy-1-4-0",
+      "citation": {
+        "documentSha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+        "page": 9,
+        "locator": "page:9;section:Revision 1.0 scope",
+        "quote": "following contracts with all imports (recursively): \u2022 SafeL2.sol",
+        "quoteSha256": "0f63912d5cae456b232cb4407bd30d5063ece91d3c18e858edb34da70e13593a"
+      },
+      "basis": "scope-imports",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "axis-safe-singleton"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+        "repo": "safe-global/safe-smart-account",
+        "repoPath": "contracts/Safe.sol",
+        "deployedSha256": "efd3301ed5c6bf522fb3a7a43be4a27341e65dff6d1fee04f8567f304a67e365",
+        "reviewedSha256": "9eaaabe37b8de8eca4acb9e389e1c1d5596a018677c1068221da0e4b24259ae4",
+        "changedLines": 2,
+        "statements": {
+          "state": "differs",
+          "changed": 2
+        }
+      },
+      "note": "The report includes recursive SafeL2.sol imports. This scoped defining source differs at its reviewed follow-up."
+    },
+    {
+      "protocolId": "axis-v2",
+      "sourcePath": "contracts/base/ModuleManager.sol",
+      "file": "contracts/base/ModuleManager.sol",
+      "reportId": "axis-ackee-safe-proxy-1-4-0",
+      "citation": {
+        "documentSha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+        "page": 9,
+        "locator": "page:9;section:Revision 1.0 scope",
+        "quote": "following contracts with all imports (recursively): \u2022 SafeL2.sol",
+        "quoteSha256": "0f63912d5cae456b232cb4407bd30d5063ece91d3c18e858edb34da70e13593a"
+      },
+      "basis": "scope-imports",
+      "pathBasis": "exact-path",
+      "contractIds": [
+        "axis-safe-singleton"
+      ],
+      "codeMatch": {
+        "state": "source-differs",
+        "reviewedCommit": "cb4b2b19b3e336b8defd3b8c9e0e6a2ae130598c",
+        "repo": "safe-global/safe-smart-account",
+        "repoPath": "contracts/base/ModuleManager.sol",
+        "deployedSha256": "58defca0730ec1b30a34fe4539e5c4ed60c12025e7fba577cc0d4a26d12f00b2",
+        "reviewedSha256": "10a2a992e2790ed1e820f8b9e51fcdb30e8332720589a073b1bf78c595b3f9a8",
+        "changedLines": 2,
+        "statements": {
+          "state": "differs",
+          "changed": 2
+        }
+      },
+      "note": "The report includes recursive SafeL2.sol imports. This scoped defining source differs at its reviewed follow-up."
+    }
+  ],
+  "creditRulings": [
+    {
+      "protocolId": "axis-v2",
+      "documentSha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+      "sourcePath": "contracts/Safe.sol",
+      "contractIds": [
+        "axis-safe-singleton"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs at both revisions reviewed in the Safe 1.4.0 report."
+    },
+    {
+      "protocolId": "axis-v2",
+      "documentSha256": "bd64303f4ae90130b6b6d855078413d7c55ab371bacf322d6828f5749668072a",
+      "sourcePath": "contracts/base/ModuleManager.sol",
+      "contractIds": [
+        "axis-safe-singleton"
+      ],
+      "ruling": "weak",
+      "reason": "earlier-version",
+      "note": "The defining file differs at both revisions reviewed in the Safe 1.4.0 report."
+    }
+  ],
+  "checkerReceipt": {
+    "safeEarlierVersionEntriesPassed": 19,
+    "totalEarlierVersionEntriesPassed": 43,
+    "functions": [
+      {
+        "functionId": "axis-safe-singleton:0x7d832974",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0xd4d9bdcd",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0x12fb68e0",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0x934f3a11",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0xe009cfde",
+        "sourcePath": "contracts/base/ModuleManager.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0xf698da25",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0x610b5925",
+        "sourcePath": "contracts/base/ModuleManager.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0xe86637db",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0x6a761202",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0x468721a7",
+        "sourcePath": "contracts/base/ModuleManager.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0x5229073f",
+        "sourcePath": "contracts/base/ModuleManager.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0x3408e470",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0xcc2f8452",
+        "sourcePath": "contracts/base/ModuleManager.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0xd8d11f78",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0x2d9ad53d",
+        "sourcePath": "contracts/base/ModuleManager.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0xaffed0e0",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0xb63e800d",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0x5ae6bd37",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      },
+      {
+        "functionId": "axis-safe-singleton:0xffa1ad74",
+        "sourcePath": "contracts/Safe.sol",
+        "state": "PASS"
+      }
+    ],
+    "scopeRule": "The report explicitly includes recursive SafeL2.sol imports. Both dated reviewed revisions differ from the matched deployed source for these definitions."
+  }
+}
