@@ -1,0 +1,153 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "yearn-v3-strategy-cecuro",
+    "origin": {
+      "url": "https://cecuro.ai/reports/yearn-finance-protocol-review.pdf",
+      "publisher": "Cecuro",
+      "fetchedAt": "2026-12-20T17:54:00Z",
+      "contentSha256": "30bab7bad8c48f3686a913f2cc9d93d409218aa2a443a8cc02d40b090301b692",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://cecuro.ai/reports/yearn-finance-protocol-review.pdf"
+    },
+    "report": {
+      "title": "Cecuro Yearn Finance Protocol Review",
+      "firmName": "Cecuro",
+      "publishedAt": "2026-02-28",
+      "reportUri": "https://cecuro.ai/reports/yearn-finance-protocol-review.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/yearn/yearn-vaults-v3",
+      "reviewedCommit": "104a2b233bc6d43ba40720d68355b04d2dc31795",
+      "recheckCommit": null,
+      "chainId": 1,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "reviewed-revision",
+        "kind": "reviewed_revision",
+        "target": "104a2b233bc6d43ba40720d68355b04d2dc31795",
+        "statement": "The report identifies this reviewed scope revision or its release tag.",
+        "sourceLocation": {
+          "documentSha256": "30bab7bad8c48f3686a913f2cc9d93d409218aa2a443a8cc02d40b090301b692",
+          "locator": "page:2",
+          "page": 2,
+          "quote": "104a2b23",
+          "quoteSha256": "8839f2df14a45c3a38a46e04de8689de2742c82e53fee1fc9359b6b0f21a0375"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      },
+      {
+        "claimId": "scope",
+        "kind": "included_contract",
+        "target": "lib/tokenized-strategy/src/TokenizedStrategy.sol",
+        "statement": "The report names this defining file in its review scope.",
+        "sourceLocation": {
+          "documentSha256": "30bab7bad8c48f3686a913f2cc9d93d409218aa2a443a8cc02d40b090301b692",
+          "locator": "page:3",
+          "page": 3,
+          "quote": "lib/tokenized-strategy/src/TokenizedStrate-\n                                                                  gy.sol",
+          "quoteSha256": "6402e217ca9b2679513249b62fde325288bfe5195486d807731ed11f4daa1d49"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Publisher identity requires independent verification.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Publisher identity requires independent verification.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ]
+  }
+}
