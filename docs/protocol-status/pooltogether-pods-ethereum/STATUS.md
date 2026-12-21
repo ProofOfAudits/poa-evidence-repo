@@ -23,7 +23,7 @@ Sourcify's runtime bytes match all 10 distinct root addresses at the pinned bloc
 
 ## Callable verification
 
-All 10 verified Sourcify inputs compile with their recorded compiler versions and reproduce their verified ABIs. The compiler inventory contains 164 function entries across the 10 distinct root addresses, counted per address. The 11 minimal proxies use the ABI of their verified Pod or TokenDrop implementation. Function-level evidence still needs to account for inherited definitions and review scope for the registry and proxy administration contracts. The catalog export, four function-status checks, and independent review are pending.
+All 10 verified Sourcify inputs compile with their recorded compiler versions and reproduce their verified ABIs. The compiler inventory contains 164 function entries across the 10 distinct root addresses, counted per address. The 11 minimal proxies use the ABI of their verified Pod or TokenDrop implementation. Function-level evidence still needs to account for inherited definitions and review scope for the registry and proxy administration contracts. The release export, four function-status checks, and independent review are pending.
 
 [Compiler and ABI verification](../../../drafts/pooltogether-pods-ethereum/compiler-verification.json)
 
@@ -32,3 +32,7 @@ All 10 verified Sourcify inputs compile with their recorded compiler versions an
 The two source configurations use distinct entry IDs. The Legacy Pods configuration pairs the DAI and USDC proxy addresses with their respective implementations and records the expected shared admin. The Pods V3 configuration includes both factories, the separate registry, both implementation templates, and the 11 verified clone addresses. The clone classes identify their implementation within the same entry.
 
 [Legacy Pods configuration](../../../drafts/pooltogether-pods-ethereum/catalog-sources/pooltogether-legacy-pods.json) · [Pods V3 configuration](../../../drafts/pooltogether-pods-ethereum/catalog-sources/pooltogether-pods-v3.json)
+
+An isolated build produced 101 callable entries for Legacy Pods and 65 for Pods V3. Those counts include two legacy fallback entries. The catalog verifier passed for both builds with the expected catalog IDs set to the two drafts. It verified the two-provider captures, proxy routes, ABI coverage, compiler source spans, and manifest hashes. The structural builds contain zero scope bindings. Direct definition comparisons are recorded for 56 Legacy Pods entries and 37 Pods V3 entries. Every one of those definitions differs from the corresponding named review source. The other 73 callable entries still need a defining-source scope comparison. The matching legacy `FixedPoint` definitions are internal library code.
+
+[Draft build verification](../../../drafts/pooltogether-pods-ethereum/build-verification.json) · [Legacy pinned capture](../../../drafts/pooltogether-pods-ethereum/pinned-state/pinned-state-pooltogether-legacy-pods-2026-12-21.json) · [Pods V3 pinned capture](../../../drafts/pooltogether-pods-ethereum/pinned-state/pinned-state-pooltogether-pods-v3-2026-12-21.json)
