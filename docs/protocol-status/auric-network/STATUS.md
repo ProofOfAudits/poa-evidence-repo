@@ -20,3 +20,11 @@ Quantstamp’s published Auric Network report prints review revision `177b244` a
 The checksum-pinned Solidity 0.5.16 compiler reproduces all 37 callable ABI entries reported by Sourcify. Function-level scope assignment and the related deployment inventory are still open.
 
 [Quantstamp audit](https://certificate.quantstamp.com/full/auric-network.pdf) · [Reviewed AUSC source](https://github.com/auricfinance/auric-finance/blob/177b24492cea8f76d07c374700abe4bf5c67f37a/contracts/AUSC.sol) · [Source comparison](../../../drafts/auric-network/quantstamp-source-comparison.json) · [Compiler check](../../../drafts/auric-network/abi-compiler-check.json)
+
+## Official deployment list and pinned routes
+
+Auric's published migration configuration identifies the same AUSC token address. Two Ethereum providers agree on runtime presence and hashes for 32 distinct nonzero addresses from the configuration and the token's pinned routes. The token's `gov()` points to the listed TimeLock. Its `rebaser()` points to a second verified Rebaser address alongside the original listed deployment. Three allocation labels point to matching Escrow runtimes. The configured controller address has no code at the snapshot. The Uniswap pair and the farm input assets are dependencies rather than Auric implementations.
+
+The inventory now distinguishes the token, project contracts, configured input assets, and addresses without runtime. The current catalog candidate includes only the token. The first-party companion contracts and the report bindings still need to be integrated.
+
+[Official migration configuration](https://github.com/auricfinance/auric-finance/blob/06347dd7f7f703c9cdc003a8de200db9a6e81d3f/migrations/config.json) · [Pinned deployment inventory](../../../drafts/auric-network/official-deployment-inventory.json)
