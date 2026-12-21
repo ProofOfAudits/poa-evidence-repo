@@ -26,3 +26,7 @@ Both Ethereum archive providers agree on the runtime and EIP-1967 slot for each 
 This is the official Ten list. The separate recursive strategies observed on December 18 remain in their own evidence receipt. The defining-source audit checks and complete Explorer build for the expanded inventory are still open.
 
 [Official TokenWorks strategy list](https://www.nftstrategy.fun/docs/the-ten) · [Pinned Ten inventory and implementation sources](../../../drafts/tokenworks/official-ten-pinned-inventory.json)
+
+The three proxy shells in the official Ten list have no individual source record in Sourcify or Routescan. Routescan also returns no individual source for the FWOGSTR recursive proxy. FWOGSTR and STREET from the Ten share a byte-identical shell, while CHMPSTR uses a different runtime. The verified implementation records and pinned routes are unaffected by the proxy-shell source gap.
+
+[Proxy source fallback results](../../../drafts/tokenworks/proxy-source-fallback.json)
