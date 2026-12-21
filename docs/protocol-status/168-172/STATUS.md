@@ -9,3 +9,17 @@ DeFiLlama lists these five products. The screening snapshot used catalog `20adcc
 | [Amphor](https://defillama.com/protocol/amphor) | Ethereum synthetic vault product | [Official deployment broadcasts and audit archive](https://github.com/AmphorProtocol/synthetic-vault) |
 | [Bunni V1](https://defillama.com/protocol/bunni-v1) | Ethereum V1 position-wrapper product | [Official deployment list](https://github.com/ZeframLou/bunni/blob/main/deployments/mainnet.json), [yAudit report](https://reports.yaudit.dev/reports/08-2022-Bunni/) |
 | [Sense](https://defillama.com/protocol/sense) | Ethereum V1 yield-tokenization product | [Official mainnet deployments](https://github.com/sense-finance/sense-v1/tree/dev/pkg/deployments/deployed/mainnet), [official report archive](https://github.com/sense-finance/sense-v1/tree/dev/audits) |
+
+## Deployment census checkpoint
+
+The attached census records a first pass against MEV Blocker and Tenderly at the catalog pin. This stage records provider agreement and exact address-level Sourcify runtime linkage. Build generation, report scope, and the four status checks are pending.
+
+| Product | Registry addresses checked | Runtime linked to Sourcify |
+| --- | ---: | ---: |
+| Interest Protocol | 13 | 13 |
+| Tokenlon V5 | 11 settlement and token addresses | 11 |
+| Amphor synthetic vaults | 3 | 3 |
+| Bunni V1 | 3 | 3 |
+| Sense V1.2 | 9 | 4 |
+
+The census also follows three unique proxy slot addresses outside those initial rows. Interest's current VaultController and USDI implementations have matching deployed bytes from the RPC providers, while Sourcify's lookup returns 404. Sense V1.2 has five registry deployments awaiting a verified source channel. These are open source proofs. Bunni's official factory emitted 244 distinct token deployment events in the indexed range through the pin. Runtime class and supported source checks for those members are pending.
