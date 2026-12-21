@@ -23,7 +23,7 @@ Sourcify's runtime bytes match all 10 distinct root addresses at the pinned bloc
 
 ## Callable verification
 
-All 10 verified Sourcify inputs compile with their recorded compiler versions and reproduce their verified ABIs. The compiler inventory contains 164 function entries across the 10 distinct root addresses, counted per address. The 11 minimal proxies use the ABI of their verified Pod or TokenDrop implementation. Function-level evidence still needs to account for inherited definitions and review scope for the registry and proxy administration contracts. The release export, four function-status checks, and independent review are pending.
+All 10 verified Sourcify inputs compile with their recorded compiler versions and reproduce their verified ABIs. The compiler inventory contains 164 function entries across the 10 distinct root addresses, counted per address. The 11 minimal proxies use the ABI of their verified Pod or TokenDrop implementation. The initial compiler inventory is supplemented below with the standalone library, inherited definitions, and release checks.
 
 [Compiler and ABI verification](../../../drafts/pooltogether-pods-ethereum/compiler-verification.json)
 
@@ -41,6 +41,14 @@ An isolated build produced 101 callable entries for Legacy Pods and 65 for Pods 
 
 The official legacy manifest also lists a standalone `FixedPoint` library. Both RPC providers agree on its runtime, and all four compiler-recorded link references in each of the two legacy Pod implementations point to that address. The recovered link settings were used to recompile the implementation sources for the next catalog build. The rebuilt catalog contains 104 Legacy Pods entries and 65 Pods V3 entries.
 
-The deployed `FixedPoint` library definition matches the normalized definition named in the OpenZeppelin review. The ConsenSys report identifies `ProxyFactory.sol` in a finding, and both deployed factory bundles contain a definition that differs from the one at the reviewed commit. The new supplement candidates bind the citations to the exact defining source and contract. The function-status gates and independent review are pending.
+The deployed `FixedPoint` library definition matches the normalized definition named in the OpenZeppelin review. The ConsenSys report identifies `ProxyFactory.sol` in a finding, and both deployed factory bundles contain a definition that differs from the one at the reviewed commit. The new supplement candidates bind the citations to the exact defining source and contract. The independent evidence review checked the report digests, scope wording, reviewed revisions, pinned library linkage, and exact binding of each flattened definition.
 
 [Linked library runtime and reference evidence](../../../drafts/pooltogether-pods-ethereum/fixedpoint-deployment.json) · [Legacy scope bindings](../../../drafts/pooltogether-pods-ethereum/function-audit-scope/full-version-pooltogether-legacy-pods.v1.json) · [V3 scope bindings](../../../drafts/pooltogether-pods-ethereum/function-audit-scope/full-version-pooltogether-pods-v3.v1.json)
+
+## Function status verification
+
+The release candidate contains 169 callable entries with zero unchecked. The four status checks passed. The Explorer groups are 3 same-code, 95 earlier-version, and 71 no-report entries. The same-code checker also verified all 34 expected reviewed-commit roles. The status export preserves the 168 existing catalog rows and all prior release assets except the two catalog metadata files that list the additions.
+
+The legacy proxy and ownership definitions match files in OpenZeppelin SDK 2.7.1. Both inherited ERC777 and ReentrancyGuard definitions match the upgradeable Ethereum package pinned by the legacy application. The 2018 LevelK review covers the earlier vanilla ReentrancyGuard. The new initializer is in the upgradeable package. The V3 Ownable and ERC20Upgradeable files match the 3.4.1 dependency sources, and AddressRegistry matches the 1.0.9 package pinned by the registry. The negative searches distinguish these dependency versions from the other release lines in the published audit index.
+
+[Function checks](audit-status-checks.json) · [OpenZeppelin SDK 2.7.1](https://github.com/OpenZeppelin/openzeppelin-sdk/tree/709c0778284255c63bbbee28296c4df8aa5cf3df/packages/lib/contracts) · [Legacy Ethereum package](https://github.com/OpenZeppelin/openzeppelin-contracts-ethereum-package/tree/c5fa02f0c502d9d28bdec601637fc548834c86c5) · [LevelK 2018 review](https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/88a64a802e70976fe845370404e4eb4a47ab556d/audits/2018-10.pdf) · [Pods V3 dependency lock](https://github.com/pooltogether/pods-v3-contracts/blob/77644c6871ffff9135d0cac76f99f52707773b8a/yarn.lock) · [Registry dependency lock](https://github.com/pooltogether/pooltogether-pods-registry/blob/b6ed8d0a7f6e6f032559fabc6d6173c27c5ed5e0/yarn.lock)

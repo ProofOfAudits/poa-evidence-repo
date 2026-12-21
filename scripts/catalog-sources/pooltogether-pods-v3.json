@@ -1,0 +1,104 @@
+{
+  "id": "pooltogether-pods-v3",
+  "name": "PoolTogether Pods V3 · Ethereum",
+  "version": "Pods V3",
+  "deploymentSource": "https://github.com/pooltogether/pods-v3-contracts/tree/77644c6871ffff9135d0cac76f99f52707773b8a/deployments/mainnet",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-pooltogether-pods-v3-2026-12-21.json",
+  "limitations": [
+    "Scope is the Pods V3 factories and their observed deployments.",
+    "The separate PodsRegistry deployment is published at https://github.com/pooltogether/pooltogether-pods-registry/tree/b6ed8d0a7f6e6f032559fabc6d6173c27c5ed5e0/deployments/mainnet."
+  ],
+  "contracts": [
+    {
+      "key": "pooltogether-pods-v3-pod-factory",
+      "address": "0x4e3a9f9fbafb2ec49727cffa2a411f7a0c1c4ce1",
+      "compilationTarget": "contracts/PodFactory.sol:PodFactory",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "pooltogether-pods-v3-token-drop-factory",
+      "address": "0x75a94aa59b2b2db8724c9f55ca856c0b7c0a01e3",
+      "compilationTarget": "contracts/TokenDropFactory.sol:TokenDropFactory",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "pooltogether-pods-v3-pod-template",
+      "address": "0x3f472f37db9b50f8eec1e1be66fd093f707e04bc",
+      "compilationTarget": "contracts/Pod.sol:Pod",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "The factory uses this deployed Pod contract as its EIP-1167 implementation."
+    },
+    {
+      "key": "pooltogether-pods-v3-token-drop-template",
+      "address": "0x7bad4beb0af236446cc8f29dfd65a6903600368f",
+      "compilationTarget": "contracts/TokenDrop.sol:TokenDrop",
+      "role": "direct contract",
+      "storage": "self",
+      "routingNote": "The factory uses this deployed TokenDrop contract as its EIP-1167 implementation."
+    },
+    {
+      "key": "pooltogether-pods-v3-registry",
+      "address": "0x4658f736b93dcddcbce46cde955970e697fd351f",
+      "compilationTarget": "@pooltogether/pooltogether-generic-registry/contracts/AddressRegistry.sol:AddressRegistry",
+      "role": "direct contract",
+      "storage": "self"
+    }
+  ],
+  "catalogReportContracts": [
+    "pooltogether-pods-v3-pod-factory",
+    "pooltogether-pods-v3-token-drop-factory",
+    "pooltogether-pods-v3-pod-template",
+    "pooltogether-pods-v3-token-drop-template"
+  ],
+  "reportBindingPath": "^contracts/(?:Pod|PodFactory|TokenDrop|TokenDropFactory)\\.sol$",
+  "eip1167CloneClasses": [
+    {
+      "address": "0x386eb78f2ee79adde8bdb0a0e27292755ebfea58",
+      "implementation": "pooltogether-pods-v3-pod-template"
+    },
+    {
+      "address": "0x2f994e2e4f3395649eee8a89092e63ca526da829",
+      "implementation": "pooltogether-pods-v3-pod-template"
+    },
+    {
+      "address": "0xc5209623e3dfdf9c0ccbe497c8012883c4147731",
+      "implementation": "pooltogether-pods-v3-token-drop-template"
+    },
+    {
+      "address": "0x996977379e4a22d625798d6331d38dc9f744ef30",
+      "implementation": "pooltogether-pods-v3-token-drop-template"
+    },
+    {
+      "address": "0x09accc89e3599137c83fb87acb9443a15c4bd268",
+      "implementation": "pooltogether-pods-v3-pod-template"
+    },
+    {
+      "address": "0xafea9d04f5a6e44bed055d5ea8d1686ff07e9c26",
+      "implementation": "pooltogether-pods-v3-token-drop-template"
+    },
+    {
+      "address": "0xbd852cd00d8da5967b063fd746ad431770659b82",
+      "implementation": "pooltogether-pods-v3-pod-template"
+    },
+    {
+      "address": "0xbd313f9d0515b3f6f4282fc1cd1f74ffa4f4e00a",
+      "implementation": "pooltogether-pods-v3-token-drop-template"
+    },
+    {
+      "address": "0x6168f438752b0eb7e8f837f83782c7e2fcfcaaa1",
+      "implementation": "pooltogether-pods-v3-pod-template"
+    },
+    {
+      "address": "0x404a116061b5654401da296f8056e0420dd0c3d5",
+      "implementation": "pooltogether-pods-v3-token-drop-template"
+    },
+    {
+      "address": "0x68aac9cfe2d23238dd6253d9eed450b43a2a847d",
+      "implementation": "pooltogether-pods-v3-pod-template"
+    }
+  ]
+}
