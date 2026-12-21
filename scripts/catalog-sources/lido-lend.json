@@ -1,0 +1,1008 @@
+{
+  "id": "lido-lend",
+  "name": "Lido Lend \u00b7 Ethereum",
+  "version": "Ethereum mainnet",
+  "evidenceMode": "full",
+  "deploymentSource": "https://docs.lido.fi/lend/deployed-contracts/",
+  "pinnedExtension": "pinned-state-lido-lend-2026-12-20.json",
+  "snapshot": {
+    "number": "0x1970371",
+    "hash": "0x01819d2732651b73d8694a76578c0c1fca5575992d177d1425c6c82546c5415b"
+  },
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "lido-lend-lidolend-proxy-56147491",
+      "address": "0x026a770badc7126c7252Ef8d407E5b9C56147491",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "LidoLend core (proxy)",
+      "proxyOf": "lido-lend-lidolend",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-adaptivecurveconfig",
+      "address": "0x6076f89f5Cd68c526C73eA1F730d9ce8f05301a6",
+      "compilationTarget": "lib/lend-irm/src/adaptive-curve-irm/AdaptiveCurveConfig.sol:AdaptiveCurveConfig",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "AdaptiveCurveConfig"
+    },
+    {
+      "key": "lido-lend-adaptivecurveirm",
+      "address": "0xf6f1565F4fD3d29E6bDAb86764A50BCde381422f",
+      "compilationTarget": "lib/lido-lend-irm/src/adaptive-curve-irm/AdaptiveCurveIrm.sol:AdaptiveCurveIrm",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "AdaptiveCurveIrm"
+    },
+    {
+      "key": "lido-lend-bundler3",
+      "address": "0x0056b888E90a1b783311351B54B782dE5de61e87",
+      "compilationTarget": "lib/bundler3/src/Bundler3.sol:Bundler3",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Bundler3"
+    },
+    {
+      "key": "lido-lend-centrifugenavoracle-610c0bf1",
+      "address": "0x6eD805776E1efeb1FaEa628802E87a20610c0bf1",
+      "compilationTarget": "src/oracle/CentrifugeNavOracle.sol:CentrifugeNavOracle",
+      "role": "implementation",
+      "storage": "lido-lend-centrifugenavoracle-proxy-b27be228",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route"
+    },
+    {
+      "key": "lido-lend-centrifugenavoracle-95d6cbc1",
+      "address": "0x5870d6C9735117c58fAc24C1f825780E95D6cBc1",
+      "compilationTarget": "src/oracle/CentrifugeNavOracle.sol:CentrifugeNavOracle",
+      "role": "implementation",
+      "storage": "lido-lend-centrifugenavoracle-proxy-ee0224de",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route"
+    },
+    {
+      "key": "lido-lend-centrifugenavoracle-96ed1325",
+      "address": "0x1D9faFc4CeE4758fc61a7E8AC1FCe12D96Ed1325",
+      "compilationTarget": "src/oracle/CentrifugeNavOracle.sol:CentrifugeNavOracle",
+      "role": "implementation",
+      "storage": "lido-lend-centrifugenavoracle-proxy-2e67ae08",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route"
+    },
+    {
+      "key": "lido-lend-centrifugenavoracle-proxy-2e67ae08",
+      "address": "0xED8C2eCb35353A7Ada106AFE827b42eE2e67aE08",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route",
+      "proxyOf": "lido-lend-centrifugenavoracle-96ed1325",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-centrifugenavoracle-proxy-b27be228",
+      "address": "0xdB1D4eFB37462BA50610708c13F0d0c8b27BE228",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route",
+      "proxyOf": "lido-lend-centrifugenavoracle-610c0bf1",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-centrifugenavoracle-proxy-ee0224de",
+      "address": "0x9c9468e6b9a6d2b2e30f2080B2FD2a03ee0224De",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route",
+      "proxyOf": "lido-lend-centrifugenavoracle-95d6cbc1",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-circuitbreaker",
+      "address": "0xd0A81A130a303237d338A0b5835edcB011Ab3afd",
+      "compilationTarget": "lib/circuit-breaker/src/CircuitBreaker.sol:CircuitBreaker",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "CircuitBreaker"
+    },
+    {
+      "key": "lido-lend-erc4626exitbook",
+      "address": "0x0d2580e4c9b20507eDFAeFC7777d760F12Ad55D4",
+      "compilationTarget": "src/periphery/Erc4626ExitBook.sol:Erc4626ExitBook",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Erc4626ExitBook"
+    },
+    {
+      "key": "lido-lend-ethereumgeneraladapter1",
+      "address": "0x0C6151F0205A6Edf143b42C4f7B4E97a8f099260",
+      "compilationTarget": "src/adapters/EthereumGeneralAdapter1.sol:EthereumGeneralAdapter1",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "EthereumGeneralAdapter1"
+    },
+    {
+      "key": "lido-lend-guardiansignals",
+      "address": "0x66aFC8Bb3aB2f01127fDdEb05425bAD77923091f",
+      "compilationTarget": "src/GuardianSignals.sol:GuardianSignals",
+      "role": "implementation",
+      "storage": "lido-lend-guardiansignals-proxy-52d690ac",
+      "deploymentNote": "GuardianSignals (implementation)"
+    },
+    {
+      "key": "lido-lend-guardiansignals-proxy-52d690ac",
+      "address": "0xc8a8CBBF4c55980F85332fD8470DF0fC52d690aC",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "GuardianSignals (proxy)",
+      "proxyOf": "lido-lend-guardiansignals",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-guardiansignals-proxy-991c65c1",
+      "address": "0x2B3288bf649437302E1235890FF7c731991C65c1",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route",
+      "proxyOf": "lido-lend-guardiansignals",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-irmconfigfactory",
+      "address": "0xE7ce129Eb67970C4d71e1456ad50f84B43C35496",
+      "compilationTarget": "lib/lido-lend-irm/src/irm-config-factory/IrmConfigFactory.sol:IrmConfigFactory",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "IrmConfigFactory"
+    },
+    {
+      "key": "lido-lend-irmrouter",
+      "address": "0x683eA34c29658fb6cDeCc92Eb4B4e7f766979868",
+      "compilationTarget": "lib/lido-lend-irm/src/irm-router/IrmRouter.sol:IrmRouter",
+      "role": "implementation",
+      "storage": "lido-lend-irmrouter-proxy-ff443d91",
+      "deploymentNote": "IrmRouter (implementation)"
+    },
+    {
+      "key": "lido-lend-irmrouter-proxy-ff443d91",
+      "address": "0x81B7cC9523B30429110282d90db2fa90ff443d91",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "IrmRouter (proxy)",
+      "proxyOf": "lido-lend-irmrouter",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-lidolend",
+      "address": "0xa40Bd2281F54A2D3845F9535b74D2abD946E1911",
+      "compilationTarget": "lib/lido-lend/src/LidoLend.sol:LidoLend",
+      "role": "implementation",
+      "storage": "lido-lend-lidolend-proxy-56147491",
+      "deploymentNote": "LidoLend core (implementation)"
+    },
+    {
+      "key": "lido-lend-lidolendactivatemarket",
+      "address": "0x17bb2A2B5983D29392A5d31D627D4C8B13383fe6",
+      "compilationTarget": "contracts/EVMScriptFactories/lidoLendFactories/LidoLendActivateMarket.sol:LidoLendActivateMarket",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendActivateMarket"
+    },
+    {
+      "key": "lido-lend-lidolendapplyirmconfig",
+      "address": "0x5795E73C0c2007ceD7D65cE4FC21c0C09F14C668",
+      "compilationTarget": "contracts/EVMScriptFactories/lidoLendFactories/LidoLendApplyIrmConfig.sol:LidoLendApplyIrmConfig",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendApplyIrmConfig"
+    },
+    {
+      "key": "lido-lend-lidolendcircuitbreakeractions",
+      "address": "0x4e89cc970F0DBAE2f8C38C083D5D345B4F9e76b8",
+      "compilationTarget": "contracts/EVMScriptFactories/lidoLendFactories/LidoLendCircuitBreakerActions.sol:LidoLendCircuitBreakerActions",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendCircuitBreakerActions"
+    },
+    {
+      "key": "lido-lend-lidolenderc4626",
+      "address": "0x8549736900BF3e643D7660E6DfDd09B0FBa2E286",
+      "compilationTarget": "src/LidoLendERC4626.sol:LidoLendERC4626",
+      "role": "implementation",
+      "storage": "lido-lend-lidolenderc4626-proxy-e2c7a056",
+      "deploymentNote": "LidoLendERC4626 (implementation)"
+    },
+    {
+      "key": "lido-lend-lidolenderc4626-proxy-0e25f779",
+      "address": "0xce96Ebdb6e9E3Fd431Db7b31d6bBFa610E25F779",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route",
+      "proxyOf": "lido-lend-lidolenderc4626",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-lidolenderc4626-proxy-2180c1eb",
+      "address": "0x2AC85B92953925d69161424AFC7AE1662180C1EB",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route",
+      "proxyOf": "lido-lend-lidolenderc4626",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-lidolenderc4626-proxy-c8c0eec5",
+      "address": "0x2c0D8c1F458a70B082B80d9492E0b0Dec8C0EEC5",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route",
+      "proxyOf": "lido-lend-lidolenderc4626",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-lidolenderc4626-proxy-e2c7a056",
+      "address": "0xd8765FA896be3D30A49B9a7d95453E34E2c7A056",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "LidoLendERC4626 (proxy)",
+      "proxyOf": "lido-lend-lidolenderc4626",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-lidolendexitbookactions",
+      "address": "0xA30b212c3657fa745feaE4b48B7Eb0A8F429C604",
+      "compilationTarget": "contracts/EVMScriptFactories/lidoLendFactories/LidoLendExitBookActions.sol:LidoLendExitBookActions",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendExitBookActions (not used yet)"
+    },
+    {
+      "key": "lido-lend-lidolendguardianactions",
+      "address": "0x9fE41afb2114bF9430D7f9B1Fb65f0a4B9DeF779",
+      "compilationTarget": "contracts/EVMScriptFactories/lidoLendFactories/LidoLendGuardianActions.sol:LidoLendGuardianActions",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendGuardianActions"
+    },
+    {
+      "key": "lido-lend-lidolendmarketcontroller",
+      "address": "0x69136Ab2be05194C0b2773f6E2Cb944bCeb1D6b8",
+      "compilationTarget": "src/controllers/LidoLendMarketController.sol:LidoLendMarketController",
+      "role": "implementation",
+      "storage": "lido-lend-lidolendmarketcontroller-proxy-2f040e88",
+      "deploymentNote": "LidoLendMarketController (implementation)"
+    },
+    {
+      "key": "lido-lend-lidolendmarketcontroller-proxy-2f040e88",
+      "address": "0xCF1B266d320CA9c0d4e13eF2C46465962F040e88",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "LidoLendMarketController (proxy)",
+      "proxyOf": "lido-lend-lidolendmarketcontroller",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-lidolendmarketcontroller-proxy-482f8985",
+      "address": "0x706Ecbe79e2d49db621a67A094333d92482f8985",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route",
+      "proxyOf": "lido-lend-lidolendmarketcontroller",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-lidolendmarketcontroller-proxy-b498ae97",
+      "address": "0x6577Afc377b17605CD4574CFe92078F5b498ae97",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route",
+      "proxyOf": "lido-lend-lidolendmarketcontroller",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-lidolendmarketcontroller-proxy-ce2ac041",
+      "address": "0x3C9A997bF18A53C2b56F1481886cc9FBCE2AC041",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "Found through a pinned Lido Lend market or factory route",
+      "proxyOf": "lido-lend-lidolendmarketcontroller",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "lido-lend-lidolendmarketfactory",
+      "address": "0xBe1C1eaBda3eD8a93D3CE3246cf4EeF8111c76C7",
+      "compilationTarget": "src/periphery/LidoLendMarketFactory.sol:LidoLendMarketFactory",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendMarketFactory"
+    },
+    {
+      "key": "lido-lend-lidolendmarketmanageractions",
+      "address": "0x9D75EaE321976e85e472847AFD21246F1f87dC43",
+      "compilationTarget": "contracts/EVMScriptFactories/lidoLendFactories/LidoLendMarketManagerActions.sol:LidoLendMarketManagerActions",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendMarketManagerActions"
+    },
+    {
+      "key": "lido-lend-lidolendowner",
+      "address": "0x85378a1073E8f338e11A97E090E47e2F0FdD3D5a",
+      "compilationTarget": "src/periphery/LidoLendOwner.sol:LidoLendOwner",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendOwner"
+    },
+    {
+      "key": "lido-lend-lidolendpreseeder",
+      "address": "0x3F107d1fbCA49F425321Cb27f6Ef5CbB94a72c41",
+      "compilationTarget": "contracts/EVMScriptFactories/lidoLendFactories/LidoLendPreseeder.sol:LidoLendPreseeder",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendPreseeder"
+    },
+    {
+      "key": "lido-lend-lidolendriskstewardactions",
+      "address": "0x7276CE5f92911216d41C7b0A9C3575DE873763E9",
+      "compilationTarget": "contracts/EVMScriptFactories/lidoLendFactories/LidoLendRiskStewardActions.sol:LidoLendRiskStewardActions",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendRiskStewardActions"
+    },
+    {
+      "key": "lido-lend-lidolendvaultadapter",
+      "address": "0xb1A64663B5390Ecf1a582df7e19d0a6753d1B84A",
+      "compilationTarget": "src/adapters/LidoLendVaultAdapter.sol:LidoLendVaultAdapter",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "LidoLendVaultAdapter"
+    },
+    {
+      "key": "lido-lend-morphoexitbook",
+      "address": "0xAd28EFa8f2ef56a68b0Eb6836f4aE1d2D6459Ecd",
+      "compilationTarget": "src/periphery/MorphoExitBook.sol:MorphoExitBook",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "MorphoExitBook"
+    },
+    {
+      "key": "lido-lend-riskstewarddashboard",
+      "address": "0xC3C241bC213EF3ba16234A7c689999209cE515D7",
+      "compilationTarget": "src/periphery/RiskStewardDashboard.sol:RiskStewardDashboard",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "RiskStewardDashboard"
+    },
+    {
+      "key": "lido-lend-wstethrateoracle",
+      "address": "0xEA67847D37069bF385983c6f58e59dD6011A59a0",
+      "compilationTarget": "src/oracle/WstEthRateOracle.sol:WstEthRateOracle",
+      "role": "implementation",
+      "storage": "lido-lend-wstethrateoracle-proxy-d2b5b151",
+      "deploymentNote": "WstEthRateOracle (implementation)"
+    },
+    {
+      "key": "lido-lend-wstethrateoracle-proxy-d2b5b151",
+      "address": "0x20a078F9940dC05C46De4153D1bCbd54D2b5b151",
+      "compilationTarget": "src/proxy/OssifiableProxy.sol:OssifiableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "deploymentNote": "WstEthRateOracle (proxy)",
+      "proxyOf": "lido-lend-wstethrateoracle",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expect": "0x3e40d73eb977dc6a537af587d48316fee66e9c8c",
+          "note": "Lido DAO Agent proxy administrator"
+        }
+      ]
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolend-proxy-56147491",
+      "method": "marketController",
+      "abiKey": "lido-lend-lidolend",
+      "args": [
+        "0xe4af8961b4e5a779b85d8c461be1007e4b78a7933976e0a5f23121682020de29"
+      ],
+      "expectKey": "lido-lend-lidolendmarketcontroller-proxy-2f040e88"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-ethereumgeneraladapter1",
+      "method": "BUNDLER3",
+      "abiKey": "lido-lend-ethereumgeneraladapter1",
+      "args": [],
+      "expectKey": "lido-lend-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-ethereumgeneraladapter1",
+      "method": "MORPHO",
+      "abiKey": "lido-lend-ethereumgeneraladapter1",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolend-proxy-56147491",
+      "method": "owner",
+      "abiKey": "lido-lend-lidolend",
+      "args": [],
+      "expectKey": "lido-lend-lidolendowner"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendactivatemarket",
+      "method": "irmRouter",
+      "abiKey": "lido-lend-lidolendactivatemarket",
+      "args": [],
+      "expectKey": "lido-lend-irmrouter-proxy-ff443d91"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendactivatemarket",
+      "method": "lidoLend",
+      "abiKey": "lido-lend-lidolendactivatemarket",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendactivatemarket",
+      "method": "lidoLendMarketFactory",
+      "abiKey": "lido-lend-lidolendactivatemarket",
+      "args": [],
+      "expectKey": "lido-lend-lidolendmarketfactory"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendactivatemarket",
+      "method": "circuitBreaker",
+      "abiKey": "lido-lend-lidolendactivatemarket",
+      "args": [],
+      "expectKey": "lido-lend-circuitbreaker"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendactivatemarket",
+      "method": "configurableIrm",
+      "abiKey": "lido-lend-lidolendactivatemarket",
+      "args": [],
+      "expectKey": "lido-lend-adaptivecurveirm"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendactivatemarket",
+      "method": "lidoLendOwner",
+      "abiKey": "lido-lend-lidolendactivatemarket",
+      "args": [],
+      "expectKey": "lido-lend-lidolendowner"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendactivatemarket",
+      "method": "lidoLendPreseeder",
+      "abiKey": "lido-lend-lidolendactivatemarket",
+      "args": [],
+      "expectKey": "lido-lend-lidolendpreseeder"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendactivatemarket",
+      "method": "riskStewardDashboard",
+      "abiKey": "lido-lend-lidolendactivatemarket",
+      "args": [],
+      "expectKey": "lido-lend-riskstewarddashboard"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolenderc4626-proxy-2180c1eb",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolenderc4626",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolenderc4626-proxy-2180c1eb",
+      "method": "controller",
+      "abiKey": "lido-lend-lidolenderc4626",
+      "args": [],
+      "expectKey": "lido-lend-lidolendmarketcontroller-proxy-482f8985"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolenderc4626-proxy-c8c0eec5",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolenderc4626",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolenderc4626-proxy-c8c0eec5",
+      "method": "controller",
+      "abiKey": "lido-lend-lidolenderc4626",
+      "args": [],
+      "expectKey": "lido-lend-lidolendmarketcontroller-proxy-b498ae97"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendapplyirmconfig",
+      "method": "configurableIrm",
+      "abiKey": "lido-lend-lidolendapplyirmconfig",
+      "args": [],
+      "expectKey": "lido-lend-adaptivecurveirm"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendapplyirmconfig",
+      "method": "irmRouter",
+      "abiKey": "lido-lend-lidolendapplyirmconfig",
+      "args": [],
+      "expectKey": "lido-lend-irmrouter-proxy-ff443d91"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendpreseeder",
+      "method": "lidoLend",
+      "abiKey": "lido-lend-lidolendpreseeder",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendcircuitbreakeractions",
+      "method": "circuitBreaker",
+      "abiKey": "lido-lend-lidolendcircuitbreakeractions",
+      "args": [],
+      "expectKey": "lido-lend-circuitbreaker"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendcircuitbreakeractions",
+      "method": "lidoLend",
+      "abiKey": "lido-lend-lidolendcircuitbreakeractions",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketcontroller-proxy-ce2ac041",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolendmarketcontroller",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketcontroller-proxy-ce2ac041",
+      "method": "guardianSignals",
+      "abiKey": "lido-lend-lidolendmarketcontroller",
+      "args": [],
+      "expectKey": "lido-lend-guardiansignals-proxy-991c65c1"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendapplyirmconfig",
+      "method": "lidoLend",
+      "abiKey": "lido-lend-lidolendapplyirmconfig",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketcontroller",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolendmarketcontroller",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketcontroller-proxy-b498ae97",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolendmarketcontroller",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketcontroller-proxy-b498ae97",
+      "method": "guardianSignals",
+      "abiKey": "lido-lend-lidolendmarketcontroller",
+      "args": [],
+      "expectKey": "lido-lend-guardiansignals-proxy-991c65c1"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-irmrouter",
+      "method": "MORPHO",
+      "abiKey": "lido-lend-irmrouter",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketcontroller-proxy-482f8985",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolendmarketcontroller",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-irmrouter-proxy-ff443d91",
+      "method": "MORPHO",
+      "abiKey": "lido-lend-irmrouter",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketcontroller-proxy-482f8985",
+      "method": "guardianSignals",
+      "abiKey": "lido-lend-lidolendmarketcontroller",
+      "args": [],
+      "expectKey": "lido-lend-guardiansignals-proxy-991c65c1"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendriskstewardactions",
+      "method": "riskStewardDashboard",
+      "abiKey": "lido-lend-lidolendriskstewardactions",
+      "args": [],
+      "expectKey": "lido-lend-riskstewarddashboard"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-irmrouter-proxy-ff443d91",
+      "method": "marketIrm",
+      "abiKey": "lido-lend-irmrouter",
+      "args": [
+        "0xe4af8961b4e5a779b85d8c461be1007e4b78a7933976e0a5f23121682020de29"
+      ],
+      "expectKey": "lido-lend-adaptivecurveirm"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendowner",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolendowner",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolenderc4626",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolenderc4626",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketmanageractions",
+      "method": "lidoLend",
+      "abiKey": "lido-lend-lidolendmarketmanageractions",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketmanageractions",
+      "method": "lidoLendOwner",
+      "abiKey": "lido-lend-lidolendmarketmanageractions",
+      "args": [],
+      "expectKey": "lido-lend-lidolendowner"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendguardianactions",
+      "method": "lidoLend",
+      "abiKey": "lido-lend-lidolendguardianactions",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendguardianactions",
+      "method": "lidoLendOwner",
+      "abiKey": "lido-lend-lidolendguardianactions",
+      "args": [],
+      "expectKey": "lido-lend-lidolendowner"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendexitbookactions",
+      "method": "erc4626ExitBook",
+      "abiKey": "lido-lend-lidolendexitbookactions",
+      "args": [],
+      "expectKey": "lido-lend-erc4626exitbook"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendexitbookactions",
+      "method": "morphoExitBook",
+      "abiKey": "lido-lend-lidolendexitbookactions",
+      "args": [],
+      "expectKey": "lido-lend-morphoexitbook"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-morphoexitbook",
+      "method": "MORPHO",
+      "abiKey": "lido-lend-morphoexitbook",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendvaultadapter",
+      "method": "BUNDLER3",
+      "abiKey": "lido-lend-lidolendvaultadapter",
+      "args": [],
+      "expectKey": "lido-lend-bundler3"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketfactory",
+      "method": "CIRCUIT_BREAKER",
+      "abiKey": "lido-lend-lidolendmarketfactory",
+      "args": [],
+      "expectKey": "lido-lend-circuitbreaker"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketfactory",
+      "method": "CONTROLLER_IMPL",
+      "abiKey": "lido-lend-lidolendmarketfactory",
+      "args": [],
+      "expectKey": "lido-lend-lidolendmarketcontroller"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketfactory",
+      "method": "ERC4626_WRAPPER_IMPL",
+      "abiKey": "lido-lend-lidolendmarketfactory",
+      "args": [],
+      "expectKey": "lido-lend-lidolenderc4626"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketfactory",
+      "method": "GUARDIAN_SIGNALS_IMPL",
+      "abiKey": "lido-lend-lidolendmarketfactory",
+      "args": [],
+      "expectKey": "lido-lend-guardiansignals"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketfactory",
+      "method": "IRM_ROUTER",
+      "abiKey": "lido-lend-lidolendmarketfactory",
+      "args": [],
+      "expectKey": "lido-lend-irmrouter-proxy-ff443d91"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketfactory",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolendmarketfactory",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-riskstewarddashboard",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-riskstewarddashboard",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolenderc4626-proxy-0e25f779",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolenderc4626",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketfactory",
+      "method": "LIDO_LEND_OWNER",
+      "abiKey": "lido-lend-lidolendmarketfactory",
+      "args": [],
+      "expectKey": "lido-lend-lidolendowner"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketfactory",
+      "method": "RISK_STEWARD_DASHBOARD",
+      "abiKey": "lido-lend-lidolendmarketfactory",
+      "args": [],
+      "expectKey": "lido-lend-riskstewarddashboard"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolenderc4626-proxy-0e25f779",
+      "method": "controller",
+      "abiKey": "lido-lend-lidolenderc4626",
+      "args": [],
+      "expectKey": "lido-lend-lidolendmarketcontroller-proxy-ce2ac041"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketcontroller-proxy-2f040e88",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolendmarketcontroller",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolendmarketcontroller-proxy-2f040e88",
+      "method": "guardianSignals",
+      "abiKey": "lido-lend-lidolendmarketcontroller",
+      "args": [],
+      "expectKey": "lido-lend-guardiansignals-proxy-52d690ac"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolenderc4626-proxy-e2c7a056",
+      "method": "LIDO_LEND",
+      "abiKey": "lido-lend-lidolenderc4626",
+      "args": [],
+      "expectKey": "lido-lend-lidolend-proxy-56147491"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-lidolenderc4626-proxy-e2c7a056",
+      "method": "controller",
+      "abiKey": "lido-lend-lidolenderc4626",
+      "args": [],
+      "expectKey": "lido-lend-lidolendmarketcontroller-proxy-2f040e88"
+    },
+    {
+      "kind": "call",
+      "contract": "lido-lend-adaptivecurveirm",
+      "method": "ROUTER",
+      "abiKey": "lido-lend-adaptivecurveirm",
+      "args": [],
+      "expectKey": "lido-lend-irmrouter-proxy-ff443d91"
+    }
+  ],
+  "notIncluded": [
+    {
+      "name": "WETH9",
+      "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+      "reason": "External wrapped ETH used in governance vote test helpers and other Ethereum protocols."
+    }
+  ],
+  "limitations": [
+    "The Ethereum market, rate model, adapters and governance execution contracts covered by the official deployment list and live protocol routes are included. Underlying assets and shared Lido DAO administrative contracts are tracked as dependencies."
+  ]
+}
