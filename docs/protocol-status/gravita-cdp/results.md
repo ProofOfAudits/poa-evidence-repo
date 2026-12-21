@@ -50,13 +50,13 @@ One of the two protocol-owned adapters serves bLUSD and the other serves wstETH.
 
 [Dedaub’s April 3, 2023 assessment](https://raw.githubusercontent.com/Gravita-Protocol/Gravita-SmartContracts/239bf1e3c7b0f9e13684c97ae727fe9e0eb77fb2/Audit%20Reports/Dedaub%20Audit%20Report%20-%2023%20Apr%202023.pdf) has SHA-256 `373d4343c268be567c65c1fba40c088281a30ad4244661ce7822002c38e700b9`. PDF page 2 explicitly names Gravita revision `bfa97cb37dc0e2927e75b36753585140f25a26dd` and eight scoped Solidity files. All eight differ from the defining sources in the deployed build after the comparison normalization. PDF page 3 describes a delta audit relative to trusted Liquity revision `26ff1ce48b00d7632c459a9176574133b955b7be`. The Liquity revision is comparison material only. The same page specifically describes ActivePool as trusted and consulted outside the named scope. Issue-specific update commits do not expand the reviewed baseline.
 
-The official audit page's May 17 Omniscia PDF returned HTTP 503. The separate June [Omniscia Crosschain OFT report](https://omniscia.io/reports/gravita-protocol-crosschain-oft-6495fb763fcbed001452a3e6/) covers a LayerZero repository. The Hats competition write-up does not provide a qualifying reviewed CDP revision. The status search included the held library reports and documented version rules.
+[Omniscia’s May 17, 2023 Core Protocol Security Audit](https://web.archive.org/web/20240128054920id_/https://www.gravitaprotocol.com/audits/gravita-audit-report-omniscia-may-17-2023.pdf) was recovered from an Internet Archive capture of the official PDF. Its SHA-256 is `29b9366f1327325b914da645b80346df88391e1de8c113d90f4580d82572cfcc`. PDF page 2 identifies reviewed commit `5e45123d169a126a3055945373421e1bda5515b9` and follow-up revision `1f8d3c80e7`. Pages 3–4 list the scoped files against the May review and the earlier Gravita revision `bfa97cb37dc0e2927e75b36753585140f25a26dd`. Comparison at the assessed revisions supports five same-code entries defined in GasPool and BaseMath. The follow-up revision receives no reviewed credit. The separate June [Omniscia Crosschain OFT report](https://omniscia.io/reports/gravita-protocol-crosschain-oft-6495fb763fcbed001452a3e6/) covers a LayerZero repository. The Hats competition write-up does not provide a qualifying reviewed CDP revision. The status search included the held library reports and documented version rules.
 
 | Status | Callable entries | Checker |
 | --- | ---: | --- |
-| Audited, same code | 0 | 0 failed, 0 unavailable |
-| Audited earlier version, code changed | 196 | 0 failed, 0 unavailable |
+| Audited, same code | 5 | 0 failed, 0 unavailable |
+| Audited earlier version, code changed | 265 | 0 failed, 0 unavailable |
 | Audit found, code not confirmed | 0 | 0 failed, 0 unavailable |
-| No report found yet | 376 | 0 failed, 0 unavailable |
+| No report found yet | 302 | 0 failed, 0 unavailable |
 
-An independent reviewer re-downloaded the assessment, confirmed the scope and reviewed revision, and checked the 27-contract inventory, proxy routes and callable-function totals.
+An independent reviewer confirmed both assessments and their revisions and checked the 27-contract inventory, proxy routes, scope comparisons and callable-function totals.
