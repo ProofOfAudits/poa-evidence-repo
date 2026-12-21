@@ -23,3 +23,5 @@ The [deployment census](census.json) lists included and excluded addresses and r
 | Clipper pools, farming and SAIL | 15 | 5 | 0 | 202 | 222 |
 
 All four [status checks](status-checks.json) passed with zero failures, unavailable checks or unchecked callable entries. The evidence binds each claim to the defining source, scope quotation and reviewed revision when identifiable. The named Coinspect report for Metronome Proceeds provides no reviewed revision. The Hakka and Saffron reports name reviewed source that could not be fetched publicly. The Clipper bindings separate its own SAIL review from inherited OpenZeppelin comparisons and avoid applying RFQ scope by product name alone.
+
+The Saffron receipts include the [raw factory indices and results](saffron-factory-enumeration.json) and the [two-provider implementation slots for the four runtime representatives](saffron-representative-slots.json).
