@@ -36,3 +36,9 @@ The expanded configuration includes 15 deployed Auric contracts and 288 callable
 The reviewed checkout matches 25 file fingerprints printed in the Quantstamp report. The compiler comparison matches the Escrow, Rewarder and Rebaser definitions after source normalization, among others. It also records differences in the deployed AUSC, TimeLock and GovernorAlpha definitions and in some dependencies. A matching definition in the report's file inventory is a source comparison. The report scope and version ruling still need to be bound to each defining source for the function-status gates.
 
 [Expanded configuration](../../../drafts/auric-network/expanded-catalog-source.json) · [Compiler verification](../../../drafts/auric-network/expanded-compiler-verification.json) · [Pinned companion routes](../../../drafts/auric-network/companion-contract-routes.json) · [Quantstamp report comparison](../../../drafts/auric-network/quantstamp-expanded-comparison.json)
+
+## Candidate audit bindings
+
+The evidence validator accepts 28 candidate defining-source bindings to 12 files fingerprinted in the Quantstamp report. They correspond to 254 callable entries. Of these, 148 defining-source comparisons match and 106 differ. The remaining 34 entries are defined in OpenZeppelin ERC20 and MinterRole dependencies outside these first-party bindings. The browser's function-status export and all four audit gates still need to be run. The candidate comparisons have no effect on the live Explorer.
+
+[Report candidate](../../../drafts/auric-network/quantstamp-report-candidate.json) · [Candidate function bindings](../../../drafts/auric-network/quantstamp-candidate-bindings.json)
