@@ -7,3 +7,9 @@ Ammalgam's mainnet deployment list names the factory and peripheral lending cont
 The project's published security review history separates manual reviews, competitions, formal verification, and automated scans. A project-level review record establishes that a review took place. Function status requires the reviewed revision and defining-file match for each deployment.
 
 [Security review history](https://github.com/Ammalgam-Protocol/docs/blob/e251801facb7f130454134b5d6edd4b4dcccf882/docs/security.mdx) · [Published Cantina competition](https://cantina.xyz/competitions/02c29467-cb27-4beb-b2ef-500ad95e1a51)
+
+## Pinned factory inventory
+
+Two Ethereum providers agree on the factory’s nine market addresses at catalog block 26,392,435, as well as its beacon, hook registry, and saturation and geometric TWAP state references. They also agree on the beacon and state proxy implementation addresses. Sourcify has verification records for 11 of the 12 enumerated addresses. The remaining market returned no Sourcify record, and the Blockscout fallback returned HTTP 403. The affected market’s reviewed-code link remains open.
+
+[Factory inventory](../../../drafts/ammalgam-dlex/factory-inventory.json) · [Source records](../../../drafts/ammalgam-dlex/factory-source-records.json) · [Pinned implementation routes](../../../drafts/ammalgam-dlex/factory-routes.json)
