@@ -30,3 +30,11 @@ This is the official Ten list. The separate recursive strategies observed on Dec
 The three proxy shells in the official Ten list have no individual source record in Sourcify or Routescan. Routescan also returns no individual source for the FWOGSTR recursive proxy. FWOGSTR and STREET from the Ten share a byte-identical shell, while CHMPSTR uses a different runtime. The verified implementation records and pinned routes are unaffected by the proxy-shell source gap.
 
 [Proxy source fallback results](../../../drafts/tokenworks/proxy-source-fallback.json)
+
+## Compiler and proxy template verification
+
+The checksum-pinned compiler reproduces 524 callable ABI entries across the ten official strategy logic contracts and the shared RecursiveStrategy implementation. For the five pinned proxies, the runtime prefix matches Solady's named ERC-1967 clone template in both verified implementation source bundles. The rest of each runtime is appended immutable data. This identifies the shell template in addition to the pinned implementation route.
+
+Two published Solady reports reference `LibClone.sol`. The resolved report revisions have different raw source bytes from both TokenWorks bundles. These are dependency-review leads. The defining-source version rulings, strategy-specific report coverage, and full Explorer release checks remain open.
+
+[Logic compiler verification](../../../drafts/tokenworks/expanded-logic-compiler-verification.json) · [Proxy template receipt](../../../drafts/tokenworks/proxy-template-check.json) · [Solady report receipts](../../../drafts/tokenworks/solady-report-search.json)
