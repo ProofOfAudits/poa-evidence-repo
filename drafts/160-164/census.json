@@ -185,7 +185,26 @@
         "name": "Permissions Governor",
         "address": "0xec864be26084ba3bbf3caacf8f6961a9263319c4",
         "registry": "https://github.com/balmy-protocol/dca-v2-core",
-        "dependencyNote": "Paired governor() getter at the pinned block."
+        "dependencyNote": "Paired governor() getter at the pinned block.",
+        "exclusion": "The governor address is a separately deployed Safe governance account; the verified DCA permission manager remains in scope."
+      },
+      {
+        "name": "Available Oracle 1",
+        "address": "0x0171c3d8315159d771f4a4e09840b1747b7f7364",
+        "registry": "https://github.com/balmy-protocol/dca-v2-core",
+        "dependencyNote": "Returned by availableOracles() on the deployed hub oracle aggregator, independently at the pinned block."
+      },
+      {
+        "name": "Available Oracle 2",
+        "address": "0x8af2e0d92fbe4d7c44146089eb64a70d1cca4aea",
+        "registry": "https://github.com/balmy-protocol/dca-v2-core",
+        "dependencyNote": "Returned by availableOracles() on the deployed hub oracle aggregator, independently at the pinned block."
+      },
+      {
+        "name": "Available Oracle 3",
+        "address": "0xd741623299413d02256aac2101f8b30873fed1d2",
+        "registry": "https://github.com/balmy-protocol/dca-v2-core",
+        "dependencyNote": "Returned by availableOracles() on the deployed hub oracle aggregator, independently at the pinned block."
       }
     ],
     "muffin": [
@@ -1433,6 +1452,111 @@
               "name": "GnosisSafe"
             }
           ]
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x0171c3d8315159d771f4a4e09840b1747b7f7364": {
+      "address": "0x0171c3d8315159d771f4a4e09840b1747b7f7364",
+      "providerAgreement": true,
+      "runtimeBytes": 2785,
+      "runtimeSha256": "71e1c4c16e04d71fa452b29f6ab79b019a835b81b58c1943728c77d5b83f995b",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x0171c3d8315159d771f4a4e09840b1747b7f7364?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "@mean-finance/oracles/solidity/contracts/IdentityOracle.sol:IdentityOracle",
+        "language": "Solidity",
+        "abiEntries": 9,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x8af2e0d92fbe4d7c44146089eb64a70d1cca4aea": {
+      "address": "0x8af2e0d92fbe4d7c44146089eb64a70d1cca4aea",
+      "providerAgreement": true,
+      "runtimeBytes": 10367,
+      "runtimeSha256": "16125e4b83a602ac96d271f76750289440f01694de5fcc19dba88981a62c2e09",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x8af2e0d92fbe4d7c44146089eb64a70d1cca4aea?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "@mean-finance/oracles/solidity/contracts/StatefulChainlinkOracle.sol:StatefulChainlinkOracle",
+        "language": "Solidity",
+        "abiEntries": 34,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0xd741623299413d02256aac2101f8b30873fed1d2": {
+      "address": "0xd741623299413d02256aac2101f8b30873fed1d2",
+      "providerAgreement": true,
+      "runtimeBytes": 12125,
+      "runtimeSha256": "92a7f93119475c4acf3fc7539733e52f8ae20dc7d20885f76114ec7909fb143c",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0xd741623299413d02256aac2101f8b30873fed1d2?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "@mean-finance/oracles/solidity/contracts/adapters/UniswapV3Adapter.sol:UniswapV3Adapter",
+        "language": "Solidity",
+        "abiEntries": 48,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
         },
         "pinnedRuntimeMatches": true
       }

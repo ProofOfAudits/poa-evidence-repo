@@ -31,10 +31,64 @@
       "storage": "self",
       "compilationTarget": "@mean-finance/dca-v2-core/contracts/DCAPermissionsManager/DCAPermissionsManager.sol:DCAPermissionsManager",
       "deploymentNote": "Resolved by the paired Ethereum DCA Hub permissionManager() getter."
+    },
+    {
+      "key": "balmy-transformer-registry-c01365",
+      "address": "0xc0136591df365611b1452b5f8823def69ff3a685",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/transformers/solidity/contracts/TransformerRegistry.sol:TransformerRegistry",
+      "deploymentNote": "Paired REGISTRY() getter at the pinned block."
+    },
+    {
+      "key": "balmy-underlying-oracle-9e1ca4",
+      "address": "0x9e1ca4cd00ed059c5d34204dce622549583545d9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/oracles/solidity/contracts/OracleAggregator.sol:OracleAggregator",
+      "deploymentNote": "Paired UNDERLYING_ORACLE() getter at the pinned block."
+    },
+    {
+      "key": "balmy-dca-nft-descriptor-450fc7",
+      "address": "0x450fc7e14cccfc17dd7cb842c0d4e98c6f77f857",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "node_modules/@mean-finance/nft-descriptors/solidity/contracts/DCAHubPositionDescriptorFixed.sol:DCAHubPositionDescriptorFixed",
+      "deploymentNote": "Paired nftDescriptor() getter at the pinned block."
+    },
+    {
+      "key": "balmy-available-oracle-1-0171c3",
+      "address": "0x0171c3d8315159d771f4a4e09840b1747b7f7364",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/oracles/solidity/contracts/IdentityOracle.sol:IdentityOracle",
+      "deploymentNote": "Returned by availableOracles() on the deployed hub oracle aggregator, independently at the pinned block."
+    },
+    {
+      "key": "balmy-available-oracle-2-8af2e0",
+      "address": "0x8af2e0d92fbe4d7c44146089eb64a70d1cca4aea",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/oracles/solidity/contracts/StatefulChainlinkOracle.sol:StatefulChainlinkOracle",
+      "deploymentNote": "Returned by availableOracles() on the deployed hub oracle aggregator, independently at the pinned block."
+    },
+    {
+      "key": "balmy-available-oracle-3-d74162",
+      "address": "0xd741623299413d02256aac2101f8b30873fed1d2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/oracles/solidity/contracts/adapters/UniswapV3Adapter.sol:UniswapV3Adapter",
+      "deploymentNote": "Returned by availableOracles() on the deployed hub oracle aggregator, independently at the pinned block."
     }
   ],
   "limitations": [
     "Ethereum deployment scope and verified build at block 26,392,435."
   ],
-  "notIncluded": []
+  "notIncluded": [
+    {
+      "name": "Permissions Governor",
+      "address": "0xec864be26084ba3bbf3caacf8f6961a9263319c4",
+      "reason": "The governor address is a separately deployed Safe governance account; the verified DCA permission manager remains in scope."
+    }
+  ]
 }
