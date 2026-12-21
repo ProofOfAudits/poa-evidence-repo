@@ -18,3 +18,11 @@ For the separate December 5 incident, TokenWorks’ official strategy table link
 The strategy product's registry lists two similarly named recursive Ethereum strategies, `FWOGSTR` and `FWOGSSTR`. They are distinct deployed proxies. Two archive providers agree that both point to `0xd9e9f443f653bd72e44a87ea6cb27b9721465481` at the catalog block and at the first and last blocks of the reported December 18 incident date. All three implementation runtime reads match the exact Sourcify record for `RecursiveStrategy`. The earlier factory's indexed launches do not include either recursive strategy. DefiLlama identifies the December 18 strategy only by the `FwogStr` label. The official December 5 table and the current registry use that symbol for different addresses. The December 18 incident address and reviewed-source evidence for `RecursiveStrategy` remain open.
 
 [Official strategy registry](https://www.nftstrategy.fun) · [Registry, proxy routes, and runtime receipt](../../../drafts/tokenworks/fwog-strategy-deployment.json) · [DefiLlama incident list](https://api.llama.fi/hacks)
+
+## Official Ten deployment inventory
+
+Both Ethereum archive providers agree on the runtime and EIP-1967 slot for each of the ten strategies listed by TokenWorks. Seven are direct contracts. Three, FWOGSTR, CHMPSTR and STREET, use distinct EIP-1967 implementations. Every direct runtime and each of the three implementation runtimes matches its Sourcify source record. Their ABIs contain 467 callable entries across those ten strategy logic addresses. The three proxy shells are recorded separately and still need source binding.
+
+This is the official Ten list. The separate recursive strategies observed on December 18 remain in their own evidence receipt. The defining-source audit checks and complete Explorer build for the expanded inventory are still open.
+
+[Official TokenWorks strategy list](https://www.nftstrategy.fun/docs/the-ten) · [Pinned Ten inventory and implementation sources](../../../drafts/tokenworks/official-ten-pinned-inventory.json)
