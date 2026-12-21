@@ -13,3 +13,10 @@ The project's published security review history separates manual reviews, compet
 Two Ethereum providers agree on the factory’s nine market addresses at catalog block 26,392,435, as well as its beacon, hook registry, and saturation and geometric TWAP state references. They also agree on the beacon and state proxy implementation addresses. Sourcify has verification records for 11 of the 12 enumerated addresses. The remaining market returned no Sourcify record, and the Blockscout fallback returned HTTP 403. The affected market’s reviewed-code link remains open.
 
 [Factory inventory](../../../drafts/ammalgam-dlex/factory-inventory.json) · [Source records](../../../drafts/ammalgam-dlex/factory-source-records.json) · [Pinned implementation routes](../../../drafts/ammalgam-dlex/factory-routes.json)
+
+
+## Published competition scope
+
+Cantina’s competition scope names the `Ammalgam-Protocol/core-v1` repository at commit `634bb3f4a3a400fb3123cd23db788640e367c2da` and all contracts within the `contracts` directory. The public repository and commit endpoints both return HTTP 404. The competition scope establishes a reviewed-source lead for core definitions. The deployed implementation linkage and the separately deployed peripheral scope require additional evidence. No function status is assigned from this announcement alone.
+
+[Cantina scope announcement](https://cantina.xyz/competitions/02c29467-cb27-4beb-b2ef-500ad95e1a51) · [Scope and revision record](../../../drafts/ammalgam-dlex/competition-scope.json)
