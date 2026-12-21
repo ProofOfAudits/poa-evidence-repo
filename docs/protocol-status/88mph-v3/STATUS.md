@@ -44,7 +44,7 @@ The provisional comparisons preserve the reviewed repository paths and file hash
 
 ## Catalog deployment reconciliation
 
-The registry and implementation history identify 196 Ethereum addresses across 26 runtime classes. The direct and routed interfaces include 137 EIP-1967 proxies and 33 EIP-1167 clones. A comparison with the published catalog found three existing addresses, all in the xMPH entry. The xMPH proxy is the sole registered route to its implementation. The remaining 193 addresses are recorded with their exact direct runtime class, current implementation address where applicable, and callable interface counts.
+The registry and pinned implementation routes identify 196 Ethereum addresses across 26 runtime classes. The direct and routed interfaces include 137 EIP-1967 proxies and 33 EIP-1167 clones. A comparison with the published catalog found three existing addresses, all in the xMPH entry. The xMPH proxy is the sole registered route to its implementation. The remaining 193 addresses are recorded with their exact direct runtime class, current implementation address where applicable, and callable interface counts.
 
 [Address and implementation reconciliation](../../../drafts/130-88mph-v3/Catalog-deployment-reconciliation.json)
 
