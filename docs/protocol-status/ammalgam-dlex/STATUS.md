@@ -36,3 +36,10 @@ All nine factory markets have identical runtime bytes at the catalog block. The 
 The pinned `underlyingTokens` call returns two token addresses for each of the nine factory markets. Both archive providers return identical values for every market. These reads cover token identity for the pinned market census. Function review attribution is tracked separately.
 
 [Two-provider underlying token inventory](../../../drafts/ammalgam-dlex/market-underlying-tokens.json)
+
+
+## Position token inventory
+
+The official token controller interface defines six position types. Both Ethereum archive providers agree on all 54 distinct position token addresses returned by those six getters across the nine markets. Sourcify has individual source records for 48 tokens. The remaining six are the positions of the ninth market, and each returned HTTP 404 in the source registry. Their independent runtime and compiler mapping remains open.
+
+[Official token controller interface](https://github.com/Ammalgam-Protocol/deployments/blob/677102870206be7bf1da3d50cd74f7c202c5e6fc/interfaces/tokens/ITokenController.sol) · [Pinned position tokens](../../../drafts/ammalgam-dlex/market-position-tokens.json) · [Position token source registry](../../../drafts/ammalgam-dlex/position-token-source-index.json)
