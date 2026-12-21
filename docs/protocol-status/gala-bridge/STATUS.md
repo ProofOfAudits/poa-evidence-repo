@@ -24,3 +24,9 @@ Hashlock’s published smart-contract audit identifies `GalaChain/sdk` and initi
 Two Ethereum archive providers return the same proxy runtime and EIP-1967 implementation address at the first and last Ethereum blocks of December 18 UTC, the date attributed to the bridge incident. The implementation is `0x137d4247fe6dda542ded9e1eb617726a90f2d975`, and its runtime hash matches Sourcify's exact-match `Bridge` source record. A search over the day's blocks returned no `Upgraded` event for this proxy. The November catalog snapshot points to a different implementation. The official incident address and a report scoped to the December implementation remain open.
 
 [December 18 deployment receipt](../../../drafts/gala-bridge/december-18-deployment.json) · [DefiLlama incident list](https://api.llama.fi/hacks)
+
+## Official Ethereum bridge configuration
+
+The public Gala account application configures the same proxy as its `ethereumBridgeAddress`. The source asset contains one Ethereum bridge address under that key. This confirms the project-side deployment reference for the proxy observed in November and December. The proxy's December implementation and the one at the November catalog block were different. Hashlock's published GalaChain SDK review still does not establish scope for the Ethereum Bridge code.
+
+[Official Gala application](https://gala.com/account) · [Deployment config receipt](../../../drafts/gala-bridge/official-app-deployment.json) · [December implementation receipt](../../../drafts/gala-bridge/december-18-deployment.json)
