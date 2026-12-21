@@ -4,7 +4,7 @@ DeFiLlama lists these five products. The screening snapshot used catalog `20adcc
 
 | DeFiLlama | Proposed deployment boundary | Primary records |
 | --- | --- | --- |
-| [Interest Protocol](https://defillama.com/protocol/interest-protocol) | GFX Labs Ethereum governance | [Official contracts and governance proposals](https://github.com/gfx-labs/ip-contracts), [Dedaub report](https://github.com/gfx-labs/ip-contracts/blob/master/audit/GFX_IP_Protocol_Audit_Report.pdf) |
+| [Parallel V3](https://defillama.com/protocol/parallel-protocol-v3) | Ethereum PRL governance token | [Official Ethereum PRL address](https://docs.parallel.best/governance/parallel-governance-token-prl), [official report archive](https://docs.parallel.best/security/audits) |
 | [Tokenlon AMM](https://defillama.com/protocol/tokenlon-amm) | Ethereum V5 settlement and routing product | [Official mainnet list](https://github.com/consenlabs/tokenlon-contracts/tree/v5#deployed-contracts-mainnet), [official report archive](https://github.com/consenlabs/tokenlon-contracts/tree/v5/audits) |
 | [Amphor](https://defillama.com/protocol/amphor) | Ethereum synthetic vault product | [Official deployment broadcasts and audit archive](https://github.com/AmphorProtocol/synthetic-vault) |
 | [Bunni V1](https://defillama.com/protocol/bunni-v1) | Ethereum V1 position-wrapper product | [Official deployment list](https://github.com/ZeframLou/bunni/blob/main/deployments/mainnet.json), [yAudit report](https://reports.yaudit.dev/reports/08-2022-Bunni/) |
@@ -42,3 +42,11 @@ Mint Club V2 replaces Sense, which had five source gaps in its V1.2 deployment r
 Independent review found an additional current Interest governance route. The governor’s pinned `ipt()` names `0xd909c5862cdb164adb949d92622082f0092efc3d`. Verified Solidity matches that proxy’s runtime. Both providers resolve its delegate to `0x2fce76bbdec6c6fdb5681dc503ec086e31693ebc`, which has a runtime on both providers and still needs verified source.
 
 The first audit-status run was on an incomplete snapshot. Same-code and changed-code failed on scope citation interpretation. Audit-found/code-unconfirmed passed its 97 input rows. The no-report checker received zero eligible rows, so that run does not establish no-report coverage. The corrected bindings and full rerun are pending. GitHub `main` advanced from 167 to 168 builds with Pine after the initial overlap scan.
+
+## Five-product build checkpoint
+
+The compiler build contains 631 callable entries across 29 representative addresses. Bunni’s 244 members include its representative; Mint Club adds 565 clone addresses. All 565 clone runtimes match canonical EIP-1167 and name the verified templates, split into 275 ERC-20 and 290 ERC-1155 clones. The Tokenlon build includes the two active settlement modules identified in independent review, and Amphor includes its official vault zapper.
+
+Parallel V3 PRL replaces Interest Governance because the active Interest voting-token delegate lacked an independently verified source match. The verified scope of Parallel covers the Ethereum PRL token. Its 13 callable functions are inherited from OpenZeppelin, and report status is resolved at the defining files.
+
+Audit-status checks and final integration are pending. No release was activated by this checkpoint.
