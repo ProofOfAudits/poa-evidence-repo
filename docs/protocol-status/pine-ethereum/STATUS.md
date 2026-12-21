@@ -17,3 +17,7 @@ The indexed factory events identify 327 separate pool addresses at the pinned bl
 The exact ABI and source graph compiled for 31 verified contracts in the intake. Each pool group needs a verified implementation before its ABI can enter the Explorer. Public verification for additional active and historical implementations is still unresolved. The draft records each address and pinned bytecode hash separately from the compiled ABI inventory.
 
 [Pool registry and runtime hashes](../../../drafts/pine-ethereum-versions/pool-runtime-index.json) · [Pinned beacon routes](../../../drafts/pine-ethereum-versions/pool-beacon-routes.json) · [Event receipts](../../../drafts/pine-ethereum-versions/pool-registration-receipts.json) · [Proxy history](../../../drafts/pine-ethereum-versions/proxy-upgrade-routes.json)
+
+The ERC-721 beacon has three confirmed implementation changes. The first two implementation addresses have verified public compiler inputs. The pinned current target at `0xd3de1104cf61d1f1dc418f9fc93c15f196a6d1c5` has runtime bytes from two providers and no exact source or ABI match from the registries checked. This limits current function coverage for its 182 pools. The three SFT pools point to `0x0bd560f9785cbb3a4b9555fef801b91ff1cae383`, whose verified compiler input matches the pinned runtime.
+
+[Historical beacon routes](../../../drafts/pine-ethereum-versions/beacon-upgrade-history.json)
