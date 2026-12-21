@@ -99,7 +99,12 @@
       {
         "address": "0xf205ad80bb86ac92247638914265887a8baa437d",
         "name": "Crab Strategy V1",
-        "registry": "https://auction.opyn.co/"
+        "registry": "https://github.com/opynfinance/squeeth-monorepo/blob/10e70837705a1fffbb543ecc825e337c373dc498/packages/frontend/src/constants/address.ts#L134"
+      },
+      {
+        "name": "Crab Netting",
+        "address": "0x6e536addb53d1b47d357cdca83bcf460194a395f",
+        "registry": "https://github.com/opynfinance/squeeth-monorepo/blob/10e70837705a1fffbb543ecc825e337c373dc498/packages/frontend/src/constants/address.ts#L181"
       }
     ],
     "caviar-v1": [
@@ -136,13 +141,19 @@
         "registry": "https://raw.githubusercontent.com/outdoteth/caviar/05260c7b63e08e1428e685bd2f5fcb0f6f9616e0/broadcast/Deploy.s.sol/1/run-latest.json",
         "dependencyNote": "Factory Create event and two-provider pairs() and lpToken() enumeration.",
         "memberGroup": "tokens"
+      },
+      {
+        "name": "Live NFT Filter Oracle",
+        "address": "0xa030cbd4b65edd58e01a47fa2415bf2a027d5fac",
+        "registry": "https://github.com/outdoteth/caviar/blob/05260c7b63e08e1428e685bd2f5fcb0f6f9616e0/src/Caviar.sol",
+        "dependencyNote": "The factory returns this address from stolenNftFilterOracle() on two pinned providers."
       }
     ],
     "zircuit-staking": [
       {
         "name": "Staking Pool",
         "address": "0xf047ab4c75cebf0eb9ed34ae2c186f3611aeafa6",
-        "registry": "https://docs.zircuit.com/"
+        "registry": "https://docs.zircuit.com/build/liquidity-hub.md"
       }
     ],
     "balmy": [
@@ -205,6 +216,48 @@
         "address": "0xd741623299413d02256aac2101f8b30873fed1d2",
         "registry": "https://github.com/balmy-protocol/dca-v2-core",
         "dependencyNote": "Returned by availableOracles() on the deployed hub oracle aggregator, independently at the pinned block."
+      },
+      {
+        "name": "DCA Timelock",
+        "address": "0xeb5d9d327f2dd438494ef07d6437f495c8dd563c",
+        "registry": "https://github.com/balmy-protocol/dca-v2-core/blob/49b32dd6ed203696b0ef3337bc4abfc7f5f717f1/deploy/003_hub.ts",
+        "dependencyNote": "Verified hub constructor _timeLockedGovernor and official deployment script."
+      },
+      {
+        "name": "Static Oracle",
+        "address": "0xb210ce856631eeeb767efa666ec7c1c57738d438",
+        "registry": "https://github.com/Balmy-protocol/uniswap-v3-oracle#deployment-registry",
+        "dependencyNote": "Paired UNISWAP_V3_ORACLE() getter on the deployed Balmy UniswapV3Adapter."
+      },
+      {
+        "name": "Initial Hub Oracle",
+        "address": "0xeb8615cf5bf0f851aefa894307aae2b595628148",
+        "registry": "https://github.com/balmy-protocol/dca-v2-core",
+        "exclusion": "Superseded by the pinned DCA Hub oracle() getter. The build covers the hub and current dependencies."
+      },
+      {
+        "name": "Initial DCA NFT Descriptor",
+        "address": "0x4acd4bc402bc8e6ba8abddca639d8011ef0b8a4b",
+        "registry": "https://github.com/balmy-protocol/dca-v2-core",
+        "exclusion": "Superseded by the pinned DCAPermissionsManager.nftDescriptor() getter. The build covers the hub and current dependencies."
+      },
+      {
+        "name": "ERC4626Transformer",
+        "address": "0x7cbdca3c992953bdd536be234973686d758daabc",
+        "registry": "https://github.com/balmy-protocol/transformers",
+        "dependencyNote": "Current transformer for at least one registered dependent, confirmed by two pinned registry calls."
+      },
+      {
+        "name": "wstETHTransformer",
+        "address": "0xb519ec42ead097f6dc801ba1c4db96febbee44b2",
+        "registry": "https://github.com/balmy-protocol/transformers",
+        "dependencyNote": "Current transformer for at least one registered dependent, confirmed by two pinned registry calls."
+      },
+      {
+        "name": "ProtocolTokenWrapperTransformer",
+        "address": "0xfd55b5a6f61f22c70f4a1d8e63d181c6d0a290c6",
+        "registry": "https://github.com/balmy-protocol/transformers",
+        "dependencyNote": "Current transformer for at least one registered dependent, confirmed by two pinned registry calls."
       }
     ],
     "muffin": [
@@ -1553,6 +1606,251 @@
         "target": "@mean-finance/oracles/solidity/contracts/adapters/UniswapV3Adapter.sol:UniswapV3Adapter",
         "language": "Solidity",
         "abiEntries": 48,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x6e536addb53d1b47d357cdca83bcf460194a395f": {
+      "address": "0x6e536addb53d1b47d357cdca83bcf460194a395f",
+      "providerAgreement": true,
+      "runtimeBytes": 24166,
+      "runtimeSha256": "f44a3bb9a196944c05321134c61fb885705032a866c8131fd9c8d352e9e7a98f",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x6e536addb53d1b47d357cdca83bcf460194a395f?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "src/CrabNetting.sol:CrabNetting",
+        "language": "Solidity",
+        "abiEntries": 67,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0xa030cbd4b65edd58e01a47fa2415bf2a027d5fac": {
+      "address": "0xa030cbd4b65edd58e01a47fa2415bf2a027d5fac",
+      "providerAgreement": true,
+      "runtimeBytes": 2851,
+      "runtimeSha256": "ee949e4ba837f56bd04fed26c282de864a0479062da50bd3cbadf53af3fbbf35",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0xa030cbd4b65edd58e01a47fa2415bf2a027d5fac?fields=all",
+        "http": "200",
+        "match": "exact_match",
+        "runtimeMatch": "exact_match",
+        "target": "src/StolenNftFilterOracle.sol:StolenNftFilterOracle",
+        "language": "Solidity",
+        "abiEntries": 14,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0xeb5d9d327f2dd438494ef07d6437f495c8dd563c": {
+      "address": "0xeb5d9d327f2dd438494ef07d6437f495c8dd563c",
+      "providerAgreement": true,
+      "runtimeBytes": 7616,
+      "runtimeSha256": "2a2e38e556b8d641e1c9d9aff7619b3ec3c9f28b9fe56bbbbe761927da4c6c21",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0xeb5d9d327f2dd438494ef07d6437f495c8dd563c?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "@openzeppelin/contracts/governance/TimelockController.sol:TimelockController",
+        "language": "Solidity",
+        "abiEntries": 37,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0xb210ce856631eeeb767efa666ec7c1c57738d438": {
+      "address": "0xb210ce856631eeeb767efa666ec7c1c57738d438",
+      "providerAgreement": true,
+      "runtimeBytes": 9957,
+      "runtimeSha256": "7693844258b3acee52f5d5c3a48bb5c5f933a300b0fcaede21d693a6a0419cfd",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0xb210ce856631eeeb767efa666ec7c1c57738d438?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "solidity/contracts/StaticOracle.sol:StaticOracle",
+        "language": "Solidity",
+        "abiEntries": 16,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0x7cbdca3c992953bdd536be234973686d758daabc": {
+      "address": "0x7cbdca3c992953bdd536be234973686d758daabc",
+      "providerAgreement": true,
+      "runtimeBytes": 9731,
+      "runtimeSha256": "fe3201878b4029da176f2a164b5e2f3ee4391caed732645e9afccca9505e97e9",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0x7cbdca3c992953bdd536be234973686d758daabc?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "@mean-finance/transformers/solidity/contracts/transformers/ERC4626Transformer.sol:ERC4626Transformer",
+        "language": "Solidity",
+        "abiEntries": 32,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0xb519ec42ead097f6dc801ba1c4db96febbee44b2": {
+      "address": "0xb519ec42ead097f6dc801ba1c4db96febbee44b2",
+      "providerAgreement": true,
+      "runtimeBytes": 10420,
+      "runtimeSha256": "b946bc2694c0cd1f4c59f16ee8f16c7f179fc002f6844522f9643315ab33291b",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0xb519ec42ead097f6dc801ba1c4db96febbee44b2?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "@mean-finance/transformers/solidity/contracts/transformers/wstETHTransformer.sol:wstETHTransformer",
+        "language": "Solidity",
+        "abiEntries": 33,
+        "proxyResolution": {
+          "isProxy": false,
+          "proxyType": null,
+          "implementations": []
+        },
+        "pinnedRuntimeMatches": true
+      }
+    },
+    "0xfd55b5a6f61f22c70f4a1d8e63d181c6d0a290c6": {
+      "address": "0xfd55b5a6f61f22c70f4a1d8e63d181c6d0a290c6",
+      "providerAgreement": true,
+      "runtimeBytes": 8263,
+      "runtimeSha256": "0d58c108b1c09f8284d117f61cb28210c724bff0a52edc0ca4e98af077c3fcfa",
+      "slots": {
+        "implementation": {
+          "agreement": true,
+          "address": null
+        },
+        "beacon": {
+          "agreement": true,
+          "address": null
+        },
+        "admin": {
+          "agreement": true,
+          "address": null
+        }
+      },
+      "verifiedSource": {
+        "registry": "https://sourcify.dev/server/v2/contract/1/0xfd55b5a6f61f22c70f4a1d8e63d181c6d0a290c6?fields=all",
+        "http": "200",
+        "match": "match",
+        "runtimeMatch": "match",
+        "target": "@mean-finance/transformers/solidity/contracts/transformers/ProtocolTokenWrapperTransformer.sol:ProtocolTokenWrapperTransformer",
+        "language": "Solidity",
+        "abiEntries": 33,
         "proxyResolution": {
           "isProxy": false,
           "proxyType": null,

@@ -79,6 +79,46 @@
       "storage": "self",
       "compilationTarget": "@mean-finance/oracles/solidity/contracts/adapters/UniswapV3Adapter.sol:UniswapV3Adapter",
       "deploymentNote": "Returned by availableOracles() on the deployed hub oracle aggregator, independently at the pinned block."
+    },
+    {
+      "key": "balmy-dca-timelock-eb5d9d",
+      "address": "0xeb5d9d327f2dd438494ef07d6437f495c8dd563c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/governance/TimelockController.sol:TimelockController",
+      "deploymentNote": "Verified hub constructor _timeLockedGovernor and official deployment script."
+    },
+    {
+      "key": "balmy-static-oracle-b210ce",
+      "address": "0xb210ce856631eeeb767efa666ec7c1c57738d438",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "solidity/contracts/StaticOracle.sol:StaticOracle",
+      "deploymentNote": "Paired UNISWAP_V3_ORACLE() getter on the deployed Balmy UniswapV3Adapter."
+    },
+    {
+      "key": "balmy-erc4626transformer-7cbdca",
+      "address": "0x7cbdca3c992953bdd536be234973686d758daabc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/transformers/solidity/contracts/transformers/ERC4626Transformer.sol:ERC4626Transformer",
+      "deploymentNote": "Current transformer for at least one registered dependent, confirmed by two pinned registry calls."
+    },
+    {
+      "key": "balmy-wstethtransformer-b519ec",
+      "address": "0xb519ec42ead097f6dc801ba1c4db96febbee44b2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/transformers/solidity/contracts/transformers/wstETHTransformer.sol:wstETHTransformer",
+      "deploymentNote": "Current transformer for at least one registered dependent, confirmed by two pinned registry calls."
+    },
+    {
+      "key": "balmy-protocoltokenwrappertransformer-fd55b5",
+      "address": "0xfd55b5a6f61f22c70f4a1d8e63d181c6d0a290c6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/transformers/solidity/contracts/transformers/ProtocolTokenWrapperTransformer.sol:ProtocolTokenWrapperTransformer",
+      "deploymentNote": "Current transformer for at least one registered dependent, confirmed by two pinned registry calls."
     }
   ],
   "limitations": [
@@ -89,6 +129,16 @@
       "name": "Permissions Governor",
       "address": "0xec864be26084ba3bbf3caacf8f6961a9263319c4",
       "reason": "The governor address is a separately deployed Safe governance account; the verified DCA permission manager remains in scope."
+    },
+    {
+      "name": "Initial Hub Oracle",
+      "address": "0xeb8615cf5bf0f851aefa894307aae2b595628148",
+      "reason": "Superseded by the pinned DCA Hub oracle() getter. The build covers the hub and current dependencies."
+    },
+    {
+      "name": "Initial DCA NFT Descriptor",
+      "address": "0x4acd4bc402bc8e6ba8abddca639d8011ef0b8a4b",
+      "reason": "Superseded by the pinned DCAPermissionsManager.nftDescriptor() getter. The build covers the hub and current dependencies."
     }
   ]
 }
