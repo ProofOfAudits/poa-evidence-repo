@@ -27,3 +27,20 @@ At the pinned Ethereum block, two providers returned the same 81 V1 Converter ad
 The staking and staking-reward proxies point to UnicStakingV6 and UnicStakingRewardManagerV2 respectively at the pinned block. The historical proof records six staking implementations and two reward-manager implementations, each with the upgrade transaction and the corresponding historical EIP-1967 storage value from both providers.
 
 [Factory registrations](../../../drafts/unicly-ethereum-versions/factory-registrations.json) · [Runtime hashes](../../../drafts/unicly-ethereum-versions/factory-runtime-hashes.json) · [Current contract routes](../../../drafts/unicly-ethereum-versions/current-routes.json) · [Staking upgrade routes](../../../drafts/unicly-ethereum-versions/staking-upgrade-routes.json)
+
+## Functions Explorer catalog
+
+The catalog holds 136 records and 4,441 callable rows. It covers 65 individual core and historical contracts including six V2 governors, 69 deployed V2 Converter clones, and two shared runtime classes. The two class records represent all 81 legacy Converter addresses and all 91 UnicSwap pairs. Each class member has the same pinned runtime as its verified representative and has its own storage. The two EIP-1967 proxy records show their proxy ABI. Their active and historical implementation records carry their application ABIs.
+
+| Explorer audit status | Callable rows |
+| --- | ---: |
+| Audited, same code | 1,662 |
+| Audited earlier version, code changed | 0 |
+| Audit found, code not confirmed | 108 |
+| No report found yet | 2,671 |
+
+Sentnl supplies same-code evidence for 165 defining rows and names the UnicFarm files for 50 rows whose reviewed source remains unresolved. Quantstamp supplies same-code evidence for 1,497 defining rows. Its explicit scope names 58 other rows where the reviewed bytes remain unresolved. The report identifies the original short revision `5043c1c` and the remediation revision `8d43b00`. Whole-file report checksums identify the reviewed bytes without assigning a public Git commit to the private review repository. Callable credit compares the specific defining declarations.
+
+The explicit Quantstamp scope omits EmergencyWithdrawable, which appears in the checksum appendix. Both OpenZeppelin TransparentUpgradeableProxy files match release v4.1.0. The OpenZeppelin v4.9 audit scopes a later file with different code. Those sources received no review credit from those reports. Public exact source verification remains unresolved for 16 creation-index addresses. The draft keeps those candidates separate from the verified ABI catalog.
+
+[Audit bindings](../../../data/supplements/full-version-unicly-ethereum.v1.json) · [Reviewed file fingerprints](../../../data/supplements/unicly-ethereum-reviewed-fingerprints.v1.json) · [Governor routes](../../../drafts/unicly-ethereum-versions/factory-governor-routes.json)
