@@ -20,3 +20,10 @@ Two Ethereum providers agree on the factory’s nine market addresses at catalog
 Cantina’s competition scope names the `Ammalgam-Protocol/core-v1` repository at commit `634bb3f4a3a400fb3123cd23db788640e367c2da` and all contracts within the `contracts` directory. The public repository and commit endpoints both return HTTP 404. The competition scope establishes a reviewed-source lead for core definitions. The deployed implementation linkage and the separately deployed peripheral scope require additional evidence. No function status is assigned from this announcement alone.
 
 [Cantina scope announcement](https://cantina.xyz/competitions/02c29467-cb27-4beb-b2ef-500ad95e1a51) · [Scope and revision record](../../../drafts/ammalgam-dlex/competition-scope.json)
+
+
+## Runtime match for the ninth market
+
+The market without its own source registry record has byte-for-byte matching deployed runtime at the pinned block in two Ethereum archive reads. Its runtime matches all eight source-verified `PairBeaconProxy` deployment records. The runtime match identifies the proxy shell. The market’s implementation route and function-level review status are tracked separately.
+
+[Runtime comparison evidence](../../../drafts/ammalgam-dlex/unlisted-runtime-match.json)
