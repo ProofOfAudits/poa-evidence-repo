@@ -44,3 +44,7 @@ The evidence validator accepts 28 candidate defining-source bindings to 12 files
 [Report candidate](../../../drafts/auric-network/quantstamp-report-candidate.json) · [Candidate function bindings](../../../drafts/auric-network/quantstamp-candidate-bindings.json)
 
 The local status export rendered the 148 matching first-party rows and left 34 OpenZeppelin dependency rows unchecked. The same-code release check rejected the Quantstamp commit classification on all 148 matching rows. The report prints the short revision in its source table, and the checker independently derives an ambiguous role from that text. The reviewed-role ruling and dependency coverage remain release blockers.
+
+The 34 dependency rows now have a source-version comparison. All five OpenZeppelin definitions in both deployed SecondaryEscrowToken bundles match the checksum-pinned `@openzeppelin/contracts` 2.5.0 release after removing comments and whitespace. That package match establishes the dependency version. Matching audit scope for those definitions remains open.
+
+[OpenZeppelin dependency version comparison](../../../drafts/auric-network/openzeppelin-dependency-comparison.json)
