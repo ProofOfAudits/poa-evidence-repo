@@ -1,0 +1,130 @@
+{
+  "id": "xdai-stake-bridge",
+  "name": "xDai Stake Bridge · Ethereum",
+  "version": "Ethereum mainnet",
+  "evidenceMode": "full",
+  "deploymentSource": "https://github.com/gnosischain/documentation/blob/073283504d7196bef4491a40be1f73a216439f6c/docs/bridges/About%20Token%20Bridges/xdai-bridge.md",
+  "pinnedExtension": "pinned-state-xdai-stake-bridge-2026-12-20.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "xdai-foreign-implementation",
+      "address": "0x257bDD093Cab1Bd39eBF837dCB60f33d031d7d49",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol:XDaiForeignBridge",
+      "role": "implementation",
+      "storage": "xdai-foreign-proxy"
+    },
+    {
+      "key": "xdai-foreign-registry-implementation",
+      "address": "0x3AbD91b5564BaF7966DcA7a30Bd50EAcc9aBeD77",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol:XDaiForeignBridge",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "xdai-peripheral",
+      "address": "0x3b6669727927b934753B018EB421a84Ed4eb0a43",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiBridgePeripheral.sol:XDaiBridgePeripheral",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "xdai-foreign-proxy",
+      "address": "0x4aa42145Aa6Ebf72e164C9bBC74fbD3788045016",
+      "compilationTarget": "EternalStorageProxy.sol:EternalStorageProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "xdai-foreign-implementation"
+    },
+    {
+      "key": "xdai-router-registry-implementation",
+      "address": "0x691c025Efa7ea1c87DF256F2Da9208E5345D40b1",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/BridgeRouter.sol:BridgeRouter",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "xdai-validators-implementation",
+      "address": "0x6943A218d58135793F1FE619414eD476C37ad65a",
+      "compilationTarget": "BridgeValidators.sol:BridgeValidators",
+      "role": "implementation",
+      "storage": "xdai-validators-proxy"
+    },
+    {
+      "key": "xdai-router-implementation",
+      "address": "0x74899961224538E423eFfD1A0Ff3346adf3F4C56",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/BridgeRouter.sol:BridgeRouter",
+      "role": "implementation",
+      "storage": "xdai-router-proxy"
+    },
+    {
+      "key": "xdai-usds-pre-upgrade-peripheral",
+      "address": "0x7df0e6a8BA609A6cC3Ab2fA33D953a3B5584f10C",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiBridgePeripheralForUsdsPreUsdsUpgrade.sol:XDaiBridgePeripheralForUsdsPreUsdsUpgrade",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "xdai-router-proxy",
+      "address": "0x9a873656c19Efecbfb4f9FAb5B7acdeAb466a0B0",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "eip1967",
+      "proxyOf": "xdai-router-implementation",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "xdai-router-proxy-admin"
+        }
+      ],
+      "fallbackDispatch": {
+        "interface": "ITransparentUpgradeableProxy",
+        "signature": "upgradeToAndCall(address,bytes)",
+        "implementation": "_dispatchUpgradeToAndCall"
+      }
+    },
+    {
+      "key": "xdai-router-proxy-admin",
+      "address": "0xD7e65A32bEd4ce8cc57Ec188F2bBb8016dc4b1cd",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "xdai-validators-proxy",
+      "address": "0xe1579dEbdD2DF16Ebdb9db8694391fa74EeA201E",
+      "compilationTarget": "EternalStorageProxy.sol:EternalStorageProxy",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "xdai-validators-implementation",
+      "addressRead": {
+        "contract": "xdai-foreign-proxy",
+        "abiKey": "xdai-foreign-implementation",
+        "method": "validatorContract"
+      }
+    },
+    {
+      "key": "xdai-dai-pre-upgrade-peripheral",
+      "address": "0xF676cc15Eb6d15b794aeC65bC20052aFB53D9052",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiBridgePeripheralForDaiPreUsdsUpgrade.sol:XDaiBridgePeripheralForDaiPreUsdsUpgrade",
+      "role": "direct contract",
+      "storage": "self"
+    },
+    {
+      "key": "xdai-foreign-pre-usds-implementation",
+      "address": "0x166124b75c798cedf1b43655e9b5284ebd5203db",
+      "compilationTarget": "contracts/upgradeable_contracts/erc20_to_native/XDaiForeignBridge.sol:XDaiForeignBridge",
+      "role": "direct contract",
+      "storage": "self",
+      "deploymentNote": "Historical foreign bridge implementation published in the migration guide. No active proxy route at the pinned block."
+    }
+  ],
+  "extraReads": [],
+  "limitations": [
+    "Ethereum side of the xDai Stake Bridge. Gnosis Chain and testnet deployments are outside this build."
+  ]
+}

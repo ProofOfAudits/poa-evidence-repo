@@ -1,0 +1,120 @@
+{
+  "id": "meta-pool-eth",
+  "name": "Meta Pool spETH Ethereum",
+  "version": "Ethereum mainnet at block 26,392,435",
+  "deploymentSource": "https://github.com/Meta-Pool/metapool-ethereum/blob/main/deploys.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-meta-pool-eth-2026-12-20.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "meta-pool-eth-stakingv2proxy-d06f6a",
+      "address": "0xd06f6a56c5f599cb375b616df306f32b7f6f4a0e",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "meta-pool-eth-stakingv2impl-d3db79",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "meta-pool-eth-stakingv2proxy-admin-806f87",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "meta-pool-eth-stakingv2impl-d3db79",
+      "address": "0xd3db79d2d00a6b82531d8ccf65c376d9ee9513ac",
+      "role": "implementation",
+      "storage": "meta-pool-eth-stakingv2proxy-d06f6a",
+      "compilationTarget": "contracts/Staking.sol:Staking",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "meta-pool-eth-liquidunstakepoolproxy-df261f",
+      "address": "0xdf261f967e87b2aa44e18a22f4ace5d7f74f03cc",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "meta-pool-eth-liquidunstakepoolimpl-ea9fec",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "meta-pool-eth-stakingv2proxy-admin-806f87",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "meta-pool-eth-liquidunstakepoolimpl-ea9fec",
+      "address": "0xea9fec1ff24b523424f21eea5c249f9b29a1aa81",
+      "role": "implementation",
+      "storage": "meta-pool-eth-liquidunstakepoolproxy-df261f",
+      "compilationTarget": "contracts/LiquidUnstakePool.sol:LiquidUnstakePool",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "meta-pool-eth-withdrawalproxy-e55e5f",
+      "address": "0xe55e5fde6c25ac4ad75d867817d2d8a45836af49",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol:TransparentUpgradeableProxy",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyOf": "meta-pool-eth-withdrawalimpl-cb894c",
+      "proxyKind": "eip1967",
+      "slotReads": [
+        {
+          "slot": "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103",
+          "expectKey": "meta-pool-eth-stakingv2proxy-admin-806f87",
+          "note": "EIP-1967 proxy administrator"
+        }
+      ]
+    },
+    {
+      "key": "meta-pool-eth-withdrawalimpl-cb894c",
+      "address": "0xcb894c063c74053c9401ac8fdd9a9f2bb1a03c61",
+      "role": "implementation",
+      "storage": "meta-pool-eth-withdrawalproxy-e55e5f",
+      "compilationTarget": "contracts/Withdrawal.sol:Withdrawal",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "meta-pool-eth-stakingv2proxy-admin-806f87",
+      "address": "0x806f870ee04a2cc8bf2ad053baa5ed9999a1f182",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol:ProxyAdmin",
+      "deploymentNote": "Resolved from a pinned proxy slot or beacon."
+    }
+  ],
+  "limitations": [
+    "Draft deployment and audit evidence at Ethereum block 26,392,435."
+  ],
+  "notIncluded": [
+    {
+      "name": "DEPRECATED-mpETH-StakingProxy",
+      "address": "0x48afbbd342f64ef8a9ab1c143719b63c2ad81710",
+      "reason": "Deprecated mpETH deployment outside the spETH product."
+    },
+    {
+      "name": "DEPRECATED-mpETH-StakingImpl",
+      "address": "0x3747484567119592ff6841df399cf679955a111a",
+      "reason": "Deprecated mpETH deployment outside the spETH product."
+    },
+    {
+      "name": "MultisigProxyAdmin",
+      "address": "0x24d9664ba8384d94499d6698ab285b69e879d971",
+      "reason": "External Safe administrator."
+    },
+    {
+      "name": "MultiTransfer",
+      "address": "0xb19915e10d5f1503c43cd1166f1959863b148db1",
+      "reason": "Migration batch helper outside the spETH runtime product."
+    }
+  ]
+}

@@ -47,3 +47,11 @@ The provisional comparisons preserve the reviewed repository paths and file hash
 The registry and implementation history identify 196 Ethereum addresses across 26 runtime classes. The direct and routed interfaces include 137 EIP-1967 proxies and 33 EIP-1167 clones. A comparison with the published catalog found three existing addresses, all in the xMPH entry. The xMPH proxy is the sole registered route to its implementation. The remaining 193 addresses are recorded with their exact direct runtime class, current implementation address where applicable, and callable interface counts.
 
 [Address and implementation reconciliation](../../../drafts/130-88mph-v3/Catalog-deployment-reconciliation.json)
+
+## Ethereum Functions Explorer catalog
+
+The catalog adds the 193 reconciled Ethereum addresses across 58 source and clone entries. The EIP-1967 class records all 136 remaining proxy addresses and each address’s pinned implementation. Thirty-three EMAOracle EIP-1167 clones use their own storage addresses and the verified implementation’s ABI. The source bundle preserves both independently reproduced NFTWithSVG deployments and their linked NFTDescriptor library.
+
+The build has 902 callable rows. Trail of Bits’ repository scope and the explicitly named PeckShield and Code4rena targets are tied to their original reviewed revisions. The Trail of Bits manual coverage limitation for DInterestLens is recorded on its rows. Three Ownable rows match the shared OpenZeppelin file reviewed in a separate Chainsulting engagement. The strongest evidence groups are 109 **Audited, same code**, 592 **Audited earlier version, code changed**, and 201 **No report found yet**.
+
+[Pinned runtime and routing reads](../../../data/catalog/pinned-state-mph-v3-core-2026-12-21.json) · [Reviewed source scope](../../../data/supplements/full-version-mph-v3-core.v1.json) · [Unresolved audit search](../../../data/supplements/full-version-mph-v3-core-audit-search.v1.json)

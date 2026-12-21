@@ -1,0 +1,285 @@
+{
+  "id": "nomad-ethereum",
+  "name": "Nomad",
+  "version": "Ethereum \u00b7 Core and bridge registry",
+  "deploymentSource": "https://github.com/nomad-xyz/config/blob/95881d0ed973e353a408abd141349c40ad39194d/production.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-nomad-ethereum-2026-12-20.json",
+  "reportSummary": "reports/nomad-ethereum.summary.json",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "nomad-bridge-router-beacon",
+      "address": "0xb70588b1a51f847d13158ff18e9cac861df5fb00",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeacon.sol:UpgradeBeacon"
+    },
+    {
+      "key": "nomad-bridge-router-current-implementation",
+      "address": "0xe0db61ac718f502b485dec66d013afbbe0b52f84",
+      "role": "implementation",
+      "storage": "nomad-bridge-router-proxy",
+      "compilationTarget": "packages/contracts-bridge/contracts/BridgeRouter.sol:EthereumBridgeRouter"
+    },
+    {
+      "key": "nomad-bridge-router-implementation",
+      "address": "0x15fda9f60310d09fea54e3c99d1197dff5107248",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "packages/contracts-bridge/contracts/BridgeRouter.sol:BridgeRouter",
+      "registryHistoricalImplementation": true
+    },
+    {
+      "key": "nomad-bridge-router-proxy",
+      "address": "0x88a69b4e698a4b090df6cf5bd7b2d47325ad30a3",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeaconProxy.sol:UpgradeBeaconProxy",
+      "proxyKind": "immutable-beacon-slot0",
+      "proxyOf": "nomad-bridge-router-current-implementation",
+      "beacon": "nomad-bridge-router-beacon",
+      "immutableBeaconOffset": 54
+    },
+    {
+      "key": "nomad-bridge-token-beacon",
+      "address": "0x8ca56e6235d83ff2f4e779f0b35a6c856d5a2fb2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeacon.sol:UpgradeBeacon"
+    },
+    {
+      "key": "nomad-bridge-token-current-implementation",
+      "address": "0x4aa8699cdaa97e72837093f227f40d122ba79611",
+      "role": "implementation",
+      "storage": "nomad-bridge-token-proxy",
+      "compilationTarget": "packages/contracts-bridge/contracts/BridgeToken.sol:BridgeToken"
+    },
+    {
+      "key": "nomad-bridge-token-implementation",
+      "address": "0x4dbc3d23c13ebd7d1b26009a56c1c30b9d8dfe51",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "packages/contracts-bridge/contracts/BridgeToken.sol:BridgeToken",
+      "registryHistoricalImplementation": true
+    },
+    {
+      "key": "nomad-bridge-token-proxy",
+      "address": "0x9f7ea856ba1fb88d35e000c45e75f134a756ac4f",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeaconProxy.sol:UpgradeBeaconProxy",
+      "proxyKind": "immutable-beacon-slot0",
+      "proxyOf": "nomad-bridge-token-current-implementation",
+      "beacon": "nomad-bridge-token-beacon",
+      "immutableBeaconOffset": 54
+    },
+    {
+      "key": "nomad-eth-helper",
+      "address": "0x2d6775c1673d4ce55e1f827a0d53e62c43d1f304",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/bridge/ETHHelper.sol:ETHHelper"
+    },
+    {
+      "key": "nomad-governance-router-beacon",
+      "address": "0x67833a48b3f509d4252ac2c19cd604556ed6c981",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeacon.sol:UpgradeBeacon"
+    },
+    {
+      "key": "nomad-governance-router-current-implementation",
+      "address": "0xe9f0a0a787ceea82f1c8fe7a783826ebd181e707",
+      "role": "implementation",
+      "storage": "nomad-governance-router-proxy",
+      "compilationTarget": "packages/contracts-core/contracts/governance/GovernanceRouter.sol:GovernanceRouter"
+    },
+    {
+      "key": "nomad-governance-router-implementation",
+      "address": "0xfbea6d67ddd90e1f726c2622c6c42b016fdad5a7",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "packages/contracts-core/contracts/governance/GovernanceRouter.sol:GovernanceRouter",
+      "registryHistoricalImplementation": true
+    },
+    {
+      "key": "nomad-governance-router-proxy",
+      "address": "0x3009c99d370b780304d2098196f1ebf779a4777a",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeaconProxy.sol:UpgradeBeaconProxy",
+      "proxyKind": "immutable-beacon-slot0",
+      "proxyOf": "nomad-governance-router-current-implementation",
+      "beacon": "nomad-governance-router-beacon",
+      "immutableBeaconOffset": 54
+    },
+    {
+      "key": "nomad-home-beacon",
+      "address": "0x063e871f8db991cead34b557a00b157b360084cc",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeacon.sol:UpgradeBeacon"
+    },
+    {
+      "key": "nomad-home-current-implementation",
+      "address": "0xf3bb7e2d4b26ae2c3eac41171840c227f457ea06",
+      "role": "implementation",
+      "storage": "nomad-home-proxy",
+      "compilationTarget": "packages/contracts-core/contracts/Home.sol:Home"
+    },
+    {
+      "key": "nomad-home-implementation",
+      "address": "0x1f98fdc4d8d0806eb3902d57df7a2183b333b80c",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "packages/contracts-core/contracts/Home.sol:Home",
+      "registryHistoricalImplementation": true
+    },
+    {
+      "key": "nomad-home-proxy",
+      "address": "0x92d3404a7e6c91455bbd81475cd9fad96acff4c8",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeaconProxy.sol:UpgradeBeaconProxy",
+      "proxyKind": "immutable-beacon-slot0",
+      "proxyOf": "nomad-home-current-implementation",
+      "beacon": "nomad-home-beacon",
+      "immutableBeaconOffset": 54
+    },
+    {
+      "key": "nomad-replica-avalanche-proxy",
+      "address": "0x5d94309e5a0090b165fa4181519701637b6daeba",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@nomad-xyz/contracts-core/contracts/upgrade/UpgradeBeaconProxy.sol:UpgradeBeaconProxy",
+      "proxyKind": "immutable-beacon-slot0",
+      "proxyOf": "nomad-replica-current-implementation",
+      "beacon": "nomad-replicas-beacon",
+      "immutableBeaconOffset": 54
+    },
+    {
+      "key": "nomad-replica-current-implementation",
+      "address": "0x7f221a1850c12b57fed1f0831dd25399a13b68c2",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "packages/contracts-core/contracts/Replica.sol:Replica"
+    },
+    {
+      "key": "nomad-replica-evmos-proxy",
+      "address": "0x5bae47bf29f4e9b1e275c0b427b84c4daa30033a",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@nomad-xyz/contracts-core/contracts/upgrade/UpgradeBeaconProxy.sol:UpgradeBeaconProxy",
+      "proxyKind": "immutable-beacon-slot0",
+      "proxyOf": "nomad-replica-current-implementation",
+      "beacon": "nomad-replicas-beacon",
+      "immutableBeaconOffset": 54
+    },
+    {
+      "key": "nomad-replica-milkomeda-c1-proxy",
+      "address": "0xef989866b66a491e7b6c7473d73b589450d0f766",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeaconProxy.sol:UpgradeBeaconProxy",
+      "proxyKind": "immutable-beacon-slot0",
+      "proxyOf": "nomad-replica-current-implementation",
+      "beacon": "nomad-replicas-beacon",
+      "immutableBeaconOffset": 54
+    },
+    {
+      "key": "nomad-replica-moonbeam-proxy",
+      "address": "0x049b51e531fd8f90da6d92ea83dc4125002f20ef",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeaconProxy.sol:UpgradeBeaconProxy",
+      "proxyKind": "immutable-beacon-slot0",
+      "proxyOf": "nomad-replica-current-implementation",
+      "beacon": "nomad-replicas-beacon",
+      "immutableBeaconOffset": 54
+    },
+    {
+      "key": "nomad-replica-xdai-proxy",
+      "address": "0x0a627a6398f429b62969cd475fb5ba8e04a4eb70",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@nomad-xyz/contracts-core/contracts/upgrade/UpgradeBeaconProxy.sol:UpgradeBeaconProxy",
+      "proxyKind": "immutable-beacon-slot0",
+      "proxyOf": "nomad-replica-current-implementation",
+      "beacon": "nomad-replicas-beacon",
+      "immutableBeaconOffset": 54
+    },
+    {
+      "key": "nomad-replicas-beacon",
+      "address": "0x0876dfe4acae0e1c0a43302716483f5752298b71",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeacon.sol:UpgradeBeacon"
+    },
+    {
+      "key": "nomad-replicas-implementation",
+      "address": "0xb92336759618f55bd0f8313bd843604592e27bd8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "packages/contracts-core/contracts/Replica.sol:Replica",
+      "registryHistoricalImplementation": true
+    },
+    {
+      "key": "nomad-token-registry-beacon",
+      "address": "0x4d5ff8a01ed833e11aba43821d2881a5f2911f98",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeacon.sol:UpgradeBeacon"
+    },
+    {
+      "key": "nomad-token-registry-current-implementation",
+      "address": "0xfd956b862b67c476c9a55d016cffd06ea96fac82",
+      "role": "implementation",
+      "storage": "nomad-token-registry-proxy",
+      "compilationTarget": "packages/contracts-bridge/contracts/TokenRegistry.sol:TokenRegistry"
+    },
+    {
+      "key": "nomad-token-registry-implementation",
+      "address": "0xc1fae48ae1225fce8698503d5bb1378db5ce14f6",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "packages/contracts-bridge/contracts/TokenRegistry.sol:TokenRegistry",
+      "registryHistoricalImplementation": true
+    },
+    {
+      "key": "nomad-token-registry-proxy",
+      "address": "0x0a6f564c5c9bebd66f1595f1b51d1f3de6ef3b79",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeaconProxy.sol:UpgradeBeaconProxy",
+      "proxyKind": "immutable-beacon-slot0",
+      "proxyOf": "nomad-token-registry-current-implementation",
+      "beacon": "nomad-token-registry-beacon",
+      "immutableBeaconOffset": 54
+    },
+    {
+      "key": "nomad-updater-manager",
+      "address": "0x9272c9d5fa902ef3804ec81e0333ae420d57f715",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/UpdaterManager.sol:UpdaterManager"
+    },
+    {
+      "key": "nomad-upgrade-beacon-controller",
+      "address": "0xdb378579c2af11817eea21474a39f95b5b9dfd7e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/upgrade/UpgradeBeaconController.sol:UpgradeBeaconController"
+    },
+    {
+      "key": "nomad-x-app-connection-manager",
+      "address": "0xfe8874778f946ac2990a29eba3cfd50760593b2f",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/XAppConnectionManager.sol:XAppConnectionManager"
+    }
+  ],
+  "limitations": [
+    "The inventory covers the official Ethereum core and bridge registry and the active beacon targets at the pinned block."
+  ]
+}

@@ -8,6 +8,26 @@ export function eip1167Target(code) {
   return match ? `0x${match[1].toLowerCase()}` : null;
 }
 
+// These clone templates append immutable arguments to delegated calldata.
+export function cloneWithImmutableArgumentsTarget(code) {
+  if (typeof code !== 'string') return null;
+  const variants = [
+    /^0x363d3d3761([0-9a-f]{4})603836393d3d3d3661\1(?:013d73)([0-9a-f]{40})5af43d82803e903d91603657fd5bf3([0-9a-f]+)$/i,
+    /^0x3d3d3d3d363d3d3761([0-9a-f]{4})603736393661\1(?:013d73)([0-9a-f]{40})5af43d3d93803e603557fd5bf3([0-9a-f]+)$/i,
+  ];
+  for (const pattern of variants) {
+    const match = pattern.exec(code);
+    if (!match) continue;
+    const [, length, target, data] = match;
+    const copiedBytes = Number.parseInt(length, 16);
+    if (data.length !== copiedBytes * 2 || copiedBytes < 2) return null;
+    const immutableArgumentBytes = copiedBytes - 2;
+    if (Number.parseInt(data.slice(-4), 16) !== immutableArgumentBytes) return null;
+    return { address: '0x' + target.toLowerCase(), immutableArgumentBytes };
+  }
+  return null;
+}
+
 export function eip1167Reads(sets, protocol, block) {
   const reads = new Map();
   for (const set of sets.filter((s) => s.file.startsWith(`pinned-state-${protocol}-`))) {

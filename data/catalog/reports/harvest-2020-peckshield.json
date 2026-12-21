@@ -1,0 +1,168 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "harvest-2020-peckshield",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/harvest-finance/harvest/14420a4444c6aaa7bf0d2303a5888feb812a0521/audits/PeckShield-Harvest.pdf",
+      "publisher": "PeckShield",
+      "fetchedAt": "2026-12-20T12:49:00Z",
+      "contentSha256": "9401a852ea35f6f189672ae96eee6a52be96315086607ab43aa791c6f14cca25",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/harvest-finance/harvest/14420a4444c6aaa7bf0d2303a5888feb812a0521/audits/PeckShield-Harvest.pdf"
+    },
+    "report": {
+      "title": "Harvest Finance Smart Contract Audit Report",
+      "firmName": "PeckShield",
+      "publishedAt": "2020-10-01",
+      "reportUri": "https://raw.githubusercontent.com/harvest-finance/harvest/14420a4444c6aaa7bf0d2303a5888feb812a0521/audits/PeckShield-Harvest.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/harvest-finance/harvest",
+      "reviewedCommit": "037d6e382d84f42904c1e4c681c5b8021cb0927a",
+      "recheckCommit": null,
+      "chainId": 1,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "reviewed-revision",
+        "kind": "reviewed_revision",
+        "target": "037d6e382d84f42904c1e4c681c5b8021cb0927a",
+        "statement": "Report identifies the reviewed repository revision.",
+        "sourceLocation": {
+          "documentSha256": "9401a852ea35f6f189672ae96eee6a52be96315086607ab43aa791c6f14cca25",
+          "locator": "page:6",
+          "page": 6,
+          "quote": "037d6e3",
+          "quoteSha256": "78021494c84bdb21d94f4a750d05f7351573cea6dbb9a8ab8e01726b18b7e0d3"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      },
+      {
+        "claimId": "scope-b679e4afcd",
+        "kind": "included_contract",
+        "target": "contracts/Vault.sol",
+        "statement": "The report identifies this Solidity source as part of the review.",
+        "sourceLocation": {
+          "documentSha256": "9401a852ea35f6f189672ae96eee6a52be96315086607ab43aa791c6f14cca25",
+          "locator": "page:23",
+          "page": 23,
+          "quote": "Target: Vault",
+          "quoteSha256": "12e38098dd6444b4cd0dbe3bd49474b0f76a434818ccbc09427201f151b321fd"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      },
+      {
+        "claimId": "scope-35ad28f027",
+        "kind": "included_contract",
+        "target": "contracts/RewardToken.sol",
+        "statement": "The report identifies this Solidity source as part of the review.",
+        "sourceLocation": {
+          "documentSha256": "9401a852ea35f6f189672ae96eee6a52be96315086607ab43aa791c6f14cca25",
+          "locator": "page:21",
+          "page": 21,
+          "quote": "RewardToken.sol",
+          "quoteSha256": "201d20a079b2d982a732fd54411d04678e322d436287ed4172550592cb3dd5c2"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Publisher identity requires independent verification.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "Publisher identity requires independent verification.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ]
+  }
+}
