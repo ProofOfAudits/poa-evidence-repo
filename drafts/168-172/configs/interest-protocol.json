@@ -1,0 +1,103 @@
+{
+  "id": "interest-protocol",
+  "name": "Interest Protocol Governance Ethereum",
+  "version": "Ethereum mainnet at block 26,392,435",
+  "deploymentSource": "https://github.com/gfx-labs/ip-contracts/blob/master/test/mainnetLive/DeploymentInfo.ts",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-interest-protocol-2026-12-21.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "interest-protocol-charliedelegator-266d10",
+      "address": "0x266d1020a84b9e8b0ed320831838152075f8c4ca",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/governance/governor/GovernorDelegator.sol:GovernorCharlieDelegator",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "interest-protocol-charlie-current-6b91a0"
+    },
+    {
+      "key": "interest-protocol-iptdelegator-af239a",
+      "address": "0xaf239a6fab6a873c779f3f33dbd34104287b93e1",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/governance/token/TokenDelegator.sol:InterestProtocolToken",
+      "deploymentNote": "From the official deployment address registry.",
+      "proxyKind": "owned-upgradeability",
+      "proxyOf": "interest-protocol-iptdelegate-35bb90"
+    },
+    {
+      "key": "interest-protocol-iptdelegate-35bb90",
+      "address": "0x35bb90c0b96ddb4b93ddf42afedd5204e91a1a10",
+      "role": "implementation",
+      "storage": "interest-protocol-iptdelegator-af239a",
+      "compilationTarget": "contracts/governance/token/TokenDelegate.sol:InterestProtocolTokenDelegate",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "interest-protocol-charlie-current-6b91a0",
+      "address": "0x6b91a0ba78acc4a8c7919f96c181a895d5b31563",
+      "role": "implementation",
+      "storage": "interest-protocol-charliedelegator-266d10",
+      "compilationTarget": "contracts/governance/governor/GovernorDelegate.sol:GovernorCharlieDelegate",
+      "deploymentNote": "Current implementation resolved with implementation() on both pinned RPC providers."
+    }
+  ],
+  "limitations": [
+    "Governor Charlie and Interest Protocol Token delegation at the pinned Ethereum block. Lending-market and stablecoin deployments are separate."
+  ],
+  "notIncluded": [
+    {
+      "name": "ProxyAdmin",
+      "address": "0x3d9d8c08dc16aa104b5b24abdd1ad857e2c0d8c5",
+      "reason": "Separate lending, stablecoin, or historical implementation in the original registry."
+    },
+    {
+      "name": "VaultController",
+      "address": "0x4aae9823fb4c70490f1d802fc697f3fff8d5cbe3",
+      "reason": "Separate lending, stablecoin, or historical implementation in the original registry."
+    },
+    {
+      "name": "USDI",
+      "address": "0x2a54ba2964c8cd459dc568853f79813a60761b58",
+      "reason": "Separate lending, stablecoin, or historical implementation in the original registry."
+    },
+    {
+      "name": "Curve",
+      "address": "0x0029abd74b7b32e6a82bf9f62cb9dd4bf8e39aaf",
+      "reason": "Separate lending, stablecoin, or historical implementation in the original registry."
+    },
+    {
+      "name": "ThreeLines",
+      "address": "0x8ef82c4c48faad513d157a86433cd7d9397ea278",
+      "reason": "Separate lending, stablecoin, or historical implementation in the original registry."
+    },
+    {
+      "name": "Oracle",
+      "address": "0xf4818813045e954f5dc55a40c9b60def0ba3d477",
+      "reason": "Separate lending, stablecoin, or historical implementation in the original registry."
+    },
+    {
+      "name": "CharlieDelegate",
+      "address": "0xdf352c2fcb3cbfdbba619090e2a1deb9ac534a29",
+      "reason": "Separate lending, stablecoin, or historical implementation in the original registry."
+    },
+    {
+      "name": "EthOracle",
+      "address": "0x8ed31d7ff5d2ffbf17fe3118a61123f50adb523a",
+      "reason": "Separate lending, stablecoin, or historical implementation in the original registry."
+    },
+    {
+      "name": "UniOracle",
+      "address": "0x93cef8012460764d201b654fea85abecb28919fd",
+      "reason": "Separate lending, stablecoin, or historical implementation in the original registry."
+    },
+    {
+      "name": "WBTCOracle",
+      "address": "0x0f2f7aa507d153ac04431a617840d1ff28a960ac",
+      "reason": "Separate lending, stablecoin, or historical implementation in the original registry."
+    }
+  ]
+}
