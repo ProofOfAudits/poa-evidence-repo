@@ -1,0 +1,9 @@
+# PoolTogether legacy Pods on Ethereum
+
+The legacy DAI and USDC Pod proxy routes match the official deployment manifest at the pinned Ethereum block. The official Pods V3 PodFactory, TokenDropFactory, and separate PodsRegistry each match their published runtime bytes. Two archive RPC providers agree on the pinned reads. All six indexed Pod creation receipts matched both providers. The pinned registry returns 2 addresses, and the combined factory and registry inventory records 11 distinct routes.
+
+[Legacy Pod deployment manifest](https://github.com/pooltogether/pooltogether-pod-contracts/blob/3e60c1f9b974e931feded3236d15b3e0598d958d/.openzeppelin/mainnet.json) · [Pods V3 factory deployments](https://github.com/pooltogether/pods-v3-contracts/tree/77644c6871ffff9135d0cac76f99f52707773b8a/deployments/mainnet) · [Pods registry deployment](https://github.com/pooltogether/pooltogether-pods-registry/tree/b6ed8d0a7f6e6f032559fabc6d6173c27c5ed5e0/deployments/mainnet) · [Ethereum runtime and proxy receipts](../../../drafts/pooltogether-pods-ethereum/pinned-roots.json) · [Factory and registry routes](../../../drafts/pooltogether-pods-ethereum/pinned-children.json)
+
+OpenZeppelin names the 2020 Pod, ExchangeRateTracker, FixedPoint, and ScheduledBalance files and separately identifies one callable in the underlying original protocol. The report prints an abbreviated revision and links the full immutable revision for its contract scope. ConsenSys Diligence names the four Pods V3 contracts at revision 879dc8b911fc506dd6bead1f36eade919ccfea57. These sources cover different code generations. The draft will compare each deployed defining source before assigning function statuses.
+
+[OpenZeppelin legacy Pods audit](https://www.openzeppelin.com/news/pooltogether-pods-audit) · [ConsenSys Diligence Pods V3 audit](https://diligence.security/audits/2021/03/pooltogether-pods/) · [Audit source and scope record](../../../drafts/pooltogether-pods-ethereum/reports.json)
