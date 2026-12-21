@@ -23,8 +23,20 @@ Ethereum mainnet block 26,392,435. Draft, work in progress.
   no report 276 -> 271, not checked 0. Other protocols byte-identical. Commit-roles overrides for 20 commits are on
   veersec branch kiro/euler-review-2026-12-21.
 
+- Part 1, enumeration (docs/protocol-status/euler/completeness/missing-contracts.json): the 897 vaults and 187 router
+  emitters reach 1,058 contracts at the pinned block; 402 are in the build (routers, IRMs and vault classes), 656 are
+  not. Of the 656: 298 are verified on Sourcify, 206 have the runtime of a verified sample outside its immutables
+  (108 classes), 152 have no verified source and no verified twin. Most are euler-price-oracle adapters (CrossAdapter,
+  PendleUniversalOracle, FixedRateOracle, ChainlinkOracle, PythOracle, RateProviderOracle, ...); the rest are
+  third-party oracles and hook targets configured per vault (Pareto, InfiniFi, Rigoblock, Cork, Curve/Yearn wrappers,
+  Keyring and Idle hooks, test and mock adapters).
+- Address book (euler-interfaces addresses/1 at 0ea27dc, unchanged up to the pinned block) and Euler's deployed-code
+  report (euler-interfaces verify/1.md, 23 contracts in scope): every listed address is in the build.
+
 ## Open
 
-- Part 1: add the missing contracts (oracle adapters, hook targets, IRMs outside the factory classes) to the build.
+- Part 1, build: add the 108 classes to the catalog (catalog-sources/euler.json instance classes with static member
+  lists, prepare, compile, two-provider capture, build) and bind the euler-price-oracle reports to the adapter files.
+  Decision needed: third-party adapters and hooks (not Euler code) in the build, or listed in notIncluded.
 - Part 3: missed-report check against docs.euler.finance/security/audits.
 - Independent review.
