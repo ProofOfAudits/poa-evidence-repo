@@ -1,0 +1,138 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "conic-finance-chainsecurity",
+    "origin": {
+      "url": "https://conic.finance/media/ChainSecurity-Audit-Report-ConicFinance.pdf",
+      "publisher": "ChainSecurity",
+      "fetchedAt": "2026-12-21T00:00:00Z",
+      "contentSha256": "c52a578ffd8acf41343f0f0c91e494af5b14be054d0668af3273191d34fff4c4",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://conic.finance/media/ChainSecurity-Audit-Report-ConicFinance.pdf"
+    },
+    "report": {
+      "title": "Conic Protocol Code Assessment",
+      "firmName": "ChainSecurity",
+      "publishedAt": null,
+      "reportUri": "https://conic.finance/media/ChainSecurity-Audit-Report-ConicFinance.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/ConicFinance/protocol",
+      "reviewedCommit": "a411b13335bc847ab009009a374f03f147e18f28",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "review-a411b13335bc",
+        "kind": "reviewed_revision",
+        "target": "a411b13335bc847ab009009a374f03f147e18f28",
+        "statement": "The report states this review revision.",
+        "sourceLocation": {
+          "documentSha256": "c52a578ffd8acf41343f0f0c91e494af5b14be054d0668af3273191d34fff4c4",
+          "page": 6,
+          "locator": "page:6;section:Reviewed revision",
+          "quote": "a411b13335bc847ab009009a374f03f147e18f28 Initial Version",
+          "quoteSha256": "3c05856c8973607e40232ad433fae6c504a08a2b14ef71256c9e8a6759a14bf6"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": "The review reference is not a deployment attestation."
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "pdftotext -layout and poa-evidence-collector validator"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ]
+  }
+}
