@@ -1,6 +1,6 @@
 # PoolTogether legacy Pods on Ethereum
 
-The legacy DAI and USDC Pod proxy routes match the official deployment manifest at the pinned Ethereum block. The official Pods V3 PodFactory, TokenDropFactory, and separate PodsRegistry each match their published runtime bytes. Two archive RPC providers agree on the pinned reads. All six indexed Pod creation receipts matched both providers. The pinned registry returns 2 addresses, and the combined factory and registry inventory records 11 distinct routes.
+The legacy DAI and USDC Pod proxy routes match the official deployment manifest at the pinned Ethereum block 26,392,435 (11 November 2026, before the reported December incident). The official Pods V3 PodFactory, TokenDropFactory, and separate PodsRegistry each match their published runtime bytes. Two archive RPC providers agree on the pinned reads. All six indexed Pod creation receipts matched both providers. The pinned registry returns 2 addresses, and the combined factory and registry inventory records 11 distinct routes.
 
 [Legacy Pod deployment manifest](https://github.com/pooltogether/pooltogether-pod-contracts/blob/3e60c1f9b974e931feded3236d15b3e0598d958d/.openzeppelin/mainnet.json) · [Pods V3 factory deployments](https://github.com/pooltogether/pods-v3-contracts/tree/77644c6871ffff9135d0cac76f99f52707773b8a/deployments/mainnet) · [Pods registry deployment](https://github.com/pooltogether/pooltogether-pods-registry/tree/b6ed8d0a7f6e6f032559fabc6d6173c27c5ed5e0/deployments/mainnet) · [Ethereum runtime and proxy receipts](../../../drafts/pooltogether-pods-ethereum/pinned-roots.json) · [Factory and registry routes](../../../drafts/pooltogether-pods-ethereum/pinned-children.json)
 
@@ -26,3 +26,9 @@ Sourcify's runtime bytes match all 10 distinct root addresses at the pinned bloc
 All 10 verified Sourcify inputs compile with their recorded compiler versions and reproduce their verified ABIs. The compiler inventory contains 164 function entries across the 10 distinct root addresses, counted per address. The 11 minimal proxies use the ABI of their verified Pod or TokenDrop implementation. Function-level evidence still needs to account for inherited definitions and review scope for the registry and proxy administration contracts. The catalog export, four function-status checks, and independent review are pending.
 
 [Compiler and ABI verification](../../../drafts/pooltogether-pods-ethereum/compiler-verification.json)
+
+## Draft Explorer configurations
+
+The two source configurations use distinct entry IDs. The Legacy Pods configuration pairs the DAI and USDC proxy addresses with their respective implementations and records the expected shared admin. The Pods V3 configuration includes both factories, the separate registry, both implementation templates, and the 11 verified clone addresses. The clone classes identify their implementation within the same entry.
+
+[Legacy Pods configuration](../../../drafts/pooltogether-pods-ethereum/catalog-sources/pooltogether-legacy-pods.json) · [Pods V3 configuration](../../../drafts/pooltogether-pods-ethereum/catalog-sources/pooltogether-pods-v3.json)
