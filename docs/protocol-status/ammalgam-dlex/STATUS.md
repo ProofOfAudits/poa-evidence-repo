@@ -49,3 +49,9 @@ The official token controller interface defines six position types. Both Ethereu
 Both archive providers resolve the wrapper `0x6D3732801144aa45306e696a1452984223188a42` to the market token named `PLP Staked infiniFi USD 7JAN2027`. The Pendle market also reports SY, PT, and YT tokens named for Staked infiniFi USD. This identifies Ammalgam market `0xaDD04b093a713DfE292Db95333F9cDAb1FF92c42` as the wrapped Pendle siUSD/USDC market at the catalog block. The incident-block implementation and function review attribution remain open.
 
 [Two-provider Pendle market identity](../../../drafts/ammalgam-dlex/pendle-market-identity.json) · [Market asset inventory](../../../drafts/ammalgam-dlex/market-asset-inventory.json)
+
+## December 16 implementation history
+
+Two Ethereum archive providers agree that the same siUSD/USDC market and beacon were present at both ends of the reported incident date, December 16 UTC. The beacon pointed to a verified `AmmalgamPair` implementation at the start of that day. Two beacon upgrades then installed the verified `PairFrozen` and `PairBlockedAllBorrow` implementations. The original December 16 implementation differs from the one pinned in the November catalog snapshot. The date and upgrade history narrow the incident-era code candidates. A primary incident timestamp and an exact reviewed-source match remain open.
+
+[Two-provider implementation history](../../../drafts/ammalgam-dlex/december-16-implementation-history.json)
