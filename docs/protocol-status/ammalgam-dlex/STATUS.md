@@ -31,3 +31,8 @@ The market without its own source registry record has byte-for-byte matching dep
 All nine factory markets have identical runtime bytes at the catalog block. The market without an individual source record therefore shares the verified runtime of a market that does have a source record. Both providers also agree on each market’s underlying token addresses and symbols. These reads establish the factory inventory at the catalog block. Identifying the reported incident market still requires an incident-era deployment match.
 
 [Market runtime comparison](../../../drafts/ammalgam-dlex/market-runtime-inventory.json) · [Market asset inventory](../../../drafts/ammalgam-dlex/market-asset-inventory.json)
+
+
+The pinned `underlyingTokens` call returns two token addresses for each of the nine factory markets. Both archive providers return identical values for every market. These reads cover token identity for the pinned market census. Function review attribution is tracked separately.
+
+[Two-provider underlying token inventory](../../../drafts/ammalgam-dlex/market-underlying-tokens.json)
