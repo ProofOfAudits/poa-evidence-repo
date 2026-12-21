@@ -1,0 +1,63 @@
+{
+  "id": "metronome-v1",
+  "name": "Metronome V1 Issuance and Converter Ethereum",
+  "version": "Ethereum mainnet at block 26,392,435",
+  "deploymentSource": "https://github.com/autonomoussoftware/metronome/blob/02a3bc45f54efa2b5e15fd9666647acc7742f084/README.md#ethereum-contract-addresses",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-metronome-v1-2026-12-20.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "metronome-v1-auctions-9d9bcd",
+      "address": "0x9d9bcdd249e439aaab545f59a33812e39a8e3072",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Auctions.sol:Auctions",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "metronome-v1-proceeds-68c4b7",
+      "address": "0x68c4b7d05fae45bcb6192bb93e246c77e98360e1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Proceeds.sol:Proceeds",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "metronome-v1-autonomousconverter-686e5a",
+      "address": "0x686e5ac50d9236a9b7406791256e47feddb26aba",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "AutonomousConverter.sol:AutonomousConverter",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "metronome-v1-mettoken-a3d58c",
+      "address": "0xa3d58c4e56fedcae3a7c43a725aee9a71f0ece4e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "METToken.sol:METToken",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "metronome-v1-converter-smarttoken-b9a824",
+      "address": "0xb9a824e6dc289c57fac91c16c77e37666cce20e5",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "SmartToken.sol:SmartToken",
+      "deploymentNote": "Pinned AutonomousConverter.smartToken()"
+    }
+  ],
+  "limitations": [
+    "Ethereum deployment scope and verified build at block 26,392,435.",
+    "The original auctions, proceeds, token and converter are included. The separate MET 1.0 sunset and MET 2.0 migration, and other chains, are outside this build."
+  ],
+  "notIncluded": [
+    {
+      "name": "MET 1.0 sunset contract",
+      "address": "0x8e697a12ce228823e9ec58de186c94e2606a4020",
+      "reason": "The project identifies its direct transaction to this address as the MET 1.0 sunset in the MET 2.0 migration. This build covers the original V1 issuance and converter."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "pr98-revert-compoundor-5c5cc11e-cee8623",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/revert-finance/compoundor/800d0a6462be0bf78a418f3d58dd407eeadef173/audit/PeckShield-Audit-Report-Revert-Compoundor-v1.0.pdf",
+      "publisher": "PeckShield",
+      "fetchedAt": "2026-12-20T18:51:42Z",
+      "contentSha256": "5c5cc11eb17201ab32db9a8e33f2560939568cdd6f6468085eef1f84743d5bfd",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "https://raw.githubusercontent.com/revert-finance/compoundor/800d0a6462be0bf78a418f3d58dd407eeadef173/audit/PeckShield-Audit-Report-Revert-Compoundor-v1.0.pdf"
+    },
+    "report": {
+      "title": "PeckShield review, revert-compoundor cee8623",
+      "firmName": "PeckShield",
+      "publishedAt": null,
+      "reportUri": "https://raw.githubusercontent.com/revert-finance/compoundor/800d0a6462be0bf78a418f3d58dd407eeadef173/audit/PeckShield-Audit-Report-Revert-Compoundor-v1.0.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/revert-finance/compoundor",
+      "reviewedCommit": "cee8623433aa8567090e9a64fc4a4c42ed9b24d2",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "reviewed-revision",
+        "kind": "reviewed_revision",
+        "target": "cee8623433aa8567090e9a64fc4a4c42ed9b24d2",
+        "statement": "The report identifies the reviewed revision.",
+        "sourceLocation": {
+          "documentSha256": "5c5cc11eb17201ab32db9a8e33f2560939568cdd6f6468085eef1f84743d5bfd",
+          "page": 4,
+          "locator": "page:4;section:Reviewed revision",
+          "quote": "cee8623",
+          "quoteSha256": "39c40a2e39461d1bb0ef2bef4181d9e7bb181c9589baf76989e2a04f23d0974f"
+        },
+        "evidenceLevel": "ai_extracted"
+      },
+      {
+        "claimId": "scope-1",
+        "kind": "included_contract",
+        "target": "Compoundor.sol",
+        "statement": "The report names the defining file or includes its containing source tree.",
+        "sourceLocation": {
+          "documentSha256": "5c5cc11eb17201ab32db9a8e33f2560939568cdd6f6468085eef1f84743d5bfd",
+          "page": 4,
+          "locator": "page:4;section:Audit scope and defining files",
+          "quote": "contracts/Compoundor.sol",
+          "quoteSha256": "744b5c7364325c78dc7170c1bf28566ff753394fc9a29e42421bc3b443201a6f"
+        },
+        "evidenceLevel": "ai_extracted"
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "mixed",
+      "modelOrToolVersion": "poa-evidence-collector with pypdf 7.1.1"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "blocked",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "blocked",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "publisher_unverified",
+        "gate": "G0",
+        "detail": "The protocol hosts the report. Auditor authentication remains open.",
+        "claimId": null
+      },
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "The deployed source was compiled separately. The report commit has no independently reproduced build here.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "The comparison covers source files. Bytecode linkage to the reviewed commit is open.",
+        "claimId": null
+      },
+      {
+        "code": "exclusions_not_stated",
+        "gate": "G5",
+        "detail": "The extracted claims do not establish all exclusions and dependency boundaries.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature accompanies this candidate.",
+        "claimId": null
+      }
+    ],
+    "validator": "poa-evidence-collector validate_candidate.py"
+  },
+  "draft": true
+}
