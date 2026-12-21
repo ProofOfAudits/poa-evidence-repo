@@ -18,3 +18,9 @@ Both archive providers reproduce six proxy upgrade logs through the catalog bloc
 Hashlock’s published smart-contract audit identifies `GalaChain/sdk` and initial commit `eb6050f7d8ecdbf9b6b96ebc90216d0eb8068185`. The report separately identifies its fix-review commit. The audit scope establishes coverage for the SDK repository. Evidence tying it to an Ethereum Solidity Bridge implementation remains open.
 
 [Hashlock scope search](../../../drafts/gala-bridge/report-scope-search.json)
+
+## December 18 deployment snapshot
+
+Two Ethereum archive providers return the same proxy runtime and EIP-1967 implementation address at the first and last Ethereum blocks of December 18 UTC, the date attributed to the bridge incident. The implementation is `0x137d4247fe6dda542ded9e1eb617726a90f2d975`, and its runtime hash matches Sourcify's exact-match `Bridge` source record. A search over the day's blocks returned no `Upgraded` event for this proxy. The November catalog snapshot points to a different implementation. The official incident address and a report scoped to the December implementation remain open.
+
+[December 18 deployment receipt](../../../drafts/gala-bridge/december-18-deployment.json) · [DefiLlama incident list](https://api.llama.fi/hacks)
