@@ -11,3 +11,11 @@ Sentnl lists eight file hashes on page 9 of its 2021 report. Seven corresponding
 Quantstamp distinguishes its V2 review revision `5043c1c` from its remediation revision `8d43b00`. The review repository was unavailable at the expected public address. The named scope and checksum table will be verified separately because their paths and coverage differ.
 
 [Sentnl report](https://github.com/uniclyNFT/Resources/blob/d8b818de9b62159ed34f3d802c43cd558478e760/Unicly%20Security%20Audit.pdf) · [Quantstamp report](https://github.com/uniclyNFT/Resources/blob/d8b818de9b62159ed34f3d802c43cd558478e760/Quantstamp%20Unicly%20V2%20-%20Report.pdf) · [Report receipts](../../../drafts/unicly-ethereum-versions/reports.json)
+
+## Reviewed source comparisons
+
+Seven of Sentnl’s eight published SHA-256 values identify files in the original Unicly core revision. The normalized defining contracts match at thirteen direct deployments in the initial inventory, including both UNIC tokens and both GovernorAlpha and Timelock deployments. Inlined declarations in other contract bundles are recorded as source comparisons. Callable scope still depends on whether the declaration supplies a deployed ABI entry.
+
+Four files inside the V2 UnicConverterGovernorAlphaFactory compiler input match both an explicit Quantstamp scope line and a report SHA-256 value. They are Converter, ConverterGovernorAlpha, ConverterGovernorAlphaConfig, and UnicConverterGovernorAlphaFactory. The report spells the configuration name differently in its explicit scope list. The checksum table supplies the full spelling. EmergencyWithdrawable also matches a report checksum at five candidate addresses. Its scope is being reviewed because the explicit list omits it. The initial V2 Factory and AuctionHandler deployed source files did not match the listed whole-file checksums.
+
+[Sentnl defining source comparisons](../../../drafts/unicly-ethereum-versions/sentnl-source-comparisons.json) · [Quantstamp whole-file checksum comparisons](../../../drafts/unicly-ethereum-versions/quantstamp-checksum-comparisons.json)
