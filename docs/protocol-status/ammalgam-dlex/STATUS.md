@@ -43,3 +43,9 @@ The pinned `underlyingTokens` call returns two token addresses for each of the n
 The official token controller interface defines six position types. Both Ethereum archive providers agree on all 54 distinct position token addresses returned by those six getters across the nine markets. Sourcify has individual source records for 48 tokens. The remaining six are the positions of the ninth market, and each returned HTTP 404 in the source registry. Their independent runtime and compiler mapping remains open.
 
 [Official token controller interface](https://github.com/Ammalgam-Protocol/deployments/blob/677102870206be7bf1da3d50cd74f7c202c5e6fc/interfaces/tokens/ITokenController.sol) · [Pinned position tokens](../../../drafts/ammalgam-dlex/market-position-tokens.json) · [Position token source registry](../../../drafts/ammalgam-dlex/position-token-source-index.json)
+
+## Wrapped Pendle siUSD market identity
+
+Both archive providers resolve the wrapper `0x6D3732801144aa45306e696a1452984223188a42` to the market token named `PLP Staked infiniFi USD 7JAN2027`. The Pendle market also reports SY, PT, and YT tokens named for Staked infiniFi USD. This identifies Ammalgam market `0xaDD04b093a713DfE292Db95333F9cDAb1FF92c42` as the wrapped Pendle siUSD/USDC market at the catalog block. The incident-block implementation and function review attribution remain open.
+
+[Two-provider Pendle market identity](../../../drafts/ammalgam-dlex/pendle-market-identity.json) · [Market asset inventory](../../../drafts/ammalgam-dlex/market-asset-inventory.json)
