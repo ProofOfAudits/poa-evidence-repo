@@ -23,3 +23,14 @@ The attached census records a first pass against MEV Blocker and Tenderly at the
 | Sense V1.2 | 9 | 4 |
 
 The census also follows three unique proxy slot addresses outside those initial rows. Interest's current VaultController and USDI implementations have matching deployed bytes from the RPC providers, while Sourcify's lookup returns 404. Sense V1.2 has five registry deployments awaiting a verified source channel. These are open source proofs. Bunni's official factory emitted 244 distinct token deployment events in the indexed range through the pin. Runtime class and supported source checks for those members are pending.
+
+## Reproducible build checkpoint
+
+The draft build includes 537 compiler-derived callable entries across the four products below. It remains outside the active catalog while the remaining deployment closure and report binding are verified.
+
+- Interest Protocol Governance has 97 entries. Paired `implementation()` reads resolve the current Governor Charlie and token delegates. The governance product has its own deployment boundary. The lending and stablecoin contracts remain outside it.
+- Tokenlon V5 Settlement has 247 entries in the initial compiler build. Dependency and audit reconciliation are in progress.
+- Amphor Synthetic Vaults has 153 entries in the initial compiler build. The official zapper's runtime is source verified and needs to be added to the build.
+- Bunni V1 Position Wrappers has 40 entries. The two providers matched all 244 `getBunniToken` lookups and complete runtimes. The compiler-declared immutable ranges are the only differences from the verified representative. Both providers returned zero EIP-1967 implementation slots for every member.
+
+Sense's source inventory remains incomplete. The initial overlap scan found zero matching addresses across `main` and the 13 pending PRs for the 291-address input. It must be rerun against the final batch.
