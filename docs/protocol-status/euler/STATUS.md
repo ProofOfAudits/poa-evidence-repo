@@ -18,6 +18,13 @@ Ethereum mainnet block 26,392,435. Draft, work in progress.
 - Router configuration: 187 EulerRouter emitters of ConfigSet/FallbackOracleSet, 1,262 state reads (0 disagreements);
   786 oracle addresses reached (172 routers, about 614 adapters of about 45 kinds).
 
+- Part 2: the owner rules of 2026-12-09 applied to the existing 1,234 functions (docs/reviews/2026-12-21-euler):
+  218 functions change status; same code 243 -> 215, earlier version 635 -> 659, code not confirmed 80 -> 89,
+  no report 276 -> 271, not checked 0. Other protocols byte-identical. Commit-roles overrides for 20 commits are on
+  veersec branch kiro/euler-review-2026-12-21.
+
 ## Open
 
-Everything else in the scope above.
+- Part 1: add the missing contracts (oracle adapters, hook targets, IRMs outside the factory classes) to the build.
+- Part 3: missed-report check against docs.euler.finance/security/audits.
+- Independent review.
