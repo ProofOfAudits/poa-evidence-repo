@@ -41,3 +41,9 @@ The PeckShield V3 report identifies 93bbd88 as the audit revision on page 4. Pag
 The provisional comparisons preserve the reviewed repository paths and file hashes for testing function-level scope.
 
 [PeckShield V3 report](https://raw.githubusercontent.com/peckshield/publications/27204bfd8057a3f37a4c6d7593039e37288327dd/audit_reports/PeckShield-Audit-Report-88mphv3-v1.0.pdf) · [Code4rena contest report](https://code4rena.com/reports/2021-05-88mph) · [Contest scope](https://github.com/code-423n4/2021-05-88mph/blob/02675d672f7cc17e6bef95830f20443616f92f93/README.md) · [Source comparisons](../../../drafts/130-88mph-v3/PeckShield-and-Code4rena-source-comparisons.json)
+
+## Catalog deployment reconciliation
+
+The registry and implementation history identify 196 Ethereum addresses across 26 runtime classes. The direct and routed interfaces include 137 EIP-1967 proxies and 33 EIP-1167 clones. A comparison with the published catalog found three existing addresses, all in the xMPH entry. The xMPH proxy is the sole registered route to its implementation. The remaining 193 addresses are recorded with their exact direct runtime class, current implementation address where applicable, and callable interface counts.
+
+[Address and implementation reconciliation](../../../drafts/130-88mph-v3/Catalog-deployment-reconciliation.json)
