@@ -1,0 +1,29 @@
+{
+  "id": "gala-bridge",
+  "name": "GalaConnect Bridge \u00b7 Ethereum",
+  "version": "Pinned Ethereum Bridge",
+  "deploymentSource": "https://gala.com/assets/index-Bvekl3dF.js",
+  "pinnedExtension": "pinned-state-gala-bridge-2026-12-21.json",
+  "evidenceMode": "full",
+  "limitations": [
+    "This entry covers the Ethereum GalaConnect Bridge proxy and its implementation at the pinned block. The project\u2019s GalaChain SDK, wallet, DEX, and launchpad are outside this Ethereum bridge product scope."
+  ],
+  "contracts": [
+    {
+      "key": "gala-bridge-9f452b7cc2",
+      "address": "0x9f452b7cc24e6e6fa690fe77cf5dd2ba3dbf1ed9",
+      "compilationTarget": "contracts/GalaBridge.sol:GalaBridge",
+      "role": "proxy surface",
+      "storage": "self",
+      "proxyOf": "gala-bridge-c664692f38",
+      "proxyKind": "eip1967"
+    },
+    {
+      "key": "gala-bridge-c664692f38",
+      "address": "0xc664692f38d2528710edbb74f65db6599bc7dee6",
+      "compilationTarget": "contracts/Bridge.sol:Bridge",
+      "role": "implementation",
+      "storage": "gala-bridge-9f452b7cc2"
+    }
+  ]
+}

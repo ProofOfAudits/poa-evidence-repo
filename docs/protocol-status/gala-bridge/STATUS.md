@@ -30,3 +30,11 @@ Two Ethereum archive providers return the same proxy runtime and EIP-1967 implem
 The public Gala account application configures the same proxy as its `ethereumBridgeAddress`. The source asset contains one Ethereum bridge address under that key. This confirms the project-side deployment reference for the proxy observed in November and December. The proxy's December implementation and the one at the November catalog block were different. Hashlock's published GalaChain SDK review still does not establish scope for the Ethereum Bridge code.
 
 [Official Gala application](https://gala.com/account) · [Deployment config receipt](../../../drafts/gala-bridge/official-app-deployment.json) · [December implementation receipt](../../../drafts/gala-bridge/december-18-deployment.json)
+
+## Ethereum Bridge release checks
+
+The published Gala application identifies the single Ethereum bridge proxy included here. Its pinned November implementation is also included. The route and compiler receipts cover both addresses. The December implementation history is kept as separate evidence. The package source comparison covers the OpenZeppelin definitions inherited by the deployed contracts.
+
+The full catalog verifier and four audit-status checks passed for 39 callable entries with zero unchecked. All 39 are labeled `No report found yet` after checking four Hashlock publisher reports and three OpenZeppelin audit documents against their defining files. The existing 171 catalog entries are preserved.
+
+[Function status checks](audit-status-checks.json) · [Report search](../../../drafts/gala-bridge/function-audit-search.json) · [Package source comparison](../../../drafts/gala-bridge/openzeppelin-source-comparison.json)
