@@ -27,3 +27,7 @@ Cantina’s competition scope names the `Ammalgam-Protocol/core-v1` repository a
 The market without its own source registry record has byte-for-byte matching deployed runtime at the pinned block in two Ethereum archive reads. Its runtime matches all eight source-verified `PairBeaconProxy` deployment records. The runtime match identifies the proxy shell. The market’s implementation route and function-level review status are tracked separately.
 
 [Runtime comparison evidence](../../../drafts/ammalgam-dlex/unlisted-runtime-match.json)
+
+All nine factory markets have identical runtime bytes at the catalog block. The market without an individual source record therefore shares the verified runtime of a market that does have a source record. Both providers also agree on each market’s underlying token addresses and symbols. These reads establish the factory inventory at the catalog block. Identifying the reported incident market still requires an incident-era deployment match.
+
+[Market runtime comparison](../../../drafts/ammalgam-dlex/market-runtime-inventory.json) · [Market asset inventory](../../../drafts/ammalgam-dlex/market-asset-inventory.json)
