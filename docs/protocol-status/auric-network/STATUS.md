@@ -28,3 +28,11 @@ Auric's published migration configuration identifies the same AUSC token address
 The inventory now distinguishes the token, project contracts, configured input assets, and addresses without runtime. The current catalog candidate includes only the token. The first-party companion contracts and the report bindings still need to be integrated.
 
 [Official migration configuration](https://github.com/auricfinance/auric-finance/blob/06347dd7f7f703c9cdc003a8de200db9a6e81d3f/migrations/config.json) · [Pinned deployment inventory](../../../drafts/auric-network/official-deployment-inventory.json)
+
+## Expanded contract and report comparison
+
+The expanded configuration includes 13 deployed Auric contracts and 243 callable entries at the catalog block. It includes the token, both rebasers, governance, and companion contracts reached through pinned reads. All 13 compiler ABIs match the source registry. The Explorer structural verifier passed with the new configuration. The first-party deployment inventory remains open for any additional contracts found through the expanded routes.
+
+The reviewed checkout matches 26 file fingerprints printed in the Quantstamp report. The compiler comparison matches the Escrow, Rewarder and Rebaser definitions after source normalization, among others. It also records differences in the deployed AUSC, TimeLock and GovernorAlpha definitions and in some dependencies. A matching definition in the report's file inventory is a source comparison. The report scope and version ruling still need to be bound to each defining source for the function-status gates.
+
+[Expanded configuration](../../../drafts/auric-network/expanded-catalog-source.json) · [Compiler verification](../../../drafts/auric-network/expanded-compiler-verification.json) · [Pinned companion routes](../../../drafts/auric-network/companion-contract-routes.json) · [Quantstamp report comparison](../../../drafts/auric-network/quantstamp-expanded-comparison.json)
