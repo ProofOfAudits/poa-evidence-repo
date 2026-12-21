@@ -1,0 +1,40 @@
+{
+  "id": "balmy",
+  "name": "Balmy DCA V2 Hub Ethereum",
+  "version": "Ethereum mainnet at block 26,392,435",
+  "deploymentSource": "https://github.com/balmy-protocol/dca-v2-core",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-balmy-2026-12-21.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "balmy-dca-hub-a5adc5",
+      "address": "0xa5adc5484f9997fbf7d405b9aa62a7d88883c345",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/dca-v2-core/contracts/DCAHub/DCAHub.sol:DCAHub",
+      "deploymentNote": "From the official deployment address registry."
+    },
+    {
+      "key": "balmy-transformer-oracle-fe1e39",
+      "address": "0xfe1e395a930e6a112683677a91af6d8bf6d7c3e2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/oracles/solidity/contracts/TransformerOracle.sol:TransformerOracle",
+      "deploymentNote": "Resolved by the paired Ethereum DCA Hub oracle() getter."
+    },
+    {
+      "key": "balmy-permissions-manager-20bdae",
+      "address": "0x20bdae1413659f47416f769a4b27044946bc9923",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "@mean-finance/dca-v2-core/contracts/DCAPermissionsManager/DCAPermissionsManager.sol:DCAPermissionsManager",
+      "deploymentNote": "Resolved by the paired Ethereum DCA Hub permissionManager() getter."
+    }
+  ],
+  "limitations": [
+    "Ethereum deployment scope and verified build at block 26,392,435."
+  ],
+  "notIncluded": []
+}

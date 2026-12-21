@@ -1,3 +1,3 @@
 # Five Ethereum deployment inventories
 
-This draft tracks Zircuit Staking, Balmy DCA V2, Opyn Squeeth, Muffin, and Caviar V1. The [DeFiLlama snapshot](defillama.json) records the selected listings and Ethereum TVL. The [initial inventory](inventory.json) identifies their entry point contracts. Deployment closure, compilation, and callable audit statuses are in progress.
+This draft tracks Zircuit Staking, Balmy DCA V2, Opyn Squeeth, Muffin, and Caviar V1. The [DeFiLlama snapshot](defillama.json) records the selected listings and Ethereum TVL. The [initial inventory](inventory.json) identifies their entry point contracts. The current compiler-indexed checkpoint includes 31 implementations and 601 callable entries. Caviar V1 includes 69 pairs and 69 LP tokens. Both providers agreed on every mapped address and runtime. The two runtime classes differ only in compiler-declared immutable fields. The review-source and dependent contract checks are in progress.
