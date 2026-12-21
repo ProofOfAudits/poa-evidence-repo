@@ -7,3 +7,14 @@ DefiLlama's Ethereum registry identifies the GalaConnect bridge proxy. Two Ether
 Official Ethereum deployment inventory, incident-era deployment linkage, audit evidence for the bridged implementation, and function-status checks are pending. The published GalaChain SDK and application reports are separate evidence leads.
 
 [Published Gala security reviews](https://hashlock.com/audits/gala)
+
+
+## Historical Ethereum implementation routes
+
+Both archive providers reproduce six proxy upgrade logs through the catalog block. Five Bridge implementation addresses were active at the end of their recorded upgrade blocks. The sixth log identifies an initializer superseded within the same transaction and is recorded separately. Sourcify has compiler and ABI records for all six addresses. The verified Bridge ABI counts are 33, 33, 34, 37, and 37 callable entries. The later implementation reported by the source registry is outside this pinned snapshot.
+
+[Upgrade event and end-of-block slot verification](../../../drafts/gala-bridge/verified-upgrade-history.json) · [Historical compiler and ABI records](../../../drafts/gala-bridge/historical-source-index.json)
+
+Hashlock’s published smart-contract audit identifies `GalaChain/sdk` and initial commit `eb6050f7d8ecdbf9b6b96ebc90216d0eb8068185`. The report separately identifies its fix-review commit. The audit scope establishes coverage for the SDK repository. Evidence tying it to an Ethereum Solidity Bridge implementation remains open.
+
+[Hashlock scope search](../../../drafts/gala-bridge/report-scope-search.json)
