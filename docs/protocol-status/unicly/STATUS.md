@@ -19,3 +19,11 @@ Seven of Sentnl’s eight published SHA-256 values identify files in the origina
 Four files inside the V2 UnicConverterGovernorAlphaFactory compiler input match both an explicit Quantstamp scope line and a report SHA-256 value. They are Converter, ConverterGovernorAlpha, ConverterGovernorAlphaConfig, and UnicConverterGovernorAlphaFactory. The report spells the configuration name differently in its explicit scope list. The checksum table supplies the full spelling. EmergencyWithdrawable also matches a report checksum at five candidate addresses. Its scope is being reviewed because the explicit list omits it. The initial V2 Factory and AuctionHandler deployed source files did not match the listed whole-file checksums.
 
 [Sentnl defining source comparisons](../../../drafts/unicly-ethereum-versions/sentnl-source-comparisons.json) · [Quantstamp whole-file checksum comparisons](../../../drafts/unicly-ethereum-versions/quantstamp-checksum-comparisons.json)
+
+## Factory registrations and staking routes
+
+At the pinned Ethereum block, two providers returned the same 81 V1 Converter addresses, 69 V2 Converter addresses, and 91 UnicSwap pair addresses. All 81 V1 Converter deployments share one runtime. All 91 UnicSwap pairs share a different runtime. The 69 V2 contracts are canonical EIP-1167 proxies, and each names the same verified Converter implementation.
+
+The staking and staking-reward proxies point to UnicStakingV6 and UnicStakingRewardManagerV2 respectively at the pinned block. The historical proof records six staking implementations and two reward-manager implementations, each with the upgrade transaction and the corresponding historical EIP-1967 storage value from both providers.
+
+[Factory registrations](../../../drafts/unicly-ethereum-versions/factory-registrations.json) · [Runtime hashes](../../../drafts/unicly-ethereum-versions/factory-runtime-hashes.json) · [Current contract routes](../../../drafts/unicly-ethereum-versions/current-routes.json) · [Staking upgrade routes](../../../drafts/unicly-ethereum-versions/staking-upgrade-routes.json)
