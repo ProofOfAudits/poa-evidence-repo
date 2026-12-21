@@ -4,11 +4,11 @@ DeFiLlama lists these five products. The screening snapshot used catalog `20adcc
 
 | DeFiLlama | Proposed deployment boundary | Primary records |
 | --- | --- | --- |
-| [Interest Protocol](https://defillama.com/protocol/interest-protocol) | GFX Labs Ethereum lending system and USDI | [Official contracts and governance proposals](https://github.com/gfx-labs/ip-contracts), [Dedaub report](https://github.com/gfx-labs/ip-contracts/blob/master/audit/GFX_IP_Protocol_Audit_Report.pdf) |
+| [Interest Protocol](https://defillama.com/protocol/interest-protocol) | GFX Labs Ethereum governance | [Official contracts and governance proposals](https://github.com/gfx-labs/ip-contracts), [Dedaub report](https://github.com/gfx-labs/ip-contracts/blob/master/audit/GFX_IP_Protocol_Audit_Report.pdf) |
 | [Tokenlon AMM](https://defillama.com/protocol/tokenlon-amm) | Ethereum V5 settlement and routing product | [Official mainnet list](https://github.com/consenlabs/tokenlon-contracts/tree/v5#deployed-contracts-mainnet), [official report archive](https://github.com/consenlabs/tokenlon-contracts/tree/v5/audits) |
 | [Amphor](https://defillama.com/protocol/amphor) | Ethereum synthetic vault product | [Official deployment broadcasts and audit archive](https://github.com/AmphorProtocol/synthetic-vault) |
 | [Bunni V1](https://defillama.com/protocol/bunni-v1) | Ethereum V1 position-wrapper product | [Official deployment list](https://github.com/ZeframLou/bunni/blob/main/deployments/mainnet.json), [yAudit report](https://reports.yaudit.dev/reports/08-2022-Bunni/) |
-| [Sense](https://defillama.com/protocol/sense) | Ethereum V1 yield-tokenization product | [Official mainnet deployments](https://github.com/sense-finance/sense-v1/tree/dev/pkg/deployments/deployed/mainnet), [official report archive](https://github.com/sense-finance/sense-v1/tree/dev/audits) |
+| [Mint Club V2](https://defillama.com/protocol/mint-club-v2) | Ethereum V2 bonding-curve creation and trading | [Official core deployment table](https://github.com/Steemhunt/mint.club-v2-contract#contract-addresses-), [CertiK report](https://github.com/Steemhunt/mint.club-v2-contract/blob/main/security-audits/CertiK-20240118.pdf) |
 
 ## Deployment census checkpoint
 
@@ -34,3 +34,11 @@ The draft build includes 537 compiler-derived callable entries across the four p
 - Bunni V1 Position Wrappers has 40 entries. The two providers matched all 244 `getBunniToken` lookups and complete runtimes. The compiler-declared immutable ranges are the only differences from the verified representative. Both providers returned zero EIP-1967 implementation slots for every member.
 
 Sense's source inventory remains incomplete. The initial overlap scan found zero matching addresses across `main` and the 13 pending PRs for the 291-address input. It must be rerun against the final batch.
+
+## Candidate selection and current blockers
+
+Mint Club V2 replaces Sense, which had five source gaps in its V1.2 deployment registry. All six Mint Club Ethereum core deployment addresses match verified Solidity. The factory returns the same 565 token addresses on both RPC providers. The per-address clone runtime checks are in progress.
+
+Independent review found an additional current Interest governance route. The governor’s pinned `ipt()` names `0xd909c5862cdb164adb949d92622082f0092efc3d`. Verified Solidity matches that proxy’s runtime. Both providers resolve its delegate to `0x2fce76bbdec6c6fdb5681dc503ec086e31693ebc`, which has a runtime on both providers and still needs verified source.
+
+The first audit-status run was on an incomplete snapshot. Same-code and changed-code failed on scope citation interpretation. Audit-found/code-unconfirmed passed its 97 input rows. The no-report checker received zero eligible rows, so that run does not establish no-report coverage. The corrected bindings and full rerun are pending. GitHub `main` advanced from 167 to 168 builds with Pine after the initial overlap scan.
