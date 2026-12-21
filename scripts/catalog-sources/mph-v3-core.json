@@ -1,7 +1,7 @@
 {
   "id": "mph-v3-core",
-  "name": "88mph V3 \u00b7 Core Protocol",
-  "version": "Ethereum \u00b7 Core, markets, rewards and vault integrations",
+  "name": "88mph V3 · Core Protocol",
+  "version": "Ethereum · Core, markets, rewards and vault integrations",
   "deploymentSource": "https://github.com/88mphapp/88mph-contracts/tree/f4886f318d07e46e0f947d93354413711be1921c/deployments/mainnet",
   "evidenceMode": "full",
   "pinnedExtension": "pinned-state-mph-v3-core-2026-12-21.json",
@@ -746,10 +746,27 @@
       "role": "implementation",
       "storage": "self",
       "compilationTarget": "contracts/rewards/dumpers/Dumper.sol:Dumper"
+    },
+    {
+      "key": "eth-137c9a85cde2",
+      "address": "0x137c9a85cde23318e3fa8d4e486cd62f46095cc8",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/rewards/Vesting02.sol:Vesting02",
+      "routingNote": "Historical Vesting implementation. The proxy implementation slot identified this address at Ethereum block 13,134,912."
+    },
+    {
+      "key": "eth-eed19ee47c82",
+      "address": "0xeed19ee47c820543d43c68fa793620428c5b284a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/rewards/Vesting03.sol:Vesting03",
+      "routingNote": "Historical Vesting implementation. The proxy implementation slot identified this address at Ethereum block 15,827,845."
     }
   ],
   "limitations": [
-    "The build covers Ethereum V3 registry addresses and historically observed implementations. xMPH\u2019s three addresses remain in its existing Ethereum Functions Explorer entry."
+    "This build contains the remaining 193 Ethereum registry and implementation targets, plus two verified historical Vesting implementations.",
+    "The xMPH proxy, its implementation and its administrator remain in the separate xMPH Ethereum catalog entry."
   ],
   "eip1167Clones": [
     {
@@ -883,6 +900,12 @@
     {
       "address": "0xf9cfbff17eab16aa56627a08009ae1af631e7941",
       "implementation": "eth-c6569619575a"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "0x6a5ad7216e11157eb0fb26174196b06abb3859f4",
+      "reason": "The Vesting proxy routed to this implementation at block 15,620,697. Its Ethereum runtime was independently confirmed, and exact source and ABI provenance remains unresolved."
     }
   ]
 }
