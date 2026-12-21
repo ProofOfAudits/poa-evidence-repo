@@ -9,3 +9,11 @@ The initial inventory includes five Ethereum addresses from Pine’s official V3
 Nassec’s V1 report names the three reviewed files and full Git revision. Quantstamp’s V2 report prints separate review checkpoints and whole-file SHA-256 values. The intake found 15 exact checksum matches across four verified compilation bundles. A matching import supplies provenance. Function credit requires a scoped defining contract. Scope and deployment evidence for earlier V1 and V2 routes and later V3 implementations must still be connected before publication.
 
 [Publisher audit archive](https://docs.pine.loans/risk-and-security/smart-contract-audit) · [Report identities](../../../drafts/pine-ethereum-versions/reports.json) · [Quantstamp checksum comparisons](../../../drafts/pine-ethereum-versions/quantstamp-checksums.json)
+
+## Pool registry and upgrade history
+
+The indexed factory events identify 327 separate pool addresses at the pinned block. Their runtime bytes agree between two providers. The 142 minimal proxies embed their target addresses directly. The other 185 have a pinned EIP-1967 beacon slot. The two beacon routes serve 182 ERC-721 event registrations and 3 SFT event registrations. Nine registry boundary events and five EIP-1967 upgrade routes were independently reproduced from Ethereum receipts.
+
+The exact ABI and source graph compiled for 31 verified contracts in the intake. Each pool group needs a verified implementation before its ABI can enter the Explorer. Public verification for additional active and historical implementations is still unresolved. The draft records each address and pinned bytecode hash separately from the compiled ABI inventory.
+
+[Pool registry and runtime hashes](../../../drafts/pine-ethereum-versions/pool-runtime-index.json) · [Pinned beacon routes](../../../drafts/pine-ethereum-versions/pool-beacon-routes.json) · [Event receipts](../../../drafts/pine-ethereum-versions/pool-registration-receipts.json) · [Proxy history](../../../drafts/pine-ethereum-versions/proxy-upgrade-routes.json)
