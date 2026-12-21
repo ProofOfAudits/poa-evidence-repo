@@ -6,7 +6,8 @@
   "evidenceMode": "full",
   "pinnedExtension": "pinned-state-pooltogether-legacy-pods-2026-12-21.json",
   "limitations": [
-    "Scope is the legacy DAI and USDC Pods and their shared proxy administration at the catalog block."
+    "Scope is the legacy DAI and USDC Pods and their shared proxy administration at the catalog block.",
+    "The standalone FixedPoint library is linked by both legacy Pod implementations. Its link-reference addresses were verified against both provider runtimes."
   ],
   "contracts": [
     {
@@ -59,10 +60,19 @@
       "compilationTarget": "ProxyAdmin.sol:ProxyAdmin",
       "role": "direct contract",
       "storage": "self"
+    },
+    {
+      "key": "pooltogether-legacy-fixed-point",
+      "address": "0xa3a551e9987253b13af5097e8748b0ae8e8b9afa",
+      "storage": "self",
+      "role": "linked library",
+      "linkedByKey": "pooltogether-legacy-dai-pod-implementation",
+      "compilationTarget": "FixedPoint.sol:FixedPoint"
     }
   ],
   "catalogReportContracts": [
     "pooltogether-legacy-dai-pod-implementation",
-    "pooltogether-legacy-usdc-pod-implementation"
+    "pooltogether-legacy-usdc-pod-implementation",
+    "pooltogether-legacy-fixed-point"
   ]
 }
