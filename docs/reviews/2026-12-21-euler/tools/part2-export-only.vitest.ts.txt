@@ -1,0 +1,76 @@
+/**
+ * Part 2 (2026-11-28, docs/evidence/part2-2026-11-28): exports every catalog function with its evidence group (the
+ * status-map entry of production's buildStatusMap) and its scope sources (functionEvidence), so the Python tools
+ * (recompare.py, check_same_code.py, tables.py) read the site's own evaluation instead of recomputing it.
+ *
+ *   cd products/proofofaudits/frontend && PART2_OUT=<file> npx vitest run --config scripts/part2/vitest.part2.config.ts
+ *
+ * Outside `next build` the evidence store reads the hash-verified static files, so no MONGODB_URI is needed.
+ */
+import { writeFileSync } from "node:fs";
+import { expect, it } from "vitest";
+import { buildStatusMap } from "@/app/explorer/functions/statusMap";
+import { evidenceGroup } from "@/components/explorer/functions/statusTypes";
+import { functionEvidence, loadCatalogs } from "@/lib/site/evidence/callEvidence";
+
+it("exports every catalog function with its evidence group and scope sources to $PART2_OUT", () => {
+  const out = process.env.PART2_OUT;
+  if (!out) throw new Error("PART2_OUT is not set: give the export file path");
+  const functions: unknown[] = [];
+  const protocols: Record<string, number> = {};
+  const ONLY = (process.env.PART2_ONLY ?? "").split(",").filter(Boolean);
+  for (const cat of loadCatalogs()) {
+    if (ONLY.length && !ONLY.includes(cat.id)) continue;
+    const map = buildStatusMap(cat.id);
+    if (!map) throw new Error(`no status map for ${cat.id}`);
+    protocols[cat.id] = cat.functions.length;
+    for (const f of cat.functions) {
+      const entry = map.functions[f.id];
+      if (!entry) throw new Error(`no status-map entry for ${cat.id} ${f.id}`);
+      const ev = functionEvidence(cat.id, f.id);
+      if (!ev) throw new Error(`no evidence for ${cat.id} ${f.id}`);
+      const node = f.nodeId ? cat.nodes[f.nodeId] : undefined;
+      const lead = (entry as { lead?: boolean }).lead;
+      functions.push({
+        protocolId: cat.id,
+        functionId: f.id,
+        contractId: f.contractId,
+        nodeId: f.nodeId,
+        nodeContract: node?.contract ?? null,
+        sourcePath: ev.sourcePath,
+        status: entry.status,
+        group: evidenceGroup(entry),
+        ...(lead !== undefined ? { lead } : {}),
+        sources: ev.sources.flatMap((s) =>
+          s.kind !== "scope"
+            ? []
+            : [
+                {
+                  origin: s.origin,
+                  basis: s.basis,
+                  file: s.file,
+                  matchedPath: s.matchedPath,
+                  effect: s.effect ?? "included",
+                  weak: s.weak ?? null,
+                  codeMatch: s.codeMatch ?? null,
+                  note: s.note ?? null,
+                  citation: s.citation,
+                  report: {
+                    sha256: s.report.sha256,
+                    firm: s.report.firm,
+                    title: s.report.title,
+                    url: s.report.url,
+                    reviewedCommit: s.report.reviewedCommit,
+                    reviewedVersion: s.report.reviewedVersion,
+                    citedCommits: s.report.citedCommits ?? [],
+                    recordPath: s.report.recordPath,
+                  },
+                },
+              ],
+        ),
+      });
+    }
+  }
+  expect(functions.length).toBe(Object.values(protocols).reduce((a, b) => a + b, 0));
+  writeFileSync(out, JSON.stringify({ schemaVersion: "poa-part2-export-v1", protocols, functions }) + "\n");
+}, 1_800_000);
