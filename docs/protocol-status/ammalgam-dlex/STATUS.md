@@ -66,3 +66,11 @@ Routescan provides verified compiler input for the other six contracts. Recompil
 The position-token ABI inventory covers 2,349 callable entries across the 54 addresses. These counts describe the ABI inventory. The defining-source report bindings and Explorer release checks are still open.
 
 [Two-provider runtime evidence](../../../drafts/ammalgam-dlex/position-token-runtime-evidence.json) · [Compiler checks for 48 Sourcify records](../../../drafts/ammalgam-dlex/position-abi-compiler-checks.json) · [Compiler checks for six Routescan records](../../../drafts/ammalgam-dlex/fallback-compiler-checks.json)
+
+## Compiler and monitor administration verification
+
+The checksum-pinned compilers reproduce 65 callable ABI entries across seven core route and administration addresses. These include a representative of the nine byte-identical market proxy runtimes, the pair beacon, the hook registry, both pinned implementations, the monitor proxy and its dedicated ProxyAdmin. Two Ethereum archive providers return the same pinned runtimes. The monitor’s EIP-1967 admin slot identifies the exact ProxyAdmin address, and its runtime matches the source registry.
+
+The compiler receipts complement the existing factory, peripheral and 54 position-token receipts. Function-level audit checks remain open. The published Cantina announcement defines core scope, but the reviewed repository and identified revision are unavailable publicly.
+
+[Core route compiler verification](../../../drafts/ammalgam-dlex/core-route-compiler-verification.json) · [Pinned monitor admin](../../../drafts/ammalgam-dlex/monitor-admin-route.json) · [Published review scope](../../../drafts/ammalgam-dlex/competition-scope.json)
