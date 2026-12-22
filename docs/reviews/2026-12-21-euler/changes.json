@@ -1,5 +1,20 @@
 [
  {
+  "record": "fv-euler-spearbit-epo-draft",
+  "draft": true,
+  "why": "R2: Spearbit's Price Oracle review says DRAFT on its first pages"
+ },
+ {
+  "record": "fv-euler-cantina-euler-swap-0305",
+  "draft": true,
+  "why": "R2: Cantina's EulerSwap review of March 2025 says DRAFT on its first pages"
+ },
+ {
+  "record": "fv-euler-cantina-euler-swap-0422",
+  "draft": true,
+  "why": "R2: Cantina's EulerSwap Uniswap v4 hook review of April 2025 says DRAFT on its first pages"
+ },
+ {
   "record": "fv-euler-hunter-evc",
   "reviewedCommit": [
    "5cb1ebf53a1d537db6feabc5acf139891b37a39a",
@@ -257,7 +272,7 @@
   ],
   "rule": "R",
   "before": "see export",
-  "after": "code not confirmed",
+  "after": "earlier version",
   "why": "The OpenZeppelin Contracts 5.0 Release Audit lists ProxyAdmin.sol in Scope Phase 2 (page 7: 'We audited the OpenZeppelin/openzeppelin-contracts repository at commit 8fff875 and the following files were in scope'), so the reviewed version of proxy/transparent/ProxyAdmin.sol is the file at 8fff875, not the commit of another phase."
  },
  {
@@ -355,14 +370,25 @@
   "why": "The OpenZeppelin Contracts 5.0 Release Audit lists TimelockController.sol in Scope Phase 5 (page 9: 'We audited the OpenZeppelin/openzeppelin-contracts repository at commit adbb8c9 and the following files were in scope'), so the reviewed version of governance/TimelockController.sol is the file at adbb8c9, not the commit of another phase."
  },
  {
+  "sourcePath": "lib/openzeppelin-contracts-upgradeable/contracts/access/extensions/AccessControlEnumerableUpgradeable.sol",
+  "contractIds": [
+   "euler-earn-implementation-v1",
+   "euler-governor-v1"
+  ],
+  "rule": 6,
+  "before": "inferred",
+  "after": "OZ 5.0 phase binding",
+  "why": "Rule 6 (library diff audits, owner-approved 2026-12-09): the OpenZeppelin Contracts 5.1 audit lists AccessControlEnumerable.sol under Phase 1, whose scope 'was limited to the changes introduced in some contracts that were previously audited' (page 5). The file falls back to the Contracts 5.0 audit, Scope Phase 3 (page 7)."
+ },
+ {
   "sourcePath": "src/Swaps/MigrationHelper.sol",
   "contractIds": [
    "euler-swap-verifier"
   ],
-  "rule": 1,
+  "rule": "S4",
   "before": "same-code",
-  "after": "withdrawn",
-  "why": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Enigma Dark's MigrationHelper review (PR #423) is a diff review: 'The review was limited to the changes between the above commits' (Scope, page 3), evk-periphery diff ad5325fe...469d9cfe. A diff-only review does not credit the whole file."
+  "after": "same code",
+  "why": "S4 (proposal 2026-12-21): Enigma Dark's MigrationHelper review (PR #423) is a diff review: 'The review was limited to the changes between the above commits' (Scope, page 3), evk-periphery diff ad5325fe...469d9cfe. src/Swaps/MigrationHelper.sol does not exist at the diff's base ad5325fe and exists at its head 469d9cfe, so the diff contains the whole file and the review covers all of it."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/modules/RiskManager.sol",
@@ -455,6 +481,26 @@
   "why": "Rule 3 (scope only from a scope section, owner-approved 2026-12-09): Cantina's Euler v2 Competition report has no scope section: its Security Review Summary (page 6) says only 'From May 20th to Jun 17th Cantina hosted a competition based on Euler-v2', with no repository, commit or file list, and the file is named only in a finding's context, so the report does not put the file in scope."
  },
  {
+  "sourcePath": "lib/euler-swap/src/EulerSwapFactory.sol",
+  "contractIds": [
+   "euler-swap-v2-factory"
+  ],
+  "rule": 3,
+  "before": "earlier-version",
+  "after": "withdrawn",
+  "why": "Rule 3 (scope only from a scope section, owner-approved 2026-12-09) (S1): ChainSecurity's EulerSwap assessment lists the files it covers (Scope, page 5: src/EulerSwap.sol, src/EulerSwapPeriphery.sol and three interfaces) and states 'Any files not explicilty mentioned in the Scope are not part of this review.' EulerSwapFactory.sol is not listed, so the report does not cover it; its general sentence about the repository does not widen the listed scope."
+ },
+ {
+  "sourcePath": "src/EulerSwapFactory.sol",
+  "contractIds": [
+   "euler-swap-v1-factory"
+  ],
+  "rule": 3,
+  "before": "earlier-version",
+  "after": "withdrawn",
+  "why": "Rule 3 (scope only from a scope section, owner-approved 2026-12-09) (S1): ChainSecurity's EulerSwap assessment lists the files it covers (Scope, page 5: src/EulerSwap.sol, src/EulerSwapPeriphery.sol and three interfaces) and states 'Any files not explicilty mentioned in the Scope are not part of this review.' EulerSwapFactory.sol is not listed, so the report does not cover it; its general sentence about the repository does not widen the listed scope."
+ },
+ {
   "sourcePath": "lib/euler-vault-kit/src/GenericFactory/GenericFactory.sol",
   "contractIds": [
    "euler-evault-factory"
@@ -469,10 +515,10 @@
   "contractIds": [
    "euler-governor-factory-v2"
   ],
-  "rule": 1,
+  "rule": "S4",
   "before": "same-code",
-  "after": "withdrawn",
-  "why": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Enigma Dark's review of EVC #209, EVK Periphery #445 and Euler Earn #46 is a diff review: 'The review was limited to the changes between the above commits' (Scope, page 3), the three pull-request diffs. A diff-only review does not credit the whole file."
+  "after": "same code",
+  "why": "S4 (proposal 2026-12-21): Enigma Dark's review of EVC #209, EVK Periphery #445 and Euler Earn #46 is a diff review: 'The review was limited to the changes between the above commits' (Scope, page 3), the three pull-request diffs. src/GovernorFactory/GovernorAccessControlEmergencyFactoryV2.sol does not exist at the diff's base 475b0514 and exists at its head 7c5b7249, so the diff contains the whole file and the review covers all of it."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/GenericFactory/BeaconProxy.sol",
@@ -522,7 +568,7 @@
   "rule": 1,
   "before": "same-code",
   "after": "withdrawn",
-  "why": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Enigma Dark's MigrationHelper review (PR #423) is a diff review: 'The review was limited to the changes between the above commits' (Scope, page 3), evk-periphery diff ad5325fe...469d9cfe. A diff-only review does not credit the whole file."
+  "why": "Rule 1 (diff-only reviews, owner-approved 2026-12-09): Enigma Dark's MigrationHelper review (PR #423) is a diff review: 'The review was limited to the changes between the above commits' (Scope, page 3), evk-periphery diff ad5325fe...469d9cfe. src/Swaps/SwapVerifier.sol exists at the diff's base, so the review covered only its changes; a diff-only review does not credit the whole file."
  },
  {
   "sourcePath": "lib/fee-flow/src/FeeFlowController.sol",
@@ -552,7 +598,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Certora's Project Scope (page 4) lists 685ee26 as 'Latest Fix Commit'. Between a73c52b7 and 685ee26b src/EulerEarn.sol has code changes the report does not name as fixes: 8799c566 ('fix: conditional approval issue', #13 Certora audit fixes); cfebb46f ('fix: recognize strategy balance when enabling', #13 Certora audit fixes); a887d73a ('fix: adjust max withdraw amount due to internal balance trac', #14 Fixes), so 685ee26b does not count as reviewed for this file."
  },
  {
   "sourcePath": "src/EulerEarn.sol",
@@ -671,6 +717,16 @@
   ],
   "rule": "check",
   "before": "same-code",
+  "after": "same code",
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+ },
+ {
+  "sourcePath": "src/PublicAllocator.sol",
+  "contractIds": [
+   "euler-earn-public-allocator"
+  ],
+  "rule": "check",
+  "before": "same-code",
   "after": "earlier version",
   "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
  },
@@ -682,7 +738,7 @@
   "rule": "check",
   "before": "same-code",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09): ChainSecurity's Version 2 (55d1a1fd, 'first round of fixes', page 5) holds changes to Vault.sol made between Version 1 and Version 2 to fix other reviews' findings (yAudit #137, OpenZeppelin #201, the Cantina candidate #204, #211, #220 and Certora I-02 #226: maxDeposit/maxMint rework, skim order), which ChainSecurity names neither as its fixes nor in its Changes in Version 2 (section 2.2.15), so 55d1a1f does not count as reviewed for this file."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): ChainSecurity's version table (page 5) notes Version 2 as 'first round of fixes'. Between ae7795f7 and 55d1a1fd src/EVault/modules/Vault.sol has code changes the report does not name as fixes: 27aedf79 ('use unchecked math in skim', #137 yAudit audit fixes); a96db15e ('use unchecked math in maxDepositInternal', #137 yAudit audit fixes); c19e7b38 ('fix: maxDeposit/Mint consider the totalShares free room', #204 Cantina candidate); 4d6a50f4 ('fix: rework & rename maxDepositInternal -> maxMintInternal', #204 Cantina candidate); 7456383a ('minor clean up in maxDeposit', #204 Cantina candidate); bb69d2e8 ('refactor: make maxMintInternal consistent with maxRedeemInte', #204 Cantina candidate); ..., so 55d1a1fd does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/modules/Vault.sol",
@@ -732,7 +788,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): ChainSecurity's version table (page 5) notes Version 2 as 'Version with Fixes'. Between ec46a582 and 54c1af6d src/EulerSwap.sol has code changes the report does not name as fixes: a3349f25 ('fix: force approve for incompatible tokens', #28 Force approve for incompatible tokens); c4de78d5 ('Use new derivation for `f`', #31 Csec fixes); b3dfd854 ('prevent griefing where attacker front-runs dust transfer to ', #31 Csec fixes); 8ed00b27 ('feat: swapExactIn() & swapExactOut()', #30 feat: swapExactIn() & swapExactOut() imp); 8df1cc92 ('refactor: removed un-needed event', #29 Update EulerSwapFactory); d33b6d8d ('use unchecked math in f() function to improve on-chain quoti', #31 Csec fixes); ..., so 54c1af6d does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-swap/src/EulerSwap.sol",
@@ -792,7 +848,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): ChainSecurity's version table (page 5) notes Version 2 as 'Version with Fixes'. Between ec46a582 and 54c1af6d src/EulerSwap.sol has code changes the report does not name as fixes: a3349f25 ('fix: force approve for incompatible tokens', #28 Force approve for incompatible tokens); c4de78d5 ('Use new derivation for `f`', #31 Csec fixes); b3dfd854 ('prevent griefing where attacker front-runs dust transfer to ', #31 Csec fixes); 8ed00b27 ('feat: swapExactIn() & swapExactOut()', #30 feat: swapExactIn() & swapExactOut() imp); 8df1cc92 ('refactor: removed un-needed event', #29 Update EulerSwapFactory); d33b6d8d ('use unchecked math in f() function to improve on-chain quoti', #31 Csec fixes); ..., so 54c1af6d does not count as reviewed for this file."
  },
  {
   "sourcePath": "src/EulerSwap.sol",
@@ -842,7 +898,7 @@
   "rule": "R",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Rule 3 (scope only from a scope section, owner-approved 2026-12-09): the credit cited a finding's file reference, which is not a scope section; the report's summary states the reviewed repository and commit ('Repository euler-earn Commit 642d87', page 4), which covers the file. Reviewed-commit rule (commit roles, owner rule 2026-11-30): the comparison shown used commit 76d968b3, which this report does not state as reviewed (fix). Rule 5 (fix-review commits, owner-approved 2026-12-09): Spearbit's summary (page 4) names 642d87...a1e6 as the reviewed commit and 617f3a...7f2a as the 'Fix commit'. Between them EulerEarn.sol also changed in pull requests #127 (configurable smearing period) and #130 (skim()), which the report does not name as fixes of its findings, so 617f3aa does not count as reviewed for this file."
+  "why": "Rule 3 (scope only from a scope section, owner-approved 2026-12-09): the credit cited a finding's file reference, which is not a scope section; the report's summary states the reviewed repository and commit ('Repository euler-earn Commit 642d87', page 4), which covers the file. Reviewed-commit rule (commit roles, owner rule 2026-11-30): the comparison shown used commit 76d968b3, which this report does not state as reviewed (fix). Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Spearbit's summary (page 4) lists 617f3a...7f2a as 'Fix commit'. Between 642d8796 and 617f3aa4 src/EulerEarn.sol has code changes the report does not name as fixes: 1130ed48 ('change from constant to storage var', #127 Feat: configurable smearing period); 8cacdfe4 ('feat: add MIN_INTEREST_SMEAR_PERIOD', #127 Feat: configurable smearing period); 500293e5 ('feat: skim()', #130 feat: skim()), so 617f3aa4 does not count as reviewed for this file."
  },
  {
   "sourcePath": "src/IRM/IRMAdaptiveCurve.sol",
@@ -872,7 +928,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): ChainSecurity's version table (page 5) notes Version 2 as 'first round of fixes'. Between ae7795f7 and 55d1a1fd src/ProtocolConfig/ProtocolConfig.sol has code changes the report does not name as fixes: 98aa9327 ('validate fee receiver in vault config override in protocol c', #137 yAudit audit fixes); 7edf01b6 ('fix typographical errors', #201 OZ Audit Fixes), so 55d1a1fd does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/ProtocolConfig/ProtocolConfig.sol",
@@ -892,7 +948,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and 0f2192ac src/ProtocolConfig/ProtocolConfig.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes); 5ca69be7 ('audit fixes', #126 Audit fixes); 5a7f9279 ('define CONFIG_SCALE constant', #126 Audit fixes), so 0f2192ac does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and fb2dd77a src/ProtocolConfig/ProtocolConfig.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes); 5ca69be7 ('audit fixes', #126 Audit fixes); 5a7f9279 ('define CONFIG_SCALE constant', #126 Audit fixes), so fb2dd77a does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/ProtocolConfig/ProtocolConfig.sol",
@@ -933,6 +989,16 @@
   "before": "same-code",
   "after": "earlier version",
   "why": "Reviewed-commit rule (commit roles, owner rule 2026-11-30): the comparison shown used commit d4f157da, which this report does not state as reviewed (fix)."
+ },
+ {
+  "sourcePath": "lib/euler-vault-kit/src/EVault/DToken.sol",
+  "contractIds": [
+   "euler-dtoken"
+  ],
+  "rule": "check",
+  "before": "same-code",
+  "after": "same code",
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/DToken.sol",
@@ -1062,7 +1128,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit 69626eb are alleviation (fix) revisions. Between 69626eba and 577d1991 src/EthereumVaultConnector.sol has code changes the report does not name as fixes: 7e1445d4 ('fix: cosmetic changes', #134 Batch updates); 1bc97d89 ('fix: type adjustment', #125 Omniscia audit), so 577d1991 does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit 69626eb are alleviation (fix) revisions. Between 69626eba and c943dcbb src/EthereumVaultConnector.sol has code changes the report does not name as fixes: 7e1445d4 ('fix: cosmetic changes', #134 Batch updates); 1bc97d89 ('fix: type adjustment', #125 Omniscia audit); 302646b7 ('fix: audit Open-Zeppelin N-03', #130 Audit Open-Zeppelin N-03); 03b0e92a ('fix: audit Open-Zeppelin L-05', #133 Audit Open-Zeppelin L-05), so c943dcbb does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/ethereum-vault-connector/src/EthereumVaultConnector.sol",
@@ -1092,7 +1158,7 @@
   "rule": "check",
   "before": "same-code",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09): ChainSecurity's Version 2 (55d1a1fd, 'first round of fixes', page 5) holds changes to BalanceForwarder.sol made between Version 1 and Version 2 outside ChainSecurity's findings (#170 'remove E_BalanceForwarderUnsupported error', the Cantina candidate #204, OpenZeppelin #201), so 55d1a1f does not count as reviewed for this file."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): ChainSecurity's version table (page 5) notes Version 2 as 'first round of fixes'. Between ae7795f7 and 55d1a1fd src/EVault/modules/BalanceForwarder.sol has code changes the report does not name as fixes: 9c9f2525 ('fix: remove E_BalanceForwarderUnsupported error', #170 fix: remove E_BalanceForwarderUnsupporte), so 55d1a1fd does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/modules/BalanceForwarder.sol",
@@ -1112,7 +1178,7 @@
   "rule": "check",
   "before": "same-code",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and 0f2192ac src/EVault/modules/BalanceForwarder.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes), so 0f2192ac does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and fb2dd77a src/EVault/modules/BalanceForwarder.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes), so fb2dd77a does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/modules/BalanceForwarder.sol",
@@ -1222,7 +1288,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and 0f2192ac src/InterestRateModels/IRMLinearKink.sol has code changes the report does not name as fixes: 5ca69be7 ('audit fixes', #126 Audit fixes); 721dafe9 ('clean up', #126 Audit fixes), so 0f2192ac does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and fb2dd77a src/InterestRateModels/IRMLinearKink.sol has code changes the report does not name as fixes: 5ca69be7 ('audit fixes', #126 Audit fixes); 721dafe9 ('clean up', #126 Audit fixes), so fb2dd77a does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/InterestRateModels/IRMLinearKink.sol",
@@ -1272,7 +1338,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and 0f2192ac src/EVault/modules/Borrowing.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes), so 0f2192ac does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and fb2dd77a src/EVault/modules/Borrowing.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes), so fb2dd77a does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/modules/Borrowing.sol",
@@ -1322,7 +1388,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and 0f2192ac src/EVault/modules/Governance.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes); 5ca69be7 ('audit fixes', #126 Audit fixes); 5a7f9279 ('define CONFIG_SCALE constant', #126 Audit fixes), so 0f2192ac does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and fb2dd77a src/EVault/modules/Governance.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes); 5ca69be7 ('audit fixes', #126 Audit fixes); 5a7f9279 ('define CONFIG_SCALE constant', #126 Audit fixes), so fb2dd77a does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/modules/Governance.sol",
@@ -1372,7 +1438,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): ChainSecurity's version table (page 5) notes Version 2 as 'first round of fixes'. Between ae7795f7 and 55d1a1fd src/EVault/modules/Liquidation.sol has code changes the report does not name as fixes: 9fe2e9bb ('use unchecked math in liquidation', #137 yAudit audit fixes); 4f2708ab ('fix liquidation maxRepay rounding for consistency', #204 Cantina candidate); 6263b292 ('add max liquidation discount config', #204 Cantina candidate); ce1cea23 ('add unchecked block in discount factor math', #204 Cantina candidate); e604b386 ('remove default max discount, roll back constant', #204 Cantina candidate); d908e6a3 ('prevent same block liquidations', #204 Cantina candidate); ..., so 55d1a1fd does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/modules/Liquidation.sol",
@@ -1392,7 +1458,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and 0f2192ac src/EVault/modules/Liquidation.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes); 5ca69be7 ('audit fixes', #126 Audit fixes); 721dafe9 ('clean up', #126 Audit fixes), so 0f2192ac does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and fb2dd77a src/EVault/modules/Liquidation.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes); 5ca69be7 ('audit fixes', #126 Audit fixes); 721dafe9 ('clean up', #126 Audit fixes), so fb2dd77a does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/modules/Liquidation.sol",
@@ -1439,16 +1505,6 @@
   "contractIds": [
    "euler-swap-v2-factory"
   ],
-  "rule": "check",
-  "before": "earlier-version",
-  "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
- },
- {
-  "sourcePath": "lib/euler-swap/src/EulerSwapFactory.sol",
-  "contractIds": [
-   "euler-swap-v2-factory"
-  ],
   "rule": "3",
   "before": "earlier-version",
   "after": "earlier version",
@@ -1479,20 +1535,30 @@
   "contractIds": [
    "euler-swap-v1-factory"
   ],
-  "rule": "check",
-  "before": "earlier-version",
-  "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
- },
- {
-  "sourcePath": "src/EulerSwapFactory.sol",
-  "contractIds": [
-   "euler-swap-v1-factory"
-  ],
   "rule": "3",
   "before": "earlier-version",
   "after": "earlier version",
   "why": "Rule 3 (scope only from a scope section, owner-approved 2026-12-09): the credit cited a finding's file reference, which is not a scope section; the report's summary states the reviewed repository and commit ('the Cantina team conducted a review of euler-swap on commit hash a8cf4966', page 4), which covers the file. Review 2026-12-21: compared again at the reviewed commits of the report."
+ },
+ {
+  "sourcePath": "src/EulerEarnFactory.sol",
+  "contractIds": [
+   "euler-earn-factory"
+  ],
+  "rule": "check",
+  "before": "same-code",
+  "after": "earlier version",
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Certora's Project Scope (page 4) lists 685ee26 as 'Latest Fix Commit'. Between a73c52b7 and 685ee26b src/EulerEarnFactory.sol has code changes the report does not name as fixes: b00f3656 ('feat: allow nested strategies', #7 Allow nested strategies), so 685ee26b does not count as reviewed for this file."
+ },
+ {
+  "sourcePath": "src/EulerEarnFactory.sol",
+  "contractIds": [
+   "euler-earn-factory"
+  ],
+  "rule": "check",
+  "before": "same-code",
+  "after": "same code",
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/GenericFactory/GenericFactory.sol",
@@ -1522,7 +1588,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and 0f2192ac src/GenericFactory/GenericFactory.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes), so 0f2192ac does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and fb2dd77a src/GenericFactory/GenericFactory.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes), so fb2dd77a does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/GenericFactory/GenericFactory.sol",
@@ -1553,6 +1619,16 @@
   "before": "same-code",
   "after": "same code",
   "why": "Reviewed-commit rule (commit roles, owner rule 2026-11-30): the comparison shown used commit 4b102cd8, which this report does not state as reviewed (fix)."
+ },
+ {
+  "sourcePath": "src/VaultFactory/ERC4626EVCCollateralSecuritizeFactory.sol",
+  "contractIds": [
+   "euler-securitize-factory"
+  ],
+  "rule": "check",
+  "before": "same-code",
+  "after": "same code",
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
  },
  {
   "sourcePath": "src/EulerRouterFactory/EulerRouterFactory.sol",
@@ -1816,7 +1892,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit 69626eb are alleviation (fix) revisions. Between 69626eba and 577d1991 src/utils/EVCUtil.sol has code changes the report does not name as fixes: b363c6b5 ('fix: take address param for EVCUtil constructor', #134 Batch updates); 03191d0e ('fix: hardcode call function selector', #125 Omniscia audit), so 577d1991 does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit 69626eb are alleviation (fix) revisions. Between 69626eba and c943dcbb src/utils/EVCUtil.sol has code changes the report does not name as fixes: b363c6b5 ('fix: take address param for EVCUtil constructor', #134 Batch updates); 03191d0e ('fix: hardcode call function selector', #125 Omniscia audit), so c943dcbb does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/ethereum-vault-connector/src/utils/EVCUtil.sol",
@@ -1840,7 +1916,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit 69626eb are alleviation (fix) revisions. Between 69626eba and 577d1991 src/utils/EVCUtil.sol has code changes the report does not name as fixes: b363c6b5 ('fix: take address param for EVCUtil constructor', #134 Batch updates); 03191d0e ('fix: hardcode call function selector', #125 Omniscia audit), so 577d1991 does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit 69626eb are alleviation (fix) revisions. Between 69626eba and c943dcbb src/utils/EVCUtil.sol has code changes the report does not name as fixes: b363c6b5 ('fix: take address param for EVCUtil constructor', #134 Batch updates); 03191d0e ('fix: hardcode call function selector', #125 Omniscia audit), so c943dcbb does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/ethereum-vault-connector/src/utils/EVCUtil.sol",
@@ -1850,7 +1926,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit 69626eb are alleviation (fix) revisions. Between 69626eba and 577d1991 src/utils/EVCUtil.sol has code changes the report does not name as fixes: b363c6b5 ('fix: take address param for EVCUtil constructor', #134 Batch updates); 03191d0e ('fix: hardcode call function selector', #125 Omniscia audit), so 577d1991 does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit 69626eb are alleviation (fix) revisions. Between 69626eba and c943dcbb src/utils/EVCUtil.sol has code changes the report does not name as fixes: b363c6b5 ('fix: take address param for EVCUtil constructor', #134 Batch updates); 03191d0e ('fix: hardcode call function selector', #125 Omniscia audit), so c943dcbb does not count as reviewed for this file."
  },
  {
   "sourcePath": "src/Governor/GovernorAccessControl.sol",
@@ -1860,6 +1936,16 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+ },
+ {
+  "sourcePath": "contracts/proxies/SafeProxy.sol",
+  "contractIds": [
+   "euler-safe-multisig"
+  ],
+  "rule": "check",
+  "before": "same-code",
+  "after": "same code",
   "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
  },
  {
@@ -1881,6 +1967,16 @@
   "before": "same-code",
   "after": "earlier version",
   "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+ },
+ {
+  "sourcePath": "lib/euler-vault-kit/src/GenericFactory/BeaconProxy.sol",
+  "contractIds": [
+   "euler-vault-proxy"
+  ],
+  "rule": "check",
+  "before": "same-code",
+  "after": "earlier version",
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and 0f2192ac src/GenericFactory/BeaconProxy.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes); 5ca69be7 ('audit fixes', #126 Audit fixes), so 0f2192ac does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and fb2dd77a src/GenericFactory/BeaconProxy.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes); 5ca69be7 ('audit fixes', #126 Audit fixes), so fb2dd77a does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/GenericFactory/BeaconProxy.sol",
@@ -1920,7 +2016,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit c910932 are alleviation (fix) revisions. Between c9109325 and eeb1847d src/EulerRouter.sol has code changes the report does not name as fixes: a30b278c ('feat: omniscia remediations', #31 Omniscia audit fixes); 32848c40 ('feat: modify remediation', #31 Omniscia audit fixes); 2a088785 ('fix: remediation doc', #31 Omniscia audit fixes); 8056e1e2 ('fix: small review points', #31 Omniscia audit fixes), so eeb1847d does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-price-oracle/src/EulerRouter.sol",
@@ -1980,7 +2076,7 @@
   "rule": "check",
   "before": "same-code",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): ChainSecurity's version table (page 5) notes Version 2 as 'Version with Fixes'. Between ec46a582 and 54c1af6d src/EulerSwapPeriphery.sol has code changes the report does not name as fixes: 8ed00b27 ('feat: swapExactIn() & swapExactOut()', #30 feat: swapExactIn() & swapExactOut() imp); ae9ad307 ('update natspec', #30 feat: swapExactIn() & swapExactOut() imp); 8bc8a779 ('chore: rename to eulerAccount', #32 Chore: rename to eulerAccount); 642408ad ('feat: add fInverse() function to periphery', #35 add fInverse() function with tests to pe); 99ecaa3a ('chore: fInverse() external instead of public', #35 add fInverse() function with tests to pe); b2112f4f ('use OZ's mulDiv instead of Uniswap's', #39 use OZ's mulDiv instead of Uniswap's); ..., so 54c1af6d does not count as reviewed for this file."
  },
  {
   "sourcePath": "src/EulerSwapPeriphery.sol",
@@ -2010,7 +2106,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): ChainSecurity's version table (page 5) notes Version 2 as 'Version with Fixes'. Between ec46a582 and 54c1af6d src/EulerSwapPeriphery.sol has code changes the report does not name as fixes: 8ed00b27 ('feat: swapExactIn() & swapExactOut()', #30 feat: swapExactIn() & swapExactOut() imp); ae9ad307 ('update natspec', #30 feat: swapExactIn() & swapExactOut() imp); 8bc8a779 ('chore: rename to eulerAccount', #32 Chore: rename to eulerAccount); 642408ad ('feat: add fInverse() function to periphery', #35 add fInverse() function with tests to pe); 99ecaa3a ('chore: fInverse() external instead of public', #35 add fInverse() function with tests to pe); b2112f4f ('use OZ's mulDiv instead of Uniswap's', #39 use OZ's mulDiv instead of Uniswap's); ..., so 54c1af6d does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-swap/src/EulerSwapPeriphery.sol",
@@ -2070,7 +2166,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit c910932 are alleviation (fix) revisions. Between c9109325 and eeb1847d src/lib/Governable.sol has code changes the report does not name as fixes: a30b278c ('feat: omniscia remediations', #31 Omniscia audit fixes), so eeb1847d does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-price-oracle/src/lib/Governable.sol",
@@ -2110,7 +2206,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): ChainSecurity's version table (page 5) notes Version 2 as 'first round of fixes'. Between ae7795f7 and 55d1a1fd src/EVault/modules/Initialize.sol has code changes the report does not name as fixes: 38ec339d ('Name and symbol now determined at creation-time using Sequen', #204 Cantina candidate); bc3feac7 ('review updates to SequenceRegistry', #204 Cantina candidate); a9267456 ('use AddressLib to check for contract in initialize', #209 use AddressLib to check for contract in ); 7be2f891 ('Remove unnecessary inheritance from Base contract', #226 CERTORA I-02 Remove unnecessary inherita), so 55d1a1fd does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/modules/Initialize.sol",
@@ -2130,7 +2226,7 @@
   "rule": "check",
   "before": "earlier-version",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and 0f2192ac src/EVault/modules/Initialize.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes), so 0f2192ac does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and fb2dd77a src/EVault/modules/Initialize.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes), so fb2dd77a does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/modules/Initialize.sol",
@@ -2167,7 +2263,7 @@
   "rule": "check",
   "before": "same-code",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09): ChainSecurity's Version 2 (55d1a1fd, 'first round of fixes', page 5) holds changes to Dispatch.sol made between Version 1 and Version 2 for other reviews (OpenZeppelin #201, the Cantina candidate #204, Spearbit-121 #232 'pack data efficiently in delegateToModuleView', Certora I-02 #226), which ChainSecurity does not name as its fixes, so 55d1a1f does not count as reviewed for this file."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): ChainSecurity's version table (page 5) notes Version 2 as 'first round of fixes'. Between ae7795f7 and 55d1a1fd src/EVault/Dispatch.sol has code changes the report does not name as fixes: d13b8380 ('pack data efficiently in delegateToModuleView', #232 pack data efficiently in delegateToModul); 7be2f891 ('Remove unnecessary inheritance from Base contract', #226 CERTORA I-02 Remove unnecessary inherita), so 55d1a1fd does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/Dispatch.sol",
@@ -2197,7 +2293,7 @@
   "rule": "check",
   "before": "same-code",
   "after": "earlier version",
-  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and 0f2192ac src/EVault/Dispatch.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes); 5ca69be7 ('audit fixes', #126 Audit fixes); bf3c91b7 ('PR review fixes', #126 Audit fixes), so 0f2192ac does not count as reviewed for this file. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions. Between a44880b0 and fb2dd77a src/EVault/Dispatch.sol has code changes the report does not name as fixes: 0a85a5a1 ('review fixes', #126 Audit fixes); 5ca69be7 ('audit fixes', #126 Audit fixes); bf3c91b7 ('PR review fixes', #126 Audit fixes), so fb2dd77a does not count as reviewed for this file."
  },
  {
   "sourcePath": "lib/euler-vault-kit/src/EVault/Dispatch.sol",
@@ -2228,6 +2324,16 @@
   "before": "same-code",
   "after": "same code",
   "why": "Reviewed-commit rule (commit roles, owner rule 2026-11-30): the comparison shown used commit 4b102cd8, which this report does not state as reviewed (fix)."
+ },
+ {
+  "sourcePath": "src/Vault/implementation/ERC4626EVC.sol",
+  "contractIds": [
+   "euler-securitize-vault"
+  ],
+  "rule": "check",
+  "before": "same-code",
+  "after": "same code",
+  "why": "Review 2026-12-21: compared again at the reviewed commits of the report."
  },
  {
   "sourcePath": "src/Swaps/handlers/UniswapV2Handler.sol",
@@ -2307,6 +2413,6 @@
   "rule": "3",
   "before": "no-report",
   "after": "earlier version",
-  "why": "Added in review 2026-12-21: the repository scope ('Repository euler-earn Commit 642d87', page 4) covers src/EulerEarnFactory.sol. Rule 5 (fix-review commits, owner-approved 2026-12-09): Spearbit's summary (page 4) names 642d87...a1e6 as the reviewed commit and 617f3a...7f2a as the 'Fix commit'. Between them src/EulerEarnFactory.sol also changed in #108 ([fix-spearbit]Fix typos), #123 (Feat: check if Earn vault is deployed by factory), #127 (Feat: configurable smearing period), #133 (Optimization: change `smearingPeriod` type from uint256 to uint24), which the report does not name as fixes of its findings, so 617f3aa4 does not count as reviewed for this file."
+  "why": "Added in review 2026-12-21: the repository scope ('Repository euler-earn Commit 642d87', page 4) covers src/EulerEarnFactory.sol. Rule 5 (fix-review commits, owner-approved 2026-12-09) (C4): Spearbit's summary (page 4) lists 617f3a...7f2a as 'Fix commit'. Between 642d8796 and 617f3aa4 src/EulerEarnFactory.sol has code changes the report does not name as fixes: d688ce48 ('isValidDeployment()', #123 Feat: check if Earn vault is deployed by); 1130ed48 ('change from constant to storage var', #127 Feat: configurable smearing period); 146ec38d ('fix build', #133 Optimization: change `smearingPeriod` ty), so 617f3aa4 does not count as reviewed for this file."
  }
 ]

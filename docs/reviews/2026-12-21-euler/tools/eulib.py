@@ -165,19 +165,22 @@ def find_version(dep, repo, path, branch=None, pages=5):
     return None
 
 
+_REPOS = None
+
+
 def descent_verdict(repo, commit, rp, dep, pages=5):
-    """Rule 2: does the deployed version (in public history) descend from the reviewed commit?"""
-    c = find_version(dep, repo, rp, None, pages=pages)
-    if not c:
-        return "version-not-found", None, None
-    if descends(repo, commit, c):
-        return "descends", c, None
-    rv = fetch(repo, commit, rp)
-    for x in path_commits(repo, rp, c, pages=pages):
-        t = fetch(repo, x, rp)
-        if t is not None and rv is not None and fvlib.compare(rv, t)["state"] == "identical":
-            return "descends-equivalent", c, x
-    return "no-descent", c, None
+    """Rule 2 (K2) with the checkers' implementation (veersec docs/evidence/rules-2026-12-21/rules1221.descent): the
+    deployed version is any branch's commit holding the deployed code. Returns (verdict, version, equivalent)."""
+    global _REPOS
+    sys.path.insert(0, os.path.join(WEB, "docs/evidence/rules-2026-12-21"))
+    sys.path.insert(0, os.path.join(WEB, "docs/evidence/part2-2026-11-28"))
+    import rules1221, part2lib
+    if _REPOS is None:
+        _REPOS = part2lib.Repos()
+    v = rules1221.descent(_REPOS, repo, commit, rp, dep)
+    if v["verdict"] == "unavailable":
+        raise SystemExit(f"{repo} cannot be cloned for the descent check")
+    return v["verdict"], v.get("version"), v.get("equivalent")
 
 
 def load(name):

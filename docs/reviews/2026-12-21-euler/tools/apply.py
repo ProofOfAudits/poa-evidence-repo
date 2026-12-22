@@ -9,8 +9,9 @@ that a correction replaces are removed there (only protocolId "euler" entries).
 Run from this folder:  EV=<evidence repo> python3 apply.py <part2 export of main>
 """
 import copy, json, os, subprocess, sys
+import re
 from eulib import (EV, SUP, SUPP, SEARCH, fetch, cm, same, stmt, deployed, one_deployed, descent_verdict, descends, fvlib,
-                   load, save, qsha, quote_on_page, pages, role, range_commits, commit_prs, ghapi)
+                   load, save, qsha, quote_on_page, pages, role, range_commits, commit_prs, ghapi, compare_status, norm_ws)
 
 PID = "euler"
 DATE = "2026-12-21"
@@ -229,52 +230,116 @@ def oz():
             add_binding("fv-euler-oz-v5-0", sp, missing, name, c, "library-same-version",
                         f"OpenZeppelin's Contracts 5.0 Release Audit lists {name} in Scope Phase {ph} (page {page}) at commit {commit[:7]}. Added in review {DATE}.")
         set_compared(s50, sp, cids, OZ, commit, "contracts/" + rel, why, "R", "see export")
+    # Rule 6 on the transpiled upgradeable copy: the 5.1 audit lists AccessControlEnumerable.sol under its diff-only
+    # Phase 1, so its credit is withdrawn; the 5.0 audit lists the file in Phase 3 (page 7). The upgradeable copy stays
+    # inferred, as every other upgradeable copy credited from the 5.0 audit.
+    sp = "lib/openzeppelin-contracts-upgradeable/contracts/access/extensions/AccessControlEnumerableUpgradeable.sol"
+    cids = contracts_at(sp)
+    if cids:
+        withdraw(s51, sp, cids, f"{RULE[6]}: the OpenZeppelin Contracts 5.1 audit lists AccessControlEnumerable.sol under Phase 1, whose scope 'was limited to the "
+                 "changes introduced in some contracts that were previously audited' (page 5). The file falls back to the Contracts 5.0 audit, Scope Phase 3 (page 7).",
+                 6, "inferred", "OZ 5.0 phase binding")
+        old = next(b for b in doc(SUPP)["bindings"] if b["sourcePath"] == sp and b["reportId"] == "fv-euler-oz-v5-1")
+        add_binding("fv-euler-oz-v5-0", sp, cids, "AccessControlEnumerable.sol", cit(s50, 7, "AccessControlEnumerable.sol", "Scope"), "library-same-version",
+                    old["note"].replace("Contracts 5.1 Release Audit", "Contracts 5.0 Release Audit (Scope Phase 3, page 7)") + f" Added in review {DATE} (rule 6).")
+        ruling(s50, sp, cids, "weak", "OpenZeppelin's Contracts 5.0 Release Audit names the non-upgradeable AccessControlEnumerable.sol (Scope Phase 3, page 7); the deployed "
+               "AccessControlEnumerableUpgradeable.sol is the transpiled openzeppelin-contracts-upgradeable copy, which the audit does not name, so the credit is inferred.",
+               reason="inferred")
 
 
 # ============================================================================== reviewed commits, rule 5
 # Rule 5 exclusions: (document prefix, commit prefix, source path) -> why the final / fix-review commit does not count.
-R5_EXCLUDE = {
-    ("c90719f0", "55d1a1f", "lib/euler-vault-kit/src/EVault/modules/Vault.sol"):
-        "ChainSecurity's Version 2 (55d1a1fd, 'first round of fixes', page 5) holds changes to Vault.sol made between Version 1 and Version 2 to fix other "
-        "reviews' findings (yAudit #137, OpenZeppelin #201, the Cantina candidate #204, #211, #220 and Certora I-02 #226: maxDeposit/maxMint rework, skim order), "
-        "which ChainSecurity names neither as its fixes nor in its Changes in Version 2 (section 2.2.15)",
-    ("c90719f0", "55d1a1f", "lib/euler-vault-kit/src/EVault/Dispatch.sol"):
-        "ChainSecurity's Version 2 (55d1a1fd, 'first round of fixes', page 5) holds changes to Dispatch.sol made between Version 1 and Version 2 for other "
-        "reviews (OpenZeppelin #201, the Cantina candidate #204, Spearbit-121 #232 'pack data efficiently in delegateToModuleView', Certora I-02 #226), "
-        "which ChainSecurity does not name as its fixes",
-    ("c90719f0", "55d1a1f", "lib/euler-vault-kit/src/EVault/modules/BalanceForwarder.sol"):
-        "ChainSecurity's Version 2 (55d1a1fd, 'first round of fixes', page 5) holds changes to BalanceForwarder.sol made between Version 1 and Version 2 "
-        "outside ChainSecurity's findings (#170 'remove E_BalanceForwarderUnsupported error', the Cantina candidate #204, OpenZeppelin #201)",
-    ("d62a6db0", "617f3aa", "src/EulerEarn.sol"):
-        "Spearbit's summary (page 4) names 642d87...a1e6 as the reviewed commit and 617f3a...7f2a as the 'Fix commit'. Between them EulerEarn.sol also "
-        "changed in pull requests #127 (configurable smearing period) and #130 (skim()), which the report does not name as fixes of its findings",
+# Rule C4 (rule 5 per file, proposal 2026-12-21): later commits that a report labels as fix checks, with the label
+# (page and words of the report) and the earlier reviewed commits they follow. A version-log row whose note does not
+# say fixes is a reviewed version of its own and is not listed.
+FIXLATER = {
+    "c90719f0": {"55d1a1f": (["ae7795f"], "ChainSecurity's version table (page 5) notes Version 2 as 'first round of fixes'")},
+    "5b8c5c7a": {"e6e8799": (["a89b2a4"], "ChainSecurity's version table (page 5) notes Version 2 as 'After Intermediate Report'")},
+    "a5a7b24e": {"54c1af6": (["ec46a58"], "ChainSecurity's version table (page 5) notes Version 2 as 'Version with Fixes'")},
+    "7f89ca57": {"8e981ae": (["e3e496f"], "ChainSecurity's version table (page 5) notes Version 2 as 'Version with fixes'"),
+                 "12757bf": (["8e981ae"], "ChainSecurity's version table (page 5) notes Version 3 as 'Version with fixes'")},
+    "8f210b9e": {"92b946d": (["9578317"], "MixBytes' project log (page 8) notes 92b946d as 'Commit for the reaudit'")},
+    "101d8ec8": {"dfaf4e9": (["a438c1e"], "MixBytes' versions log (page 5) notes dfaf4e9 as 'Commit for the Re-audit'")},
+    "43308242": {"685ee26": (["a73c52b"], "Certora's Project Scope (page 4) lists 685ee26 as 'Latest Fix Commit'")},
+    "787c0d76": {"b95775f": (["12c0220"], "Pashov's summary (page 4) lists b95775f as 'Fixes review commit hash'")},
+    "70209b0c": {"06c0817": (["3d70bf2", "0467fb7"], "Pashov's summary (page 4) lists 06c0817 as 'Fixes review commit hash'")},
+    "d62a6db0": {"617f3aa": (["642d879"], "Spearbit's summary (page 4) lists 617f3a...7f2a as 'Fix commit'")},
+    "bd64303f": {"cb4b2b1": (["eb93dbb"], "Ackee's Revision 1.1 (page 10) is the fix review on cb4b2b1")},
+    "c8c3f2e2": {"fb2dd77": (["a44880b"], "Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions"),
+                 "0f2192a": (["a44880b"], "Omniscia's revisions after the audited commit a44880b are alleviation (fix) revisions")},
+    "a2951d73": {"eeb1847": (["c910932"], "Omniscia's revisions after the audited commit c910932 are alleviation (fix) revisions")},
+    "ab891c14": {"577d199": (["69626eb"], "Omniscia's revisions after the audited commit 69626eb are alleviation (fix) revisions"),
+                 "c943dcb": (["69626eb"], "Omniscia's revisions after the audited commit 69626eb are alleviation (fix) revisions")},
 }
+_TXT = {}
 
 
-# Rule 5, per file: a fix-review commit counts only when every pull request that changed the file after the initial reviewed
-# commit is one the report names as a fix (PR numbers from the report text).
-R5_FIX = {
-    ("d62a6db0", "617f3aa"): {"initial": "642d8796feb939b2c29e54ed253042d7d143a1e6",
-                              "prs": {94, 102, 105, 106, 107, 109, 110, 111, 112, 113, 114, 116, 117, 118, 119, 131, 132, 155},
-                              "label": "Spearbit's summary (page 4) names 642d87...a1e6 as the reviewed commit and 617f3a...7f2a as the 'Fix commit'"},
-}
+def doc_text(sha):
+    if sha not in _TXT:
+        p = pages(sha) or []
+        _TXT[sha] = " ".join(norm_ws(x) for x in p)
+    return _TXT[sha]
 
 
-def r5_ok(sha, commit, repo, path):
-    k = (sha[:8], commit[:7])
-    if k not in R5_FIX:
+def named_in_report(sha, c, prs, msg):
+    """How the report names a change: its commit, its pull request, or a finding id its message gives. None if not."""
+    t = doc_text(sha)
+    flat = t.replace(" ", "").lower()
+    if c[:7].lower() in flat:
+        return f"commit {c[:7]} is written in the report"
+    for n, title in prs:
+        if re.search(rf"(?i)(\bPR\s?#?|pull request\s?#?|pull/){n}\b", t):
+            return f"pull request #{n} is named in the report"
+    words = msg + " " + " ".join(x for _, x in prs)
+    up = flat.upper()
+    # Finding ids in each firm's format: M-01 / L-06 (Pashov), EVR-08M / EVC-01S (Omniscia), CS-EVK-002 (ChainSecurity),
+    # "Issue 2.4.6" (MixBytes section numbers). Letter-spaced report text is compared with spaces removed.
+    for fid in re.findall(r"\b(?:[A-Z]{1,5}-){1,2}\d{1,3}[A-Z]?\b", words):
+        if fid.upper() in up:
+            return f"finding {fid} of the report"
+    for sec, n in re.findall(r"(?i)issue\s+(\d+\.\d+)\.(\d+)", words):
+        # MixBytes numbers a finding by its section: "2.4 Low" then L-1, L-2, ... ("Issue 2.4.6" is L-6).
+        m = re.search(rf"(?<![\d.]){re.escape(sec)}\s+(Critical|High|Medium|Low)\b", t)
+        if m and re.search(rf"\b{m.group(1)[0]}-{int(n)}\b", t):
+            return f"finding {m.group(1)[0]}-{int(n)} (section {sec}.{n}) of the report"
+    return None
+
+
+def c4_ok(sha, later, repo, path):
+    """(ok, why): a fix-check commit `later` of the report counts for `path` when every normalized code change since the
+    nearest earlier reviewed commit holding the file is a change the report names (commit, pull request or finding)."""
+    spec = FIXLATER.get(sha[:8], {}).get(later[:7])
+    if not spec:
         return True, None
-    spec = R5_FIX[k]
+    firsts, label = spec
+    best = None
+    for f7 in firsts:
+        f = (ghapi(f"repos/{repo}/commits/{f7}") or {}).get("sha")
+        if not f or fetch(repo, f, path) is None or compare_status(repo, f, later) not in ("ahead", "identical"):
+            continue
+        best = f
+    if best is None:
+        return False, f"{label}; no earlier reviewed commit of the report holds {path}, so the fix check does not show a review of the file"
     bad = []
-    for c in range_commits(repo, spec["initial"], commit, path):
+    for c in range_commits(repo, best, later, path):
+        o = ghapi(f"repos/{repo}/commits/{c}")
+        if len(o.get("parents") or []) > 1:
+            continue
+        p = (o.get("parents") or [{}])[0].get("sha")
+        x, y = (fetch(repo, p, path) if p else None), fetch(repo, c, path)
+        if x is not None and y is not None and fvlib.compare(x, y)["state"] in ("identical", "imports-only"):
+            continue
         prs = commit_prs(repo, c)
-        if not prs or not any(n in spec["prs"] for n, _ in prs):
-            bad.append((c[:8], prs[0] if prs else None))
+        msg = (o.get("commit", {}).get("message") or "").split("\n")[0]
+        if not named_in_report(sha, c, prs, msg):
+            bad.append(f"{c[:8]} ('{msg[:60]}'" + (f", #{prs[0][0]} {prs[0][1][:40]}" if prs else "") + ")")
     if not bad:
         return True, None
-    names = sorted({f"#{p[0]} ({p[1]})" for _, p in bad if p})
-    return False, (f"{spec['label']}. Between them {path} also changed in " + (", ".join(names) if names else "commits outside pull requests")
-                   + ", which the report does not name as fixes of its findings")
+    return False, (f"{label}. Between {best[:8]} and {later[:8]} {path} has code changes the report does not name as fixes: "
+                   + "; ".join(bad[:6]) + ("; ..." if len(bad) > 6 else ""))
+
+
+C4_LOG = []
 
 
 def reviewed_commits(sha, sp):
@@ -283,8 +348,6 @@ def reviewed_commits(sha, sp):
     out = []
     for c in (e or {}).get("commits", []):
         if c.get("role") != "reviewed" or not c.get("full"):
-            continue
-        if (sha[:8], c["commit"], sp) in R5_EXCLUDE:
             continue
         out.append((c["full"], c.get("repos") or []))
     return out
@@ -317,14 +380,12 @@ def recheck(sha, sp, cids, repo, rp, why, rule, before, citation=None, file=None
             if not (isinstance(o, dict) and o.get("sha", "").startswith(c)):
                 continue
             c = o["sha"]
-        ok, why5 = r5_ok(sha, c, repo, rp)
+        ok, why5 = c4_ok(sha, c, repo, rp)
         if not ok:
-            why = f"{why} {RULE[5]}: {why5}, so {c[:8]} does not count as reviewed for this file."
+            why = f"{why} {RULE[5]} (C4): {why5}, so {c[:8]} does not count as reviewed for this file."
+            C4_LOG.append({"documentSha256": sha, "commit": c, "sourcePath": sp, "repo": repo, "repoPath": rp, "reason": why5})
             continue
         commits.append((c, r))
-    excl = [k for k in R5_EXCLUDE if k[0] == sha[:8] and k[2] == sp]
-    if excl:
-        why = f"{why} {RULE[5]}: {R5_EXCLUDE[excl[0]]}, so {excl[0][1]} does not count as reviewed for this file."
     rel = repo_rel(sp, repo)
     res = {}
     for h, (dep, cs) in deps_of(cids, sp).items():
@@ -439,6 +500,11 @@ NO_SCOPE = {
                 "named only in a finding's context",
 }
 # Rule 1: reviews whose scope is only a diff.
+DIFF_RANGES = {  # document -> {repository: (base, head)} from the report's 'Repository Commit' table (page 2 or 3)
+    "c31387b3": {"euler-xyz/evk-periphery": ("ad5325fe", "469d9cfe")},
+    "5f9be757": {"euler-xyz/ethereum-vault-connector": ("e66a518e", "883f048b"), "euler-xyz/evk-periphery": ("475b0514", "7c5b7249"),
+                 "euler-xyz/euler-earn": ("e42a2a45", "7e8a1396")},
+}
 DIFF_ONLY = {
     "c31387b3": (3, "The review was limited to the changes between the above commits",
                  "Enigma Dark's MigrationHelper review (PR #423) is a diff review: 'The review was limited to the changes between the above commits' (Scope, page 3), "
@@ -458,6 +524,14 @@ def fix_records():
         "fv-euler-yaudit-selector-access-control": "6c74e21ead5074df9125b1511d4613b92172bfc1",
         "fv-euler-pashov-securitize": "3d70bf28e13625d99bb3b90ab5b3d28ec2b7f264",
     }
+    drafts = {"1a80d7e4": "Spearbit's Price Oracle review", "44ccb014": "Cantina's EulerSwap review of March 2025",
+              "3d66ed06": "Cantina's EulerSwap Uniswap v4 hook review of April 2025"}
+    for r in doc(SUPP)["reports"]:
+        if r["sha256"][:8] in drafts:
+            assert "DRAFT" in " ".join((pages(r["sha256"]) or [])[:2]), r["id"]
+            if not r.get("draft"):
+                r["draft"] = True
+                LOG.append({"record": r["id"], "draft": True, "why": f"R2: {drafts[r['sha256'][:8]]} says DRAFT on its first pages"})
     for r in doc(SUPP)["reports"]:
         rc = r.get("reviewedCommit")
         if r["id"] in fixed:
@@ -469,32 +543,53 @@ def fix_records():
             LOG.append({"record": r["id"], "reviewedCommit": [rc, r.get("reviewedCommit")]})
 
 
+DONE = set()
+# S1: a report that lists its files and says that nothing else is in scope covers only the listed files, whatever a
+# general sentence about the repository says.
+EXPLICIT_LIST = {
+    "a5a7b24e": (5, "Any files not explicilty mentioned in the Scope are not part of this review.",
+                 ["src/EulerSwap.sol", "src/EulerSwapPeriphery.sol", "src/interfaces/IEulerSwap.sol", "src/interfaces/IEulerSwapPeriphery.sol",
+                  "src/interfaces/IUniswapV2Callee.sol"],
+                 "ChainSecurity's EulerSwap assessment lists the files it covers (Scope, page 5: src/EulerSwap.sol, src/EulerSwapPeriphery.sol and three "
+                 "interfaces) and states 'Any files not explicilty mentioned in the Scope are not part of this review.'"),
+}
+
+
 def rule3_and_1():
     for (sha, sp), e in sources_of_export().items():
         cids = sorted(e["cids"])
         p = sha[:8]
+        if p in EXPLICIT_LIST:
+            pg, q, files, why = EXPLICIT_LIST[p]
+            assert quote_on_page(sha, pg, q)
+            if not any(sp == f or sp.endswith("/" + f) for f in files):
+                withdraw(sha, sp, cids, f"{RULE[3]} (S1): {why} {os.path.basename(sp)} is not listed, so the report does not cover it; its general sentence about "
+                         "the repository does not widen the listed scope.", 3, "/".join(sorted(e["groups"])), "withdrawn")
+                DONE.add((sha, sp))
+                continue
         if p in DIFF_ONLY:
             pg, q, why = DIFF_ONLY[p]
             assert quote_on_page(sha, pg, q)
-            withdraw(sha, sp, cids, f"{RULE[1]}: {why}. A diff-only review does not credit the whole file.", 1, "/".join(sorted(e["groups"])), "withdrawn")
+            repo, rp = repo_of(e)
+            rng = DIFF_RANGES[p].get(repo)
+            base = (ghapi(f"repos/{repo}/commits/{rng[0]}") or {}).get("sha") if rng else None
+            head = (ghapi(f"repos/{repo}/commits/{rng[1]}") or {}).get("sha") if rng else None
+            if base and head and fetch(repo, base, rp) is None and fetch(repo, head, rp) is not None:
+                # S4: the diff creates the file, so it holds every line: a full review of the file at the head.
+                why2 = (f"S4 (proposal 2026-12-21): {why}. {rp} does not exist at the diff's base {base[:8]} and exists at its head {head[:8]}, "
+                        "so the diff contains the whole file and the review covers all of it.")
+                recheck(sha, sp, cids, repo, rp, why2, "S4", "/".join(sorted(e["groups"])), shown_cms=e["cm"])
+                DONE.add((sha, sp))
+            else:
+                withdraw(sha, sp, cids, f"{RULE[1]}: {why}. {rp} exists at the diff's base, so the review covered only its changes; "
+                         "a diff-only review does not credit the whole file.", 1, "/".join(sorted(e["groups"])), "withdrawn")
         elif e["basis"] in ("finding", "finding-target") and p in NO_SCOPE:
             withdraw(sha, sp, cids, f"{RULE[3]}: {NO_SCOPE[p]}, so the report does not put the file in scope.", 3, "/".join(sorted(e["groups"])), "withdrawn")
 
 
 def searches():
-    """Audit-search entries for the files that end with no credited report."""
-    allshas = {r["sha256"] for r in doc(SUPP)["reports"]}
-    add_search("src/Swaps/MigrationHelper.sol", contracts_at("src/Swaps/MigrationHelper.sol"),
-               "MigrationHelper.sol: the only report that names it is Enigma Dark's MigrationHelper review (July 2026, PR #423), whose Scope (page 3) says "
-               "'The review was limited to the changes between the above commits' (evk-periphery diff ad5325fe...469d9cfe). A diff-only review does not credit the "
-               "whole file (rule 1, owner-approved 2026-12-09), also when the diff adds the file. The deployed file is identical to the file at 469d9cfe. "
-               f"Searched {DATE}: the held Euler reports ({len(allshas)}) and the audit index of docs.euler.finance/security/audits; no full-scope review names the file.",
-               allshas)
-    add_search("src/GovernorFactory/GovernorAccessControlEmergencyFactoryV2.sol", contracts_at("src/GovernorFactory/GovernorAccessControlEmergencyFactoryV2.sol"),
-               "GovernorAccessControlEmergencyFactoryV2.sol: the only report that names it is Enigma Dark's review of EVC #209, EVK Periphery #445 and Euler Earn #46 "
-               "(October 2026), whose Scope (page 3) says 'The review was limited to the changes between the above commits' (evk-periphery diff 475b0514...7c5b7249). "
-               "A diff-only review does not credit the whole file (rule 1, owner-approved 2026-12-09), also when the diff adds the file. The deployed file is "
-               f"identical to the file at 7c5b7249. Searched {DATE}: the held Euler reports ({len(allshas)}) and docs.euler.finance/security/audits.", allshas)
+    """No audit-search entry is needed: the files a diff-only review created are credited under S4."""
+    return
 
 
 RECITE_REPO = {"6b6f9a64": "euler-xyz/ethereum-vault-connector", "5e969ea3": "euler-xyz/euler-vault-kit", "1a80d7e4": "euler-xyz/euler-price-oracle",
@@ -547,7 +642,7 @@ def sweep():
     """Every included Euler source with a code comparison (repository and path known), except the OpenZeppelin release
     audits (oz()): compare again at the reviewed commits of its report (commit roles, rule-5 exclusions, rule 2)."""
     for (sha, sp), e in sources_of_export().items():
-        if sha[:8] in (OZ50, OZ51, OZ53) or sha[:8] in DIFF_ONLY or (sha[:8] in NO_SCOPE and e["basis"] in ("finding", "finding-target")):
+        if (sha, sp) in DONE or sha[:8] in (OZ50, OZ51, OZ53) or sha[:8] in DIFF_ONLY or (sha[:8] in NO_SCOPE and e["basis"] in ("finding", "finding-target")):
             continue
         repo, rp = repo_of(e)
         if not repo:
@@ -556,7 +651,7 @@ def sweep():
             continue  # flattened file (compared by the node contract's declaration in Part 2): left as it is
         shown = [m.get("reviewedCommit") for m in e["cm"] if m.get("reviewedCommit")]
         bad = [c for c in shown if (role(sha, c) or {}).get("role") != "reviewed"]
-        r5 = any(k[0] == sha[:8] and k[2] == sp for k in R5_EXCLUDE) or any(k[0] == sha[:8] and any(c.startswith(k[1]) for c in shown) for k in R5_FIX)
+        r5 = any(c[:7] in FIXLATER.get(sha[:8], {}) for c in shown)
         if not bad and not r5 and e["cm"] and all(same(m) for m in e["cm"]) and recite_of(sha, e["basis"])[0] is None:
             continue  # same code at a commit the report states as reviewed: unchanged
         why = (f"{RULE['R']}: the comparison shown used commit {bad[0][:8]}, which this report does not state as reviewed "
@@ -577,6 +672,51 @@ if __name__ == "__main__":
     repo_scope_misses()
     searches()
     flush()
+    # Checker data (rules C3 and C4) for veersec docs/evidence/rules-2026-12-21/commit-scope.v1.json.
+    s50 = fullsha(OZ50)
+    PHASE_FILES = {
+        "99a4cfc": (6, ["ERC20.sol", "IERC20.sol", "ERC20Burnable.sol", "ERC20Capped.sol", "ERC20FlashMint.sol", "ERC20Pausable.sol", "ERC20Permit.sol", "ERC20Votes.sol",
+                        "ERC20Wrapper.sol", "ERC4626.sol", "IERC20Metadata.sol", "IERC20Permit.sol", "SafeERC20.sol", "ERC1155.sol", "IERC1155.sol", "IERC1155Receiver.sol",
+                        "ERC1155Burnable.sol", "ERC1155Pausable.sol", "ERC1155Supply.sol", "ERC1155URIStorage.sol", "IERC1155MetadataURI.sol", "ERC1155Holder.sol",
+                        "ERC1155Receiver.sol", "StorageSlot.sol", "Checkpoints.sol"]),
+        "8fff875": (7, ["draft-IERC1822.sol", "IERC1967.sol", "BeaconProxy.sol", "IBeacon.sol", "UpgradeableBeacon.sol", "ERC1967Proxy.sol", "ERC1967Utils.sol", "Proxy.sol",
+                        "ProxyAdmin.sol", "TransparentUpgradeableProxy.sol", "UUPSUpgradeable.sol", "ERC2771Context.sol", "ERC2771Forwarder.sol", "VestingWallet.sol",
+                        "Address.sol", "Context.sol", "EIP712.sol", "Strings.sol"]),
+        "b027c35": (7, ["AccessControl.sol", "AccessControlDefaultAdminRules.sol", "AccessControlEnumerable.sol", "Ownable.sol", "Ownable2Step.sol", "Clones.sol",
+                        "Pausable.sol", "ERC2981.sol", "ERC721.sol", "IERC721.sol", "IERC721Receiver.sol", "ERC721Burnable.sol", "ERC721Consecutive.sol",
+                        "ERC721Enumerable.sol", "ERC721Pausable.sol", "ERC721Royalty.sol", "ERC721URIStorage.sol", "ERC721Votes.sol", "ERC721Wrapper.sol",
+                        "IERC721Enumerable.sol", "IERC721Metadata.sol", "ERC721Holder.sol", "MessageHashUtils.sol"]),
+        "b5a3e69": (8, ["AccessManaged.sol", "AccessManager.sol", "IAccessManager.sol", "IAccessManaged.sol", "IAuthority.sol", "Time.sol"]),
+        "adbb8c9": (9, ["Initializable.sol", "ReentrancyGuard.sol", "GovernorCountingSimple.sol", "GovernorSettings.sol", "GovernorStorage.sol",
+                        "GovernorTimelockAccess.sol", "GovernorTimelockControl.sol", "Governor.sol", "TimelockController.sol", "Votes.sol", "MerkleProof.sol",
+                        "DoubleEndedQueue.sol"]),
+    }
+    entries = [{"documentSha256": s50, "commit": c, "rule": "C3", "page": pg, "only": files,
+                "reason": f"the OpenZeppelin Contracts 5.0 Release Audit reviewed only these files in full at {c} (Scope, page {pg}); a file of another phase, "
+                          "or one listed under 'only the changes between versions 5.0 and 4.9 were in scope', was not reviewed in full at this commit"}
+               for c, (pg, files) in PHASE_FILES.items()]
+    sel = fullsha("f4b7d4d6")
+    entries += [
+        {"documentSha256": sel, "commit": "6c74e21", "rule": "C3", "page": 3, "only": ["SelectorAccessControl.sol", "GovernorAccessControl.sol", "BaseHookTarget.sol",
+         "HookTargetAccessControl.sol", "CustomLiquidatorBase.sol", "SBLiquidator.sol"],
+         "reason": "yAudit limited the review to 6c74e21 'for the Custom Liquidators and Selector Access Control features' (page 3), with the files of page 4"},
+        {"documentSha256": sel, "commit": "ce7b05b", "rule": "C3", "page": 3, "only": ["FactoryGovernor.sol"],
+         "reason": "yAudit limited the review to ce7b05b 'for the updated FactoryGovernor.sol contract' (page 3)"},
+        {"documentSha256": sel, "commit": "4a4fdfd", "rule": "C3", "page": 3, "only": ["GovernorAccessControl.sol"],
+         "reason": "yAudit reviewed 4a4fdfd for the refactoring of GovernorAccessControl.sol (page 3)"},
+    ]
+    seen = set()
+    for x in C4_LOG:
+        k = (x["documentSha256"], x["commit"][:7], x["sourcePath"])
+        if k in seen:
+            continue
+        seen.add(k)
+        entries.append({"documentSha256": x["documentSha256"], "commit": x["commit"][:7], "rule": "C4", "except": [x["sourcePath"]], "reason": x["reason"]})
+    web = os.environ.get("WEB", "/projects/sandbox/veersec")
+    with open(os.path.join(web, "docs/evidence/rules-2026-12-21/commit-scope.v1.json"), "w") as fh:
+        json.dump({"schemaVersion": "poa-commit-scope-v1", "generatedBy": "poa-evidence-repo docs/reviews/2026-12-21-euler/tools/apply.py",
+                   "protocols": ["euler"], "entries": entries}, fh, indent=1)
+        fh.write("\n")
     json.dump(LOG, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../changes.json"), "w"), indent=1)
     for l in LOG:
         if "record" in l:
