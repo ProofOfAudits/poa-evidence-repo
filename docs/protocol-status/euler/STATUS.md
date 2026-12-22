@@ -35,7 +35,10 @@ Ethereum mainnet block 26,392,435. Draft, work in progress.
 
 ## Open
 
-- Part 1, build: add the 108 classes to the catalog (catalog-sources/euler.json instance classes with static member
+- Part 1, build (in progress): `completeness/gen_config.py` adds 74 entries (455 contracts of Euler code, rule D1) to
+  `scripts/catalog-sources/euler.json`; 49 third-party and 152 unverified contracts go to notIncluded (D2). Prepare and
+  compile pass; the two-provider capture is running. Oracle and hook reports to bind: `completeness/new-reports.json`.
+- (was) add the 108 classes to the catalog (catalog-sources/euler.json instance classes with static member
   lists, prepare, compile, two-provider capture, build) and bind the euler-price-oracle reports to the adapter files.
   Decision needed: third-party adapters and hooks (not Euler code) in the build, or listed in notIncluded.
 - Part 3: missed-report check against docs.euler.finance/security/audits.
