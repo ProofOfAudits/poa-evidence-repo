@@ -33,14 +33,19 @@ Ethereum mainnet block 26,392,435. Draft, work in progress.
 - Address book (euler-interfaces addresses/1 at 0ea27dc, unchanged up to the pinned block) and Euler's deployed-code
   report (euler-interfaces verify/1.md, 23 contracts in scope): every listed address is in the build.
 
+- Part 1, build: `completeness/gen_config.py` adds 74 entries to `scripts/catalog-sources/euler.json` (154 contracts and
+  54 enumerations in total). Build euler-ddbd443b: 1,838 functions (1,234 before, 604 added in 74 contracts of Euler
+  code, rule D1). Included: the 455 Euler-owned contracts of the 656 (euler-price-oracle adapters, Euler hook targets,
+  IRMs). Left out (D2, in notIncluded): 49 third-party contracts (other projects' oracles and hooks configured per
+  vault) and 152 contracts without verified source and without a verified same-code twin. `npm run check` and
+  `verify` pass. The 1,234 earlier functions keep their status; the other 171 protocols are byte-identical.
+- Part 2 for the new functions (docs/reviews/2026-12-21-euler, "Part 2"): same code 285, earlier version 238, code not
+  confirmed 7, no report 74 (each with an audit-search entry). Euler in total: same code 509, earlier version 899,
+  code not confirmed 94, no report 336. The four status checkers pass with FAIL 0.
+- Part 3: the reports of the euler-price-oracle and evk-periphery audits/ folders checked against the held reports (`completeness/new-reports.json`); 3 added, 6 cover no file in the build.
+
 ## Open
 
-- Part 1, build (in progress): `completeness/gen_config.py` adds 74 entries (455 contracts of Euler code, rule D1) to
-  `scripts/catalog-sources/euler.json`; 49 third-party and 152 unverified contracts go to notIncluded (D2). Prepare and
-  compile pass; the two-provider capture is running. Oracle and hook reports to bind: `completeness/new-reports.json`.
-- (was) add the 108 classes to the catalog (catalog-sources/euler.json instance classes with static member
-  lists, prepare, compile, two-provider capture, build) and bind the euler-price-oracle reports to the adapter files.
-  Decision needed: third-party adapters and hooks (not Euler code) in the build, or listed in notIncluded.
-- Part 3: missed-report check against docs.euler.finance/security/audits.
-- Independent review.
-- Owner points in docs/reviews/2026-12-21-euler/README.md.
+- Independent review (CONTRIBUTING: second review before merge).
+- Owner points 1 to 6 in docs/reviews/2026-12-21-euler/README.md (new: RedStone's own audits; the OpenZeppelin
+  upgradeable contracts inside two flattened hook files, 14 functions, likely a false negative).

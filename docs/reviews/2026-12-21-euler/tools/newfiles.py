@@ -236,7 +236,7 @@ def flat_recheck(A, t, sha, sp, cid, node, repo, rp, citation, why):
 
 # ------------------------------------------------------------------------------------------------ no report
 SEARCHED = ("Searched 2026-12-22: the held Euler reports (60), the audits/ folders of euler-xyz/euler-price-oracle (12 reports) and "
-            "euler-xyz/evk-periphery (25 reports), docs.euler.finance/security/audits, and GitHub code search of the euler-xyz organization for the file and contract name.")
+            "euler-xyz/evk-periphery (25 reports), and GitHub code search of the euler-xyz organization for the file and contract name.")
 NO_REPORT = {
     "src/adapter/chainlink/ChainlinkInfrequentOracle.sol": "ChainlinkInfrequentOracle.sol: no report lists it. BailSec's Euler Auxiliary audit names it only as the base of the in-scope ChainlinkInfrequentOracleXStocks ('an extension which is added towards the ChainlinkInfrequentOracle contract', page 5), which is not a scope statement (S1).",
     "src/adapter/ondo/OndoOracle.sol": "OndoOracle.sol: no report names it.",
@@ -256,8 +256,42 @@ def search(A, sp, cids, summary):
     A.doc(A.SEARCH)["searches"][-1].update({"contractIds": sorted(cids), "matchPaths": True})
 
 
+EVCUTIL = "lib/ethereum-vault-connector/src/utils/EVCUtil.sol"
+CS_EVC = "69ca4747"  # ChainSecurity's EVC report, a catalog report bound by the catalog's reportBindingPath
+
+
+def evc_tables(A):
+    """Scope entries for src/utils/EVCUtil.sol of the EVC repository, taken from the full reviews that already cover the
+    non-flattened copy (same citation, file and basis). Diff-only reviews (rule S4) are left out."""
+    out = []
+    for b in A.doc(A.SUPP)["bindings"]:
+        sha = b["citation"]["documentSha256"]
+        if b.get("protocolId") != "euler" or b["sourcePath"] != EVCUTIL or b.get("basis") not in ("scope-list", "scope-folder") or sha[:8] in A.DIFF_ONLY:
+            continue
+        out.append(dict(doc=sha[:8], rid=b["reportId"], repo=EVC, files={"src/utils/EVCUtil.sol": b["file"]}, basis=b["basis"], citation=b["citation"],
+                        why=f"The report covers src/utils/EVCUtil.sol of ethereum-vault-connector (page {b['citation']['page']}: '{b['citation']['quote']}'), "
+                            "as for the non-flattened EVCUtil.sol of the other contracts"))
+    return out
+
+
+def evcutil_catalog_report(A):
+    """New contracts' EVCUtil.sol copies that ChainSecurity's EVC catalog report covers: compare them at its reviewed commits."""
+    sha = next(r["sha256"] for f in A.EXPORT["functions"] for s in f["sources"] for r in [s["report"]] if r["sha256"].startswith(CS_EVC))
+    rows = {}
+    for f in A.EXPORT["functions"]:
+        if f["protocolId"] == "euler" and f["contractId"].startswith("euler-x-") and f["sourcePath"].endswith("src/utils/EVCUtil.sol") \
+                and not part2lib.flattened(f["sourcePath"]) and any(s["report"]["sha256"] == sha and not s.get("codeMatch") for s in f["sources"]):
+            rows.setdefault(f["sourcePath"], set()).add(f["contractId"])
+    for sp, cids in sorted(rows.items()):
+        A.recheck(sha, sp, sorted(cids), EVC, "src/utils/EVCUtil.sol",
+                  f"Added in review 2026-12-21 (part 2, {DATE}): ChainSecurity's EVC report covers src/utils/EVCUtil.sol (catalog binding); compared at its reviewed commits.",
+                  "S1", "not-compared", rel_override="src/utils/EVCUtil.sol")
+
+
 def run(A):
     add_records(A)
+    evcutil_catalog_report(A)
+    evc = evc_tables(A)
     rows = {}
     for f in A.EXPORT["functions"]:
         if f["protocolId"] == "euler" and f["contractId"].startswith("euler-x-") and f["group"] == "no-report":
@@ -268,15 +302,15 @@ def run(A):
         if part2lib.flattened(sp):
             for node, ncs in sorted(nodes.items()):
                 for cid in sorted(ncs):
-                    for rp_repo in (EPO, PER):
+                    for rp_repo in (EPO, PER, EVC):
                         hits = []
-                        for t in TABLES:
+                        for t in TABLES + evc:
                             if t["repo"] != rp_repo or "files" not in t:
                                 continue
                             for rp, q in t["files"].items():
                                 if os.path.basename(rp) == f"{node}.sol":
                                     sha = A.fullsha(t["doc"])
-                                    hits.append((t, sha, rp, A.cit(sha, (t.get("pages") or {}).get(rp, t.get("page")), q, t["section"])))
+                                    hits.append((t, sha, rp, t.get("citation") or A.cit(sha, (t.get("pages") or {}).get(rp, t.get("page")), q, t["section"])))
                         for t, sha, rp, c in hits:
                             st = flat_recheck(A, t, sha, sp, cid, node, rp_repo, rp, c, t["why"])
                             if st is None:

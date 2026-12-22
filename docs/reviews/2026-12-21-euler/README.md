@@ -67,6 +67,53 @@ function virtual for testing", 2024-06-14) added `virtual` to `checkVaultStatusI
 change. For EVK, the fix review's base equals ChainSecurity's Version 2 file by file, but Version 2 does not count for
 those files under C4. So C5 changes no Euler status (the numbers are in the rule set's "Why these changes").
 
+## Part 2 (2026-12-22): the Euler-owned contracts added to the build
+
+Build euler-ddbd443b adds 74 contracts with 604 functions: the euler-price-oracle adapters behind the EulerRouters,
+Euler hook targets and IRMs (rule D1; `docs/protocol-status/euler/completeness/`). The 1,234 functions of the earlier
+build keep their status (site export compared row by row), and the other 171 protocols are byte-identical.
+
+| | functions | same code | earlier version | code not confirmed | no report |
+|---|---|---|---|---|---|
+| euler, build b700c1cf (Part 1 above) | 1234 | 224 | 661 | 87 | 262 |
+| new functions | 604 | 285 | 238 | 7 | 74 |
+| euler, build ddbd443b | 1838 | 509 | 899 | 94 | 336 |
+
+Every new function is in `new-functions.csv`. The four checkers pass with FAIL 0 on the new build: same code 509,
+code changed 899, not confirmed 94, no report 336 (`status-checks.json`, `build-ddbd443b-2026-12-22`).
+
+Reports (`tools/newfiles.py`, called from `apply.py`):
+
+- Scope lists (S1): OpenZeppelin, Omniscia and yAudit (EVC, EVK and Price Oracle) list the core oracle files. Three
+  new report records list the later adapters, each with its own reviewed commit (C2 overrides in `build_commit_roles.py`):
+  yAudit Price Oracles (LidoFundamentalOracle, FixedRateOracle, RateProviderOracle at 8c4aeedd), yAudit PendleOracle
+  (1582bb4c) and Electisec PR#78 and PR#79 (PendleUniversalOracle at 82011641). yAudit's Selector Access Control review
+  lists BaseHookTarget, HookTargetAccessControl and SelectorAccessControl at 6c74e21 (C3).
+- Folder and repository scopes: ChainSecurity's "All files in the ./src/ folder" (versions a89b2a4 and e6e8799, C4) and
+  Spearbit's "Repository euler-price-oracle Commit eeb184" (S2, draft).
+- Renamed file: BailSec lists ChainlinkInfrequentOracleXStocks.sol at 6055a513. git renamed it twice
+  (de566fd1, then 78a9d56e) to the deployed ChainlinkInfrequentXStocksOracle.sol. It is shown as earlier version, with
+  descent from 6055a513.
+- Flattened sources (HookTargetAccessControl_flat.sol, HookTargetAccessControlKeyring.sol, RateProviderOracle.sol):
+  each node contract is bound on its own (`contracts`) and compared by its contract body.
+- Not linked: Enigma Dark's PendleUniversalOracle review is a diff of a file that existed at its base (S4); the deployed
+  file is the same code as Electisec's reviewed commit. Five new evk-periphery reports cover no file in the
+  build: Electisec ERC20Synth, Cantina Crosschain Fee Flow, yAudit HookTargetFirewall, CD Security
+  HookTargetMarketStatus and MixBytes HookTargetStakeDelegator. Electisec's CurveEMAOracle (PR#79) is not in the build
+  either.
+
+No report found yet (74 functions; each has an audit-search entry that says what was searched):
+ChainlinkInfrequentOracle (20), HookTargetAccessControlKeyring (15), IRMFixedCyclicalBinaryMonthly (9), OndoOracle (4),
+IdleTranchesOracle (4), the Idle-Fasanara HookTarget (3), RedStone's vendored evm-connector (5, third-party library code
+that every price-oracle report leaves out), and 14 functions of the OpenZeppelin upgradeable AccessControl contracts
+inside the two flattened hook files (see open point 6).
+
+Checker changes found by the new files (veersec `docs/evidence`, each with a unit test): "./src/" is the folder src/;
+C3 counts a flattened node contract by its reviewed file; descent compares a flattened file by its node contract and
+searches the deployed name after a rename; a file that declares the contract the quote names is named (S1); a rename
+identity follows a chain of renames. `rules1221.descent` caches per file version, so the code-changed check takes 6.5
+minutes instead of 19.
+
 ## Open points for the owner
 
 1. C4 on ChainSecurity version rows noted "fixes". If such a row counts as a full re-review, Vault.sol (20) and
@@ -77,6 +124,11 @@ those files under C4. So C5 changes no Euler status (the numbers are in the rule
 3. S2: a summary "Repository X Commit Y" counts as a repository scope. Confirm that this is a scope section under rule 3.
 4. The other protocols: the C3 check found 38 OpenZeppelin 5.0 credits at another phase's commit and 14 on diff-only
    files in other protocols. They are not changed here (P4 needs the owner's approval of the rerun).
+5. RedStone's vendored evm-connector files (5 functions) show "No report found yet". RedStone's own audits were not
+   searched: should third-party library code inside an Euler contract be searched like the OpenZeppelin libraries?
+6. The two flattened hook files hold OpenZeppelin AccessControlUpgradeable and AccessControlEnumerableUpgradeable
+   (14 functions). The non-flattened copies of the same files get OpenZeppelin's library credit (inferred). The
+   flattened copies have no library binding yet, so they show "No report found yet". This is likely a false negative.
 
 ## Reproduce
 
