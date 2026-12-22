@@ -7,9 +7,9 @@ Ethereum mainnet block 26,392,435. Draft, work in progress.
 1. Completeness: every contract the included Euler code calls at the pinned block (oracle adapters behind the
    EulerRouters, hook targets, IRMs outside the factory classes, vault oracles that are not routers), checked against
    the address book (euler-interfaces addresses/1) and Euler's own deployed-code reports (euler-interfaces verify/1.md).
-2. The owner-approved rules of 2026-12-09 (rule 1 diff-only reviews, rule 2 descent, rule 3 scope section only,
+2. The consolidated rules of 2026-12-21 (veersec docs/evidence/rules-2026-12-21; they restate the owner-approved rules of 2026-12-09 (rule 1 diff-only reviews, rule 2 descent, rule 3 scope section only,
    rule 4 direct imports, rule 5 fix-review commits, rule 6 library diff audits) applied to the existing Euler
-   bindings, which date from 2026-11-21 and were not yet reviewed under them.
+   bindings, which date from 2026-11-21 and were not yet reviewed under them).
 3. Reports on docs.euler.finance/security/audits and /security/earn-audits checked against the held reports.
 
 ## Done
@@ -39,13 +39,14 @@ Ethereum mainnet block 26,392,435. Draft, work in progress.
   IRMs). Left out (D2, in notIncluded): 49 third-party contracts (other projects' oracles and hooks configured per
   vault) and 152 contracts without verified source and without a verified same-code twin. `npm run check` and
   `verify` pass. The 1,234 earlier functions keep their status; the other 171 protocols are byte-identical.
-- Part 2 for the new functions (docs/reviews/2026-12-21-euler, "Part 2"): same code 285, earlier version 238, code not
-  confirmed 7, no report 74 (each with an audit-search entry). Euler in total: same code 509, earlier version 899,
-  code not confirmed 94, no report 336. The four status checkers pass with FAIL 0.
-- Part 3: the reports of the euler-price-oracle and evk-periphery audits/ folders checked against the held reports (`completeness/new-reports.json`); 3 added, 6 cover no file in the build.
+- Statuses for the new functions (docs/reviews/2026-12-21-euler, section "Part 2"): same code 285, earlier version
+  238, code not confirmed 21, no report 60 (each with an audit-search entry). Euler in total: same code 509, earlier
+  version 899, code not confirmed 108, no report 322. The four status checkers pass with FAIL 0.
+- Part 3: the reports of the euler-price-oracle and evk-periphery audits/ folders checked against the held reports (`completeness/new-reports.json`): 3 added; 5 cover no file in the build;
+  Enigma Dark's PendleUniversalOracle review is a diff of a file that existed at its base (S4), so it is not linked.
 
 ## Open
 
-- Independent review (CONTRIBUTING: second review before merge).
-- Owner points 1 to 6 in docs/reviews/2026-12-21-euler/README.md (new: RedStone's own audits; the OpenZeppelin
-  upgradeable contracts inside two flattened hook files, 14 functions, likely a false negative).
+- Second review (2026-12-22): its blocking and should-fix findings are fixed (review README, "Part 2"); approval of the
+  fixed version is open.
+- Owner points 1 to 5 in docs/reviews/2026-12-21-euler/README.md (new: RedStone's own audits for its vendored files).

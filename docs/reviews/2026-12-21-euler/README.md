@@ -76,11 +76,11 @@ build keep their status (site export compared row by row), and the other 171 pro
 | | functions | same code | earlier version | code not confirmed | no report |
 |---|---|---|---|---|---|
 | euler, build b700c1cf (Part 1 above) | 1234 | 224 | 661 | 87 | 262 |
-| new functions | 604 | 285 | 238 | 7 | 74 |
-| euler, build ddbd443b | 1838 | 509 | 899 | 94 | 336 |
+| new functions | 604 | 285 | 238 | 21 | 60 |
+| euler, build ddbd443b | 1838 | 509 | 899 | 108 | 322 |
 
 Every new function is in `new-functions.csv`. The four checkers pass with FAIL 0 on the new build: same code 509,
-code changed 899, not confirmed 94, no report 336 (`status-checks.json`, `build-ddbd443b-2026-12-22`).
+code changed 899, not confirmed 108, no report 322 (`status-checks.json`, `build-ddbd443b-2026-12-22`).
 
 Reports (`tools/newfiles.py`, called from `apply.py`):
 
@@ -91,27 +91,32 @@ Reports (`tools/newfiles.py`, called from `apply.py`):
   lists BaseHookTarget, HookTargetAccessControl and SelectorAccessControl at 6c74e21 (C3).
 - Folder and repository scopes: ChainSecurity's "All files in the ./src/ folder" (versions a89b2a4 and e6e8799, C4) and
   Spearbit's "Repository euler-price-oracle Commit eeb184" (S2, draft).
-- Renamed file: BailSec lists ChainlinkInfrequentOracleXStocks.sol at 6055a513. git renamed it twice
-  (de566fd1, then 78a9d56e) to the deployed ChainlinkInfrequentXStocksOracle.sol. It is shown as earlier version, with
-  descent from 6055a513.
+- Renamed file: BailSec lists ChainlinkInfrequentOracleXStocks.sol at 6055a513, where the file is
+  ChainlinkInfrequentOraclXStocks.sol and declares that contract. git renamed it twice (de566fd1, then 78a9d56e) to the
+  deployed ChainlinkInfrequentXStocksOracle.sol. It is shown as earlier version, with descent from 6055a513.
 - Flattened sources (HookTargetAccessControl_flat.sol, HookTargetAccessControlKeyring.sol, RateProviderOracle.sol):
-  each node contract is bound on its own (`contracts`) and compared by its contract body.
+  each node contract is bound on its own (`contracts`) and compared by its contract body, at the reviewed commits that
+  C3 and C4 allow. The OpenZeppelin AccessControlUpgradeable and AccessControlEnumerableUpgradeable contracts inside
+  the two flattened hook files have the same code as the non-flattened copies in this build and get the same library
+  credit (inferred, 14 functions).
 - Not linked: Enigma Dark's PendleUniversalOracle review is a diff of a file that existed at its base (S4); the deployed
   file is the same code as Electisec's reviewed commit. Five new evk-periphery reports cover no file in the
   build: Electisec ERC20Synth, Cantina Crosschain Fee Flow, yAudit HookTargetFirewall, CD Security
   HookTargetMarketStatus and MixBytes HookTargetStakeDelegator. Electisec's CurveEMAOracle (PR#79) is not in the build
   either.
 
-No report found yet (74 functions; each has an audit-search entry that says what was searched):
+No report found yet (60 functions; each has an audit-search entry that says what was searched):
 ChainlinkInfrequentOracle (20), HookTargetAccessControlKeyring (15), IRMFixedCyclicalBinaryMonthly (9), OndoOracle (4),
-IdleTranchesOracle (4), the Idle-Fasanara HookTarget (3), RedStone's vendored evm-connector (5, third-party library code
-that every price-oracle report leaves out), and 14 functions of the OpenZeppelin upgradeable AccessControl contracts
-inside the two flattened hook files (see open point 6).
+IdleTranchesOracle (4), the Idle-Fasanara HookTarget (3), and RedStone's vendored evm-connector (5, third-party library
+code that every price-oracle report leaves out; see open point 5).
 
-Checker changes found by the new files (veersec `docs/evidence`, each with a unit test): "./src/" is the folder src/;
-C3 counts a flattened node contract by its reviewed file; descent compares a flattened file by its node contract and
-searches the deployed name after a rename; a file that declares the contract the quote names is named (S1); a rename
-identity follows a chain of renames. `rules1221.descent` caches per file version, so the code-changed check takes 6.5
+Checker changes found by the new files (veersec `docs/evidence`, with unit tests): "./src/" is the folder src/ at the
+repository root (it does not hold lib/dep/src/); C3 counts a flattened node contract by its reviewed file, and a C4
+exception also matches the same repository file deployed flattened or under another prefix; descent compares a
+flattened file by its node contract and searches the deployed name after a rename; a file that declares the contract
+the quote names is named (S1) when no file of that name is in the reviewed tree; a rename identity follows a chain of
+renames. The second review (2026-12-22) found the unanchored "./src/" match and the missing C3/C4 filter for flattened
+files; both are fixed, and Electisec's two per-PR commits have C3 entries. `rules1221.descent` caches per file version, so the code-changed check takes 6.5
 minutes instead of 19.
 
 ## Open points for the owner
@@ -126,9 +131,8 @@ minutes instead of 19.
    files in other protocols. They are not changed here (P4 needs the owner's approval of the rerun).
 5. RedStone's vendored evm-connector files (5 functions) show "No report found yet". RedStone's own audits were not
    searched: should third-party library code inside an Euler contract be searched like the OpenZeppelin libraries?
-6. The two flattened hook files hold OpenZeppelin AccessControlUpgradeable and AccessControlEnumerableUpgradeable
-   (14 functions). The non-flattened copies of the same files get OpenZeppelin's library credit (inferred). The
-   flattened copies have no library binding yet, so they show "No report found yet". This is likely a false negative.
+6. (resolved 2026-12-22) The OpenZeppelin upgradeable contracts inside the two flattened hook files now get the
+   library credit of their non-flattened copies (14 functions, inferred).
 
 ## Reproduce
 

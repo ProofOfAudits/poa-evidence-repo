@@ -714,6 +714,13 @@ if __name__ == "__main__":
                 "reason": f"the OpenZeppelin Contracts 5.0 Release Audit reviewed only these files in full at {c} (Scope, page {pg}); a file of another phase, "
                           "or one listed under 'only the changes between versions 5.0 and 4.9 were in scope', was not reviewed in full at this commit"}
                for c, (pg, files) in PHASE_FILES.items()]
+    el = fullsha("9157a5f9")
+    entries += [
+        {"documentSha256": el, "commit": "8201164", "rule": "C3", "page": 2, "only": ["PendleUniversalOracle.sol"],
+         "reason": "Electisec reviewed 82011641 for PR#78, which adds PendleUniversalOracle (page 2)"},
+        {"documentSha256": el, "commit": "37fba8f", "rule": "C3", "page": 2, "only": ["CurveEMAOracle.sol"],
+         "reason": "Electisec reviewed 37fba8f7 for PR#79, which adds CurveEMAOracle (page 2)"},
+    ]
     sel = fullsha("f4b7d4d6")
     entries += [
         {"documentSha256": sel, "commit": "6c74e21", "rule": "C3", "page": 3, "only": ["SelectorAccessControl.sol", "GovernorAccessControl.sol", "BaseHookTarget.sol",

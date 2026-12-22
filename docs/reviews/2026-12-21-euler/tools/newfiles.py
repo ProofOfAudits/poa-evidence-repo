@@ -140,10 +140,12 @@ TABLES = [
     dict(doc="36cc7d8b", rid="fv-euler-bailsec-swapverifier", repo=EPO, page=3, section="Project Details", basis="renamed-file",
          commits=["6055a513adb688919ff40c09c9ec46b35df73499"],
          files={"src/adapter/chainlink/ChainlinkInfrequentOraclXStocks.sol": "ChainlinkInfrequentOracleXStocks.sol"},
-         renamed={"src/adapter/chainlink/ChainlinkInfrequentXStocksOracle.sol": ("src/adapter/chainlink/ChainlinkInfrequentOraclXStocks.sol", "78a9d56e")},
+         renamed={"src/adapter/chainlink/ChainlinkInfrequentXStocksOracle.sol": ("src/adapter/chainlink/ChainlinkInfrequentOraclXStocks.sol",
+                  "de566fd1 (to ChainlinkInfrequentOracleXStocks.sol) and 78a9d56e (to ChainlinkInfrequentXStocksOracle.sol)")},
          why="BailSec's Euler Auxiliary audit lists ChainlinkInfrequentOracleXStocks.sol at euler-price-oracle 6055a513 (Project Details, page 3); "
-             "the file at 6055a513 is src/adapter/chainlink/ChainlinkInfrequentOraclXStocks.sol and declares that contract, and commit 78a9d56e "
-             "('rename xStocks oracle contract') renamed it to ChainlinkInfrequentXStocksOracle.sol"),
+             "the file at 6055a513 is src/adapter/chainlink/ChainlinkInfrequentOraclXStocks.sol and declares that contract; git renamed it to "
+             "ChainlinkInfrequentOracleXStocks.sol in de566fd1 ('fix typo in xStocks oracle file name') and to ChainlinkInfrequentXStocksOracle.sol "
+             "in 78a9d56e ('rename xStocks oracle contract')"),
     # yAudit, EVK Custom Liquidator & Selector Access Control: the files of page 4, at 6c74e21 (rule C3, commit-scope.v1.json).
     dict(doc="f4b7d4d6", rid="fv-euler-yaudit-selector-access-control", repo=PER, page=4, section="Scope", basis="scope-list",
          commits=["6c74e21ead5074df9125b1511d4613b92172bfc1"],
@@ -199,8 +201,17 @@ def flat_recheck(A, t, sha, sp, cid, node, repo, rp, citation, why):
     """Status of node contract `node` of the flattened file sp, compared by its body with repo:rp at the table's reviewed commits."""
     dep = deployed(cid, sp)[0]
     commits = t.get("commits") or [c for c, _ in A.reviewed_commits(sha, sp) if len(c) == 40]
-    best = None
+    kept = []
     for c in commits:
+        ok4, why4 = A.c4_ok(sha, c, repo, rp)  # rule C4: a fix-check commit counts only when the report names every change
+        if not ok4:
+            A.C4_LOG.append({"documentSha256": sha, "commit": c, "sourcePath": sp, "repo": repo, "repoPath": rp, "reason": why4})
+            continue
+        if not A.rules1221.allowed(sha, c, sp, rp)[0]:  # rule C3: the phase that lists the node contract's file
+            continue
+        kept.append(c)
+    best = None
+    for c in kept:
         rv = fetch(repo, c, rp)
         if rv is None:
             continue
@@ -253,7 +264,7 @@ REDSTONE = ("{f}: RedStone's evm-connector, vendored by euler-price-oracle under
 def search(A, sp, cids, summary):
     """Audit-search entry for this path and these contracts only."""
     A.add_search(sp, cids, summary, set())
-    A.doc(A.SEARCH)["searches"][-1].update({"contractIds": sorted(cids), "matchPaths": True})
+    A.doc(A.SEARCH)["searches"][-1].update({"contractIds": sorted(cids), "matchPaths": True, "searchedAt": DATE})
 
 
 EVCUTIL = "lib/ethereum-vault-connector/src/utils/EVCUtil.sol"
@@ -288,6 +299,46 @@ def evcutil_catalog_report(A):
                   "S1", "not-compared", rel_override="src/utils/EVCUtil.sol")
 
 
+OZU = {"AccessControlUpgradeable": "lib/openzeppelin-contracts-upgradeable/contracts/access/AccessControlUpgradeable.sol",
+       "AccessControlEnumerableUpgradeable": "lib/openzeppelin-contracts-upgradeable/contracts/access/extensions/AccessControlEnumerableUpgradeable.sol"}
+
+
+def oz_flattened(A, sp, node, cid):
+    """An OpenZeppelin upgradeable contract inside a flattened file gets the credits of the non-flattened copy of the
+    same library file in this build (library-same-version binding and its rulings), when its contract body has the same
+    normalized code as that copy. Returns the number of bindings added."""
+    lib = OZU.get(node)
+    if not lib:
+        return 0
+    dep = deployed(cid, sp)[0]
+    twins = [f["contractId"] for f in A.EXPORT["functions"] if f["protocolId"] == "euler" and f["sourcePath"] == lib]
+    twin = next((t for t in sorted(set(twins)) if (body_same(deployed(t, lib)[0], dep, node) or {}).get("state") in ("identical", "imports-only")), None)
+    if twin is None:
+        return 0
+    d = A.doc(A.SUPP)
+    n = 0
+    for b in [b for b in d["bindings"] if b.get("protocolId") == "euler" and b["sourcePath"] == lib and (not b.get("contractIds") or twin in b["contractIds"])]:
+        sha = b["citation"]["documentSha256"]
+        rul = [r for r in d.get("creditRulings", []) if r.get("protocolId") == "euler" and r["documentSha256"] == sha and r["sourcePath"] == lib
+               and (not r.get("contractIds") or twin in r["contractIds"])]
+        if any(r["ruling"] == "withdrawn" for r in rul):
+            continue
+        why = (f"The flattened file holds OpenZeppelin {node}; its contract body has the same normalized code as {lib} of {twin} in this "
+               f"build, so it gets that file's library credit. Added in review 2026-12-21 (part 2, {DATE}).")
+        nb = {k: v for k, v in b.items() if k not in ("contractIds", "codeMatch")}
+        nb.update({"sourcePath": sp, "contractIds": [cid], "contracts": [node], "note": (b.get("note") or "") + " " + why})
+        d["bindings"].append(nb)
+        for r in rul:
+            nr = {k: v for k, v in r.items() if k not in ("contractIds", "codeMatch")}
+            if nr["ruling"] == "compared":
+                continue
+            nr.update({"sourcePath": sp, "contractIds": [cid], "contracts": [node], "note": r["note"] + " " + why})
+            d["creditRulings"].insert(0, nr)
+        A.log(sp, [cid], "library", "no-report", "inferred" if any(r.get("reason") == "inferred" for r in rul) else "library credit", why)
+        n += 1
+    return n
+
+
 def run(A):
     add_records(A)
     evcutil_catalog_report(A)
@@ -319,6 +370,8 @@ def run(A):
                                               f"{t['why']}. Added in review 2026-12-21 (part 2, {DATE}): node contract {node} of the flattened file, compared by its contract body.")
                             b["contracts"] = [node]
                             A.log(sp, [cid], "S1", "no-report", st, f"{t['why']} ({node})")
+                for cid in sorted(ncs):
+                    oz_flattened(A, sp, node, cid)
                 if node in NO_REPORT:
                     search(A, sp, ncs, NO_REPORT[node] + " " + SEARCHED)
             continue
@@ -338,7 +391,7 @@ def run(A):
                 continue  # the file is not in the reviewed tree (a folder scope covers only files that exist there)
             note = f"{t['why']}. Added in review 2026-12-21 (part 2, {DATE})."
             if t.get("renamed") and rel in t["renamed"]:
-                note += f" The deployed file is {rel}; git records the rename from {rp} in {t['renamed'][rel][1]}."
+                note += f" The deployed file is {rel}; git records the renames from {rp} in {t['renamed'][rel][1]}."
             A.add_binding(t["rid"], sp, cids, t["file"] if t["basis"] == "scope-folder" else os.path.basename(rp), c, t["basis"], note)
             bound.add((sha, sp))
             A.recheck(sha, sp, cids, repo, rp, f"Added in review 2026-12-21 (part 2, {DATE}): {t['why']}.", "S1", "no-report",
