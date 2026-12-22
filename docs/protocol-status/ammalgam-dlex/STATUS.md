@@ -74,3 +74,9 @@ The checksum-pinned compilers reproduce 65 callable ABI entries across seven cor
 The compiler receipts complement the existing factory, peripheral and 54 position-token receipts. Function-level audit checks remain open. The published Cantina announcement defines core scope, but the reviewed repository and identified revision are unavailable publicly.
 
 [Core route compiler verification](../../../drafts/ammalgam-dlex/core-route-compiler-verification.json) · [Pinned monitor admin](../../../drafts/ammalgam-dlex/monitor-admin-route.json) · [Published review scope](../../../drafts/ammalgam-dlex/competition-scope.json)
+
+## OpenZeppelin deployment-source comparison
+
+The published OpenZeppelin v5.0 audit names UpgradeableBeacon, ProxyAdmin and TransparentUpgradeableProxy in scope at commit `8fff875589443c607ac4ef2d201a6d8bec5a43c8`. Each deployed defining file differs from the named reviewed file after comments and whitespace are removed. Separate upstream release comparisons match the deployed beacon and admin files to v5.0.0 and the deployed transparent proxy file to v5.1.0. One exact source may occur in multiple releases. The comparisons cover the three named dependency definitions.
+
+[Deployed package comparisons](../../../drafts/ammalgam-dlex/proxy-package-versions.json) · [Report scope and reviewed-source comparisons](../../../drafts/ammalgam-dlex/proxy-reviewed-source-comparisons.json)
