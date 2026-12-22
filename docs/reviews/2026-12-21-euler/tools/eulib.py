@@ -22,7 +22,7 @@ SUP = os.path.join(DATA, "supplements")
 CACHE = os.environ.get("EU_CACHE", os.path.join(SCRATCH, "gh"))
 TXT = os.environ.get("EU_TXT", os.path.join(SCRATCH, "pdf/txt"))
 os.makedirs(CACHE, exist_ok=True)
-CATALOG = "catalog/euler-b700c1cfc1a5791c.json"
+CATALOG = os.environ.get("EU_CATALOG", "catalog/euler-ddbd443b17f4bfc7.json")  # current build (2026-12-22: adds the oracle adapters, hooks and IRMs)
 SUPP = "full-version-euler.v1.json"
 SEARCH = "full-version-euler-audit-search.v1.json"
 

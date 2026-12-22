@@ -10,7 +10,10 @@ Run from this folder:  EV=<evidence repo> python3 apply.py <part2 export of main
 """
 import copy, json, os, subprocess, sys
 import re
-from eulib import (EV, SUP, SUPP, SEARCH, fetch, cm, same, stmt, deployed, one_deployed, descent_verdict, descends, fvlib,
+import newfiles
+sys.path.insert(0, os.path.join(os.environ.get("WEB", "/projects/sandbox/veersec"), "docs/evidence/rules-2026-12-21"))
+import rules1221  # noqa: E402
+from eulib import (EV, DATA, CATALOG, SUP, SUPP, SEARCH, fetch, cm, same, stmt, deployed, one_deployed, descent_verdict, descends, fvlib,
                    load, save, qsha, quote_on_page, pages, role, range_commits, commit_prs, ghapi, compare_status, norm_ws)
 
 PID = "euler"
@@ -58,7 +61,7 @@ def fullsha(prefix):
     for r in doc(SUPP)["reports"]:
         if r["sha256"].startswith(prefix):
             return r["sha256"]
-    cat = json.load(open(os.path.join(EV, "data/catalog/euler-b700c1cfc1a5791c.json")))
+    cat = json.load(open(os.path.join(DATA, CATALOG)))
     for r in cat["reports"]:
         if r["sha256"].startswith(prefix):
             return r["sha256"]
@@ -171,6 +174,7 @@ def withdraw(sha, sp, cids, note, rule, before, after):
 
 
 def add_binding(rid, sp, cids, file, citation, basis, note):
+    """A scope binding of the report record rid (the citation quotes the report's scope entry)."""
     d = doc(SUPP)
     b = {"protocolId": PID, "sourcePath": sp, "file": file, "reportId": rid, "citation": citation, "basis": basis, "pathBasis": "exact-path",
          "contractIds": sorted(cids), "note": note}
@@ -367,7 +371,7 @@ def repo_rel(sp, repo):
     return sp
 
 
-def recheck(sha, sp, cids, repo, rp, why, rule, before, citation=None, file=None, basis=None, shown_cms=()):
+def recheck(sha, sp, cids, repo, rp, why, rule, before, citation=None, file=None, basis=None, shown_cms=(), only=None, rel_override=None):
     """Compare the deployed file with every reviewed commit of the document (rule-5 exclusions applied) and set the source:
       same code at a reviewed commit                      -> same code (no weak ruling)
       else the closest reviewed commit holding the file   -> earlier version only with descent (rule 2), else code not confirmed
@@ -385,8 +389,13 @@ def recheck(sha, sp, cids, repo, rp, why, rule, before, citation=None, file=None
             why = f"{why} {RULE[5]} (C4): {why5}, so {c[:8]} does not count as reviewed for this file."
             C4_LOG.append({"documentSha256": sha, "commit": c, "sourcePath": sp, "repo": repo, "repoPath": rp, "reason": why5})
             continue
+        ok3, why3 = rules1221.allowed(sha, c, sp, rp)
+        if not ok3:  # rule C3: a phase or repository commit counts only for the files that phase lists
+            continue
         commits.append((c, r))
-    rel = repo_rel(sp, repo)
+    if only:  # rule C3: the commits of the phase or repository that lists the file
+        commits = [(c, r) for c, r in commits if any(c.startswith(o) for o in only)]
+    rel = rel_override or repo_rel(sp, repo)
     res = {}
     for h, (dep, cs) in deps_of(cids, sp).items():
         shown = next((m for m in shown_cms if m.get("deployedSha256") == h), shown_cms[0] if shown_cms else None)
@@ -595,8 +604,13 @@ def searches():
 RECITE_REPO = {"6b6f9a64": "euler-xyz/ethereum-vault-connector", "5e969ea3": "euler-xyz/euler-vault-kit", "1a80d7e4": "euler-xyz/euler-price-oracle",
                "d62a6db0": "euler-legacy-xyz/euler-earn-legacy", "3d66ed06": "euler-xyz/euler-swap", "44ccb014": "euler-xyz/euler-swap",
                "8d3553b9": "euler-xyz/euler-swap"}
-REPO_PREFIX = {"euler-xyz/ethereum-vault-connector": ["lib/ethereum-vault-connector/"], "euler-xyz/euler-vault-kit": ["lib/euler-vault-kit/"],
-               "euler-xyz/euler-price-oracle": ["lib/euler-price-oracle/"], "euler-xyz/euler-swap": ["lib/euler-swap/"]}
+REPO_PREFIX = {"euler-xyz/ethereum-vault-connector": ["lib/ethereum-vault-connector/", "lib/euler-price-oracle/lib/ethereum-vault-connector/",
+                                                       "dependencies/euler-price-oracle-1/lib/ethereum-vault-connector/",
+                                                       "dependencies/euler-price-oracle-1/dependencies/ethereum-vault-connector-1.0.1/"],
+               "euler-xyz/euler-vault-kit": ["lib/euler-vault-kit/"],
+               # 2026-12-22 build: the price oracle repository is also vendored as a soldeer dependency and under external/
+               "euler-xyz/euler-price-oracle": ["lib/euler-price-oracle/", "dependencies/euler-price-oracle-1/", "external/euler-price-oracle/"],
+               "euler-xyz/euler-swap": ["lib/euler-swap/"]}
 REPO_CONTRACTS = {"euler-legacy-xyz/euler-earn-legacy": {"euler-earn-factory-v1", "euler-earn-implementation-v1"},
                   "euler-xyz/euler-swap": {"euler-swap-v1-factory", "euler-swap-v1-implementation", "euler-swap-v1-periphery"}}
 
@@ -615,9 +629,12 @@ def repo_scope_misses():
         rid = next(r["id"] for r in doc(SUPP)["reports"] if r["sha256"] == sha)
         for sp, cids in sorted(rows.items()):
             rel = None
-            for p in REPO_PREFIX.get(repo, []):
+            for p in sorted(REPO_PREFIX.get(repo, []), key=len):
                 if sp.startswith(p):
                     rel = sp[len(p):]
+            if rel is None and repo == "euler-xyz/euler-price-oracle" and sp.startswith(("src/adapter/", "src/EulerRouter.sol", "src/lib/Governable.sol")) \
+                    and all(c.startswith("euler-x-") for c in cids):
+                rel = sp  # 2026-12-22 build: adapters verified from the price oracle repository itself (paths src/...)
             if rel is None and cids & REPO_CONTRACTS.get(repo, set()) and sp.startswith("src/"):
                 rel = sp
                 cids = cids & REPO_CONTRACTS[repo]
@@ -628,7 +645,8 @@ def repo_scope_misses():
                 continue
             add_binding(rid, sp, sorted(cids), label, c, "scope-folder",
                         f"{RULE[3]}: the report's summary states the reviewed repository and commit ('{q}', page {pg}); {rel} is in {repo} at {held[0][:8]}. Added in review {DATE}.")
-            recheck(sha, sp, sorted(cids), repo, rel, f"Added in review {DATE}: the repository scope ('{q}', page {pg}) covers {rel}.", "3", "no-report")
+            recheck(sha, sp, sorted(cids), repo, rel, f"Added in review {DATE}: the repository scope ('{q}', page {pg}) covers {rel}.", "3", "no-report",
+                    rel_override=rel)
 
 
 def recite_of(sha, basis):
@@ -670,6 +688,7 @@ if __name__ == "__main__":
     rule3_and_1()
     sweep()
     repo_scope_misses()
+    newfiles.run(sys.modules[__name__])
     searches()
     flush()
     # Checker data (rules C3 and C4) for veersec docs/evidence/rules-2026-12-21/commit-scope.v1.json.
