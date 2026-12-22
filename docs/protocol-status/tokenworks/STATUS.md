@@ -35,6 +35,6 @@ The three proxy shells in the official Ten list have no individual source record
 
 The checksum-pinned compiler reproduces 524 callable ABI entries across the ten official strategy logic contracts and the shared RecursiveStrategy implementation. For the five pinned proxies, the runtime prefix matches Solady's named ERC-1967 clone template in both verified implementation source bundles. The rest of each runtime is appended immutable data. This identifies the shell template in addition to the pinned implementation route.
 
-Two published Solady reports reference `LibClone.sol`. The resolved report revisions have different raw source bytes from both TokenWorks bundles. These are dependency-review leads. The defining-source version rulings, strategy-specific report coverage, and full Explorer release checks remain open.
+Two published Solady reports reference `LibClone.sol`. The resolved report revisions differ from both TokenWorks bundles after comment and whitespace normalization. The original report digests and reviewed source paths are recorded for both comparisons. These are dependency-review leads. The defining-source version rulings, strategy-specific report coverage, and full Explorer release checks remain open.
 
 [Logic compiler verification](../../../drafts/tokenworks/expanded-logic-compiler-verification.json) · [Proxy template receipt](../../../drafts/tokenworks/proxy-template-check.json) · [Solady report receipts](../../../drafts/tokenworks/solady-report-search.json)
