@@ -52,3 +52,15 @@ The 34 dependency rows now have a source-version comparison. All five OpenZeppel
 The older LevelK OpenZeppelin report names four of the five dependency files and references the 2.0.0 release candidate. This is an earlier-version audit lead. Exact version-specific coverage still requires a comparison to a revision the auditor says it reviewed.
 
 [Historical OpenZeppelin report search](../../../drafts/auric-network/openzeppelin-historical-report-search.json)
+
+## AUSC Ethereum release checks
+
+The Explorer entry covers 15 first-party deployments and 288 callable entries from the official migration configuration and the pinned routes. All four audit-status checks passed with zero unchecked. All 288 show `Audit found, code not confirmed`.
+
+Quantstamp fingerprints the defining files behind 254 rows. Its source table identifies a public revision, and the separate source comparisons are reproducible. The report does not establish that revision's review phase to the release checker's standard. The published scope uses the file citations and leaves deployed-code coverage unconfirmed.
+
+The other 34 rows are defined by OpenZeppelin 2.5.0 contracts flattened into the two SecondaryEscrowToken bundles. Level K states source-wide scope for OpenZeppelin v2.0 at its identified commit. All five reviewed source files differ from the corresponding deployed definitions. The earlier-version check did not accept a direct finding or file-list binding to the flattened deployed file. The package-level scope is therefore recorded as inferred coverage.
+
+The release preserves the previous 172 catalog entries. The public listing, official migration configuration and archive snapshots verify the AUSC deployment. Attribution to the reported December incident remains open.
+
+[Function-status checks](audit-status-checks.json) · [Published scope bindings](../../../data/supplements/full-version-auric-network.v1.json) · [Level K source comparisons](../../../drafts/auric-network/levelk-source-comparisons.json)
