@@ -1,26 +1,29 @@
 # Every pull request: the catalog checks and the release check must pass before merge.
-# Every push to main: the same checks, then the release is uploaded to MongoDB (insert-only, every document read
-# back and re-hashed) and marked active. The website is NOT rebuilt on merge: Kiro merges a batch, then runs this
-# workflow by hand with rebuild=true, which calls the Vercel deploy hook once (secret VERCEL_DEPLOY_HOOK). Needs the
-# repository secret MONGODB_URI (a user that can write only proof_evidence_documents
-# and proof_evidence_releases in veersec_docs on poa-research); without it the upload step is skipped.
-name: Evidence checks and MongoDB upload
+# Every push to main: the same checks, then the release is uploaded to MongoDB if MONGODB_URI is set.
+# Website deployment (Google Firebase App Hosting, poa-frontend-test, keyless Workload Identity Federation):
+#   - Nightly at 02:00 UTC (07:30 IST): compares release.json on main with https://proofofaudits.com/api/evidence/build
+#     and starts one rollout only if the releaseId differs (and no build is already running).
+#   - Manual (workflow_dispatch) with rebuild=true: runs checks, then always starts one rollout from veersec main
+#     (covers both new protocol evidence and frontend-only changes).
+name: Evidence checks and deploy
 
 on:
   pull_request:
   push:
     branches: [main]
-    # Upload and rebuild only when the evidence or its scripts change, not for docs.
+    # Upload only when the evidence or its scripts change, not for docs.
     paths:
       - "data/**"
       - "release.json"
       - "scripts/**"
       - "package.json"
       - "package-lock.json"
+  schedule:
+    - cron: "0 2 * * *"
   workflow_dispatch:
     inputs:
       rebuild:
-        description: "Rebuild the website from the active release (one Vercel build)"
+        description: "Rebuild and deploy proofofaudits.com on Firebase App Hosting"
         type: boolean
         default: false
 
@@ -33,6 +36,7 @@ concurrency:
 
 jobs:
   checks:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -49,7 +53,7 @@ jobs:
 
   upload:
     needs: checks
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.event_name != 'schedule' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -70,9 +74,129 @@ jobs:
       - name: Upload, read back, mark the release active
         if: steps.gate.outputs.run == 'true'
         run: npm run upload
-      - name: Rebuild the website from the active release (manual runs with rebuild=true only)
-        if: steps.gate.outputs.run == 'true' && github.event_name == 'workflow_dispatch' && inputs.rebuild
-        env:
-          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+
+  deploy:
+    needs: [checks]
+    if: >-
+      always() &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.rebuild && needs.checks.result == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      FAH_PROJECT: proof-of-audits-production
+      FAH_LOCATION: us-central1
+      FAH_BACKEND: poa-frontend-test
+      LIVE_BUILD_URL: https://proofofaudits.com/api/evidence/build
+    steps:
+      - name: Checkout release.json only
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            release.json
+          sparse-checkout-cone-mode: false
+
+      - name: Check whether rollout is needed
+        id: diff
         run: |
-          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then echo "::notice::VERCEL_DEPLOY_HOOK is not set; the site picks up the release at its next build."; else curl -fsS -X POST "$VERCEL_DEPLOY_HOOK" >/dev/null && echo "website rebuild requested"; fi
+          set -euo pipefail
+          main_id="$(jq -r '.releaseId // empty' release.json)"
+          if [ -z "$main_id" ]; then
+            echo "::error::Could not read releaseId from release.json."
+            exit 1
+          fi
+          echo "main_id=$main_id" >> "$GITHUB_OUTPUT"
+          echo "main releaseId: $main_id"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Manual rebuild requested; proceeding."
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Nightly schedule: rebuild only if main differs from live; skip if live check fails.
+          if ! live_json="$(curl -fsS --max-time 20 "$LIVE_BUILD_URL")"; then
+            echo "::warning::Could not reach $LIVE_BUILD_URL; skipping nightly rollout to avoid a blind build."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          live_id="$(printf '%s' "$live_json" | jq -r '.releaseId // empty')"
+          if [ -z "$live_id" ]; then
+            echo "::warning::Live endpoint returned no releaseId; skipping nightly rollout."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "live releaseId: $live_id"
+          if [ "$main_id" = "$live_id" ]; then
+            echo "::notice::Live site already serves releaseId $live_id; skipping rollout."
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Release differs (live=$live_id, main=$main_id); starting rollout."
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Authenticate to Google Cloud (keyless WIF)
+        id: auth
+        if: steps.diff.outputs.should_deploy == 'true'
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/1044637620132/locations/global/workloadIdentityPools/github-poa-evidence-deploy/providers/github-actions
+          service_account: poa-fah-rollout@proof-of-audits-production.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_lifetime: 300s
+
+      - name: Trigger Firebase App Hosting rollout from veersec main
+        if: steps.diff.outputs.should_deploy == 'true'
+        env:
+          GCP_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          MAIN_RELEASE_ID: ${{ steps.diff.outputs.main_id }}
+        run: |
+          set -euo pipefail
+          BASE="https://firebaseapphosting.googleapis.com/v1beta/projects/${FAH_PROJECT}/locations/${FAH_LOCATION}/backends/${FAH_BACKEND}"
+          AUTH_HEADER="Authorization: Bearer ${GCP_ACCESS_TOKEN}"
+
+          # Avoid stacking duplicate ~20 min builds.
+          existing="$(curl -fsS --max-time 20 -H "$AUTH_HEADER" "${BASE}/builds?pageSize=5")"
+          active_build="$(printf '%s' "$existing" | jq -r '[.builds[]? | select(.state == "BUILDING" or .state == "QUEUED") | .name] | first // empty')"
+          if [ -n "$active_build" ]; then
+            echo "::notice::Build already in progress (${active_build}); skipping duplicate rollout."
+            exit 0
+          fi
+
+          build_id="build-$(date -u +%Y-%m-%d-%H%M%S)"
+          echo "Creating build ${build_id} from branch main (expected evidence releaseId: ${MAIN_RELEASE_ID})..."
+          curl -fsS --max-time 30 \
+            -X POST \
+            -H "$AUTH_HEADER" \
+            -H "Content-Type: application/json" \
+            -d '{"source":{"codebase":{"branch":"main"}}}' \
+            "${BASE}/builds?buildId=${build_id}" > /dev/null
+
+          # Wait briefly until the build resource is readable (no operations.get role needed).
+          ready="false"
+          for i in $(seq 1 10); do
+            if curl -fsS --max-time 15 -H "$AUTH_HEADER" "${BASE}/builds/${build_id}" > /dev/null 2>&1; then
+              ready="true"
+              break
+            fi
+            sleep 3
+          done
+          if [ "$ready" != "true" ]; then
+            echo "::error::Build ${build_id} did not become readable in time."
+            exit 1
+          fi
+
+          build_name="projects/${FAH_PROJECT}/locations/${FAH_LOCATION}/backends/${FAH_BACKEND}/builds/${build_id}"
+          curl -fsS --max-time 30 \
+            -X POST \
+            -H "$AUTH_HEADER" \
+            -H "Content-Type: application/json" \
+            -d "{\"build\":\"${build_name}\"}" \
+            "${BASE}/rollouts?rolloutId=${build_id}" > /dev/null
+
+          echo "Rollout requested: ${build_id} (expected releaseId: ${MAIN_RELEASE_ID})."
+          echo "Check status in ~20 minutes at https://proofofaudits.com/api/evidence/build"
