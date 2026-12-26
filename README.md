@@ -36,3 +36,18 @@ Audit report PDFs are not stored here. Each report is referenced by its public U
 quoted line, so anyone can download it and compare.
 
 Adding a protocol: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Deploying to proofofaudits.com (humans and AI agents)
+
+The live site runs on **Google Firebase App Hosting** (not Vercel) and pulls public evidence directly from this repo's `main` branch with SHA-256 verification (no MongoDB needed).
+
+- **Merging PRs does not immediately rebuild the site.** Merge protocol PRs **one at a time** (rebuilding generated hash lists between merges), and batch 3–5 protocols per rebuild.
+- **Automatic nightly deploy (`02:00 UTC` / `07:30 IST`):** `.github/workflows/evidence.yml` checks whether `release.json` on `main` differs from `https://proofofaudits.com/api/evidence/build` and starts one keyless rollout only if it changed.
+- **Deploy immediately (or after a `veersec` frontend merge):** go to **Actions → Evidence checks and deploy → Run workflow** on `main` with **`rebuild` ticked**, or run:
+  ```bash
+  gh workflow run evidence.yml -R ProofOfAudits/poa-evidence-repo --ref main -f rebuild=true
+  ```
+- **Verify (~15–20 min later):** confirm `releaseId` at `https://proofofaudits.com/api/evidence/build` matches `release.json` on `main`.
+
+Full runbook (architecture, keyless GCP auth, and AI agent rules): [docs/DEPLOY.md](docs/DEPLOY.md).
+
