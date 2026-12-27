@@ -1,0 +1,110 @@
+{
+  "id": "spark-savings",
+  "name": "Spark Savings \u00b7 Ethereum vaults and intents",
+  "version": "sUSDC V1 and Spark Vaults V2",
+  "deploymentSource": "https://github.com/sparkdotfi/spark-address-registry/blob/494f592c4522ec6571164416a1f1828f345b1a58/src/Ethereum.sol",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-spark-savings-2026-12-27.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "contracts": [
+    {
+      "key": "spark-savings-v2",
+      "address": "0x1b992302652A92611DCd5090D1Cb388C6377f455",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/SparkVault.sol:SparkVault",
+      "deploymentNote": "Spark Ethereum address registry constant SPARK_VAULT_V2_IMPL."
+    },
+    {
+      "key": "spark-savings-speth",
+      "address": "0xfE6eb3b609a7C8352A241f7F3A21CEA4e9209B8f",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Spark Ethereum address registry constant SPARK_VAULT_V2_SPETH.",
+      "proxyKind": "eip1967",
+      "proxyOf": "spark-savings-v2"
+    },
+    {
+      "key": "spark-savings-sppyusd",
+      "address": "0x80128DbB9f07b93DDE62A6daeadb69ED14a7D354",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Spark Ethereum address registry constant SPARK_VAULT_V2_SPPYUSD.",
+      "proxyKind": "eip1967",
+      "proxyOf": "spark-savings-v2"
+    },
+    {
+      "key": "spark-savings-spusdc",
+      "address": "0x28B3a8fb53B741A8Fd78c0fb9A6B2393d896a43d",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Spark Ethereum address registry constant SPARK_VAULT_V2_SPUSDC.",
+      "proxyKind": "eip1967",
+      "proxyOf": "spark-savings-v2"
+    },
+    {
+      "key": "spark-savings-spusdt",
+      "address": "0xe2e7a17dFf93280dec073C995595155283e3C372",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "contracts/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Spark Ethereum address registry constant SPARK_VAULT_V2_SPUSDT.",
+      "proxyKind": "eip1967",
+      "proxyOf": "spark-savings-v2"
+    },
+    {
+      "key": "spark-savings-intents",
+      "address": "0x592B7DB9906E6f8924C4D74c2A0aB86CE44fDDDf",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/SavingsVaultIntents.sol:SavingsVaultIntents",
+      "deploymentNote": "Spark Ethereum address registry constant SPARK_SAVINGS_INTENTS."
+    },
+    {
+      "key": "spark-savings-susdc",
+      "address": "0xBc65ad17c5C0a2A4D159fa5a503f4992c7B545FE",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "deploymentNote": "Spark Ethereum address registry constant SUSDC.",
+      "proxyKind": "eip1967",
+      "proxyOf": "spark-savings-v1"
+    },
+    {
+      "key": "spark-savings-v1",
+      "address": "0xf943Cb8D5f06f2bBF352878ebEF3Ec5C537A20bA",
+      "role": "implementation",
+      "storage": "self",
+      "compilationTarget": "src/UsdcVault.sol:UsdcVault",
+      "deploymentNote": "Spark Ethereum address registry constant SUSDC_IMPL."
+    }
+  ],
+  "limitations": [
+    {
+      "computed": "not-included"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Spark Liquidity Layer and SparkLend",
+      "reason": "Separate Spark products already covered by the Spark catalog."
+    },
+    {
+      "item": "Non-Ethereum assets and deployments",
+      "reason": "This build is limited to Ethereum mainnet."
+    },
+    {
+      "item": "SPUSDC segregated PAU and Spark Diamond PAU facets",
+      "reason": "The registry lists these as separate Spark allocator and agent deployments. The Ethereum Spark Savings vault interfaces do not dispatch to them."
+    },
+    {
+      "item": "Sky PSM wrapper, Savings USDS and underlying assets",
+      "reason": "External dependencies. The PSM wrapper and Savings USDS are in the Sky catalog."
+    }
+  ],
+  "reportSummary": "reports/spark-savings.summary.json"
+}
