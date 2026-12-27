@@ -14,4 +14,15 @@ The [official Morpho deployment list](https://docs.morpho.org/developers/contrac
 | BlueBuyCallback Factory | `0x172d1FdC5f79bFe1ED46448f18541E591E5c93a7` |
 | BlueFallbackRolling | `0x6910E21c20a09BB3a2026a24585aF1E63d769fe6` |
 
-Pinned runtime verification, factory deployment inventory, source-level report bindings and the four status checks are in progress.
+The factory created 67 callback contracts through block 26,392,435. The [creation inventory](factory-creation-events.json) lists every address, block and transaction. The pinned receipt records the raw runtime hash for each callback and the class hash computed outside the compiler's immutable ranges. The two providers agreed on all 166 reads. The representative has a Sourcify match. Its compared runtime class covers the 67 callback addresses, giving 76 distinct Ethereum deployments in scope.
+
+| Group | Callable entries |
+| --- | ---: |
+| Same code as reviewed | 100 |
+| Audited earlier version, code changed | 5 |
+| Audit found, code not confirmed | 0 |
+| No report found yet | 0 |
+
+Each of the five changed-code rows defines its callable in the BlueBuyCallback factory. Its deployed file differs at every reviewed revision in the two callback factory reports. The callback class itself matches the reviewed file. The catalog includes public getters and the Mempool fallback.
+
+All four status checkers passed, and no callable was left unchecked. All 144,605 prior function rows kept the same evidence digest. Independent review checked compiler ABI completeness, every defining source, report scope and revisions, and the full deployed address list. See the [release receipt](release-checks.json), [source comparisons](comparisons.json) and [official report archive](official-report-archive.json).
