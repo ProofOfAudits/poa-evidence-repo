@@ -1,0 +1,184 @@
+{
+  "candidate": {
+    "schemaVersion": "poa-evidence-candidate-v1",
+    "ingestionId": "entrypoint-v09-cantina-2025",
+    "origin": {
+      "url": "https://raw.githubusercontent.com/eth-infinitism/account-abstraction/1c6b669d0eea734e09a87e095ba15e076151718a/audits/ERC-4337%20Account%20Abstraction%20v0.9%20Security%20Review%20-%20Cantina.pdf",
+      "publisher": "Cantina",
+      "fetchedAt": "2026-12-27T14:09:53.203190+00:00",
+      "contentSha256": "853a12e5a7b925a34a60c2d54cb21a0d51752aa4634ed1cb750a901dd9850449",
+      "etag": null,
+      "contentType": "application/pdf",
+      "discoveredVia": "github:eth-infinitism/account-abstraction/audits"
+    },
+    "report": {
+      "title": "Ethereum Foundation: Account Abstraction Infrastructure Security Review",
+      "firmName": "Cantina",
+      "publishedAt": "2025-11-16",
+      "reportUri": "https://raw.githubusercontent.com/eth-infinitism/account-abstraction/1c6b669d0eea734e09a87e095ba15e076151718a/audits/ERC-4337%20Account%20Abstraction%20v0.9%20Security%20Review%20-%20Cantina.pdf"
+    },
+    "reviewedCode": {
+      "repositoryUrl": "https://github.com/eth-infinitism/account-abstraction",
+      "reviewedCommit": "f54584edd4c627e084d04c315dcabda48a6b9ea9",
+      "recheckCommit": null,
+      "chainId": null,
+      "deploymentAddress": null
+    },
+    "claims": [
+      {
+        "claimId": "initial-review",
+        "kind": "reviewed_revision",
+        "target": "86fcd84cf7263fe384d61d078ee747b16e69a496",
+        "statement": "Cantina identifies 86fcd84c as its initial account-abstraction review revision.",
+        "sourceLocation": {
+          "documentSha256": "853a12e5a7b925a34a60c2d54cb21a0d51752aa4634ed1cb750a901dd9850449",
+          "locator": "page:4;section:Security Review Summary",
+          "page": 4,
+          "quote": "From Nov 2nd to Nov 3rd the Cantina team conducted a review of account-abstraction on commit hash 86fcd84c.",
+          "quoteSha256": "1358b6da7aca46f7365876ac2914cdd4cbff4a5ce4033c900a3ccb2e10aa9fbf"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      },
+      {
+        "claimId": "follow-up-review",
+        "kind": "reviewed_revision",
+        "target": "f54584edd4c627e084d04c315dcabda48a6b9ea9",
+        "statement": "Cantina states that it reviewed account-abstraction holistically at f54584ed.",
+        "sourceLocation": {
+          "documentSha256": "853a12e5a7b925a34a60c2d54cb21a0d51752aa4634ed1cb750a901dd9850449",
+          "locator": "page:4;section:Security Review Summary",
+          "page": 4,
+          "quote": "The Cantina Managed team reviewed Ethereum Foundation\u2019s account-abstraction holistically on commit hash f54584ed",
+          "quoteSha256": "bed8a646f89e2016f81b4d613bbbf46fda34d29309309d7c2022ae0c17a0e585"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      },
+      {
+        "claimId": "review-limit",
+        "kind": "methodology_limit",
+        "target": "eth-infinitism/account-abstraction",
+        "statement": "The report bounds its conclusions to the provided revision.",
+        "sourceLocation": {
+          "documentSha256": "853a12e5a7b925a34a60c2d54cb21a0d51752aa4634ed1cb750a901dd9850449",
+          "locator": "page:3;section:Introduction",
+          "page": 3,
+          "quote": "the specific commit and version of the code provided.",
+          "quoteSha256": "3f40875a97d14390f2ac2083ed3f171c540cfa69fddef7056f5349b527cbc974"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      },
+      {
+        "claimId": "file-entrypoint",
+        "kind": "included_contract",
+        "target": "contracts/core/EntryPoint.sol:EntryPoint",
+        "statement": "The report cites a location in EntryPoint.sol.",
+        "sourceLocation": {
+          "documentSha256": "853a12e5a7b925a34a60c2d54cb21a0d51752aa4634ed1cb750a901dd9850449",
+          "locator": "page:5;section:File reference",
+          "page": 5,
+          "quote": "EntryPoint.sol#L686-L711",
+          "quoteSha256": "cdc1327d944daca6e33fad914cc2d445794ba9ee7841679de233184d5091138b"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      },
+      {
+        "claimId": "file-noncemanager",
+        "kind": "included_contract",
+        "target": "contracts/core/NonceManager.sol:NonceManager",
+        "statement": "The report cites a location in NonceManager.sol.",
+        "sourceLocation": {
+          "documentSha256": "853a12e5a7b925a34a60c2d54cb21a0d51752aa4634ed1cb750a901dd9850449",
+          "locator": "page:9;section:File reference",
+          "page": 9,
+          "quote": "NonceManager.sol#L17-L18",
+          "quoteSha256": "193a57df5907f6a5c55294bcab3efb13e0589cd37a583b4a4441b6bd3be1bb2e"
+        },
+        "evidenceLevel": "ai_extracted",
+        "notes": null
+      }
+    ],
+    "codeLinkage": {
+      "status": "unlinked",
+      "sourceBundleSha256": null,
+      "compiler": null,
+      "matchQuality": null,
+      "transformations": [],
+      "verifier": null
+    },
+    "blockers": [
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build with a pinned compiler has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      }
+    ],
+    "extraction": {
+      "method": "ai",
+      "modelOrToolVersion": "Codex"
+    },
+    "publicationState": "candidate"
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "gates": {
+      "SCHEMA": "passed",
+      "INVARIANT": "passed",
+      "G0": "passed",
+      "G1": "passed",
+      "G2": "passed",
+      "G3": "blocked",
+      "G4": "blocked",
+      "G5": "passed",
+      "G6": "blocked",
+      "G7": "not_applicable"
+    },
+    "blockers": [
+      {
+        "code": "compilation_not_reproducible",
+        "gate": "G3",
+        "detail": "No deterministic build with a pinned compiler has been reproduced.",
+        "claimId": null
+      },
+      {
+        "code": "deployed_code_unmatched",
+        "gate": "G4",
+        "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+        "claimId": null
+      },
+      {
+        "code": "firm_attestation_missing",
+        "gate": "G6",
+        "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+        "claimId": null
+      }
+    ]
+  },
+  "dateCitation": {
+    "documentSha256": "853a12e5a7b925a34a60c2d54cb21a0d51752aa4634ed1cb750a901dd9850449",
+    "locator": "page:1;section:Cover",
+    "page": 1,
+    "quote": "November 16, 2025",
+    "quoteSha256": "028b1413ff61aec78855de7528a1148f2f1f617a0bb24fe9fafab1a52f364e9b",
+    "section": "Cover"
+  },
+  "dateMeaning": "report date",
+  "draft": false
+}
