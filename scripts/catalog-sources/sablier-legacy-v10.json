@@ -1,0 +1,63 @@
+{
+  "id": "sablier-legacy-v10",
+  "name": "Sablier Legacy v1.0",
+  "version": "Ethereum Mainnet \u00b7 v1.0",
+  "deploymentSource": "https://docs.sablier.com/guides/legacy/deployments#legacy-v10",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-sablier-legacy-v10-2026-12-28.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/sablier-legacy-v10.summary.json",
+  "contracts": [
+    {
+      "key": "sablier-legacy-v10-streams",
+      "address": "0xA4fc358455Febe425536fd1878bE67FfDBDEC59a",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Sablier.sol:Sablier"
+    },
+    {
+      "key": "sablier-legacy-v10-payroll",
+      "address": "0xbd6a40Bb904aEa5a49c59050B5395f7484A4203d",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "Payroll.sol:Payroll"
+    },
+    {
+      "key": "sablier-legacy-v10-ctoken-manager",
+      "address": "0x342a6596f50b4db7c3246c0f4efb1f06843d7405",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "CTokenManager.sol:CTokenManager"
+    }
+  ],
+  "limitations": [
+    {
+      "computed": "not-included"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Sablier Legacy v1.1 and other networks",
+      "reason": "The official deployment registry lists separate versions and chains."
+    },
+    {
+      "item": "Payroll RelayHub",
+      "reason": "Payroll points to an independent GSN deployment."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "sablier-legacy-v10-streams",
+      "method": "cTokenManager",
+      "expectKey": "sablier-legacy-v10-ctoken-manager"
+    },
+    {
+      "kind": "call",
+      "contract": "sablier-legacy-v10-payroll",
+      "method": "sablier",
+      "expectKey": "sablier-legacy-v10-streams"
+    }
+  ]
+}
