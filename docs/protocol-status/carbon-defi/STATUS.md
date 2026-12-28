@@ -12,3 +12,5 @@ The early ChainSecurity tree includes `contracts/vaults/Vault.sol`. Its deployed
 | Audited earlier version, code changed | 97 |
 | Audit found, code not confirmed | 0 |
 | No report found yet | 131 |
+
+All four checkers passed with zero failures and unavailable results. All 144,764 prior callable rows matched their baseline digests. Independent review checked the original reports, defining sources, deployment routes and status receipts. See [release checks](release-checks.json), [source comparisons](source-comparisons.json) and the [address overlap check](address-overlap-check.json).
