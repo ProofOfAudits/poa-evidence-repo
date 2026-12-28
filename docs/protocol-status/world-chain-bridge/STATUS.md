@@ -2,7 +2,7 @@
 
 DefiLlama reported $217.2 million of Ethereum TVL on December 28, 2026. The scope is the World Chain Bridge product on Ethereum at block 26,392,435.
 
-The [official Ethereum deployment list](https://docs.world.org/world-chain/developers/world-chain-contracts.md#ethereum-mainnet) extends beyond the four bridge proxies in the [pinned Superchain Registry](https://github.com/ethereum-optimism/superchain-registry/blob/f03068f75ce200dd39c6f77639015cc6fc413d34/superchain/configs/mainnet/worldchain.toml). Pinned reads confirmed the bridge messenger, common ProxyAdmin, AnchorStateRegistry and SuperchainConfig as part of the deployment graph.
+The [official Ethereum deployment list](https://docs.world.org/world-chain/developers/world-chain-contracts.md#ethereum-mainnet) extends beyond the four bridge proxies in the [pinned Superchain Registry](https://github.com/ethereum-optimism/superchain-registry/blob/f03068f75ce200dd39c6f77639015cc6fc413d34/superchain/configs/mainnet/worldchain.toml). Pinned reads confirmed the bridge messenger, common ProxyAdmin, AnchorStateRegistry and SuperchainConfig as part of the deployment graph. The [registry receipt](registry-and-game-samples.json) records all 20 rows listed in the official Ethereum table.
 
 Two providers read 16,077 game instances from DisputeGameFactory `0x069c4c579671f8c120b1327a73217D01Ea2EC5ea`. They agreed on the runtime of the first and last addresses, which represent two distinct bytecode layouts.
 
