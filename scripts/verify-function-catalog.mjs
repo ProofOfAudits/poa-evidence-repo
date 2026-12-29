@@ -196,6 +196,92 @@ for (const protocol of index.protocols) {
       assert.deepEqual(m.reads, [{ endpoint: set.endpoint, runtimeHash: m.runtimeHash }, { endpoint: set.crossCheckEndpoint, runtimeHash: m.runtimeHash }], `${m.address}: clone runtime reads`);
     }
   }
+  if (contractConfig.stashInventoryFile) {
+    const inventory = await read(contractConfig.stashInventoryFile);
+    assert.ok(manifest.files[contractConfig.stashInventoryFile], 'Convex stash census must be hash-pinned');
+    assert.equal(inventory.block, block, 'Convex stash census block differs');
+    assert.equal(inventory.booster, contractsById.get('convex-booster').address);
+    const states = Object.entries(inventory.captures);
+    assert.equal(states.length, 2, 'Convex stash census needs two providers');
+    const [, primary] = states[0];
+    assert.equal(inventory.chainId, '0x1');
+    assert.equal(inventory.blockHash, blockHash);
+    assert.deepEqual(Object.keys(inventory.pinCaptures).sort(), states.map(([endpoint]) => endpoint).sort());
+    const observations = Object.values(inventory.pinCaptures);
+    assert.deepEqual(observations[0], observations[1]);
+    for (const observation of observations) {
+      const [chain, header] = observation.requests;
+      const results = new Map(observation.responses.map((r) => [r.id, r.result]));
+      assert.equal(chain.method, 'eth_chainId');
+      assert.deepEqual(chain.params, []);
+      assert.equal(results.get(chain.id), '0x1');
+      assert.equal(header.method, 'eth_getBlockByNumber');
+      assert.deepEqual(header.params, [block, false]);
+      assert.equal(results.get(header.id).number, block);
+      assert.equal(results.get(header.id).hash, blockHash);
+    }
+    assert.deepEqual(states[1][1], primary, 'Convex stash census differs by provider');
+    assert.equal(primary.length, primary.pools.length);
+    assert.equal(primary.length, 597);
+    const boosterAbi = new Interface([
+      'function poolLength() view returns (uint256)',
+      'function poolInfo(uint256) view returns (address lpToken, address token, address gauge, address rewards, address stash, bool shutdown)',
+    ]);
+    const aggregatorAbi = new Interface([
+      'function aggregate3((address target, bool allowFailure, bytes callData)[] calls) view returns ((bool success, bytes returnData)[] returnData)',
+    ]);
+    assert.equal(inventory.multicall, '0xca11bde05977b3631167028862be2a173976ca11');
+    const [lengthRead, ...batchReads] = primary.observations;
+    assert.equal(lengthRead.to, inventory.booster);
+    assert.equal(lengthRead.data, boosterAbi.encodeFunctionData('poolLength'));
+    assert.equal(Number(boosterAbi.decodeFunctionResult('poolLength', lengthRead.result)[0]), primary.length);
+    const decoded = [];
+    for (const { to, data, result } of batchReads) {
+      assert.equal(to, inventory.multicall);
+      const [requests] = aggregatorAbi.decodeFunctionData('aggregate3', data);
+      const [responses] = aggregatorAbi.decodeFunctionResult('aggregate3', result);
+      assert.equal(requests.length, responses.length);
+      for (let i = 0; i < requests.length; i++) {
+        const [target, allowFailure, callData] = requests[i];
+        assert.equal(target.toLowerCase(), inventory.booster);
+        assert.equal(allowFailure, false);
+        assert.equal(callData, boosterAbi.encodeFunctionData('poolInfo', [decoded.length]));
+        const [ok, returndata] = responses[i];
+        assert.equal(ok, true);
+        const [lpToken, token, gauge, rewards, stash, shutdown] = boosterAbi.decodeFunctionResult('poolInfo', returndata);
+        decoded.push({pool:decoded.length, lpToken, token, gauge, rewards, stash, shutdown});
+      }
+    }
+    assert.deepEqual(decoded, primary.pools);
+    const expected = new Set();
+    for (const [index, pool] of primary.pools.entries()) {
+      assert.equal(pool.pool, index);
+      const address = pool.stash.toLowerCase();
+      if (address !== '0x' + '0'.repeat(40)) expected.add(address);
+    }
+    assert.equal(expected.size, 585);
+    const cloneTemplates = new Map((contractConfig.eip1167Instances ?? []).map(x => [x.key, x.members]));
+    const seen = new Set();
+    const add = (address) => {
+      if (!expected.has(address)) return;
+      assert.ok(!seen.has(address), `Convex stash ${address} was assigned twice`);
+      seen.add(address);
+    };
+    for (const contract of catalog.contracts) {
+      add(contract.address);
+      const instances = contract.eip1167Instances;
+      if (instances) {
+        assert.equal(instances.file, contractConfig.eip1167InstanceFile, `${contract.id}: unexpected instance capture`);
+        assert.deepEqual(instances.members.map(x => x.address), cloneTemplates.get(contract.id));
+        cloneTemplates.delete(contract.id);
+      }
+      for (const member of instances?.members ?? []) add(member.address);
+      for (const member of contract.sameCode?.members ?? []) add(member.address);
+      for (const member of contract.routing?.kind === 'deployment-class' ? contract.routing.instances : []) add(member.address);
+    }
+    assert.equal(cloneTemplates.size, 0, 'Configured Convex clone group was omitted');
+    assert.deepEqual(seen, expected, 'A Convex stash deployment is missing from the catalog');
+  }
   for (const contract of catalog.contracts) {
     const source = await read(contract.sourceUri.replace('/evidence/catalog/', ''));
     assert.equal(source.runtimeObservedAtBlock, true, `${contract.id}: runtime not observed at pinned block`);
@@ -442,6 +528,41 @@ for (const protocol of index.protocols) {
         assert.ok(code?.response?.result, `${contract.id}: no pinned runtime read of same-source deployment ${d.address}`);
         assert.equal(code.label.stored === 'keccak256' ? code.response.result : keccak256(code.response.result), d.runtimeHash, `${contract.id}: same-source deployment ${d.address} runtime hash differs from the pinned read`);
         for (const x of d.reads) assert.equal(x.runtimeHash, d.runtimeHash, `${contract.id}: same-source deployment ${d.address} read from ${x.endpoint} differs`);
+        if (d.sourceVerification?.match === 'verified-runtime-equivalent') {
+          const proofFile = d.sourceVerification.proof;
+          assert.ok(manifest.files[proofFile], `${contract.id}: immutable proof must be hash-pinned`);
+          const file = await read(proofFile);
+          assert.equal(file.schemaVersion, 'poa-verified-runtime-immutables-v1');
+          const proof = file.contracts[contract.id];
+          assert.equal(proof.address, contract.address);
+          for (const field of ['sourceBundleHash', 'compilerSha256', 'runtimeHash']) assert.equal(proof[field], contract[field]);
+          const sample = pinnedRead((l) => l.kind === 'runtime' && l.address.toLowerCase() === contract.address);
+          assert.ok(sample?.response?.result && sample.label.stored === undefined && code.label.stored === undefined);
+          const raw = sample.response.result;
+          const member = code.response.result;
+          assert.equal(raw.length, member.length);
+          const hash = keccak256(raw);
+          assert.equal(hash, proof.runtimeHash);
+          const compilerFile = 'convex-immutable-compiler-receipt.json';
+          assert.ok(manifest.files[compilerFile], `${contract.id}: missing compiler reproduction receipt`);
+          const reproduced = (await read(compilerFile))[contract.id];
+          assert.equal('0x' + reproduced.compilerSha256, proof.compilerSha256);
+          assert.deepEqual(reproduced.immutableRanges, Object.values(proof.immutableReferences).flat().sort((a, b) => a.start - b.start));
+          const normalize = (runtime) => {
+            const bytes = Buffer.from(runtime.slice(2), 'hex');
+            const ranges = Object.values(proof.immutableReferences).flat().sort((a, b) => a.start - b.start);
+            assert.ok(ranges.length);
+            let end = 0;
+            for (const { start, length } of ranges) {
+              assert.ok(Number.isSafeInteger(start) && Number.isSafeInteger(length) && start >= end && length > 0 && start + length <= bytes.length);
+              end = start + length;
+              bytes.fill(0, start, end);
+            }
+            return bytes;
+          };
+          assert.deepEqual(normalize(member), normalize(raw), `${contract.id}: ${d.address} differs outside verified compiler immutable references`);
+        }
+
       }
     }
     if (contract.sameCode) {
