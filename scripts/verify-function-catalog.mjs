@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { cloneWithImmutableArgumentsTarget, eip1167Callable, eip1167Reads, eip1167Target } from './catalog-eip1167.mjs';
 import { verifyConvexStashWrappers } from './catalog-convex-stash-wrappers.mjs';
+import { verifyConvexRewardFactoryInventory } from './catalog-convex-reward-factory.mjs';
 import { FunctionFragment, Interface, keccak256 } from 'ethers';
 
 // Usage: node scripts/verify-function-catalog.mjs [--dir <catalogDir>] (default public/evidence/catalog).
@@ -282,6 +283,11 @@ for (const protocol of index.protocols) {
     }
     assert.equal(cloneTemplates.size, 0, 'Configured Convex clone group was omitted');
     assert.deepEqual(seen, expected, 'A Convex stash deployment is missing from the catalog');
+  }
+  if (contractConfig.virtualRewardInventoryFile) {
+    const filename = contractConfig.virtualRewardInventoryFile;
+    assert.ok(manifest.files[filename], 'Convex reward factory inventory must be hash-pinned');
+    verifyConvexRewardFactoryInventory(await read(filename), await read(contractConfig.stashInventoryFile), contractsById, block, blockHash);
   }
   if (contractConfig.stashWrapperInventoryFile) {
     const filename = contractConfig.stashWrapperInventoryFile;
