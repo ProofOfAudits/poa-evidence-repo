@@ -714,6 +714,11 @@ for (const protocol of index.protocols) {
     }
     for (const f of actual.filter((x) => x.selector)) assert.equal(f.selector, keccak256(Buffer.from(f.signature)).slice(0, 10), `${f.signature}: selector`);
     assert.equal(contract.functionCount, actual.length);
+    if (contract.role === 'extension delegate') {
+      for (const signature of contractConfig.extensionDirectCallSignatures ?? []) {
+        assert.ok(actual.some((entry) => entry.signature === signature), `${contract.id}: missing direct callable ${signature}`);
+      }
+    }
     if (contract.role === 'selector-routed facet' && contract.routing?.kind === 'selector-getter-facet') {
       // A facet routed by the router's getter (facetAddress(bytes4)): every catalog function's pinned read names this facet.
       for (const f of actual) {
