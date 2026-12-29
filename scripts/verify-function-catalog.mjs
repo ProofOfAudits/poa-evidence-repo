@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { cloneWithImmutableArgumentsTarget, eip1167Callable, eip1167Reads, eip1167Target } from './catalog-eip1167.mjs';
+import { verifyConvexStashWrappers } from './catalog-convex-stash-wrappers.mjs';
 import { FunctionFragment, Interface, keccak256 } from 'ethers';
 
 // Usage: node scripts/verify-function-catalog.mjs [--dir <catalogDir>] (default public/evidence/catalog).
@@ -270,7 +271,7 @@ for (const protocol of index.protocols) {
     for (const contract of catalog.contracts) {
       add(contract.address);
       const instances = contract.eip1167Instances;
-      if (instances) {
+      if (instances && cloneTemplates.has(contract.id)) {
         assert.equal(instances.file, contractConfig.eip1167InstanceFile, `${contract.id}: unexpected instance capture`);
         assert.deepEqual(instances.members.map(x => x.address), cloneTemplates.get(contract.id));
         cloneTemplates.delete(contract.id);
@@ -281,6 +282,11 @@ for (const protocol of index.protocols) {
     }
     assert.equal(cloneTemplates.size, 0, 'Configured Convex clone group was omitted');
     assert.deepEqual(seen, expected, 'A Convex stash deployment is missing from the catalog');
+  }
+  if (contractConfig.stashWrapperInventoryFile) {
+    const filename = contractConfig.stashWrapperInventoryFile;
+    assert.ok(manifest.files[filename], 'Convex stash wrapper census must be hash-pinned');
+    verifyConvexStashWrappers(await read(filename), contractsById, block, blockHash);
   }
   for (const contract of catalog.contracts) {
     const source = await read(contract.sourceUri.replace('/evidence/catalog/', ''));
