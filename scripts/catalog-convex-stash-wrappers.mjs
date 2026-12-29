@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { Interface } from 'ethers';
 
 const multicall = '0xca11bde05977b3631167028862be2a173976ca11';
-const crv = '0xd533a949740bb3306d119cc777fa900ba034cd52cd';
+const crv = '0xd533a949740bb3306d119cc777fa900ba034cd52';
 const zero = '0x' + '0'.repeat(40);
 const aggregator = new Interface([
   'function aggregate3((address target, bool allowFailure, bytes callData)[] calls) view returns ((bool success, bytes returnData)[] returnData)',
