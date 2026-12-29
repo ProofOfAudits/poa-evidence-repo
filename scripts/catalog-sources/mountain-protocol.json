@@ -1,0 +1,113 @@
+{
+  "id": "mountain-protocol",
+  "name": "Mountain Protocol USDM and wUSDM",
+  "version": "Ethereum Mainnet",
+  "deploymentSource": "https://docs.mountainprotocol.com/legacy-docs/usdm-token.md",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-mountain-protocol-2026-12-28.json",
+  "storeRuntime": "hash",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/mountain-protocol.summary.json",
+  "contracts": [
+    {
+      "key": "mountain-protocol-usdm",
+      "address": "0x59D9356E565Ab3A36dD77763Fc0d87fEaf85508C",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "mountain-protocol-usdm-implementation",
+      "deploymentNote": "USDM Ethereum address from the issuer\u2019s legacy registry, confirmed by the OpenZeppelin report."
+    },
+    {
+      "key": "mountain-protocol-usdm-implementation",
+      "address": "0x7f2f92C4dbDa28d8CD7d046e005F65C0540F331e",
+      "role": "implementation",
+      "storage": "mountain-protocol-usdm",
+      "compilationTarget": "contracts/USDM.sol:USDM"
+    },
+    {
+      "key": "mountain-protocol-wusdm",
+      "address": "0x57F5E098CaD7A3D1Eed53991D4d66C45C9AF7812",
+      "role": "proxy surface",
+      "storage": "self",
+      "compilationTarget": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol:ERC1967Proxy",
+      "proxyKind": "eip1967",
+      "proxyOf": "mountain-protocol-wusdm-implementation",
+      "deploymentNote": "wUSDM Ethereum address from the issuer\u2019s legacy registry, confirmed by the OpenZeppelin report."
+    },
+    {
+      "key": "mountain-protocol-wusdm-implementation",
+      "address": "0x616B7f7D7FAAF87beaA35c5759425cCCf4c9DB0c",
+      "role": "implementation",
+      "storage": "mountain-protocol-wusdm",
+      "compilationTarget": "contracts/wUSDM.sol:wUSDM"
+    },
+    {
+      "key": "mountain-protocol-wusdm-original-implementation",
+      "address": "0x6CB6107f84c7559707AF026C9ED83cfc5DCb72E9",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "contracts/wUSDM.sol:wUSDM",
+      "deploymentNote": "Original wUSDM implementation from the two-provider historical slot at proxy creation block 18,293,692. The code remains deployed at the catalog snapshot."
+    },
+    {
+      "key": "mountain-protocol-usdm-ccip-pool",
+      "address": "0x4109f7E577596432458F8D4DC2E78637428D5614",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "src/v0.8/ccip/pools/BurnWithFromMintRebasingTokenPool.sol:BurnWithFromMintRebasingTokenPool",
+      "deploymentNote": "The token-specific CCIP pool for Ethereum USDM. USDM\u2019s live role reads identify it as both a minter and burner."
+    }
+  ],
+  "extraReads": [
+    {
+      "kind": "call",
+      "contract": "mountain-protocol-wusdm-implementation",
+      "at": "0x57F5E098CaD7A3D1Eed53991D4d66C45C9AF7812",
+      "method": "asset",
+      "expectKey": "mountain-protocol-usdm"
+    },
+    {
+      "kind": "call",
+      "contract": "mountain-protocol-usdm-ccip-pool",
+      "method": "getToken",
+      "expectKey": "mountain-protocol-usdm"
+    },
+    {
+      "kind": "call",
+      "contract": "mountain-protocol-usdm-implementation",
+      "at": "0x59D9356E565Ab3A36dD77763Fc0d87fEaf85508C",
+      "method": "hasRole",
+      "args": [
+        "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+        "0x4109f7E577596432458F8D4DC2E78637428D5614"
+      ],
+      "expect": "true",
+      "note": "USDM MINTER_ROLE at its CCIP pool"
+    },
+    {
+      "kind": "call",
+      "contract": "mountain-protocol-usdm-implementation",
+      "at": "0x59D9356E565Ab3A36dD77763Fc0d87fEaf85508C",
+      "method": "hasRole",
+      "args": [
+        "0x3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a848",
+        "0x4109f7E577596432458F8D4DC2E78637428D5614"
+      ],
+      "expect": "true",
+      "note": "USDM BURNER_ROLE at its CCIP pool"
+    }
+  ],
+  "limitations": [
+    {
+      "computed": "not-included"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Other chains and third-party CCIP and Uniswap deployments",
+      "reason": "The issuer\u2019s token system includes the dedicated Ethereum USDM pool. Other CCIP network infrastructure, Uniswap and non-Ethereum deployments are separate."
+    }
+  ]
+}
