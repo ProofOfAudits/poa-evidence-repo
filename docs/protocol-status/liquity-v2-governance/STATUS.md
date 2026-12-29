@@ -4,4 +4,6 @@ The official [Liquity deployment registry](https://docs.liquity.org/v2-documenta
 
 The January 2025 [Coinspect Governance audit](https://www.coinspect.com/doc/Coinspect%20-%20Smart%20Contract%20Audit%20-%20Liquity%20-%20Bold%20Governance%20-%20v250120.pdf) names the repository at `1c379b59f184f5805cf851d3969c6d0f800626b1` on physical page 7, section 3. The report's SHA-256 is `e4b665f31ce32759ed620ec66cc6d4ec73183146695ba6b4c14d1ba6a35b0fc4`. The compiler AST and full deployed ABI resolve 52 Governance entries and 9 UserProxy implementation entries to exact byte matches of their defining source files at that report revision. See [the per-callable source receipt](coinspect-source-receipt.json).
 
+Two RPC providers agreed on ten sampled block windows for the factory’s `DeployUserProxy` event. The five distinct proxy addresses in those windows have exact EIP-1167 runtime pointing to the verified implementation. Two providers independently agreed on each runtime. See [the event and bytecode receipt](user-proxy-event-samples.json).
+
 The governance product remains in draft while the deployment inventory is reconciled. Remaining work includes the factory-created user proxies, registered incentives and the source and scope checks for their callable entries.
