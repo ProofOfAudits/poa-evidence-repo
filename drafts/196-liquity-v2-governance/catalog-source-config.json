@@ -1,0 +1,79 @@
+{
+  "id": "liquityv2-governance",
+  "name": "Liquity V2 Governance",
+  "version": "Governance and initial Solidity reward initiatives \u00b7 Ethereum",
+  "deploymentSource": "https://github.com/liquity/bold/blob/d262669ef3c4d37bf0544df3bb2624c07b8a5ee0/contracts/addresses/1.json",
+  "evidenceMode": "full",
+  "pinnedExtension": "pinned-state-liquity-v2-governance-2026-12-29.json",
+  "reportBindingPath": "(?!)",
+  "reportSummary": "reports/coinspect-governance.summary.json",
+  "contracts": [
+    {
+      "key": "liquity-v2-governance",
+      "address": "0x807def5e7d057df05c796f4bc75c3fe82bd6eee1",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/V2-gov/src/Governance.sol:Governance",
+      "deployments": {
+        "pointer": "/governance/governance"
+      }
+    },
+    {
+      "key": "liquity-v2-user-proxy",
+      "address": "0x65f9a98009aecaa3fc8a3a83fef44e2b6931a7b2",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/V2-gov/src/UserProxy.sol:UserProxy",
+      "addressRead": {
+        "contract": "liquity-v2-governance",
+        "method": "userProxyImplementation"
+      }
+    },
+    {
+      "key": "liquity-v2-usdc-initiative",
+      "address": "0xba415afa8fcd65196764b5e08cb4dbf90bee33b4",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/V2-gov/src/CurveV2GaugeRewards.sol:CurveV2GaugeRewards",
+      "deployments": {
+        "pointer": "/governance/curveUsdcBoldInitiative"
+      }
+    },
+    {
+      "key": "liquity-v2-lusd-initiative",
+      "address": "0x0c76eae597afa2aa163a8c845f7e7e870256ac7e",
+      "role": "direct contract",
+      "storage": "self",
+      "compilationTarget": "lib/V2-gov/src/CurveV2GaugeRewards.sol:CurveV2GaugeRewards",
+      "deployments": {
+        "pointer": "/governance/curveLusdBoldInitiative"
+      }
+    }
+  ],
+  "limitations": [
+    {
+      "computed": "not-included"
+    }
+  ],
+  "notIncluded": [
+    {
+      "item": "Other historical and active reward initiatives",
+      "reason": "Tracked by registration and runtime receipts. Some exact source or scope proofs remain open."
+    },
+    {
+      "item": "Curve pools, Curve gauges and DeFi Collective Safe",
+      "reason": "Separate protocol implementations. Curve Vyper code and the Safe singleton selection are recorded in the official deployment replay."
+    },
+    {
+      "item": "LQTY, LUSD and Liquity V1 staking",
+      "reason": "Separate Ethereum deployments already handled in the Liquity V1 coverage."
+    }
+  ],
+  "deploymentRegistry": {
+    "kind": "json-pointer",
+    "repo": "liquity/bold",
+    "commit": "d262669ef3c4d37bf0544df3bb2624c07b8a5ee0",
+    "file": "contracts/addresses/1.json",
+    "sha256": "e5ad2915ed6979962088bee2f7f18b300b82c4b78371b5bb118c8935644c188d"
+  }
+}
