@@ -14,3 +14,12 @@ The [issuer’s Ethereum token registry](https://docs.mountainprotocol.com/legac
 Both proxy implementation slots were read directly. The two providers also agreed on the original wUSDM implementation at proxy creation block 18,293,692. The [Chainlink directory](https://docs.chain.link/ccip/directory/mainnet/token/USDM) identifies the USDM-specific CCIP pool. Its pinned `getToken()` points to USDM, which grants that pool its minter and burner roles. Shared CCIP infrastructure, the Safe authorities and Uniswap liquidity contracts are separate systems.
 
 The [OpenZeppelin reports](https://github.com/mountainprotocol/audits/tree/a024026945c8fac46c40073439c8c830ae49c329) identify the reviewed USDM revision `d548aa6f037d9c7ed653a8004f83949b70133c7a` and wUSDM revision `97f99eeeb8f94540b8a33ffd69026234398a2a8e`. The final fix revisions are retained in the evidence separately. The three deployed implementation defining files differ from their respective reviewed revisions.
+
+| Status | Callable entries |
+| --- | ---: |
+| Audited, same code | 0 |
+| Audited earlier version, code changed | 54 |
+| Audit found, code not confirmed | 0 |
+| No report found yet | 119 |
+
+The four checkers returned zero failures and zero unavailable results. The production export preserved all 145,163 callable entries in the preceding release.
