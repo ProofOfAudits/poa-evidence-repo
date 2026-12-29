@@ -9,3 +9,5 @@ At block 26,392,435, the two wrapper-enabled stash templates account for 446 Boo
 Every new address inherits the same 12 callable implementation entries when the implementation runs. All 12 currently display **No report found yet** under the same previously verified defining-source search. The four held public Convex platform audits have no matching reviewed scope for that defining file. The 647 Convex callable row IDs and statuses have the same meaning, with the cloned addresses registered separately in the implementation's address membership list.
 
 The reward-pool address in each token record describes a separate deployment. The `rewardAddress` references are retained as route evidence. A complete inventory of the VirtualBalanceRewardPool family also requires the older stash classes and any other parents that use RewardFactory.
+
+The wrapper list covers 82 shut-down stashes. The 508 new addresses have no overlap in the previously published catalog or the catalog changes in 22 other open pull requests. An independent reviewer decoded both providers' captures and re-queried the pinned chain, template, and samples from both wrapper-enabled families.
