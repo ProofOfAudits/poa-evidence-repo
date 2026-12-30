@@ -1,3 +1,5 @@
 # YieldNest on Ethereum
 
-The DefiLlama adapter lists four Ethereum vaults and an asset registry. The draft will reconcile the protocol's own deployment manifests and report scopes across each product.
+The [DefiLlama adapter](https://github.com/DefiLlama/DefiLlama-Adapters/blob/7cd53db49ea935b9aa64794690629250d96c716b/projects/yieldnest/index.js) names ynETH, ynETHx, ynUSDx, ynRWAx and the LSD registry. First-party GitHub files corroborate all five addresses. Eight deployment manifests provide 124 distinct nonzero address references, including application contracts, proxies, implementations, admins and operators. Pinned Ethereum reads are required to determine the callable deployment set.
+
+Page 5 of the [ChainSecurity report](https://github.com/yieldnest/Publications/blob/218078c9e52697fc5be0de3fe70e49e47111f95a/audits/chainsecurity_yieldnest_protocol_audit.pdf) names four reviewed revisions and the files in scope. Six named files were fetched at its final reviewed revision. Four corresponding paths differ in the later public snapshot, and two paths are absent there. The report digest and source comparisons are in the [evidence receipt](deployment-and-report-evidence.json). The comparison still needs a deployed build, and the remaining YieldNest products need their own report scope and function-level bindings.
