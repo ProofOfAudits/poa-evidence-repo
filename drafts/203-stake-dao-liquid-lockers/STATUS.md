@@ -1,3 +1,5 @@
 # Stake DAO Liquid Lockers on Ethereum
 
-The Stake DAO adapter reads the protocol’s locker registry. This draft will reconcile the Ethereum address book with its locker and strategy source and the report scopes.
+The [DefiLlama adapter](https://github.com/DefiLlama/DefiLlama-Adapters/blob/7cd53db49ea935b9aa64794690629250d96c716b/projects/stakedao/index.js) reads the protocol's locker configuration. Stake DAO’s [Ethereum address book](https://github.com/stake-dao/address-book/blob/61f0cfbcc546f4b855594fd5bde307b652ac478f/src/lockers/1.sol) lists 84 distinct address references across 11 locker families, including dependencies. The [evidence receipt](deployment-and-report-evidence.json) records these references and the shared DAO registry.
+
+The [Obront OnlyBoost report](https://github.com/stake-dao/audits/blob/33730190bb80bdc3966c9ef97de9876f94ece757/onlyboost/2023-11-22_zachobront_onlyboost.md) names ten files and the reviewed revision. All ten files were fetched at that revision. They contain 69 public or external declarations. All ten differ byte for byte at the newer public revision checked. That comparison covers the documented OnlyBoost scope. Pinned contract runtimes and report evidence for the other locker families remain open.
