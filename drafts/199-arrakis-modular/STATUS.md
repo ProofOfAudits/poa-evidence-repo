@@ -1,0 +1,3 @@
+# Arrakis Modular on Ethereum
+
+The [DefiLlama adapter](https://github.com/DefiLlama/DefiLlama-Adapters/blob/7f0a5ab605801bf9ee273747baa9eef4e0631228/projects/arrakis-modular/index.js) and [official deployment registry](https://github.com/ArrakisFinance/arrakis-docs/blob/46d63e1e5a0504c1803cd691d7ab57c7ff58fb56/src/text/arrakisModular/deployments.md) both identify the Ethereum Meta Vault Factory at `0x820FB8127a689327C863de8433278d6181123982`. The draft will record the static registry, recursive vault and module inventory, and per-file report evidence. Catalog publication requires the pinned Ethereum replay and verified source checks.
