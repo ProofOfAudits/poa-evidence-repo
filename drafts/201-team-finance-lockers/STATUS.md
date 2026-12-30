@@ -1,0 +1,5 @@
+# Team Finance liquidity lockers on Ethereum
+
+[DefiLlama's locker configuration](https://github.com/DefiLlama/DefiLlama-Adapters/blob/7cd53db49ea935b9aa64794690629250d96c716b/projects/team-finance/config.js) lists three custody addresses with two read interfaces. [TrustSwap's widget configuration](https://github.com/trustswap/teamfinance-widget-staking/blob/380145bcd17928f02c14cf235adeea5cfb5d3a97/src/resources/config.ts) confirms one of those custody addresses and identifies a separate Ethereum locker factory.
+
+The [address and ABI receipt](deployment-and-source-inventory.json) keeps the adapter's indexed `getDepositDetails(uint256)` distinct from the first-party widget ABI's zero-argument `getDepositDetails()`. The widget ABI declares ten functions. Their deployed addresses still need to be tied to verified builds. The remaining steps are to replay the locker factory through block 26,392,435, reconcile the two older custody addresses, and obtain report scope and reviewed code for the relevant builds. No status rows have been generated.

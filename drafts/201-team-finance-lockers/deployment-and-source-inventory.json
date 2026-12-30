@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "protocol": "Team Finance liquidity lockers",
+  "chainId": 1,
+  "targetBlock": 26392435,
+  "defiLlamaLockerConfig": {
+    "url": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/7cd53db49ea935b9aa64794690629250d96c716b/projects/team-finance/config.js",
+    "blobSha": "3ee79c192bf17c7051d3df31ae4ef7fa070e7cf6"
+  },
+  "firstPartyWidgetConfig": {
+    "url": "https://github.com/trustswap/teamfinance-widget-staking/blob/380145bcd17928f02c14cf235adeea5cfb5d3a97/src/resources/config.ts",
+    "blobSha": "9760cb1f709a7e000d15a1f120c93393f1c62976"
+  },
+  "adapterLockerContracts": [
+    {
+      "address": "0xe2fe530c047f2d85298b07d9333c05737f1435fb",
+      "adapterAbi": {
+        "url": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/7cd53db49ea935b9aa64794690629250d96c716b/projects/team-finance/lockcontract_v3.abi.json",
+        "blobSha": "6faeb35b71fbbc45b93d940eed66c424adba32f8"
+      },
+      "adapterReads": {
+        "depositId": "uint256:depositId",
+        "getDepositDetails": "function getDepositDetails(uint256 _id) view returns (address _tokenAddress, address _withdrawalAddress, uint256 _tokenAmount, uint256 _unlockTime, bool _withdrawn, uint256 _tokenId, bool _isNFT)"
+      },
+      "matchingWidgetAddress": "lockToken"
+    },
+    {
+      "address": "0xdbf72370021babafbceb05ab10f99ad275c6220a",
+      "adapterAbi": {
+        "url": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/7cd53db49ea935b9aa64794690629250d96c716b/projects/team-finance/lockcontract.abi.json",
+        "blobSha": "21b439f93e7432966c9218644447e08d712cc41e"
+      },
+      "adapterReads": {
+        "depositId": "uint256:depositId",
+        "getDepositDetails": "function getDepositDetails(uint256 _id) view returns (address _tokenAddress, address _withdrawalAddress, uint256 _tokenAmount, uint256 _unlockTime, bool _withdrawn)"
+      },
+      "matchingWidgetAddress": null
+    },
+    {
+      "address": "0xc77aab3c6d7dab46248f3cc3033c856171878bd5",
+      "adapterAbi": {
+        "url": "https://github.com/DefiLlama/DefiLlama-Adapters/blob/7cd53db49ea935b9aa64794690629250d96c716b/projects/team-finance/lockcontract.abi.json",
+        "blobSha": "21b439f93e7432966c9218644447e08d712cc41e"
+      },
+      "adapterReads": {
+        "depositId": "uint256:depositId",
+        "getDepositDetails": "function getDepositDetails(uint256 _id) view returns (address _tokenAddress, address _withdrawalAddress, uint256 _tokenAmount, uint256 _unlockTime, bool _withdrawn)"
+      },
+      "matchingWidgetAddress": null
+    }
+  ],
+  "firstPartyLockerFactory": {
+    "address": "0xca433f463321aeb9a42d1a0e684f8f680c94782c",
+    "role": "Locker factory referenced by the TrustSwap widget",
+    "factoryInventoryRequired": true
+  },
+  "firstPartyLockerAbi": {
+    "url": "https://github.com/trustswap/teamfinance-widget-staking/blob/380145bcd17928f02c14cf235adeea5cfb5d3a97/src/resources/abi/ERC20Locker.json",
+    "blobSha": "b491fbac530b22d9109a36150a458602a0063798",
+    "declaredFunctions": [
+      {
+        "signature": "claimRewards(address,uint256)",
+        "outputTypes": []
+      },
+      {
+        "signature": "extendLockDuration(uint256)",
+        "outputTypes": []
+      },
+      {
+        "signature": "getDepositDetails()",
+        "outputTypes": [
+          "address",
+          "address",
+          "uint256",
+          "uint256",
+          "uint256",
+          "uint256",
+          "bool"
+        ]
+      },
+      {
+        "signature": "getRewards(address)",
+        "outputTypes": [
+          "uint256"
+        ]
+      },
+      {
+        "signature": "initialize(address,address,uint256)",
+        "outputTypes": []
+      },
+      {
+        "signature": "owner()",
+        "outputTypes": [
+          "address"
+        ]
+      },
+      {
+        "signature": "renounceOwnership()",
+        "outputTypes": []
+      },
+      {
+        "signature": "transferLocks(address)",
+        "outputTypes": []
+      },
+      {
+        "signature": "transferOwnership(address)",
+        "outputTypes": []
+      },
+      {
+        "signature": "withdrawTokens(uint256)",
+        "outputTypes": []
+      }
+    ],
+    "bindingEvidence": "The widget exports this ERC20Locker ABI separately. Its zero-argument getDepositDetails differs from the adapter custody method getDepositDetails(uint256). Resolve deployed instances and bound ABI before assigning callable coverage."
+  },
+  "auditSearchLead": {
+    "url": "https://www.team.finance/file/audit.pdf",
+    "state": "Public report link still needs a qualifying report artifact and code-scope evidence."
+  }
+}
