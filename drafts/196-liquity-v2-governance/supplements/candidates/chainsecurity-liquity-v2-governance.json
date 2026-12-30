@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "poa-evidence-candidate-v1",
+  "ingestionId": "liquity-v2-governance-chainsecurity",
+  "origin": {
+    "url": "https://www.chainsecurity.com/reports/Liquity/ChainSecurity_Liquity_LiquityV2Governance_Audit.pdf",
+    "publisher": "ChainSecurity",
+    "fetchedAt": "2026-12-29T23:59:50Z",
+    "contentSha256": "99845a85ae4099dba8d1098d2b6b8c9ed71e04dd01d83afdb49382214b142c4a",
+    "etag": null,
+    "contentType": "application/pdf",
+    "discoveredVia": "https://www.chainsecurity.com/security-audit/liquity-v2-voting/"
+  },
+  "report": {
+    "title": "Liquity V2 Governance Smart Contracts Audit",
+    "firmName": "ChainSecurity",
+    "publishedAt": null,
+    "reportUri": "https://www.chainsecurity.com/reports/Liquity/ChainSecurity_Liquity_LiquityV2Governance_Audit.pdf"
+  },
+  "reviewedCode": {
+    "repositoryUrl": "https://github.com/liquity/V2-gov",
+    "reviewedCommit": "e7ed5341f2f54fb9bf89497a7be294c61f21ebe3",
+    "recheckCommit": null,
+    "chainId": null,
+    "deploymentAddress": null
+  },
+  "claims": [
+    {
+      "claimId": "liquity-chainsecurity-final",
+      "kind": "reviewed_revision",
+      "target": "e7ed5341f2f54fb9bf89497a7be294c61f21ebe3",
+      "statement": "ChainSecurity identifies the final reviewed revision.",
+      "sourceLocation": {
+        "documentSha256": "99845a85ae4099dba8d1098d2b6b8c9ed71e04dd01d83afdb49382214b142c4a",
+        "locator": "page:5;section:2.1 Scope",
+        "page": 5,
+        "quote": "e7ed5341f2f54fb9bf89497a7be294c61f21ebe3",
+        "quoteSha256": "3706464658051693013a16e2dec626fdbf62d8e59defc39f011d31f5117ea4f6"
+      },
+      "evidenceLevel": "publisher_documented"
+    },
+    {
+      "claimId": "liquity-chainsecurity-bribe",
+      "kind": "included_contract",
+      "target": "src/BribeInitiative.sol:BribeInitiative",
+      "statement": "ChainSecurity lists the defining file in scope.",
+      "sourceLocation": {
+        "documentSha256": "99845a85ae4099dba8d1098d2b6b8c9ed71e04dd01d83afdb49382214b142c4a",
+        "locator": "page:5;section:2.1 Scope",
+        "page": 5,
+        "quote": "src/BribeInitiative.sol",
+        "quoteSha256": "c72a2a822832a51370026bb0d7f099e5d218ba6c11f3c5b8bcf4588e631adbb2"
+      },
+      "evidenceLevel": "publisher_documented"
+    },
+    {
+      "claimId": "liquity-chainsecurity-excluded-donations",
+      "kind": "excluded_contract",
+      "target": "src/UniV4Donations.sol:UniV4Donations",
+      "statement": "ChainSecurity expressly excludes the UniV4Donations contract.",
+      "sourceLocation": {
+        "documentSha256": "99845a85ae4099dba8d1098d2b6b8c9ed71e04dd01d83afdb49382214b142c4a",
+        "locator": "page:6;section:2.1.1 Excluded from scope",
+        "page": 6,
+        "quote": "src/UniV4Donations.sol (removed in version 4)",
+        "quoteSha256": "b5682f6e0a77b67fc198d319a338799cd9dc8922c60a73aabdb04fb29c59f233"
+      },
+      "evidenceLevel": "publisher_documented"
+    }
+  ],
+  "codeLinkage": {
+    "status": "unlinked",
+    "sourceBundleSha256": null,
+    "compiler": null,
+    "matchQuality": null,
+    "transformations": [],
+    "verifier": null
+  },
+  "blockers": [
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "No deterministic build with a pinned compiler has been reproduced.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "No deployed runtime bytecode has been matched to a reproduced build.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+      "claimId": null
+    }
+  ],
+  "extraction": {
+    "method": "ai",
+    "modelOrToolVersion": "POA Evidence Collector 1.0.0"
+  },
+  "publicationState": "candidate"
+}
