@@ -7,3 +7,5 @@ The [two-provider runtime screen](runtime-screen.json) confirms deployed code at
 The [original SlowMist report and revision receipts](report-source-comparisons.json) identify the Few core review commit and a separate fixed commit. The audited GitHub revision could not be inspected publicly. File-level binding, inherited scope and the release checks remain open.
 
 The [compiler declaration receipt](representative-declarations.json) maps 1,848 entries from the existing callable inventory to their defining Solidity declarations. A full runtime rebuild supports 1,848 of these entries. Configuration and reviewed dependency scope still require separate evidence.
+
+The [factory core getter](core-read.json) also identifies a deployed Core dependency. Its [pinned runtime](core-runtime.json) matches a verified bundle containing [31 direct callable entries](core-callables.json). This brings the factory, wrappers and discovered Core dependency to **86 deployed addresses and 1,889 direct entries**. The [review revision recheck](review-revision-recheck.json) records the unavailable original revision and publisher-mirror probe. Core's own report scope remains open.
