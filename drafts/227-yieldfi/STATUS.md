@@ -5,3 +5,5 @@ The [pinned DefiLlama adapter](registry-references.json) identifies ten Ethereum
 The [pinned route receipts](proxy-routes.json) bind ten implementation paths to seven distinct runtime-matched targets. Their implementation ABIs provide 479 delegated address–selector candidates. Forty-nine are behind the one shell with verified runtime. The other 430 remain candidate selectors pending shell and dispatcher proof. Additional dependencies and historical deployment discovery remain open.
 
 The [report and source receipts](report-source-comparisons.json) record the official Sherlock and Cyfrin scopes and the source lookup attempts. The tested Sherlock revision paths were unavailable in the cited repository, and the old Cyfrin report revision prefixes did not resolve in the public source repository. Full function-scope review and release checks remain open.
+
+The [shell rebuilds](shell-rebuilds.json) recover the executable bytes of five more transparent proxies with different compiler metadata, adding shell evidence for 270 delegated selector pairs. Four shells remain unresolved, and the five recovered shells still require full build identity.
