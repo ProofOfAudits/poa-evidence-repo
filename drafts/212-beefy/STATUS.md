@@ -1,3 +1,7 @@
 # Beefy on Ethereum
 
-Draft deployment and callable evidence for the DefiLlama product.
+[DefiLlama's Beefy adapter](https://github.com/DefiLlama/DefiLlama-Adapters/blob/master/projects/beefy/index.js) identifies this candidate. Beefy's [official API](https://api.beefy.finance/vaults/all) and [pinned Ethereum frontend deployment registry](https://github.com/beefyfinance/beefy-v2/blob/0e05b31a6a84ee1f927b1f6aa1b200f20ae55e7a/src/config/vault/ethereum.json) identify the same 304 distinct vault addresses, including 120 active and 184 end-of-life entries.
+
+At Ethereum block 26,392,435, two RPC providers independently agreed on [286 nonzero strategy targets](pinned-strategies.json), each of which matches the strategy reported by Beefy's API. Eighteen vaults yielded no address from the standard strategy getter and require separate routing checks. The combined [vault and strategy inventory](vault-and-strategy-addresses.json) contains 590 distinct addresses.
+
+Four original reports from the [Beefy audit archive](https://github.com/beefyfinance/beefy-audits/tree/e19a496ea5e46f6067aa5a64fd435e6796fa06b5) have [file hashes, review identifiers and scope pages](report-scopes.json). The wrapper report names a public GitHub revision. The concentrated-liquidity reports cover specific projects and versions. A wrapper or concentrated-liquidity review cannot establish coverage of the vault and strategy registry. Pinned runtime, implementation, delegated callable and report-scope checks are required before this draft can ship.
