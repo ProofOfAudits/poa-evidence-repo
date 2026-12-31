@@ -1,3 +1,7 @@
-# Ring Few on Ethereum
+# Ring Few wrapped-token registry on Ethereum
 
-The DefiLlama adapter identifies this Ethereum deployment family. Deployment discovery, callable enumeration, audit report binding and release checks are in progress.
+The [DefiLlama adapter and primary references](registry-references.json) identify the Few Ethereum wrapper factory. The [pinned factory reads](deployment-discovery.json) returned its 84 indexed wrapper addresses on both providers at Ethereum block 26,392,435. The [inventory](inventory-addresses.json) contains those wrappers and their factory. The underlying assets and other Ring products have separate scopes.
+
+The [two-provider runtime screen](runtime-screen.json) confirms deployed code at all 85 addresses. The [verified ABIs](callables.json) contain 1,396 direct callable entries across 64 addresses. The other 21 wrappers have the identical full pinned runtime hash as a source-backed wrapper. The [runtime family evidence](runtime-families.json) adds 462 direct address–callable entries for **1,858 total**.
+
+The [original SlowMist report and revision receipts](report-source-comparisons.json) identify the Few core review commit and a separate fixed commit. The audited GitHub revision could not be inspected publicly. File-level binding, inherited scope and the release checks remain open.
