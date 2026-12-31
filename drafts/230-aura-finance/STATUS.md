@@ -6,6 +6,6 @@ Tenderly and Alchemy corroborated deployed bytecode at 71 screened addresses at 
 
 The Code4rena report identifies 37 unique revision and Solidity file combinations. The draft records primary-file comparisons for 27 matching runtime groups. Final report scope, commit roles and per-function audit status remain open. [Audit and GitHub evidence](audit-source-leads.json)
 
-Release is pending an integrated website export, positive coverage through all four status checkers, and an independent review.
+Release is pending an integrated website export, complete callable classifications and passing results from all four status checkers, and an independent review.
 
 The follow-up [compiler declaration map](callable-provenance.json) resolved all 67 distinct runtime groups for the 71 screened addresses. It maps **1,183 direct address/function pairs** by including deployments that share an identical runtime. The 1,131 grouped declarations include 524 whose defining files have a GitHub path cited by the contest report. The comparisons preserve the cited revisions and differences for review. The Booster pool inventory still needs full runtime and dependency reconciliation.
