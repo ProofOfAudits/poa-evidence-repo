@@ -5,3 +5,5 @@ The [DefiLlama adapter](https://github.com/DefiLlama/DefiLlama-Adapters/blob/mas
 The [pinned runtime screen](runtime-screen.json) confirmed deployment code for 73 addresses and encountered one unresolved read. Twenty-seven returned a source-bundle runtime match. Proxy implementations and their ABI coverage are still being reconciled.
 
 The [report receipts](report-scopes.json) record the original report hashes, named revisions and physical scope pages for ChainSecurity, Enigma Dark and Sigma Prime. Report credits depend on the deployed implementation and source comparisons.
+
+The [direct callable receipt](callables.json) records every callable ABI entry returned by source bundles that matched the pinned runtime across 27 addresses, for 263 address and callable pairs. Delegated and additional factory-created contract routes require separate proof.
