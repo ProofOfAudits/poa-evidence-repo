@@ -11,3 +11,5 @@ The [source rebuilds](source-rebuilds.json) reproduced pinned runtime at 4 addit
 The [compiler declaration receipt](representative-declarations.json) maps 29,800 entries from the existing callable inventory to their defining Solidity declarations. For 29,800 entries, the rebuild matches the executable bytes with differing compiler metadata. Configuration and reviewed dependency scope still require separate evidence.
 
 The [review revision recheck](review-revision-recheck.json) queried both OpenZeppelin-reviewed GitHub revisions and the public repository snapshot. Both reviewed revisions returned no matching public commit. The current repository snapshot resolved independently. Audit classification remains open.
+
+The [source-registry recheck](source-registry-recheck.json) matched the pinned runtime at 10 more addresses and added 148 direct ABI entries, bringing the total to **39,073**. All 799 addresses in the current inventory now have a source-backed direct ABI. Historical V1 completeness and per-callable binding to the reviewed version remain open.
