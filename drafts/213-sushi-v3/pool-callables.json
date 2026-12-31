@@ -1,0 +1,1380 @@
+{
+  "compiler": "0.7.6+commit.7338295f",
+  "compilerSha256": "bd69ea85427bf2f4da74cb426ad951dd78db9dfdd01d791208eccc2d4958a6bb",
+  "inputSha256": "0f2e3e4b5d353833748ae01e914d37f677aab782771f2057f5ad5f0e4e5b86a3",
+  "factoryArtifactMatchesRebuiltRuntime": true,
+  "compilerImmutableRanges": {
+    "380": [
+      {
+        "length": 32,
+        "start": 8315
+      },
+      {
+        "length": 32,
+        "start": 8829
+      },
+      {
+        "length": 32,
+        "start": 10457
+      }
+    ],
+    "384": [
+      {
+        "length": 32,
+        "start": 2258
+      },
+      {
+        "length": 32,
+        "start": 4853
+      },
+      {
+        "length": 32,
+        "start": 6740
+      },
+      {
+        "length": 32,
+        "start": 7822
+      },
+      {
+        "length": 32,
+        "start": 9150
+      },
+      {
+        "length": 32,
+        "start": 15650
+      }
+    ],
+    "388": [
+      {
+        "length": 32,
+        "start": 4551
+      },
+      {
+        "length": 32,
+        "start": 6789
+      },
+      {
+        "length": 32,
+        "start": 7924
+      },
+      {
+        "length": 32,
+        "start": 9284
+      },
+      {
+        "length": 32,
+        "start": 10529
+      },
+      {
+        "length": 32,
+        "start": 15979
+      }
+    ],
+    "392": [
+      {
+        "length": 32,
+        "start": 3311
+      },
+      {
+        "length": 32,
+        "start": 6603
+      },
+      {
+        "length": 32,
+        "start": 6658
+      },
+      {
+        "length": 32,
+        "start": 10565
+      }
+    ],
+    "396": [
+      {
+        "length": 32,
+        "start": 3072
+      },
+      {
+        "length": 32,
+        "start": 10493
+      },
+      {
+        "length": 32,
+        "start": 19402
+      },
+      {
+        "length": 32,
+        "start": 19452
+      }
+    ],
+    "400": [
+      {
+        "length": 32,
+        "start": 8174
+      },
+      {
+        "length": 32,
+        "start": 19295
+      },
+      {
+        "length": 32,
+        "start": 19350
+      }
+    ],
+    "5": [
+      {
+        "length": 32,
+        "start": 11259
+      }
+    ]
+  },
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "int24",
+          "name": "tickLower",
+          "type": "int24"
+        },
+        {
+          "indexed": true,
+          "internalType": "int24",
+          "name": "tickUpper",
+          "type": "int24"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "amount",
+          "type": "uint128"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount0",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount1",
+          "type": "uint256"
+        }
+      ],
+      "name": "Burn",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "int24",
+          "name": "tickLower",
+          "type": "int24"
+        },
+        {
+          "indexed": true,
+          "internalType": "int24",
+          "name": "tickUpper",
+          "type": "int24"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "amount0",
+          "type": "uint128"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "amount1",
+          "type": "uint128"
+        }
+      ],
+      "name": "Collect",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "amount0",
+          "type": "uint128"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "amount1",
+          "type": "uint128"
+        }
+      ],
+      "name": "CollectProtocol",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount0",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount1",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "paid0",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "paid1",
+          "type": "uint256"
+        }
+      ],
+      "name": "Flash",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint16",
+          "name": "observationCardinalityNextOld",
+          "type": "uint16"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint16",
+          "name": "observationCardinalityNextNew",
+          "type": "uint16"
+        }
+      ],
+      "name": "IncreaseObservationCardinalityNext",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint160",
+          "name": "sqrtPriceX96",
+          "type": "uint160"
+        },
+        {
+          "indexed": false,
+          "internalType": "int24",
+          "name": "tick",
+          "type": "int24"
+        }
+      ],
+      "name": "Initialize",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "int24",
+          "name": "tickLower",
+          "type": "int24"
+        },
+        {
+          "indexed": true,
+          "internalType": "int24",
+          "name": "tickUpper",
+          "type": "int24"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "amount",
+          "type": "uint128"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount0",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount1",
+          "type": "uint256"
+        }
+      ],
+      "name": "Mint",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "feeProtocol0Old",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "feeProtocol1Old",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "feeProtocol0New",
+          "type": "uint8"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint8",
+          "name": "feeProtocol1New",
+          "type": "uint8"
+        }
+      ],
+      "name": "SetFeeProtocol",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "sender",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "int256",
+          "name": "amount0",
+          "type": "int256"
+        },
+        {
+          "indexed": false,
+          "internalType": "int256",
+          "name": "amount1",
+          "type": "int256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint160",
+          "name": "sqrtPriceX96",
+          "type": "uint160"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint128",
+          "name": "liquidity",
+          "type": "uint128"
+        },
+        {
+          "indexed": false,
+          "internalType": "int24",
+          "name": "tick",
+          "type": "int24"
+        }
+      ],
+      "name": "Swap",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int24",
+          "name": "tickLower",
+          "type": "int24"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickUpper",
+          "type": "int24"
+        },
+        {
+          "internalType": "uint128",
+          "name": "amount",
+          "type": "uint128"
+        }
+      ],
+      "name": "burn",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "amount0",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount1",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickLower",
+          "type": "int24"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickUpper",
+          "type": "int24"
+        },
+        {
+          "internalType": "uint128",
+          "name": "amount0Requested",
+          "type": "uint128"
+        },
+        {
+          "internalType": "uint128",
+          "name": "amount1Requested",
+          "type": "uint128"
+        }
+      ],
+      "name": "collect",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "amount0",
+          "type": "uint128"
+        },
+        {
+          "internalType": "uint128",
+          "name": "amount1",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "internalType": "uint128",
+          "name": "amount0Requested",
+          "type": "uint128"
+        },
+        {
+          "internalType": "uint128",
+          "name": "amount1Requested",
+          "type": "uint128"
+        }
+      ],
+      "name": "collectProtocol",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "amount0",
+          "type": "uint128"
+        },
+        {
+          "internalType": "uint128",
+          "name": "amount1",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "factory",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "fee",
+      "outputs": [
+        {
+          "internalType": "uint24",
+          "name": "",
+          "type": "uint24"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "feeGrowthGlobal0X128",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "feeGrowthGlobal1X128",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount0",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount1",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "name": "flash",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint16",
+          "name": "observationCardinalityNext",
+          "type": "uint16"
+        }
+      ],
+      "name": "increaseObservationCardinalityNext",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint160",
+          "name": "sqrtPriceX96",
+          "type": "uint160"
+        }
+      ],
+      "name": "initialize",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "liquidity",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "maxLiquidityPerTick",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickLower",
+          "type": "int24"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickUpper",
+          "type": "int24"
+        },
+        {
+          "internalType": "uint128",
+          "name": "amount",
+          "type": "uint128"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "name": "mint",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "amount0",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount1",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "observations",
+      "outputs": [
+        {
+          "internalType": "uint32",
+          "name": "blockTimestamp",
+          "type": "uint32"
+        },
+        {
+          "internalType": "int56",
+          "name": "tickCumulative",
+          "type": "int56"
+        },
+        {
+          "internalType": "uint160",
+          "name": "secondsPerLiquidityCumulativeX128",
+          "type": "uint160"
+        },
+        {
+          "internalType": "bool",
+          "name": "initialized",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint32[]",
+          "name": "secondsAgos",
+          "type": "uint32[]"
+        }
+      ],
+      "name": "observe",
+      "outputs": [
+        {
+          "internalType": "int56[]",
+          "name": "tickCumulatives",
+          "type": "int56[]"
+        },
+        {
+          "internalType": "uint160[]",
+          "name": "secondsPerLiquidityCumulativeX128s",
+          "type": "uint160[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "positions",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "liquidity",
+          "type": "uint128"
+        },
+        {
+          "internalType": "uint256",
+          "name": "feeGrowthInside0LastX128",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "feeGrowthInside1LastX128",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint128",
+          "name": "tokensOwed0",
+          "type": "uint128"
+        },
+        {
+          "internalType": "uint128",
+          "name": "tokensOwed1",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "protocolFees",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "token0",
+          "type": "uint128"
+        },
+        {
+          "internalType": "uint128",
+          "name": "token1",
+          "type": "uint128"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint8",
+          "name": "feeProtocol0",
+          "type": "uint8"
+        },
+        {
+          "internalType": "uint8",
+          "name": "feeProtocol1",
+          "type": "uint8"
+        }
+      ],
+      "name": "setFeeProtocol",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "slot0",
+      "outputs": [
+        {
+          "internalType": "uint160",
+          "name": "sqrtPriceX96",
+          "type": "uint160"
+        },
+        {
+          "internalType": "int24",
+          "name": "tick",
+          "type": "int24"
+        },
+        {
+          "internalType": "uint16",
+          "name": "observationIndex",
+          "type": "uint16"
+        },
+        {
+          "internalType": "uint16",
+          "name": "observationCardinality",
+          "type": "uint16"
+        },
+        {
+          "internalType": "uint16",
+          "name": "observationCardinalityNext",
+          "type": "uint16"
+        },
+        {
+          "internalType": "uint8",
+          "name": "feeProtocol",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bool",
+          "name": "unlocked",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int24",
+          "name": "tickLower",
+          "type": "int24"
+        },
+        {
+          "internalType": "int24",
+          "name": "tickUpper",
+          "type": "int24"
+        }
+      ],
+      "name": "snapshotCumulativesInside",
+      "outputs": [
+        {
+          "internalType": "int56",
+          "name": "tickCumulativeInside",
+          "type": "int56"
+        },
+        {
+          "internalType": "uint160",
+          "name": "secondsPerLiquidityInsideX128",
+          "type": "uint160"
+        },
+        {
+          "internalType": "uint32",
+          "name": "secondsInside",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "recipient",
+          "type": "address"
+        },
+        {
+          "internalType": "bool",
+          "name": "zeroForOne",
+          "type": "bool"
+        },
+        {
+          "internalType": "int256",
+          "name": "amountSpecified",
+          "type": "int256"
+        },
+        {
+          "internalType": "uint160",
+          "name": "sqrtPriceLimitX96",
+          "type": "uint160"
+        },
+        {
+          "internalType": "bytes",
+          "name": "data",
+          "type": "bytes"
+        }
+      ],
+      "name": "swap",
+      "outputs": [
+        {
+          "internalType": "int256",
+          "name": "amount0",
+          "type": "int256"
+        },
+        {
+          "internalType": "int256",
+          "name": "amount1",
+          "type": "int256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int16",
+          "name": "",
+          "type": "int16"
+        }
+      ],
+      "name": "tickBitmap",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "tickSpacing",
+      "outputs": [
+        {
+          "internalType": "int24",
+          "name": "",
+          "type": "int24"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "int24",
+          "name": "",
+          "type": "int24"
+        }
+      ],
+      "name": "ticks",
+      "outputs": [
+        {
+          "internalType": "uint128",
+          "name": "liquidityGross",
+          "type": "uint128"
+        },
+        {
+          "internalType": "int128",
+          "name": "liquidityNet",
+          "type": "int128"
+        },
+        {
+          "internalType": "uint256",
+          "name": "feeGrowthOutside0X128",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "feeGrowthOutside1X128",
+          "type": "uint256"
+        },
+        {
+          "internalType": "int56",
+          "name": "tickCumulativeOutside",
+          "type": "int56"
+        },
+        {
+          "internalType": "uint160",
+          "name": "secondsPerLiquidityOutsideX128",
+          "type": "uint160"
+        },
+        {
+          "internalType": "uint32",
+          "name": "secondsOutside",
+          "type": "uint32"
+        },
+        {
+          "internalType": "bool",
+          "name": "initialized",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "token0",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "token1",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "callableRows": [
+    {
+      "signature": "burn(int24,int24,uint128)",
+      "selector": "0xa34123a7",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "collect(address,int24,int24,uint128,uint128)",
+      "selector": "0x4f1eb3d8",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "collectProtocol(address,uint128,uint128)",
+      "selector": "0x85b66729",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "factory()",
+      "selector": "0xc45a0155",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "fee()",
+      "selector": "0xddca3f43",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "feeGrowthGlobal0X128()",
+      "selector": "0xf3058399",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "feeGrowthGlobal1X128()",
+      "selector": "0x46141319",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "flash(address,uint256,uint256,bytes)",
+      "selector": "0x490e6cbc",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "increaseObservationCardinalityNext(uint16)",
+      "selector": "0x32148f67",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "initialize(uint160)",
+      "selector": "0xf637731d",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "liquidity()",
+      "selector": "0x1a686502",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "maxLiquidityPerTick()",
+      "selector": "0x70cf754a",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "mint(address,int24,int24,uint128,bytes)",
+      "selector": "0x3c8a7d8d",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "observations(uint256)",
+      "selector": "0x252c09d7",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "observe(uint32[])",
+      "selector": "0x883bdbfd",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "positions(bytes32)",
+      "selector": "0x514ea4bf",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "protocolFees()",
+      "selector": "0x1ad8b03b",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "setFeeProtocol(uint8,uint8)",
+      "selector": "0x8206a4d1",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "slot0()",
+      "selector": "0x3850c7bd",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "snapshotCumulativesInside(int24,int24)",
+      "selector": "0xa38807f2",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "swap(address,bool,int256,uint160,bytes)",
+      "selector": "0x128acb08",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "tickBitmap(int16)",
+      "selector": "0x5339c296",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "tickSpacing()",
+      "selector": "0xd0c93a7c",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "ticks(int24)",
+      "selector": "0xf30dba93",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "token0()",
+      "selector": "0x0dfe1681",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    },
+    {
+      "signature": "token1()",
+      "selector": "0xd21220a7",
+      "declarations": [
+        {
+          "path": "contracts/UniswapV3Pool.sol",
+          "contract": "UniswapV3Pool"
+        }
+      ]
+    }
+  ]
+}
