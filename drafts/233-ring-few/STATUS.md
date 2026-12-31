@@ -5,3 +5,5 @@ The [DefiLlama adapter and primary references](registry-references.json) identif
 The [two-provider runtime screen](runtime-screen.json) confirms deployed code at all 85 addresses. The [verified ABIs](callables.json) contain 1,396 direct callable entries across 64 addresses. The other 21 wrappers have the identical full pinned runtime hash as a source-backed wrapper. The [runtime family evidence](runtime-families.json) adds 462 direct address–callable entries for **1,858 total**.
 
 The [original SlowMist report and revision receipts](report-source-comparisons.json) identify the Few core review commit and a separate fixed commit. The audited GitHub revision could not be inspected publicly. File-level binding, inherited scope and the release checks remain open.
+
+The [compiler declaration receipt](representative-declarations.json) maps 1,848 entries from the existing callable inventory to their defining Solidity declarations. A full runtime rebuild supports 1,848 of these entries. Configuration and reviewed dependency scope still require separate evidence.
