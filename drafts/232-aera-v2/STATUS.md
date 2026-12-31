@@ -5,3 +5,5 @@ The [pinned DefiLlama adapter](registry-references.json) identifies five Ethereu
 The [runtime screen](runtime-screen.json) found code at all 257 addresses. [Verified source-bundle ABIs](callables.json) provide 2,466 direct callable entries at 101 addresses. The [identical-runtime family review](runtime-families.json) supports another 1,058 direct entries at 46 addresses, for **3,524 total**. The other 110 deployments still need source matches.
 
 The [Spearbit and OpenZeppelin receipts](report-source-comparisons.json) preserve the original PDF checksums, scope and cited revisions. The named reviewed trees could not be retrieved. The public source snapshot comparisons are separate from the audit revision evidence. Callable-level audit binding and release checks remain open.
+
+The [compiler declaration receipt](representative-declarations.json) maps 1,771 entries from the existing callable inventory to their defining Solidity declarations. A full runtime rebuild supports 1,771 of these entries. Configuration and reviewed dependency scope still require separate evidence.
