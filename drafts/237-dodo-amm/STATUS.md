@@ -1,3 +1,19 @@
-# #237 DODO AMM on Ethereum
+# DODO AMM Ethereum evidence draft
 
-Draft evidence for the Ethereum DODO AMM product. The [DefiLlama adapter](https://github.com/DefiLlama/DefiLlama-Adapters/blob/master/projects/dodo/index.js) identifies the pool factories and a standalone pool. The [DODO audit index](https://github.com/DODOEX/docs/blob/master/docs/audit.md) and DODO's contract repositories provide the starting evidence. Coverage is pending pinned inventory, runtime and function verification, and all four website status checks.
+At Ethereum block 26,392,435, the seven factories in the DefiLlama adapter contributed 4,292 decoded registration events. The event index gave one incorrect transaction hash. Both RPC providers returned the canonical event. Its pool was already in the inventory.
+
+The factory events and first-party deployment list yielded 4,275 unique addresses. Two Ethereum providers agreed on runtime code for all 4,286 inventory addresses and additional clone targets. The draft identifies 4,246 candidate entry addresses and 4,210 canonical EIP-1167 clone routes. It also records implementation and beacon slot readings at 65 non-clone inventory addresses. The reference dispositions record the proposed boundaries for separate DODO products and third-party addresses.
+
+The draft links 181,802 address-and-signature candidates to bytecode-matched source and callable declarations, including clone forwarding fallbacks. Of 123 defining-file identities, 26 matched a file in a GitHub revision named by SlowMist, PeckShield or Beosin. 1 have an exact source match at one or more of those revisions. It records the role of each initial, final and post-fix revision. File-name and folder references still need individual scope review.
+
+Open work includes 3 entry addresses without callable source declarations and 1 routed entry addresses without delegate declarations. The full dependency inventory, any additional dispatch paths, and a substantiated audit status for every callable remain open.
+
+## Independent review
+
+Independent review checked the factory inventory and clone destinations, recovered the canonical DPP event, and verified the three original report files. The review left release eligibility open.
+
+## Release checks
+
+The existing release passes npm run check and npm run verify. The targeted website exporter rejected both catalog IDs because the active evidence lacks those catalogs. Both drafts require complete website catalogs and all four status checks before release.
+
+[Registry and checks](references.json) · [Address inventory](inventory.json) · [Runtime receipts](runtimes.json) · [Route receipts](routing.json) · [Callable source links](callable-provenance.json) · [Audit report comparisons](callable-audit-comparisons.json)
