@@ -1,0 +1,7 @@
+# Makina on Ethereum
+
+The [DefiLlama adapter](https://github.com/DefiLlama/DefiLlama-Adapters/blob/master/projects/makina-finance/index.js) identifies the Ethereum deployment factories. The [official address registry](official-registry.json) records the Ethereum addresses listed in the core and periphery documentation. The [factory event receipt](factory-events.json) records 18 creation events at Ethereum block 26,392,435. Two providers corroborate each transaction receipt. The [combined inventory](inventory-addresses.json) covers 74 distinct candidate addresses across the two sources.
+
+The [pinned runtime screen](runtime-screen.json) confirmed deployment code for 73 addresses and encountered one unresolved read. Twenty-seven returned a source-bundle runtime match. Proxy implementations and their ABI coverage are still being reconciled.
+
+The [report receipts](report-scopes.json) record the original report hashes, named revisions and physical scope pages for ChainSecurity, Enigma Dark and Sigma Prime. Report credits depend on the deployed implementation and source comparisons.
