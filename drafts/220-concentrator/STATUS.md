@@ -1,0 +1,7 @@
+# Concentrator on Ethereum
+
+The [pinned AladdinDAO mainnet deployment registry](registry.json) and the DefiLlama adapter identify the Concentrator deployment families. This draft starts with the nine Concentrator-specific deployment manifests. The [observed list](inventory-addresses.json) contains 61 addresses. Two archive providers agreed that all 61 had runtime code at block 26,392,435.
+
+The [runtime and source check](runtime-screen.json) matches 58 address runtimes to verified source bundles. The [direct ABI receipt](callables.json) records 1,281 direct callable pairs at those addresses. The [proxy check](proxy-routes.json) confirms 20 proxy routes on both providers and binds 964 delegated selectors to matched implementation ABIs, for **2,245 callable pairs**. The parse covers the published deployment manifests and does not certify every historical factory child or related third-party contract.
+
+The [report/source receipt](report-source-comparisons.json) records the original SECBIT and PeckShield report files and reviewed revisions that resolve on GitHub. Within the aFXN scope, the deployed CvxFxnCompounder matches both stated review snapshots and current GitHub after normalization. The deployed CvxFxnStakingStrategy matches the final review snapshot and current GitHub, and differs from the initial snapshot. The deployed AladdinConvexVault differs from the SECBIT-reviewed snapshots. Three deployed addresses still lack a source match in the current screen, and the full callable-level four-status release gate remains open.
