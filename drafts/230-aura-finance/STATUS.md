@@ -1,4 +1,4 @@
-# #227 Aura Finance on Ethereum
+# #230 Aura Finance on Ethereum
 
 The [official deployment registry and DefiLlama adapter](registry-references.json) identify the Ethereum contracts to check. The two Ethereum Booster contracts returned 341 pool records. The pool receipts identify reward pools, gauges, deposit tokens and stashes for scope reconciliation. [Pinned registry reads](onchain-registry.json)
 
