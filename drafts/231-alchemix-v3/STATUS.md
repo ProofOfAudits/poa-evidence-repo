@@ -7,3 +7,5 @@ The [verified ABIs](callables.json) contain **530 direct address–callable entr
 The [report comparisons](report-source-comparisons.json) record the original Nethermind and yAudit reports and their revision roles. The two deployed router primary files differ from the public yAudit reviewed strategy revision. Public repository head comparisons and report-specific dependencies still require callable-level audit binding.
 
 The [source rebuilds](source-rebuilds.json) reproduced pinned runtime at 10 additional addresses and recovered 296 direct ABI entries for **826 direct entries**. Another 3 addresses have matching executable bytes with differing metadata and 70 separate candidates. 8 remain without a matched executable source. These rebuilds do not bind the deployed functions to a reviewed revision.
+
+The [compiler declaration receipt](representative-declarations.json) maps 194 entries from the existing callable inventory to their defining Solidity declarations. A full runtime rebuild supports 194 of these entries. Configuration and reviewed dependency scope still require separate evidence.
