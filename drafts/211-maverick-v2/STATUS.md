@@ -7,3 +7,5 @@ The [Ethereum registry](https://docs.mav.xyz/technical-reference/contract-addres
 The official registry and auxiliary children include 61 addresses with individual runtime-to-source matches. Their [retrieved ABIs](verified-callables.json) contain 2,555 function, fallback or receive entries across 61 addresses. The pool factory and all 72 pool addresses lacked matching Sourcify source in this pass. Their callable counts were omitted from the ABI totals.
 
 Omniscia's four [original publisher scope pages](report-scope-receipt.json) name the reviewed Maverick V2 repository and revisions. The cited AMM source revision returned HTTP 404 through the public GitHub API. The remaining official OpenZeppelin and Hunter attachment routes returned Page Not Found content. Exact deployed-source and report bindings for the in-scope callable set are still open.
+
+Blockscout returned HTTP 403 for the factory and a representative Ethereum pool. The reviewed Omniscia repository and the deployed pool code therefore still lack a qualifying comparison path in the available sources. The existing 2,555 ABI entries are verified interface observations. No audit statuses were released.
