@@ -9,3 +9,5 @@ The [OpenZeppelin audit receipt](report-source-comparisons.json) records the aud
 The [source rebuilds](source-rebuilds.json) reproduced pinned runtime at 4 additional addresses and recovered 49 direct ABI entries for **38,925 direct entries**. Another 5 addresses have matching executable bytes with differing metadata and 65 separate candidates. 5 remain without a matched executable source. These rebuilds do not bind the deployed functions to a reviewed revision.
 
 The [compiler declaration receipt](representative-declarations.json) maps 29,800 entries from the existing callable inventory to their defining Solidity declarations. For 29,800 entries, the rebuild matches the executable bytes with differing compiler metadata. Configuration and reviewed dependency scope still require separate evidence.
+
+The [review revision recheck](review-revision-recheck.json) queried both OpenZeppelin-reviewed GitHub revisions and the public repository snapshot. Both reviewed revisions returned no matching public commit. The current repository snapshot resolved independently. Audit classification remains open.
