@@ -7,3 +7,5 @@ At Ethereum block 26,392,435, [the vault's price oracle getter](dependencies.jso
 The [ChainSecurity receipt](report-source-comparisons.json) records its three named public source versions. The deployed sBOLD, Registry, ChainlinkOracle and ChainlinkLstOracle primary files match the third named version after normalization. The PythOracle differs, and WstEthOracle has no matching primary file in those reviewed trees. ChainSecurity excludes Liquity V2 and third-party libraries. Per-callable dependency scope and the release gates remain open.
 
 The [dependency scope receipt](dependency-scope-review.json) traces 49 unique deployed source file versions across the six bundles. 18 file versions are explicitly in the report scope; 15 match the third reviewed snapshot after normalization. The receipt includes the differences and unresolved imports for callable-level review.
+
+The [callable source map](callable-provenance.json) resolves all 92 ABI entries to their defining Solidity declarations. Sixty-five entries have a file comparison against the ChainSecurity scope. The remaining 27 and the changed or excluded dependencies keep full callable audit classification open.
