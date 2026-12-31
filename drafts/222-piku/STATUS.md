@@ -1,0 +1,7 @@
+# Piku Finance on Ethereum
+
+The [first-party workflow registry](registry-references.json) and DefiLlama adapter identify 29 observed Ethereum references in the [inventory](inventory-addresses.json). At block 26,392,435, the [two-provider runtime screen](runtime-screen.json) records code at 23 addresses and no code at six. Seventeen source-bundle runtimes match and their [ABIs](callables.json) contain 207 direct address–callable pairs.
+
+The [standard proxy receipt](standard-proxy-routes.json) binds ten EIP-1967 routes to 545 delegated selectors. The [custom Inverter beacon receipt](custom-beacon-routes.json) binds three more routes using verified constructor events and current beacon implementation reads confirmed by both providers, accounting for another 112 selectors. This documents **864 direct and delegated callable pairs**. Six deployed addresses still lack source confirmation in the current screen.
+
+The [audit and source comparisons](report-source-comparisons.json) record the upstream Macro and Team Omega reports and distinguish reviewed commits from fixes. The deployed permissioned oracle, manual queue payment processor and redeeming funding manager differ from the source files at Omega's explicitly reviewed commit. Source, dependency and callable classification gates remain open.
