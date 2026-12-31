@@ -8,4 +8,6 @@ The [Spearbit and OpenZeppelin receipts](report-source-comparisons.json) preserv
 
 The [compiler declaration receipt](representative-declarations.json) maps 1,771 entries from the existing callable inventory to their defining Solidity declarations. A full runtime rebuild supports 1,771 of these entries. Configuration and reviewed dependency scope still require separate evidence.
 
-The [immutable rebuilds](immutable-rebuilds.json) reproduced 94 additional pinned runtimes using their compiler-declared immutable slots. They add 2,418 direct entries, for **5,942 source-backed direct entries**. One more hook contract yielded 23 executable-matched entries with metadata differences. The remaining 15 deployments still lack a matched executable source.
+The [immutable rebuilds](immutable-rebuilds.json) reproduced 94 additional pinned runtimes using their compiler-declared immutable slots. They add 2,418 direct entries, for **5,942 source-backed direct entries**. One more hook contract yielded 23 executable-matched entries with metadata differences. The remaining 15 deployments required a separate source search.
+
+The [additional source search](additional-source-rebuilds.json) checked the remaining 15 deployments. Exact rebuilds at 3 more addresses add 57 entries, bringing the direct callable evidence to **5,999**. Another 4 runtimes match the executable bytes with metadata differences. 8 still lack matched executable source. The two reviewed GitHub revisions remain unavailable.
