@@ -2,8 +2,10 @@
 
 The [pinned DefiLlama adapter](registry-references.json) identifies five Ethereum V2 factory addresses. The [creation-event receipt](deployment-discovery.json) records 84 indexed vault creations through block 26,392,435, with each returned log checked against receipts from two providers. The [inventory](inventory-addresses.json) includes all five factories and the vaults, registries and hooks named in those events. An independent full log-range reconciliation and downstream protocol dependency inventory remain open.
 
-The [runtime screen](runtime-screen.json) found code at all 257 addresses. [Verified source-bundle ABIs](callables.json) provide 2,466 direct callable entries at 101 addresses. The [identical-runtime family review](runtime-families.json) supports another 1,058 direct entries at 46 addresses, for **3,524 total**. The other 110 deployments still need source matches.
+The [runtime screen](runtime-screen.json) found code at all 257 addresses. [Verified source-bundle ABIs](callables.json) provide 2,466 direct callable entries at 101 addresses. The [identical-runtime family review](runtime-families.json) supports another 1,058 direct entries at 46 addresses, for **3,524 total**. The initial source screen left 110 deployments for reconstruction.
 
 The [Spearbit and OpenZeppelin receipts](report-source-comparisons.json) preserve the original PDF checksums, scope and cited revisions. The named reviewed trees could not be retrieved. The public source snapshot comparisons are separate from the audit revision evidence. Callable-level audit binding and release checks remain open.
 
 The [compiler declaration receipt](representative-declarations.json) maps 1,771 entries from the existing callable inventory to their defining Solidity declarations. A full runtime rebuild supports 1,771 of these entries. Configuration and reviewed dependency scope still require separate evidence.
+
+The [immutable rebuilds](immutable-rebuilds.json) reproduced 94 additional pinned runtimes using their compiler-declared immutable slots. They add 2,418 direct entries, for **5,942 source-backed direct entries**. One more vault shell yielded 23 executable-matched entries with metadata differences. The remaining 15 deployments still lack a matched executable source.
