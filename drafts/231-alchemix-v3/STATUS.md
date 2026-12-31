@@ -13,3 +13,5 @@ The [compiler declaration receipt](representative-declarations.json) maps 194 en
 The [Alchemist proxy rebuilds](alchemist-proxy-rebuilds.json) use the OpenZeppelin submodule pinned by the first-party deployment source. The executable bytes match both pinned proxy runtimes after binding their administrators, and both rebuilds differ in compiler metadata. This strengthens the evidence for the two routes and their 162 delegated ABI candidates. Full build identity and report coverage remain open.
 
 The [proxy administrator runtime checks](admin-runtime.json) record two additional deployed admin contracts identified from the paired admin slots. Both are pinned on two providers and their source ABI checks remain open.
+
+The [source-registry recheck](remaining-source-checks.json) found no Sourcify entries for the ten remaining source gaps, including both proxy administrators. The Blockscout Ethereum endpoint denied those lookups. The existing proxy and dependency receipts remain separate from audit scope.
