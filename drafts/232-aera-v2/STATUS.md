@@ -11,3 +11,5 @@ The [compiler declaration receipt](representative-declarations.json) maps 1,771 
 The [immutable rebuilds](immutable-rebuilds.json) reproduced 94 additional pinned runtimes using their compiler-declared immutable slots. They add 2,418 direct entries, for **5,942 source-backed direct entries**. One more hook contract yielded 23 executable-matched entries with metadata differences. The remaining 15 deployments required a separate source search.
 
 The [additional source search](additional-source-rebuilds.json) checked the remaining 15 deployments. Exact rebuilds at 3 more addresses add 57 entries, bringing the direct callable evidence to **5,999**. Another 4 runtimes match the executable bytes with metadata differences. 8 still lack matched executable source. The two reviewed GitHub revisions remain unavailable.
+
+The [source-registry recheck](source-registry-recheck.json) matched the pinned runtime at 3 more addresses and added 104 direct ABI entries, bringing the total to **6,103**. 5 addresses retain executable-only rebuild evidence. 5 still lack matched executable source.
