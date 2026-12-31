@@ -7,3 +7,5 @@ The [pinned runtime screen](runtime-screen.json) confirmed deployment code for a
 The [report receipts](report-scopes.json) record the original report hashes, named revisions and physical scope pages for ChainSecurity, Enigma Dark and Sigma Prime. Report credits depend on the deployed implementation and source comparisons.
 
 The [direct callable receipt](callables.json) records every callable ABI entry returned by source bundles that matched the pinned runtime across 28 addresses, for 264 address and callable pairs. Delegated and additional factory-created contract routes require separate proof.
+
+At the pin, two providers corroborated [36 proxy routes](proxy-routes.json) using the EIP-1967 implementation or beacon slots. Verified ABIs cover 17 of 24 distinct implementation and beacon targets. Exact runtime hashes also bind 8 previously unmatched proxies to source-verified sibling deployments. Verified proxy shells and implementation ABIs establish **913 delegated callable pairs**. The remaining 662 selector and address pairs have a confirmed route and verified implementation ABI and still require verified proxy-shell source evidence.
