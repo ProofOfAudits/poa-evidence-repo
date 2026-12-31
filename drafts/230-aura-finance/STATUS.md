@@ -9,3 +9,11 @@ The Code4rena report identifies 37 unique revision and Solidity file combination
 Release is pending an integrated website export, complete callable classifications and passing results from all four status checkers, and an independent review.
 
 The follow-up [compiler declaration map](callable-provenance.json) resolved all 67 distinct runtime groups for the 71 screened addresses. It maps **1,183 direct address/function pairs** by including deployments that share an identical runtime. The 1,131 grouped declarations include 524 whose defining files have a GitHub path cited by the contest report. The comparisons preserve the cited revisions and differences for review. The Booster pool inventory still needs full runtime and dependency reconciliation.
+
+## Pool dependencies and callable evidence
+
+The [two-provider dependency reads](pool-dependency-runtimes.json) corroborate deployed code at **1,023 additional addresses** from the two Booster registries. These comprise 341 deposit tokens, 341 reward contracts and 341 stashes. The 266 LP tokens and 277 gauges are separately recorded for scope reconciliation.
+
+The [source receipts](pool-dependency-sources.json) and [compiler declarations](pool-callable-provenance.json) resolve 5,444 address/function pairs at 92 reward contracts. The [runtime rebuilds](pool-dependency-rebuilds.json) resolve another 19,507 pairs across the remaining 249 reward contracts and all 341 deposit tokens. Those rebuilt runtimes match exactly after materializing only compiler-declared immutable fields. Each rebuild points to the corresponding declaration group.
+
+The [stash routes](pool-stash-routing.json) verify 341 canonical EIP-1167 shells and their three distinct implementation targets, with **7,055 delegated candidates**. Those candidates and the direct declarations bring the screened address/function total to **33,189**. The [stash and deposit-token comparisons](pool-stash-deposit-audit-comparisons.json) preserve the report's cited GitHub file revisions and byte comparisons. Reachable dependencies, audit scope and role decisions, and the integrated four-status export remain open. Nothing has been released.
