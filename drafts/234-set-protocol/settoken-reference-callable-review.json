@@ -853,7 +853,7 @@
       "signature": "removeModule(address)",
       "selector": "0xa0632461",
       "status": null,
-      "blocker": "TradeModule.removeModule() is proved same-code at the pin. The DebtIssuanceModuleV2 and StreamingFeeModule hooks, and complete route applicability, still need evidence.",
+      "blocker": "TradeModule and StreamingFeeModule removal hooks are proved same-code. The DebtIssuanceModuleV2 hook and complete route applicability still need evidence.",
       "routesAtPin": {
         "chainId": 1,
         "address": "0x005a71f346da24560894056509dc2e253fbc3f0b",
@@ -905,7 +905,10 @@
         ],
         "scope": "The indexed module list and every reported INITIALIZED state and runtime were verified at the pin. The module hook audit evidence is separate."
       },
-      "resolvedHook": "trade-module-hook-review.json"
+      "resolvedHooks": [
+        "trade-module-hook-review.json",
+        "streaming-fee-module-hook-review.json"
+      ]
     }
   ],
   "releaseEligible": false,
