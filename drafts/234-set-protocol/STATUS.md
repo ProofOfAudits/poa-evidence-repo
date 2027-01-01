@@ -33,3 +33,5 @@ The expanded receipt also records a source snapshot from the ABDK August 2020 re
 The ABDK Index Coop Aave V3 report provides a separate control on scope: its reviewed repository contains SetToken, but the original report lists three Aave V3 files. That report supplies no SetToken credit.
 
 Independent review reproduced the final 0x52 report and scope, the reviewed GitHub source, the deployed defining body comparison, and the storage-only behavior. It approved the five PriceOracle draft grades. Release review remains open.
+
+The [single-contract PriceOracle review](price-oracle-callable-review.json) accounts for all **15** ABI entries. Two Ethereum providers agreed on runtime, direct routing, configuration and constructor-listed pair reads at the pinned block. Five local reads retain their independently reviewed same-code status. Six administration entries still need applicable authorization or helper scope, three inherited Ownable entries need their own report-scope ruling, and getPrice still needs complete pricing-route and dependency evidence. Those ten entries remain unassigned.
