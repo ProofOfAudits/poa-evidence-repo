@@ -17,3 +17,5 @@ The [ALM source comparison](alm-source-comparison.json) ties the pinned `Mainnet
 A two-provider capture found code at 18 of 26 investigated addresses, including targets from the standard proxy slots. The [compiler declaration map](registry-callable-provenance.json) links 416 address-and-signature candidates to defining source. The [report links](callable-report-links.json) join 218 of those candidates to file comparisons and primary report scope by exact deployed source digest.
 
 The deployment scope, custom routes, and audit coverage still require reconciliation. The website catalog and four status gates remain open. [Pinned runtime receipts](registry-runtime.json)
+
+The [pinned PAU facet attribution](pinned-facet-attribution.json) corroborates the complete 19-selector dispatch list for the SpUSDC controller on both RPC providers. Each route links its external call selector and delegated selector to the compiled defining function and source digest. These routes require audit-file scope and status proof before website integration.

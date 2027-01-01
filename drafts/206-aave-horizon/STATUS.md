@@ -19,3 +19,5 @@ The [Certora source comparison](certora-source-comparison.json) records seven sc
 A two-provider capture found code at 95 of 99 investigated addresses, including targets from the standard proxy slots. The [compiler declaration map](registry-callable-provenance.json) links 2,782 address-and-signature candidates to defining source. The [report links](callable-report-links.json) join 315 of those candidates to file comparisons and primary report scope by exact deployed source digest.
 
 The deployment scope, custom routes, and audit coverage still require reconciliation. The website catalog and four status gates remain open. [Pinned runtime receipts](registry-runtime.json)
+
+The [source registry fallback rebuilds](routescan-source-rebuilds.json) reproduce the complete pinned runtime of 12 additional source candidates and the executable bytecode of three more after recording compiler metadata differences. The builds add 110 mapped address-and-signature candidates to the working inventory, for 2,892 in total. Scope and dependency reconciliation still determine which candidates enter the final catalog.
