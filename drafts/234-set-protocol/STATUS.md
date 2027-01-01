@@ -31,3 +31,5 @@ The expanded check recovered a public Sherlock contest scope revision. One SetTo
 The expanded receipt also records a source snapshot from the ABDK August 2020 report’s SetToken PDF annotation. The original linked source differs from all three deployed SetToken bodies. This proves a difference from that review snapshot. Other applicable review revisions and the direction of the version comparison still require resolution before assigning the changed-code status.
 
 The ABDK Index Coop Aave V3 report provides a separate control on scope: its reviewed repository contains SetToken, but the original report lists three Aave V3 files. That report supplies no SetToken credit.
+
+Independent review reproduced the final 0x52 report and scope, the reviewed GitHub source, the deployed defining body comparison, and the storage-only behavior. It approved the five PriceOracle draft grades. Release review remains open.
