@@ -21,3 +21,5 @@ The [callable audit evidence](callable-audit-evidence.json) compares defining de
 ## Release checks
 
 Independent review corroborated the 18 upgrades and the replacement contract's deployment. It withheld release approval pending verified source for that implementation, final evidence for each callable, and four successful website checks. The 65 checker fixture tests passed. A targeted run of the website exporter produced zero Fuse and dForce Lending rows. The four checkers evaluated zero target functions. The same-code checker also lacked the baseline reports for its expected-role checks. The full exporter hit JavaScript's string-size limit.
+
+The [replacement Comptroller registry recheck](comptroller-registry-recheck.json) corroborates its creation transaction and deployer. Sourcify and Routescan did not provide verified source, and the Blockscout endpoint returned HTTP 403. The replacement deployment still lacks exact source attribution.

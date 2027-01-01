@@ -21,3 +21,5 @@ The [CertiK and Certora scope evidence](additional-audit-scope.json) links 572 a
 ## Release checks
 
 Independent review reproduced the four new proxy routes, checked the ProxyAdmin and all seven transparent proxy source groups, and reproduced the HBTCToken executable bytes and all 24 declarations. It also checked both additional reports' hashes and scope locators. It withheld release approval pending complete dependency scope, callable audit evidence, and the integrated website export. The 65 checker fixture tests passed. The targeted exporter emitted zero rows for either protocol, so the four status checks established no target coverage. The full exporter hit JavaScript's string-size limit.
+
+The [fixed-rate model website preview](fixed-rate-website-status-preview.json) exports 13 callables from one verified deployment. Nine passed as **Audit found, code not confirmed**, using the ConsenSys appendix file scope and the unavailable GitHub review revision. Four inherited entries remain unchecked. All four checker commands ran on the preview; only the code-unconfirmed checker had applicable dForce rows. Complete catalog coverage remains open.
