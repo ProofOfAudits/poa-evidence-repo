@@ -1,0 +1,723 @@
+{
+  "repository": "0xTwyne/twyne-contracts-v1",
+  "reports": [
+    {
+      "url": "https://reports.yaudit.dev/pdf/2025-04-Twyne-Report.pdf",
+      "sha256": "3d25fcde92e3c7d560a03aa232efaf78875d3e20d4deaf4e16c10f3bb3884a17",
+      "format": "PDF",
+      "versions": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "physicalPages": [
+            2
+          ]
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "physicalPages": []
+        }
+      ],
+      "explicitPaths": [
+        "src/TwyneFactory/BridgeHookTarget.sol",
+        "src/TwyneFactory/CollateralVaultFactory.sol",
+        "src/twyne/CollateralVaultBase.sol",
+        "src/twyne/Errors.sol",
+        "src/twyne/EulerCollateralVault.sol",
+        "src/twyne/HealthStatViewer.sol",
+        "src/twyne/IRMTwyneCurve.sol",
+        "src/twyne/VaultBase.sol",
+        "src/twyne/VaultManager.sol"
+      ]
+    },
+    {
+      "url": "https://reports.yaudit.dev/pdf/2025-11-Twyne-AAVE.pdf",
+      "sha256": "37c5ba42d63f6fda7fe1345f8ee3c12b112f05446304bfc80b370e69fae01361",
+      "format": "PDF",
+      "versions": [
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "physicalPages": [
+            5
+          ]
+        },
+        {
+          "revision": "ae1ca5641f7c148f97084640017cf6140a899183",
+          "role": "Aave wrapper reviewed",
+          "physicalPages": [
+            5
+          ]
+        }
+      ],
+      "explicitPaths": [
+        "src/AaveV3ATokenWrapper.sol",
+        "src/CustomERC4626StataTokenUpgradeable.sol",
+        "src/Periphery/AaveV3Wrapper.sol",
+        "src/TwyneFactory/CollateralVaultFactory.sol",
+        "src/twyne/AaveV3ATokenWrapperOracle.sol",
+        "src/twyne/AaveV3CollateralVault.sol",
+        "src/twyne/CollateralVaultBase.sol",
+        "src/twyne/EulerCollateralVault.sol",
+        "src/twyne/VaultManager.sol"
+      ]
+    },
+    {
+      "url": "https://reports.yaudit.dev/pdf/2025-12-Twyne-AAVE-Operators.pdf",
+      "sha256": "aecdacc0fd8d5b1105dd0ac083d6149d245597f1e39b96da8e2ba7dfae356f5e",
+      "format": "PDF",
+      "versions": [
+        {
+          "revision": "c9164fbb0fda1d9a757e5f790d1aea92eda963b1",
+          "role": "Aave operators reviewed",
+          "physicalPages": [
+            4
+          ]
+        }
+      ],
+      "explicitPaths": [
+        "src/operators/AaveV3DeleverageOperator.sol",
+        "src/operators/AaveV3LeverageOperator.sol",
+        "src/operators/AaveV3TeleportOperator.sol",
+        "src/operators/DeleverageOperator_EulerFL.sol",
+        "src/operators/LeverageOperator_EulerFL.sol"
+      ]
+    }
+  ],
+  "methodology": "Compares source files named in original report scopes against verified source bundles. Exact bytes and normalized comparisons are distinct. These comparisons do not classify callable audit coverage.",
+  "rows": [
+    {
+      "address": "0x1216069eb4b40bd7f3de9a8e58da04e3a62f1d3c",
+      "sourcePath": "src/twyne/VaultManager.sol",
+      "primary": true,
+      "deployedSha256": "eb03d614d8d8d765ab2c536dcc44b9cedc6e7740958a05bd132bd9a0acfcd5ee",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/twyne/VaultManager.sol",
+          "retrieved": true,
+          "sha256": "e25ec6cf9bf3c3c4ea498e7f18565aa32f3f87b59b4ca44c2fb36fe8e62abe9d",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 186,
+            "ratio": 0.326
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/twyne/VaultManager.sol",
+          "retrieved": true,
+          "sha256": "5532e261d1820d1cefd64cb3bd2c319997e003b8d47b5a9efb7a1977f45c77b4",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 176,
+            "ratio": 0.376
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/VaultManager.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x229fe10bc00bbe99ac99703647d4f74f31605e91",
+      "sourcePath": "src/TwyneFactory/CollateralVaultFactory.sol",
+      "primary": false,
+      "deployedSha256": "ddfa6022b8f850323f0404796f8cd54baa622396449e75adf48df570a638f454",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/TwyneFactory/CollateralVaultFactory.sol",
+          "retrieved": true,
+          "sha256": "e127e77f35570c2a10223dd7c77e5964d456d6eef29b3b5dea6de88807243897",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 84,
+            "ratio": 0.533
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/TwyneFactory/CollateralVaultFactory.sol",
+          "retrieved": true,
+          "sha256": "58b9a337971f7c03dd676ff6f23c05ed884e20cbd3209ae4343fe817d30ad3de",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 62,
+            "ratio": 0.67
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/TwyneFactory/CollateralVaultFactory.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x229fe10bc00bbe99ac99703647d4f74f31605e91",
+      "sourcePath": "src/operators/AaveV3DeleverageOperator.sol",
+      "primary": true,
+      "deployedSha256": "bf5aa2ec75df22d1ada0e96d8a7cccff058a2736de6978f1fd5ddfdb235fe862",
+      "sourceUnitReview": [
+        {
+          "revision": "c9164fbb0fda1d9a757e5f790d1aea92eda963b1",
+          "role": "Aave operators reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/c9164fbb0fda1d9a757e5f790d1aea92eda963b1/src/operators/AaveV3DeleverageOperator.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x229fe10bc00bbe99ac99703647d4f74f31605e91",
+      "sourcePath": "src/twyne/AaveV3CollateralVault.sol",
+      "primary": false,
+      "deployedSha256": "bff41434104caaef6d2dd7dce24f20e27467aa72539a2b9edf5a986ac707f4a1",
+      "sourceUnitReview": [
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/AaveV3CollateralVault.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x229fe10bc00bbe99ac99703647d4f74f31605e91",
+      "sourcePath": "src/twyne/CollateralVaultBase.sol",
+      "primary": false,
+      "deployedSha256": "2813807c158f6f4ddf0af03158efe4529ebaed6ed5f7c161958da3d0f0322e20",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/twyne/CollateralVaultBase.sol",
+          "retrieved": true,
+          "sha256": "81ca14c24b400791e30d16d0665d0b5c3c1f65bcbd6129bae17212e0c34becbc",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 188,
+            "ratio": 0.62
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/twyne/CollateralVaultBase.sol",
+          "retrieved": true,
+          "sha256": "2e1878b5ff115be854b6b2499f11146cc71dbb3638446c34c18cc0c799d5414a",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 48,
+            "ratio": 0.902
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/CollateralVaultBase.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x229fe10bc00bbe99ac99703647d4f74f31605e91",
+      "sourcePath": "src/twyne/EulerCollateralVault.sol",
+      "primary": false,
+      "deployedSha256": "0f30039769fcf5a260b47f3e94761f7c100776c1bda56a12c907bc05a1656958",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/twyne/EulerCollateralVault.sol",
+          "retrieved": true,
+          "sha256": "da4c72d6ae66ca44e1c3fad1b39c2436340ab15d6e728d42d13555234da7016d",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 115,
+            "ratio": 0.628
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/twyne/EulerCollateralVault.sol",
+          "retrieved": true,
+          "sha256": "185a8e1bd2d1c04553e876ba2fd05a1117967744b33c62e254031349f1742fa2",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 38,
+            "ratio": 0.877
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/EulerCollateralVault.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x229fe10bc00bbe99ac99703647d4f74f31605e91",
+      "sourcePath": "src/twyne/VaultManager.sol",
+      "primary": false,
+      "deployedSha256": "57516852c6e61cc4740681ced95d3bd1b7af93a4e83fb155c0262e638dcc0f8c",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/twyne/VaultManager.sol",
+          "retrieved": true,
+          "sha256": "e25ec6cf9bf3c3c4ea498e7f18565aa32f3f87b59b4ca44c2fb36fe8e62abe9d",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 86,
+            "ratio": 0.623
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/twyne/VaultManager.sol",
+          "retrieved": true,
+          "sha256": "5532e261d1820d1cefd64cb3bd2c319997e003b8d47b5a9efb7a1977f45c77b4",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 44,
+            "ratio": 0.812
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/VaultManager.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x41695d3304e38bc806f077a3541c5cd34f8f034b",
+      "sourcePath": "src/AaveV3ATokenWrapper.sol",
+      "primary": true,
+      "deployedSha256": "63db8187928ad349c342e3824c65b66602fcef85405ab475a3e5019741992453",
+      "sourceUnitReview": [
+        {
+          "revision": "ae1ca5641f7c148f97084640017cf6140a899183",
+          "role": "Aave wrapper reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/aave-v3-aToken-wrapper/ae1ca5641f7c148f97084640017cf6140a899183/src/AaveV3ATokenWrapper.sol",
+          "retrieved": true,
+          "sha256": "9b48f542de62bcab7f02c9c6dea837c9416af56e070d01897e9d39b4629273df",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 81,
+            "ratio": 0.627
+          }
+        }
+      ]
+    },
+    {
+      "address": "0x41695d3304e38bc806f077a3541c5cd34f8f034b",
+      "sourcePath": "src/CustomERC4626StataTokenUpgradeable.sol",
+      "primary": false,
+      "deployedSha256": "b0629fde1fd8f0d606b927925c6a604981d1f1ce9210f73ccc7062dab925b0f4",
+      "sourceUnitReview": [
+        {
+          "revision": "ae1ca5641f7c148f97084640017cf6140a899183",
+          "role": "Aave wrapper reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/aave-v3-aToken-wrapper/ae1ca5641f7c148f97084640017cf6140a899183/src/CustomERC4626StataTokenUpgradeable.sol",
+          "retrieved": true,
+          "sha256": "051aac8e25b487bc2193f5ea6aeb052793fe34d39189e81f20ab151d83d64244",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "imports-only",
+            "changed": 3,
+            "ratio": 0.99
+          }
+        }
+      ]
+    },
+    {
+      "address": "0x70879b4f43a5ae639173fa4e3546f4775f0e4383",
+      "sourcePath": "src/TwyneFactory/CollateralVaultFactory.sol",
+      "primary": true,
+      "deployedSha256": "3d733be3cd3f8462e64242db2c9058d9095692818847cef0a321567ae350937f",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/TwyneFactory/CollateralVaultFactory.sol",
+          "retrieved": true,
+          "sha256": "e127e77f35570c2a10223dd7c77e5964d456d6eef29b3b5dea6de88807243897",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 138,
+            "ratio": 0.384
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/TwyneFactory/CollateralVaultFactory.sol",
+          "retrieved": true,
+          "sha256": "58b9a337971f7c03dd676ff6f23c05ed884e20cbd3209ae4343fe817d30ad3de",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 124,
+            "ratio": 0.466
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/TwyneFactory/CollateralVaultFactory.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x70879b4f43a5ae639173fa4e3546f4775f0e4383",
+      "sourcePath": "src/twyne/AaveV3CollateralVault.sol",
+      "primary": false,
+      "deployedSha256": "5d11be14695f8e839083e5f120185124d053260a6cb9524eddedb924a3965ba6",
+      "sourceUnitReview": [
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/AaveV3CollateralVault.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x70879b4f43a5ae639173fa4e3546f4775f0e4383",
+      "sourcePath": "src/twyne/CollateralVaultBase.sol",
+      "primary": false,
+      "deployedSha256": "92f10b9678d02af138e7c9437f99f75e23674f9029e32f94961c160bf28c70a7",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/twyne/CollateralVaultBase.sol",
+          "retrieved": true,
+          "sha256": "81ca14c24b400791e30d16d0665d0b5c3c1f65bcbd6129bae17212e0c34becbc",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 397,
+            "ratio": 0.328
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/twyne/CollateralVaultBase.sol",
+          "retrieved": true,
+          "sha256": "2e1878b5ff115be854b6b2499f11146cc71dbb3638446c34c18cc0c799d5414a",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 289,
+            "ratio": 0.558
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/CollateralVaultBase.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x70879b4f43a5ae639173fa4e3546f4775f0e4383",
+      "sourcePath": "src/twyne/EulerCollateralVault.sol",
+      "primary": false,
+      "deployedSha256": "eb5803120761dddd8d22789e4e2336ae0c16e9dcdb528d76f00c4955b4bf16f3",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/twyne/EulerCollateralVault.sol",
+          "retrieved": true,
+          "sha256": "da4c72d6ae66ca44e1c3fad1b39c2436340ab15d6e728d42d13555234da7016d",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 162,
+            "ratio": 0.509
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/twyne/EulerCollateralVault.sol",
+          "retrieved": true,
+          "sha256": "185a8e1bd2d1c04553e876ba2fd05a1117967744b33c62e254031349f1742fa2",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 127,
+            "ratio": 0.616
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/EulerCollateralVault.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x70879b4f43a5ae639173fa4e3546f4775f0e4383",
+      "sourcePath": "src/twyne/VaultManager.sol",
+      "primary": false,
+      "deployedSha256": "eb03d614d8d8d765ab2c536dcc44b9cedc6e7740958a05bd132bd9a0acfcd5ee",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/twyne/VaultManager.sol",
+          "retrieved": true,
+          "sha256": "e25ec6cf9bf3c3c4ea498e7f18565aa32f3f87b59b4ca44c2fb36fe8e62abe9d",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 186,
+            "ratio": 0.326
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/twyne/VaultManager.sol",
+          "retrieved": true,
+          "sha256": "5532e261d1820d1cefd64cb3bd2c319997e003b8d47b5a9efb7a1977f45c77b4",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 176,
+            "ratio": 0.376
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/VaultManager.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x868a21426852a775395d4b90de23b3e3e662bd78",
+      "sourcePath": "src/TwyneFactory/CollateralVaultFactory.sol",
+      "primary": false,
+      "deployedSha256": "ddfa6022b8f850323f0404796f8cd54baa622396449e75adf48df570a638f454",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/TwyneFactory/CollateralVaultFactory.sol",
+          "retrieved": true,
+          "sha256": "e127e77f35570c2a10223dd7c77e5964d456d6eef29b3b5dea6de88807243897",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 84,
+            "ratio": 0.533
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/TwyneFactory/CollateralVaultFactory.sol",
+          "retrieved": true,
+          "sha256": "58b9a337971f7c03dd676ff6f23c05ed884e20cbd3209ae4343fe817d30ad3de",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 62,
+            "ratio": 0.67
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/TwyneFactory/CollateralVaultFactory.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x868a21426852a775395d4b90de23b3e3e662bd78",
+      "sourcePath": "src/operators/AaveV3TeleportOperator.sol",
+      "primary": true,
+      "deployedSha256": "ecfa0bfca04762036013c4addcbd79e3201f4572902f4b6af8cc7e9a3186cbad",
+      "sourceUnitReview": [
+        {
+          "revision": "c9164fbb0fda1d9a757e5f790d1aea92eda963b1",
+          "role": "Aave operators reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/c9164fbb0fda1d9a757e5f790d1aea92eda963b1/src/operators/AaveV3TeleportOperator.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x868a21426852a775395d4b90de23b3e3e662bd78",
+      "sourcePath": "src/twyne/AaveV3CollateralVault.sol",
+      "primary": false,
+      "deployedSha256": "bff41434104caaef6d2dd7dce24f20e27467aa72539a2b9edf5a986ac707f4a1",
+      "sourceUnitReview": [
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/AaveV3CollateralVault.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x868a21426852a775395d4b90de23b3e3e662bd78",
+      "sourcePath": "src/twyne/CollateralVaultBase.sol",
+      "primary": false,
+      "deployedSha256": "2813807c158f6f4ddf0af03158efe4529ebaed6ed5f7c161958da3d0f0322e20",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/twyne/CollateralVaultBase.sol",
+          "retrieved": true,
+          "sha256": "81ca14c24b400791e30d16d0665d0b5c3c1f65bcbd6129bae17212e0c34becbc",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 188,
+            "ratio": 0.62
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/twyne/CollateralVaultBase.sol",
+          "retrieved": true,
+          "sha256": "2e1878b5ff115be854b6b2499f11146cc71dbb3638446c34c18cc0c799d5414a",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 48,
+            "ratio": 0.902
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/CollateralVaultBase.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x868a21426852a775395d4b90de23b3e3e662bd78",
+      "sourcePath": "src/twyne/EulerCollateralVault.sol",
+      "primary": false,
+      "deployedSha256": "0f30039769fcf5a260b47f3e94761f7c100776c1bda56a12c907bc05a1656958",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/twyne/EulerCollateralVault.sol",
+          "retrieved": true,
+          "sha256": "da4c72d6ae66ca44e1c3fad1b39c2436340ab15d6e728d42d13555234da7016d",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 115,
+            "ratio": 0.628
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/twyne/EulerCollateralVault.sol",
+          "retrieved": true,
+          "sha256": "185a8e1bd2d1c04553e876ba2fd05a1117967744b33c62e254031349f1742fa2",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 38,
+            "ratio": 0.877
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/EulerCollateralVault.sol",
+          "retrieved": false
+        }
+      ]
+    },
+    {
+      "address": "0x868a21426852a775395d4b90de23b3e3e662bd78",
+      "sourcePath": "src/twyne/VaultManager.sol",
+      "primary": false,
+      "deployedSha256": "57516852c6e61cc4740681ced95d3bd1b7af93a4e83fb155c0262e638dcc0f8c",
+      "sourceUnitReview": [
+        {
+          "revision": "deca583d97e11f3c0ad2140401d01a9b3f863a41",
+          "role": "Euler first review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/deca583d97e11f3c0ad2140401d01a9b3f863a41/src/twyne/VaultManager.sol",
+          "retrieved": true,
+          "sha256": "e25ec6cf9bf3c3c4ea498e7f18565aa32f3f87b59b4ca44c2fb36fe8e62abe9d",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 86,
+            "ratio": 0.623
+          }
+        },
+        {
+          "revision": "d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2",
+          "role": "Euler follow-up review",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d8bc90af6d16e85b80cb79cb4f899ba1fcc27bc2/src/twyne/VaultManager.sol",
+          "retrieved": true,
+          "sha256": "5532e261d1820d1cefd64cb3bd2c319997e003b8d47b5a9efb7a1977f45c77b4",
+          "sameBytes": false,
+          "normalizedComparison": {
+            "state": "differs",
+            "changed": 44,
+            "ratio": 0.812
+          }
+        },
+        {
+          "revision": "d83d60155f64a1f0fcd98a813038f6b37d2dd101",
+          "role": "Aave integration reviewed",
+          "reviewedSource": "https://raw.githubusercontent.com/0xTwyne/twyne-contracts-v1/d83d60155f64a1f0fcd98a813038f6b37d2dd101/src/twyne/VaultManager.sol",
+          "retrieved": false
+        }
+      ]
+    }
+  ]
+}
