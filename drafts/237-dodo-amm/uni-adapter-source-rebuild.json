@@ -1,0 +1,134 @@
+{
+  "address": "0x50d148d0908c602a56884b8628a36470a875eeb2",
+  "ethereumBlock": 26392435,
+  "compilationTarget": "UniAdapter.sol:UniAdapter",
+  "providerSource": "Routescan verified source API",
+  "standardInputSha256": "1c86a9e7de3eea458371aedf51970754f60fc0853e4ac51e24e2a85d2d06c966",
+  "verificationCompilerSha256": "eb42bef5784a0dec0f1b54c260b376deb0495940bfd474c44b5be31c0b634603",
+  "exactFullRuntimeMatch": false,
+  "executableMatchAfterRootCompilerMetadata": true,
+  "rootMetadataStart": 2053,
+  "differenceCount": 32,
+  "immutableReferences": [],
+  "runtimeSha256": "416608cd508127b26f8db1e5924b12510754c31b5e69e1ac5a99692f649c2f96",
+  "compilerDeclarations": {
+    "compiler": "0.6.9+commit.3e3065ac",
+    "compilerSha256": "eb42bef5784a0dec0f1b54c260b376deb0495940bfd474c44b5be31c0b634603",
+    "compilationTarget": "UniAdapter.sol:UniAdapter",
+    "functions": [
+      {
+        "signature": "sellBase(address,address,bytes)",
+        "selector": "30e6ae31",
+        "sourcePath": "UniAdapter.sol",
+        "declaringContract": "UniAdapter",
+        "sourceSha256": "5b16313e11b949239d0b55c659705479fb7b30fcfc9a08326f98f5ddb472bfbe",
+        "declarationBytes": [
+          5026,
+          751
+        ]
+      },
+      {
+        "signature": "sellQuote(address,address,bytes)",
+        "selector": "6f7929f2",
+        "sourcePath": "UniAdapter.sol",
+        "declaringContract": "UniAdapter",
+        "sourceSha256": "5b16313e11b949239d0b55c659705479fb7b30fcfc9a08326f98f5ddb472bfbe",
+        "declarationBytes": [
+          5812,
+          749
+        ]
+      }
+    ]
+  },
+  "flattenedDefiningContractComparisons": [
+    {
+      "revision": "01c544780291a5acc3e2be4980493e63065fb200",
+      "githubSource": "https://raw.githubusercontent.com/DODOEX/contractV2/01c544780291a5acc3e2be4980493e63065fb200/contracts/SmartRoute/adapter/UniAdapter.sol",
+      "githubSourceSha256": "102671d5480aaad59aea1046858270421cfbaef4d94a2b4bba424a29f48f7bf9",
+      "definingContractComparison": {
+        "state": "differs",
+        "changed": 4,
+        "ratio": 0.926,
+        "sample": [
+          "-function sellBase(address to,address pool)external override{",
+          "+function sellBase(address to,address pool,bytes memory)external override{",
+          "-function sellQuote(address to,address pool)external override{",
+          "+function sellQuote(address to,address pool,bytes memory)external override{"
+        ]
+      }
+    },
+    {
+      "revision": "2f1bcdac7ef1beee7599a756e2eed26732c2536d",
+      "githubSource": "https://raw.githubusercontent.com/DODOEX/contractV2/2f1bcdac7ef1beee7599a756e2eed26732c2536d/contracts/SmartRoute/adapter/UniAdapter.sol",
+      "githubSourceSha256": "daed735ccb216f87b14d39758fd833484c989187dc04a2e08a1c5fd8dc27e005",
+      "definingContractComparison": {
+        "state": "differs",
+        "changed": 24,
+        "ratio": 0.613,
+        "sample": [
+          "-function sellBase(address to,address pool,bytes memory data)external override{",
+          "+function sellBase(address to,address pool,bytes memory)external override{",
+          "-uint receiveQuoteAmount;",
+          "-{",
+          "-(uint256 fee,uint256 denFee)=abi.decode(data,(uint256,uint256));",
+          "-uint sellBaseAmountWithFee=sellBaseAmount.mul(denFee-fee);",
+          "+uint sellBaseAmountWithFee=sellBaseAmount.mul(997);",
+          "-uint denominator=reserveIn.mul(denFee).add(sellBaseAmountWithFee);",
+          "-receiveQuoteAmount=numerator/denominator;",
+          "-}",
+          "+uint denominator=reserveIn.mul(1000).add(sellBaseAmountWithFee);",
+          "+uint receiveQuoteAmount=numerator/denominator;"
+        ]
+      }
+    },
+    {
+      "revision": "3177452358c22f0d2ef6e4187da8ff0805970e81",
+      "githubSource": "https://raw.githubusercontent.com/DODOEX/contractV2/3177452358c22f0d2ef6e4187da8ff0805970e81/contracts/SmartRoute/adapter/UniAdapter.sol",
+      "githubSourceSha256": "102671d5480aaad59aea1046858270421cfbaef4d94a2b4bba424a29f48f7bf9",
+      "definingContractComparison": {
+        "state": "differs",
+        "changed": 4,
+        "ratio": 0.926,
+        "sample": [
+          "-function sellBase(address to,address pool)external override{",
+          "+function sellBase(address to,address pool,bytes memory)external override{",
+          "-function sellQuote(address to,address pool)external override{",
+          "+function sellQuote(address to,address pool,bytes memory)external override{"
+        ]
+      }
+    },
+    {
+      "revision": "8da3ee1ec50966fca9a2c80d424040c45c0f785e",
+      "githubSource": "https://raw.githubusercontent.com/DODOEX/contractV2/8da3ee1ec50966fca9a2c80d424040c45c0f785e/contracts/SmartRoute/adapter/UniAdapter.sol",
+      "githubSourceSha256": "102671d5480aaad59aea1046858270421cfbaef4d94a2b4bba424a29f48f7bf9",
+      "definingContractComparison": {
+        "state": "differs",
+        "changed": 4,
+        "ratio": 0.926,
+        "sample": [
+          "-function sellBase(address to,address pool)external override{",
+          "+function sellBase(address to,address pool,bytes memory)external override{",
+          "-function sellQuote(address to,address pool)external override{",
+          "+function sellQuote(address to,address pool,bytes memory)external override{"
+        ]
+      }
+    },
+    {
+      "revision": "abe9919a01d17f8acc29fd0a2a95ad3c1bd49264",
+      "githubSource": "https://raw.githubusercontent.com/DODOEX/contractV2/abe9919a01d17f8acc29fd0a2a95ad3c1bd49264/contracts/SmartRoute/adapter/UniAdapter.sol",
+      "githubSourceSha256": "102671d5480aaad59aea1046858270421cfbaef4d94a2b4bba424a29f48f7bf9",
+      "definingContractComparison": {
+        "state": "differs",
+        "changed": 4,
+        "ratio": 0.926,
+        "sample": [
+          "-function sellBase(address to,address pool)external override{",
+          "+function sellBase(address to,address pool,bytes memory)external override{",
+          "-function sellQuote(address to,address pool)external override{",
+          "+function sellQuote(address to,address pool,bytes memory)external override{"
+        ]
+      }
+    }
+  ],
+  "providerSourceUrl": "https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?module=contract&action=getsourcecode&address=0x50d148d0908c602a56884b8628a36470a875eeb2"
+}
