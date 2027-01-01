@@ -13,3 +13,5 @@ The [immutable rebuilds](immutable-rebuilds.json) reproduced 94 additional pinne
 The [additional source search](additional-source-rebuilds.json) checked the remaining 15 deployments. Exact rebuilds at 3 more addresses add 57 entries, bringing the direct callable evidence to **5,999**. Another 4 runtimes match the executable bytes with metadata differences. 8 still lack matched executable source. The two reviewed GitHub revisions remain unavailable.
 
 The [source-registry recheck](source-registry-recheck.json) matched the pinned runtime at 3 more addresses and added 104 direct ABI entries, bringing the total to **6,103**. 5 addresses retain executable-only rebuild evidence. 5 still lack matched executable source.
+
+The [draft status bindings](draft-status-bindings.json) assign **Audit found, code not confirmed** to **1,386 address–selector pairs** whose defining contract is explicitly named in the report. The reviewed GitHub tree remains unavailable. Other defining files and the formal status and release checks remain open.
