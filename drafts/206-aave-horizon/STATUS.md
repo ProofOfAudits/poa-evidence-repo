@@ -13,3 +13,9 @@ The [pinned address inventory](pinned-address-inventory.json) records deployed b
 Tenderly returned historical runtime for all 98 addresses. Flashbots corroborated the runtime of 41. Sourcify artifacts matched the pinned runtime of 79 addresses and supplied 1,229 ABI signature entries. The other 19 returned HTTP 404 from Sourcify and HTTP 403 from the Blockscout fallback. ABI entries count signatures at each source address and exclude delegated functions that need routing evidence.
 
 The [Certora source comparison](certora-source-comparison.json) records seven scoped files over two deployed bundles. `AToken.sol` and `Errors.sol` match the reviewed source. The other compared file occurrences differ at the initial reviewed revision. Applicable fix-review scope and other report coverage must be reconciled before assigning per-function statuses.
+
+## Pinned callable attribution
+
+A two-provider capture found code at 95 of 99 investigated addresses, including targets from the standard proxy slots. The [compiler declaration map](registry-callable-provenance.json) links 2,782 address-and-signature candidates to defining source. The [report links](callable-report-links.json) join 315 of those candidates to file comparisons and primary report scope by exact deployed source digest.
+
+The deployment scope, custom routes, and audit coverage still require reconciliation. The website catalog and four status gates remain open. [Pinned runtime receipts](registry-runtime.json)

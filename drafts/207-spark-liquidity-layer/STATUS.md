@@ -11,3 +11,9 @@ The [pinned address inventory](pinned-address-inventory.json) records 24 candida
 The [controller reads](controller-route-reads.json) record 19 selector routes across two active SPUSDC PAU integrations. Tenderly's integration list agrees with its dispatch-table reads. A second provider did not confirm those reads. The [registry revision at the pinned block](https://github.com/sparkdotfi/spark-address-registry/blob/a26016637516fd4475cd846800835e30cc1027a2/src/Ethereum.sol) identifies the v1.10.0 controller. Earlier deployments and dynamically discovered dependencies still need reconciliation.
 
 The [ALM source comparison](alm-source-comparison.json) ties the pinned `MainnetController.sol` to the official registry revision using the repository's normalized comparison. It differs from the two earlier revisions cited by the held reports. The [historical controller comparison](historical-alm-source-comparison.json) matches the v1.10.0 source at `984ec546fb2c98ed729ae91d2d73e97dedbf111f`, a revision identified as reviewed by Cantina. That historical address already appears in the indexed catalog. File scope, per-function bindings, and corroborating runtime reads remain open.
+
+## Pinned callable attribution
+
+A two-provider capture found code at 18 of 26 investigated addresses, including targets from the standard proxy slots. The [compiler declaration map](registry-callable-provenance.json) links 416 address-and-signature candidates to defining source. The [report links](callable-report-links.json) join 218 of those candidates to file comparisons and primary report scope by exact deployed source digest.
+
+The deployment scope, custom routes, and audit coverage still require reconciliation. The website catalog and four status gates remain open. [Pinned runtime receipts](registry-runtime.json)
