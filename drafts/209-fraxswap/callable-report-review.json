@@ -1,0 +1,518 @@
+{
+  "ethereumBlock": 26392435,
+  "reportReceipts": {
+    "trail-of-bits-q2": {
+      "url": "https://github.com/trailofbits/publications/blob/master/reviews/FraxQ22022.pdf",
+      "sha256": "8506148fd2393589fd4bdbbb680223c9ea5fdf8e14ad5b7cb7bf846f1443bda5",
+      "reviewedRevisions": [
+        "19dd2637ba17b8224173fd05ff356a58706edb82"
+      ],
+      "scopeQuotes": [
+        {
+          "pdfPage": 11,
+          "quote": "We manually reviewed the FraxSwap contracts"
+        },
+        {
+          "pdfPage": 17,
+          "quote": "Target: UniV2TWAMMPair.sol"
+        }
+      ]
+    },
+    "codespect-router": {
+      "url": "https://github.com/FraxFinance/frax-solidity/blob/2702e7e147212b85a28e198a7eba1c3bab9119db/src/audits/070_Frax_Router_MultihopV2.pdf",
+      "sha256": "84fc513afa0172719a0b178bd10e12260a68b31a9e458cfd8bc537ab9ac6359a",
+      "reviewedRevisions": [
+        "cca72784197038d57d31dd0a6b5f23c32c265c95",
+        "488caac2271217cf6a5b817fb7e1fc4d61f8956d"
+      ],
+      "scopeQuotes": [
+        {
+          "pdfPage": 6,
+          "quote": "FraxswapRouterMultihopV2.sol"
+        },
+        {
+          "pdfPage": 6,
+          "quote": "PancakeV3Plugin.sol"
+        }
+      ]
+    }
+  },
+  "functionEntryCountsByEvidence": {
+    "protocol-level scope language only": 771,
+    "explicit pair target": 1880,
+    "no file-specific scope in the held Fraxswap reports": 5,
+    "separate library or dependency scope remains open": 3,
+    "CODESPECT names the defining file": 13,
+    "explicit historical pair target": 280
+  },
+  "definingFilesBySourceGroup": {
+    "42fea281e69a5303877e2ba68f23c8ddb52b2f569e21ff827a633babb257c9db": [
+      {
+        "sourcePath": "FraxswapFactory.sol",
+        "contract": "FraxswapFactory",
+        "sourceSha256": "9e04188b656845e27ad48d4004f974128f2ccdb9adb8afeb024221560b5f683e",
+        "reportEvidence": "protocol-level scope language only",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/core/UniV2TWAMMFactory.sol",
+            "githubSourceSha256": "6ef5ea74cf3de6b7667fe2452a6c751a99649272de13d40b40e36aa1f29731f7",
+            "comparedDeclaration": "UniV2TWAMMFactory",
+            "asWritten": {
+              "state": "differs",
+              "changed": 6,
+              "ratio": 0.919
+            },
+            "afterDeclarationRename": {
+              "state": "differs",
+              "changed": 4,
+              "ratio": 0.946
+            }
+          },
+          "githubRenameRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/d59e7b61ca9adf8d169aa0f7024d985410a013db/src/hardhat/contracts/Fraxswap/core/FraxswapFactory.sol",
+            "githubSourceSha256": "243b6691ce991e9308e8e50353f4ba375e2bcd629d70e5884b66c7105aa53cf7",
+            "comparison": {
+              "state": "identical",
+              "changed": 0,
+              "ratio": 1.0
+            }
+          },
+          "publicFraxswapSnapshot": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/dev-fraxswap/8f342f976953b7e8e5ab8bb62ab8d262e773623b/src/contracts/core/FraxswapFactory.sol",
+            "githubSourceSha256": "67a40577ea44610b8d11ba91793e7543e3d7b26239ade6c3d9c893cc35c2d643",
+            "comparison": {
+              "state": "differs",
+              "changed": 43,
+              "ratio": 0.506
+            }
+          }
+        }
+      }
+    ],
+    "700864679e66c71e8049d6dc2ad6519eeb3f9b4e1b9a14e6f65c1737b05be9bc": [
+      {
+        "sourcePath": "FraxswapPair.sol",
+        "contract": "FraxswapERC20",
+        "sourceSha256": "a9eb0b23ed9fb8d1856190a1ecdfd6b571485a04830a98988fcc65364562ae16",
+        "reportEvidence": "protocol-level scope language only",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/core/UniV2TWAMMERC20.sol",
+            "githubSourceSha256": "09ec1b2b4066034678bbf47a808c89599e9f7149f2d10ea705ec7ec873422196",
+            "comparedDeclaration": "UniV2TWAMMERC20",
+            "asWritten": {
+              "state": "differs",
+              "changed": 4,
+              "ratio": 0.964
+            },
+            "afterDeclarationRename": {
+              "state": "differs",
+              "changed": 2,
+              "ratio": 0.982
+            }
+          },
+          "githubRenameRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/d59e7b61ca9adf8d169aa0f7024d985410a013db/src/hardhat/contracts/Fraxswap/core/FraxswapERC20.sol",
+            "githubSourceSha256": "6548ab972f09bedd1c1539dd65439d0f83dd8f8ef16869ac9b484659d3677418",
+            "comparison": {
+              "state": "identical",
+              "changed": 0,
+              "ratio": 1.0
+            }
+          },
+          "publicFraxswapSnapshot": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/dev-fraxswap/8f342f976953b7e8e5ab8bb62ab8d262e773623b/src/contracts/core/FraxswapERC20.sol",
+            "githubSourceSha256": "d487d92e7bbf17cb232d2c243aeba5c5f3ec4eebc857cac7a79cd9b6240af4b6",
+            "comparison": {
+              "state": "differs",
+              "changed": 48,
+              "ratio": 0.579
+            }
+          }
+        }
+      },
+      {
+        "sourcePath": "FraxswapPair.sol",
+        "contract": "FraxswapPair",
+        "sourceSha256": "a9eb0b23ed9fb8d1856190a1ecdfd6b571485a04830a98988fcc65364562ae16",
+        "reportEvidence": "explicit pair target",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/core/UniV2TWAMMPair.sol",
+            "githubSourceSha256": "9541dca909646a02bfccede5eb46f6c1228b4796d40b6250d9dbd7c1d7d2bda5",
+            "comparedDeclaration": "UniV2TWAMMPair",
+            "asWritten": {
+              "state": "differs",
+              "changed": 15,
+              "ratio": 0.984
+            },
+            "afterDeclarationRename": {
+              "state": "differs",
+              "changed": 15,
+              "ratio": 0.984
+            }
+          },
+          "githubRenameRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/d59e7b61ca9adf8d169aa0f7024d985410a013db/src/hardhat/contracts/Fraxswap/core/FraxswapPair.sol",
+            "githubSourceSha256": "8c688d23d4fcbff186625fce32b7bb340a8e947fc65ce8410248c5bf42501e59",
+            "comparison": {
+              "state": "identical",
+              "changed": 0,
+              "ratio": 1.0
+            }
+          },
+          "publicFraxswapSnapshot": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/dev-fraxswap/8f342f976953b7e8e5ab8bb62ab8d262e773623b/src/contracts/core/FraxswapPair.sol",
+            "githubSourceSha256": "504ae957c9534389c6c492926ea6f709ccd7f5a31689483584eec680232ecff6",
+            "comparison": {
+              "state": "differs",
+              "changed": 300,
+              "ratio": 0.608
+            }
+          }
+        }
+      }
+    ],
+    "ec39e2b8f6060b1e748822a3074707344b63da657fcdd0ecce7cf10f54e33436": [
+      {
+        "sourcePath": "FraxswapFactory.sol",
+        "contract": "FraxswapFactory",
+        "sourceSha256": "63c6326669579e10bf47e25f1951a199adaafe79cde4ac8231f6359e51686c6b",
+        "reportEvidence": "protocol-level scope language only",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/core/UniV2TWAMMFactory.sol",
+            "githubSourceSha256": "6ef5ea74cf3de6b7667fe2452a6c751a99649272de13d40b40e36aa1f29731f7",
+            "comparedDeclaration": "UniV2TWAMMFactory",
+            "asWritten": {
+              "state": "differs",
+              "changed": 23,
+              "ratio": 0.729
+            },
+            "afterDeclarationRename": {
+              "state": "differs",
+              "changed": 21,
+              "ratio": 0.753
+            }
+          },
+          "githubRenameRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/d59e7b61ca9adf8d169aa0f7024d985410a013db/src/hardhat/contracts/Fraxswap/core/FraxswapFactory.sol",
+            "githubSourceSha256": "243b6691ce991e9308e8e50353f4ba375e2bcd629d70e5884b66c7105aa53cf7",
+            "comparison": {
+              "state": "differs",
+              "changed": 19,
+              "ratio": 0.776
+            }
+          },
+          "publicFraxswapSnapshot": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/dev-fraxswap/8f342f976953b7e8e5ab8bb62ab8d262e773623b/src/contracts/core/FraxswapFactory.sol",
+            "githubSourceSha256": "67a40577ea44610b8d11ba91793e7543e3d7b26239ade6c3d9c893cc35c2d643",
+            "comparison": {
+              "state": "differs",
+              "changed": 30,
+              "ratio": 0.694
+            }
+          }
+        }
+      }
+    ],
+    "9fed543951ff3bffc2be5abae70a5195c4f1e3e7dcb0a4961a787b06db03ddac": [
+      {
+        "sourcePath": "FraxswapPair.sol",
+        "contract": "FraxswapERC20",
+        "sourceSha256": "293da0422357a333e30e4003482a161e61a2568db332ce0104ab7505538d275b",
+        "reportEvidence": "protocol-level scope language only",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/core/UniV2TWAMMERC20.sol",
+            "githubSourceSha256": "09ec1b2b4066034678bbf47a808c89599e9f7149f2d10ea705ec7ec873422196",
+            "comparedDeclaration": "UniV2TWAMMERC20",
+            "asWritten": {
+              "state": "differs",
+              "changed": 6,
+              "ratio": 0.946
+            },
+            "afterDeclarationRename": {
+              "state": "differs",
+              "changed": 4,
+              "ratio": 0.964
+            }
+          },
+          "githubRenameRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/d59e7b61ca9adf8d169aa0f7024d985410a013db/src/hardhat/contracts/Fraxswap/core/FraxswapERC20.sol",
+            "githubSourceSha256": "6548ab972f09bedd1c1539dd65439d0f83dd8f8ef16869ac9b484659d3677418",
+            "comparison": {
+              "state": "differs",
+              "changed": 4,
+              "ratio": 0.964
+            }
+          },
+          "publicFraxswapSnapshot": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/dev-fraxswap/8f342f976953b7e8e5ab8bb62ab8d262e773623b/src/contracts/core/FraxswapERC20.sol",
+            "githubSourceSha256": "d487d92e7bbf17cb232d2c243aeba5c5f3ec4eebc857cac7a79cd9b6240af4b6",
+            "comparison": {
+              "state": "differs",
+              "changed": 48,
+              "ratio": 0.579
+            }
+          }
+        }
+      },
+      {
+        "sourcePath": "FraxswapPair.sol",
+        "contract": "FraxswapPair",
+        "sourceSha256": "293da0422357a333e30e4003482a161e61a2568db332ce0104ab7505538d275b",
+        "reportEvidence": "explicit pair target",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/core/UniV2TWAMMPair.sol",
+            "githubSourceSha256": "9541dca909646a02bfccede5eb46f6c1228b4796d40b6250d9dbd7c1d7d2bda5",
+            "comparedDeclaration": "UniV2TWAMMPair",
+            "asWritten": {
+              "state": "differs",
+              "changed": 165,
+              "ratio": 0.784
+            },
+            "afterDeclarationRename": {
+              "state": "differs",
+              "changed": 165,
+              "ratio": 0.784
+            }
+          },
+          "githubRenameRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/d59e7b61ca9adf8d169aa0f7024d985410a013db/src/hardhat/contracts/Fraxswap/core/FraxswapPair.sol",
+            "githubSourceSha256": "8c688d23d4fcbff186625fce32b7bb340a8e947fc65ce8410248c5bf42501e59",
+            "comparison": {
+              "state": "differs",
+              "changed": 158,
+              "ratio": 0.792
+            }
+          },
+          "publicFraxswapSnapshot": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/dev-fraxswap/8f342f976953b7e8e5ab8bb62ab8d262e773623b/src/contracts/core/FraxswapPair.sol",
+            "githubSourceSha256": "504ae957c9534389c6c492926ea6f709ccd7f5a31689483584eec680232ecff6",
+            "comparison": {
+              "state": "differs",
+              "changed": 204,
+              "ratio": 0.739
+            }
+          }
+        }
+      }
+    ],
+    "bb7e172914c79b59b1409ebe511e714aa0f4c870b561b5308c8fe521d6b5aa9a": [
+      {
+        "sourcePath": "FraxswapRouter.sol",
+        "contract": "FraxswapRouter",
+        "sourceSha256": "6ad3d1a7518a355d05973b8da81d27e638d9a8c7b06de792d172d29b3f1b1e90",
+        "reportEvidence": "protocol-level scope language only",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/periphery/UniV2TWAMMRouter.sol",
+            "githubSourceSha256": "8229355253ce9435227419a357b4982403dcbd8edc8bda90cd06b43a70453411",
+            "comparedDeclaration": "UniV2TWAMMRouter",
+            "asWritten": {
+              "state": "differs",
+              "changed": 140,
+              "ratio": 0.695
+            },
+            "afterDeclarationRename": {
+              "state": "differs",
+              "changed": 138,
+              "ratio": 0.7
+            }
+          },
+          "githubRenameRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/d59e7b61ca9adf8d169aa0f7024d985410a013db/src/hardhat/contracts/Fraxswap/periphery/FraxswapRouter.sol",
+            "githubSourceSha256": "5c1b3124a10dd7c11376f2b18d87a5a0b681547f0f10c8612c05df7ff365b05f",
+            "comparison": {
+              "state": "identical",
+              "changed": 0,
+              "ratio": 1.0
+            }
+          },
+          "publicFraxswapSnapshot": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/dev-fraxswap/8f342f976953b7e8e5ab8bb62ab8d262e773623b/src/contracts/periphery/FraxswapRouter.sol",
+            "githubSourceSha256": "413a9e415cd577133b355f8c7de5d54434613412f7c09c38b84b822b0fd773fd",
+            "comparison": {
+              "state": "differs",
+              "changed": 179,
+              "ratio": 0.659
+            }
+          }
+        }
+      }
+    ],
+    "f7a996758f7e87a8a516c6f4792b38ceed25f35106593946a8e3b6399354c209": [
+      {
+        "sourcePath": "FraxswapRouter.sol",
+        "contract": "FraxswapRouter",
+        "sourceSha256": "55402a66c6c167c8f888a8622bb75173ecf243055ad56b2f132af9aa54a2ad3f",
+        "reportEvidence": "protocol-level scope language only",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/periphery/UniV2TWAMMRouter.sol",
+            "githubSourceSha256": "8229355253ce9435227419a357b4982403dcbd8edc8bda90cd06b43a70453411",
+            "comparedDeclaration": "UniV2TWAMMRouter",
+            "asWritten": {
+              "state": "differs",
+              "changed": 140,
+              "ratio": 0.695
+            },
+            "afterDeclarationRename": {
+              "state": "differs",
+              "changed": 138,
+              "ratio": 0.7
+            }
+          },
+          "githubRenameRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/d59e7b61ca9adf8d169aa0f7024d985410a013db/src/hardhat/contracts/Fraxswap/periphery/FraxswapRouter.sol",
+            "githubSourceSha256": "5c1b3124a10dd7c11376f2b18d87a5a0b681547f0f10c8612c05df7ff365b05f",
+            "comparison": {
+              "state": "differs",
+              "changed": 6,
+              "ratio": 0.987
+            }
+          },
+          "publicFraxswapSnapshot": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/dev-fraxswap/8f342f976953b7e8e5ab8bb62ab8d262e773623b/src/contracts/periphery/FraxswapRouter.sol",
+            "githubSourceSha256": "413a9e415cd577133b355f8c7de5d54434613412f7c09c38b84b822b0fd773fd",
+            "comparison": {
+              "state": "differs",
+              "changed": 167,
+              "ratio": 0.673
+            }
+          }
+        }
+      }
+    ],
+    "3fc779a04423aeaffd53d9b8be3dc8f54fc8d7b93445be8bda7c4b94f17b06f1": [
+      {
+        "sourcePath": "FraxswapRouterMultihop.sol",
+        "contract": "FraxswapRouterMultihop",
+        "sourceSha256": "6295dbb50250f2281f4c31e59536d8d28556d579967bd5f3de01ba09fc094f98",
+        "reportEvidence": "no file-specific scope in the held Fraxswap reports",
+        "githubComparisons": {
+          "publicFraxswapSnapshot": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/dev-fraxswap/8f342f976953b7e8e5ab8bb62ab8d262e773623b/src/contracts/periphery/FraxswapRouterMultihop.sol",
+            "githubSourceSha256": "1c5a2cd2bec27f8fc8ac957c020a31a77bf0e3ee62881db550564ae8be7e45dc",
+            "comparison": {
+              "state": "differs",
+              "changed": 217,
+              "ratio": 0.729
+            }
+          }
+        }
+      },
+      {
+        "sourcePath": "FraxswapRouterMultihop.sol",
+        "contract": "Ownable",
+        "sourceSha256": "6295dbb50250f2281f4c31e59536d8d28556d579967bd5f3de01ba09fc094f98",
+        "reportEvidence": "separate library or dependency scope remains open",
+        "githubComparisons": {}
+      }
+    ],
+    "65f5d2440666a9f135001491d258fbb702a62cd8279172b4ad7c2aa4672a3c7c": [
+      {
+        "sourcePath": "src/contracts/FraxswapRouterMultihopV2.sol",
+        "contract": "FraxswapRouterMultihopV2",
+        "sourceSha256": "114bcdc5dcb863297158d72871a7623e6751216cbfb35568f9a4a93e16abdd1b",
+        "reportEvidence": "CODESPECT names the defining file",
+        "githubComparisons": {
+          "reviewedRevisionAvailability": {
+            "repository": "FraxFinance/dev-fraxswap-v3",
+            "githubLookup": "HTTP 404 for both cited revisions"
+          }
+        }
+      }
+    ],
+    "a2d39faacd3fa4222dbf83a136b018719e3e84bb1ca18775807b0aaf50845764": [
+      {
+        "sourcePath": "src/contracts/FraxswapRouterMultihopV2.sol",
+        "contract": "FraxswapExecutorV2",
+        "sourceSha256": "114bcdc5dcb863297158d72871a7623e6751216cbfb35568f9a4a93e16abdd1b",
+        "reportEvidence": "CODESPECT names the defining file",
+        "githubComparisons": {
+          "reviewedRevisionAvailability": {
+            "repository": "FraxFinance/dev-fraxswap-v3",
+            "githubLookup": "HTTP 404 for both cited revisions"
+          }
+        }
+      }
+    ],
+    "f4f556eaba40ec9138b76770a4eb624a47a6bacaf9cd93778047d7fffaee37dc": [
+      {
+        "sourcePath": "UniV2TWAMMFactory.sol",
+        "contract": "UniV2TWAMMFactory",
+        "sourceSha256": "112101d7a0bd8db3b8cefde9037e36a4ef5a07aba5969bed7dd8bc4eb4e7008b",
+        "reportEvidence": "protocol-level scope language only",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/core/UniV2TWAMMFactory.sol",
+            "githubSourceSha256": "6ef5ea74cf3de6b7667fe2452a6c751a99649272de13d40b40e36aa1f29731f7",
+            "comparison": {
+              "state": "identical",
+              "changed": 0,
+              "ratio": 1.0
+            }
+          }
+        }
+      }
+    ],
+    "29ef1f61723834be4a26404c6e3cd626e181034136657a4f116a985c17a6b349": [
+      {
+        "sourcePath": "UniV2TWAMMRouter.sol",
+        "contract": "UniV2TWAMMRouter",
+        "sourceSha256": "5380b54f370eb0f67d5b8e5f34ebcee40a91896ceda09bc784728f2173acffcc",
+        "reportEvidence": "protocol-level scope language only",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/periphery/UniV2TWAMMRouter.sol",
+            "githubSourceSha256": "8229355253ce9435227419a357b4982403dcbd8edc8bda90cd06b43a70453411",
+            "comparison": {
+              "state": "identical",
+              "changed": 0,
+              "ratio": 1.0
+            }
+          }
+        }
+      }
+    ],
+    "7e6475fa154f87d3c5acc0e0d597ef928133b81d408982c46adcb2e5cf45c93f": [
+      {
+        "sourcePath": "UniV2TWAMMPair.sol",
+        "contract": "UniV2TWAMMERC20",
+        "sourceSha256": "fe7c95d64c157c3776826b80e378d5d9018154274547508bf078b76797a867f2",
+        "reportEvidence": "protocol-level scope language only",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/core/UniV2TWAMMERC20.sol",
+            "githubSourceSha256": "09ec1b2b4066034678bbf47a808c89599e9f7149f2d10ea705ec7ec873422196",
+            "comparison": {
+              "state": "identical",
+              "changed": 0,
+              "ratio": 1.0
+            }
+          }
+        }
+      },
+      {
+        "sourcePath": "UniV2TWAMMPair.sol",
+        "contract": "UniV2TWAMMPair",
+        "sourceSha256": "fe7c95d64c157c3776826b80e378d5d9018154274547508bf078b76797a867f2",
+        "reportEvidence": "explicit historical pair target",
+        "githubComparisons": {
+          "trailOfBitsReviewedRevision": {
+            "url": "https://raw.githubusercontent.com/FraxFinance/frax-solidity/19dd2637ba17b8224173fd05ff356a58706edb82/src/hardhat/contracts/Uniswap_V2_TWAMM/core/UniV2TWAMMPair.sol",
+            "githubSourceSha256": "9541dca909646a02bfccede5eb46f6c1228b4796d40b6250d9dbd7c1d7d2bda5",
+            "comparison": {
+              "state": "identical",
+              "changed": 0,
+              "ratio": 1.0
+            }
+          }
+        }
+      }
+    ]
+  }
+}
