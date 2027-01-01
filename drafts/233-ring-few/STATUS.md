@@ -21,3 +21,11 @@ The [four-check receipt](draft-status-checks.json) records 1,881 passing not-con
 The [website Core preview](core-website-status-preview.json) exported all 31 Ethereum Core callables. All four checker commands completed with zero failures and zero unavailable rows. The code-unconfirmed checker passed the 23 Core and Permissions entries. Their citations are finding locations in the expanded SlowMist report, which lists a Blast deployment. The referenced GitHub review source remains unavailable. The no-report checker passed the eight AccessControl entries after reading all 22 report records listed for this search and checking the library release line. The deployed file matches OpenZeppelin v3.4.0–v3.4.2 byte for byte. Certora's v4.4 reviewed source differs. Same-code and earlier-version had zero preview rows.
 
 Independent review reproduced the report digests, scope quotes, GitHub availability, library version evidence and every address–selector binding in this draft. The expanded report identifies a Blast deployment. The 23 Ethereum Core and Permissions assignments use its named source locations and shared reviewed repository revision, whose code remains unavailable. The full website export and release approval remain open.
+
+## Full website catalog
+
+The [full catalog status check](registry-website-status-checks.json) exports 63 callable definitions. The complete on-chain deployment list contains 86 addresses and 1,889 address–selector pairs. The wrapper family shares one callable definition set across 84 addresses whose full pinned runtime bytes match.
+
+All four checkers passed for the Ring Few catalog with zero unchecked definitions. The address-level results are 1,881 **Audit found, code not confirmed** and eight **No report found yet**. The two other statuses have zero applicable definitions. The Core and Permissions bindings now cite the formal SlowMist visibility tables on physical page 10. Independent review approved the semantic evidence after verifying those citations and the address-by-address reconciliation.
+
+The full before and after website exports of all 183 existing catalog entries, covering 145,690 callable definitions, are byte-identical.
