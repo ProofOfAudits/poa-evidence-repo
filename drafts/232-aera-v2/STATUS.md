@@ -15,3 +15,5 @@ The [additional source search](additional-source-rebuilds.json) checked the rema
 The [source-registry recheck](source-registry-recheck.json) matched the pinned runtime at 3 more addresses and added 104 direct ABI entries, bringing the total to **6,103**. 5 addresses retain executable-only rebuild evidence. 5 still lack matched executable source.
 
 The [draft status bindings](draft-status-bindings.json) assign **Audit found, code not confirmed** to **1,386 address–selector pairs** whose defining contract is explicitly named in the report. The reviewed GitHub tree remains unavailable. Other defining files and the formal status and release checks remain open.
+
+The four scoped checks reproduced all 34 baseline report–revision roles. The not-confirmed check passed each of the 1,386 assigned address–callable pairs. The other three categories had zero assigned entries. Other deployment and callable evidence remains open. See the [four-check receipt](draft-status-checks.json).
