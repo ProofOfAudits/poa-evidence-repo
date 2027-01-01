@@ -17,3 +17,5 @@ Independent review checked the factory inventory and clone destinations, recover
 The existing release passes npm run check and npm run verify. The targeted website exporter rejected both catalog IDs because the active evidence lacks those catalogs. Both drafts require complete website catalogs and all four status checks before release.
 
 [Registry and checks](references.json) · [Address inventory](inventory.json) · [Runtime receipts](runtimes.json) · [Route receipts](routing.json) · [Callable source links](callable-provenance.json) · [Audit report comparisons](callable-audit-comparisons.json)
+
+The [legacy source rebuilds](legacy-adapter-callable-evidence.json) recover executable-byte matches for the DODOV1PmmHelper and DODOV2Adapter from pinned first-party GitHub revisions. The compiler metadata varies. The build resolves three additional callable declarations and records the defining-file comparisons to the available audit revisions. This raises the source-linked candidate count to **181,805**. The UniAdapter and one DPP implementation did not match the tested source revisions and compiler profiles. Complete scope and website status checks remain open.
