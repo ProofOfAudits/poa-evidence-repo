@@ -1,0 +1,436 @@
+{
+  "ethereumBlock": 26392435,
+  "reportUrl": "https://code4rena.com/reports/2024-08-wildcat",
+  "contestRepositoryRevision": "fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1",
+  "scopeManifest": {
+    "url": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/scope.txt",
+    "sha256": "2f4c0edb00b3f9a8146fc2e4bae1a6af974e89485cec7412e5819436c460ce56",
+    "paths": [
+      "src/HooksFactory.sol",
+      "src/ReentrancyGuard.sol",
+      "src/WildcatArchController.sol",
+      "src/WildcatSanctionsEscrow.sol",
+      "src/WildcatSanctionsSentinel.sol",
+      "src/access/AccessControlHooks.sol",
+      "src/access/FixedTermLoanHooks.sol",
+      "src/access/MarketConstraintHooks.sol",
+      "src/libraries/LibStoredInitCode.sol",
+      "src/libraries/MarketState.sol",
+      "src/market/WildcatMarket.sol",
+      "src/market/WildcatMarketBase.sol",
+      "src/market/WildcatMarketConfig.sol",
+      "src/market/WildcatMarketToken.sol",
+      "src/market/WildcatMarketWithdrawals.sol",
+      "src/types/HooksConfig.sol",
+      "src/types/LenderStatus.sol",
+      "src/types/RoleProvider.sol",
+      "src/types/TransientBytesArray.sol"
+    ]
+  },
+  "outOfScopeManifest": {
+    "url": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/out_of_scope.txt",
+    "sha256": "c19580ec566def9cb2c84e016a56afc4d9a0faa642aa9f47cb4160087bcb4db4"
+  },
+  "sourceDigestGroups": 28,
+  "addressSelectorCounts": [
+    {
+      "contestScope": "listed in scope",
+      "comparisonState": "differs",
+      "count": 2597
+    },
+    {
+      "contestScope": "listed in scope",
+      "comparisonState": "identical",
+      "count": 2672
+    },
+    {
+      "contestScope": "listed out of scope",
+      "comparisonState": "identical",
+      "count": 378
+    },
+    {
+      "contestScope": "not on either scope list",
+      "comparisonState": "file absent at contest revision",
+      "count": 1746
+    }
+  ],
+  "definingFiles": [
+    {
+      "sourcePath": "lib/solady/src/auth/Ownable.sol",
+      "deployedSha256": "649af487a76855045b4750a69bf4c35ac8930f0c99f485e24992ad95a0e913b9",
+      "retrievalArtifactAddress": "0xf1d516954f96c1363f8b0ae48d79c8dde6237847",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 7,
+      "definingDeclarations": 7,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    },
+    {
+      "sourcePath": "src/HooksFactory.sol",
+      "deployedSha256": "f3a2ca3b4f9f239a07eb924ea1e4db73eeb44867a782ca48e4d59c157b8eada9",
+      "retrievalArtifactAddress": "0xdd7dd3b5076cf89440d05585ff56d246386207be",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 31,
+      "definingDeclarations": 31,
+      "comparison": {
+        "state": "differs",
+        "changed": 39,
+        "ratio": 0.938
+      },
+      "reviewedSourceSha256": "97a7211119b683df7ede6dd6edb57c5602f1e303d8acae8e2681fe37b4930c06",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/HooksFactory.sol"
+    },
+    {
+      "sourcePath": "src/WildcatArchController.sol",
+      "deployedSha256": "890e4eb4375b03b512395e21047c3c57328bd25f2f58e32e256e2a832432878b",
+      "retrievalArtifactAddress": "0xfeb516d9d946dd487a9346f6fee11f40c6945ee4",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 31,
+      "definingDeclarations": 31,
+      "comparison": {
+        "state": "identical",
+        "changed": 0,
+        "ratio": 1.0
+      },
+      "reviewedSourceSha256": "375ca2563f6ffe8c54cf174e9f02e4172f38e6ff2f672e9d72ae42927b050239",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/WildcatArchController.sol"
+    },
+    {
+      "sourcePath": "src/WildcatFeeRecipient.sol",
+      "deployedSha256": "c6db10888d89758db9d61192a9000b5ee5bb3d847c1bb370cd10b68ab0ebb431",
+      "retrievalArtifactAddress": "0x35a5d1bd68f3139971027b92c1ee9384a0708554",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 9,
+      "definingDeclarations": 9,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    },
+    {
+      "sourcePath": "src/WildcatMarketController.sol",
+      "deployedSha256": "59ee64ca44fc3605030ab62bb9b18a7adcecd4d4c823facef2a325fe335a14e0",
+      "retrievalArtifactAddress": "0x34e7aa31d0151b60490619a8f560ce5ee8196cc6",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 87,
+      "definingDeclarations": 29,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    },
+    {
+      "sourcePath": "src/WildcatMarketControllerFactory.sol",
+      "deployedSha256": "3ffc4e6aec03699e0abb373c198a6d7a4c272eb6cbb9c736da7287344b57cb7b",
+      "retrievalArtifactAddress": "0xfd31007613c9f671df6a8d4234901324986bfd13",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 17,
+      "definingDeclarations": 17,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    },
+    {
+      "sourcePath": "src/WildcatSanctionsSentinel.sol",
+      "deployedSha256": "b878363ff3d48415a5985e0bf25367d88a5f4f3a13b49d62f33b618c583dd82f",
+      "retrievalArtifactAddress": "0x437e0551892c2c9b06d3ffd248fe60572e08cd1a",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 11,
+      "definingDeclarations": 11,
+      "comparison": {
+        "state": "identical",
+        "changed": 0,
+        "ratio": 1.0
+      },
+      "reviewedSourceSha256": "b878363ff3d48415a5985e0bf25367d88a5f4f3a13b49d62f33b618c583dd82f",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/WildcatSanctionsSentinel.sol"
+    },
+    {
+      "sourcePath": "src/access/BaseAccessControls.sol",
+      "deployedSha256": "9850505ebbc026be35e45a3426c52298be2c5a823f4bc6e27ed8fc581e240fa4",
+      "retrievalArtifactAddress": "0x0004da6611b3c4f557ba88105ebd85e5bd214dcd",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 836,
+      "definingDeclarations": 19,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    },
+    {
+      "sourcePath": "src/access/FixedTermHooks.sol",
+      "deployedSha256": "03436e22b1585d82ade2e418ea25e72d717d4f64e247130edc7c1d02db0e1502",
+      "retrievalArtifactAddress": "0xfe5156595795a282b7a5aab6ae94a9c273111a32",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 54,
+      "definingDeclarations": 18,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    },
+    {
+      "sourcePath": "src/access/FixedTermHooks.sol",
+      "deployedSha256": "3e1e34ceee0ac324c3367f6590ed37544cb53f867efafb3a4978e6946f262772",
+      "retrievalArtifactAddress": "0x0004da6611b3c4f557ba88105ebd85e5bd214dcd",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 198,
+      "definingDeclarations": 18,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    },
+    {
+      "sourcePath": "src/access/IHooks.sol",
+      "deployedSha256": "b7c2028d5670c62fbbe43805f36576b638e6cced3507e773b8d158e66dcc193c",
+      "retrievalArtifactAddress": "0x0004da6611b3c4f557ba88105ebd85e5bd214dcd",
+      "contestScope": "listed out of scope",
+      "addressSelectorPairs": 88,
+      "definingDeclarations": 2,
+      "comparison": {
+        "state": "identical",
+        "changed": 0,
+        "ratio": 1.0
+      },
+      "reviewedSourceSha256": "db04809138c3692e619ac593cd9e0ec0c8f0e6ecf360e849e3b8c5f83b08e5fc",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/access/IHooks.sol"
+    },
+    {
+      "sourcePath": "src/access/MarketConstraintHooks.sol",
+      "deployedSha256": "02e4c9b0e4c52c126691643d682dd01c32c88a5b48745ebf6dc3c526cd6eb46c",
+      "retrievalArtifactAddress": "0x0004da6611b3c4f557ba88105ebd85e5bd214dcd",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 88,
+      "definingDeclarations": 2,
+      "comparison": {
+        "state": "identical",
+        "changed": 0,
+        "ratio": 1.0
+      },
+      "reviewedSourceSha256": "3730a4af36d371a9834ad910039cda224584a7877065d6b43d4023865499d313",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/access/MarketConstraintHooks.sol"
+    },
+    {
+      "sourcePath": "src/access/OpenTermHooks.sol",
+      "deployedSha256": "abe128fa4fddc24a44eb05e93b404fe1d18f973b0f1f4587313b13592d057b89",
+      "retrievalArtifactAddress": "0x0d7a820f97714f879454790d8b3887b1c50b4dad",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 480,
+      "definingDeclarations": 16,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    },
+    {
+      "sourcePath": "src/lens/MarketLens.sol",
+      "deployedSha256": "22284bfb5277a9dc1198f0849e9a7080a14634653a878afd7f7f2acf7b13307f",
+      "retrievalArtifactAddress": "0xfda5c5b96bb198d2fca1a01d759620b64ae5afe7",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 26,
+      "definingDeclarations": 26,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    },
+    {
+      "sourcePath": "src/lens/MarketLens.sol",
+      "deployedSha256": "d2aed3992a49de32d2f21ad4a643bd8d803d072e6f942233ffd824248f994233",
+      "retrievalArtifactAddress": "0xf1d516954f96c1363f8b0ae48d79c8dde6237847",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 29,
+      "definingDeclarations": 29,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    },
+    {
+      "sourcePath": "src/market/WildcatMarket.sol",
+      "deployedSha256": "d8d84c73ea010dec8d9e097641d5f972365431018ef083a012c924bdf5665d3f",
+      "retrievalArtifactAddress": "0x25083923f2174c5ff00d26cd6bc497221713c5b9",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 63,
+      "definingDeclarations": 9,
+      "comparison": {
+        "state": "differs",
+        "changed": 119,
+        "ratio": 0.57
+      },
+      "reviewedSourceSha256": "035d6e8eda3731b5a6d0192d75da19b3776998ecf454c5feccd199b93984499e",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/market/WildcatMarket.sol"
+    },
+    {
+      "sourcePath": "src/market/WildcatMarket.sol",
+      "deployedSha256": "e208fce7c2d9126df9a400f4d4aee7e47f0a767a710826a3b679f924c923d39f",
+      "retrievalArtifactAddress": "0x06fb293f7493f632db80ff0cf20bbcebbe8640ce",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 656,
+      "definingDeclarations": 8,
+      "comparison": {
+        "state": "differs",
+        "changed": 22,
+        "ratio": 0.925
+      },
+      "reviewedSourceSha256": "035d6e8eda3731b5a6d0192d75da19b3776998ecf454c5feccd199b93984499e",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/market/WildcatMarket.sol"
+    },
+    {
+      "sourcePath": "src/market/WildcatMarketBase.sol",
+      "deployedSha256": "8310b1453ccfe599537df2523c9c9bd62ac5b4b2937fc970d63bc79d4e50330e",
+      "retrievalArtifactAddress": "0x25083923f2174c5ff00d26cd6bc497221713c5b9",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 196,
+      "definingDeclarations": 28,
+      "comparison": {
+        "state": "differs",
+        "changed": 273,
+        "ratio": 0.558
+      },
+      "reviewedSourceSha256": "4378780a3e8308ebab7c94ffbe80470723860f6eda9f2b894c564981e2245cca",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/market/WildcatMarketBase.sol"
+    },
+    {
+      "sourcePath": "src/market/WildcatMarketBase.sol",
+      "deployedSha256": "f84d6137bccb554b25e9563362d5a0155579f89e4f9073d95df80b14a318353a",
+      "retrievalArtifactAddress": "0x06fb293f7493f632db80ff0cf20bbcebbe8640ce",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 2050,
+      "definingDeclarations": 25,
+      "comparison": {
+        "state": "identical",
+        "changed": 0,
+        "ratio": 1.0
+      },
+      "reviewedSourceSha256": "4378780a3e8308ebab7c94ffbe80470723860f6eda9f2b894c564981e2245cca",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/market/WildcatMarketBase.sol"
+    },
+    {
+      "sourcePath": "src/market/WildcatMarketConfig.sol",
+      "deployedSha256": "4249e124541a9abbb8e6d0dac3342c0b68f3c8a9530ce944ebece84335f858d0",
+      "retrievalArtifactAddress": "0x06fb293f7493f632db80ff0cf20bbcebbe8640ce",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 738,
+      "definingDeclarations": 9,
+      "comparison": {
+        "state": "differs",
+        "changed": 5,
+        "ratio": 0.967
+      },
+      "reviewedSourceSha256": "2f93c7f472085d428e8899720369ccafafda77d53c4d33bf30be76bf2eefa028",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/market/WildcatMarketConfig.sol"
+    },
+    {
+      "sourcePath": "src/market/WildcatMarketConfig.sol",
+      "deployedSha256": "bc10f8f142ddbf90b684740b8db19d75413d5fcc948f82a269dbf2d95adaf2e1",
+      "retrievalArtifactAddress": "0x25083923f2174c5ff00d26cd6bc497221713c5b9",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 77,
+      "definingDeclarations": 11,
+      "comparison": {
+        "state": "differs",
+        "changed": 74,
+        "ratio": 0.554
+      },
+      "reviewedSourceSha256": "2f93c7f472085d428e8899720369ccafafda77d53c4d33bf30be76bf2eefa028",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/market/WildcatMarketConfig.sol"
+    },
+    {
+      "sourcePath": "src/market/WildcatMarketToken.sol",
+      "deployedSha256": "cc687fc328237b6beaf0314b14b5b2c8b410a54d669d167ad417bd9bd4511aed",
+      "retrievalArtifactAddress": "0x25083923f2174c5ff00d26cd6bc497221713c5b9",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 42,
+      "definingDeclarations": 6,
+      "comparison": {
+        "state": "differs",
+        "changed": 16,
+        "ratio": 0.83
+      },
+      "reviewedSourceSha256": "89b47817ea08a64fa7d148caa7bd75e061698a7cd7e04600fc9a9058552d956c",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/market/WildcatMarketToken.sol"
+    },
+    {
+      "sourcePath": "src/market/WildcatMarketToken.sol",
+      "deployedSha256": "db26f7b46e6800afc7c441ea3a39e53337aae272e03fe49d0890ea256c52d098",
+      "retrievalArtifactAddress": "0x06fb293f7493f632db80ff0cf20bbcebbe8640ce",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 492,
+      "definingDeclarations": 6,
+      "comparison": {
+        "state": "identical",
+        "changed": 0,
+        "ratio": 1.0
+      },
+      "reviewedSourceSha256": "89b47817ea08a64fa7d148caa7bd75e061698a7cd7e04600fc9a9058552d956c",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/market/WildcatMarketToken.sol"
+    },
+    {
+      "sourcePath": "src/market/WildcatMarketWithdrawals.sol",
+      "deployedSha256": "c3192056618fe2167699196180b9fa43b19783b9fce93e03b07a4e2723b22f2a",
+      "retrievalArtifactAddress": "0x25083923f2174c5ff00d26cd6bc497221713c5b9",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 56,
+      "definingDeclarations": 8,
+      "comparison": {
+        "state": "differs",
+        "changed": 73,
+        "ratio": 0.754
+      },
+      "reviewedSourceSha256": "1911522da3d61d42055278205428bd7a7b8de3bfabacc9de729830382eaeacb8",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/market/WildcatMarketWithdrawals.sol"
+    },
+    {
+      "sourcePath": "src/market/WildcatMarketWithdrawals.sol",
+      "deployedSha256": "f1428b3eb479bba19b6b332c75953ed8d236ef72abb2d17f4c0bc933b73c22d4",
+      "retrievalArtifactAddress": "0x06fb293f7493f632db80ff0cf20bbcebbe8640ce",
+      "contestScope": "listed in scope",
+      "addressSelectorPairs": 738,
+      "definingDeclarations": 9,
+      "comparison": {
+        "state": "differs",
+        "changed": 4,
+        "ratio": 0.987
+      },
+      "reviewedSourceSha256": "1911522da3d61d42055278205428bd7a7b8de3bfabacc9de729830382eaeacb8",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/market/WildcatMarketWithdrawals.sol"
+    },
+    {
+      "sourcePath": "src/spherex/SphereXConfig.sol",
+      "deployedSha256": "35bb7a0506954ebdd456a1c031019b6cf663d91fc3930d072d406f505753f324",
+      "retrievalArtifactAddress": "0xf1d516954f96c1363f8b0ae48d79c8dde6237847",
+      "contestScope": "listed out of scope",
+      "addressSelectorPairs": 8,
+      "definingDeclarations": 8,
+      "comparison": {
+        "state": "identical",
+        "changed": 0,
+        "ratio": 1.0
+      },
+      "reviewedSourceSha256": "35bb7a0506954ebdd456a1c031019b6cf663d91fc3930d072d406f505753f324",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/spherex/SphereXConfig.sol"
+    },
+    {
+      "sourcePath": "src/spherex/SphereXProtectedRegisteredBase.sol",
+      "deployedSha256": "37ad1987d58b3aa4219919010bcd6300057065cecf568b1d052fe5dd32025ec2",
+      "retrievalArtifactAddress": "0x06fb293f7493f632db80ff0cf20bbcebbe8640ce",
+      "contestScope": "listed out of scope",
+      "addressSelectorPairs": 282,
+      "definingDeclarations": 3,
+      "comparison": {
+        "state": "identical",
+        "changed": 0,
+        "ratio": 1.0
+      },
+      "reviewedSourceSha256": "37ad1987d58b3aa4219919010bcd6300057065cecf568b1d052fe5dd32025ec2",
+      "reviewedGitHubSource": "https://raw.githubusercontent.com/code-423n4/2024-08-wildcat/fe746cc0fbedc4447a981a50e6ba4c95f98b9fe1/src/spherex/SphereXProtectedRegisteredBase.sol"
+    },
+    {
+      "sourcePath": "src/vault/Wildcat4626WrapperFactory.sol",
+      "deployedSha256": "29aaccff079597cb02a03124ad343ae75aaedff1e82853e458585df2db5d777e",
+      "retrievalArtifactAddress": "0xea6de11f8f3f83c79bd9d8db5517fcfdf2bb148a",
+      "contestScope": "not on either scope list",
+      "addressSelectorPairs": 3,
+      "definingDeclarations": 3,
+      "comparison": {
+        "state": "file absent at contest revision"
+      }
+    }
+  ],
+  "boundary": "This is a defining-file comparison at the contest revision. Scope designations are from the contest manifest. Other review versions, dependency scope, final statuses, and website gates remain separate."
+}
