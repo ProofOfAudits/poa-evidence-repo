@@ -1,0 +1,172 @@
+{
+  "stage": "draft-contract-review",
+  "status": "Audited, same code",
+  "entries": [
+    {
+      "signature": "removeModule()",
+      "selector": "0x847ef08d",
+      "mutability": "nonpayable",
+      "declaration": {
+        "sourcePath": "BasicIssuanceModule.sol",
+        "definingContract": "BasicIssuanceModule",
+        "sourceUnitSha256": "8a46f72d8294037222e0d8638483d1dbcc1641f78a1c05b48779fe49a2d6bcc1",
+        "declarationSha256": "c1da885fe813634096a558714f7d2d41b6a167856ade5bb4ae21cbd1efc40e7a"
+      }
+    }
+  ],
+  "chain": {
+    "chainId": 1,
+    "address": "0xd8ef3cace8b4907117a45b0b125c68560532f94d",
+    "block": 26392435,
+    "blockHash": "0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053c4a68180b635415222a54",
+    "results": [
+      {
+        "provider": "https://gateway.tenderly.co/public/mainnet",
+        "codeHash": "0x0066691aabf92ce9589e39a146dfa5317f9baa05fa311ce59b46c83ec98a5344",
+        "controller": "0xa4c8d221d8BB851f83aadd0223a8900A6921A349",
+        "implementationSlot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "provider": "https://eth-mainnet.public.blastapi.io",
+        "codeHash": "0x0066691aabf92ce9589e39a146dfa5317f9baa05fa311ce59b46c83ec98a5344",
+        "controller": "0xa4c8d221d8BB851f83aadd0223a8900A6921A349",
+        "implementationSlot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  },
+  "passedBy": [
+    {
+      "protocolId": "set-protocol",
+      "functionId": "0xd8ef3cace8b4907117a45b0b125c68560532f94d:0x847ef08d",
+      "sourcePath": "BasicIssuanceModule.sol",
+      "state": "PASS",
+      "passedBy": {
+        "documentSha256": "0fcbce0865d49ffa5a089a0b6ba535e64067f7d918abd7ab4631d5c28aa1cffb",
+        "firm": "Sherlock",
+        "rule": "basename",
+        "repo": "IndexCoop/index-protocol",
+        "commit": "663e64efaa95df2247afa8926d4cfb42948f54fe",
+        "repoPath": "contracts/protocol/modules/v1/BasicIssuanceModule.sol"
+      }
+    }
+  ],
+  "truePositiveGate": [
+    {
+      "state": "PASS",
+      "why": null,
+      "rule": "basename",
+      "reason": null,
+      "ruling": null
+    }
+  ],
+  "codeMatch": {
+    "state": "source-differs",
+    "statements": {
+      "state": "identical",
+      "changed": 0,
+      "ratio": 1.0
+    },
+    "deployedSha256": "8a46f72d8294037222e0d8638483d1dbcc1641f78a1c05b48779fe49a2d6bcc1",
+    "reviewedSha256": "009e627ac306da121f0157ff872ee61d434b3062bfc8451c0eb6cd2ec9456196",
+    "repo": "IndexCoop/index-protocol",
+    "repoPath": "contracts/protocol/modules/v1/BasicIssuanceModule.sol",
+    "reviewedCommit": "663e64efaa95df2247afa8926d4cfb42948f54fe"
+  },
+  "scopeArtifact": {
+    "sha256": "0fcbce0865d49ffa5a089a0b6ba535e64067f7d918abd7ab4631d5c28aa1cffb",
+    "firm": "Sherlock",
+    "title": "Index contest 91 official detailed scope",
+    "url": "https://github.com/sherlock-audit/2023-06-Index/blob/8d348ed344635a068d458aa04956f966b6d3d4f3/README.md",
+    "reviewedCommit": "663e64efaa95df2247afa8926d4cfb42948f54fe",
+    "citedCommits": [
+      {
+        "sha": "663e64efaa95df2247afa8926d4cfb42948f54fe",
+        "repo": "IndexCoop/index-protocol",
+        "page": 1
+      }
+    ]
+  },
+  "scopeCitation": {
+    "documentSha256": "0fcbce0865d49ffa5a089a0b6ba535e64067f7d918abd7ab4631d5c28aa1cffb",
+    "page": 1,
+    "quote": "index-protocol/contracts/protocol/modules/v1/BasicIssuanceModule.sol"
+  },
+  "revisionRoleOverride": {
+    "role": "reviewed",
+    "page": 1,
+    "quote": "index-protocol @ 663e64efaa95df2247afa8926d4cfb42948f54fe",
+    "why": "Sherlock final report physical page 2 names the reviewed Index Protocol commit and delegates the file list to the official contest scope."
+  },
+  "interfaceDeclarationComparison": {
+    "state": "differs",
+    "changed": 4,
+    "ratio": 0.778,
+    "sample": [
+      "+function getModuleFee(address _module,uint256 _feeType)external view returns(uint256);",
+      "+function resourceId(uint256 _id)external view returns(address);",
+      "-function getModuleFee(address _module,uint256 _feeType)external view returns(uint256);",
+      "-function resourceId(uint256 _id)external view returns(address);"
+    ]
+  },
+  "closure": "Unconditional local revert; the matched override reads no storage and invokes no dependencies.",
+  "auditorFinalReport": {
+    "url": "https://github.com/sherlock-audit/2023-06-Index-judging/blob/6540bfbaf7bd5eb7f28a8785b6a908b802f2ee87/Audit_Report.pdf",
+    "sha256": "78319531380c3d88a78bdde2cf1cbc6a2bc5ed5a0e17d45f7dbf20550d99c653",
+    "physicalPage": 2,
+    "reviewedRevisionQuote": "Commit: 663e64efaa95df2247afa8926d4cfb42948f54fe",
+    "scopeBridge": "For the detailed scope, see the contest details."
+  },
+  "compiledRuntimeComparison": {
+    "matched": false,
+    "method": "runtime differs",
+    "onlyMetadataDiffers": true
+  },
+  "unassigned": [
+    {
+      "signature": "controller()",
+      "selector": "0xf77c4791",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable is outside the single-hook review and requires its own closure."
+    },
+    {
+      "signature": "getRequiredComponentUnitsForIssue(address,uint256)",
+      "selector": "0x7a4ffd03",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable is outside the single-hook review and requires its own closure."
+    },
+    {
+      "signature": "initialize(address,address)",
+      "selector": "0x485cc955",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable is outside the single-hook review and requires its own closure."
+    },
+    {
+      "signature": "issue(address,uint256,address)",
+      "selector": "0x6d78f47a",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable is outside the single-hook review and requires its own closure."
+    },
+    {
+      "signature": "managerIssuanceHook(address)",
+      "selector": "0xdfe75335",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable is outside the single-hook review and requires its own closure."
+    },
+    {
+      "signature": "redeem(address,uint256,address)",
+      "selector": "0x5c833bfd",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable is outside the single-hook review and requires its own closure."
+    }
+  ],
+  "releaseEligible": false,
+  "independentDraftReview": {
+    "disposition": "approved",
+    "scope": "BasicIssuanceModule removeModule() only",
+    "verified": [
+      "Re-fetched the Sherlock 91 final report, exact scope path and reviewed source.",
+      "The defining body matches and the unconditional local revert has no reachable dependency.",
+      "Two providers returned the same pinned runtime and reproduced the expected revert in read-only simulation."
+    ]
+  }
+}
