@@ -1,0 +1,97 @@
+{
+  "stage": "draft-review-blocked",
+  "address": "0x69a592d2129415a4a1d1b1e309c17051b7f28d57",
+  "block": 26392435,
+  "blockHash": "0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053c4a68180b635415222a54",
+  "runtimeHash": "0x59a8040167768e5e15a15ac1cb9d39a27e9b0f550944bcd9def2a68cf741395a",
+  "compiledRuntimeComparison": {
+    "matched": true,
+    "method": "exact runtime",
+    "immutableValues": {}
+  },
+  "entry": {
+    "signature": "removeModule()",
+    "selector": "0x847ef08d",
+    "mutability": "nonpayable",
+    "declaration": {
+      "sourcePath": "contracts/protocol/modules/DebtIssuanceModule.sol",
+      "definingContract": "DebtIssuanceModule",
+      "sourceUnitSha256": "34fa7b33e62ea4fc7ddb097886fc49b39f41c4473f34d16dbaaffa7ae670256f",
+      "declarationSha256": "7da69487d10719ec6147c2b9b8c063983250861e7315dcf4b33904715a689084"
+    }
+  },
+  "status": null,
+  "proofScope": {
+    "sha256": "5e438d9016ed842881d6565401f33646f125722f68a823a118cf67595f7e2eb3",
+    "firm": "Sherlock",
+    "title": "Index contest 81 official detailed scope",
+    "url": "https://github.com/sherlock-audit/2023-05-Index/blob/3190057afd3085143a31746d65045a0d1bacc78c/README.md",
+    "reviewedCommit": "86be7ee76d9a7e4f7e93acfc533216ebef791c89",
+    "citedCommits": [
+      {
+        "sha": "86be7ee76d9a7e4f7e93acfc533216ebef791c89",
+        "repo": "IndexCoop/index-protocol",
+        "page": 1
+      }
+    ]
+  },
+  "scopeCitation": {
+    "documentSha256": "5e438d9016ed842881d6565401f33646f125722f68a823a118cf67595f7e2eb3",
+    "page": 1,
+    "quote": "index-protocol/contracts/protocol/modules/v1/DebtIssuanceModule.sol"
+  },
+  "finalReport": {
+    "sha256": "0792fb3cae55ca8c0dbf8d06b06d3a531617bed81b3ec25f9e1395d3407009af",
+    "physicalPage": 2,
+    "url": "https://github.com/sherlock-audit/2023-05-Index-judging/blob/8876eedc14e727e039a6604d60b9fbaf3a8fcbd2/Audit_Report.pdf"
+  },
+  "localClosureComparisons": {
+    "removalHook": {
+      "state": "identical",
+      "changed": 0,
+      "ratio": 1.0
+    },
+    "issuanceSettingsStruct": {
+      "state": "identical",
+      "changed": 0,
+      "ratio": 1.0
+    },
+    "issuanceSettingsStorage": {
+      "state": "identical",
+      "changed": 0,
+      "ratio": 1.0
+    },
+    "namedParentOrder": {
+      "state": "identical",
+      "changed": 0,
+      "ratio": 1.0
+    }
+  },
+  "definingFileComparison": {
+    "state": "source-differs",
+    "statements": {
+      "state": "differs",
+      "changed": 20,
+      "ratio": 0.964
+    },
+    "deployedSha256": "34fa7b33e62ea4fc7ddb097886fc49b39f41c4473f34d16dbaaffa7ae670256f",
+    "reviewedSha256": "c8c16ae227f00743d505548fb6324e5c1e3c1d9e99eb6cea64d0bfed109e3581",
+    "repo": "IndexCoop/index-protocol",
+    "repoPath": "contracts/protocol/modules/v1/DebtIssuanceModule.sol",
+    "reviewedCommit": "86be7ee76d9a7e4f7e93acfc533216ebef791c89"
+  },
+  "stockGate": {
+    "state": "FAIL",
+    "reason": "fvlib.compare at IndexCoop/index-protocol@86be7ee76d9a:contracts/protocol/modules/v1/DebtIssuanceModule.sol is differs"
+  },
+  "blockingReason": "The inherited hook and its referenced struct and declaration match. The stock true-positive gate compares the defining source unit, which differs at the held reviewed revision. The hook-level match is not accepted by that gate.",
+  "independentDraftReview": {
+    "disposition": "hold",
+    "verified": [
+      "The Sherlock 81 scoped base matches the callback closure but differs in the normalized defining file.",
+      "The 0x52 DIMv3 report scopes the v3 leaf. It does not cover the deployed defining base.",
+      "No retrievable original Iosiro document established exact defining-base coverage.",
+      "The original Set Protocol governance PR and its linked code review do not establish exact defining-base scope."
+    ]
+  }
+}

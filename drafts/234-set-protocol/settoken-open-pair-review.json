@@ -1,0 +1,184 @@
+{
+  "stage": "draft-open-pair-review",
+  "releaseEligible": false,
+  "chainId": 1,
+  "block": 26392435,
+  "blockHash": "0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053c4a68180b635415222a54",
+  "addressCount": 389,
+  "addressInventory": "settoken-remove-module-family-review.json",
+  "pairExpansion": "Use each listed selector at all inventory addresses, except removeModule(address), which uses only addresses with unresolvedHooks.",
+  "openPairs": 4079,
+  "entries": [
+    {
+      "signature": "burn(address,uint256)",
+      "selector": "0x9dc29fac",
+      "openAddressSelectorPairs": 389,
+      "status": null,
+      "reason": "The entry calls an inherited ERC20 mutation. Exact source identity was checked, while applicable inherited audit scope is open."
+    },
+    {
+      "signature": "editDefaultPositionUnit(address,int256)",
+      "selector": "0x2ba57d17",
+      "openAddressSelectorPairs": 389,
+      "status": null,
+      "reason": "The position arithmetic reaches the SignedSafeMath dependency. Applicable audit coverage for that dependency and remaining arithmetic closure needs separate evidence."
+    },
+    {
+      "signature": "editExternalPositionUnit(address,address,int256)",
+      "selector": "0x63a90fc1",
+      "openAddressSelectorPairs": 389,
+      "status": null,
+      "reason": "The position arithmetic reaches the SignedSafeMath dependency. Applicable audit coverage for that dependency and remaining arithmetic closure needs separate evidence."
+    },
+    {
+      "signature": "editPositionMultiplier(int256)",
+      "selector": "0xc2de0e9d",
+      "openAddressSelectorPairs": 389,
+      "status": null,
+      "reason": "The position arithmetic reaches the SignedSafeMath dependency. Applicable audit coverage for that dependency and remaining arithmetic closure needs separate evidence."
+    },
+    {
+      "signature": "getDefaultPositionRealUnit(address)",
+      "selector": "0x66cb8d2f",
+      "openAddressSelectorPairs": 389,
+      "status": null,
+      "reason": "The position arithmetic reaches the SignedSafeMath dependency. Applicable audit coverage for that dependency and remaining arithmetic closure needs separate evidence."
+    },
+    {
+      "signature": "getExternalPositionRealUnit(address,address)",
+      "selector": "0x22ebeba4",
+      "openAddressSelectorPairs": 389,
+      "status": null,
+      "reason": "The position arithmetic reaches the SignedSafeMath dependency. Applicable audit coverage for that dependency and remaining arithmetic closure needs separate evidence."
+    },
+    {
+      "signature": "getPositions()",
+      "selector": "0x80275860",
+      "openAddressSelectorPairs": 389,
+      "status": null,
+      "reason": "The position arithmetic reaches the SignedSafeMath dependency. Applicable audit coverage for that dependency and remaining arithmetic closure needs separate evidence."
+    },
+    {
+      "signature": "getTotalComponentRealUnits(address)",
+      "selector": "0xeaf993e1",
+      "openAddressSelectorPairs": 389,
+      "status": null,
+      "reason": "The position arithmetic reaches the SignedSafeMath dependency. Applicable audit coverage for that dependency and remaining arithmetic closure needs separate evidence."
+    },
+    {
+      "signature": "invoke(address,uint256,bytes)",
+      "selector": "0x8f6f0332",
+      "openAddressSelectorPairs": 389,
+      "status": null,
+      "reason": "The destination and calldata are supplied to the entry. A pinned configuration does not identify all code the call may reach."
+    },
+    {
+      "signature": "mint(address,uint256)",
+      "selector": "0x40c10f19",
+      "openAddressSelectorPairs": 389,
+      "status": null,
+      "reason": "The entry calls an inherited ERC20 mutation. Exact source identity was checked, while applicable inherited audit scope is open."
+    },
+    {
+      "signature": "removeModule(address)",
+      "selector": "0xa0632461",
+      "openAddressSelectorPairs": 189,
+      "status": null,
+      "reason": "One or more initialized module callbacks lacks an accepted status. The family removal receipt enumerates each affected address."
+    }
+  ],
+  "hookAddressCountsOverlap": true,
+  "unresolvedHooks": [
+    {
+      "address": "0x69a592d2129415a4a1d1b1e309c17051b7f28d57",
+      "affectedSetTokens": 167,
+      "status": null,
+      "evidence": "debt-issuance-v2-hook-review.json",
+      "blockingReason": "The same-code gate failed for the inherited defining file.",
+      "contractName": "DebtIssuanceModuleV2"
+    },
+    {
+      "address": "0xab63c9a4a89fbd87f61463e90e635b111d6ccb04",
+      "affectedSetTokens": 11,
+      "status": null,
+      "evidence": "custom-nav-hook-review.json",
+      "blockingReason": "The scoped GitHub defining contract differs and failed the same-code gate. The callback body matches.",
+      "contractName": "CustomOracleNavIssuanceModule"
+    },
+    {
+      "address": "0x84ce03ae547330f61584ad6103743732b1ae97c5",
+      "affectedSetTokens": 9,
+      "status": null,
+      "contractName": "GeneralIndexModule"
+    },
+    {
+      "address": "0x251bd1d42df1f153d86a5ba2305faade4d5f51dc",
+      "affectedSetTokens": 8,
+      "status": null,
+      "contractName": "AaveLeverageModule"
+    },
+    {
+      "address": "0x39f024d621367c044bace2bf0fb15fb3612ecb92",
+      "affectedSetTokens": 3,
+      "status": null,
+      "evidence": "source-rebuilds.json",
+      "blockingReason": "The exact runtime rebuild maps the callback to a defining file that differs from the scoped Sherlock 81 source.",
+      "entry": {
+        "signature": "removeModule()",
+        "selector": "0x847ef08d",
+        "mutability": "nonpayable",
+        "declaration": {
+          "sourcePath": "contracts/protocol/modules/DebtIssuanceModule.sol",
+          "definingContract": "DebtIssuanceModule",
+          "sourceUnitSha256": "fcc43584f48270be3d1ee34d2ad6f08fbd7c1b51d4457b146e27ab5b50ac0e4e",
+          "declarationSha256": "7da69487d10719ec6147c2b9b8c063983250861e7315dcf4b33904715a689084"
+        }
+      },
+      "runtimeHash": "0xab5d390a8a975900ef7d45c051e69bb83987442d901658b595a4b67f57ade15e",
+      "comparison": {
+        "state": "differs",
+        "changed": 26,
+        "ratio": 0.953
+      },
+      "reviewedSource": "https://github.com/IndexCoop/index-protocol/blob/86be7ee76d9a7e4f7e93acfc533216ebef791c89/contracts/protocol/modules/v1/DebtIssuanceModule.sol",
+      "contractName": "DebtIssuanceModule"
+    },
+    {
+      "address": "0xab9a964c6b95fa529ca7f27dac1e7175821f2334",
+      "affectedSetTokens": 3,
+      "status": null,
+      "contractName": "NavIssuanceModule"
+    },
+    {
+      "address": "0x5c87b042494cdceba44c541fbb3bc8bff179d500",
+      "affectedSetTokens": 1,
+      "status": null,
+      "contractName": "GovernanceModule"
+    },
+    {
+      "address": "0xbe4aede1694aff7f1827229870f6cf3d9e7a999c",
+      "affectedSetTokens": 1,
+      "status": null,
+      "contractName": "WrapModule"
+    },
+    {
+      "address": "0xf3cc38b40327670620474318acc52478f53a05ec",
+      "affectedSetTokens": 1,
+      "status": null,
+      "contractName": "IssuanceModule",
+      "historicalNamedSource": "https://gist.github.com/AleksandraZv/57b24355c4813f4e006d34a0947be0f1/77ad2c1d5e818105d2760f6e3d7a34c8ef312300",
+      "blockingReason": "The historical ABDK IssuanceModule source differs from the deployed source. The deployed leaf inherits the removal hook."
+    }
+  ],
+  "reviewedDependencyTree": {
+    "commit": "86be7ee76d9a7e4f7e93acfc533216ebef791c89",
+    "url": "https://github.com/IndexCoop/index-protocol/tree/86be7ee76d9a7e4f7e93acfc533216ebef791c89",
+    "lockfile": "https://github.com/IndexCoop/index-protocol/blob/86be7ee76d9a7e4f7e93acfc533216ebef791c89/yarn.lock",
+    "recordedOpenZeppelinRelease": "3.3.0",
+    "sourceFilesInTree": {
+      "SignedSafeMath.sol": false,
+      "ERC20.sol": false
+    },
+    "blockingReason": "The package lock establishes the dependency version. It does not establish audit scope for the separately sourced OpenZeppelin files."
+  }
+}

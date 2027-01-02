@@ -1,0 +1,98 @@
+{
+  "stage": "draft-review-blocked",
+  "status": null,
+  "chain": {
+    "chainId": 1,
+    "address": "0xab63c9a4a89fbd87f61463e90e635b111d6ccb04",
+    "block": 26392435,
+    "blockHash": "0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053c4a68180b635415222a54",
+    "results": [
+      {
+        "provider": "https://gateway.tenderly.co/public/mainnet",
+        "codeHash": "0x407077c5a089bd1af5974abfaca8d37ccc74ab32c8b7c3fa3100aa92d93f1e35",
+        "controller": "0xa4c8d221d8BB851f83aadd0223a8900A6921A349",
+        "implementationSlot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "provider": "https://eth-mainnet.public.blastapi.io",
+        "codeHash": "0x407077c5a089bd1af5974abfaca8d37ccc74ab32c8b7c3fa3100aa92d93f1e35",
+        "controller": "0xa4c8d221d8BB851f83aadd0223a8900A6921A349",
+        "implementationSlot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  },
+  "source": {
+    "sourceUrl": "https://sourcify.dev/server/v2/contract/1/0xab63c9a4a89fbd87f61463e90e635b111d6ccb04?fields=runtimeBytecode,sources,compilation,abi,proxyResolution",
+    "sourcePath": "contracts/protocol/modules/CustomOracleNAVIssuanceModule.sol",
+    "runtimeMatch": "exact_match",
+    "compilerVersion": "0.6.10+commit.00c0fcaf",
+    "qualifiedName": "contracts/protocol/modules/CustomOracleNAVIssuanceModule.sol:CustomOracleNavIssuanceModule",
+    "runtimeHash": "0x407077c5a089bd1af5974abfaca8d37ccc74ab32c8b7c3fa3100aa92d93f1e35"
+  },
+  "signature": "removeModule()",
+  "selector": "0x847ef08d",
+  "report": {
+    "sha256": "7f75b395690b0f9185a9652b635cf6a1c4acae604cca4fa9aa1cffd1ab97a0d5",
+    "firm": "0x52",
+    "title": "icUSD Audit Report",
+    "url": "https://github.com/IndexCoop/audits/blob/224938a9cf0b35a279b810d0d8468d13b59909d5/audits/IndexIcUSDAuditReport.md",
+    "reviewedCommit": "1b638bfc9eefdb20cbf5e407b9eafc7985ea65e6",
+    "citedCommits": [
+      {
+        "sha": "1b638bfc9eefdb20cbf5e407b9eafc7985ea65e6",
+        "repo": "IndexCoop/index-protocol",
+        "page": 1
+      }
+    ]
+  },
+  "citation": {
+    "documentSha256": "7f75b395690b0f9185a9652b635cf6a1c4acae604cca4fa9aa1cffd1ab97a0d5",
+    "page": 1,
+    "quote": "contracts/protocol/v1/CustomOracleNAVIssuanceModule.sol"
+  },
+  "wholeSourceComparison": {
+    "state": "source-differs",
+    "statements": {
+      "state": "differs",
+      "changed": 28,
+      "ratio": 0.964
+    },
+    "deployedSha256": "1387bf977d5e297e7eee0175164451d027d5a6f0f4fc47ab62cd41a993af7d91",
+    "reviewedSha256": "5b1a1f5e8998bff117f335016b0590dfffd4cda0dd3af6a15d24b1ef00f3e2e2",
+    "repo": "IndexCoop/index-protocol",
+    "repoPath": "contracts/protocol/modules/v1/CustomOracleNAVIssuanceModule.sol",
+    "reviewedCommit": "1b638bfc9eefdb20cbf5e407b9eafc7985ea65e6"
+  },
+  "callbackComparison": {
+    "state": "identical",
+    "changed": 0,
+    "ratio": 1.0
+  },
+  "stockGate": {
+    "state": "FAIL",
+    "reason": "fvlib.compare at IndexCoop/index-protocol@1b638bfc9eef:contracts/protocol/modules/v1/CustomOracleNAVIssuanceModule.sol is differs"
+  },
+  "affectedSetTokenPairs": [
+    "0x1679079f464b162d1e58b83ed249055d9b0e9301:0xa0632461",
+    "0x417a8b1534dc9681473fa90a94b8be01211d19b1:0xa0632461",
+    "0x780119fbb4e87b4598e1d83b039af1b01e861259:0xa0632461",
+    "0x81189a365bca3ece4aa90da5af245af8a9a49197:0xa0632461",
+    "0x87eeaf3e827de1ecb2cf5075279f8acb1a383f63:0xa0632461",
+    "0x96a03e69f82bde6ff89cad1b841d202bc0ed27bc:0xa0632461",
+    "0xa37b2be59b6fd9c1dfec73e8ad220b3ab792a80b:0xa0632461",
+    "0xd9cc2b9695596e6d20b29dab5221dcba8073dfb6:0xa0632461",
+    "0xe27ddf4c1e2013fe699f2bf323b86b2ad39c72a3:0xa0632461",
+    "0xf0ba58bf76fd4b55f0089d2ad51451e90b164c4a:0xa0632461",
+    "0xf7c2d0a2bf81bf803ed6e1d97c89fe3b30b06948:0xa0632461"
+  ],
+  "disposition": "Hold the callback and each dependent removal route. The stock same-code gate requires a defining contract match. The differing portions of the file do not establish a changed callback.",
+  "releaseEligible": false,
+  "independentDraftReview": {
+    "disposition": "hold",
+    "verified": [
+      "Re-fetched the original 0x52 report, the exact reviewed GitHub file and the deployed Sourcify source.",
+      "Reproduced matching removal body and differing defining unit.",
+      "Neither official Sherlock detailed scope names this file. The additional exact-name GitHub hit did not establish applicable audit scope."
+    ]
+  }
+}

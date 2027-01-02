@@ -1,0 +1,183 @@
+{
+  "stage": "draft-contract-review",
+  "status": "Audited, same code",
+  "entries": [
+    {
+      "signature": "removeModule()",
+      "selector": "0x847ef08d",
+      "mutability": "nonpayable",
+      "declaration": {
+        "sourcePath": "StreamingFeeModule.sol",
+        "definingContract": "StreamingFeeModule",
+        "sourceUnitSha256": "67b29bf883d34e87bbd3d6a65246dd5360225877145f988a7c14472ab82bfac8",
+        "declarationSha256": "76b1e7bdc0afa2952f6d3da8ffd24d4ede762b4471e4a5d42584dc135f56fe2f"
+      }
+    }
+  ],
+  "chain": {
+    "chainId": 1,
+    "address": "0x08f866c74205617b6f3903ef481798eced10cdec",
+    "block": 26392435,
+    "blockHash": "0xb91f33be3eab6abc885f2ef8adfb404f72a328fb053c4a68180b635415222a54",
+    "results": [
+      {
+        "provider": "https://ethereum.drpc.org",
+        "codeHash": "0x9ba97ed4c313871962e2c9650a7a5efabc27f7340ad0e84e54da810bc653f370",
+        "controller": "0xa4c8d221d8BB851f83aadd0223a8900A6921A349",
+        "implementationSlot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "provider": "https://eth-mainnet.public.blastapi.io",
+        "codeHash": "0x9ba97ed4c313871962e2c9650a7a5efabc27f7340ad0e84e54da810bc653f370",
+        "controller": "0xa4c8d221d8BB851f83aadd0223a8900A6921A349",
+        "implementationSlot": "0x0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  },
+  "passedBy": [
+    {
+      "protocolId": "set-protocol",
+      "functionId": "0x08f866c74205617b6f3903ef481798eced10cdec:0x847ef08d",
+      "sourcePath": "StreamingFeeModule.sol",
+      "state": "PASS",
+      "passedBy": {
+        "documentSha256": "5e438d9016ed842881d6565401f33646f125722f68a823a118cf67595f7e2eb3",
+        "firm": "Sherlock",
+        "rule": "basename",
+        "repo": "IndexCoop/index-protocol",
+        "commit": "86be7ee76d9a7e4f7e93acfc533216ebef791c89",
+        "repoPath": "contracts/protocol/modules/v1/StreamingFeeModule.sol"
+      }
+    }
+  ],
+  "truePositiveGate": [
+    {
+      "state": "PASS",
+      "why": null,
+      "rule": "basename",
+      "reason": null,
+      "ruling": null
+    }
+  ],
+  "codeMatch": {
+    "state": "source-differs",
+    "statements": {
+      "state": "identical",
+      "changed": 0,
+      "ratio": 1.0
+    },
+    "deployedSha256": "67b29bf883d34e87bbd3d6a65246dd5360225877145f988a7c14472ab82bfac8",
+    "reviewedSha256": "262a18b7219a004b88af6f1ff47293701f3e7d0d0abe054f10e1b6b22cce6629",
+    "repo": "IndexCoop/index-protocol",
+    "repoPath": "contracts/protocol/modules/v1/StreamingFeeModule.sol",
+    "reviewedCommit": "86be7ee76d9a7e4f7e93acfc533216ebef791c89"
+  },
+  "scopeArtifact": {
+    "sha256": "5e438d9016ed842881d6565401f33646f125722f68a823a118cf67595f7e2eb3",
+    "firm": "Sherlock",
+    "title": "Index contest 81 official detailed scope",
+    "url": "https://github.com/sherlock-audit/2023-05-Index/blob/3190057afd3085143a31746d65045a0d1bacc78c/README.md",
+    "reviewedCommit": "86be7ee76d9a7e4f7e93acfc533216ebef791c89",
+    "citedCommits": [
+      {
+        "sha": "86be7ee76d9a7e4f7e93acfc533216ebef791c89",
+        "repo": "IndexCoop/index-protocol",
+        "page": 1
+      }
+    ]
+  },
+  "scopeCitation": {
+    "documentSha256": "5e438d9016ed842881d6565401f33646f125722f68a823a118cf67595f7e2eb3",
+    "page": 1,
+    "quote": "index-protocol/contracts/protocol/modules/v1/StreamingFeeModule.sol"
+  },
+  "revisionRoleOverride": {
+    "role": "reviewed",
+    "page": 1,
+    "quote": "index-protocol @ 86be7ee76d9a7e4f7e93acfc533216ebef791c89",
+    "why": "Sherlock final report physical page 2 names the reviewed Index Protocol commit and delegates the file list to the official contest scope."
+  },
+  "interfaceDeclarationComparison": {
+    "state": "differs",
+    "changed": 4,
+    "ratio": 0.778,
+    "sample": [
+      "+function getModuleFee(address _module,uint256 _feeType)external view returns(uint256);",
+      "+function resourceId(uint256 _id)external view returns(address);",
+      "-function getModuleFee(address _module,uint256 _feeType)external view returns(uint256);",
+      "-function resourceId(uint256 _id)external view returns(address);"
+    ]
+  },
+  "inheritedModuleBaseComparison": {
+    "state": "differs",
+    "changed": 62,
+    "ratio": 0.492
+  },
+  "auditorFinalReport": {
+    "url": "https://github.com/sherlock-audit/2023-05-Index-judging/blob/8876eedc14e727e039a6604d60b9fbaf3a8fcbd2/Audit_Report.pdf",
+    "sha256": "0792fb3cae55ca8c0dbf8d06b06d3a531617bed81b3ec25f9e1395d3407009af",
+    "physicalPage": 2,
+    "reviewedRevisionQuote": "Commit: 86be7ee76d9a7e4f7e93acfc533216ebef791c89",
+    "scopeBridge": "For the detailed scope, see the contest details."
+  },
+  "compiledRuntimeComparison": {
+    "matched": false,
+    "method": "runtime differs",
+    "onlyMetadataDiffers": true
+  },
+  "unassigned": [
+    {
+      "signature": "accrueFee(address)",
+      "selector": "0x2f3eec49",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable requires its own storage or external-dependency closure before grading."
+    },
+    {
+      "signature": "controller()",
+      "selector": "0xf77c4791",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable requires its own storage or external-dependency closure before grading."
+    },
+    {
+      "signature": "feeStates(address)",
+      "selector": "0x8e7bdd48",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable requires its own storage or external-dependency closure before grading."
+    },
+    {
+      "signature": "getFee(address)",
+      "selector": "0xb88c9148",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable requires its own storage or external-dependency closure before grading."
+    },
+    {
+      "signature": "initialize(address,(address,uint256,uint256,uint256))",
+      "selector": "0xeb78e5ee",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable requires its own storage or external-dependency closure before grading."
+    },
+    {
+      "signature": "updateFeeRecipient(address,address)",
+      "selector": "0x5d98c373",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable requires its own storage or external-dependency closure before grading."
+    },
+    {
+      "signature": "updateStreamingFee(address,uint256)",
+      "selector": "0x45cb3fde",
+      "status": null,
+      "blocker": "The inherited ModuleBase body differs. This callable requires its own storage or external-dependency closure before grading."
+    }
+  ],
+  "releaseEligible": false,
+  "independentDraftReview": {
+    "disposition": "approved",
+    "scope": "StreamingFeeModule removeModule() only",
+    "verified": [
+      "Sherlock final review and exact scoped path",
+      "Matching defining body and inherited storage layout",
+      "Confirmed local fee-state mapping deletion without an external call",
+      "Pinned runtime agrees on both providers"
+    ]
+  }
+}

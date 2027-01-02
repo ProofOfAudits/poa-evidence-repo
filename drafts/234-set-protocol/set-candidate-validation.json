@@ -1,0 +1,48 @@
+{
+  "valid": true,
+  "errors": [],
+  "gates": {
+    "SCHEMA": "passed",
+    "INVARIANT": "passed",
+    "G0": "passed",
+    "G1": "passed",
+    "G2": "blocked",
+    "G3": "blocked",
+    "G4": "blocked",
+    "G5": "blocked",
+    "G6": "blocked",
+    "G7": "not_applicable"
+  },
+  "blockers": [
+    {
+      "code": "reviewed_commit_unresolved",
+      "gate": "G2",
+      "detail": "The stated Git revision could not be recovered from the cited public GitHub repository.",
+      "claimId": null
+    },
+    {
+      "code": "compilation_not_reproducible",
+      "gate": "G3",
+      "detail": "The build from the review revision cannot be reproduced while its tree is unavailable.",
+      "claimId": null
+    },
+    {
+      "code": "deployed_code_unmatched",
+      "gate": "G4",
+      "detail": "The unavailable reviewed tree cannot be matched to Ethereum runtime.",
+      "claimId": null
+    },
+    {
+      "code": "firm_attestation_missing",
+      "gate": "G6",
+      "detail": "No authenticated firm signature; publisher claims are not firm attestations.",
+      "claimId": null
+    },
+    {
+      "code": "exclusions_not_stated",
+      "gate": "G5",
+      "detail": "This candidate extracts the named SetToken scope and leaves complete exclusions and recheck coverage open.",
+      "claimId": null
+    }
+  ]
+}
